@@ -106,8 +106,15 @@ kbd {
 .hesap-takma { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 14px; }
 .hesap-takma .alan { flex: 1; margin: 0; }
 .hesap-buton { display: inline-block; line-height: 34px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
-.hesap-senkron { color: var(--soluk); font-size: 14px; margin: 0; }
-.hesap-not { margin: 12px 0 0; }
+.hesap-bolum { border-top: 1px solid var(--cizgi); margin-top: 20px; padding-top: 18px; }
+.hesap-durum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 14px; font-weight: 600; color: var(--soluk); }
+.hesap-durum::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--soluk); flex-shrink: 0; }
+.hesap-durum.tamam { color: var(--vurgu); }
+.hesap-durum.tamam::before { background: var(--vurgu); }
+.hesap-durum.sorun { color: var(--kirmizi); align-items: flex-start; }
+.hesap-durum.sorun::before { background: var(--kirmizi); margin-top: 6px; }
+.hesap-durum.sorun span { flex: 1; min-width: 180px; line-height: 1.45; }
+.hesap-aciklama { color: var(--soluk); font-size: 14px; line-height: 1.55; margin: 10px 0 0; }
 .form-bilgi { color: var(--vurgu); font-size: 14px; margin: 8px 0 0; }
 .form-bilgi:empty { display: none; }
 .menu-buton { display: none; width: 40px; height: 40px; border: 1px solid var(--cizgi); background: var(--kart-dolu); border-radius: 10px; cursor: pointer; padding: 0; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }

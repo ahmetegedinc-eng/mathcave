@@ -1463,7 +1463,7 @@
     document.title = `Hesap — ${AYARLAR.siteAdi}`;
     let mod = "giris", bilgi = "", hata = "", bekliyor = false;
     const zamanMetni = (t) => {
-      if (!t) return "henüz eşitlenmedi";
+      if (!t) return "henüz kaydedilmedi";
       const fark = Date.now() - t;
       if (fark < 60000) return "az önce";
       if (fark < 3600000) return `${Math.round(fark / 60000)} dakika önce`;
@@ -1497,14 +1497,19 @@
               <input class="secim" id="h-takma" type="text" autocomplete="nickname" minlength="2" maxlength="24" required value="${kacis(h.kullanici.takmaAd || "")}"></label>
             <button class="buton ikincil kucuk" type="submit" ${bekliyor ? "disabled" : ""}>Kaydet</button>
           </form>
-          <p class="alt">İlerlemen, test skorların, sınav takvimin ve vize geçmişin bu hesaba kaydediliyor. Başka bir cihazda aynı hesapla giriş yaparsan kaldığın yerden devam edersin.</p>
-          <p class="hesap-senkron">${h.esitleniyor ? "Eşitleniyor…" : `Son eşitleme: ${zamanMetni(h.sonSenkron)}`}</p>
-          <div class="buton-satir">
-            <button class="buton ikincil kucuk" id="h-esitle" type="button" ${h.esitleniyor ? "disabled" : ""}>Şimdi eşitle</button>
-            <button class="buton tehlike kucuk" id="h-cikis" type="button" ${bekliyor ? "disabled" : ""}>Çıkış yap</button>
+          <p class="form-hata" role="alert">${kacis(hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p>
+          <div class="hesap-bolum">
+            <div class="hesap-durum ${h.hata ? "sorun" : h.sonSenkron ? "tamam" : ""}" role="status">
+              ${h.esitleniyor ? "Kaydediliyor…"
+                : h.hata ? `<span>Kaydedilemedi: ${kacis(h.hata)}</span><button class="buton ikincil kucuk" id="h-esitle" type="button">Tekrar dene</button>`
+                : h.sonSenkron ? `Hesabına kaydedildi · ${zamanMetni(h.sonSenkron)}` : "Henüz kaydedilmedi"}
+            </div>
+            <p class="hesap-aciklama">İlerlemen, test skorların, kalem çizimlerin, hata defterin, tekrar kartların ve sınav takvimin otomatik olarak hesabına kaydedilir. Başka bir cihazda aynı hesapla girersen kaldığın yerden devam edersin.</p>
           </div>
-          <p class="kucuk-metin soluk hesap-not">Çıkış yapınca ilerlemen hesabında kalır, bu tarayıcıdaki kopyası silinir.</p>
-          <p class="form-hata" role="alert">${kacis(hata || h.hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p></div>`;
+          <div class="hesap-bolum">
+            <button class="buton tehlike kucuk" id="h-cikis" type="button" ${bekliyor ? "disabled" : ""}>Çıkış yap</button>
+            <p class="hesap-aciklama">Çıkış yapınca ilerlemen hesabında kalır, bu tarayıcıdaki kopyası silinir.</p>
+          </div></div>`;
       } else {
         const sekme = (m, ad) => `<button type="button" class="filtre" role="tab" data-mod="${m}" aria-selected="${mod === m}">${ad}</button>`;
         const baslik = { giris: "Giriş yap", kayit: "Hesap oluştur", unuttum: "Şifremi unuttum" }[mod];
@@ -1545,7 +1550,7 @@
     function tikla(e) {
       const m = e.target.closest("[data-mod]");
       if (m) { mod = m.dataset.mod; hata = ""; bilgi = ""; ciz(); return; }
-      if (e.target.closest("#h-esitle")) isle(() => Hesap.simdiEsitle()).then((r) => { if (r && r.ok) { bilgi = "Eşitlendi."; ciz(); } });
+      if (e.target.closest("#h-esitle")) isle(() => Hesap.simdiEsitle()).then((r) => { if (r && r.ok) { bilgi = ""; ciz(); } });
       if (e.target.closest("#h-cikis")) isle(() => Hesap.cikis()).then((r) => { if (r && r.ok) { mod = "giris"; bilgi = "Çıkış yaptın."; ciz(); } });
     }
     async function gonder(e) {
