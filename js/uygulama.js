@@ -26,6 +26,12 @@
     .replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9²³α-ω]+/g, " ").trim();
   const slugla = (s) => norm(s).replace(/\s+/g, "-");
   const yuzde = (x) => `%${Math.round(x * 100)}`;
+  const kayitYeri = () => {
+    const h = Hesap.durum();
+    if (h.kullanici) return "Kayıtlar hesabına da kaydediliyor; başka cihazlarda giriş yapınca görürsün.";
+    if (h.kurulu) return `Kayıtlar şu an yalnızca bu tarayıcıda. <a href="#/hesap">Giriş yaparsan</a> hesabına kaydedilir.`;
+    return "Kayıtlar yalnızca bu tarayıcıda tutulur.";
+  };
   const app = $("#app");
 
   const BOLUMLER = [
@@ -863,7 +869,7 @@
       app.innerHTML = `
         <section class="kap sayfa-ust">
           <h1>İlerleme</h1>
-          <p class="alt">Notlarda “Bu bölümü çalıştım” düğmesine bastığın bölümler ve çözdüğün testlerin skorları burada toplanır. Kayıtlar yalnızca bu tarayıcıda tutulur.</p>
+          <p class="alt">Notlarda “Bu bölümü çalıştım” düğmesine bastığın bölümler ve çözdüğün testlerin skorları burada toplanır. ${kayitYeri()}</p>
         </section>
         <section class="kap">
           <div class="istatistik-izgara">
@@ -1388,6 +1394,116 @@
     };
   }
 
+  // ---- Hesap ----------------------------------------------------------------
+  function hesapSayfasi() {
+    document.title = `Hesap — ${AYARLAR.siteAdi}`;
+    let mod = "giris", bilgi = "", hata = "", bekliyor = false;
+    const zamanMetni = (t) => {
+      if (!t) return "henüz eşitlenmedi";
+      const fark = Date.now() - t;
+      if (fark < 60000) return "az önce";
+      if (fark < 3600000) return `${Math.round(fark / 60000)} dakika önce`;
+      return new Date(t).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    };
+    const alan = (id, ad, tur, oto, ek = "") =>
+      `<label class="alan"><span>${ad}</span><input class="secim" id="${id}" type="${tur}" autocomplete="${oto}" required ${ek}></label>`;
+
+    const ciz = () => {
+      const h = Hesap.durum();
+      let govde;
+      if (!h.kurulu) {
+        govde = `<div class="panel"><h2>Hesap sistemi henüz açık değil</h2>
+          <p class="alt">İlerlemen şu an yalnızca bu tarayıcıda saklanıyor. Site yöneticisi hesap sistemini kurduğunda buradan giriş yapabileceksin.</p></div>`;
+      } else if (!h.hazir) {
+        govde = `<div class="panel"><p class="alt">Yükleniyor…</p></div>`;
+      } else if (h.sifreYenile && h.kullanici) {
+        govde = `<form class="panel hesap-formu" id="hesap-formu" data-islem="yeni">
+          <h2>Yeni şifreni belirle</h2>
+          ${alan("h-sifre", "Yeni şifre <small>(en az 6 karakter)</small>", "password", "new-password", 'minlength="6"')}
+          ${alan("h-sifre2", "Yeni şifre (tekrar)", "password", "new-password", 'minlength="6"')}
+          <button class="buton" type="submit" ${bekliyor ? "disabled" : ""}>Şifreyi kaydet</button>
+          <p class="form-hata" role="alert">${kacis(hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p></form>`;
+      } else if (h.kullanici) {
+        govde = `<div class="panel">
+          <h2>Hesabım</h2>
+          <p class="hesap-eposta">${kacis(h.kullanici.email)}</p>
+          <p class="alt">İlerlemen, test skorların, sınav takvimin ve vize geçmişin bu hesaba kaydediliyor. Başka bir cihazda aynı hesapla giriş yaparsan kaldığın yerden devam edersin.</p>
+          <p class="hesap-senkron">${h.esitleniyor ? "Eşitleniyor…" : `Son eşitleme: ${zamanMetni(h.sonSenkron)}`}</p>
+          <div class="buton-satir">
+            <button class="buton ikincil kucuk" id="h-esitle" type="button" ${h.esitleniyor ? "disabled" : ""}>Şimdi eşitle</button>
+            <button class="buton tehlike kucuk" id="h-cikis" type="button" ${bekliyor ? "disabled" : ""}>Çıkış yap</button>
+          </div>
+          <p class="kucuk-metin soluk hesap-not">Çıkış yapınca ilerlemen hesabında kalır, bu tarayıcıdaki kopyası silinir.</p>
+          <p class="form-hata" role="alert">${kacis(hata || h.hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p></div>`;
+      } else {
+        const sekme = (m, ad) => `<button type="button" class="filtre" role="tab" data-mod="${m}" aria-selected="${mod === m}">${ad}</button>`;
+        const baslik = { giris: "Giriş yap", kayit: "Hesap oluştur", unuttum: "Şifremi unuttum" }[mod];
+        govde = `<form class="panel hesap-formu" id="hesap-formu" data-islem="${mod}">
+          ${mod === "unuttum" ? "" : `<div class="secim-satir hesap-sekmeler" role="tablist">${sekme("giris", "Giriş yap")}${sekme("kayit", "Hesap oluştur")}</div>`}
+          <h2>${baslik}</h2>
+          ${mod === "unuttum" ? `<p class="alt kucuk-metin">E-posta adresini yaz; şifreni yenilemen için bir bağlantı gönderelim.</p>` : ""}
+          ${alan("h-eposta", "E-posta", "email", "email")}
+          ${mod === "unuttum" ? "" : alan("h-sifre", mod === "kayit" ? "Şifre <small>(en az 6 karakter)</small>" : "Şifre", "password", mod === "kayit" ? "new-password" : "current-password", 'minlength="6"')}
+          <button class="buton" type="submit" ${bekliyor ? "disabled" : ""}>${bekliyor ? "Bekle…" : { giris: "Giriş yap", kayit: "Hesap oluştur", unuttum: "Bağlantı gönder" }[mod]}</button>
+          <p class="form-hata" role="alert">${kacis(hata || h.hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p>
+          <div class="kucuk-baglar">${mod === "giris" ? `<button type="button" class="bag-buton" data-mod="unuttum">Şifremi unuttum</button>` : mod === "unuttum" ? `<button type="button" class="bag-buton" data-mod="giris">← Girişe dön</button>` : ""}</div>
+        </form>`;
+      }
+      const eposta = $("#h-eposta") && $("#h-eposta").value;
+      app.innerHTML = `
+        <section class="kap sayfa-ust">
+          <h1>Hesap</h1>
+          <p class="alt">Hesap açmak isteğe bağlı: giriş yapmadan da her şeyi kullanabilirsin. Hesap, ilerlemeni kaybetmemen ve başka cihazlarda devam etmen için.</p>
+        </section>
+        <section class="kap hesap-izgara">${govde}</section>`;
+      if (eposta && $("#h-eposta")) $("#h-eposta").value = eposta;
+    };
+
+    const isle = async (fn) => {
+      bekliyor = true; hata = ""; bilgi = ""; ciz();
+      const r = await fn();
+      bekliyor = false;
+      if (r && r.mesaj && !r.ok) hata = r.mesaj;
+      ciz();
+      return r;
+    };
+    app.addEventListener("click", tikla);
+    app.addEventListener("submit", gonder);
+    function tikla(e) {
+      const m = e.target.closest("[data-mod]");
+      if (m) { mod = m.dataset.mod; hata = ""; bilgi = ""; ciz(); return; }
+      if (e.target.closest("#h-esitle")) isle(() => Hesap.simdiEsitle()).then((r) => { if (r && r.ok) { bilgi = "Eşitlendi."; ciz(); } });
+      if (e.target.closest("#h-cikis")) isle(() => Hesap.cikis()).then((r) => { if (r && r.ok) { mod = "giris"; bilgi = "Çıkış yaptın."; ciz(); } });
+    }
+    async function gonder(e) {
+      const f = e.target.closest("#hesap-formu");
+      if (!f) return;
+      e.preventDefault();
+      const islem = f.dataset.islem;
+      const eposta = ($("#h-eposta") || {}).value, sifre = ($("#h-sifre") || {}).value;
+      if (islem === "yeni") {
+        if (sifre !== $("#h-sifre2").value) { hata = "İki şifre aynı değil."; ciz(); return; }
+        const r = await isle(() => Hesap.yeniSifre(sifre));
+        if (r.ok) { bilgi = "Şifren değiştirildi."; ciz(); }
+      } else if (islem === "giris") {
+        await isle(() => Hesap.giris(eposta.trim(), sifre));
+      } else if (islem === "kayit") {
+        const r = await isle(() => Hesap.kayit(eposta.trim(), sifre));
+        if (r.ok && r.onayGerekli) { mod = "giris"; bilgi = `${eposta.trim()} adresine bir onay bağlantısı gönderdik. Bağlantıya tıkladıktan sonra giriş yapabilirsin.`; ciz(); }
+      } else if (islem === "unuttum") {
+        const r = await isle(() => Hesap.sifreSifirla(eposta.trim()));
+        if (r.ok) { bilgi = "Bu adrese kayıtlı bir hesap varsa şifre yenileme bağlantısı gönderildi. Gelen kutunu (ve gereksiz klasörünü) kontrol et."; ciz(); }
+      }
+    }
+    const birak = Hesap.dinle(() => { if (!bekliyor) ciz(); });
+    ciz();
+    return {
+      anahtar: "hesap",
+      guncelle: () => true,
+      yokEt: () => { birak(); app.removeEventListener("click", tikla); app.removeEventListener("submit", gonder); },
+    };
+  }
+
   function bulunamadi() {
     document.title = `Sayfa bulunamadı — ${AYARLAR.siteAdi}`;
     app.innerHTML = `<section class="kap"><div class="bos-kutu"><div class="bos-simge" aria-hidden="true">?</div><h2>Bu sayfa bulunamadı</h2><p>Adres yanlış olabilir.</p><a class="buton" href="#/">Ana sayfaya dön</a></div></section>`;
@@ -1407,6 +1523,7 @@
     ["vize", /^\/vize(?:\/([^/]+)\/([^/]+)(?:\/([^/]+))?)?\/?$/, vizeOlusturucu],
     ["ilerleme", /^\/ilerleme\/?$/, ilerleme],
     ["takvim", /^\/takvim\/?$/, takvim],
+    ["hesap", /^\/hesap\/?$/, hesapSayfasi],
   ];
   let aktif = null;
   function yonlendir() {
@@ -1434,6 +1551,21 @@
     });
   }
   window.addEventListener("hashchange", yonlendir);
+  // Hesaptan yeni ilerleme gelince kayıtları gösteren sayfaları yenile (defterlere dokunma).
+  window.addEventListener("mbdn:senkron", () => {
+    if (aktif && ["ana", "ilerleme", "takvim"].includes(aktif.ad)) { if (aktif.yokEt) aktif.yokEt(); aktif = null; const y = window.scrollY; yonlendir(); window.scrollTo(0, y); }
+  });
+  // Üst menüdeki hesap düğmesi
+  const hesapDugmesi = (h) => {
+    const b = $("#hesap-dugme");
+    b.hidden = !h.kurulu;
+    b.textContent = h.kullanici ? "Hesabım" : "Giriş";
+    b.title = h.kullanici ? h.kullanici.email : "Giriş yap ya da hesap oluştur";
+    b.classList.toggle("girildi", !!h.kullanici);
+    $("#kayit-notu").textContent = h.kullanici ? "İlerlemen hesabına kaydediliyor." : "İlerlemen ve sınav takvimin yalnızca bu tarayıcıda saklanır.";
+  };
+  hesapDugmesi(Hesap.durum());
+  Hesap.dinle(hesapDugmesi);
   $("#yil").textContent = new Date().getFullYear();
   if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $(".arama-buton kbd").textContent = "Ctrl K";
   yonlendir();

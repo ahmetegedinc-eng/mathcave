@@ -14,6 +14,7 @@ js/veriler.js           Ders listesi (sınıf, dönem, kod) ve araçlar
 js/dizin.js             OTOMATİK üretilir — bölüm/konu dizini (elle düzenleme)
 js/sozluk.js            Türkçe–İngilizce terim sözlüğü
 js/depo.js              İlerleme ve takvim kayıtları (tarayıcıda, localStorage)
+js/hesap.js             Hesap sistemi: giriş/kayıt ve ilerlemenin hesapla eşitlenmesi (Supabase)
 js/ifade.js             Grafik çizicinin ifade çözümleyicisi
 js/grafik.js            Grafik çizici
 js/uygulama.js          Sayfalar ve yönlendirme (#/ders/mat2041/testler gibi)
@@ -23,6 +24,7 @@ kaynak/<ders>/          Defterlerin kaynağı, sayfa sayfa (aşağıya bak)
 araclar/defter-hazirla.py  Kaynaktan defterleri ve js/dizin.js'i üreten araç
 araclar/yonet.py        Yerel sunucu + yönetim paneli (http://localhost:8000/yonetim)
 araclar/yonetim.html    Yönetim panelinin sayfası
+araclar/supabase-kurulum.sql  Hesap sistemi için veritabanı tablosu ve güvenlik kuralları
 CLAUDE.md               Claude'un defterleri nasıl güncelleyeceğine dair notlar
 ```
 
@@ -125,6 +127,35 @@ Site yayınlandıktan sonra:
 
 Değerler boş olduğu sürece ders sayfalarında yorumlar yerine bilgi kutusu görünür.
 
+## Hesap sistemi (Supabase)
+
+Giriş yapan herkesin ilerlemesi (çalışılan bölümler, test skorları, sınav takvimi, vize
+geçmişi, çıkan sorular) kendi hesabına kaydedilir; başka bir cihazda giriş yapınca kaldığı yerden
+devam eder. Giriş isteğe bağlıdır: hesapsız kullanım eskisi gibi tarayıcıda çalışır. İlk girişte o
+tarayıcıdaki mevcut ilerleme hesaba eklenir. Ayar boşken sağ üstteki **Giriş** düğmesi görünmez.
+
+Kurulum (bir kez, ücretsiz):
+
+1. <https://supabase.com> üzerinde hesap aç ve yeni bir proje oluştur (bölge: Avrupa).
+2. Projede **SQL Editor → New query**: `araclar/supabase-kurulum.sql` dosyasının tamamını
+   yapıştır ve **Run**. Bu, `ilerleme` tablosunu ve "herkes yalnızca kendi kaydını görür"
+   kuralını (RLS) kurar.
+3. **Authentication → URL Configuration**:
+   - *Site URL*: sitenin yayındaki adresi (henüz yoksa `http://localhost:8000`).
+   - *Redirect URLs*: `http://localhost:8000/**` ve yayındaki adres + `/**`.
+   Onay ve şifre sıfırlama e-postalarındaki bağlantılar bu adreslere döner.
+4. **Authentication → Sign In / Providers → Email**: e-posta onayı açık kalabilir (önerilir).
+   Ücretsiz planda Supabase'in kendi e-posta servisi saatte birkaç e-postayla sınırlıdır;
+   kalabalık bir sınıf için **Authentication → Emails → SMTP** altında kendi e-posta
+   servisini bağla ya da onayı kapat.
+5. **Project Settings → API** (ya da **Connect**): *Project URL* ve **anon / publishable**
+   anahtarını `js/ayarlar.js` içindeki `hesap` alanına yaz.
+   **`service_role` / secret anahtarını asla siteye koyma** — o anahtar bütün kuralları aşar.
+   anon anahtarının sitede görünmesi normaldir; güvenliği 2. adımdaki kurallar sağlar.
+
+Arkadaşlarının kullanabilmesi için sitenin yayında olması gerekir (bkz. **Yayınlamak**).
+Ücretsiz Supabase projeleri bir hafta hiç kullanılmazsa duraklatılır; panelden tek tıkla açılır.
+
 ## Yayınlamak
 
 Klasörün tamamını (gerekirse `kaynak/`, `araclar/`, `CLAUDE.md` ve `DESIGN-IS-*` denetim notları hariç) statik barındırmaya yükle.
@@ -132,6 +163,7 @@ Ek bir ayar gerekmez; adresler `#/…` biçiminde olduğu için her sunucuda ça
 
 ## Notlar
 
-- İlerleme, takvim ve grafikler yalnızca o tarayıcıda saklanır. **İlerleme** sayfasından
-  yedek indirilebilir ve başka bir cihaza yüklenebilir.
+- Giriş yapılmadıysa ilerleme, takvim ve grafikler yalnızca o tarayıcıda saklanır. **İlerleme**
+  sayfasından yedek indirilebilir ve başka bir cihaza yüklenebilir. Giriş yapılınca hesaba da
+  kaydedilir (grafik çizicinin ifadeleri dahil).
 - Grafik çizicide `1/2x` ifadesi `1/(2x)` olarak okunur; `x/2` için `x/2` ya da `(1/2)x` yaz.

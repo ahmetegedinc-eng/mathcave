@@ -1,0 +1,285 @@
+/*
+ * Hesap sistemi (Supabase) ve ilerleme eşitleme.
+ *
+ * js/ayarlar.js → AYARLAR.hesap.supabaseUrl / anonKey boşsa hiçbir şey yüklenmez ve site
+ * eskisi gibi yalnızca bu tarayıcıda kayıt tutar. Doluysa:
+ *   - e-posta + şifre ile kayıt / giriş / şifre sıfırlama,
+ *   - aşağıdaki localStorage kayıtları kullanıcının "ilerleme" satırına kopyalanır,
+ *   - her kaydın son değişme zamanı tutulur; iki cihaz arasında en son değişen kazanır,
+ *   - ilk girişte bu tarayıcıdaki hesapsız ilerleme hesaptakiyle birleştirilir (hiçbir şey kaybolmaz),
+ *   - çıkışta önce kaydedilir, sonra bu tarayıcıdaki kayıtlar silinir (ortak bilgisayarlar için).
+ * Veritabanı: araclar/supabase-kurulum.sql. Kurulum: README → "Hesap sistemi".
+ *
+ *   mbdn.senkron : { uid, zaman: {anahtar: ms}, anlik: {anahtar: ham metin}, son: ms }
+ *   mbdn.oturum  : Supabase oturumu (eşitlenmez)
+ */
+const Hesap = (() => {
+  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik"];
+
+  // ---- birleştirme (ilk girişte: tarayıcıdaki hesapsız ilerleme + hesaptaki) ----
+  const nesne = (x) => x && typeof x === "object" && !Array.isArray(x);
+  function kayitBirlestir(a, b) {
+    const r = { ...b, ...a };
+    if (a.g || b.g) r.g = Math.min(a.g || Infinity, b.g || Infinity);
+    if (a.c || b.c) r.c = Math.max(a.c || 0, b.c || 0);
+    const test = (a.s || 0) >= (b.s || 0) ? a : b; // test skoru: daha yeni çözülen
+    ["d", "n", "a", "s"].forEach((f) => { if (f in test) r[f] = test[f]; else delete r[f]; });
+    return r;
+  }
+  function birlestir(anahtar, yerel, uzak) {
+    if (yerel == null) return uzak;
+    if (uzak == null) return yerel;
+    switch (anahtar) {
+      case "mbdn.ilerleme":
+      case "mbdn.gorulen": {
+        if (!nesne(yerel) || !nesne(uzak)) return yerel;
+        const r = {};
+        for (const ders of new Set([...Object.keys(uzak), ...Object.keys(yerel)])) {
+          const a = yerel[ders] || {}, b = uzak[ders] || {};
+          r[ders] = {};
+          for (const id of new Set([...Object.keys(b), ...Object.keys(a)])) {
+            if (!(id in a)) r[ders][id] = b[id];
+            else if (!(id in b)) r[ders][id] = a[id];
+            else r[ders][id] = anahtar === "mbdn.gorulen" ? Math.max(a[id], b[id]) : kayitBirlestir(a[id], b[id]);
+          }
+        }
+        return r;
+      }
+      case "mbdn.takvim": {
+        if (!Array.isArray(yerel) || !Array.isArray(uzak)) return yerel;
+        const kimlik = (s) => s.id || JSON.stringify(s), gorulen = new Set(), r = [];
+        for (const s of [...yerel, ...uzak]) if (!gorulen.has(kimlik(s))) { gorulen.add(kimlik(s)); r.push(s); }
+        return r;
+      }
+      case "mbdn.son":
+        return (yerel.t || 0) >= (uzak.t || 0) ? yerel : uzak;
+      case "mbdn.sinav":
+        return nesne(yerel) && nesne(uzak) ? { ...uzak, ...yerel } : yerel;
+      default:
+        return yerel; // ayarlar (vize, grafik): bu tarayıcıda en son kullanılan
+    }
+  }
+  if (typeof window === "undefined") return { birlestir }; // node testleri için
+
+  // ---- durum ----
+  const ayar = (typeof AYARLAR !== "undefined" && AYARLAR.hesap) || {};
+  const kurulu = !!(ayar.supabaseUrl && ayar.anonKey);
+  const durum = { kurulu, hazir: !kurulu, kullanici: null, sonSenkron: null, hata: "", sifreYenile: false, esitleniyor: false };
+  const dinleyiciler = new Set();
+  const bildir = () => dinleyiciler.forEach((f) => { try { f(durum); } catch (e) {} });
+
+  const ls = {
+    al: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    koy: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} },
+  };
+  const metaOku = () => { try { return JSON.parse(ls.al("mbdn.senkron")) || {}; } catch (e) { return {}; } };
+  let meta = metaOku();
+  meta.zaman = meta.zaman || {}; meta.anlik = meta.anlik || {};
+  const metaYaz = () => ls.koy("mbdn.senkron", JSON.stringify(meta));
+  durum.sonSenkron = meta.son || null;
+
+  // Yerel değişiklikleri yakala (defterler iframe içinden de yazdığı için yoklama + storage olayı).
+  // İlk görülen değer zaman damgası almaz: eski bir cihaz açılır açılmaz "en yeni" sayılmasın.
+  function tara() {
+    let degisti = false;
+    for (const k of ANAHTARLAR) {
+      const ham = ls.al(k);
+      if (!(k in meta.anlik)) { meta.anlik[k] = ham; continue; }
+      if (ham !== meta.anlik[k]) { meta.anlik[k] = ham; meta.zaman[k] = Date.now(); degisti = true; }
+    }
+    metaYaz();
+    if (degisti && durum.kullanici) gonderZamanla();
+  }
+
+  // ---- Supabase ----
+  let istemci = null;
+  const SDK = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+  const sdkYukle = () => new Promise((tamam, hata) => {
+    if (window.supabase && window.supabase.createClient) return tamam();
+    const s = document.createElement("script");
+    s.src = SDK; s.async = true; s.onload = tamam; s.onerror = () => hata(new Error("sdk"));
+    document.head.appendChild(s);
+  });
+
+  const MESAJLAR = [
+    [/invalid login credentials/i, "E-posta ya da şifre yanlış."],
+    [/already registered|already been registered/i, "Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene."],
+    [/email not confirmed/i, "E-postanı henüz onaylamadın. Gelen kutundaki onay bağlantısına tıkla."],
+    [/password should be at least|weak password/i, "Şifre en az 6 karakter olmalı."],
+    [/same.*password|different from the old/i, "Yeni şifre eskisinden farklı olmalı."],
+    [/rate limit|too many|security purposes/i, "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene."],
+    [/invalid.*email|unable to validate email/i, "Geçerli bir e-posta adresi yaz."],
+    [/failed to fetch|network|sdk/i, "Sunucuya ulaşılamadı. İnternet bağlantını kontrol et."],
+  ];
+  const turkce = (e) => {
+    const m = (e && (e.message || e.error_description || String(e))) || "";
+    const bul = MESAJLAR.find(([re]) => re.test(m));
+    return bul ? bul[1] : "Bir sorun oluştu" + (m ? `: ${m}` : ".");
+  };
+  const yonlendirmeAdresi = () => location.origin + location.pathname;
+
+  async function satirCek() {
+    const { data, error } = await istemci.from("ilerleme").select("veri, zaman").eq("user_id", durum.kullanici.id).maybeSingle();
+    if (error) throw error;
+    return data || { veri: {}, zaman: {} };
+  }
+  async function gonder() {
+    if (!durum.kullanici) return false;
+    tara();
+    const veri = {};
+    for (const k of ANAHTARLAR) {
+      const ham = ls.al(k);
+      if (ham != null) { try { veri[k] = JSON.parse(ham); } catch (e) {} }
+    }
+    const { error } = await istemci.from("ilerleme").upsert({ user_id: durum.kullanici.id, veri, zaman: meta.zaman, guncellendi: new Date().toISOString() });
+    if (error) { durum.hata = turkce(error); bildir(); return false; }
+    meta.son = durum.sonSenkron = Date.now(); metaYaz();
+    durum.hata = ""; bildir();
+    return true;
+  }
+  let gonderId = null;
+  const gonderZamanla = () => { clearTimeout(gonderId); gonderId = setTimeout(() => gonder().catch(() => {}), 2500); };
+
+  // Hesaptaki kayıtları al: her anahtarda hangisi daha yeni değiştiyse o kalır.
+  async function cek() {
+    if (!durum.kullanici) return;
+    tara();
+    const satir = await satirCek();
+    const uz = satir.zaman || {};
+    let uzaktanGeldi = false, yereldeYeni = false;
+    for (const k of ANAHTARLAR) {
+      const u = uz[k] || 0, y = meta.zaman[k] || 0;
+      if (u > y) {
+        const ham = k in (satir.veri || {}) ? JSON.stringify(satir.veri[k]) : null;
+        ls.koy(k, ham); meta.anlik[k] = ham; meta.zaman[k] = u; uzaktanGeldi = true;
+      } else if (y > u) yereldeYeni = true;
+    }
+    metaYaz();
+    if (uzaktanGeldi) window.dispatchEvent(new Event("mbdn:senkron"));
+    if (yereldeYeni) await gonder(); else { meta.son = durum.sonSenkron = Date.now(); metaYaz(); }
+  }
+
+  // Bu tarayıcıda ilk kez bu hesapla giriş.
+  async function ilkGiris() {
+    const satir = await satirCek();
+    const hesapsiz = !meta.uid; // tarayıcıdaki ilerleme kimseye ait değil → birleştir
+    const simdi = Date.now();
+    for (const k of ANAHTARLAR) {
+      const uzak = (satir.veri || {})[k];
+      let yerel = null;
+      try { yerel = JSON.parse(ls.al(k)); } catch (e) {}
+      const sonuc = hesapsiz ? birlestir(k, yerel, uzak) : uzak;
+      const ham = sonuc == null ? null : JSON.stringify(sonuc);
+      ls.koy(k, ham);
+      meta.anlik[k] = ham;
+      meta.zaman[k] = hesapsiz ? simdi : (satir.zaman || {})[k] || 0;
+    }
+    meta.uid = durum.kullanici.id;
+    metaYaz();
+    window.dispatchEvent(new Event("mbdn:senkron"));
+    if (hesapsiz) await gonder(); else { meta.son = durum.sonSenkron = Date.now(); metaYaz(); }
+  }
+
+  async function oturumAcildi(kullanici) {
+    if (durum.kullanici && durum.kullanici.id === kullanici.id) return;
+    durum.kullanici = { id: kullanici.id, email: kullanici.email };
+    durum.esitleniyor = true; bildir();
+    try {
+      if (meta.uid !== kullanici.id) await ilkGiris(); else await cek();
+      durum.hata = "";
+    } catch (e) { durum.hata = turkce(e); }
+    durum.esitleniyor = false; bildir();
+  }
+
+  async function baslat() {
+    try {
+      await sdkYukle();
+      istemci = window.supabase.createClient(ayar.supabaseUrl, ayar.anonKey, {
+        auth: { flowType: "pkce", detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: "mbdn.oturum" },
+      });
+      istemci.auth.onAuthStateChange((olay, oturum) => {
+        if (olay === "PASSWORD_RECOVERY") { durum.sifreYenile = true; bildir(); location.hash = "#/hesap"; }
+        if (oturum && oturum.user) setTimeout(() => oturumAcildi(oturum.user), 0);
+        else if (olay === "SIGNED_OUT") { durum.kullanici = null; bildir(); }
+      });
+      const { data } = await istemci.auth.getSession();
+      if (data.session) await oturumAcildi(data.session.user);
+    } catch (e) {
+      durum.hata = turkce(e);
+    }
+    // e-posta onayı / şifre sıfırlama bağlantısından gelen ?code=… adresten temizlensin
+    const p = new URLSearchParams(location.search);
+    if (p.has("code") || p.has("error_description")) {
+      if (p.get("error_description")) durum.hata = "Bağlantı geçersiz ya da süresi dolmuş. Tekrar dene.";
+      history.replaceState(null, "", location.pathname + location.hash);
+    }
+    durum.hazir = true; bildir();
+  }
+
+  // ---- dışa açılan işlemler ----
+  const sonucu = async (fn) => {
+    if (!istemci) return { ok: false, mesaj: durum.hata || "Hesap sistemi yüklenemedi." };
+    try {
+      const { data, error } = await fn();
+      if (error) return { ok: false, mesaj: turkce(error) };
+      return { ok: true, data };
+    } catch (e) { return { ok: false, mesaj: turkce(e) }; }
+  };
+
+  const giris = (email, sifre) => sonucu(() => istemci.auth.signInWithPassword({ email, password: sifre }));
+  async function kayit(email, sifre) {
+    const r = await sonucu(() => istemci.auth.signUp({ email, password: sifre, options: { emailRedirectTo: yonlendirmeAdresi() } }));
+    if (!r.ok) return r;
+    // E-posta onayı açıksa oturum hemen açılmaz; onay bağlantısı bekler.
+    // Aynı e-posta zaten kayıtlıysa Supabase hata vermez ama boş "identities" döner.
+    const u = r.data && r.data.user;
+    if (u && Array.isArray(u.identities) && u.identities.length === 0) return { ok: false, mesaj: "Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene." };
+    return { ok: true, onayGerekli: !(r.data && r.data.session) };
+  }
+  const sifreSifirla = (email) => sonucu(() => istemci.auth.resetPasswordForEmail(email, { redirectTo: yonlendirmeAdresi() }));
+  async function yeniSifre(sifre) {
+    const r = await sonucu(() => istemci.auth.updateUser({ password: sifre }));
+    if (r.ok) { durum.sifreYenile = false; bildir(); }
+    return r;
+  }
+  async function cikis() {
+    if (!istemci || !durum.kullanici) return { ok: true };
+    let kaydedildi = false;
+    try { kaydedildi = await gonder(); } catch (e) {}
+    if (!kaydedildi) return { ok: false, mesaj: "Son değişikliklerin hesabına kaydedilemedi. İnternet bağlantını kontrol edip tekrar dene." };
+    await istemci.auth.signOut().catch(() => {});
+    // Bu tarayıcıdaki kayıtları sil: ilerleme hesapta duruyor, sonraki kişi görmesin.
+    ANAHTARLAR.forEach((k) => ls.koy(k, null));
+    meta = { zaman: {}, anlik: {} }; ls.koy("mbdn.senkron", null);
+    durum.kullanici = null; durum.sonSenkron = null; durum.sifreYenile = false; bildir();
+    window.dispatchEvent(new Event("mbdn:senkron"));
+    return { ok: true };
+  }
+  async function simdiEsitle() {
+    if (!durum.kullanici) return { ok: false };
+    durum.esitleniyor = true; bildir();
+    try { await cek(); durum.esitleniyor = false; bildir(); return { ok: !durum.hata, mesaj: durum.hata }; }
+    catch (e) { durum.esitleniyor = false; durum.hata = turkce(e); bildir(); return { ok: false, mesaj: durum.hata }; }
+  }
+
+  // ---- başlangıç ----
+  if (kurulu) {
+    tara();
+    baslat();
+    setInterval(tara, 4000);
+    window.addEventListener("storage", (e) => { if (ANAHTARLAR.includes(e.key)) tara(); });
+    let sonCekme = Date.now();
+    document.addEventListener("visibilitychange", () => {
+      if (!durum.kullanici) return;
+      if (document.visibilityState === "hidden") { tara(); clearTimeout(gonderId); gonder().catch(() => {}); }
+      else if (Date.now() - sonCekme > 30000) { sonCekme = Date.now(); cek().catch(() => {}); }
+    });
+  }
+
+  return {
+    durum: () => durum,
+    dinle: (f) => { dinleyiciler.add(f); return () => dinleyiciler.delete(f); },
+    giris, kayit, cikis, sifreSifirla, yeniSifre, simdiEsitle, birlestir,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Hesap;

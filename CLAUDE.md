@@ -80,4 +80,8 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 - Yeni bir ders eklemek: README.md → "Yeni ders eklemek".
 - Kullanıcı yerel yönetim panelini `python3 araclar/yonet.py` ile açar (http://localhost:8000/yonetim);
   panel yalnızca ders.json'daki `bolum`, `sinav`, `gizli` alanlarını değiştirir.
+- Hesap sistemi: `js/hesap.js` (Supabase, README → "Hesap sistemi"). Eşitlenen anahtarlar
+  `Hesap` içindeki `ANAHTARLAR` listesindedir; yeni bir `mbdn.*` kaydı eklenirse oraya ve
+  `birlestir()`'e de eklenmeli. `js/ayarlar.js`'e yalnızca anon/publishable anahtar yazılır,
+  service_role anahtarı asla. Tablo değişirse `araclar/supabase-kurulum.sql` güncellenir.
 - Proje git ile takip edilir. Anlamlı her güncellemeden sonra kullanıcıya commit önermek iyi olur.

@@ -15,4 +15,14 @@ const AYARLAR = {
     kategori: "",    // ör. "Yorumlar"
     kategoriId: "",
   },
+
+  // Hesap sistemi (Supabase — ücretsiz). Kurulum: README.md → "Hesap sistemi".
+  // Boş kaldığı sürece "Giriş" düğmesi görünmez ve ilerleme yalnızca tarayıcıda saklanır.
+  // anonKey gizli bir anahtar DEĞİLDİR (Supabase'in "anon public" / "publishable" anahtarı);
+  // veriyi koruyan şey araclar/supabase-kurulum.sql'deki güvenlik kurallarıdır.
+  // "service_role" / "secret" anahtarını ASLA buraya yazma.
+  hesap: {
+    supabaseUrl: "", // ör. "https://abcdefgh.supabase.co"
+    anonKey: "",
+  },
 };
