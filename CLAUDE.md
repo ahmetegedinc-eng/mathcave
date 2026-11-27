@@ -34,7 +34,7 @@ Eski örnek vize sayfaları (`bolum: "vizeler"`) "Hazır vizeler" olarak oluştu
   <div class="mbdn-cozum"> …çözüm ve puanlama… </div>
   ```
   Biçim için aynı dersten birkaç `sorular/*.html` dosyasını oku ve taklit et (Analiz 3/Dif: `.q.vq`,
-  Analitik Geometri: `.vq`, Cebir: `p.part` + önceden işlenmiş KaTeX).
+  Analitik Geometri: `.vq`, Cebir: `p.part` + `.q`; yeni Cebir soruları `<span class="mx">` ile, bkz. `sorular/y-*.html`).
 
 `defterler/` ve `js/dizin.js` **üretilen** dosyalardır; elle düzenlenmez.
 Her değişiklikten sonra şu komut çalıştırılmalı ve uyarı kalmamalı:
@@ -67,11 +67,13 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 
 ## Matematik yazımı
 
-- Analiz 3, Diferansiyel Denklemler 1, Analitik Geometri 1: KaTeX tarayıcıda çalışır.
+- Analiz 3, Diferansiyel Denklemler 1: KaTeX tarayıcıda çalışır.
   Satır içi: `<span class="mx">x^2</span>`, blok: `<div class="mathblock">…</div>` (mevcut sayfalara bak).
-- Cebir 1: matematik **önceden işlenmiş** KaTeX HTML'i olarak durur ve defterde KaTeX betiği yoktur.
-  Yeni Cebir sayfası yazmadan önce bunu kullanıcıyla konuş: ya alt.html'e KaTeX (cdn.jsdelivr.net,
-  sabit sürüm) ve auto-render eklenir ya da matematik önceden işlenir.
+- Analitik Geometri 1: KaTeX auto-render, `$…$` / `$$…$$`; makrolar `\vv`, `\ip`, `\nm`, `\R`.
+- Cebir 1: eski sayfalarda matematik **önceden işlenmiş** KaTeX HTML'i olarak durur (dokunma).
+  Yeni içerik diğer dersler gibi yazılır: `<span class="mx">…</span>` (satır içi), `<span class="mx d">…</span>` (blok);
+  alt.html'deki KaTeX 0.16.47 betiği bunları işler. Makrolar: `\Z`, `\R`, `\Q`.
+  Permütasyon çarpımı sağdan sola.
 
 ## Diğer
 

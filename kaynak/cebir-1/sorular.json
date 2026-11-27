@@ -1,6 +1,10 @@
 {
  "konular": [
   {
+   "id": "n-groups",
+   "ad": "1.1 Gruplar"
+  },
+  {
    "id": "n-perm",
    "ad": "1.2 Permütasyon grupları"
   },
@@ -327,6 +331,131 @@
    "tur": "teorik",
    "konular": [
     "n-simple"
+   ]
+  },
+  {
+   "id": "y-groups-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-groups"
+   ]
+  },
+  {
+   "id": "y-groups-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "n-groups"
+   ]
+  },
+  {
+   "id": "y-perm-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-perm"
+   ]
+  },
+  {
+   "id": "y-sub-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-sub"
+   ]
+  },
+  {
+   "id": "y-sub-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-sub"
+   ]
+  },
+  {
+   "id": "y-cyclic-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-coset-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-coset",
+    "n-normal"
+   ]
+  },
+  {
+   "id": "y-coset-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-coset",
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-normal-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-normal"
+   ]
+  },
+  {
+   "id": "y-quot-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-quot"
+   ]
+  },
+  {
+   "id": "y-simple-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "n-simple",
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-simple-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-simple",
+    "n-normal",
+    "n-quot"
    ]
   }
  ]
