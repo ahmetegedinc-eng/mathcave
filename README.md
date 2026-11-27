@@ -57,7 +57,7 @@ Her ders `kaynak/<ders>/` altında parça parça durur:
 
 ```
 kaynak/analiz-3/
-  ders.json       sayfa listesi: id, bölüm, sınav, gizli
+  ders.json       sayfa listesi: id, bölüm, sınav, gizli, hafta, eklendi
   sayfalar/       her sayfa ayrı dosya (u1.html, t1a.html, …)
   sorular.json    vize oluşturucunun soru havuzu: konu, zorluk, teorik/uygulama etiketleri
   sorular/        havuzdaki her soru çözümüyle ayrı dosya (v1-2.html, …)
@@ -73,6 +73,17 @@ python3 araclar/defter-hazirla.py
 ```
 
 Araç eksik dosya, listede olmayan sayfa ya da geçersiz değer görürse uyarı verir.
+
+### Bu haftanın notları
+
+Menüdeki **Bu hafta** sayfası son 7 günde eklenen konuları ve testlerini ders ders, hafta hafta
+gösterir ("Analitik Geometri 1 · 9. hafta: Konuyu oku, Test Kolay/Orta/Zor"). Yeni bir şey eklendiyse
+menüdeki bağlantıda yeşil bir nokta yanar; o hafta bir şey eklenmediyse en son eklenen hafta gösterilir.
+
+- Yeni sayfa ekleyip aracı çalıştırınca araç `ders.json`'daki kaydına `"eklendi": "<bugün>"` yazar
+  (yalnızca git'te henüz olmayan sayfalara; eski sayfalar etkilenmez). Tarihi elle de değiştirebilirsin.
+- Konu sayfasının kaydına `"hafta": 9` yaz. Testler haftayı konudan alır; testleri sonradan eklersen
+  onlar da eklendikleri hafta "yeni" diye konunun altında görünür.
 
 ## Vize oluşturucu
 

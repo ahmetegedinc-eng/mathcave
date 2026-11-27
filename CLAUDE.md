@@ -11,6 +11,9 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   - `bolum`: `notlar` | `testler` | `vizeler`
   - `sinav`: `genel` | `1v` | `2v` | `final` (`genel` her sınav seçiminde görünür)
   - `gizli: true` → sayfa sitede görünmez, dosyası durur
+  - `hafta`: konunun dönemdeki haftası (ör. `9`); "Bu hafta" sayfasında "9. hafta" diye görünür
+  - `eklendi`: `"YYYY-AA-GG"`; git'te olmayan yeni sayfalara araç bugünün tarihini kendisi yazar.
+    Son 7 günde eklenenler sitedeki **Bu hafta** sayfasında (`#/bu-hafta`) ders ders listelenir.
   - `formul`: formül kâğıdı sekmesinde gösterilecek sayfa id'leri
   - `birim`: test id'sinden konu id'sini bulan [desen, yerine] (ör. `t3a` → `u3`)
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
@@ -52,6 +55,9 @@ python3 araclar/defter-hazirla.py
 2. Yeni sayfaları `sayfalar/` altına yaz, id'leri mevcut düzene uydur (Analiz 3: `u10`, `t10a`…;
    Analitik Geometri: `k11`, `k11-e`…; Cebir: `n-…`, `ps4`…).
 3. `ders.json`'a doğru yere ekle; yeni konular için `"sinav": "2v"` (ya da kullanıcının dediği sınav).
+   Konu sayfasına `"hafta": N` yaz (kullanıcı "9. hafta" dediyse 9; bilinmiyorsa sor). Testler haftayı
+   `birim` ile konudan alır; `birim`i olmayan derslerde (Cebir) testlere de `hafta` yaz.
+   `eklendi`yi elle yazma, araç yazar (commit'ten önce aracı çalıştır).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
 5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve ders sayfasında sınav seçimini dene.
 

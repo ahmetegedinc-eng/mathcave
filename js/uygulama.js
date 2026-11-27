@@ -542,8 +542,20 @@
       const ust = cerceve.getBoundingClientRect().top + window.scrollY;
       cerceve.style.height = Math.max(480, window.innerHeight - Math.min(ust, 260) - 12) + "px";
     };
+    const sinavArayuzu = () => {
+      $$(".sinav-secim .filtre", app).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sinav === sinav)));
+      $$(".sekme", app).forEach((x) => { x.innerHTML = sekmeIcerik(BOLUMLER.find((b) => b.a === x.dataset.bolum)); });
+      ozetCiz();
+    };
+    const sayfaSinavi = (sid) => {
+      for (const b of ["notlar", "testler", "vizeler"]) { const x = d.dizin[b].find((y) => y.id === sid); if (x) return x.s || ""; }
+      return "";
+    };
     const goster = (b, sid) => {
       b = BOLUM_AD[b] ? b : "notlar";
+      // Bağlantı seçili sınavın dışındaki bir sayfaya gidiyorsa (ör. "Bu hafta"dan 2. vize konusu) "Tümü"ne geç.
+      const s = sid ? sayfaSinavi(sid) : "";
+      if (sinav && s && s !== sinav) { sinav = ""; sinavArayuzu(); mevcut = { bolum: null, id: null }; }
       sekmeleriIsaretle(b);
       if (mevcut.bolum === b && mevcut.id === (sid || null)) return;
       const ayni = mevcut.bolum === b;
@@ -558,9 +570,7 @@
       const kayit = Depo.oku("mbdn.sinav", {}) || {};
       if (sinav) kayit[d.kod] = sinav; else delete kayit[d.kod];
       Depo.yaz("mbdn.sinav", kayit);
-      $$(".sinav-secim .filtre", app).forEach((x) => x.setAttribute("aria-pressed", String(x === dugme)));
-      $$(".sekme", app).forEach((x) => { x.innerHTML = sekmeIcerik(BOLUMLER.find((b) => b.a === x.dataset.bolum)); });
-      ozetCiz();
+      sinavArayuzu();
       const b = mevcut.bolum;
       mevcut = { bolum: null, id: null };
       goster(b, null);
@@ -1521,6 +1531,89 @@
     };
   }
 
+  // ---------------- bu haftanın notları ----------------
+  // ders.json'daki "eklendi" tarihi (araç yeni sayfalara kendisi yazar) ve "hafta" numarasına göre.
+  const GUN = 86400000;
+  const tarihOku = (s) => { const [y, a, g] = String(s).split("-").map(Number); return new Date(y, a - 1, g).getTime(); };
+  const kisaTarih = (t) => tarihMetni(new Date(t), { day: "numeric", month: "long" });
+  function haftaninEklenenleri() {
+    const tumu = [];
+    for (const d of HAZIR) for (const b of ["notlar", "testler", "vizeler"]) {
+      for (const x of d.dizin[b]) if (x.e) tumu.push({ d, b, x, t: tarihOku(x.e) });
+    }
+    const bugun = gunBasi(Date.now()).getTime();
+    let bas = bugun - 6 * GUN, son = bugun, guncel = true;
+    let secilen = tumu.filter((o) => o.t >= bas && o.t <= son);
+    if (!secilen.length && tumu.length) {
+      // Bu hafta bir şey eklenmediyse en son eklenen haftayı göster.
+      son = Math.max(...tumu.map((o) => o.t)); bas = son - 6 * GUN; guncel = false;
+      secilen = tumu.filter((o) => o.t >= bas && o.t <= son);
+    }
+    return { secilen, bas, son, guncel };
+  }
+  function buHafta() {
+    document.title = `Bu hafta — ${AYARLAR.siteAdi}`;
+    const { secilen, bas, son, guncel } = haftaninEklenenleri();
+    const kayit = Depo.ilerleme();
+    const yeniMi = new Set(secilen.map((o) => o.d.kod + "/" + o.x.id));
+    const dersler = HAZIR.filter((d) => secilen.some((o) => o.d === d)).map((d) => {
+      const k = kayit[d.kod] || {};
+      const gruplar = new Map();
+      const grup = (anahtar) => {
+        if (!gruplar.has(anahtar)) gruplar.set(anahtar, { not: null, testler: [], vizeler: [], hafta: 0 });
+        return gruplar.get(anahtar);
+      };
+      for (const o of secilen.filter((o) => o.d === d)) {
+        if (o.b === "notlar") grup(o.x.id);
+        else if (o.b === "testler") grup(o.x.u || (o.x.h ? "hafta-" + o.x.h : "diger"));
+        else grup(o.x.h ? "hafta-" + o.x.h : "diger").vizeler.push(o.x);
+      }
+      for (const [anahtar, g] of gruplar) {
+        g.not = d.dizin.notlar.find((x) => x.id === anahtar) || null;
+        // Konunun bütün testleri (yeni olanlar işaretli); konuya bağlanamayan testler yalnızca yeniyse.
+        g.testler = d.dizin.testler.filter((t) => t.u ? t.u === anahtar
+          : yeniMi.has(d.kod + "/" + t.id) && (t.h ? "hafta-" + t.h : "diger") === anahtar);
+        g.hafta = (g.not && g.not.h) || Math.max(0, ...g.testler.map((t) => t.h || 0), ...g.vizeler.map((v) => v.h || 0))
+          || (anahtar.startsWith("hafta-") ? Number(anahtar.slice(6)) : 0);
+      }
+      const sirali = [...gruplar.values()].sort((a, b) => (b.hafta || 0) - (a.hafta || 0));
+      return { d, k, gruplar: sirali };
+    });
+
+    const yeni = (d, x) => yeniMi.has(d.kod + "/" + x.id) ? `<span class="yeni-rozet">yeni</span>` : "";
+    const tamam = (bitti) => bitti ? `<span class="bh-tamam" title="Tamamlandı">✓</span>` : "";
+    const konu = ({ d, k }, g) => {
+      const ad = g.not ? g.not.ad : g.testler.length ? "Testler" : "Örnek vizeler";
+      return `<div class="bh-konu">
+        <div class="bh-konu-bas">${g.hafta ? `<span class="bh-hafta">${g.hafta}. hafta</span>` : ""}<h3>${kacis(ad)}</h3>
+          ${g.not && g.not.s ? `<span class="bh-sinav">${SINAV_AD[g.not.s] || ""}</span>` : ""}</div>
+        <div class="bh-baglar">
+          ${g.not ? `<a class="bh-bag" href="${dersYolu(d, "notlar", g.not.id)}"><span class="bh-tur">Not</span><b>Konuyu oku</b>${yeni(d, g.not)}${tamam(k[g.not.id] && k[g.not.id].c)}</a>` : ""}
+          ${g.testler.map((t) => `<a class="bh-bag" href="${dersYolu(d, "testler", t.id)}"><span class="bh-tur">Test</span><b>${kacis(t.ad)}</b>${t.z ? `<span class="etiket ${ZORLUK_SINIF[t.z] || ""}">${t.z}</span>` : ""}${yeni(d, t)}${tamam(k[t.id] && (k[t.id].n || k[t.id].c))}</a>`).join("")}
+          ${g.vizeler.map((v) => `<a class="bh-bag" href="${dersYolu(d, "vizeler", v.id)}"><span class="bh-tur">Vize</span><b>${kacis(v.ad)}</b>${yeni(d, v)}</a>`).join("")}
+          ${g.not && !g.testler.length ? `<p class="kucuk-metin soluk bh-bekliyor">Bu konunun testleri yakında eklenecek.</p>` : ""}
+        </div>
+      </div>`;
+    };
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <h1>${guncel ? "Bu haftanın notları" : "Son eklenen notlar"}</h1>
+        <p class="alt">${secilen.length
+          ? `${kisaTarih(bas)} – ${kisaTarih(son)} arasında eklenen konular ve testleri. Hepsi dersin notlarında da yerinde duruyor.`
+          : "Yeni not eklendiğinde o haftanın konuları ve testleri burada ders ders görünecek."}</p>
+      </section>
+      <section class="kap">
+        ${dersler.length ? `<div class="bh-liste">${dersler.map((x) => `
+          <article class="panel bh-ders">
+            <div class="bh-ders-ust"><span class="kod-cip">${kacis(x.d.kod)}</span><h2><a href="${dersYolu(x.d)}">${kacis(x.d.ad)}</a></h2></div>
+            ${x.gruplar.map((g) => konu(x, g)).join("")}
+          </article>`).join("")}</div>` : `
+          <div class="bos-kutu"><div class="bos-simge" aria-hidden="true">∅</div><h2>Henüz yeni not eklenmedi</h2>
+            <p>Bu hafta eklenen notlar burada görünecek. O zamana kadar tüm notlar ders sayfalarında.</p><a class="buton" href="#/">Derslere git</a></div>`}
+      </section>`;
+    return {};
+  }
+
   function bulunamadi() {
     document.title = `Sayfa bulunamadı — ${AYARLAR.siteAdi}`;
     app.innerHTML = `<section class="kap"><div class="bos-kutu"><div class="bos-simge" aria-hidden="true">?</div><h2>Bu sayfa bulunamadı</h2><p>Adres yanlış olabilir.</p><a class="buton" href="#/">Ana sayfaya dön</a></div></section>`;
@@ -1541,6 +1634,7 @@
     ["ilerleme", /^\/ilerleme\/?$/, ilerleme],
     ["takvim", /^\/takvim\/?$/, takvim],
     ["hesap", /^\/hesap\/?$/, hesapSayfasi],
+    ["bu-hafta", /^\/bu-hafta\/?$/, buHafta],
   ];
   let aktif = null;
   function yonlendir() {
@@ -1583,6 +1677,11 @@
     $("#kayit-notu").textContent = h.kullanici ? "İlerlemen hesabına kaydediliyor." : "İlerlemen ve sınav takvimin yalnızca bu tarayıcıda saklanır.";
   };
   hesapDugmesi(Hesap.durum());
+  // Bu hafta yeni not eklendiyse menüdeki "Bu hafta" bağlantısında küçük bir nokta görünür.
+  {
+    const h = haftaninEklenenleri(), bag = $('#ana-menu a[href="#/bu-hafta"]');
+    if (bag && h.guncel && h.secilen.length) { bag.classList.add("yeni-var"); bag.title = `Bu hafta ${h.secilen.length} yeni sayfa eklendi`; }
+  }
   Hesap.dinle(hesapDugmesi);
   $("#yil").textContent = new Date().getFullYear();
   if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $(".arama-buton kbd").textContent = "Ctrl K";

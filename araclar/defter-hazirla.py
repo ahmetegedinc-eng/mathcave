@@ -30,6 +30,9 @@ ders.json alanları
         bolum : notlar | testler | vizeler
         sinav : genel | 1v | 2v | final     (genel: her sınav seçiminde görünür)
         gizli : true ise sayfa sitede gösterilmez (dosyası silinmez)
+        eklendi: "YYYY-AA-GG"  sayfanın siteye eklendiği gün ("Bu hafta" sayfası bunu kullanır).
+                 Git'te henüz kayıtlı olmayan yeni bir sayfada yoksa araç bugünün tarihini yazar.
+        hafta : dönemin kaçıncı haftasının konusu (ör. 9). Testler haftayı konu sayfasından alır.
 
 sorular.json alanları
 ---------------------
@@ -40,8 +43,10 @@ sorular.json alanları
         konular: yukarıdaki konu id'leri
     vize.html?soru=a,b,c  yalnızca seçilen soruları sırayla gösterir (defter-ek.js)
 """
+import datetime
 import glob
 import html
+import subprocess
 import json
 import os
 import re
@@ -102,13 +107,54 @@ def ders_listesi():
     return dersler
 
 
+def git_kayitli(kaynak):
+    """kaynak/<ders>/sayfalar altında git'te kayıtlı sayfa id'leri; git yoksa None."""
+    try:
+        cikti = subprocess.run(["git", "ls-files", "--", os.path.join(kaynak, "sayfalar")], cwd=KOK,
+                               capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if cikti.returncode != 0:
+        return None
+    return {os.path.basename(y)[:-5] for y in cikti.stdout.split() if y.endswith(".html")}
+
+
+def tarih_damgala(d, kaynak):
+    """Yeni (git'te olmayan) sayfalara bugünün tarihini 'eklendi' olarak yazar."""
+    kayitli = git_kayitli(kaynak)
+    if kayitli is None:
+        return
+    bugun = datetime.date.today().isoformat()
+    yeni = [p for p in d["sayfalar"] if not p.get("eklendi") and p["id"] not in kayitli
+            and os.path.exists(os.path.join(kaynak, "sayfalar", p["id"] + ".html"))]
+    if not yeni:
+        return
+    for p in yeni:
+        p["eklendi"] = bugun
+    with open(os.path.join(kaynak, "ders.json"), "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+    print(f"   eklendi = {bugun}:", ", ".join(p["id"] for p in yeni))
+
+
 def hazirla(d, dizin):
     kaynak = os.path.join(KOK, "kaynak", d["klasor"])
     print(f"• {d['kod']}  kaynak/{d['klasor']}/")
 
+    tarih_damgala(d, kaynak)
+
     # ---- ders.json denetimi ----
     gorulen_id = set()
     for p in d["sayfalar"]:
+        e = p.get("eklendi")
+        if e is not None:
+            try:
+                datetime.date.fromisoformat(e)
+            except (TypeError, ValueError):
+                uyar(f"{d['kod']}: '{p['id']}' için eklendi tarihi geçersiz: {e} (YYYY-AA-GG olmalı)")
+        h = p.get("hafta")
+        if h is not None and not (isinstance(h, int) and 1 <= h <= 20):
+            uyar(f"{d['kod']}: '{p['id']}' için hafta geçersiz: {h} (1–20 arası bir sayı olmalı)")
         if p["id"] in gorulen_id:
             uyar(f"{d['kod']}: '{p['id']}' listede iki kez var")
         gorulen_id.add(p["id"])
@@ -126,6 +172,7 @@ def hazirla(d, dizin):
                and p.get("bolum") in BOLUM_SIRASI]
     bolum_of = {p["id"]: p["bolum"] for p in gorunen}
     sinav_of = {p["id"]: p.get("sinav", "genel") for p in gorunen}
+    kayit_of = {p["id"]: p for p in gorunen}
     bilgiler = {}
     for p in gorunen:
         parca = oku(os.path.join(kaynak, "sayfalar", p["id"] + ".html")).strip()
@@ -189,6 +236,10 @@ def hazirla(d, dizin):
         o = dict(id=i, ad=bilgiler[i]["ad"])
         if sinav_of[i] != "genel":
             o["s"] = sinav_of[i]
+        if kayit_of[i].get("eklendi"):
+            o["e"] = kayit_of[i]["eklendi"]
+        if kayit_of[i].get("hafta"):
+            o["h"] = kayit_of[i]["hafta"]
         return o
 
     birim = d.get("birim")
