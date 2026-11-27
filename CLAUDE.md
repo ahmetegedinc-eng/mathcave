@@ -84,4 +84,5 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
   `Hesap` içindeki `ANAHTARLAR` listesindedir; yeni bir `mbdn.*` kaydı eklenirse oraya ve
   `birlestir()`'e de eklenmeli. `js/ayarlar.js`'e yalnızca anon/publishable anahtar yazılır,
   service_role anahtarı asla. Tablo değişirse `araclar/supabase-kurulum.sql` güncellenir.
+  Takma ad Supabase'de kullanıcı bilgisinde (`user_metadata.takma_ad`, 2–24 karakter) durur; tablo gerekmez.
 - Proje git ile takip edilir. Anlamlı her güncellemeden sonra kullanıcıya commit önermek iyi olur.

@@ -182,7 +182,7 @@ const Hesap = (() => {
 
   async function oturumAcildi(kullanici) {
     if (durum.kullanici && durum.kullanici.id === kullanici.id) return;
-    durum.kullanici = { id: kullanici.id, email: kullanici.email };
+    durum.kullanici = { id: kullanici.id, email: kullanici.email, takmaAd: takmaAdOku(kullanici) };
     durum.esitleniyor = true; bildir();
     try {
       if (meta.uid !== kullanici.id) await ilkGiris(); else await cek();
@@ -226,9 +226,19 @@ const Hesap = (() => {
     } catch (e) { return { ok: false, mesaj: turkce(e) }; }
   };
 
+  // Takma ad Supabase'de kullanıcının kendi bilgisinde (user_metadata.takma_ad) durur.
+  const takmaAdOku = (k) => ((k && k.user_metadata && k.user_metadata.takma_ad) || "").trim();
+  const takmaAdDuzelt = (ad) => String(ad || "").replace(/\s+/g, " ").trim();
+  function takmaAdHatasi(ad) {
+    if (ad.length < 2) return "Takma ad en az 2 karakter olmalı.";
+    if (ad.length > 24) return "Takma ad en fazla 24 karakter olabilir.";
+    return "";
+  }
   const giris = (email, sifre) => sonucu(() => istemci.auth.signInWithPassword({ email, password: sifre }));
-  async function kayit(email, sifre) {
-    const r = await sonucu(() => istemci.auth.signUp({ email, password: sifre, options: { emailRedirectTo: yonlendirmeAdresi() } }));
+  async function kayit(email, sifre, takmaAd) {
+    const ad = takmaAdDuzelt(takmaAd), sorun = takmaAdHatasi(ad);
+    if (sorun) return { ok: false, mesaj: sorun };
+    const r = await sonucu(() => istemci.auth.signUp({ email, password: sifre, options: { emailRedirectTo: yonlendirmeAdresi(), data: { takma_ad: ad } } }));
     if (!r.ok) return r;
     // E-posta onayı açıksa oturum hemen açılmaz; onay bağlantısı bekler.
     // Aynı e-posta zaten kayıtlıysa Supabase hata vermez ama boş "identities" döner.
@@ -240,6 +250,13 @@ const Hesap = (() => {
   async function yeniSifre(sifre) {
     const r = await sonucu(() => istemci.auth.updateUser({ password: sifre }));
     if (r.ok) { durum.sifreYenile = false; bildir(); }
+    return r;
+  }
+  async function takmaAdDegistir(takmaAd) {
+    const ad = takmaAdDuzelt(takmaAd), sorun = takmaAdHatasi(ad);
+    if (sorun) return { ok: false, mesaj: sorun };
+    const r = await sonucu(() => istemci.auth.updateUser({ data: { takma_ad: ad } }));
+    if (r.ok && durum.kullanici) { durum.kullanici = { ...durum.kullanici, takmaAd: ad }; bildir(); }
     return r;
   }
   async function cikis() {
@@ -279,7 +296,7 @@ const Hesap = (() => {
   return {
     durum: () => durum,
     dinle: (f) => { dinleyiciler.add(f); return () => dinleyiciler.delete(f); },
-    giris, kayit, cikis, sifreSifirla, yeniSifre, simdiEsitle, birlestir,
+    giris, kayit, cikis, sifreSifirla, yeniSifre, takmaAdDegistir, simdiEsitle, birlestir,
   };
 })();
 if (typeof module !== "undefined") module.exports = Hesap;

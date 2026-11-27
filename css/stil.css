@@ -102,6 +102,10 @@ kbd {
 .hesap-izgara > * { max-width: 520px; }
 .hesap-sekmeler { margin-bottom: 14px; }
 .hesap-eposta { font-weight: 600; font-size: 17px; margin: -4px 0 10px; word-break: break-all; }
+.hesap-alt-eposta { margin: -6px 0 12px; word-break: break-all; }
+.hesap-takma { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 14px; }
+.hesap-takma .alan { flex: 1; margin: 0; }
+.hesap-buton { display: inline-block; line-height: 34px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
 .hesap-senkron { color: var(--soluk); font-size: 14px; margin: 0; }
 .hesap-not { margin: 12px 0 0; }
 .form-bilgi { color: var(--vurgu); font-size: 14px; margin: 8px 0 0; }
@@ -561,7 +565,7 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
   .logo-ad { font-size: 14px; white-space: normal; line-height: 1.15; max-width: 170px; }
   .logo { flex-shrink: 1; min-width: 0; }
   .ust-araclar { gap: 6px; flex-shrink: 0; }
-  .hesap-buton { padding: 0 9px; font-size: 13px; }
+  .hesap-buton { padding: 0 9px; font-size: 13px; max-width: 96px; }
   .giris { padding-top: 36px; }
   .arama-kutu kbd { display: none; }
   .bolum-baslik { font-size: 22px; }
