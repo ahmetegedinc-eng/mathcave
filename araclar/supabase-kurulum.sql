@@ -1,4 +1,4 @@
--- Matematik Bölümü Ders Notları — hesap sistemi veritabanı
+-- MathCave — hesap sistemi veritabanı
 -- Supabase panelinde: SQL Editor → New query → bu dosyanın tamamını yapıştır → Run.
 -- Birden çok kez çalıştırmak güvenlidir.
 

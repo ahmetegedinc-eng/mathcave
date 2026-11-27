@@ -3,7 +3,8 @@
 // =====================================================================
 
 const AYARLAR = {
-  siteAdi: "Matematik Bölümü Ders Notları",
+  siteAdi: "MathCave",
+  slogan: "Matematik bölümü ders notları, testler ve örnek vizeler",
 
   // Yorumlar (Giscus — GitHub Discussions tabanlı, ücretsiz).
   // Site GitHub'da yayınlandıktan sonra https://giscus.app adresinden
