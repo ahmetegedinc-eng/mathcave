@@ -1,0 +1,22 @@
+<section class="sheet test" id="p2016y"><div class="tab tv">Çıkmış Sınav</div>
+<h2 class="title tt">2016 Yaz Okulu · 1. Arasınav (04.08.2016)</h2>
+<div class="exam-head">MAT2411 · 90 dk · 4 soru</div>
+<div class="q vq" id="p2016y-q1"><div class="qhead"><span class="qn">1</span> <span class="tag">separable · IVP</span><a class="goto" href="#p2016y-s1">çözüme git ↓</a></div><p>Solve <span class="mx">\ y'+9xe^{y+3x}=0</span> under the condition <span class="mx">y(0)=0</span>.</p></div>
+<div class="q vq" id="p2016y-q2"><div class="qhead"><span class="qn">2</span> <span class="tag">linear</span><a class="goto" href="#p2016y-s2">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">\ 2y-t^3\cos t-ty'=0\quad(t&gt;0)</span>.</p></div>
+<div class="q vq" id="p2016y-q3"><div class="qhead"><span class="qn">3</span> <span class="tag">exact</span><a class="goto" href="#p2016y-s3">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">\ (4xy-3)y'+2(y^2+x)=0</span>.</p></div>
+<div class="q vq" id="p2016y-q4"><div class="qhead"><span class="qn">4</span> <span class="tag">Bernoulli</span><a class="goto" href="#p2016y-s4">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">\ y'-\dfrac1xy=y^{-2}\dfrac{x^3}{3}\sin x\quad(x\ne0,\ y\ne0)</span>.</p></div>
+<details class="key"><summary>Çözümler — 2016 Yaz Okulu · 1. Arasınav (04.08.2016)</summary><div class="inner">
+<div class="sol" id="p2016y-s1"><a class="goto" href="#p2016y-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">e^{y+3x}=e^ye^{3x}</span> ⇒ <strong>separable</strong>: <span class="mx">\dfrac{dy}{e^y}+9xe^{3x}dx=0</span>, i.e. <span class="mx">e^{-y}dy+9xe^{3x}dx=0</span>.</p>
+<p>By parts (<span class="mx">u=x</span>, <span class="mx">dv=e^{3x}dx</span>): <span class="mx">\int9xe^{3x}dx=9\left[\dfrac{x}{3}e^{3x}-\dfrac19e^{3x}\right]=3xe^{3x}-e^{3x}</span>.</p>
+<div class="mathblock"><span class="mx d">-e^{-y}+3xe^{3x}-e^{3x}=C .</span></div>
+<p><span class="mx">y(0)=0</span>: <span class="mx">-1+0-1=C=-2</span>. So <span class="mx">e^{-y}=3xe^{3x}-e^{3x}+2</span>:</p>
+<span class="ansbox"><span class="mx">y=-\ln\big(e^{3x}(3x-1)+2\big)</span></span></div>
+<div class="sol" id="p2016y-s2"><a class="goto" href="#p2016y-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">ty'-2y=-t^3\cos t\Rightarrow y'-\dfrac2ty=-t^2\cos t</span> — <strong>linear</strong>. <span class="mx">\lambda=e^{-\int\frac2tdt}=\dfrac1{t^2}</span>:</p>
+<div class="mathblock"><span class="mx d">\left(\frac{y}{t^2}\right)'=-\cos t\ \Rightarrow\ \frac{y}{t^2}=-\sin t+k .</span></div>
+<span class="ansbox"><span class="mx">y=t^2(k-\sin t)</span></span> (the sheet also shows variation of parameters: <span class="mx">y_c=ct^2</span>, <span class="mx">c'=-\cos t</span>.)</div>
+<div class="sol" id="p2016y-s3"><a class="goto" href="#p2016y-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">2(y^2+x)\,dx+(4xy-3)\,dy=0</span>: <span class="mx">M=2y^2+2x</span>, <span class="mx">N=4xy-3</span>, <span class="mx">M_y=4y=N_x</span> ⇒ <strong>exact</strong>. <span class="mx">u=\int(4xy-3)\,dy=2xy^2-3y+R(x)</span>; <span class="mx">u_x=2y^2+R'(x)=2y^2+2x\Rightarrow R=x^2</span>.</p>
+<span class="ansbox"><span class="mx">2xy^2+x^2-3y=C</span></span></div>
+<div class="sol" id="p2016y-s4"><a class="goto" href="#p2016y-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><strong>Bernoulli</strong>, <span class="mx">n=-2</span>: <span class="mx">z=y^3</span>, <span class="mx">z'=3y^2y'</span>. Multiply by <span class="mx">y^2</span>: <span class="mx">y^2y'-\dfrac1xy^3=\dfrac{x^3}3\sin x\Rightarrow\dfrac{z'}3-\dfrac zx=\dfrac{x^3}{3}\sin x</span>:</p>
+<div class="mathblock"><span class="mx d">z'-\frac3xz=x^3\sin x,\qquad\lambda=x^{-3},\quad\left(\frac{z}{x^3}\right)'=\sin x .</span></div>
+<p><span class="mx">\dfrac{z}{x^3}=-\cos x+k</span> ⇒ <span class="ansbox"><span class="mx">y^3=x^3(k-\cos x)</span></span></p></div>
+</div></details></section>

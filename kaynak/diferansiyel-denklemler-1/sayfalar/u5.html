@@ -1,0 +1,91 @@
+<section class="sheet" id="u5"><div class="tab ">Unit 5 · Konu Anlatımı</div><h2 class="title">5. Exact Equations and Integrating Factors<small>Tam diferansiyel denklemler, integral çarpanı λ(x), λ(y), xᵐyⁿ</small></h2>
+
+<h3 class="ch" id="u5-exact">Exact differential equations</h3>
+<p>If <span class="mx">z=f(x,y)</span>, its <strong>total differential</strong> is</p>
+<div class="mathblock"><span class="mx d">dz=\frac{\partial f}{\partial x}dx+\frac{\partial f}{\partial y}dy .</span></div>
+<div class="box def"><span class="lab">Definition</span>
+<p><span class="mx">M(x,y)\,dx+N(x,y)\,dy</span> is an <strong>exact differential</strong> in a region <span class="mx">R</span> if there is a function <span class="mx">f</span> with <span class="mx">f_x=M</span> and <span class="mx">f_y=N</span> in <span class="mx">R</span>. Then the equation</p>
+<div class="mathblock"><span class="mx d">M(x,y)\,dx+N(x,y)\,dy=0</span></div>
+<p>is called an <strong>exact differential equation</strong>, and its general solution is <span class="mx">f(x,y)=C</span> (because <span class="mx">df=0</span>).</p>
+</div>
+<div class="box thm"><span class="lab">Criterion of exactness</span>
+<p>Let <span class="mx">M,N</span> have continuous first partial derivatives in a rectangle <span class="mx">R</span>. Then <span class="mx">M\,dx+N\,dy</span> is exact <strong>if and only if</strong></p>
+<div class="mathblock"><span class="mx d">\boxed{\ \frac{\partial M}{\partial y}=\frac{\partial N}{\partial x}\ }</span></div>
+</div>
+<div class="box recipe"><span class="lab">Method of solution</span>
+<ol><li>Check <span class="mx">M_y=N_x</span>.</li><li>Integrate <span class="mx">M</span> with respect to <span class="mx">x</span> (treat <span class="mx">y</span> as a constant): <span class="mx">f(x,y)=\displaystyle\int M\,\partial x+g(y)</span>.</li><li>Differentiate with respect to <span class="mx">y</span> and set equal to <span class="mx">N</span>: <span class="mx">\dfrac{\partial}{\partial y}\!\displaystyle\int M\,\partial x+g'(y)=N</span> ⇒ find <span class="mx">g'(y)</span> — it must depend on <span class="mx">y</span> only.</li><li>Integrate <span class="mx">g'</span>; the answer is <span class="mx">f(x,y)=C</span>.</li></ol>
+<p><strong>Second way:</strong> start from <span class="mx">f=\int N\,\partial y+h(x)</span> and compare <span class="mx">f_x</span> with <span class="mx">M</span>. Choose the easier integral.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Tam denklemde sol taraf bir <span class="mx">f(x,y)</span> fonksiyonunun tam diferansiyelidir; yani denklem "<span class="mx">df=0</span>" demektir, çözüm de <span class="mx">f=C</span>. Kontrol: <span class="mx">M_y=N_x</span> (çapraz türevler eşit mi?). Sonra <span class="mx">M</span>'yi <span class="mx">x</span>'e göre integre et, sabitin yerine <span class="mx">g(y)</span> yaz; <span class="mx">y</span>'ye göre türev alıp <span class="mx">N</span>'ye eşitle. <span class="mx">g'(y)</span>'de <span class="mx">x</span> kalıyorsa ya hesap hatası vardır ya da denklem tam değildir.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">2xy\,dx+(x^2-1)\,dy=0</span></span>
+<p><span class="mx">M_y=2x=N_x</span> ⇒ exact. <span class="mx">f=\int2xy\,dx+g(y)=x^2y+g(y)</span>. <span class="mx">\;f_y=x^2+g'(y)=x^2-1\Rightarrow g'=-1\Rightarrow g=-y+c_1</span>.</p>
+<span class="ansbox"><span class="mx">x^2y-y=c</span></span>
+<p>Second way: <span class="mx">f=\int(x^2-1)\,dy+h(x)=x^2y-y+h(x)</span>, <span class="mx">f_x=2xy+h'(x)=2xy\Rightarrow h=c_1</span>. Same answer.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">(e^{2y}-y\cos xy)\,dx+(2xe^{2y}-x\cos xy+2y)\,dy=0</span></span>
+<p><span class="mx">M_y=2e^{2y}-\cos xy+xy\sin xy</span>, <span class="mx">\;N_x=2e^{2y}-\cos xy+xy\sin xy</span> ⇒ exact.</p>
+<p><span class="mx">f=\int(e^{2y}-y\cos xy)\,dx+g(y)=xe^{2y}-\sin xy+g(y)</span>. <span class="mx">f_y=2xe^{2y}-x\cos xy+g'(y)=2xe^{2y}-x\cos xy+2y\Rightarrow g'=2y\Rightarrow g=y^2</span>.</p>
+<span class="ansbox"><span class="mx">xe^{2y}-\sin xy+y^2=c</span></span>
+</div>
+
+<div class="box ex"><span class="lab">Example 3 (instructor's quiz) — for which <span class="mx">a</span> is it exact?</span>
+<p><span class="mx">(e^x+ax)\,dy+(ye^x+y)\,dx=0</span>. Here <span class="mx">M=ye^x+y</span> (coefficient of <span class="mx">dx</span>), <span class="mx">N=e^x+ax</span>. <span class="mx">M_y=e^x+1</span>, <span class="mx">\;N_x=e^x+a</span> ⇒ <span class="mx">a=1</span>. Then <span class="mx">f=ye^x+xy=C</span>.</p>
+</div>
+<div class="box warn"><span class="lab">Careful</span>
+<p>Read which function multiplies <span class="mx">dx</span> — in the quiz the <span class="mx">dy</span> term was written <strong>first</strong>. <span class="mx">M</span> is always the coefficient of <span class="mx">dx</span>.</p>
+</div>
+
+<h3 class="ch" id="u5-if">Integrating factors</h3>
+<p>If <span class="mx">M_y\ne N_x</span>, we look for a function <span class="mx">\lambda(x,y)</span> such that</p>
+<div class="mathblock"><span class="mx d">\lambda M\,dx+\lambda N\,dy=0</span></div>
+<p>is exact: <span class="mx">\dfrac{\partial(\lambda M)}{\partial y}=\dfrac{\partial(\lambda N)}{\partial x}</span>, i.e. <span class="mx">\lambda_yM+\lambda M_y=\lambda_xN+\lambda N_x</span>. In general this is a PDE (out of our scope), so we assume <span class="mx">\lambda</span> depends on <span class="mx">x</span> only or on <span class="mx">y</span> only.</p>
+<div class="box thm"><span class="lab">The two standard integrating factors</span>
+<p><strong>If <span class="mx">\lambda=\lambda(x)</span></strong> (<span class="mx">\lambda_y=0</span>): <span class="mx">\lambda(M_y-N_x)=\lambda'N\Rightarrow\dfrac{\lambda'}{\lambda}=\dfrac{M_y-N_x}{N}</span>. This works when the right side depends <strong>only on <span class="mx">x</span></strong>:</p>
+<div class="mathblock"><span class="mx d">\lambda(x)=e^{\int\frac{M_y-N_x}{N}dx}</span></div>
+<p><strong>If <span class="mx">\lambda=\lambda(y)</span></strong> (<span class="mx">\lambda_x=0</span>): <span class="mx">\dfrac{\lambda'}{\lambda}=\dfrac{N_x-M_y}{M}</span>, which must depend <strong>only on <span class="mx">y</span></strong>:</p>
+<div class="mathblock"><span class="mx d">\lambda(y)=e^{\int\frac{N_x-M_y}{M}dy}</span></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — hangi çarpan?</span>
+<p>Önce <span class="mx">M_y-N_x</span> farkını hesapla. Sonra</p>
+<ul><li>farkı <span class="mx">N</span>'ye böl: sonuç <strong>sadece <span class="mx">x</span></strong> içeriyorsa <span class="mx">\lambda(x)=e^{\int(\cdot)dx}</span>;</li><li>farkın ters işaretlisini (<span class="mx">N_x-M_y</span>) <span class="mx">M</span>'ye böl: sonuç <strong>sadece <span class="mx">y</span></strong> içeriyorsa <span class="mx">\lambda(y)=e^{\int(\cdot)dy}</span>.</li></ul>
+<p>İşaretleri karıştırmamak için formülü ezberlemek yerine hep şunu yaz: "<span class="mx">\lambda</span> ile çarpınca <span class="mx">(\lambda M)_y=(\lambda N)_x</span> olmalı" ve oradan türet. Çarptıktan sonra denklemi <strong>tam</strong> olarak çöz.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">(x^2+y^2)\,dx+xy\,dy=0</span></span>
+<p><span class="mx">M_y=2y</span>, <span class="mx">N_x=y</span> → not exact. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-y}{x^2+y^2}</span> depends on <span class="mx">x</span> too ✗. <span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{y}{xy}=\dfrac1x</span> ✓.</p>
+<div class="mathblock"><span class="mx d">\lambda(x)=e^{\int\frac{dx}{x}}=x .</span></div>
+<p><span class="mx">(x^3+xy^2)\,dx+x^2y\,dy=0</span> is exact (<span class="mx">2xy=2xy</span>). <span class="mx">f=\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}+g(y)</span>, <span class="mx">f_y=x^2y+g'=x^2y\Rightarrow g=c_1</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}=c</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">(xy+1)y\,dx+(2y-x)\,dy=0</span></span>
+<p><span class="mx">M=xy^2+y</span>: <span class="mx">M_y=2xy+1</span>, <span class="mx">N_x=-1</span>. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-2xy-2}{y(xy+1)}=-\dfrac2y</span> ✓.</p>
+<div class="mathblock"><span class="mx d">\lambda(y)=e^{-\int\frac2ydy}=y^{-2}.</span></div>
+<p><span class="mx">\left(x+\dfrac1y\right)dx+\left(\dfrac2y-\dfrac x{y^2}\right)dy=0</span> (exact). <span class="mx">f=\dfrac{x^2}{2}+\dfrac xy+g(y)</span>, <span class="mx">\;f_y=-\dfrac x{y^2}+g'=\dfrac2y-\dfrac x{y^2}\Rightarrow g=2\ln|y|</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac{x^2}{2}+\dfrac xy+2\ln|y|=C</span></span> (and <span class="mx">y\equiv0</span>, where <span class="mx">\lambda</span> is undefined, is also a solution of the original equation).
+</div>
+
+<div class="box ex"><span class="lab">Example 6 (instructor's quiz) — find <span class="mx">a</span> so that <span class="mx">1/y^2</span> is an integrating factor</span>
+<p><span class="mx">ax^2y\,dx+(y+x^3)\,dy=0</span>. Multiply by <span class="mx">1/y^2</span>: <span class="mx">M=\dfrac{ax^2}{y}</span>, <span class="mx">N=\dfrac1y+\dfrac{x^3}{y^2}</span>.</p>
+<div class="mathblock"><span class="mx d">M_y=-\frac{ax^2}{y^2},\qquad N_x=\frac{3x^2}{y^2}\ \Rightarrow\ -a=3\ \Rightarrow\ \boxed{a=-3}</span></div>
+</div>
+
+<h3 class="ch" id="u5-xmyn">Integrating factors of the form xᵐyⁿ, and grouping</h3>
+<div class="box recipe"><span class="lab">Method</span>
+<p>Multiply by <span class="mx">x^my^n</span>, impose <span class="mx">(x^my^nM)_y=(x^my^nN)_x</span> and compare the coefficients of equal monomials. This gives linear equations for <span class="mx">m,n</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 7 (YTÜ 2016) — <span class="mx">(4x+3y^2)\,dx+2xy\,dy=0</span>, <span class="mx">\lambda=x^n</span></span>
+<p><span class="mx">\big(x^n(4x+3y^2)\big)_y=6x^ny</span>, <span class="mx">\;(2x^{n+1}y)_x=2(n+1)x^ny</span> ⇒ <span class="mx">6=2(n+1)\Rightarrow n=2</span>. (Or: <span class="mx">\frac{M_y-N_x}{N}=\frac{6y-2y}{2xy}=\frac2x\Rightarrow\lambda=x^2</span>.)</p>
+<p><span class="mx">(4x^3+3x^2y^2)\,dx+2x^3y\,dy=0</span>: <span class="mx">f=x^4+x^3y^2+g(y)</span>, <span class="mx">f_y=2x^3y+g'=2x^3y\Rightarrow g=K</span>.</p>
+<span class="ansbox"><span class="mx">x^4+x^3y^2=C</span></span>
+</div>
+<div class="box note"><span class="lab">Useful exact combinations (grouping)</span>
+<div class="mathblock"><span class="mx d">x\,dy+y\,dx=d(xy),\qquad \frac{x\,dy-y\,dx}{x^2}=d\!\left(\frac yx\right),\qquad \frac{x\,dy-y\,dx}{x^2+y^2}=d\!\left(\arctan\frac yx\right),\qquad \frac{x\,dx+y\,dy}{x^2+y^2}=d\big(\tfrac12\ln(x^2+y^2)\big).</span></div>
+<p>If you see <span class="mx">x\,dy-y\,dx</span> in an equation, try dividing by <span class="mx">x^2</span>, <span class="mx">y^2</span>, <span class="mx">xy</span> or <span class="mx">x^2+y^2</span>.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p><span class="mx">\lambda(x)</span> veya <span class="mx">\lambda(y)</span> çıkmıyorsa soru genelde "<strong><span class="mx">x^my^n</span> biçiminde</strong> bir çarpan bulun" der. Çarp, çapraz türevleri eşitle, aynı <span class="mx">x^ay^b</span> terimlerinin katsayılarını eşitle: iki bilinmeyenli lineer sistem çıkar. Quizdeki gibi "hangi <span class="mx">a</span> için şu çarpan işe yarar?" sorusunda da aynı fikir: çarp, <span class="mx">M_y=N_x</span> yaz, <span class="mx">a</span>'yı bul.</p>
+</div>
+</section>

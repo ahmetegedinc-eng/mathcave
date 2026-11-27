@@ -1,0 +1,307 @@
+{
+  "kod": "MAT2141",
+  "klasor": "analitik-geometri-1",
+  "formul": [
+    "bilmen"
+  ],
+  "birim": [
+    "k(\\d+)-[emh]",
+    "k\\1"
+  ],
+  "sayfalar": [
+    {
+      "id": "start",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false
+    },
+    {
+      "id": "k1",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k1-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k1-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k1-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k2",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k2-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k2-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k2-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k3",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k3-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k3-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k3-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k4",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k4-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k4-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k4-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k5",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k5-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k5-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k5-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k6",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k6-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k6-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k6-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k7",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k7-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k7-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k7-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k8",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k8-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k8-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k8-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k9",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k9-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k9-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k9-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k10",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k10-e",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k10-m",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "k10-h",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "cozumlu",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "bilmen",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "vizeler",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "v1",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "v2",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "v3",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "v4",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "v5",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<section class="sheet test" id="t7b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 7B · Bernoulli and Riccati <span class="lvl h">Zor</span></h2>
+<div class="q " id="t7b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t7b-s1">çözüme git ↓</a></div><p>Solve <span class="mx">y'+y\tan x=y^3\sec x</span>.</p></div>
+<div class="q " id="t7b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t7b-s2">çözüme git ↓</a></div><p>Solve <span class="mx">\dfrac{dy}{dx}=\dfrac{1}{xy+x^2y^3}</span>.</p></div>
+<div class="q " id="t7b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t7b-s3">çözüme git ↓</a></div><p>Given the particular solution <span class="mx">y_1=x</span>, solve <span class="mx">y'=1+x^2-2xy+y^2,\ y(0)=\tfrac12</span>.</p></div>
+<div class="q " id="t7b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t7b-s4">çözüme git ↓</a></div><p>The equation <span class="mx">y'=y^2-\dfrac yx-\dfrac{1}{x^2}</span> has a particular solution of the form <span class="mx">y_1=\dfrac ax</span>. Find it and the general solution.</p></div>
+<div class="q " id="t7b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t7b-s5">çözüme git ↓</a></div><p>Solve <span class="mx">xy'+y=y^2\ln x,\ y(1)=1</span>.</p></div>
+<div class="q " id="t7b-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t7b-s6">çözüme git ↓</a></div><p>(Quiz style) Show that <span class="mx">y_1=e^x</span> solves <span class="mx">y'=e^{-x}y^2+y-e^x</span>, write the linear equation produced by <span class="mx">y=e^x+\frac1u</span>, and solve.</p></div>
+<details class="key"><summary>Çözümler — Test 7B · Bernoulli and Riccati</summary><div class="inner">
+<div class="sol" id="t7b-s1"><a class="goto" href="#t7b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">n=3</span>, <span class="mx">v=y^{-2}</span>, <span class="mx">v'=-2y^{-3}y'</span>. Divide by <span class="mx">y^3</span>: <span class="mx">y^{-3}y'+y^{-2}\tan x=\sec x\Rightarrow-\dfrac{v'}2+v\tan x=\sec x</span>:</p>
+<div class="mathblock"><span class="mx d">v'-2\tan x\,v=-2\sec x,\qquad \lambda=e^{2\ln|\cos x|}=\cos^2x .</span></div>
+<p><span class="mx">(v\cos^2x)'=-2\cos x\Rightarrow v\cos^2x=-2\sin x+C</span>.</p>
+<span class="ansbox"><span class="mx">y^2=\dfrac{\cos^2x}{C-2\sin x}</span></span> and <span class="mx">y\equiv0</span>.</div>
+<div class="sol" id="t7b-s2"><a class="goto" href="#t7b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>Not Bernoulli in <span class="mx">y</span>; flip: <span class="mx">\dfrac{dx}{dy}=xy+x^2y^3\Rightarrow\dfrac{dx}{dy}-y\,x=y^3x^2</span>: <strong>Bernoulli in <span class="mx">x</span></strong> with <span class="mx">n=2</span>. <span class="mx">v=x^{-1}</span>, <span class="mx">\frac{dv}{dy}=-x^{-2}\frac{dx}{dy}</span>:</p>
+<div class="mathblock"><span class="mx d">-\frac{dv}{dy}-yv=y^3\ \Rightarrow\ \frac{dv}{dy}+yv=-y^3,\qquad\lambda=e^{y^2/2}.</span></div>
+<p><span class="mx">\left(ve^{y^2/2}\right)'=-y^3e^{y^2/2}</span>. With <span class="mx">t=\frac{y^2}{2}</span>: <span class="mx">\int y^3e^{y^2/2}dy=\int2te^tdt=(y^2-2)e^{y^2/2}</span>. <span class="mx">ve^{y^2/2}=(2-y^2)e^{y^2/2}+C</span> ⇒ <span class="ansbox"><span class="mx">\dfrac1x=2-y^2+Ce^{-y^2/2}</span></span></p></div>
+<div class="sol" id="t7b-s3"><a class="goto" href="#t7b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">y_1=x</span>: <span class="mx">1=1+x^2-2x^2+x^2</span> ✓. <span class="mx">y=x+\frac1u</span>:</p>
+<div class="mathblock"><span class="mx d">1-\frac{u'}{u^2}=1+x^2-2x\left(x+\frac1u\right)+\left(x+\frac1u\right)^2=1+\frac1{u^2}\ \Rightarrow\ u'=-1,\ u=C-x .</span></div>
+<p><span class="mx">y=x+\dfrac1{C-x}</span>; <span class="mx">y(0)=\dfrac1C=\dfrac12\Rightarrow C=2</span>. <span class="ansbox"><span class="mx">y=x+\dfrac{1}{2-x}</span></span></p></div>
+<div class="sol" id="t7b-s4"><a class="goto" href="#t7b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">y_1'=-\dfrac a{x^2}</span> and <span class="mx">y_1^2-\dfrac{y_1}{x}-\dfrac1{x^2}=\dfrac{a^2-a-1}{x^2}</span>. So <span class="mx">-a=a^2-a-1\Rightarrow a^2=1\Rightarrow a=\pm1</span>. Take <span class="mx">y_1=\dfrac1x</span>.</p>
+<p><span class="mx">P=1</span>, <span class="mx">Q=-\frac1x</span>: <span class="mx">u'+\left(\frac2x-\frac1x\right)u=-1\Rightarrow u'+\frac1xu=-1</span>. <span class="mx">(xu)'=-x\Rightarrow u=-\dfrac x2+\dfrac Cx=\dfrac{2C-x^2}{2x}</span>.</p>
+<span class="ansbox"><span class="mx">y=\dfrac1x+\dfrac{2x}{2C-x^2}</span></span></div>
+<div class="sol" id="t7b-s5"><a class="goto" href="#t7b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y'+\dfrac1xy=\dfrac{\ln x}{x}y^2</span>, <span class="mx">n=2</span>, <span class="mx">v=y^{-1}</span>: <span class="mx">v'-\dfrac1xv=-\dfrac{\ln x}{x}</span>, <span class="mx">\lambda=\dfrac1x</span>:</p>
+<div class="mathblock"><span class="mx d">\left(\frac vx\right)'=-\frac{\ln x}{x^2},\qquad\int-\frac{\ln x}{x^2}dx=\frac{\ln x}{x}+\frac1x\ \text{(by parts)}.</span></div>
+<p><span class="mx">v=\ln x+1+Cx</span>. <span class="mx">y(1)=1\Rightarrow v(1)=1=1+C\Rightarrow C=0</span>. <span class="ansbox"><span class="mx">y=\dfrac{1}{1+\ln x}</span></span></p></div>
+<div class="sol" id="t7b-s6"><a class="goto" href="#t7b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">y_1</span>: <span class="mx">e^{-x}e^{2x}+e^x-e^x=e^x=y_1'</span> ✓. <span class="mx">P=e^{-x}</span>, <span class="mx">Q=1</span>:</p>
+<div class="mathblock"><span class="mx d">u'+\big(2e^{-x}e^x+1\big)u=-e^{-x}\ \Rightarrow\ \boxed{u'+3u=-e^{-x}}</span></div>
+<p><span class="mx">\lambda=e^{3x}</span>: <span class="mx">(e^{3x}u)'=-e^{2x}\Rightarrow u=-\dfrac{e^{-x}}{2}+Ce^{-3x}</span>.</p>
+<span class="ansbox"><span class="mx">y=e^x+\dfrac{1}{Ce^{-3x}-\frac12e^{-x}}</span></span></div>
+</div></details></section>

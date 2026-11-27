@@ -1,0 +1,198 @@
+/*
+ * Defter eki — her defter dosyasına araclar/defter-hazirla.py tarafından eklenir.
+ * Defterin kendi betiklerinden ÖNCE çalışır.
+ *
+ *  - ?sec=t1a,t3b   : yalnızca seçilen sayfaları gösterir (günün testi, karma deneme)
+ *  - ?sinav=2v      : yalnızca o sınavın sayfalarını (ve "genel" sayfaları) gösterir
+ *  - kenar menüsünü bu dosyada olmayan başlıklardan temizler
+ *  - başka bölümdeki sayfalara giden bağlantıları o bölümün dosyasına yönlendirir
+ *  - ilerlemeyi kaydeder: görülen sayfalar, "çalıştım" işaretleri, test skorları, kaldığın yer
+ */
+(function () {
+  "use strict";
+  var C = window.MBDN || {};
+  var doc = document;
+  var ETIKET = { notlar: "Notlar", testler: "Testler", vizeler: "Örnek Vizeler", formul: "Formül Kâğıdı" };
+  var params = new URLSearchParams(location.search);
+  var sec = params.get("sec");
+  var hepsi = function (sel, kok) { return [].slice.call((kok || doc).querySelectorAll(sel)); };
+
+  // ---- 1) seçili sayfalar ----------------------------------------------------
+  if (sec) {
+    var tut = {};
+    sec.split(",").forEach(function (i) { tut[i] = 1; });
+    hepsi("section.sheet").forEach(function (s) { if (!tut[s.id]) s.remove(); });
+  }
+
+  // ---- 1b) sınav seçimi: ?sinav=2v yalnızca o sınavın (ve genel) sayfalarını bırakır
+  var sinav = params.get("sinav");
+  if (sinav && !sec && C.S) {
+    hepsi("section.sheet").forEach(function (s) { if (C.S[s.id] && C.S[s.id] !== sinav) s.remove(); });
+  }
+
+  // ---- 2) bağlantılar ve kenar menüsü ---------------------------------------
+  var side = doc.getElementById("side");
+  var kayip = function (a) {
+    var id = decodeURIComponent((a.getAttribute("href") || "").slice(1));
+    return id && !doc.getElementById(id) ? id : null;
+  };
+  hepsi('a[href^="#"]').forEach(function (a) {
+    if (side && side.contains(a)) return;
+    var id = kayip(a);
+    if (!id) return;
+    var b = C.R && C.R[id];
+    if (b) a.setAttribute("href", b + ".html#" + id);
+  });
+  if (side) {
+    var linkler = hepsi('a[href^="#"]', side);
+    linkler.forEach(function (a, i) {
+      if (!kayip(a)) return;
+      // Ünite başlığı (l0) ise ve altında bu dosyada kalan bağlantılar varsa: başlık olarak bırak.
+      if (a.classList.contains("l0")) {
+        for (var j = i + 1; j < linkler.length && !linkler[j].classList.contains("l0"); j++) {
+          if (!kayip(linkler[j])) {
+            var etiket = doc.createElement("div");
+            etiket.className = a.className + " mbdn-grup";
+            etiket.textContent = a.textContent;
+            a.replaceWith(etiket);
+            return;
+          }
+        }
+      }
+      a.remove();
+    });
+    hepsi(".grp", side).forEach(function (g) {
+      var n = g.nextElementSibling;
+      while (n && n.tagName !== "A" && !n.classList.contains("grp")) n = n.nextElementSibling;
+      if (!n || n.classList.contains("grp")) g.remove();
+    });
+    var rozet = doc.createElement("div");
+    rozet.className = "mbdn-rozet";
+    rozet.textContent = params.get("etiket") || ETIKET[C.b] || "";
+    var sub = side.querySelector(".sub");
+    (sub || side.firstElementChild || side).insertAdjacentElement(sub ? "afterend" : "afterbegin", rozet);
+  }
+  var stil = doc.createElement("style");
+  stil.textContent =
+    ".mbdn-rozet{display:inline-block;margin:6px 0 10px;padding:2px 10px;border-radius:999px;background:#1f9d55;color:#fff;font:600 12px/1.6 system-ui,sans-serif}" +
+    ".mbdn-grup{opacity:.75;cursor:default;pointer-events:none;margin-top:10px}" +
+    ".mbdn-bitir{display:flex;justify-content:flex-end;margin-top:22px}" +
+    ".mbdn-bitir button{font:600 14px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;border:2px solid #1f9d55;background:transparent;color:#17733f;transition:all .15s}" +
+    ".mbdn-bitir button:hover{background:#e7f7ee}" +
+    ".mbdn-bitir button[aria-pressed=true]{background:#1f9d55;color:#fff}";
+  doc.head.appendChild(stil);
+  if (params.get("etiket")) doc.title = params.get("etiket") + " — " + doc.title;
+
+  // ---- 3) ilerleme -----------------------------------------------------------
+  var ANAHTAR = "mbdn.ilerleme";
+  function oku() {
+    try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch (e) { return {}; }
+  }
+  function guncelle(id, fn) {
+    try {
+      var d = oku();
+      var ders = d[C.k] || (d[C.k] = {});
+      var kayit = ders[id] || (ders[id] = {});
+      fn(kayit);
+      if (!Object.keys(kayit).length) delete ders[id];
+      localStorage.setItem(ANAHTAR, JSON.stringify(d));
+    } catch (e) {}
+  }
+  if (!C.k || C.b === "formul") return;
+
+  var sayfalar = hepsi("section.sheet");
+
+  // "Bu bölümü çalıştım" düğmesi
+  sayfalar.forEach(function (s) {
+    var kutu = doc.createElement("div");
+    kutu.className = "mbdn-bitir";
+    var btn = doc.createElement("button");
+    btn.type = "button";
+    var ciz = function () {
+      var k = (oku()[C.k] || {})[s.id] || {};
+      btn.setAttribute("aria-pressed", k.c ? "true" : "false");
+      btn.textContent = k.c ? "✓ Çalışıldı" : "Bu bölümü çalıştım";
+      btn.title = k.c ? "İşareti kaldırmak için tıkla" : "İlerlemene eklenir";
+    };
+    btn.addEventListener("click", function () {
+      guncelle(s.id, function (k) { if (k.c) delete k.c; else { k.c = Date.now(); k.g = k.g || Date.now(); } });
+      ciz();
+    });
+    ciz();
+    kutu.appendChild(btn);
+    s.appendChild(kutu);
+  });
+
+  // Görülen sayfalar (en az 4 saniye ekranda kalan)
+  if ("IntersectionObserver" in window) {
+    var zamanlayici = {};
+    var io = new IntersectionObserver(function (girdiler) {
+      girdiler.forEach(function (g) {
+        var id = g.target.id;
+        if (g.isIntersecting) {
+          zamanlayici[id] = setTimeout(function () {
+            guncelle(id, function (k) { k.g = k.g || Date.now(); });
+            io.unobserve(g.target);
+          }, 4000);
+        } else clearTimeout(zamanlayici[id]);
+      });
+    }, { threshold: 0.2 });
+    sayfalar.forEach(function (s) { io.observe(s); });
+  }
+
+  // Kaldığın yer
+  if (!sec) {
+    var bekle = null;
+    var kaydet = function () {
+      bekle = null;
+      var h = window.innerHeight, en = null;
+      for (var i = 0; i < sayfalar.length; i++) {
+        var r = sayfalar[i].getBoundingClientRect();
+        if (r.top < h * 0.45 && r.bottom > h * 0.2) { en = sayfalar[i]; break; }
+      }
+      if (!en) return;
+      try { localStorage.setItem("mbdn.son", JSON.stringify({ k: C.k, b: C.b, id: en.id, t: Date.now() })); } catch (e) {}
+    };
+    window.addEventListener("scroll", function () { if (!bekle) bekle = setTimeout(kaydet, 1200); }, { passive: true });
+    setTimeout(kaydet, 2500);
+  }
+
+  // Test skorları: sayfadaki skor kutusunu izle. Yalnızca kullanıcı bir şıkka
+  // tıkladıktan sonra kaydedilir (defterlerin açılışta yazdığı 0/… değerleri sayılmaz).
+  // d: doğru sayısı, a: cevaplanan soru sayısı, n: sayfadaki toplam soru
+  sayfalar.forEach(function (s) {
+    var kutu = s.querySelector(".score, .tfscore");
+    if (!kutu) return;
+    var sorular = hepsi(".q.mcq, .tf", s);
+    var cevaplanan = [];
+    var etkilesim = false;
+    s.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button");
+      if (!b || b.closest(".mbdn-bitir")) return;
+      var q = b.closest(".q.mcq, .tf");
+      if (q) {
+        etkilesim = true;
+        if (cevaplanan.indexOf(q) < 0) cevaplanan.push(q);
+      }
+    }, true);
+    var oku_ = function () {
+      if (!etkilesim) return;
+      var m = (kutu.textContent || "").match(/(\d+)\s*\/\s*(\d+)/);
+      if (!m) return;
+      var dogru = +m[1], ikinci = +m[2];
+      guncelle(s.id, function (k) {
+        if (ikinci === 0) { // sıfırlandı
+          cevaplanan = [];
+          delete k.d; delete k.a; delete k.n; delete k.s;
+          return;
+        }
+        k.d = dogru;
+        k.a = Math.max(cevaplanan.length, dogru);
+        k.n = Math.max(sorular.length, ikinci);
+        k.s = Date.now();
+        k.g = k.g || Date.now();
+      });
+    };
+    new MutationObserver(oku_).observe(kutu, { childList: true, characterData: true, subtree: true });
+  });
+})();

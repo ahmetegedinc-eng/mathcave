@@ -1,0 +1,98 @@
+<section class="sheet" id="u4"><div class="tab ">Unit 4 · Konu Anlatımı</div><h2 class="title">4. Homogeneous Equations<small>Homojen fonksiyon, y = ux dönüşümü, homojene indirgenebilen denklemler</small></h2>
+
+<h3 class="ch" id="u4-fun">Homogeneous functions</h3>
+<div class="box def"><span class="lab">Definition</span>
+<p>A function <span class="mx">f(x,y)</span> is <strong>homogeneous of degree <span class="mx">\alpha</span></strong> if</p>
+<div class="mathblock"><span class="mx d">f(tx,ty)=t^{\alpha}f(x,y)\qquad\text{for all }t&gt;0 .</span></div>
+</div>
+<div class="box ex"><span class="lab">Examples (lecture)</span>
+<ul><li><span class="mx">f=x^3+y^3</span>: <span class="mx">(tx)^3+(ty)^3=t^3f</span> → <span class="mx">\alpha=3</span>.</li><li><span class="mx">f=x^2+7xy</span>: <span class="mx">(tx)^2+7(tx)(ty)=t^2f</span> → <span class="mx">\alpha=2</span>.</li><li><span class="mx">f=\dfrac xy</span>: <span class="mx">\dfrac{tx}{ty}=\dfrac xy</span> → <span class="mx">\alpha=0</span>. Every function of <span class="mx">y/x</span> alone is homogeneous of degree 0.</li><li><span class="mx">f=x^2+y</span>: <span class="mx">t^2x^2+ty</span> — not of the form <span class="mx">t^\alpha f</span> → <strong>not</strong> homogeneous.</li></ul>
+</div>
+
+<h3 class="ch" id="u4-eq">Homogeneous equations and the substitution y = ux</h3>
+<div class="box thm"><span class="lab">Theorem</span>
+<p>If in <span class="mx">M(x,y)\,dx+N(x,y)\,dy=0</span> the functions <span class="mx">M</span> and <span class="mx">N</span> are homogeneous <strong>of the same degree</strong>, then the substitution</p>
+<div class="mathblock"><span class="mx d">y=ux\quad\left(u=\frac yx\right),\qquad dy=u\,dx+x\,du</span></div>
+<p>transforms the equation into a <strong>separable</strong> equation in <span class="mx">u</span> and <span class="mx">x</span>. One may also use <span class="mx">x=vy</span>, <span class="mx">dx=v\,dy+y\,dv</span>.</p>
+</div>
+<div class="box note"><span class="lab">Equivalent form</span>
+<p>The equation is homogeneous iff it can be written <span class="mx">\dfrac{dy}{dx}=F\!\left(\dfrac yx\right)</span>. Then <span class="mx">y=ux</span> gives <span class="mx">u+x\dfrac{du}{dx}=F(u)</span>, i.e.</p>
+<div class="mathblock"><span class="mx d">\frac{du}{F(u)-u}=\frac{dx}{x}.</span></div>
+<p>Roots of <span class="mx">F(u)-u=0</span>, i.e. lines <span class="mx">y=u_0x</span>, are possible lost solutions.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Homojen denklemde <span class="mx">y</span> ile <span class="mx">x</span> hep <strong>oran</strong> halinde (<span class="mx">y/x</span>) geçer. Test: <span class="mx">M</span> ve <span class="mx">N</span>'de <span class="mx">x\to tx</span>, <span class="mx">y\to ty</span> yaz; ikisinden de <strong>aynı</strong> <span class="mx">t^\alpha</span> çıkıyorsa homojendir. Sonra <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span> koy; <span class="mx">x</span>'in kuvvetleri sadeleşir ve denklem ayrılabilir olur. Sonda <span class="mx">u=y/x</span>'i geri koymayı unutma. <span class="mx">N</span> daha basitse ya da <span class="mx">x/y</span> geçiyorsa <span class="mx">x=vy</span> daha kısa olabilir.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">x^2y\,dx-(x^3-y^3)\,dy=0</span></span>
+<p>Both coefficients have degree 3. With <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span> and dividing by <span class="mx">x^3</span>:</p>
+<div class="mathblock"><span class="mx d">u\,dx-(1-u^3)(u\,dx+x\,du)=0\ \Rightarrow\ u^4\,dx-(1-u^3)x\,du=0\ \Rightarrow\ \frac{dx}{x}=\frac{1-u^3}{u^4}\,du .</span></div>
+<p><span class="mx">\ln|x|=-\dfrac{1}{3u^3}-\ln|u|+\ln|c|\Rightarrow\ln\left|\dfrac{xu}{c}\right|=-\dfrac1{3u^3}\Rightarrow xu=ce^{-1/(3u^3)}</span>. With <span class="mx">xu=y</span>:</p>
+<span class="ansbox"><span class="mx">y=c\,e^{-x^3/(3y^3)}</span></span>
+</div>
+<div class="box warn"><span class="lab">Correction from the notebook</span>
+<p>The notebook's last line was <span class="mx">x=u+e^{-1/(3u^3)}+c</span>. Logarithms combine into a <strong>product</strong>, not a sum: <span class="mx">\ln|x|+\ln|u|-\ln|c|=\ln|xu/c|</span>.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">(x^2-3y^2)\,dx+2xy\,dy=0</span></span>
+<p>Degree 2 both. <span class="mx">\dfrac{dy}{dx}=\dfrac{3y^2-x^2}{2xy}=\dfrac{3u^2-1}{2u}</span>. With <span class="mx">y=ux</span>:</p>
+<div class="mathblock"><span class="mx d">u+x\frac{du}{dx}=\frac{3u^2-1}{2u}\ \Rightarrow\ x\frac{du}{dx}=\frac{u^2-1}{2u}\ \Rightarrow\ \frac{2u\,du}{u^2-1}=\frac{dx}{x}.</span></div>
+<p><span class="mx">\ln|u^2-1|=\ln|x|+\ln|c|=\ln|cx|\Rightarrow u^2-1=cx\Rightarrow\dfrac{y^2}{x^2}-1=cx</span>:</p>
+<span class="ansbox"><span class="mx">y^2-x^2=cx^3</span></span>
+</div>
+
+<div class="box ex"><span class="lab">Example 3 (lecture) — <span class="mx">\left(y+\sqrt{x^2+y^2}\right)dx-x\,dy=0</span></span>
+<p>Degree 1. For <span class="mx">x&gt;0</span>: <span class="mx">\dfrac{dy}{dx}=\dfrac yx+\sqrt{1+\left(\frac yx\right)^2}</span>, so <span class="mx">u+xu'=u+\sqrt{1+u^2}</span>:</p>
+<div class="mathblock"><span class="mx d">\int\frac{du}{\sqrt{1+u^2}}=\int\frac{dx}{x}\ \Rightarrow\ \ln\left(u+\sqrt{u^2+1}\right)=\ln|x|+\ln|c|\ \Rightarrow\ u+\sqrt{u^2+1}=cx .</span></div>
+<p>Multiply by <span class="mx">x</span>: <span class="ansbox"><span class="mx">y+\sqrt{x^2+y^2}=cx^2</span></span></p>
+<p>(Recall: <span class="mx">u=\tan\theta</span> gives <span class="mx">\int\sec\theta\,d\theta=\ln|\sec\theta+\tan\theta|=\ln\big(u+\sqrt{u^2+1}\big)</span>.)</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">(x^2+y^2)\,dx+(x^2-xy)\,dy=0</span></span>
+<p><span class="mx">\dfrac{dy}{dx}=\dfrac{x^2+y^2}{xy-x^2}=\dfrac{1+u^2}{u-1}</span>. Then <span class="mx">x\,u'=\dfrac{1+u^2}{u-1}-u=\dfrac{u+1}{u-1}</span>:</p>
+<div class="mathblock"><span class="mx d">\int\frac{dx}{x}=\int\frac{u-1}{u+1}du=\int\left(1-\frac{2}{u+1}\right)du\ \Rightarrow\ \ln|x|=u-2\ln|u+1|+\ln|c| .</span></div>
+<p><span class="mx">\ln\big|x(u+1)^2/c\big|=u\Rightarrow x(u+1)^2=ce^{u}</span>; with <span class="mx">u=y/x</span>: <span class="ansbox"><span class="mx">(x+y)^2=c\,x\,e^{y/x}</span></span></p>
+</div>
+
+<div class="box ex"><span class="lab">Example 5 (instructor's quiz) — which form does the substitution give?</span>
+<p><span class="mx">\left(xe^{y/x}-\dfrac{y^2}{x}\right)dx+y\,dy=0</span>. Since <span class="mx">y/x</span> appears, use <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>, <span class="mx">\frac{y^2}{x}=u^2x</span>:</p>
+<div class="mathblock"><span class="mx d">(xe^u-u^2x)\,dx+ux(u\,dx+x\,du)=0\ \Rightarrow\ xe^u\,dx+ux^2\,du=0\ \Rightarrow\ \boxed{e^u\,dx+ux\,du=0}</span></div>
+<p>To finish: <span class="mx">\dfrac{dx}{x}=-ue^{-u}du\Rightarrow\ln|x|=(u+1)e^{-u}+c</span>, i.e. <span class="mx">\ln|x|=\left(\dfrac yx+1\right)e^{-y/x}+c</span>.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Quiz sorusunun mantığı</span>
+<p>Hoca "uygun dönüşümle denklemin yeni hali hangisi?" diye soruyor: sadece <span class="mx">y=ux</span> ve <span class="mx">dy=u\,dx+x\,du</span>'yu yerine koyup <strong>sadeleştir</strong>. Burada <span class="mx">-u^2x\,dx</span> ile <span class="mx">+u^2x\,dx</span> birbirini götürüyor; bu tür sadeleşmeler homojen denklemlerin tipik özelliği. Klasik sınavda bu adımı mutlaka açık göster.</p>
+</div>
+
+<h3 class="ch" id="u4-red">Equations reducible to homogeneous form</h3>
+<p>Consider</p>
+<div class="mathblock"><span class="mx d">y'=f\!\left(\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}\right),\qquad \ell_1:\ a_1x+b_1y+c_1=0,\quad \ell_2:\ a_2x+b_2y+c_2=0 .</span></div>
+<div class="box recipe"><span class="lab">Case 1 — the lines intersect <span class="mx">\left(\begin{vmatrix}a_1&amp;b_1\\a_2&amp;b_2\end{vmatrix}\neq0\right)</span></span>
+<p>Let <span class="mx">(x_0,y_0)</span> be the intersection point. Put <span class="mx">x=x_0+X,\ y=y_0+Y</span> (<span class="mx">dx=dX</span>, <span class="mx">dy=dY</span>). The constants disappear:</p>
+<div class="mathblock"><span class="mx d">\frac{dY}{dX}=f\!\left(\frac{a_1X+b_1Y}{a_2X+b_2Y}\right)\quad\text{— homogeneous; then }Y=uX .</span></div>
+</div>
+<div class="box recipe"><span class="lab">Case 2 — the lines are parallel <span class="mx">\left(\dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\right)</span></span>
+<p>Then <span class="mx">a_2x+b_2y=k(a_1x+b_1y)</span>. Put <span class="mx">z=a_1x+b_1y</span>; the equation becomes <strong>separable</strong> in <span class="mx">z</span> and <span class="mx">x</span>.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Payda ve paydadaki doğrular <strong>kesişiyorsa</strong> orijini kesişim noktasına taşı; sabitler kaybolur ve denklem homojen olur. Doğrular <strong>paraleldeyse</strong> kesişim yoktur; o zaman ortak ifadeye <span class="mx">z</span> de, denklem ayrılabilir olur. En sonda <span class="mx">X=x-x_0</span>, <span class="mx">Y=y-y_0</span> (ya da <span class="mx">z</span>) yerine koy.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 6 (lecture) — <span class="mx">\dfrac{dy}{dx}=2\left(\dfrac{y+1}{x+y-2}\right)^2</span></span>
+<p><span class="mx">y+1=0,\ x+y-2=0\Rightarrow(x_0,y_0)=(3,-1)</span>. <span class="mx">x=3+X</span>, <span class="mx">y=-1+Y</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{dY}{dX}=2\left(\frac{Y}{X+Y}\right)^2 .</span></div>
+<p><span class="mx">Y=uX</span>: <span class="mx">u+Xu'=\dfrac{2u^2}{(1+u)^2}\Rightarrow Xu'=-\dfrac{u(u^2+1)}{(1+u)^2}</span>. Using <span class="mx">\dfrac{(1+u)^2}{u(u^2+1)}=\dfrac1u+\dfrac{2}{u^2+1}</span>:</p>
+<div class="mathblock"><span class="mx d">\ln|X|+\ln|c|=-\ln|u|-2\arctan u\ \Rightarrow\ \ln|cY|=-2\arctan\frac YX .</span></div>
+<p>With <span class="mx">X=x-3,\ Y=y+1</span>: <span class="ansbox"><span class="mx">\ln|c(y+1)|=-2\arctan\dfrac{y+1}{x-3}</span></span></p>
+</div>
+<div class="box warn"><span class="lab">Correction from the notebook</span>
+<p>The minus sign was lost in the last line of the notebook. From <span class="mx">\ln|Yc|+2\arctan\frac YX=0</span> we get <span class="mx">\ln|c(y+1)|=-2\arctan\frac{y+1}{x-3}</span>.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 7 (lecture) — <span class="mx">(x+y+1)\,dx+(2x+2y-3)\,dy=0</span></span>
+<p><span class="mx">\ell_1:x+y+1=0</span> and <span class="mx">\ell_2:2x+2y-3=0</span> are parallel. <span class="mx">z=x+y</span>, <span class="mx">dy=dz-dx</span>:</p>
+<div class="mathblock"><span class="mx d">(z+1)dx+(2z-3)(dz-dx)=0\ \Rightarrow\ (4-z)\,dx+(2z-3)\,dz=0 .</span></div>
+<div class="mathblock"><span class="mx d">x=\int\frac{3-2z}{4-z}dz=\int\left(2+\frac{5}{z-4}\right)dz=2z+5\ln|z-4|+c .</span></div>
+<p>With <span class="mx">z=x+y</span>: <span class="mx">x=2x+2y+5\ln|4-x-y|+c</span>:</p>
+<span class="ansbox"><span class="mx">x+2y+5\ln|4-x-y|+c=0</span></span>
+</div>
+</section>

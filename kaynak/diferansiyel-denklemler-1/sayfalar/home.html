@@ -1,0 +1,38 @@
+<section class="sheet" id="home"><div class="tab ">Başlangıç</div><h2 class="title">Diferansiyel Denklemler 1 Notları<small>Kaynak: Ross, <em>Differential Equations</em> + hocanın ders notları + YTÜ çıkmış sorular</small></h2>
+<p>This notebook covers everything up to the first midterm, from the classification of differential equations to the method of undetermined coefficients (UC method). It is written in <strong>English</strong>, like the course, and every part has a yellow <strong>Türkçe açıklama</strong> box.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu defter nasıl kullanılır?</span>
+<ol><li><strong>Bölüm 1 — Konu anlatımı + testler.</strong> Her ünitede önce konu anlatılıyor; pembe <strong>Example</strong> kutuları hocanın defterindeki ve kitaptaki çözümlü örnekler. Kâğıda kendin de yaz.</li><li>Her ünitenin sonunda <strong>2 test</strong> var: <strong>Test A (Orta)</strong> ve <strong>Test B (Zor)</strong>, 6'şar klasik soru. Çözümler testin altındaki kapalı kutuda; önce kendin dene, sonra aç.</li><li><strong>Bölüm 2 — Çıkmış sınavlar.</strong> 2016, 2016 yaz okulu ve 2017 YTÜ vizeleri ile ek bir derleme, adım adım çözümlü. (Bunlar servis dersinin sınavları; bizim dersimiz matematik bölümünün dersi, o yüzden sadece fikir versin diye.)</li><li><strong>Bölüm 3 — 5 deneme vizesi.</strong> Her biri 5 klasik soru: 1 kolay, 2 orta, 2 zor. Hocanın quizindeki düşünme tarzıyla hazırlandı ("hangi dönüşüm?", "hangi <span class="mx">a</span> değeri için tam/integral çarpanı olur?", "Bernoulli'yi lineere çevir").</li><li><strong>Bölüm 4 — Son tekrar.</strong> Sınavdan önce bakılacak formül ve taktik kâğıdı.</li></ol>
+</div>
+<div class="toc-grid">
+<a href="#u1"><b>1 · Basic concepts</b><span>Sınıflandırma, çözüm, eğri ailesi</span></a>
+<a href="#u2"><b>2 · Existence &amp; uniqueness</b><span>Varlık–teklik teoremleri, Lipschitz</span></a>
+<a href="#u3"><b>3 · Separable equations</b><span>Ayrılabilir denklemler, kayıp çözümler</span></a>
+<a href="#u4"><b>4 · Homogeneous equations</b><span>y = ux, kesişen/paralel doğrular</span></a>
+<a href="#u5"><b>5 · Exact eqns &amp; integrating factors</b><span>Tam diferansiyel, λ(x), λ(y), xᵐyⁿ</span></a>
+<a href="#u6"><b>6 · First-order linear</b><span>İntegral çarpanı, parametrelerin değişimi</span></a>
+<a href="#u7"><b>7 · Bernoulli &amp; Riccati</b><span>v = y¹⁻ⁿ, y = y₁ + 1/u</span></a>
+<a href="#u8"><b>8 · Clairaut &amp; Lagrange</b><span>Genel ve tekil çözüm</span></a>
+<a href="#u9"><b>9 · Higher-order linear</b><span>Wronskian, karakteristik denklem</span></a>
+<a href="#u10"><b>10 · UC &amp; variation of parameters</b><span>Belirsiz katsayılar, parametrelerin değişimi</span></a>
+<a href="#p2016"><b>Çıkmış sınavlar</b><span>2016 · 2016 yaz · 2017 · derleme</span></a>
+<a href="#d1"><b>Deneme vizeleri 1–5</b><span>5'er klasik soru, puanlı çözüm</span></a>
+<a href="#cheat"><b>Son tekrar</b><span>Formül + taktik kâğıdı</span></a>
+</div>
+<h3 class="ch" id="home-type">How to recognize a first-order equation</h3>
+<p>Most first-midterm questions are "here is an equation — solve it". The hard part is choosing the method. Run through this list <strong>in order</strong>:</p>
+<table class="dec"><thead><tr><th>Check</th><th>Type</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Can I write <span class="mx">y'=g(x)h(y)</span>?</td><td>Separable</td><td>Separate, integrate; check <span class="mx">h(y)=0</span> (lost solutions)</td></tr>
+<tr><td>Is <span class="mx">y'=F(y/x)</span>, or are <span class="mx">M,N</span> homogeneous of the same degree?</td><td>Homogeneous</td><td><span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span></td></tr>
+<tr><td>Is <span class="mx">y'=f\!\left(\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}\right)</span>?</td><td>Reducible</td><td>Lines intersect: shift to <span class="mx">(x_0,y_0)</span>. Parallel: <span class="mx">z=a_1x+b_1y</span></td></tr>
+<tr><td>Is <span class="mx">M_y=N_x</span>?</td><td>Exact</td><td>Find <span class="mx">f</span> with <span class="mx">f_x=M</span>, <span class="mx">f_y=N</span>; answer <span class="mx">f=C</span></td></tr>
+<tr><td>Is <span class="mx">\frac{M_y-N_x}{N}</span> a function of <span class="mx">x</span> only, or <span class="mx">\frac{N_x-M_y}{M}</span> of <span class="mx">y</span> only?</td><td>Integrating factor</td><td><span class="mx">\lambda(x)</span> or <span class="mx">\lambda(y)</span>, then exact</td></tr>
+<tr><td>Is it <span class="mx">y'+P(x)y=Q(x)</span>? (or <span class="mx">x'+P(y)x=Q(y)</span>)</td><td>Linear</td><td><span class="mx">\lambda=e^{\int P}</span>, <span class="mx">(\lambda y)'=\lambda Q</span></td></tr>
+<tr><td>Is it <span class="mx">y'+P(x)y=Q(x)y^n</span>?</td><td>Bernoulli</td><td><span class="mx">v=y^{1-n}</span> → linear in <span class="mx">v</span></td></tr>
+<tr><td>Is it <span class="mx">y'=P y^2+Q y+R</span> with a given <span class="mx">y_1</span>?</td><td>Riccati</td><td><span class="mx">y=y_1+\frac1u</span> → linear in <span class="mx">u</span></td></tr>
+<tr><td>Is it <span class="mx">y=xy'+f(y')</span>?</td><td>Clairaut</td><td><span class="mx">p=y'</span>; <span class="mx">y=cx+f(c)</span> and singular solution</td></tr>
+<tr><td>Is it <span class="mx">y=x\,g(y')+f(y')</span>?</td><td>Lagrange</td><td><span class="mx">p=y'</span>; linear in <span class="mx">x(p)</span></td></tr>
+</tbody></table>
+<div class="box tr"><span class="lab">Türkçe açıklama — Sınav taktiği</span>
+<ul><li>Klasik sınavda puan <strong>adımlara</strong> verilir. İlk satırda denklemin türünü yaz ("This is a Bernoulli equation with <span class="mx">n=3</span>"), dönüşümü açıkça yaz, sonra hesapla.</li><li>Bir denklem birden fazla türe girebilir (ör. hem homojen hem tam). En kısa yolu seç; soru "integral çarpanı bularak çözün" diyorsa o yolu kullanmak zorundasın.</li><li>Bir tarafı <span class="mx">h(y)</span>'ye, <span class="mx">y^n</span>'e ya da <span class="mx">(p-g(p))</span>'ye <strong>bölmeden önce</strong> "bu sıfır olabilir mi?" diye sor: kaybolan sabit/tekil çözümler hocanın sevdiği bir detay (defterdeki düzeltmelere bak).</li><li><span class="mx">\ln|x|+\ln|c|=\ln|cx|</span>: logaritmalar toplanınca <strong>çarpım</strong> olur. Defterde bu hata birkaç kez düzeltilmiş.</li></ul>
+</div>
+</section>

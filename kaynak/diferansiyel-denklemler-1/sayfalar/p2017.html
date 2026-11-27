@@ -1,0 +1,27 @@
+<section class="sheet test" id="p2017"><div class="tab tv">Çıkmış Sınav</div>
+<h2 class="title tt">2017 · 1st Midterm (04.10.2017)</h2>
+<div class="exam-head">MAT2411 · 90 dk · 4 soru</div>
+<div class="q vq" id="p2017-q1"><div class="qhead"><span class="qn">1</span> <span class="tag">Bernoulli (n = √3)</span><a class="goto" href="#p2017-s1">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">\ (1-\sqrt3)\,y'+y\sec x=y^{\sqrt3}\sec x</span>.</p></div>
+<div class="q vq" id="p2017-q2"><div class="qhead"><span class="qn">2</span> <span class="tag">family of curves · separable</span><a class="goto" href="#p2017-s2">çözüme git ↓</a></div><p><strong>a)</strong> Find the differential equation of the family <span class="mx">c_1(x+2)+c_2(x+2)\ln(x+2)=y</span> <span class="mx">(c_1,c_2\in\mathbb R)</span>. <strong>b)</strong> Find the general solution of <span class="mx">y(x+3)\,dx+(x+2)(y\,dx-x\,dy)=0</span>.</p></div>
+<div class="q vq" id="p2017-q3"><div class="qhead"><span class="qn">3</span> <span class="tag">integrating factor λ(y)</span><a class="goto" href="#p2017-s3">çözüme git ↓</a></div><p>Show that <span class="mx">y^2dx+(3xy-e^y)\,dy=0</span> is not exact. Solve it by finding an integrating factor.</p></div>
+<div class="q vq" id="p2017-q4"><div class="qhead"><span class="qn">4</span> <span class="tag">Clairaut in disguise</span><a class="goto" href="#p2017-s4">çözüme git ↓</a></div><p>Consider <span class="mx">(y-xy')\left(x-\dfrac{y}{y'}\right)=-2</span>. Find the general solution and the singular solution in cartesian form. (Here <span class="mx">y'&gt;0</span>.)</p></div>
+<details class="key"><summary>Çözümler — 2017 · 1st Midterm (04.10.2017)</summary><div class="inner">
+<div class="sol" id="p2017-s1"><a class="goto" href="#p2017-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><strong>Bernoulli</strong> with <span class="mx">n=\sqrt3</span>. Divide by <span class="mx">y^{\sqrt3}</span>: <span class="mx">(1-\sqrt3)y^{-\sqrt3}y'+y^{1-\sqrt3}\sec x=\sec x</span>.</p>
+<p><span class="mx">u=y^{1-\sqrt3}\Rightarrow u'=(1-\sqrt3)y^{-\sqrt3}y'</span>. So <span class="mx">u'+(\sec x)\,u=\sec x</span> (linear).</p>
+<p><span class="mx">\lambda=e^{\int\sec x\,dx}=\sec x+\tan x</span>. <span class="mx">\big((\sec x+\tan x)u\big)'=\sec^2x+\sec x\tan x</span>, whose integral is <span class="mx">\tan x+\sec x</span>:</p>
+<div class="mathblock"><span class="mx d">(\sec x+\tan x)\,u=\tan x+\sec x+C\ \Rightarrow\ \boxed{y^{1-\sqrt3}=1+\frac{C}{\sec x+\tan x}}</span></div></div>
+<div class="sol" id="p2017-s2"><a class="goto" href="#p2017-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><strong>a)</strong> Two constants → two derivatives. <span class="mx">y'=c_1+c_2\ln(x+2)+c_2</span> ⇒ <span class="mx">(x+2)y'=y+c_2(x+2)</span>; and <span class="mx">y''=\dfrac{c_2}{x+2}</span> ⇒ <span class="mx">c_2(x+2)=(x+2)^2y''</span>. Hence</p>
+<span class="ansbox"><span class="mx">(x+2)^2y''-(x+2)y'+y=0</span></span>
+<p><strong>b)</strong> Collect: <span class="mx">\big[y(x+3)+y(x+2)\big]dx-x(x+2)\,dy=0\Rightarrow y(2x+5)\,dx=x(x+2)\,dy</span> — <strong>separable</strong>:</p>
+<div class="mathblock"><span class="mx d">\int\frac{2x+5}{x(x+2)}dx=\int\frac{dy}{y},\qquad\frac{2x+5}{x(x+2)}=\frac{5/2}{x}-\frac{1/2}{x+2}.</span></div>
+<p><span class="mx">\frac52\ln|x|-\frac12\ln|x+2|=\ln|y|+\ln|c|</span> ⇒ <span class="ansbox"><span class="mx">\dfrac{x^5}{x+2}=k\,y^2</span></span> (and <span class="mx">y\equiv0</span>).</p></div>
+<div class="sol" id="p2017-s3"><a class="goto" href="#p2017-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">M_y=2y\ne3y=N_x</span> ⇒ not exact. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{3y-2y}{y^2}=\dfrac1y</span> (only <span class="mx">y</span>) ⇒ <span class="mx">\lambda(y)=e^{\int dy/y}=y</span>.</p>
+<p><span class="mx">y^3dx+(3xy^2-ye^y)\,dy=0</span> is exact. <span class="mx">u=\int y^3dx=xy^3+H(y)</span>; <span class="mx">u_y=3xy^2+H'(y)=3xy^2-ye^y\Rightarrow H'=-ye^y</span>, <span class="mx">H=-(ye^y-e^y)</span>.</p>
+<span class="ansbox"><span class="mx">xy^3-ye^y+e^y=C</span></span></div>
+<div class="sol" id="p2017-s4"><a class="goto" href="#p2017-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">x-\dfrac y{y'}=\dfrac{xy'-y}{y'}</span>, so the equation is <span class="mx">-\dfrac{(y-xy')^2}{y'}=-2</span>, i.e. <span class="mx">(y-xy')^2=2y'</span>:</p>
+<div class="mathblock"><span class="mx d">y-xy'=\pm\sqrt2\sqrt{y'}\ \Rightarrow\ y=xy'\pm\sqrt2\sqrt{y'}\quad\text{(Clairaut)}.</span></div>
+<p><span class="mx">y'=p</span>: <span class="mx">y=xp\pm\sqrt2\sqrt p</span>. Differentiate: <span class="mx">p=p+xp'\pm\dfrac{\sqrt2}{2\sqrt p}p'\Rightarrow p'\left(x\pm\dfrac{\sqrt2}{2\sqrt p}\right)=0</span>.</p>
+<p><strong>G.S.</strong> (<span class="mx">p'=0</span>): <span class="ansbox"><span class="mx">y=cx\pm\sqrt{2c}</span></span></p>
+<p><strong>Singular:</strong> <span class="mx">x=\mp\dfrac{\sqrt2}{2\sqrt p}</span>, then <span class="mx">y=\mp\dfrac{\sqrt2}{2}\sqrt p\pm\sqrt2\sqrt p=\pm\dfrac{\sqrt2}{2}\sqrt p</span>. Multiply: <span class="mx">xy=-\dfrac{2}{4}=-\dfrac12</span>.</p>
+<span class="ansbox"><span class="mx">xy=-\dfrac12</span></span> (check: <span class="mx">y=-\frac1{2x}</span>, <span class="mx">y'=\frac1{2x^2}&gt;0</span> ✓)</div>
+</div></details></section>

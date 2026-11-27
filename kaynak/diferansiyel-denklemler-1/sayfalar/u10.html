@@ -1,0 +1,146 @@
+<section class="sheet" id="u10"><div class="tab ">Unit 10 · Konu Anlatımı</div><h2 class="title">10. Nonhomogeneous Equations — UC Method and Variation of Parameters<small>Belirsiz katsayılar yöntemi, UC fonksiyonu, UC kümesi, düzeltme (x ile çarpma), süperpozisyon, parametrelerin değişimi (Wronskian)</small></h2>
+
+<h3 class="ch" id="u10-thm">Structure of the general solution</h3>
+<p>We study</p>
+<div class="mathblock"><span class="mx d">a_0\frac{d^ny}{dx^n}+a_1\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}\frac{dy}{dx}+a_ny=F(x).\qquad(1)</span></div>
+<div class="box thm"><span class="lab">Theorem</span>
+<ol><li>Let <span class="mx">v</span> be <strong>any</strong> solution of the nonhomogeneous equation (1).</li><li>Let <span class="mx">u</span> be any solution of the corresponding homogeneous equation <span class="mx">a_0y^{(n)}+\dots+a_ny=0</span> (2).</li></ol>
+<p><strong>Conclusion:</strong> <span class="mx">u+v</span> is also a solution of (1). In particular the general solution of (1) is</p>
+<div class="mathblock"><span class="mx d">y=u(x)+v(x)=y_c+y_p,</span></div>
+<p><span class="mx">u=y_c</span> = <strong>complementary solution</strong> (G.S. of (2), Unit 9), <span class="mx">v=y_p</span> = <strong>particular solution</strong>.</p>
+</div>
+<p>Two methods give <span class="mx">y_p</span>: the <strong>method of undetermined coefficients (UC method)</strong> and <strong>variation of parameters</strong>. We study the UC method first, then variation of parameters (second order).</p>
+<h3 class="ch" id="u10-idea">The idea — an introductory example (lecture)</h3>
+<div class="box ex"><span class="lab">Example 1 — <span class="mx">y''-2y'-3y=2e^{4x}</span></span>
+<p>Guess <span class="mx">v=Ae^{4x}</span>: <span class="mx">v'=4Ae^{4x}</span>, <span class="mx">v''=16Ae^{4x}</span>.</p>
+<div class="mathblock"><span class="mx d">(16A-8A-3A)e^{4x}=2e^{4x}\ \Rightarrow\ 5A=2\ \Rightarrow\ A=\frac25,\qquad v=\frac25e^{4x}.</span></div>
+</div>
+<div class="box ex"><span class="lab">Example 2 — the almost identical <span class="mx">y''-2y'-3y=2e^{3x}</span></span>
+<p>Guess <span class="mx">v=Ae^{3x}</span>: <span class="mx">(9A-6A-3A)e^{3x}=2e^{3x}\Rightarrow0=2e^{3x}</span> — impossible!</p>
+<p>Reason: <span class="mx">m^2-2m-3=(m-3)(m+1)</span>, so <span class="mx">e^{3x}</span> <strong>is a solution of the homogeneous equation</strong> (it is in <span class="mx">y_c=c_1e^{3x}+c_2e^{-x}</span>). It gives <span class="mx">0</span> when substituted. <strong>Modify</strong> the guess: <span class="mx">v=Axe^{3x}</span>:</p>
+<div class="mathblock"><span class="mx d">v'=(A+3Ax)e^{3x},\quad v''=(6A+9Ax)e^{3x}\ \Rightarrow\ (6A+9Ax-2A-6Ax-3Ax)e^{3x}=4Ae^{3x}=2e^{3x}.</span></div>
+<p><span class="mx">A=\frac12</span>, <span class="ansbox"><span class="mx">v=\frac12xe^{3x}</span></span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>UC yönteminin fikri: sağ taraf <span class="mx">F(x)</span> "türev alınca kendine benzeyen" bir fonksiyonsa (üstel, sin/cos, polinom ve bunların çarpımları), özel çözüm de <strong>aynı ailedendir</strong>; sadece katsayıları bilinmiyor. Tahmini yaz, yerine koy, katsayıları eşitle. Tek tuzak: tahmindeki bir terim <strong>homojen denklemin çözümü</strong> ise yerine koyunca sıfır verir. O zaman tahmini <span class="mx">x</span> ile (gerekirse <span class="mx">x^2</span>, <span class="mx">x^3</span>, …) çarparız. Bu yüzden <strong>önce her zaman <span class="mx">y_c</span>'yi bul</strong>.</p>
+</div>
+
+<h3 class="ch" id="u10-def">UC functions and UC sets</h3>
+<div class="box def"><span class="lab">Definition — UC function</span>
+<p>A function is a <strong>UC function</strong> if it is either</p>
+<ol><li>one of: (i) <span class="mx">x^n</span> (<span class="mx">n</span> a non-negative integer), (ii) <span class="mx">e^{ax}</span> (<span class="mx">a\ne0</span> constant), (iii) <span class="mx">\sin(bx+c)</span> or <span class="mx">\cos(bx+c)</span> (<span class="mx">b\ne0</span>); or</li><li>a <strong>finite product</strong> of two or more such functions.</li></ol>
+</div>
+<div class="box def"><span class="lab">Definition — UC set</span>
+<p>Let <span class="mx">f</span> be a UC function. The set consisting of <span class="mx">f</span> itself and all linearly independent UC functions of which the successive derivatives of <span class="mx">f</span> are constant multiples or linear combinations, is called the <strong>UC set</strong> of <span class="mx">f</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">f(x)=x^3</span></span>
+<p><span class="mx">f'=3x^2</span>, <span class="mx">f''=6x</span>, <span class="mx">f'''=6</span>, <span class="mx">f^{(4)}=0</span>. UC set: <span class="ansbox"><span class="mx">\{x^3,x^2,x,1\}</span></span></p>
+</div>
+<table><thead><tr><th>UC function <span class="mx">f</span></th><th>UC set of <span class="mx">f</span></th></tr></thead><tbody>
+<tr><td><span class="mx">x^n</span></td><td><span class="mx">\{x^n,x^{n-1},\dots,x,1\}</span></td></tr>
+<tr><td><span class="mx">e^{ax}</span></td><td><span class="mx">\{e^{ax}\}</span></td></tr>
+<tr><td><span class="mx">\sin(bx+c)</span> or <span class="mx">\cos(bx+c)</span></td><td><span class="mx">\{\sin(bx+c),\cos(bx+c)\}</span></td></tr>
+<tr><td><span class="mx">x^ne^{ax}</span></td><td><span class="mx">\{x^ne^{ax},x^{n-1}e^{ax},\dots,xe^{ax},e^{ax}\}</span></td></tr>
+<tr><td><span class="mx">x^n\sin(bx+c)</span> or <span class="mx">x^n\cos(bx+c)</span></td><td><span class="mx">\{x^n\sin,x^n\cos,\dots,x\sin,x\cos,\sin,\cos\}</span></td></tr>
+<tr><td><span class="mx">e^{ax}\sin(bx+c)</span> or <span class="mx">e^{ax}\cos(bx+c)</span></td><td><span class="mx">\{e^{ax}\sin(bx+c),\ e^{ax}\cos(bx+c)\}</span></td></tr>
+<tr><td><span class="mx">x^ne^{ax}\sin(bx+c)</span> or <span class="mx">\cos</span></td><td><span class="mx">\{x^ke^{ax}\sin,\ x^ke^{ax}\cos:\ k=0,\dots,n\}</span></td></tr>
+</tbody></table>
+<h3 class="ch" id="u10-proc">The UC method step by step</h3>
+<div class="box recipe"><span class="lab">Procedure (Ross)</span>
+<ol><li>Find <span class="mx">y_c</span> (roots of the characteristic equation).</li><li>Write <span class="mx">F(x)</span> as a sum of UC functions <span class="mx">u_1+\dots+u_m</span> and form the UC set <span class="mx">S_i</span> of each term.</li><li>If one set is contained in another, drop the smaller one. If two sets are identical, keep one.</li><li><strong>Modification:</strong> if a set <span class="mx">S_i</span> contains a member that is a solution of the homogeneous equation (i.e. appears in <span class="mx">y_c</span>), multiply <strong>every member</strong> of <span class="mx">S_i</span> by the <strong>lowest</strong> power <span class="mx">x^k</span> for which the revised set contains no such member. (If the root is <span class="mx">k</span>-fold, usually <span class="mx">x^k</span>.)</li><li><span class="mx">y_p</span> = a linear combination of all members of the remaining (revised) sets with unknown coefficients <span class="mx">A,B,C,\dots</span></li><li>Substitute <span class="mx">y_p</span> into (1), equate coefficients of like terms, solve for <span class="mx">A,B,C,\dots</span></li><li><span class="mx">y=y_c+y_p</span>.</li></ol>
+</div>
+<div class="box note"><span class="lab">Superposition principle</span>
+<p>If <span class="mx">F=F_1+F_2</span> and <span class="mx">v_1</span>, <span class="mx">v_2</span> solve <span class="mx">L[y]=F_1</span> and <span class="mx">L[y]=F_2</span>, then <span class="mx">v_1+v_2</span> solves <span class="mx">L[y]=F_1+F_2</span>. So you may compute each part separately (and the modification is decided <strong>separately for each set</strong>).</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — kontrol listesi</span>
+<ul><li><strong>Önce <span class="mx">y_c</span></strong>, sonra tahmin. (<span class="mx">y_c</span>'yi bulmadan tahmin yazmak sınavda en çok puan kaybettiren hata.)</li><li><span class="mx">\sin</span> varsa tahmine <strong>mutlaka <span class="mx">\cos</span> da</strong> gir (ve tersi). <span class="mx">x^2</span> varsa <span class="mx">x</span> ve sabit de girer.</li><li>Çakışma kuralı: kümedeki <strong>herhangi bir</strong> eleman <span class="mx">y_c</span>'de varsa <strong>kümenin tamamını</strong> <span class="mx">x</span> ile çarp; hâlâ çakışma varsa <span class="mx">x^2</span> ile… (Katlı kökte bir kerede <span class="mx">x^k</span>.)</li><li>Çakışma kümeye göre karar verilir: bir kümeyi <span class="mx">x</span> ile çarpman diğerlerini etkilemez.</li><li>Sağ taraf toplam ise (süperpozisyon) her parçayı ayrı ayrı çöz, sonra topla — hesap çok daha temiz kalır.</li></ul>
+</div>
+
+<div class="box ex"><span class="lab">Example 3 (lecture/notebook) — <span class="mx">y''-3y'+2y=x^2e^x</span></span>
+<p><strong><span class="mx">y_c</span>:</strong> <span class="mx">m^2-3m+2=0\Rightarrow m=1,2</span>: <span class="mx">y_c=c_1e^x+c_2e^{2x}</span>.</p>
+<p><strong>UC set:</strong> <span class="mx">\{x^2e^x,xe^x,e^x\}</span>. The member <span class="mx">e^x</span> is in <span class="mx">y_c</span> (<span class="mx">m=1</span> is a simple root) ⇒ multiply by <span class="mx">x</span>: <span class="mx">\{x^3e^x,x^2e^x,xe^x\}</span> (no more overlap).</p>
+<div class="mathblock"><span class="mx d">y_p=(Ax^3+Bx^2+Cx)e^x .</span></div>
+<p><span class="mx">y_p'=\big[Ax^3+(3A+B)x^2+(2B+C)x+C\big]e^x</span>, <span class="mx">\;y_p''=\big[Ax^3+(6A+B)x^2+(6A+4B+C)x+(2B+2C)\big]e^x</span>.</p>
+<p>Substituting and dividing by <span class="mx">e^x</span> (the <span class="mx">x^3</span> terms cancel):</p>
+<div class="mathblock"><span class="mx d">-3Ax^2+(6A-2B)x+(2B-C)=x^2 .</span></div>
+<p><span class="mx">x^2</span>: <span class="mx">-3A=1\Rightarrow A=-\frac13</span>; <span class="mx">\;x</span>: <span class="mx">6A-2B=0\Rightarrow B=-1</span>; <span class="mx">\;x^0</span>: <span class="mx">2B-C=0\Rightarrow C=-2</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}-\left(\dfrac{x^3}{3}+x^2+2x\right)e^x</span></span>
+</div>
+<div class="box note"><span class="lab">Where the notebook stopped</span>
+<p>The lecture stopped at "the UC set is <span class="mx">\{x^2e^x,xe^x,e^x\}</span> … check <span class="mx">u(x)</span>!!! → <span class="mx">Ce^x</span> and <span class="mx">u(x)</span> are linearly dependent". The continuation is exactly the modification above.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 4 (notebook) — double root: <span class="mx">y''-2y'+y=x^2e^x</span></span>
+<p><span class="mx">(m-1)^2=0</span>: <span class="mx">y_c=c_1e^x+c_2xe^x</span>. UC set <span class="mx">\{x^2e^x,xe^x,e^x\}</span>: multiplying by <span class="mx">x</span> gives <span class="mx">\{x^3e^x,x^2e^x,xe^x\}</span> — <span class="mx">xe^x</span> still overlaps. Multiply by <span class="mx">x^2</span>: <span class="mx">\{x^4e^x,x^3e^x,x^2e^x\}</span>.</p>
+<p><span class="mx">y_p=(Ax^4+Bx^3+Cx^2)e^x</span>. After substitution the <span class="mx">x^4</span> and <span class="mx">x^3</span> terms cancel and</p>
+<div class="mathblock"><span class="mx d">\big(12Ax^2+6Bx+2C\big)e^x=x^2e^x\ \Rightarrow\ A=\tfrac1{12},\ B=C=0 .</span></div>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2xe^x+\dfrac{1}{12}x^4e^x</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 5 (notebook) — superposition: <span class="mx">y''-2y'-3y=2e^x-10\sin x</span></span>
+<p><span class="mx">y_c=c_1e^{3x}+c_2e^{-x}</span>. Sets: <span class="mx">\{e^x\}</span> and <span class="mx">\{\sin x,\cos x\}</span>, no overlap.</p>
+<p><span class="mx">v_1=Ae^x</span>: <span class="mx">(A-2A-3A)e^x=2e^x\Rightarrow A=-\frac12</span>.</p>
+<p><span class="mx">v_2=B\sin x+C\cos x</span>: <span class="mx">v_2''-2v_2'-3v_2=(-4B+2C)\sin x+(-2B-4C)\cos x=-10\sin x</span> <span class="mx">\Rightarrow-4B+2C=-10,\ -2B-4C=0\Rightarrow B=2,\ C=-1</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2e^{-x}-\dfrac12e^x+2\sin x-\cos x</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 6 (notebook) — 4th order: <span class="mx">y^{(4)}+2y'''-3y''=x+3e^{2x}</span></span>
+<p><span class="mx">m^2(m^2+2m-3)=m^2(m-1)(m+3)</span>: <span class="mx">y_c=c_1+c_2x+c_3e^x+c_4e^{-3x}</span>.</p>
+<ul><li><span class="mx">\{x,1\}</span>: both <span class="mx">1</span> and <span class="mx">x</span> are in <span class="mx">y_c</span> (<span class="mx">m=0</span> double) ⇒ multiply by <span class="mx">x^2</span>: <span class="mx">\{x^3,x^2\}</span>, <span class="mx">v_1=Ax^3+Bx^2</span>.</li><li><span class="mx">\{e^{2x}\}</span>: no overlap, <span class="mx">v_2=Ce^{2x}</span>.</li></ul>
+<p><span class="mx">v_1</span>: <span class="mx">2(6A)-3(6Ax+2B)=x\Rightarrow-18A=1,\ 12A-6B=0\Rightarrow A=-\frac1{18},\ B=-\frac19</span>. <span class="mx">v_2</span>: <span class="mx">(16+16-12)Ce^{2x}=3e^{2x}\Rightarrow C=\frac3{20}</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1+c_2x+c_3e^x+c_4e^{-3x}-\dfrac{x^3}{18}-\dfrac{x^2}{9}+\dfrac{3}{20}e^{2x}</span></span>
+</div>
+<h3 class="ch" id="u10-vp">Variation of parameters (second order)</h3>
+<p>UC works only when <span class="mx">F(x)</span> is a polynomial, exponential, <span class="mx">\sin</span>/<span class="mx">\cos</span> or a product of these. For <span class="mx">\sec x</span>, <span class="mx">\tan x</span>, <span class="mx">\ln x</span>, <span class="mx">e^x/x</span>, <span class="mx">1/x</span> … and for equations with <strong>variable coefficients</strong> (when <span class="mx">y_1,y_2</span> are known) we use <strong>variation of parameters</strong>: keep the form of <span class="mx">y_c=c_1y_1+c_2y_2</span>, but let the constants vary.</p>
+<div class="box thm"><span class="lab">Theorem (variation of parameters)</span>
+<p>Let <span class="mx">y''+p(x)y'+q(x)y=g(x)</span> with <span class="mx">p,q,g</span> continuous, and let <span class="mx">y_1,y_2</span> be linearly independent solutions of the homogeneous equation, <span class="mx">W=W(y_1,y_2)=y_1y_2'-y_1'y_2\neq0</span>. Then</p>
+<div class="mathblock"><span class="mx d">y_p=u_1y_1+u_2y_2,\qquad u_1'=-\frac{y_2\,g}{W},\qquad u_2'=\frac{y_1\,g}{W}.</span></div>
+<p>The general solution is <span class="mx">y=c_1y_1+c_2y_2+y_p</span>.</p>
+</div>
+<div class="box proof"><span class="lab">Where the formulas come from</span>
+<p>Look for <span class="mx">y_p=u_1y_1+u_2y_2</span> and <strong>impose</strong> the extra condition <span class="mx">u_1'y_1+u_2'y_2=0</span> (1). Then <span class="mx">y_p'=u_1y_1'+u_2y_2'</span> and <span class="mx">y_p''=u_1y_1''+u_2y_2''+u_1'y_1'+u_2'y_2'</span>. Substitute in the equation; the terms with <span class="mx">u_1</span> and <span class="mx">u_2</span> vanish because <span class="mx">y_1,y_2</span> solve the homogeneous equation, leaving</p>
+<div class="mathblock"><span class="mx d">u_1'y_1'+u_2'y_2'=g\qquad(2)</span></div>
+<p>(1) and (2) are a linear system for <span class="mx">u_1',u_2'</span> with determinant <span class="mx">W</span>. Cramer's rule gives <span class="mx">u_1'=\dfrac{\begin{vmatrix}0&amp;y_2\\g&amp;y_2'\end{vmatrix}}{W}=-\dfrac{y_2g}{W}</span> and <span class="mx">u_2'=\dfrac{\begin{vmatrix}y_1&amp;0\\y_1'&amp;g\end{vmatrix}}{W}=\dfrac{y_1g}{W}</span>. <span class="mx">\blacksquare</span></p>
+</div>
+<div class="box recipe"><span class="lab">Method</span>
+<ol><li>Solve the homogeneous equation: <span class="mx">y_1,y_2</span>. Compute <span class="mx">W=y_1y_2'-y_1'y_2</span>.</li><li><strong>Make the coefficient of <span class="mx">y''</span> equal to 1</strong> (divide the whole equation) — <span class="mx">g</span> is the right side <em>after</em> dividing.</li><li>Compute <span class="mx">u_1'=-\dfrac{y_2g}{W}</span>, <span class="mx">u_2'=\dfrac{y_1g}{W}</span>, integrate (no constants needed).</li><li><span class="mx">y_p=u_1y_1+u_2y_2</span>; drop any part of <span class="mx">y_p</span> that is a multiple of <span class="mx">y_1</span> or <span class="mx">y_2</span> (it is absorbed by <span class="mx">c_1,c_2</span>).</li></ol>
+</div>
+<div class="box note"><span class="lab">Higher order</span>
+<p>For an <span class="mx">n</span>-th order equation (leading coefficient 1) with solutions <span class="mx">y_1,\dots,y_n</span> of the homogeneous equation: <span class="mx">y_p=\sum u_ky_k</span> where <span class="mx">u_k'=\dfrac{g\,W_k}{W}</span> and <span class="mx">W_k</span> is the Wronskian with its <span class="mx">k</span>-th column replaced by <span class="mx">(0,\dots,0,1)^T</span>. For <span class="mx">n=2</span> this is exactly the formula above.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Parametrelerin değişimi: <span class="mx">y_c=c_1y_1+c_2y_2</span> sabitlerini <span class="mx">x</span>'e bağlı <span class="mx">u_1(x),u_2(x)</span> yaparsın. Sağ taraf <span class="mx">\sec x,\ \tan x,\ \ln x,\ 1/x</span> gibi <strong>UC kümesi olmayan</strong> bir fonksiyonsa ya da katsayılar değişkense UC çalışmaz, bu yöntem her zaman çalışır (ama integral almak gerekir). Üç tuzak: (i) önce denklemi <span class="mx">y''</span> katsayısı <strong>1</strong> olacak şekilde böl, <span class="mx">g</span>'yi ondan sonra oku; (ii) <span class="mx">W=y_1y_2'-y_1'y_2</span> işaretine dikkat, <span class="mx">u_1'</span>'nin önünde <strong>eksi</strong> var; (iii) integral sabiti yazma, <span class="mx">y_p</span> içinde <span class="mx">y_1</span> ya da <span class="mx">y_2</span>'nin katı çıkarsa at.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 7 (lecture) — <span class="mx">y''+y=\sec x</span></span>
+<p><span class="mx">y_c=c_1\cos x+c_2\sin x</span>, so <span class="mx">y_1=\cos x,\ y_2=\sin x</span>, <span class="mx">W=\cos^2x+\sin^2x=1</span>, <span class="mx">g=\sec x</span>.</p>
+<div class="mathblock"><span class="mx d">u_1'=-\sin x\sec x=-\tan x\Rightarrow u_1=\ln|\cos x|,\qquad u_2'=\cos x\sec x=1\Rightarrow u_2=x .</span></div>
+<p><span class="mx">y_p=\cos x\ln|\cos x|+x\sin x</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1\cos x+c_2\sin x+\cos x\ln|\cos x|+x\sin x</span></span>
+<p>UC cannot do this one: <span class="mx">\sec x</span> has infinitely many different derivatives, so no finite UC set exists.</p>
+</div>
+<div class="box ex"><span class="lab">Example 8 — <span class="mx">y''-2y'+y=\dfrac{e^x}{x}\ (x&gt;0)</span></span>
+<p><span class="mx">y_c=(c_1+c_2x)e^x</span>: <span class="mx">y_1=e^x,\ y_2=xe^x</span>. <span class="mx">W=e^x(e^x+xe^x)-e^x\cdot xe^x=e^{2x}</span>.</p>
+<div class="mathblock"><span class="mx d">u_1'=-\frac{xe^x\cdot e^x/x}{e^{2x}}=-1\Rightarrow u_1=-x,\qquad u_2'=\frac{e^x\cdot e^x/x}{e^{2x}}=\frac1x\Rightarrow u_2=\ln x .</span></div>
+<p><span class="mx">y_p=-xe^x+xe^x\ln x</span>. The term <span class="mx">-xe^x=-y_2</span> is a multiple of <span class="mx">y_2</span>, so drop it:</p>
+<span class="ansbox"><span class="mx">y=(c_1+c_2x)e^x+xe^x\ln x</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 9 — <span class="mx">y''+4y=\tan2x</span></span>
+<p><span class="mx">y_1=\cos2x,\ y_2=\sin2x</span>, <span class="mx">W=2\cos^22x+2\sin^22x=2</span>. <span class="mx">u_1'=-\dfrac{\sin2x\tan2x}{2}=-\dfrac{\sin^22x}{2\cos2x}=-\dfrac{1-\cos^22x}{2\cos2x}=-\dfrac12(\sec2x-\cos2x)</span> <span class="mx">\Rightarrow u_1=-\dfrac14\ln|\sec2x+\tan2x|+\dfrac14\sin2x</span>. <span class="mx">u_2'=\dfrac{\cos2x\tan2x}{2}=\dfrac{\sin2x}{2}\Rightarrow u_2=-\dfrac14\cos2x</span>.</p>
+<div class="mathblock"><span class="mx d">y_p=u_1\cos2x+u_2\sin2x=-\tfrac14\cos2x\ln|\sec2x+\tan2x|+\tfrac14\sin2x\cos2x-\tfrac14\sin2x\cos2x .</span></div>
+<p>The last two terms cancel:</p>
+<span class="ansbox"><span class="mx">y=c_1\cos2x+c_2\sin2x-\dfrac14\cos2x\,\ln|\sec2x+\tan2x|</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 10 — variable coefficients: <span class="mx">x^2y''-2xy'+2y=x^3\ (x&gt;0)</span></span>
+<p>The homogeneous equation is of Euler type: <span class="mx">y=x^m</span> gives <span class="mx">m(m-1)-2m+2=(m-1)(m-2)=0</span>, so <span class="mx">y_1=x,\ y_2=x^2</span>, <span class="mx">W=x\cdot2x-1\cdot x^2=x^2</span>.</p>
+<p><strong>Divide by <span class="mx">x^2</span> first:</strong> <span class="mx">y''-\dfrac2xy'+\dfrac2{x^2}y=x</span>, so <span class="mx">g=x</span> (not <span class="mx">x^3</span>!).</p>
+<div class="mathblock"><span class="mx d">u_1'=-\frac{x^2\cdot x}{x^2}=-x\Rightarrow u_1=-\frac{x^2}{2},\qquad u_2'=\frac{x\cdot x}{x^2}=1\Rightarrow u_2=x .</span></div>
+<p><span class="mx">y_p=-\dfrac{x^3}{2}+x^3=\dfrac{x^3}{2}</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1x+c_2x^2+\dfrac{x^3}{2}</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 11 — exponential integrals: <span class="mx">y''-3y'+2y=\dfrac1{1+e^{-x}}</span></span>
+<p><span class="mx">y_1=e^x,\ y_2=e^{2x}</span>, <span class="mx">W=e^x\cdot2e^{2x}-e^x\cdot e^{2x}=e^{3x}</span>.</p>
+<div class="mathblock"><span class="mx d">u_1'=-\frac{e^{2x}}{e^{3x}}\cdot\frac1{1+e^{-x}}=-\frac{e^{-x}}{1+e^{-x}}\Rightarrow u_1=\ln(1+e^{-x}).</span></div>
+<div class="mathblock"><span class="mx d">u_2'=\frac{e^{x}}{e^{3x}}\cdot\frac1{1+e^{-x}}=\frac{e^{-2x}}{1+e^{-x}}.</span></div>
+<p>With <span class="mx">t=e^{-x}</span>, <span class="mx">dx=-dt/t</span>: <span class="mx">\displaystyle\int\frac{t^2}{1+t}\cdot\frac{-dt}{t}=-\int\frac{t}{1+t}dt=-t+\ln(1+t)</span>, so <span class="mx">u_2=-e^{-x}+\ln(1+e^{-x})</span>. <span class="mx">y_p=e^x\ln(1+e^{-x})+e^{2x}\big(-e^{-x}+\ln(1+e^{-x})\big)=(e^x+e^{2x})\ln(1+e^{-x})-e^x</span>. Drop <span class="mx">-e^x</span> (<span class="mx">=-y_1</span>):</p>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+(e^x+e^{2x})\ln(1+e^{-x})</span></span>
+</div>
+</section>

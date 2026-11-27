@@ -1,0 +1,154 @@
+{
+  "kod": "MAT2091",
+  "klasor": "cebir-1",
+  "formul": [
+    "bilinmesi"
+  ],
+  "birim": null,
+  "sayfalar": [
+    {
+      "id": "kapak",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false
+    },
+    {
+      "id": "ozet",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-groups",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-perm",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-sub",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-cyclic",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-coset",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-normal",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-quot",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "n-simple",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "uygulama",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "ispatlar",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "dy",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "bilinmesi",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "zor",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "ps1",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "ps2",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "ps3",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "ps-ek",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "vize-analiz",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "vize-1",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "vize-2",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "vize-3",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "vize-4",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    }
+  ]
+}

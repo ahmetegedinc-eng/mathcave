@@ -1,0 +1,29 @@
+<section class="sheet test" id="t4a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 4A · Homogeneous Equations <span class="lvl m">Orta</span></h2>
+<div class="q " id="t4a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t4a-s1">çözüme git ↓</a></div><p>Which functions are homogeneous? Give the degree. (a) <span class="mx">x^2+xy-y^2</span> (b) <span class="mx">\sqrt{x^3+y^3}</span> (c) <span class="mx">x^2+y</span> (d) <span class="mx">\dfrac xy\,e^{y/x}</span> (e) <span class="mx">\ln x-\ln y</span></p></div>
+<div class="q " id="t4a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t4a-s2">çözüme git ↓</a></div><p>Solve <span class="mx">(x+y)\,dx-(x-y)\,dy=0</span>.</p></div>
+<div class="q " id="t4a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t4a-s3">çözüme git ↓</a></div><p>Solve <span class="mx">xy'=y+xe^{y/x}</span>.</p></div>
+<div class="q " id="t4a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t4a-s4">çözüme git ↓</a></div><p>Solve the IVP <span class="mx">(x^2+2y^2)\,dx-xy\,dy=0,\ y(1)=1</span>.</p></div>
+<div class="q " id="t4a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t4a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">xy'=y+\sqrt{x^2-y^2}</span> <span class="mx">(x&gt;0)</span>.</p></div>
+<div class="q " id="t4a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t4a-s6">çözüme git ↓</a></div><p>(Quiz style) Using a suitable substitution, write <span class="mx">(y^2+xy)\,dx-x^2\,dy=0</span> as a separable equation and solve it.</p></div>
+<details class="key"><summary>Çözümler — Test 4A · Homogeneous Equations</summary><div class="inner">
+<div class="sol" id="t4a-s1"><a class="goto" href="#t4a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><ul><li><strong>(a)</strong> <span class="mx">t^2(x^2+xy-y^2)</span> → degree <strong>2</strong>.</li><li><strong>(b)</strong> <span class="mx">\sqrt{t^3(x^3+y^3)}=t^{3/2}\sqrt{x^3+y^3}</span> → degree <strong>3/2</strong>.</li><li><strong>(c)</strong> <span class="mx">t^2x^2+ty</span> → <strong>not</strong> homogeneous.</li><li><strong>(d)</strong> <span class="mx">\frac{tx}{ty}e^{ty/tx}=\frac xye^{y/x}</span> → degree <strong>0</strong>.</li><li><strong>(e)</strong> <span class="mx">\ln(tx)-\ln(ty)=\ln\frac xy</span> → degree <strong>0</strong>.</li></ul></div>
+<div class="sol" id="t4a-s2"><a class="goto" href="#t4a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>Both degree 1. <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>, divide by <span class="mx">x</span>:</p>
+<div class="mathblock"><span class="mx d">(1+u)\,dx-(1-u)(u\,dx+x\,du)=0\ \Rightarrow\ (1+u^2)\,dx=x(1-u)\,du .</span></div>
+<div class="mathblock"><span class="mx d">\frac{dx}{x}=\frac{1-u}{1+u^2}du\ \Rightarrow\ \ln|x|=\arctan u-\tfrac12\ln(1+u^2)+c .</span></div>
+<p><span class="mx">\ln|x|+\frac12\ln\left(1+\frac{y^2}{x^2}\right)=\ln\sqrt{x^2+y^2}</span>, so</p>
+<span class="ansbox"><span class="mx">\ln\sqrt{x^2+y^2}=\arctan\dfrac yx+c</span></span> (in polar coordinates: <span class="mx">r=Ce^{\theta}</span>, a spiral).</div>
+<div class="sol" id="t4a-s3"><a class="goto" href="#t4a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">y'=\dfrac yx+e^{y/x}=F(u)</span> with <span class="mx">F(u)=u+e^u</span>. <span class="mx">\;u+xu'=u+e^u\Rightarrow e^{-u}du=\dfrac{dx}{x}</span>:</p>
+<div class="mathblock"><span class="mx d">-e^{-u}=\ln|x|+c\ \Rightarrow\ \boxed{-e^{-y/x}=\ln|x|+c}\quad\left(y=-x\ln\big(-\ln|x|-c\big)\right).</span></div></div>
+<div class="sol" id="t4a-s4"><a class="goto" href="#t4a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p>Degree 2. <span class="mx">y=ux</span>:</p>
+<div class="mathblock"><span class="mx d">(1+2u^2)dx-u(u\,dx+x\,du)=0\ \Rightarrow\ (1+u^2)\,dx=xu\,du\ \Rightarrow\ \frac{dx}{x}=\frac{u\,du}{1+u^2}.</span></div>
+<p><span class="mx">\ln|x|=\frac12\ln(1+u^2)+c\Rightarrow x^2=C(1+u^2)=C\dfrac{x^2+y^2}{x^2}\Rightarrow x^4=C(x^2+y^2)</span>.</p>
+<p><span class="mx">y(1)=1</span>: <span class="mx">1=2C\Rightarrow C=\frac12</span>: <span class="mx">2x^4=x^2+y^2</span>, <span class="ansbox"><span class="mx">y=\sqrt{2x^4-x^2}</span></span> (positive root since <span class="mx">y(1)&gt;0</span>).</p></div>
+<div class="sol" id="t4a-s5"><a class="goto" href="#t4a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y'=u+\sqrt{1-u^2}</span> (for <span class="mx">x&gt;0</span>). <span class="mx">\;xu'=\sqrt{1-u^2}</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{du}{\sqrt{1-u^2}}=\frac{dx}{x}\ \Rightarrow\ \arcsin u=\ln x+c\ \Rightarrow\ \boxed{\arcsin\frac yx=\ln x+c}</span></div>
+<p>We divided by <span class="mx">\sqrt{1-u^2}</span>: <span class="mx">u=\pm1</span>, i.e. <span class="mx">y=\pm x</span>, are also solutions (<span class="mx">y=x</span>: <span class="mx">x=x+0</span> ✓; <span class="mx">y=-x</span>: <span class="mx">-x=-x+0</span> ✓) — singular solutions.</p></div>
+<div class="sol" id="t4a-s6"><a class="goto" href="#t4a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p>Degree 2 → <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>:</p>
+<div class="mathblock"><span class="mx d">(u^2x^2+ux^2)\,dx-x^2(u\,dx+x\,du)=0\ \Rightarrow\ \boxed{u^2\,dx-x\,du=0}</span></div>
+<p><span class="mx">\dfrac{du}{u^2}=\dfrac{dx}{x}\Rightarrow-\dfrac1u=\ln|x|+c\Rightarrow-\dfrac xy=\ln|x|+c</span>:</p>
+<span class="ansbox"><span class="mx">y=-\dfrac{x}{\ln|x|+c}</span></span>, and the lost solution <span class="mx">u=0</span>, i.e. <span class="mx">y\equiv0</span>.</div>
+</div></details></section>

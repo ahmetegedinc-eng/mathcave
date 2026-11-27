@@ -1,0 +1,71 @@
+<section class="sheet" id="u7"><div class="tab ">Unit 7 · Konu Anlatımı</div><h2 class="title">7. Bernoulli and Riccati Equations<small>v = y¹⁻ⁿ dönüşümü, y = y₁ + 1/u dönüşümü</small></h2>
+
+<h3 class="ch" id="u7-bern">The Bernoulli equation</h3>
+<div class="box def"><span class="lab">Definition</span>
+<p>An equation of the form</p>
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}+P(x)\,y=Q(x)\,y^n\qquad(1)</span></div>
+<p>is called a <strong>Bernoulli equation</strong>. If <span class="mx">n=0</span> or <span class="mx">n=1</span> it is already linear.</p>
+</div>
+<div class="box thm"><span class="lab">Theorem</span>
+<p>Let <span class="mx">n\ne0,1</span>. The transformation <span class="mx">\boxed{v=y^{1-n}}</span> reduces the Bernoulli equation to a <strong>linear</strong> equation in <span class="mx">v</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{dv}{dx}+(1-n)P(x)\,v=(1-n)\,Q(x).</span></div>
+</div>
+<div class="box proof"><span class="lab">Proof (lecture)</span>
+<p>Divide (1) by <span class="mx">y^n</span>: <span class="mx">\ y^{-n}\dfrac{dy}{dx}+P(x)\,y^{1-n}=Q(x)</span>.</p>
+<p>With <span class="mx">v=y^{1-n}</span>: <span class="mx">\dfrac{dv}{dx}=(1-n)y^{-n}\dfrac{dy}{dx}</span>, i.e. <span class="mx">y^{-n}\dfrac{dy}{dx}=\dfrac{1}{1-n}\dfrac{dv}{dx}</span>. Substituting:</p>
+<div class="mathblock"><span class="mx d">\frac{1}{1-n}\frac{dv}{dx}+P(x)v=Q(x)\ \Longrightarrow\ \frac{dv}{dx}+(1-n)P(x)v=(1-n)Q(x).\qquad\blacksquare</span></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Bernoulli = "lineer denklem + sağda <span class="mx">y^n</span>". Önce <strong><span class="mx">y^n</span>'e böl</strong>, sonra <span class="mx">v=y^{1-n}</span> de. <span class="mx">v'</span>'nü hesaplayıp <span class="mx">y^{-n}y'</span> yerine <span class="mx">\frac{v'}{1-n}</span> yaz; denklem <span class="mx">v</span>'de lineer olur, Ünite 6'daki gibi çöz, sonda <span class="mx">y</span>'ye dön. Dikkat:</p>
+<ul><li><span class="mx">n&gt;0</span> ise <span class="mx">y\equiv0</span> da bir çözümdür (<span class="mx">y^n</span>'e bölerken kaybolur).</li><li>Quizdeki gibi önce denklemi <strong>standart forma</strong> getir (<span class="mx">y'</span>'nün katsayısı 1 olsun), <span class="mx">n</span>'yi oku.</li><li><span class="mx">n</span> kesirli ya da irrasyonel olabilir (2017 sınavında <span class="mx">n=\sqrt3</span>!). Yöntem aynı.</li></ul>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y'+y=xy^3</span></span>
+<p><span class="mx">n=3</span>, <span class="mx">v=y^{-2}</span>, <span class="mx">v'=-2y^{-3}y'</span>. Divide by <span class="mx">y^3</span>: <span class="mx">y^{-3}y'+y^{-2}=x\Rightarrow-\dfrac{v'}{2}+v=x\Rightarrow v'-2v=-2x</span>. <span class="mx">\lambda=e^{-2x}</span>: <span class="mx">(e^{-2x}v)'=-2xe^{-2x}</span>. By parts: <span class="mx">\int-2xe^{-2x}dx=xe^{-2x}+\dfrac{e^{-2x}}{2}</span>.</p>
+<div class="mathblock"><span class="mx d">e^{-2x}v=e^{-2x}\left(x+\tfrac12\right)+c\ \Rightarrow\ y^{-2}=x+\frac12+ce^{2x}\ \Rightarrow\ \boxed{y=\left(x+\tfrac12+ce^{2x}\right)^{-1/2}}</span></div>
+<p>and <span class="mx">y\equiv0</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (instructor's quiz) — which linear equation?</span>
+<p><span class="mx">\dfrac1x\,y'+\dfrac{2}{x^2}\,y=-x\sec^2x\,y^2</span>. Multiply by <span class="mx">x</span>: <span class="mx">\;y'+\dfrac2x\,y=-x^2\sec^2x\;y^2</span> → Bernoulli, <span class="mx">n=2</span>, <span class="mx">u=y^{-1}</span>, <span class="mx">u'=-y^{-2}y'</span>.</p>
+<p>Divide by <span class="mx">y^2</span>: <span class="mx">y^{-2}y'+\dfrac2x\,y^{-1}=-x^2\sec^2x\Rightarrow-u'+\dfrac2xu=-x^2\sec^2x</span>:</p>
+<div class="mathblock"><span class="mx d">\boxed{\frac{du}{dx}-\frac2x\,u=x^2\sec^2x}</span></div>
+<p>Finishing: <span class="mx">\lambda=x^{-2}</span>, <span class="mx">(u/x^2)'=\sec^2x\Rightarrow u=x^2(\tan x+C)</span>, so <span class="mx">y=\dfrac{1}{x^2(\tan x+C)}</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 3 (YTÜ 2016) — <span class="mx">y^3y'+\dfrac{y^4}{2x}-x=0,\ y(1)=2</span></span>
+<p><span class="mx">y'+\dfrac{1}{2x}y=xy^{-3}</span>: Bernoulli with <span class="mx">n=-3</span>, so <span class="mx">z=y^{1-(-3)}=y^4</span>, <span class="mx">z'=4y^3y'</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{z'}{4}+\frac{z}{2x}=x\ \Rightarrow\ z'+\frac2xz=4x,\qquad\lambda=x^2,\quad(x^2z)'=4x^3 .</span></div>
+<p><span class="mx">x^2z=x^4+K\Rightarrow y^4=x^2+\dfrac{K}{x^2}</span>. <span class="mx">y(1)=2</span>: <span class="mx">16=1+K</span>, <span class="mx">K=15</span>. <span class="ansbox"><span class="mx">y^4=\dfrac{x^4+15}{x^2}</span></span></p>
+</div>
+
+<h3 class="ch" id="u7-ricc">The Riccati equation</h3>
+<div class="box def"><span class="lab">Definition</span>
+<div class="mathblock"><span class="mx d">y'=P(x)\,y^2+Q(x)\,y+R(x)\qquad(1)</span></div>
+<p>is the (nonlinear) <strong>Riccati equation</strong>. It cannot be solved in general, but if <strong>one particular solution <span class="mx">y_1(x)</span> is known</strong>, the change of variables</p>
+<div class="mathblock"><span class="mx d">\boxed{\,y=y_1(x)+\frac{1}{u(x)}\,}\qquad y'=y_1'-\frac{u'}{u^2}</span></div>
+<p>reduces it to a <strong>linear</strong> equation in <span class="mx">u</span>.</p>
+</div>
+<div class="box proof"><span class="lab">Derivation of the linear equation</span>
+<p>Substitute into (1) and use <span class="mx">y_1'=Py_1^2+Qy_1+R</span>:</p>
+<div class="mathblock"><span class="mx d">y_1'-\frac{u'}{u^2}=P\left(y_1^2+\frac{2y_1}{u}+\frac1{u^2}\right)+Q\left(y_1+\frac1u\right)+R\ \Rightarrow\ -\frac{u'}{u^2}=\frac{2Py_1+Q}{u}+\frac{P}{u^2}.</span></div>
+<p>Multiply by <span class="mx">-u^2</span>:</p>
+<div class="mathblock"><span class="mx d">\boxed{\ u'+\big(2P(x)y_1(x)+Q(x)\big)u=-P(x)\ }</span></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Riccati'de <span class="mx">y^2</span> terimi var; bu yüzden tek başına çözülemez, <strong>bir özel çözüm verilmeli</strong> (soru "<span class="mx">y_1=\dots</span> bir özel çözüm olduğuna göre" der). <span class="mx">y=y_1+\frac1u</span> koy: <span class="mx">y_1</span>'in kendisi denklemi sağladığı için <span class="mx">y_1</span>'li terimler gider, <span class="mx">u</span> için lineer denklem kalır. Formülü ezberleyebilirsin ama klasik sınavda yerine koyup sadeleştirmeyi <strong>göstermen</strong> daha çok puan getirir. Önce verilen <span class="mx">y_1</span>'in gerçekten çözüm olduğunu kontrol etmek de iyi bir adımdır. (Bazen soru <span class="mx">y_1=ax</span> veya <span class="mx">y_1=a/x</span> biçiminde çözümü <strong>senin bulmanı</strong> ister.)</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">x(x-1)y'-(2x+1)y+y^2+2x=0</span>, <span class="mx">\ y_1=x</span></span>
+<p>Check: <span class="mx">x(x-1)\cdot1-(2x+1)x+x^2+2x=x^2-x-2x^2-x+x^2+2x=0</span> ✓.</p>
+<p><span class="mx">y=x+\dfrac1u</span>, <span class="mx">y'=1-\dfrac{u'}{u^2}</span>:</p>
+<div class="mathblock"><span class="mx d">x(x-1)\left(1-\frac{u'}{u^2}\right)-(2x+1)\left(x+\frac1u\right)+\left(x+\frac1u\right)^2+2x=0 .</span></div>
+<p>The terms without <span class="mx">u</span> cancel (that is <span class="mx">y_1</span> being a solution). What remains, multiplied by <span class="mx">-\dfrac{u^2}{x(x-1)}</span>:</p>
+<div class="mathblock"><span class="mx d">u'+\frac{1}{x(x-1)}u=\frac{1}{x(x-1)}\qquad\text{(linear in }u).</span></div>
+<p><span class="mx">\lambda=e^{\int\frac{dx}{x(x-1)}}=e^{\ln\left|\frac{x-1}{x}\right|}=\dfrac{x-1}{x}</span>, <span class="mx">\;(\lambda u)'=\dfrac{1}{x^2}\Rightarrow\dfrac{x-1}{x}u=-\dfrac1x+c\Rightarrow u=\dfrac{cx-1}{x-1}</span>.</p>
+<span class="ansbox"><span class="mx">y=x+\dfrac{x-1}{cx-1}</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 5 (YTÜ exam) — <span class="mx">y'=1+t^2-2ty+y^2</span>, <span class="mx">\ y_1(t)=t</span></span>
+<p><span class="mx">y=t+\frac1u</span>, <span class="mx">y'=1-\frac{u'}{u^2}</span>:</p>
+<div class="mathblock"><span class="mx d">1-\frac{u'}{u^2}=1+t^2-2t\left(t+\frac1u\right)+\left(t+\frac1u\right)^2=1+\frac1{u^2}\ \Rightarrow\ u'=-1\ \Rightarrow\ u=C-t .</span></div>
+<span class="ansbox"><span class="mx">y=t+\dfrac{1}{C-t}</span></span>
+</div>
+</section>

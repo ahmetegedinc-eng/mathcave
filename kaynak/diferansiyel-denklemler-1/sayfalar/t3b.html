@@ -1,0 +1,30 @@
+<section class="sheet test" id="t3b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 3B · Separable Equations <span class="lvl h">Zor</span></h2>
+<div class="q " id="t3b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t3b-s1">çözüme git ↓</a></div><p>Solve <span class="mx">\dfrac{dy}{dx}=\cos(x-y)</span>.</p></div>
+<div class="q " id="t3b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t3b-s2">çözüme git ↓</a></div><p>Solve <span class="mx">(x^2-1)\,y'=y^2-1</span>.</p></div>
+<div class="q " id="t3b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t3b-s3">çözüme git ↓</a></div><p>Solve <span class="mx">\tan x\,dx+\tan y\,dy=0,\ y(0)=\dfrac\pi3</span>.</p></div>
+<div class="q " id="t3b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t3b-s4">çözüme git ↓</a></div><p>Solve <span class="mx">\dfrac{dy}{dx}=\dfrac{1-x-y}{x+y}</span>.</p></div>
+<div class="q " id="t3b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t3b-s5">çözüme git ↓</a></div><p>At every point <span class="mx">(x,y)</span> the slope of a curve equals <span class="mx">xy^2</span>, and the curve passes through <span class="mx">(0,1)</span>. Find the curve and the largest interval on which it is defined.</p></div>
+<div class="q " id="t3b-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t3b-s6">çözüme git ↓</a></div><p>Solve <span class="mx">xy'+y=y^2</span> and find all solutions.</p></div>
+<details class="key"><summary>Çözümler — Test 3B · Separable Equations</summary><div class="inner">
+<div class="sol" id="t3b-s1"><a class="goto" href="#t3b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">u=x-y</span>, <span class="mx">u'=1-y'=1-\cos u=2\sin^2\frac u2</span>. For <span class="mx">\sin\frac u2\ne0</span>:</p>
+<div class="mathblock"><span class="mx d">\int\frac{du}{2\sin^2(u/2)}=\int dx\ \Rightarrow\ -\cot\frac u2=x+c .</span></div>
+<span class="ansbox"><span class="mx">\cot\dfrac{x-y}{2}=C-x</span></span>
+<p>Lost solutions: <span class="mx">\sin\frac u2=0\Rightarrow u=2k\pi\Rightarrow</span> <span class="ansbox"><span class="mx">y=x-2k\pi</span></span>, <span class="mx">k\in\mathbb Z</span> (check: <span class="mx">y'=1=\cos(2k\pi)</span> ✓).</p></div>
+<div class="sol" id="t3b-s2"><a class="goto" href="#t3b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">\dfrac{dy}{y^2-1}=\dfrac{dx}{x^2-1}</span>. Using <span class="mx">\displaystyle\int\frac{dt}{t^2-1}=\frac12\ln\left|\frac{t-1}{t+1}\right|</span> on both sides:</p>
+<div class="mathblock"><span class="mx d">\frac12\ln\left|\frac{y-1}{y+1}\right|=\frac12\ln\left|\frac{x-1}{x+1}\right|+c\ \Rightarrow</span></div>
+<span class="ansbox"><span class="mx">\dfrac{y-1}{y+1}=C\,\dfrac{x-1}{x+1}</span></span>
+<p>Constant solutions <span class="mx">y=\pm1</span>: <span class="mx">y=1</span> is <span class="mx">C=0</span>; <span class="mx">y=-1</span> is lost (it is a solution: <span class="mx">0=0</span>). Also <span class="mx">x=\pm1</span> are solution lines if <span class="mx">x</span> is regarded as a function of <span class="mx">y</span>.</p></div>
+<div class="sol" id="t3b-s3"><a class="goto" href="#t3b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p>Already separated. <span class="mx">\int\tan x\,dx=-\ln|\cos x|</span>:</p>
+<div class="mathblock"><span class="mx d">-\ln|\cos x|-\ln|\cos y|=c\ \Rightarrow\ \cos x\cos y=C .</span></div>
+<p><span class="mx">y(0)=\frac\pi3</span>: <span class="mx">1\cdot\frac12=C</span>. <span class="ansbox"><span class="mx">\cos x\,\cos y=\dfrac12</span></span></p></div>
+<div class="sol" id="t3b-s4"><a class="goto" href="#t3b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">u=x+y</span>: <span class="mx">u'=1+y'=1+\dfrac{1-u}{u}=\dfrac1u</span>. So <span class="mx">u\,du=dx\Rightarrow\dfrac{u^2}{2}=x+c</span>:</p>
+<span class="ansbox"><span class="mx">(x+y)^2=2x+C</span></span></div>
+<div class="sol" id="t3b-s5"><a class="goto" href="#t3b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y'=xy^2</span>, <span class="mx">y(0)=1</span>. For <span class="mx">y\neq0</span>: <span class="mx">\dfrac{dy}{y^2}=x\,dx\Rightarrow-\dfrac1y=\dfrac{x^2}{2}+c</span>. At <span class="mx">(0,1)</span>: <span class="mx">c=-1</span>.</p>
+<div class="mathblock"><span class="mx d">-\frac1y=\frac{x^2}{2}-1=\frac{x^2-2}{2}\ \Rightarrow\ \boxed{y=\frac{2}{2-x^2}}</span></div>
+<p>It blows up at <span class="mx">x=\pm\sqrt2</span>; the solution through <span class="mx">(0,1)</span> lives on <span class="ansbox"><span class="mx">-\sqrt2&lt;x&lt;\sqrt2</span></span>. (Unit 2 only promised "some" interval.)</p></div>
+<div class="sol" id="t3b-s6"><a class="goto" href="#t3b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">x\dfrac{dy}{dx}=y^2-y=y(y-1)</span> ⇒ <span class="mx">\dfrac{dy}{y(y-1)}=\dfrac{dx}{x}</span>, <span class="mx">\;\dfrac1{y(y-1)}=\dfrac1{y-1}-\dfrac1y</span>:</p>
+<div class="mathblock"><span class="mx d">\ln\left|\frac{y-1}{y}\right|=\ln|x|+c\ \Rightarrow\ \frac{y-1}{y}=Cx\ \Rightarrow\ y=\frac{1}{1-Cx}.</span></div>
+<p>Constant solutions: <span class="mx">y=1</span> (<span class="mx">C=0</span>, included) and <span class="mx">y=0</span> (<strong>lost</strong>).</p>
+<span class="ansbox"><span class="mx">y=\dfrac1{1-Cx}</span> and <span class="mx">y\equiv0</span></span>. (It is also a Bernoulli equation; Unit 7 gives the same answer.)</div>
+</div></details></section>

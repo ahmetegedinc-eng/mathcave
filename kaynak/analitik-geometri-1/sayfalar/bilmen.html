@@ -1,0 +1,63 @@
+<section class="sheet" id="bilmen"><span class="tab">Bilmen Gerekenler</span><h2 class="title">Bilmen Gerekenler — Formula &amp; Theorem Sheet<small>Vizeden önce son tekrar. Her satır bir konudan; ✱ = sınavda sık çıkan / ispatı istenebilir.</small></h2><div class="cheat"><div class="box sum"><span class="lab">1 · Affine space &amp; frames</span><ul>
+<li>A1: $\vv{PQ}+\vv{QR}=\vv{PR}$; A2: $\forall P,\alpha\ \exists!Q:\vv{PQ}=\alpha$; $\dim A=\dim V$.</li>
+<li>$\vv{PP}=0$, $\vv{QP}=-\vv{PQ}$, closed polygon sum $=0$.</li>
+<li>Frame $\{P_0,\dots,P_n\}$ ⇔ $\det[\vv{P_0P_i}]\neq0$. Coordinates: solve $\vv{P_0P}=\sum a_i\vv{P_0P_i}$.</li>
+<li>Euclidean frame: $\ip{\vv{E_0E_i}}{\vv{E_0E_j}}=\delta_{ij}$; then $a_i=\ip{\vv{E_0P}}{\vv{E_0E_i}}$.</li>
+<li>✱ Frame change $Y=AX+C$: $C$ = old origin in new coords, columns of $A$ = old basis in new coords. Derive from $\vv{Q_0P}=\vv{Q_0P_0}+\vv{P_0P}$.</li></ul></div><div class="box sum"><span class="lab">2 · Coordinates in E²</span><ul>
+<li>Cartesian: $d^2=\Delta x^2+\Delta y^2$.</li>
+<li>✱ Oblique ($\omega$, unit axes): $d^2=\Delta x^2+\Delta y^2+2\Delta x\Delta y\cos\omega$; area $=\tfrac12|u_1v_2-u_2v_1|\sin\omega$.</li>
+<li>Polar: $x=r\cos\theta,\ y=r\sin\theta$; $r^2=x^2+y^2$, $\tan\theta=\frac yx$ (+ quadrant check!).</li>
+<li>$(r,\theta)=(r,\theta+2k\pi)=(-r,\theta+\pi)$.</li>
+<li>$d^2=r_1^2+r_2^2-2r_1r_2\cos(\theta_2-\theta_1)$; Area$(OAB)=\tfrac12|r_1r_2\sin(\theta_2-\theta_1)|$.</li>
+<li>$r=2a\cos\theta$: circle centre $(a,0)$; $ax+by+c=0$: $r(a\cos\theta+b\sin\theta)+c=0$.</li></ul></div><div class="box sum"><span class="lab">3 · Coordinates in E³ (course notation)</span><ul>
+<li>Cylindrical $(r,\alpha,z)$: $x=r\cos\alpha,\ y=r\sin\alpha,\ z=z$.</li>
+<li>✱ Spherical $(\rho,\alpha,\theta)$, $\theta$ from $xy$-plane: $x=\rho\cos\theta\cos\alpha,\ y=\rho\cos\theta\sin\alpha,\ z=\rho\sin\theta$; $\rho^2=x^2+y^2+z^2$, $\theta=\arcsin\frac z\rho$.</li>
+<li>Cyl ↔ sph: $r=\rho\cos\theta$, $z=\rho\sin\theta$. Textbook: $\varphi=\frac\pi2-\theta$.</li>
+<li>Surfaces: $r=c$ cylinder · $\alpha=c$ half-plane · $z=c$ plane · $\rho=c$ sphere · $\theta=c$ cone.</li>
+<li>Spherical distance: $\cos\gamma=\cos\theta_1\cos\theta_2\cos(\alpha_1-\alpha_2)+\sin\theta_1\sin\theta_2$.</li></ul></div><div class="box sum"><span class="lab">4 · Cross &amp; mixed products, identities</span><ul>
+<li>$\alpha\wedge\beta=(\alpha_2\beta_3-\alpha_3\beta_2,\ \alpha_3\beta_1-\alpha_1\beta_3,\ \alpha_1\beta_2-\alpha_2\beta_1)$; $e_1\wedge e_2=e_3$ (cyclic).</li>
+<li>Anticommutative, bilinear, $\alpha\wedge\alpha=0$, <b>not</b> associative; $\alpha\wedge\beta\perp\alpha,\beta$.</li>
+<li>$\ip{\alpha\wedge\beta}\gamma=\det(\alpha,\beta,\gamma)=\ip\alpha{\beta\wedge\gamma}$; cyclic invariant; $=0$ ⇔ coplanar.</li>
+<li>✱ $(\alpha\wedge\beta)\wedge\gamma=\ip\alpha\gamma\beta-\ip\beta\gamma\alpha$, $\ \alpha\wedge(\beta\wedge\gamma)=\ip\alpha\gamma\beta-\ip\alpha\beta\gamma$.</li>
+<li>✱ Jacobi: $\sum_{cyc}(\alpha\wedge\beta)\wedge\gamma=0$. ✱ Lagrange: $\ip{\alpha\wedge\beta}{\gamma\wedge\delta}=\ip\alpha\gamma\ip\beta\delta-\ip\alpha\delta\ip\beta\gamma$.</li>
+<li>$(a\wedge b)\wedge(c\wedge d)=\det(a,c,d)b-\det(b,c,d)a$; $\det(a\wedge b,b\wedge c,c\wedge a)=\det(a,b,c)^2$.</li></ul></div><div class="box sum"><span class="lab">5 · Angles, area, volume</span><ul>
+<li>$\cos\theta=\frac{\ip\alpha\beta}{\nm\alpha\nm\beta}$; ✱ $\nm{\alpha\wedge\beta}=\nm\alpha\nm\beta\sin\theta$ (proof: Lagrange).</li>
+<li>Direction cosines $\frac{\alpha}{\nm\alpha}=(\cos\theta_1,\cos\theta_2,\cos\theta_3)$, $\sum\cos^2=1$.</li>
+<li>$\mathrm{proj}_\beta\alpha=\frac{\ip\alpha\beta}{\nm\beta^2}\beta$.</li>
+<li>Parallelogram $\nm{\alpha\wedge\beta}$; triangle $\tfrac12\nm{\vv{AB}\wedge\vv{AC}}$.</li>
+<li>Parallelepiped $|\det(\alpha,\beta,\gamma)|$; tetrahedron $\tfrac16|\det(\vv{AB},\vv{AC},\vv{AD})|$; height $=\frac{|\det|}{\nm{\alpha\wedge\beta}}$.</li></ul></div><div class="box sum"><span class="lab">6 · Rotation in R³</span><ul>
+<li>$n=(n_1,n_2,n_3)\mapsto N=\begin{pmatrix}0&-n_3&n_2\\n_3&0&-n_1\\-n_2&n_1&0\end{pmatrix}$, $\ n\wedge m=Nm$, $\ip nm=n^tm$.</li>
+<li>$\nm n=1$: $nn^t=I+N^2$ (in general $N^2=nn^t-\nm n^2I$).</li>
+<li>✱ $x_{rot}=\cos\theta\,x_\perp+\sin\theta\,(n\wedge x)+\ip xnn$ ⇒ $R(\theta,n)=I+\sin\theta N+(1-\cos\theta)N^2$.</li>
+<li>$Rn=n$, $R^{-1}=R^t=R(-\theta,n)$, $\det R=1$, $\tr R=1+2\cos\theta$, $R-R^t=2\sin\theta N$.</li>
+<li>$R_x=\begin{pmatrix}1&0&0\\0&c&-s\\0&s&c\end{pmatrix}$, $R_y=\begin{pmatrix}c&0&s\\0&1&0\\-s&0&c\end{pmatrix}$, $R_z=\begin{pmatrix}c&-s&0\\s&c&0\\0&0&1\end{pmatrix}$.</li>
+<li>Axis not through $O$: $P'=A+R(P-A)$. Half-turn: $R=2nn^t-I$.</li></ul></div><div class="box sum"><span class="lab">7 · Lines in E²</span><ul>
+<li>$\vec x=\vec a+\lambda\vec u$; $\frac{x-a_1}{u_1}=\frac{y-a_2}{u_2}$; $m=\tan\theta=\frac{u_2}{u_1}$.</li>
+<li>$y-y_0=m(x-x_0)$; two points; $\frac xa+\frac yb=1$; $ax+by+c=0$: normal $(a,b)$, direction $(-b,a)$.</li>
+<li>✱ Hesse: $x\cos\alpha+y\sin\alpha-p=0$; divide $ax+by+c$ by $\mp\sqrt{a^2+b^2}$ (sign opposite to $c$).</li>
+<li>dist $=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}}$; parallel lines $\frac{|c_1-c_2|}{\sqrt{a^2+b^2}}$.</li>
+<li>Parallel $\frac{a_1}{a_2}=\frac{b_1}{b_2}\neq\frac{c_1}{c_2}$; coincident all equal; ⊥: $a_1a_2+b_1b_2=0$ ($m_1m_2=-1$); $\tan\varphi=|\frac{m_2-m_1}{1+m_1m_2}|$.</li>
+<li>Pencil: $L_1+\lambda L_2=0$. Reflection: $P'=2H-P$.</li></ul></div><div class="box sum"><span class="lab">8 · Lines in E³</span><ul>
+<li>$\vec x=\vec a+\lambda\vec u$; $\frac{x-x_1}a=\frac{y-y_1}b=\frac{z-z_1}c$; zero denominator ⇒ coordinate constant.</li>
+<li>Two points: $\vec x=(1-\lambda)\vec a+\lambda\vec b$ (barycentric).</li>
+<li>Line = two planes ⇒ $u=n_1\wedge n_2$.</li>
+<li>Direction angles: $\frac{x-x_1}{\cos\alpha}=\frac{y-y_1}{\cos\beta}=\frac{z-z_1}{\cos\gamma}$.</li>
+<li>✱ dist$(P,d)=\frac{\nm{\vv{RP}\wedge u}}{\nm u}$; foot: $\ip{\vv{PS}}u=0$; symmetric $P'=2M-P$.</li></ul></div><div class="box sum"><span class="lab">9 · Two lines in E³, Plücker</span><ul>
+<li>✱ $u_1\parallel u_2$: $\vv{AB}\parallel u_1$ coincident, else parallel. $u_1\nparallel u_2$: $\det(u_1,u_2,\vv{AB})=0$ intersect, $\neq0$ skew.</li>
+<li>Parallel distance $\frac{\nm{\vv{AB}\wedge u}}{\nm u}$; skew distance $\frac{|\det(u_1,u_2,\vv{AB})|}{\nm{u_1\wedge u_2}}$.</li>
+<li>Common perpendicular: $\ip{\vv{MN}}{u_1}=\ip{\vv{MN}}{u_2}=0$; direction $u_1\wedge u_2$.</li>
+<li>Angle $\cos\varphi=\frac{|\ip{u_1}{u_2}|}{\nm{u_1}\nm{u_2}}$.</li>
+<li>Plücker $(a;a^*=P\wedge a)$, $\ip a{a^*}=0$, $p_0=\frac{a\wedge a^*}{\nm a^2}$, dist$(O,d)=\frac{\nm{a^*}}{\nm a}$; two points: $a=Q-P,\ a^*=P\wedge Q$.</li>
+<li>Coplanar ⇔ $\ip a{b^*}+\ip b{a^*}=0$; distance $\frac{|\ip a{b^*}+\ip b{a^*}|}{\nm{a\wedge b}}$.</li></ul></div><div class="box sum"><span class="lab">10 · Planes</span><ul>
+<li>$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$; three points $\det(\vv{AX},\vv{AB},\vv{AC})=0$; $\det(\vv{AX},u,v)=0$; $\frac xa+\frac yb+\frac zc=1$.</li>
+<li>Special: $D=0$ through $O$; $A=0$ ∥ $x$-axis; $A=B=0$ ∥ $xy$-plane.</li>
+<li>✱ dist$(P,H)=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$; parallel planes $\frac{|D_1-D_2|}{\nm n}$.</li>
+<li>Line–plane: $\ip un\neq0$ meet ($u\parallel n$: ⊥); $\ip un=0$: in $H$ or ∥. $\sin\varphi=\frac{|\ip un|}{\nm u\nm n}$.</li>
+<li>Two planes: ratios; line $n_1\wedge n_2$; $\cos\theta=\frac{|\ip{n_1}{n_2}|}{\nm{n_1}\nm{n_2}}$.</li>
+<li>✱ Three planes: rank$A$=rank$[A|B]$=3 point, =2 line, =1 coincide; rank$A\lt$rank$[A|B]$ no point (parallels / prism).</li>
+<li>✱ Pencil: $H_1+\lambda H_2=0$.</li></ul></div></div><div class="box tr"><span class="lab">Sınav taktikleri (klasik vize)</span><ol>
+<li><b>Önce şekil çiz</b> — özellikle uzaklık, izdüşüm, simetri ve ortak dikme sorularında.</li>
+<li>Formülü yaz, sonra sayıları koy: kısmi puan formüle de verilir.</li>
+<li>Kontroller: $\alpha\wedge\beta$ iki vektöre de dik mi? Bulduğun nokta doğru/düzlem denklemini sağlıyor mu? Dönme sonrası boy değişmedi mi?</li>
+<li>Dönme sorusunda ekseni <b>normalize et</b>; Hesse formunda <b>işareti</b> ($-p\le0$) kontrol et; kutupsal/küreselde <b>çeyreği</b> kontrol et.</li>
+<li>Uzaklığı iki yoldan (formül + ayak noktası) bulabiliyorsan ikisini de yaz — tutarlıysa emin olursun.</li></ol></div></section>

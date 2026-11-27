@@ -1,0 +1,60 @@
+<section class="sheet" id="u6"><div class="tab ">Unit 6 · Konu Anlatımı</div><h2 class="title">6. First-Order Linear Equations<small>İntegral çarpanı yöntemi, parametrelerin değişimi, x'e göre lineer denklemler</small></h2>
+
+<h3 class="ch" id="u6-def">Standard form</h3>
+<p>The general linear equation of order <span class="mx">n</span> is <span class="mx">a_n(x)y^{(n)}+\dots+a_1(x)y'+a_0(x)y=g(x)</span>. For <span class="mx">n=1</span>:</p>
+<div class="mathblock"><span class="mx d">a_1(x)\frac{dy}{dx}+a_0(x)y=g(x)\ \Rightarrow\ \boxed{\frac{dy}{dx}+P(x)\,y=F(x)}\qquad P=\frac{a_0}{a_1},\ F=\frac{g}{a_1}\ (a_1\ne0).\qquad(3a)</span></div>
+<p>The associated homogeneous equation is <span class="mx">\dfrac{dy}{dx}+P(x)y=0</span> (3b).</p>
+<div class="box thm"><span class="lab">Structure</span>
+<p>The general solution of (3a) is <span class="mx">y=y_c+y_p</span>, where <span class="mx">y_c</span> is the <strong>complementary solution</strong> (general solution of (3b)) and <span class="mx">y_p</span> is <strong>any particular solution</strong> of (3a).</p>
+</div>
+
+<h3 class="ch" id="u6-if">Method 1: the integrating factor (easier)</h3>
+<div class="box recipe"><span class="lab">Steps</span>
+<ol><li>Write the equation in the standard form <span class="mx">y'+P(x)y=F(x)</span> (coefficient of <span class="mx">y'</span> must be <strong>1</strong>).</li><li><span class="mx">\lambda(x)=e^{\int P(x)\,dx}</span> (no constant needed).</li><li>Multiply: the left side becomes <span class="mx">(\lambda y)'</span>. So <span class="mx">(\lambda y)'=\lambda F</span>.</li><li>Integrate side by side: <span class="mx">\lambda y=\displaystyle\int\lambda F\,dx+C</span>.</li></ol>
+<div class="mathblock"><span class="mx d">\boxed{\,y=e^{-\int P\,dx}\left[\int e^{\int P\,dx}F(x)\,dx+C\right]\,}\qquad(5)</span></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Neden işe yarıyor? <span class="mx">\lambda=e^{\int P}</span> için <span class="mx">\lambda'=P\lambda</span>, dolayısıyla <span class="mx">(\lambda y)'=\lambda y'+\lambda'y=\lambda(y'+Py)</span>. Yani sol taraf bir <strong>çarpımın türevi</strong> olur, bir kez integral almak yeter. En sık hata: denklemi standart forma getirmeden (<span class="mx">y'</span>'nün katsayısı 1 olmadan) <span class="mx">P</span>'yi okumak. <span class="mx">e^{\int P}</span> hesaplarken <span class="mx">e^{a\ln x}=x^a</span>, <span class="mx">e^{-\ln\cos x}=\sec x</span> gibi sadeleştirmeleri yap.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">x\dfrac{dy}{dx}-4y=x^6e^x</span></span>
+<p>Standard form: <span class="mx">y'-\dfrac4xy=x^5e^x</span>. <span class="mx">\;\lambda=e^{-\int\frac4xdx}=e^{-4\ln x}=x^{-4}</span>.</p>
+<div class="mathblock"><span class="mx d">(x^{-4}y)'=xe^x\ \Rightarrow\ x^{-4}y=\int xe^x\,dx=xe^x-e^x+c .</span></div>
+<span class="ansbox"><span class="mx">y=x^5e^x-x^4e^x+cx^4</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">x\dfrac{dy}{dx}+(2x+1)y=xe^{-2x}</span></span>
+<p><span class="mx">y'+\left(2+\dfrac1x\right)y=e^{-2x}</span>, <span class="mx">\;\lambda=e^{2x+\ln x}=xe^{2x}</span>.</p>
+<div class="mathblock"><span class="mx d">(xe^{2x}y)'=xe^{2x}e^{-2x}=x\ \Rightarrow\ xe^{2x}y=\frac{x^2}{2}+c\ \Rightarrow\ \boxed{y=\frac x2e^{-2x}+\frac cxe^{-2x}}</span></div>
+</div>
+<div class="box ex"><span class="lab">Example 3 (lecture) — IVP <span class="mx">(x^2+1)\dfrac{dy}{dx}+4xy=x,\ y(2)=1</span></span>
+<p><span class="mx">y'+\dfrac{4x}{x^2+1}y=\dfrac{x}{x^2+1}</span>, <span class="mx">\;\lambda=e^{2\ln(x^2+1)}=(x^2+1)^2</span>.</p>
+<div class="mathblock"><span class="mx d">\big((x^2+1)^2y\big)'=x(x^2+1)=x^3+x\ \Rightarrow\ (x^2+1)^2y=\frac{x^4}{4}+\frac{x^2}{2}+c .</span></div>
+<p><span class="mx">y(2)=1</span>: <span class="mx">25=4+2+c\Rightarrow c=19</span>. <span class="ansbox"><span class="mx">y=\dfrac{x^4+2x^2}{4(x^2+1)^2}+\dfrac{19}{(x^2+1)^2}</span></span></p>
+</div>
+
+<h3 class="ch" id="u6-vp">Method 2: variation of parameters</h3>
+<div class="box recipe"><span class="lab">Idea</span>
+<ol><li>Solve the homogeneous equation (3b) by separation: <span class="mx">\dfrac{dy}{y}=-P\,dx\Rightarrow y_c=c\,e^{-\int P\,dx}=c\,y_1(x)</span>.</li><li>Replace the constant by a function: <span class="mx">y_p=c(x)\,y_1(x)</span>. Substituting into (3a), the terms with <span class="mx">c(x)</span> cancel (because <span class="mx">y_1</span> solves (3b)) and only</li></ol>
+<div class="mathblock"><span class="mx d">c'(x)\,y_1(x)=F(x)\quad\Rightarrow\quad c(x)=\int\frac{F(x)}{y_1(x)}\,dx</span></div>
+<p>remains.</p>
+<ol><li><span class="mx">y=y_c+y_p</span>.</li></ol>
+</div>
+<div class="box ex"><span class="lab">Example 4 (lecture, 2nd way) — <span class="mx">x\,y'-4y=x^6e^x</span></span>
+<p>Homogeneous: <span class="mx">y'-\frac4xy=0\Rightarrow\ln y=4\ln x+c\Rightarrow y_c=cx^4</span>. <span class="mx">y_p=c(x)x^4</span>: <span class="mx">c'(x)x^4=x^5e^x\Rightarrow c'=xe^x\Rightarrow c(x)=(x-1)e^x</span>, so <span class="mx">y_p=(x^5-x^4)e^x</span>.</p>
+<span class="ansbox"><span class="mx">y=cx^4+(x^5-x^4)e^x</span></span> — same as Example 1.
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>İki yöntem aynı sonucu verir. Sınavda soru "<strong>parametrelerin değişimi yöntemiyle</strong>" derse ikinci yolu kullanmak zorundasın: önce homojen kısmı çöz (<span class="mx">y_c=c\,y_1</span>), sonra <span class="mx">c</span>'yi <span class="mx">c(x)</span> yap ve yerine koy; <span class="mx">c(x)</span>'li terimler <strong>her zaman</strong> birbirini götürür, sadece <span class="mx">c'(x)y_1=F</span> kalır. Bunu görmezsen hesapta hata vardır.</p>
+</div>
+
+<h3 class="ch" id="u6-x">Equations linear in x</h3>
+<p>Sometimes the equation is nonlinear in <span class="mx">y</span> but <strong>linear in <span class="mx">x</span></strong> when <span class="mx">x</span> is taken as the dependent variable:</p>
+<div class="mathblock"><span class="mx d">\frac{dx}{dy}+P(y)\,x=Q(y),\qquad \lambda(y)=e^{\int P(y)\,dy}.</span></div>
+<div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">y^2\,dx+(3xy-1)\,dy=0</span></span>
+<p><span class="mx">\dfrac{dy}{dx}=\dfrac{y^2}{1-3xy}</span> — not linear in <span class="mx">y</span>. Flip: <span class="mx">\dfrac{dx}{dy}=\dfrac{1-3xy}{y^2}\Rightarrow\dfrac{dx}{dy}+\dfrac3yx=\dfrac1{y^2}</span> — linear in <span class="mx">x</span>. <span class="mx">\lambda=e^{3\ln y}=y^3</span>: <span class="mx">(y^3x)'=y\Rightarrow y^3x=\dfrac{y^2}{2}+c</span>.</p>
+<span class="ansbox"><span class="mx">x=\dfrac1{2y}+\dfrac{c}{y^3}</span></span>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p><span class="mx">x</span> sadece birinci kuvvetten ve tek başına geçiyor ama <span class="mx">y</span> karışık durumdaysa denklemi <span class="mx">dx/dy</span> cinsinden yaz. O zaman <span class="mx">x(y)</span> için lineer denklem olur; integral çarpanı bu sefer <span class="mx">y</span>'ye bağlıdır. Ünite 8'deki Lagrange denklemi de tam olarak bu fikirle çözülüyor.</p>
+</div>
+</section>

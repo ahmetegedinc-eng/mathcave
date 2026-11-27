@@ -1,0 +1,271 @@
+{
+  "kod": "MAT2171",
+  "klasor": "diferansiyel-denklemler-1",
+  "formul": [
+    "cheat"
+  ],
+  "birim": [
+    "t(\\d+)[a-z]",
+    "u\\1"
+  ],
+  "sayfalar": [
+    {
+      "id": "home",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false
+    },
+    {
+      "id": "u1",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t1a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t1b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u2",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t2a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t2b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u3",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t3a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t3b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u4",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t4a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t4b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u5",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t5a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t5b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u6",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t6a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t6b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u7",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t7a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t7b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u8",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t8a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t8b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u9",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t9a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t9b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "u10",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t10a",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t10b",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t10c",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "t10d",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "p2016",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "p2016y",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "p2017",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "pkm",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "d1",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "d2",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "d3",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "d4",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "d5",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false
+    },
+    {
+      "id": "cheat",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false
+    }
+  ]
+}

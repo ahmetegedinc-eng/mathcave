@@ -1,0 +1,65 @@
+<section class="sheet" id="u2"><div class="tab ">Unit 2 · Konu Anlatımı</div><h2 class="title">2. Existence and Uniqueness<small>Varlık ve teklik teoremleri, Lipschitz koşulu, en geniş aralık</small></h2>
+<p>Before solving an IVP we ask two questions: <strong>does a solution exist</strong>, and <strong>is it the only one</strong>? The theorems below give <em>sufficient</em> conditions.</p>
+<h3 class="ch" id="u2-lip">The Lipschitz condition and Picard's theorem</h3>
+<div class="box def"><span class="lab">Definition — Lipschitz condition</span>
+<p>Let <span class="mx">D</span> be a domain of the <span class="mx">xy</span>-plane. <span class="mx">f(x,y)</span> satisfies a <strong>Lipschitz condition</strong> (with respect to <span class="mx">y</span>) in <span class="mx">D</span> if there is a constant <span class="mx">L&gt;0</span> such that</p>
+<div class="mathblock"><span class="mx d">|f(x,y_1)-f(x,y_2)|\le L\,|y_1-y_2|\qquad\text{for all }(x,y_1),(x,y_2)\in D .</span></div>
+</div>
+<div class="box thm"><span class="lab">Theorem (Existence–uniqueness, Picard)</span>
+<p>Let <span class="mx">f</span> be <strong>continuous</strong> in <span class="mx">D</span> and satisfy a <strong>Lipschitz condition</strong> in <span class="mx">D</span>. Let <span class="mx">(x_0,y_0)</span> be an interior point of <span class="mx">D</span> and let the rectangle</p>
+<div class="mathblock"><span class="mx d">R:\ |x-x_0|\le a,\quad |y-y_0|\le b</span></div>
+<p>lie in <span class="mx">D</span>. Let <span class="mx">M=\max_{(x,y)\in R}|f(x,y)|</span> and <span class="mx">h=\min\left\{a,\ \dfrac bM\right\}</span>.</p>
+<p><strong>Conclusion:</strong> there exists a <strong>unique</strong> solution <span class="mx">\varphi</span> of the IVP</p>
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}=f(x,y),\qquad y(x_0)=y_0</span></div>
+<p>on the interval <span class="mx">|x-x_0|\le h</span>.</p>
+</div>
+<div class="box thm"><span class="lab">Theorem (practical version)</span>
+<p>Consider <span class="mx">y'=f(x,y)</span>, <span class="mx">y(x_0)=y_0</span> and the rectangle <span class="mx">R=\{|x-x_0|\le a,\ |y-y_0|\le b\}</span>. If <span class="mx">f</span> <strong>and</strong> <span class="mx">\dfrac{\partial f}{\partial y}</span> are <strong>continuous</strong> on <span class="mx">R</span>, then the IVP has a unique solution on some interval <span class="mx">I=[x_0-h,x_0+h]\subseteq[x_0-a,x_0+a]</span>.</p>
+</div>
+<div class="box note"><span class="lab">Why the practical version works</span>
+<p>If <span class="mx">f_y</span> is continuous on the closed rectangle <span class="mx">R</span>, it is bounded there: <span class="mx">|f_y|\le L</span>. By the mean value theorem <span class="mx">|f(x,y_1)-f(x,y_2)|=|f_y(x,\xi)|\,|y_1-y_2|\le L|y_1-y_2|</span>. So "<span class="mx">f_y</span> continuous" ⇒ Lipschitz. The converse is false: <span class="mx">f(x,y)=|y|</span> is Lipschitz (<span class="mx">L=1</span>) but <span class="mx">f_y</span> does not exist at <span class="mx">y=0</span>.</p>
+</div>
+
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Teorem şunu söylüyor: <span class="mx">(x_0,y_0)</span> etrafında <span class="mx">f</span> sürekli ve <span class="mx">y</span>'ye göre "çok hızlı değişmiyorsa" (Lipschitz), o noktadan geçen <strong>bir ve yalnız bir</strong> çözüm vardır. Pratikte Lipschitz yerine "<strong><span class="mx">f</span> ve <span class="mx">f_y</span> sürekli mi?</strong>" diye kontrol ederiz. Çözüm garanti edilen aralık <span class="mx">|x-x_0|\le h</span>, <span class="mx">h=\min\{a,\,b/M\}</span>: dikdörtgenin içinde <span class="mx">|y'|\le M</span> olduğu için çözüm eğrisi dikdörtgenden yukarı/aşağı taşamaz.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y'=x^2+y^2,\ y(1)=3</span></span>
+<p><span class="mx">f=x^2+y^2</span> and <span class="mx">f_y=2y</span> are continuous in every domain <span class="mx">D</span> of the plane, and <span class="mx">(1,3)\in D</span>. The hypotheses hold, so there is a <strong>unique solution</strong> <span class="mx">\varphi</span> on some interval <span class="mx">|x-1|\le h</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">y'=\dfrac{y}{\sqrt x}</span> with (1) <span class="mx">y(1)=2</span>, (2) <span class="mx">y(0)=2</span></span>
+<p><span class="mx">f=\dfrac{y}{\sqrt x}</span>, <span class="mx">\;f_y=\dfrac1{\sqrt x}</span>.</p>
+<p>(1) Around <span class="mx">x_0=1</span> we can choose <span class="mx">h&lt;1</span> so that <span class="mx">f</span> and <span class="mx">f_y</span> are continuous on <span class="mx">|x-1|\le h</span> ⇒ <strong>unique solution</strong>.</p>
+<p>(2) <span class="mx">f</span> and <span class="mx">f_y</span> are not continuous at <span class="mx">x=0</span>, and every interval around <span class="mx">x_0=0</span> contains <span class="mx">0</span> ⇒ <strong>the theorem cannot be applied</strong>.</p>
+</div>
+<div class="box warn"><span class="lab">Correction from the notebook</span>
+<p>The notebook says "problem (2) has no solution". That is wrong: the theorem gives a <em>sufficient</em> condition only. If its hypotheses fail, it simply says nothing. In fact <span class="mx">y=2e^{2\sqrt x}</span> (<span class="mx">x\ge0</span>) satisfies <span class="mx">y'=\dfrac{2e^{2\sqrt x}}{\sqrt x}=\dfrac{y}{\sqrt x}</span> and <span class="mx">y(0)=2</span>.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 3 — computing <span class="mx">h</span>: <span class="mx">y'=y^2,\ y(0)=1</span></span>
+<p>Take <span class="mx">R:\ |x|\le a,\ |y-1|\le b</span>. On <span class="mx">R</span>, <span class="mx">|y|\le 1+b</span>, so <span class="mx">M=(1+b)^2</span> and</p>
+<div class="mathblock"><span class="mx d">h=\min\left\{a,\ \frac{b}{(1+b)^2}\right\}.</span></div>
+<p>The function <span class="mx">b/(1+b)^2</span> is largest at <span class="mx">b=1</span>, where it equals <span class="mx">1/4</span>. So the theorem guarantees a solution on <span class="mx">|x|\le\frac14</span> (if <span class="mx">a\ge\frac14</span>). The actual solution <span class="mx">y=\dfrac1{1-x}</span> exists on <span class="mx">(-\infty,1)</span> — the theorem's interval is only a <strong>guaranteed</strong> one, usually smaller.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 4 — non-uniqueness: <span class="mx">y'=3y^{2/3},\ y(0)=0</span></span>
+<p>Both <span class="mx">y\equiv0</span> and <span class="mx">y=x^3</span> are solutions (<span class="mx">y'=3x^2=3(x^3)^{2/3}</span> ✓). The theorem does not apply because <span class="mx">f_y=2y^{-1/3}</span> is not continuous (not even defined) on <span class="mx">y=0</span>, i.e. at every point of the initial line.</p>
+</div>
+
+<h3 class="ch" id="u2-lin">Linear equations of order n</h3>
+<div class="box thm"><span class="lab">Theorem (linear IVP)</span>
+<p>Consider</p>
+<div class="mathblock"><span class="mx d">a_0(x)y^{(n)}+a_1(x)y^{(n-1)}+\dots+a_{n-1}(x)y'+a_n(x)y=F(x).\qquad(1)</span></div>
+<ol><li>Let <span class="mx">a_0,a_1,\dots,a_n</span> and <span class="mx">F</span> be <strong>continuous</strong> on <span class="mx">a\le x\le b</span>, and <span class="mx">a_0(x)\ne0</span> there.</li><li>Let <span class="mx">x_0\in[a,b]</span> and let <span class="mx">c_0,c_1,\dots,c_{n-1}</span> be any <span class="mx">n</span> real constants.</li></ol>
+<p><strong>Conclusion:</strong> there is a <strong>unique</strong> solution <span class="mx">\varphi</span> of (1) with <span class="mx">\varphi(x_0)=c_0,\ \varphi'(x_0)=c_1,\dots,\varphi^{(n-1)}(x_0)=c_{n-1}</span>, and it is defined on the <strong>entire</strong> interval <span class="mx">a\le x\le b</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example (lecture) — the largest interval</span>
+<div class="mathblock"><span class="mx d">(x^2-x-6)y''+(x^2+4)y'+\frac1{2x+3}\,y=e^{-x},\qquad y(2)=0,\ y'(2)=4.</span></div>
+<ul><li><span class="mx">\dfrac1{2x+3}</span> is not continuous at <span class="mx">x=-\tfrac32</span>; the other coefficients and <span class="mx">e^{-x}</span> are continuous everywhere.</li><li><span class="mx">a_0(x)=x^2-x-6=(x-3)(x+2)=0</span> at <span class="mx">x=3</span> and <span class="mx">x=-2</span>.</li></ul>
+<p>Bad points: <span class="mx">-2,\ -\tfrac32,\ 3</span>. The point <span class="mx">x_0=2</span> lies between <span class="mx">-\tfrac32</span> and <span class="mx">3</span>. So any <span class="mx">[a,b]</span> with <span class="mx">-\tfrac32&lt;a&lt;2&lt;b&lt;3</span> works, and the <strong>largest interval</strong> of the unique solution is <span class="ansbox"><span class="mx">-\tfrac32&lt;x&lt;3</span></span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — "En geniş aralık" sorusu</span>
+<ol><li>Denklemi olduğu gibi yaz; <span class="mx">a_0(x)</span>'in <strong>sıfır</strong> olduğu noktaları bul.</li><li>Diğer katsayıların ve <span class="mx">F(x)</span>'in <strong>süreksiz</strong> olduğu noktaları bul (payda <span class="mx">=0</span>, <span class="mx">\ln</span>'in içi <span class="mx">\le0</span>, <span class="mx">\tan</span>'ın tanımsız olduğu yerler…).</li><li>Tüm "kötü noktaları" sayı doğrusuna koy; <span class="mx">x_0</span>'ı içeren ve hiç kötü nokta içermeyen <strong>açık aralık</strong> cevaptır.</li></ol>
+<p>Lineer olmayan denklemde ise cevap bir aralık değil, <span class="mx">f</span> ve <span class="mx">f_y</span>'nin sürekli olduğu bir <strong>bölge</strong>dir.</p>
+</div>
+</section>

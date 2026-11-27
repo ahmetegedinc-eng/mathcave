@@ -1,0 +1,125 @@
+# Matematik Bölümü Ders Notları
+
+Derleme adımı olmayan, tamamen statik bir site. Her şey tarayıcıda çalışır:
+dosyaları herhangi bir statik barındırmaya (GitHub Pages, Netlify, Cloudflare Pages…)
+yüklemek yeterli.
+
+## Klasör yapısı
+
+```
+index.html              Sitenin tek sayfası (menü, arama penceresi)
+css/stil.css            Tema: siyah zemin, koyu yeşil grafik kâğıdı kareleri
+js/ayarlar.js           Site adı ve yorum (Giscus) ayarları
+js/veriler.js           Ders listesi (sınıf, dönem, kod) ve araçlar
+js/dizin.js             OTOMATİK üretilir — bölüm/konu dizini (elle düzenleme)
+js/sozluk.js            Türkçe–İngilizce terim sözlüğü
+js/depo.js              İlerleme ve takvim kayıtları (tarayıcıda, localStorage)
+js/ifade.js             Grafik çizicinin ifade çözümleyicisi
+js/grafik.js            Grafik çizici
+js/uygulama.js          Sayfalar ve yönlendirme (#/ders/mat2041/testler gibi)
+defterler/<ders>/       OTOMATİK üretilir — notlar, testler, vizeler, formül
+defterler/defter-ek.js  Defterlere eklenen ilerleme / bağlantı / sınav seçimi betiği
+kaynak/<ders>/          Defterlerin kaynağı, sayfa sayfa (aşağıya bak)
+araclar/defter-hazirla.py  Kaynaktan defterleri ve js/dizin.js'i üreten araç
+araclar/yonet.py        Yerel sunucu + yönetim paneli (http://localhost:8000/yonetim)
+araclar/yonetim.html    Yönetim panelinin sayfası
+CLAUDE.md               Claude'un defterleri nasıl güncelleyeceğine dair notlar
+```
+
+## Yerelde açmak ve yönetim paneli
+
+Defterler `iframe` ile açıldığı için dosyaya çift tıklamak yerine küçük sunucuyu kullan
+(sitenin ana klasöründe, Terminal'de):
+
+```bash
+python3 araclar/yonet.py
+```
+
+- Site: `http://localhost:8000`
+- Yönetim paneli: `http://localhost:8000/yonetim`
+
+Panelde her dersin sayfalarını görürsün ve şunları değiştirebilirsin:
+
+- **Sitede göster** — işareti kaldırınca sayfa gizlenir (silinmez, geri açılabilir).
+- **Bölüm** — Notlar, Testler ya da Örnek Vizeler.
+- **Sınav** — Genel, 1. Vize, 2. Vize ya da Final. Bir derste birden çok sınav varsa ders sayfasında
+  "Sınav: Tümü · 1. Vize · 2. Vize" seçimi çıkar; ilerleme ve sekme sayıları da buna göre hesaplanır.
+  *Genel* sayfalar (giriş sayfası gibi) her seçimde görünür.
+
+**Kaydet ve siteyi güncelle** düğmesi `ders.json`'u yazar ve siteyi yeniden oluşturur.
+Kapatmak için Terminal'de `Ctrl+C`.
+
+## Defterlerin kaynağı
+
+Her ders `kaynak/<ders>/` altında parça parça durur:
+
+```
+kaynak/analiz-3/
+  ders.json       sayfa listesi: id, bölüm, sınav, gizli
+  sayfalar/       her sayfa ayrı dosya (u1.html, t1a.html, …)
+  menu.html       defterin kenar menüsü
+  ust.html        defterin başı (stiller) — <!--MENU--> yerine menu.html girer
+  alt.html        defterin sonu (betikler)
+```
+
+Elle değişiklik yaptıysan siteyi yeniden oluştur:
+
+```bash
+python3 araclar/defter-hazirla.py
+```
+
+Araç eksik dosya, listede olmayan sayfa ya da geçersiz değer görürse uyarı verir.
+
+## Defterleri Claude ile güncellemek
+
+Yeni konu, test ya da vize eklemek veya bir sayfanın içeriğini değiştirmek için bu klasörü
+Claude Code'da açıp isteğini yazman yeterli. Örnekler:
+
+- "Analiz 3'e 10–14. haftaların konularını ve testlerini ekle, 2. vize olarak işaretle."
+- "Cebir 1'deki Problem Set 2'nin 3. sorusunda hata var, düzelt."
+- "Diferansiyel Denklemler'e 2. vize için iki örnek vize ekle."
+
+Claude, `CLAUDE.md` dosyasındaki notlara göre yeni sayfaları `sayfalar/` altına yazar, `ders.json`'a ve
+`menu.html`'e ekler ve siteyi yeniden oluşturur. Notlarının kaynağını (ders notu, PDF, fotoğraf) da
+eklersen sonuç daha iyi olur.
+
+## Değişiklik geçmişi (git)
+
+Proje git ile takip edilir; her güncellemeden sonra bir kayıt (commit) alınabilir. Bir şey bozulursa
+Claude'a "son değişikliği geri al" ya da "dünkü hâline dön" demen yeterli. Kendin bakmak istersen:
+
+```bash
+git log --oneline
+```
+
+## Yeni ders eklemek
+
+1. `kaynak/<yeni-ders>/` klasörünü mevcut bir dersin düzeniyle oluştur: `ust.html`, `menu.html`,
+   `alt.html`, `sayfalar/` ve `ders.json` (`kod`, `klasor`, `formul`, `birim`, `sayfalar`).
+   En kolayı bunu Claude'a yaptırmak: "Topoloji için yeni bir defter başlat."
+2. `python3 araclar/defter-hazirla.py` ile siteyi oluştur.
+3. `js/veriler.js` içinde dersin kaydına `klasor` değerini yaz.
+   Klasörü boş olan dersler sitede "Yakında" olarak görünür.
+4. İstersen `js/sozluk.js` dosyasına dersin terimlerini ekle.
+
+## Yorumlar (Giscus)
+
+Site yayınlandıktan sonra:
+
+1. Sitenin GitHub deposunda **Discussions** özelliğini aç.
+2. <https://giscus.app> sayfasında depoyu seç; sayfa sana `repo`, `repoId`,
+   `category` ve `categoryId` değerlerini verir.
+3. Bu değerleri `js/ayarlar.js` içindeki `yorumlar` alanına yaz.
+
+Değerler boş olduğu sürece ders sayfalarında yorumlar yerine bilgi kutusu görünür.
+
+## Yayınlamak
+
+Klasörün tamamını (gerekirse `kaynak/`, `araclar/`, `CLAUDE.md` ve `DESIGN-IS-*` denetim notları hariç) statik barındırmaya yükle.
+Ek bir ayar gerekmez; adresler `#/…` biçiminde olduğu için her sunucuda çalışır.
+
+## Notlar
+
+- İlerleme, takvim ve grafikler yalnızca o tarayıcıda saklanır. **İlerleme** sayfasından
+  yedek indirilebilir ve başka bir cihaza yüklenebilir.
+- Grafik çizicide `1/2x` ifadesi `1/(2x)` olarak okunur; `x/2` için `x/2` ya da `(1/2)x` yaz.

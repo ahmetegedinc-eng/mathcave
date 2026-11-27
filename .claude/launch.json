@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "yonetim",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["araclar/yonet.py", "8767"],
+      "port": 8767
+    }
+  ]
+}

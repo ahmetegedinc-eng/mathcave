@@ -1,0 +1,76 @@
+<section class="sheet" id="cheat"><div class="tab ">Son Tekrar</div><h2 class="title">Son Tekrar — Formül ve Taktik Kâğıdı<small>Sınavdan önceki son 15 dakika için</small></h2>
+<div class="cheat">
+<div class="box def"><span class="lab">1 · Classification</span>
+<ul><li><strong>Order</strong> = highest derivative. <strong>Degree</strong> = its power.</li><li><strong>Linear:</strong> <span class="mx">y,y',\dots</span> to power 1, no products, no <span class="mx">\sin y,e^y</span>; coefficients depend on <span class="mx">x</span> only.</li><li>Linear + <span class="mx">F(x)=0</span> ⇒ <strong>homogeneous</strong>. <span class="mx">\partial</span> present ⇒ <strong>PDE</strong>.</li></ul>
+</div>
+<div class="box def"><span class="lab">2 · Family of curves → D.E.</span>
+<p><span class="mx">n</span> constants → differentiate <span class="mx">n</span> times → eliminate. Result: <span class="mx">n</span>-th order, <strong>no</strong> <span class="mx">c_i</span>. Tricks: rename (<span class="mx">u=xy</span>), <span class="mx">\sin^2+\cos^2=1</span>.</p>
+</div>
+<div class="box thm"><span class="lab">3 · Existence–uniqueness</span>
+<ul><li><span class="mx">y'=f(x,y)</span>: <span class="mx">f</span> and <span class="mx">f_y</span> continuous near <span class="mx">(x_0,y_0)</span> ⇒ unique solution on <span class="mx">|x-x_0|\le h</span>, <span class="mx">h=\min\{a,\frac bM\}</span>, <span class="mx">M=\max_R|f|</span>.</li><li>Lipschitz: <span class="mx">|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|</span> (<span class="mx">L=\max|f_y|</span>).</li><li>Linear: largest open interval around <span class="mx">x_0</span> with <span class="mx">a_0\ne0</span> and all coefficients continuous.</li><li>Hypotheses fail ⇒ theorem says <strong>nothing</strong> (not "no solution").</li></ul>
+</div>
+<div class="box recipe"><span class="lab">4 · Separable</span>
+<p><span class="mx">\dfrac{dy}{h(y)}=g(x)\,dx</span>. <strong>Check <span class="mx">h(y)=0</span></strong> → constant (lost) solutions. <span class="mx">y'=f(ax+by+c)</span> ⇒ <span class="mx">u=ax+by+c</span>, <span class="mx">u'=a+bf(u)</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">5 · Homogeneous</span>
+<p>Test: <span class="mx">M(tx,ty)=t^\alpha M</span>, same <span class="mx">\alpha</span> for <span class="mx">N</span>; or <span class="mx">y'=F(y/x)</span>. <span class="mx">y=ux,\ dy=u\,dx+x\,du</span> (or <span class="mx">x=vy</span>, <span class="mx">dx=v\,dy+y\,dv</span>). Reducible <span class="mx">\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}</span>: lines meet at <span class="mx">(x_0,y_0)</span> ⇒ <span class="mx">x=X+x_0</span>, <span class="mx">y=Y+y_0</span>; parallel ⇒ <span class="mx">z=a_1x+b_1y</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">6 · Exact</span>
+<p><span class="mx">M_y=N_x</span>. <span class="mx">f=\int M\,dx+g(y)</span>, <span class="mx">f_y=N\Rightarrow g'</span>. Answer <span class="mx">f(x,y)=C</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">7 · Integrating factors</span>
+<div class="mathblock"><span class="mx d">\lambda(x)=e^{\int\frac{M_y-N_x}{N}dx},\qquad \lambda(y)=e^{\int\frac{N_x-M_y}{M}dy}</span></div>
+<p><span class="mx">x^my^n</span>: impose <span class="mx">(x^my^nM)_y=(x^my^nN)_x</span>, compare coefficients. <span class="mx">d(xy)=x\,dy+y\,dx</span>, <span class="mx">\;d\!\left(\frac yx\right)=\frac{x\,dy-y\,dx}{x^2}</span>, <span class="mx">\;d\!\left(\arctan\frac yx\right)=\frac{x\,dy-y\,dx}{x^2+y^2}</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">8 · Linear (1st order)</span>
+<p><span class="mx">y'+P(x)y=Q(x)</span>, <span class="mx">\lambda=e^{\int P}</span>, <span class="mx">(\lambda y)'=\lambda Q</span>:</p>
+<div class="mathblock"><span class="mx d">y=e^{-\int P}\left[\int e^{\int P}Q\,dx+C\right]</span></div>
+<p>Variation of parameters: <span class="mx">y_c=cy_1</span>, <span class="mx">y_p=c(x)y_1</span>, <span class="mx">c'y_1=Q</span>. Linear in <span class="mx">x</span>: <span class="mx">x'+P(y)x=Q(y)</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">9 · Bernoulli</span>
+<p><span class="mx">y'+Py=Qy^n</span> (<span class="mx">n\ne0,1</span>). Divide by <span class="mx">y^n</span>, <span class="mx">v=y^{1-n}</span>:</p>
+<div class="mathblock"><span class="mx d">v'+(1-n)Pv=(1-n)Q</span></div>
+<p><span class="mx">n&gt;0</span> ⇒ also <span class="mx">y\equiv0</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">10 · Riccati</span>
+<p><span class="mx">y'=Py^2+Qy+R</span>, <span class="mx">y_1</span> given. <span class="mx">y=y_1+\frac1u</span>:</p>
+<div class="mathblock"><span class="mx d">u'+(2Py_1+Q)u=-P</span></div>
+</div>
+<div class="box recipe"><span class="lab">11 · Clairaut <span class="mx">y=xp+f(p)</span></span>
+<p><span class="mx">p'(x+f'(p))=0</span>. G.S.: <span class="mx">y=cx+f(c)</span>. Singular: <span class="mx">x=-f'(p)</span>, <span class="mx">y=xp+f(p)</span> → eliminate <span class="mx">p</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">12 · Lagrange <span class="mx">y=xg(p)+f(p)</span></span>
+<div class="mathblock"><span class="mx d">(p-g(p))\frac{dx}{dp}-g'(p)x=f'(p)\quad\text{(linear in }x)</span></div>
+<p>Parametric G.S. <span class="mx">\{x(p),y(p)\}</span>. Roots of <span class="mx">p=g(p)</span> → singular candidates (check!).</p>
+</div>
+<div class="box thm"><span class="lab">13 · Linear theory</span>
+<p><span class="mx">n</span> independent solutions ⇒ G.S. <span class="mx">=c_1f_1+\dots+c_nf_n</span>. <span class="mx">W(f_1,\dots,f_n)\ne0</span> ⇒ independent. Nonhomogeneous: <span class="mx">y=y_c+y_p</span>.</p>
+</div>
+<div class="box thm"><span class="lab">14 · Characteristic equation</span>
+<table><tbody>
+<tr><td>real <span class="mx">m</span>, simple</td><td><span class="mx">e^{mx}</span></td></tr>
+<tr><td>real <span class="mx">m</span>, <span class="mx">k</span>-fold</td><td><span class="mx">e^{mx},xe^{mx},\dots,x^{k-1}e^{mx}</span></td></tr>
+<tr><td><span class="mx">a\pm bi</span></td><td><span class="mx">e^{ax}\cos bx,\ e^{ax}\sin bx</span></td></tr>
+<tr><td><span class="mx">a\pm bi</span>, <span class="mx">k</span>-fold</td><td>times <span class="mx">1,x,\dots,x^{k-1}</span></td></tr>
+</tbody></table>
+</div>
+<div class="box recipe"><span class="lab">15 · UC method</span>
+<p>UC sets: <span class="mx">x^n\to\{x^n,\dots,1\}</span>; <span class="mx">e^{ax}\to\{e^{ax}\}</span>; <span class="mx">\sin bx\to\{\sin,\cos\}</span>; products → products. <strong>Overlap with <span class="mx">y_c</span> ⇒ multiply the whole set by the lowest <span class="mx">x^k</span>.</strong> Sum on the right ⇒ superposition. <strong>Shift trick:</strong> <span class="mx">L(D)\big[e^{ax}w\big]=e^{ax}L(D+a)\,w</span>.</p>
+</div>
+<div class="box recipe"><span class="lab">16 · Variation of parameters (2nd order)</span>
+<p>First divide so that the coefficient of <span class="mx">y''</span> is 1; <span class="mx">y_1,y_2</span> from <span class="mx">y_c</span>; <span class="mx">W=y_1y_2'-y_1'y_2</span>.</p>
+<div class="mathblock"><span class="mx d">u_1'=-\frac{y_2g}{W},\quad u_2'=\frac{y_1g}{W},\quad y_p=u_1y_1+u_2y_2 .</span></div>
+<p>Use it when <span class="mx">g</span> is not a UC function (<span class="mx">\sec,\tan,\ln,1/x,e^x/x</span>) or the coefficients vary. Drop multiples of <span class="mx">y_1,y_2</span> from <span class="mx">y_p</span>; no integration constants.</p>
+</div>
+<div class="box note"><span class="lab">17 · Integrals you will need</span>
+<p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span>, <span class="mx">\;\int\tan x\,dx=-\ln|\cos x|</span>, <span class="mx">\;\int\cot x\,dx=\ln|\sin x|</span> <span class="mx">\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|</span>, <span class="mx">\;\int\frac{dx}{\sqrt{1+x^2}}=\ln\big(x+\sqrt{1+x^2}\big)</span> <span class="mx">\int xe^{ax}dx=\left(\frac xa-\frac1{a^2}\right)e^{ax}</span>, <span class="mx">\;\int x^2e^xdx=(x^2-2x+2)e^x</span>, <span class="mx">\;\int\frac{\ln x}{x^2}dx=-\frac{\ln x+1}{x}</span></p>
+</div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — En sık yapılan hatalar (defterdeki düzeltmelerden)</span>
+<ol><li><strong>Bölerken kaybolan çözümler:</strong> <span class="mx">h(y)=0</span>, <span class="mx">y^n</span>'e bölme (<span class="mx">y\equiv0</span>), <span class="mx">p-g(p)=0</span>. IVP'de genel çözüm koşulu sağlamıyorsa önce bunlara bak (<span class="mx">y'=y^2-4,\ y(0)=-2\Rightarrow y\equiv-2</span>).</li><li><strong>Logaritma birleştirme:</strong> <span class="mx">\ln|x|+\ln|u|-\ln|c|=\ln|xu/c|</span> — toplam değil <strong>çarpım</strong>.</li><li><strong>İşaret kaybı:</strong> son satıra geçerken eksi işaretini kontrol et.</li><li><strong>Lineerde standart form:</strong> <span class="mx">y'</span>'nün katsayısı 1 olmadan <span class="mx">P(x)</span>'i okuma.</li><li><strong>Varlık–teklik:</strong> koşullar sağlanmazsa "çözüm yok" deme; "teorem uygulanamaz" de.</li><li><strong>UC:</strong> tahminden önce <span class="mx">y_c</span>; <span class="mx">\sin</span> varsa <span class="mx">\cos</span> da; çakışmada <strong>bütün</strong> kümeyi <span class="mx">x</span> ile çarp.</li><li><strong>Parametrelerin değişimi:</strong> önce <span class="mx">y''</span> katsayısını 1 yap (böl), sonra <span class="mx">g</span>'yi oku; <span class="mx">u_1'</span>'nin önündeki <strong>eksi</strong>yi unutma; <span class="mx">y_p</span>'de <span class="mx">y_1,y_2</span> katını at.</li><li><strong>Lineer bağımlılık tanımı:</strong> "hepsi sıfır olmayan" sabitlerle sıfır elde ediliyorsa <strong>bağımlı</strong>.</li><li><strong>Önce tamlığı kontrol et:</strong> bazı "homojen/indirgenebilir" sorular aslında tam ve çok daha kısa (derlemede iki örnek var).</li></ol>
+</div>
+
+<div class="box tr"><span class="lab">Türkçe açıklama — Sınav kâğıdında sıra</span>
+<ol><li>Türü yaz ("Bernoulli, <span class="mx">n=3</span>"). 2. Dönüşümü/çarpanı yaz. 3. Yeni denklemi göster (quiz tarzı soruların cevabı burası). 4. Çöz. 5. Geri dönüşüm + başlangıç koşulu. 6. Kayıp/tekil çözümleri kontrol et. 7. Cevabı kutu içine al.</li></ol>
+</div>
+</section>

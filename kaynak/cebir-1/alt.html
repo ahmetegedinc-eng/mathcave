@@ -1,0 +1,64 @@
+
+
+<p style="text-align:center;color:#8a8577;font-size:14px;margin:10px 0 0">Cebir 1 · Notları · 29.09–11.11.2026 ders notlarından hazırlandı</p>
+</main>
+<script>
+(function(){
+  // T/F interactivity
+  function updateScore(set){
+    var el=document.querySelector('[data-score-for="'+set.id+'"]');
+    if(!el) return;
+    var items=set.querySelectorAll('.tf'), ok=0, done=0;
+    items.forEach(function(t){ if(t.classList.contains('ok')){ok++;done++;} else if(t.classList.contains('no')){done++;} });
+    el.textContent='Skor: '+ok+' / '+items.length+(done<items.length?'  ·  ('+done+' cevaplandı)':'  ·  bitti!');
+  }
+  document.querySelectorAll('.tfset').forEach(function(set){
+    set.querySelectorAll('.tf').forEach(function(t){
+      var btns=document.createElement('span'); btns.className='btns';
+      ['D','Y'].forEach(function(lbl){
+        var b=document.createElement('button'); b.type='button'; b.textContent=lbl;
+        b.title = lbl==='D' ? 'Doğru (True)' : 'Yanlış (False)';
+        b.addEventListener('click',function(){
+          var correct=t.getAttribute('data-a')==='T'?'D':'Y';
+          t.classList.remove('ok','no');
+          var fb=t.querySelector('.fb'); if(!fb){fb=document.createElement('span');fb.className='fb';t.querySelector('.stmt').appendChild(fb);}
+          if(lbl===correct){t.classList.add('ok');fb.textContent='✓ Doğru cevap: '+(correct==='D'?'Doğru (T)':'Yanlış (F)');}
+          else{t.classList.add('no');fb.textContent='✗ Doğru cevap: '+(correct==='D'?'Doğru (T)':'Yanlış (F)')+' — gerekçe cevap anahtarında';}
+          updateScore(set);
+        });
+        btns.appendChild(b);
+      });
+      t.appendChild(btns);
+    });
+    updateScore(set);
+  });
+  // Mobile menu
+  var side=document.getElementById('side'), mb=document.getElementById('menuBtn');
+  mb.addEventListener('click',function(){side.classList.toggle('open');});
+  side.addEventListener('click',function(e){ if(e.target.tagName==='A') side.classList.remove('open'); });
+  // Open answer details when jumping to a proof anchor
+  function openFor(hash){
+    if(!hash) return;
+    var el=document.getElementById(hash.slice(1));
+    if(!el) return;
+    var d=el.closest('details'); if(d && !d.open){ d.open=true; setTimeout(function(){el.scrollIntoView({block:'start'});},30); }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[href^="#"]');
+    if(a) openFor(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange',function(){openFor(location.hash);});
+  openFor(location.hash);
+  // Active section highlight
+  var links=[].slice.call(side.querySelectorAll('a'));
+  var secs=links.map(function(l){return document.getElementById(l.getAttribute('href').slice(1));});
+  function onScroll(){
+    var y=window.scrollY+120, cur=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) cur=i; });
+    links.forEach(function(l,i){ l.classList.toggle('active',i===cur); });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<section class="sheet" id="past"><div class="tab tv">Eski Vize Tipleri</div><h2 class="title">Past-Exam Question Types<small>Eski Vize Soru Tipleri — d²f · parçalı fonksiyonda ε–δ limit/süreklilik · tanımla f<sub>x</sub>, f<sub>y</sub></small></h2>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu bölüm neden var?</span><p>Geçen sene vizeye giren birinin anlattığına göre sınavda şu üç soru tipi vardı: <strong>(1)</strong> bir <span class="mx">f(x,y)</span> için ikinci mertebe diferansiyel <span class="mx">d^2f</span>, <strong>(2)</strong> parçalı tanımlı bir fonksiyon için <strong>ε–δ ile limit ve süreklilik</strong>, <strong>(3)</strong> <span class="mx">f_x</span> ve <span class="mx">f_y</span>'yi <strong>tanımla</strong>, yani limitli formülle hesaplama. Bu üç tip artık her deneme vizesinde var. Burada her biri için bir tarif ve adım adım çözülmüş örnekler bulacaksın. Her örneği önce kendin çözmeyi dene, sonra çözümü oku.</p></div>
+
+<h3 class="ch" id="past-d2">Type 1 — Second-order differential d²f</h3>
+<div class="box recipe"><span class="lab">Recipe — d²f in 4 steps</span><ol>
+<li>Compute the first partials <span class="mx">f_x</span>, <span class="mx">f_y</span>.</li>
+<li>Compute the second partials <span class="mx">f_{xx}</span>, <span class="mx">f_{xy}</span>, <span class="mx">f_{yy}</span>. (Check <span class="mx">f_{yx}=f_{xy}</span>, a free error check.)</li>
+<li>Write <span class="mx">d^2f=f_{xx}\,dx^2+2f_{xy}\,dx\,dy+f_{yy}\,dy^2</span> (<span class="mx">x,y</span> independent variables).</li>
+<li>If a point is given, substitute it <strong>at the end</strong>.</li>
+</ol></div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span><p>Formülü <span class="mx">(a+b)^2=a^2+2ab+b^2</span> gibi hatırla. En sık yapılan hata ortadaki <strong>2</strong> katsayısını unutmak. İkinci sık hata <span class="mx">f_{xy}</span>'yi hesaplarken <span class="mx">f_x</span> yerine <span class="mx">f</span>'nin kendisinin <span class="mx">y</span>'ye göre türevini almak. <span class="mx">f_{xy}</span>, <strong>önce x sonra y</strong> demek: <span class="mx">f_x</span>'i bul, onun <span class="mx">y</span>'ye göre türevini al.</p></div>
+
+<div class="box ex"><span class="lab">Example 1.1 — <span class="mx">f=x^3y-2xy^2+y^4</span>; find <span class="mx">d^2f</span> and <span class="mx">d^2f(1,1)</span></span>
+<p><strong>Step 1.</strong> <span class="mx">f_x=3x^2y-2y^2</span> (y constant), <span class="mx">f_y=x^3-4xy+4y^3</span> (x constant).</p>
+<p><strong>Step 2.</strong></p>
+<div class="mathblock"><span class="mx d">f_{xx}=\partial_x(3x^2y-2y^2)=6xy,\qquad f_{xy}=\partial_y(3x^2y-2y^2)=3x^2-4y,</span></div><div class="mathblock"><span class="mx d">f_{yy}=\partial_y(x^3-4xy+4y^3)=-4x+12y^2 .</span></div>
+<p>Check: <span class="mx">f_{yx}=\partial_x(x^3-4xy+4y^3)=3x^2-4y</span> ✓</p>
+<p><strong>Step 3.</strong></p>
+<div class="mathblock"><span class="mx d">d^2f=6xy\,dx^2+2(3x^2-4y)\,dx\,dy+(12y^2-4x)\,dy^2 .</span></div>
+<p><strong>Step 4.</strong> At <span class="mx">(1,1)</span>: <span class="mx">f_{xx}=6</span>, <span class="mx">f_{xy}=-1</span>, <span class="mx">f_{yy}=8</span>, so <span class="mx">d^2f(1,1)=6\,dx^2-2\,dx\,dy+8\,dy^2</span>.</p></div>
+
+<div class="box ex"><span class="lab">Example 1.2 — <span class="mx">f=\arctan\dfrac xy</span>; find <span class="mx">d^2f</span></span>
+<p><strong>Step 1.</strong> Chain rule with <span class="mx">u=x/y</span>: <span class="mx">\frac{1}{1+x^2/y^2}=\frac{y^2}{x^2+y^2}</span>, so</p>
+<div class="mathblock"><span class="mx d">f_x=\frac{y^2}{x^2+y^2}\cdot\frac1y=\frac{y}{x^2+y^2},\qquad f_y=\frac{y^2}{x^2+y^2}\cdot\Big(-\frac{x}{y^2}\Big)=-\frac{x}{x^2+y^2}.</span></div>
+<p><strong>Step 2.</strong> Write <span class="mx">f_x=y\,(x^2+y^2)^{-1}</span>, <span class="mx">f_y=-x\,(x^2+y^2)^{-1}</span>:</p>
+<div class="mathblock"><span class="mx d">f_{xx}=y\cdot(-1)(x^2+y^2)^{-2}\cdot2x=\frac{-2xy}{(x^2+y^2)^2},\qquad f_{yy}=-x\cdot(-1)(x^2+y^2)^{-2}\cdot2y=\frac{2xy}{(x^2+y^2)^2},</span></div>
+<div class="mathblock"><span class="mx d">f_{xy}=\partial_y\frac{y}{x^2+y^2}=\frac{1\cdot(x^2+y^2)-y\cdot2y}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}.</span></div>
+<p>Check: <span class="mx">f_{yx}=\partial_x\frac{-x}{x^2+y^2}=-\frac{(x^2+y^2)-x\cdot2x}{(x^2+y^2)^2}=\frac{x^2-y^2}{(x^2+y^2)^2}</span> ✓</p>
+<p><strong>Step 3.</strong></p>
+<div class="mathblock"><span class="mx d">d^2f=\frac{-2xy\,dx^2+2(x^2-y^2)\,dx\,dy+2xy\,dy^2}{(x^2+y^2)^2}.</span></div>
+<p>Bonus: <span class="mx">f_{xx}+f_{yy}=0</span> (Laplace's equation).</p></div>
+
+<div class="box ex"><span class="lab">Example 1.3 — <span class="mx">f=x^y</span> (<span class="mx">x&gt;0</span>); find <span class="mx">d^2f</span> and <span class="mx">d^2f(1,2)</span></span>
+<p><strong>Step 1.</strong> With y constant, <span class="mx">x^y</span> is a power: <span class="mx">f_x=y\,x^{y-1}</span>. With x constant, it is an exponential: <span class="mx">f_y=x^y\ln x</span>.</p>
+<p><strong>Step 2.</strong></p>
+<div class="mathblock"><span class="mx d">f_{xx}=y(y-1)x^{y-2},\qquad f_{yy}=x^y\ln^2x,</span></div><div class="mathblock"><span class="mx d">f_{xy}=\partial_y\big(y\,x^{y-1}\big)=x^{y-1}+y\,x^{y-1}\ln x=x^{y-1}(1+y\ln x).</span></div>
+<p>(Product rule in <span class="mx">y</span>: derivative of <span class="mx">y</span> is <span class="mx">1</span>, derivative of <span class="mx">x^{y-1}</span> in <span class="mx">y</span> is <span class="mx">x^{y-1}\ln x</span>.)</p>
+<p><strong>Step 3.</strong></p>
+<div class="mathblock"><span class="mx d">d^2f=x^{y-2}\Big[y(y-1)\,dx^2+2x(1+y\ln x)\,dx\,dy+x^2\ln^2x\,dy^2\Big].</span></div>
+<p><strong>Step 4.</strong> At <span class="mx">(1,2)</span> (<span class="mx">\ln1=0</span>): <span class="mx">f_{xx}=2</span>, <span class="mx">f_{xy}=1</span>, <span class="mx">f_{yy}=0</span> ⇒ <span class="mx">d^2f(1,2)=2\,dx^2+2\,dx\,dy</span>.</p></div>
+
+<h3 class="ch" id="past-eps">Type 2 — Piecewise function: ε–δ limit and continuity</h3>
+<div class="box recipe"><span class="lab">Recipe — limit &amp; continuity at the special point</span><ol>
+<li><strong>Guess the limit</strong> <span class="mx">L</span>. Try <span class="mx">y=0</span>, <span class="mx">x=0</span>, <span class="mx">y=mx</span>. If two paths give different values, the limit does <strong>not exist</strong>, so <span class="mx">f</span> is not continuous. Stop here (no ε–δ needed).</li>
+<li>If all paths give the same <span class="mx">L</span>, <strong>prove it with ε–δ</strong>: bound <span class="mx">|f(x,y)-L|</span> by a multiple of <span class="mx">r=\sqrt{x^2+y^2}</span> (or <span class="mx">r^2</span>) using
+<span class="mx">|x|\le r</span>, <span class="mx">|y|\le r</span>, <span class="mx">\frac{x^2}{x^2+y^2}\le1</span>, <span class="mx">|\sin(\cdot)|\le1</span>, <span class="mx">2|xy|\le x^2+y^2</span>.</li>
+<li><strong>Choose δ explicitly</strong>: from <span class="mx">|f-L|\le C r&lt;C\delta</span> take <span class="mx">\delta=\varepsilon/C</span>; from <span class="mx">|f-L|\le Cr^2</span> take <span class="mx">\delta=\sqrt{\varepsilon/C}</span>.</li>
+<li><strong>Continuity:</strong> compare <span class="mx">L</span> with the given value <span class="mx">f(a,b)</span>. Equal means continuous; different means not continuous (removable discontinuity).</li>
+</ol></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Puan nereden gelir?</span><p>ε–δ ispatında puanın çoğu şu üç satırdan gelir: (i) tanımı yaz ("for every ε&gt;0 there is δ&gt;0 such that <span class="mx">0&lt;\sqrt{x^2+y^2}&lt;\delta\Rightarrow|f-L|&lt;\varepsilon</span>"), (ii) eşitsizlik zinciri, (iii) <strong>δ'yı açıkça seç</strong>. Sonunda "<span class="mx">\lim f=L=f(a,b)</span>, therefore continuous" cümlesini mutlaka yaz. Parçalı fonksiyonda <span class="mx">f(0,0)</span>'ın verilen değeri bazen kasten yanlış seçilir (Örnek 2.2'deki gibi).</p></div>
+
+<div class="box ex"><span class="lab">Example 2.1 — <span class="mx">f=\begin{cases}\dfrac{x^2y}{x^2+y^2},&amp;(x,y)\ne(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> Is f continuous at the origin?</span>
+<p><strong>Guess.</strong> On <span class="mx">y=mx</span>: <span class="mx">f=\frac{m x^3}{x^2(1+m^2)}=\frac{mx}{1+m^2}\to0</span>. Guess <span class="mx">L=0</span>.</p>
+<p><strong>ε–δ.</strong> Let <span class="mx">\varepsilon&gt;0</span>. For <span class="mx">0&lt;r=\sqrt{x^2+y^2}&lt;\delta</span>:</p>
+<div class="mathblock"><span class="mx d">|f(x,y)-0|=\underbrace{\frac{x^2}{x^2+y^2}}_{\le1}\,|y|\le|y|\le\sqrt{x^2+y^2}&lt;\delta .</span></div>
+<p><strong>Choose δ = ε.</strong> Then <span class="mx">|f-0|&lt;\varepsilon</span>. So <span class="mx">\lim_{(x,y)\to(0,0)}f=0=f(0,0)</span> ⇒ <strong>continuous</strong>.</p></div>
+
+<div class="box ex"><span class="lab">Example 2.2 — <span class="mx">f=\begin{cases}\dfrac{x^4+y^4}{x^2+y^2},&amp;(x,y)\ne(0,0)\\1,&amp;(x,y)=(0,0)\end{cases}</span> Limit and continuity at the origin</span>
+<p><strong>Guess.</strong> On <span class="mx">y=0</span>: <span class="mx">f=x^2\to0</span>. Guess <span class="mx">L=0</span>.</p>
+<p><strong>ε–δ.</strong> Since <span class="mx">x^4+y^4\le x^4+2x^2y^2+y^4=(x^2+y^2)^2</span>,</p>
+<div class="mathblock"><span class="mx d">|f(x,y)-0|=\frac{x^4+y^4}{x^2+y^2}\le\frac{(x^2+y^2)^2}{x^2+y^2}=x^2+y^2=r^2&lt;\delta^2 .</span></div>
+<p><strong>Choose δ = √ε.</strong> Then <span class="mx">|f|&lt;\varepsilon</span>, so <span class="mx">\lim f=0</span>.</p>
+<p><strong>Continuity.</strong> <span class="mx">\lim f=0\neq1=f(0,0)</span> ⇒ <strong>not continuous</strong>. The discontinuity is removable: redefining <span class="mx">f(0,0)=0</span> makes <span class="mx">f</span> continuous.</p></div>
+
+<div class="box ex"><span class="lab">Example 2.3 — <span class="mx">f=\begin{cases}\dfrac{xy}{x^2+y^2},&amp;(x,y)\ne(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> Is f continuous at the origin?</span>
+<p><strong>Guess.</strong> On <span class="mx">y=mx</span>: <span class="mx">f=\frac{mx^2}{x^2(1+m^2)}=\frac{m}{1+m^2}</span>, which depends on <span class="mx">m</span>. For <span class="mx">m=0</span> we get <span class="mx">0</span>, for <span class="mx">m=1</span> we get <span class="mx">\tfrac12</span>.</p>
+<p>Two paths give two different values ⇒ <span class="mx">\lim_{(x,y)\to(0,0)}f</span> <strong>does not exist</strong> ⇒ <span class="mx">f</span> is <strong>not continuous</strong> at <span class="mx">(0,0)</span>. (No δ can work, so no ε–δ proof is possible. The path argument is the proof.)</p></div>
+
+<div class="box ex"><span class="lab">Example 2.4 — not at the origin: prove <span class="mx">\displaystyle\lim_{(x,y)\to(1,2)}(xy+x)=3</span> with ε–δ</span>
+<p>Shift to the point: <span class="mx">x=1+u</span>, <span class="mx">y=2+v</span> with <span class="mx">|u|,|v|\le r=\sqrt{u^2+v^2}&lt;\delta\le1</span>.</p>
+<div class="mathblock"><span class="mx d">|xy+x-3|=|(1+u)(2+v)+(1+u)-3|=|3u+v+uv|</span></div><div class="mathblock"><span class="mx d">\le3|u|+|v|+|u||v|&lt;3\delta+\delta+\delta\cdot1=5\delta .</span></div>
+<p>(We used <span class="mx">|v|&lt;\delta\le1</span> to bound <span class="mx">|u||v|\le|u|&lt;\delta</span>.) <strong>Choose <span class="mx">\delta=\min(1,\varepsilon/5)</span>.</strong> Then <span class="mx">|xy+x-3|&lt;\varepsilon</span>.</p></div>
+
+<h3 class="ch" id="past-def">Type 3 — f<sub>x</sub>, f<sub>y</sub> by the definition</h3>
+<div class="box recipe"><span class="lab">Recipe — the limit formulas</span>
+<div class="mathblock"><span class="mx d">f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h},\qquad f_y(a,b)=\lim_{h\to0}\frac{f(a,b+h)-f(a,b)}{h}.</span></div>
+<ol>
+<li>Write the formula first (it earns points by itself).</li>
+<li>Compute <span class="mx">f(a+h,b)</span>: plug <span class="mx">x=a+h</span>, <span class="mx">y=b</span>. At the origin this means "<strong>put y = 0</strong>" for <span class="mx">f_x</span> and "<strong>put x = 0</strong>" for <span class="mx">f_y</span>.</li>
+<li>Use the <strong>given</strong> value <span class="mx">f(a,b)</span> from the piecewise definition.</li>
+<li>Simplify and take the limit. If the limit does not exist, the partial derivative does not exist.</li>
+</ol></div>
+<div class="box warn"><span class="lab">Watch out — do not differentiate the formula and plug in (0,0)</span><p>For a piecewise function, the formula only holds for <span class="mx">(x,y)\neq(0,0)</span>. Differentiating it and substituting <span class="mx">(0,0)</span> usually gives <span class="mx">\frac00</span> or a wrong answer, and earns <strong>no points</strong> in a "by the definition" question.</p></div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span><p>Tanımla kısmi türev aslında tek değişkenli türev: <span class="mx">f_x(0,0)</span> için <span class="mx">y=0</span> doğrusu üzerinde kalıp <span class="mx">g(x)=f(x,0)</span> fonksiyonunun <span class="mx">x=0</span>'daki türevini alıyorsun. Bu yüzden önce <span class="mx">f(h,0)</span>'ı sadeleştir, işlemin çoğu orada biter. Dikkat: kısmi türevlerin var olması sürekliliği <strong>garanti etmez</strong> (Örnek 3.2).</p></div>
+
+<div class="box ex"><span class="lab">Example 3.1 — <span class="mx">f=\begin{cases}\dfrac{x^3-2y^3}{x^2+y^2},&amp;(x,y)\ne(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> find <span class="mx">f_x(0,0),\ f_y(0,0)</span></span>
+<p><span class="mx">f(h,0)=\frac{h^3}{h^2}=h</span>, <span class="mx">f(0,h)=\frac{-2h^3}{h^2}=-2h</span>, <span class="mx">f(0,0)=0</span>.</p>
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{h-0}{h}=1,\qquad f_y(0,0)=\lim_{h\to0}\frac{-2h-0}{h}=-2 .</span></div></div>
+
+<div class="box ex"><span class="lab">Example 3.2 — <span class="mx">f=\begin{cases}\dfrac{xy}{x^2+y^2},&amp;(x,y)\ne(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> partials exist, but f is not continuous</span>
+<p><span class="mx">f(h,0)=\frac{0}{h^2}=0</span> and <span class="mx">f(0,h)=0</span>, so</p>
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{0-0}{h}=0,\qquad f_y(0,0)=\lim_{h\to0}\frac{0-0}{h}=0 .</span></div>
+<p>Both partials exist, yet by Example 2.3 <span class="mx">f</span> is <strong>not continuous</strong> at <span class="mx">(0,0)</span>. In two variables, the existence of partial derivatives does not imply continuity.</p></div>
+
+<div class="box ex"><span class="lab">Example 3.3 — <span class="mx">f=\sqrt{x^2+y^2}</span>: a partial that does not exist</span>
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{\sqrt{h^2}-0}{h}=\lim_{h\to0}\frac{|h|}{h}:\quad h\to0^+\Rightarrow1,\quad h\to0^-\Rightarrow-1 .</span></div>
+<p>The one-sided limits differ, so <span class="mx">f_x(0,0)</span> <strong>does not exist</strong> (similarly <span class="mx">f_y(0,0)</span>), although <span class="mx">f</span> is continuous. The graph is a cone with a sharp tip.</p></div>
+
+<div class="box ex"><span class="lab">Example 3.4 — at a general point: <span class="mx">f=x^2y</span>, find <span class="mx">f_x(1,2)</span> and <span class="mx">f_y(1,2)</span> by the definition</span>
+<p><span class="mx">f(1,2)=2</span>. <span class="mx">f(1+h,2)=2(1+h)^2=2+4h+2h^2</span>, and <span class="mx">f(1,2+h)=2+h</span>.</p>
+<div class="mathblock"><span class="mx d">f_x(1,2)=\lim_{h\to0}\frac{4h+2h^2}{h}=\lim_{h\to0}(4+2h)=4,\qquad f_y(1,2)=\lim_{h\to0}\frac{(2+h)-2}{h}=1 .</span></div>
+<p>Check with the rules: <span class="mx">f_x=2xy=4</span>, <span class="mx">f_y=x^2=1</span> ✓. In the exam, if the question says "by the definition", show the limit even when the rules are easier.</p></div>
+
+<div class="box ex"><span class="lab">Example 3.5 — piecewise with sine: <span class="mx">f=\begin{cases}\dfrac{x^2\sin y+y^3}{x^2+y^2},&amp;(x,y)\ne(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span></span>
+<p><span class="mx">f(h,0)=\frac{h^2\sin0+0}{h^2}=0</span> ⇒ <span class="mx">f_x(0,0)=\lim\frac{0-0}{h}=0</span>.</p>
+<p><span class="mx">f(0,h)=\frac{0+h^3}{h^2}=h</span> ⇒ <span class="mx">f_y(0,0)=\lim\frac{h-0}{h}=1</span>.</p></div>
+
+<h4 class="sec">Kendin dene — Practice (answers below)</h4>
+<ol>
+<li>Find <span class="mx">d^2f</span> for <span class="mx">f=e^{x^2y}</span>.</li>
+<li>Find <span class="mx">d^2f(0,\pi)</span> for <span class="mx">f=x\cos(xy)+y^2</span>.</li>
+<li>Let <span class="mx">f=\frac{3x^2y-y^3}{x^2+y^2}</span> for <span class="mx">(x,y)\ne(0,0)</span>, <span class="mx">f(0,0)=0</span>. Prove with ε–δ that <span class="mx">f</span> is continuous at the origin, then find <span class="mx">f_x(0,0)</span>, <span class="mx">f_y(0,0)</span> by the definition.</li>
+<li>Let <span class="mx">f=\frac{x^2y^2}{x^2y^2+(x-y)^2}</span> for <span class="mx">(x,y)\ne(0,0)</span>, <span class="mx">f(0,0)=0</span>. Is <span class="mx">f</span> continuous at the origin? Do <span class="mx">f_x(0,0)</span>, <span class="mx">f_y(0,0)</span> exist?</li>
+</ol>
+<details class="key"><summary>Cevaplar — Practice</summary><div class="inner">
+<div class="sol"><span class="sn">1.</span><p><span class="mx">f_x=2xy\,e^{x^2y}</span>, <span class="mx">f_y=x^2e^{x^2y}</span>; <span class="mx">f_{xx}=(2y+4x^2y^2)e^{x^2y}</span>, <span class="mx">f_{xy}=(2x+2x^3y)e^{x^2y}</span>, <span class="mx">f_{yy}=x^4e^{x^2y}</span>.</p>
+<div class="mathblock"><span class="mx d">d^2f=e^{x^2y}\Big[(2y+4x^2y^2)\,dx^2+4x(1+x^2y)\,dx\,dy+x^4\,dy^2\Big].</span></div></div>
+<div class="sol"><span class="sn">2.</span><p><span class="mx">f_x=\cos(xy)-xy\sin(xy)</span>, <span class="mx">f_y=-x^2\sin(xy)+2y</span>.
+<span class="mx">f_{xx}=-2y\sin(xy)-xy^2\cos(xy)</span>, <span class="mx">f_{xy}=-2x\sin(xy)-x^2y\cos(xy)</span>, <span class="mx">f_{yy}=-x^3\cos(xy)+2</span>.
+At <span class="mx">(0,\pi)</span>: <span class="mx">f_{xx}=0</span>, <span class="mx">f_{xy}=0</span>, <span class="mx">f_{yy}=2</span> ⇒ <span class="mx">d^2f(0,\pi)=2\,dy^2</span>.</p></div>
+<div class="sol"><span class="sn">3.</span><p><span class="mx">|3x^2y-y^3|\le3x^2|y|+y^2|y|\le3(x^2+y^2)|y|</span>, so <span class="mx">|f|\le3|y|\le3r&lt;3\delta</span>. Choose <span class="mx">\delta=\varepsilon/3</span> ⇒ <span class="mx">\lim f=0=f(0,0)</span>, continuous.
+<span class="mx">f(h,0)=0</span> ⇒ <span class="mx">f_x(0,0)=0</span>; <span class="mx">f(0,h)=\frac{-h^3}{h^2}=-h</span> ⇒ <span class="mx">f_y(0,0)=-1</span>.</p></div>
+<div class="sol"><span class="sn">4.</span><p>On <span class="mx">y=x</span>: <span class="mx">f=\frac{x^4}{x^4+0}=1</span>; on <span class="mx">y=0</span>: <span class="mx">f=0</span>. Different values ⇒ the limit does not exist ⇒ <strong>not continuous</strong>.
+But <span class="mx">f(h,0)=\frac{0}{0+h^2}=0</span> and <span class="mx">f(0,h)=0</span> ⇒ <span class="mx">f_x(0,0)=f_y(0,0)=0</span> <strong>exist</strong>.</p></div>
+</div></details>
+</section>

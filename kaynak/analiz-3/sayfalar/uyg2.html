@@ -1,0 +1,181 @@
+<section class="sheet" id="uyg2"><div class="tab tv">Hocanın Soruları</div><h2 class="title">Instructor's Solved Exercises (UYG-2)<small>Hocanın online derste çözdüğü sorular — vize konularındakiler, adım adım</small></h2>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu bölüm ne?</span><p>Hocanın online derste çözdüğü "EXERCISES" slaytlarındaki sorulardan <strong>vize konularına girenler</strong> burada (23 soru). Çözümler hocanın yöntemini izliyor ama adımları açık açık yazıldı ve "neden böyle yaptık" notları eklendi. Hocanın numaralandırması slaytlarda tekrar ettiği için (iki tane 14, iki tane 15 var) sorular burada <strong>H1–H23</strong> diye yeniden numaralandı. <strong>Vize dışı kalanlar:</strong> yönlü türev, gradyan, teğet düzlem, doğru ve düzlem denklemi soruları.</p>
+<p>Her sorunun çözümü kapalı. Önce kendin dene, sonra "Çözüm" kutusunu aç.</p></div>
+<div class="box note"><span class="lab">What these exercises tell us about the instructor's style</span><ul>
+<li>Non-existence of a limit is shown with <strong>paths <span class="mx">y=kx</span></strong>, <strong>polar coordinates</strong> or <strong>iterated (ardışık) limits</strong>. L'Hôpital is used freely in one-variable limits.</li>
+<li>Continuity questions are written as a checklist: <strong>(i)</strong> <span class="mx">f(a,b)</span> is defined, <strong>(ii)</strong> <span class="mx">\lim f</span> exists, <strong>(iii)</strong> <span class="mx">\lim f=f(a,b)</span>.</li>
+<li>The ε–δ proof is done with the bound <span class="mx">|f|\le|y|\le\sqrt{x^2+y^2}&lt;\delta=\varepsilon</span>.</li>
+<li>Chain-rule questions are mostly "<strong>show that</strong>" identities with an arbitrary function <span class="mx">f</span> or <span class="mx">g</span>.</li>
+</ul></div>
+
+<h3 class="ch" id="uyg2-dom">1 · Domain</h3>
+
+<div class="box ex"><span class="lab">H1 — Find the domain of <span class="mx">f(x,y)=\arccos\dfrac{y}{x^2}+\ln(1-x^2)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p><strong>Conditions.</strong> <span class="mx">\arccos t</span> needs <span class="mx">-1\le t\le1</span>, the fraction needs <span class="mx">x\neq0</span>, and <span class="mx">\ln</span> needs a positive argument:</p>
+<div class="mathblock"><span class="mx d">-1\le\frac{y}{x^2}\le1,\quad x\neq0,\quad 1-x^2&gt;0 .</span></div>
+<p>Multiply the first inequality by <span class="mx">x^2&gt;0</span> (direction does not change): <span class="mx">-x^2\le y\le x^2</span>. The last condition gives <span class="mx">-1&lt;x&lt;1</span>.</p>
+<div class="mathblock"><span class="mx d">D(f)=\{(x,y):\ -1&lt;x&lt;1,\ x\neq0,\ -x^2\le y\le x^2\}.</span></div>
+<p>Picture: the region between the parabolas <span class="mx">y=x^2</span> and <span class="mx">y=-x^2</span> (boundaries included), for <span class="mx">0&lt;|x|&lt;1</span>. It looks like a bow tie, and the origin is removed.</p></div></details></div>
+
+<div class="box ex"><span class="lab">H2 — Find the domain of <span class="mx">f(x,y)=\dfrac{\sqrt{x-y^2}}{\ln(x-2)}</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Square root: <span class="mx">x-y^2\ge0\Rightarrow x\ge y^2</span>. Logarithm: <span class="mx">x-2&gt;0\Rightarrow x&gt;2</span>. Denominator: <span class="mx">\ln(x-2)\neq0\Rightarrow x-2\neq1\Rightarrow x\neq3</span>.</p>
+<div class="mathblock"><span class="mx d">D(f)=\{(x,y):\ x&gt;2,\ x\neq3,\ y^2\le x\}.</span></div>
+<p>Picture: inside the parabola <span class="mx">x=y^2</span> (opening to the right), to the right of the line <span class="mx">x=2</span> (not included), with the line <span class="mx">x=3</span> removed.</p>
+<div class="box tr"><span class="lab">Türkçe not</span><p>Paydadaki <span class="mx">\ln</span> için <strong>iki şart</strong> var: argüman pozitif olmalı (<span class="mx">x&gt;2</span>) ve <span class="mx">\ln</span> sıfır olmamalı (<span class="mx">x\neq3</span>). İkincisi çok sık unutuluyor.</p></div></div></details></div>
+
+<div class="box ex"><span class="lab">H3 — Find the domain of <span class="mx">z=\ln\dfrac{y}{x^2+y^2-1}</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>We need <span class="mx">\dfrac{y}{x^2+y^2-1}&gt;0</span> (which already forces <span class="mx">x^2+y^2\neq1</span>). A fraction is positive when numerator and denominator have the same sign:</p>
+<p><strong>Case 1:</strong> <span class="mx">y&gt;0</span> and <span class="mx">x^2+y^2&gt;1</span>: upper half-plane, outside the unit circle.<br>
+<strong>Case 2:</strong> <span class="mx">y&lt;0</span> and <span class="mx">x^2+y^2&lt;1</span>: lower half of the open unit disk.</p>
+<div class="mathblock"><span class="mx d">D=\{y&gt;0,\ x^2+y^2&gt;1\}\ \cup\ \{y&lt;0,\ x^2+y^2&lt;1\}.</span></div></div></details></div>
+
+<h3 class="ch" id="uyg2-lim">2 · Limits</h3>
+
+<div class="box ex"><span class="lab">H4 — Evaluate <span class="mx">\displaystyle\lim_{(x,y)\to(1,1)}\frac{\sqrt{1+3x^2y^2}-2}{xy-1}</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Direct substitution gives <span class="mx">\frac{2-2}{0}=\frac00</span>. Multiply by the conjugate <span class="mx">\sqrt{1+3x^2y^2}+2</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{(1+3x^2y^2)-4}{(xy-1)\big(\sqrt{1+3x^2y^2}+2\big)}=\frac{3(x^2y^2-1)}{(xy-1)\big(\sqrt{\cdots}+2\big)}=\frac{3(xy+1)}{\sqrt{1+3x^2y^2}+2}.</span></div>
+<p>(We used <span class="mx">x^2y^2-1=(xy-1)(xy+1)</span>.) The new expression is continuous at <span class="mx">(1,1)</span>, so substitute:</p>
+<div class="mathblock"><span class="mx d">\lim=\frac{3\cdot2}{2+2}=\frac32 .</span></div></div></details></div>
+
+<div class="box ex"><span class="lab">H5 — Does <span class="mx">\displaystyle\lim_{(x,y)\to(0,0)}\frac{x\ln(1+y)}{x^2+y^2}</span> exist?</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Along the line <span class="mx">y=mx</span>:</p>
+<div class="mathblock"><span class="mx d">\lim_{x\to0}\frac{x\ln(1+mx)}{x^2(1+m^2)}=\lim_{x\to0}\frac{\ln(1+mx)}{x(1+m^2)}\overset{L'H}{=}\lim_{x\to0}\frac{\frac{m}{1+mx}}{1+m^2}=\frac{m}{1+m^2}.</span></div>
+<p>The value depends on <span class="mx">m</span> (<span class="mx">m=0\to0</span>, <span class="mx">m=1\to\frac12</span>), so the limit <strong>does not exist</strong>.</p>
+<div class="box tr"><span class="lab">Türkçe not</span><p><span class="mx">\ln(1+y)\approx y</span> olduğu için bu fonksiyon orijin civarında <span class="mx">\frac{xy}{x^2+y^2}</span> gibi davranır. Bu, limiti olmayan klasik örnek.</p></div></div></details></div>
+
+<div class="box ex"><span class="lab">H6 — Evaluate <span class="mx">\displaystyle\lim_{(x,y)\to(0^+,0^+)}\frac{x^2-y^2}{\sqrt x+\sqrt y}</span> by algebraic operations</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>For <span class="mx">x,y&gt;0</span>: <span class="mx">x^2-y^2=(x-y)(x+y)</span> and <span class="mx">x-y=(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)</span>. So</p>
+<div class="mathblock"><span class="mx d">\frac{x^2-y^2}{\sqrt x+\sqrt y}=\frac{(\sqrt x-\sqrt y)(\sqrt x+\sqrt y)(x+y)}{\sqrt x+\sqrt y}=(\sqrt x-\sqrt y)(x+y)\ \longrightarrow\ 0\cdot0=0 .</span></div></div></details></div>
+
+<div class="box ex"><span class="lab">H7 — Evaluate <span class="mx">\displaystyle\lim_{(x,y)\to(0,0)}\frac{x+y}{x-y}</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Polar coordinates <span class="mx">x=r\cos\theta</span>, <span class="mx">y=r\sin\theta</span>, with <span class="mx">(x,y)\to(0,0)\iff r\to0</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{r\cos\theta+r\sin\theta}{r\cos\theta-r\sin\theta}=\frac{\cos\theta+\sin\theta}{\cos\theta-\sin\theta}.</span></div>
+<p>The result depends on <span class="mx">\theta</span> (<span class="mx">\theta=0\to1</span>, <span class="mx">\theta=\pi/2\to-1</span>), so the limit <strong>does not exist</strong>.</p></div></details></div>
+
+<h3 class="ch" id="uyg2-cont">3 · Continuity</h3>
+<div class="box recipe"><span class="lab">Recipe — the instructor's continuity checklist at <span class="mx">P(a,b)</span></span><ol>
+<li><span class="mx">f(a,b)</span> is defined.</li>
+<li><span class="mx">\lim_{(x,y)\to(a,b)}f</span> exists. To show it does <strong>not</strong>: two paths with different values, θ-dependence in polar form, or iterated limits that are <strong>different</strong>.</li>
+<li><span class="mx">\lim f=f(a,b)</span>.</li></ol></div>
+<div class="box warn"><span class="lab">Iterated limits — one-way test only</span><p>If <span class="mx">\lim_{x\to a}\lim_{y\to b}f\neq\lim_{y\to b}\lim_{x\to a}f</span>, the double limit does not exist. If the two iterated limits are <strong>equal</strong>, nothing is proved (see H9: both are <span class="mx">0</span>, yet the limit does not exist).</p></div>
+
+<div class="box ex"><span class="lab">H8 — <span class="mx">f=\begin{cases}x^2\sin\frac1y,&amp;y\neq0\\0,&amp;y=0\end{cases}</span> Investigate continuity at <span class="mx">(0,0)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p><span class="mx">-1\le\sin\frac1y\le1</span> for <span class="mx">y\neq0</span>, so <span class="mx">-x^2\le x^2\sin\frac1y\le x^2</span>. (On <span class="mx">y=0</span>, <span class="mx">f=0</span> also lies between these bounds.)</p>
+<p>Since <span class="mx">\lim(-x^2)=0=\lim x^2</span>, the <strong>squeeze (sandwich) theorem</strong> gives <span class="mx">\lim_{(x,y)\to(0,0)}f=0=f(0,0)</span>. So <span class="mx">f</span> is <strong>continuous</strong> at <span class="mx">(0,0)</span>.</p>
+<p>(ε–δ version: <span class="mx">|f|\le x^2\le r^2&lt;\delta^2</span>, so take <span class="mx">\delta=\sqrt\varepsilon</span>.)</p></div></details></div>
+
+<div class="box ex"><span class="lab">H9 — <span class="mx">f=\begin{cases}\dfrac{\sin(xy)}{x^2+y^2},&amp;(x,y)\neq(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> Is f continuous at <span class="mx">(0,0)</span>?</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>(i) <span class="mx">f(0,0)=0</span> is defined. (ii) Iterated limits: <span class="mx">\lim_{x\to0}\big[\lim_{y\to0}\frac{\sin xy}{x^2+y^2}\big]=\lim_{x\to0}\frac{0}{x^2}=0</span>, and the other order also gives <span class="mx">0</span>. Equal, so <strong>this decides nothing</strong>. Try the lines <span class="mx">y=kx</span>:</p>
+<div class="mathblock"><span class="mx d">\lim_{x\to0}\frac{\sin(kx^2)}{x^2(1+k^2)}=\lim_{x\to0}\underbrace{\frac{\sin(kx^2)}{kx^2}}_{\to1}\cdot\frac{k}{1+k^2}=\frac{k}{1+k^2}.</span></div>
+<p>This depends on <span class="mx">k</span>, so the limit does not exist and <span class="mx">f</span> is <strong>not continuous</strong> at <span class="mx">(0,0)</span>.</p></div></details></div>
+
+<div class="box ex"><span class="lab">H10 — <span class="mx">f=\begin{cases}\dfrac{y\sin(\pi x)}{x+y-2},&amp;(x,y)\neq(1,1)\\0,&amp;(x,y)=(1,1)\end{cases}</span> Is f continuous at <span class="mx">(1,1)</span>?</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>First <span class="mx">y\to1</span>, then <span class="mx">x\to1</span>:</p>
+<div class="mathblock"><span class="mx d">\lim_{x\to1}\Big[\lim_{y\to1}\frac{y\sin\pi x}{x+y-2}\Big]=\lim_{x\to1}\frac{\sin\pi x}{x-1}\overset{L'H}{=}\lim_{x\to1}\frac{\pi\cos\pi x}{1}=-\pi .</span></div>
+<p>First <span class="mx">x\to1</span>, then <span class="mx">y\to1</span>:</p>
+<div class="mathblock"><span class="mx d">\lim_{y\to1}\Big[\lim_{x\to1}\frac{y\sin\pi x}{x+y-2}\Big]=\lim_{y\to1}\frac{y\sin\pi}{y-1}=\lim_{y\to1}\frac{0}{y-1}=0 .</span></div>
+<p><span class="mx">-\pi\neq0</span>: the iterated limits differ, so the double limit does not exist and <span class="mx">f</span> is <strong>not continuous</strong> at <span class="mx">(1,1)</span>.</p></div></details></div>
+
+<div class="box ex"><span class="lab">H11 — <span class="mx">f=\begin{cases}\dfrac{1-\cos\sqrt{x^2+y^2}}{x^2+y^2},&amp;(x,y)\neq(0,0)\\\frac{1}{\sqrt2},&amp;(x,y)=(0,0)\end{cases}</span> Is f continuous at <span class="mx">(0,0)</span>?</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>The function depends only on <span class="mx">u=x^2+y^2</span>, and <span class="mx">(x,y)\to(0,0)\iff u\to0^+</span>:</p>
+<div class="mathblock"><span class="mx d">\lim_{u\to0^+}\frac{1-\cos\sqrt u}{u}\overset{L'H}{=}\lim_{u\to0^+}\frac{\frac{1}{2\sqrt u}\sin\sqrt u}{1}=\frac12\lim_{u\to0^+}\frac{\sin\sqrt u}{\sqrt u}=\frac12 .</span></div>
+<p><span class="mx">\frac12\neq\frac1{\sqrt2}=f(0,0)</span> ⇒ <strong>not continuous</strong> (removable: redefining <span class="mx">f(0,0)=\frac12</span> would fix it).</p>
+<div class="box tr"><span class="lab">Türkçe not</span><p>Kısa yol: <span class="mx">1-\cos t\approx\frac{t^2}{2}</span>, yani pay <span class="mx">\approx\frac{x^2+y^2}{2}</span> ve oran <span class="mx">\frac12</span>. Burada tuzak, tanımlanan <span class="mx">f(0,0)</span> değerinin kasten farklı seçilmiş olması.</p></div></div></details></div>
+
+<div class="box ex"><span class="lab">H12 — <span class="mx">f=\begin{cases}\dfrac{\sin(x-y)}{|x|+|y|},&amp;|x|+|y|\neq0\\0,&amp;(x,y)=(0,0)\end{cases}</span> Is f continuous at <span class="mx">(0,0)</span>?</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Approach from the positive side (<span class="mx">x,y\to0^+</span>), where <span class="mx">|x|=x</span> and <span class="mx">|y|=y</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{gathered}\lim_{x\to0^+}\Big[\lim_{y\to0^+}\frac{\sin(x-y)}{|x|+|y|}\Big]=\lim_{x\to0^+}\frac{\sin x}{x}=1,\\ \lim_{y\to0^+}\Big[\lim_{x\to0^+}\frac{\sin(x-y)}{|x|+|y|}\Big]=\lim_{y\to0^+}\frac{\sin(-y)}{y}=-1 .\end{gathered}</span></div>
+<p>The iterated limits differ, so <span class="mx">\lim f</span> does not exist and <span class="mx">f</span> is <strong>not continuous</strong>. (Path check: on <span class="mx">y=0</span>, <span class="mx">x&gt;0</span>: <span class="mx">f=\frac{\sin x}{x}\to1</span>; on <span class="mx">x=0</span>, <span class="mx">y&gt;0</span>: <span class="mx">f=\frac{-\sin y}{y}\to-1</span>.)</p></div></details></div>
+
+<div class="box ex"><span class="lab">H13 — Show that <span class="mx">f=\begin{cases}\dfrac{x^2y}{x^2+y^2},&amp;(x,y)\neq(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> is continuous at <span class="mx">(0,0)</span> (ε–δ)</span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>(i) <span class="mx">f(0,0)=0</span>. (ii) We must show: for every <span class="mx">\varepsilon&gt;0</span> there is <span class="mx">\delta&gt;0</span> such that <span class="mx">|f(x,y)-0|&lt;\varepsilon</span> whenever <span class="mx">0&lt;\sqrt{x^2+y^2}&lt;\delta</span>.</p>
+<div class="mathblock"><span class="mx d">\left|\frac{x^2y}{x^2+y^2}-0\right|=\frac{x^2}{x^2+y^2}\,|y|\le|y|=\sqrt{y^2}\le\sqrt{x^2+y^2}&lt;\delta .</span></div>
+<p>Choose <span class="mx">\delta=\varepsilon</span>. Then <span class="mx">|f-0|&lt;\varepsilon</span>, so <span class="mx">\lim f=0=f(0,0)</span> and <span class="mx">f</span> is <strong>continuous</strong>.</p></div></details></div>
+
+<h3 class="ch" id="uyg2-def">4 · Partial derivatives by the definition</h3>
+
+<div class="box ex"><span class="lab">H14 — If they exist, find <span class="mx">f_x(0,0)</span>, <span class="mx">f_y(0,0)</span> for <span class="mx">f(x,y)=\sin\sqrt{x^2+y^4}</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p><span class="mx">f(0,0)=\sin0=0</span>.</p>
+<div class="mathblock"><span class="mx d">\begin{gathered}f_x(0,0)=\lim_{h\to0}\frac{\sin\sqrt{h^2}-0}{h}=\lim_{h\to0}\frac{\sin|h|}{h}:\\ h\to0^+:\ \frac{\sin h}{h}\to1,\qquad h\to0^-:\ \frac{\sin(-h)}{h}\to-1 .\end{gathered}</span></div>
+<p>The one-sided limits differ, so <span class="mx">f_x(0,0)</span> <strong>does not exist</strong>.</p>
+<div class="mathblock"><span class="mx d">f_y(0,0)=\lim_{h\to0}\frac{\sin\sqrt{h^4}-0}{h}=\lim_{h\to0}\frac{\sin h^2}{h}=\lim_{h\to0}\frac{\sin h^2}{h^2}\cdot h=1\cdot0=0 .</span></div>
+<div class="box tr"><span class="lab">Türkçe not</span><p><span class="mx">\sqrt{h^2}=|h|</span>, <strong><span class="mx">h</span> değil</strong>. Mutlak değer çıktığı anda sağdan ve soldan limite ayrı ayrı bak. <span class="mx">\sqrt{h^4}=h^2</span> ise her zaman pozitif olduğu için sorun çıkarmaz.</p></div></div></details></div>
+
+<div class="box ex"><span class="lab">H15 — <span class="mx">f=\begin{cases}\dfrac{x^2y}{x^4+y^2},&amp;(x,y)\neq(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> Find <span class="mx">f_x(0,0)</span>, <span class="mx">f_y(0,0)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{\frac{h^2\cdot0}{h^4+0}-0}{h}=\lim_{h\to0}\frac0h=0,\qquad f_y(0,0)=\lim_{h\to0}\frac{\frac{0\cdot h}{0+h^2}-0}{h}=0 .</span></div>
+<p>Note: this <span class="mx">f</span> is <strong>not continuous</strong> at the origin (on <span class="mx">y=x^2</span>, <span class="mx">f=\frac12</span>), yet both partials exist. This is the same lesson as in the Past-Exam Types section (Example 3.2) and in Hard Exam 2, Q1.</p></div></details></div>
+
+<div class="box ex"><span class="lab">H16 — <span class="mx">f=\begin{cases}\dfrac{2x^3}{3x^2+y^2},&amp;(x,y)\neq(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span> Find <span class="mx">f_x(0,0)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=\lim_{h\to0}\frac{\frac{2h^3}{3h^2}-0}{h}=\lim_{h\to0}\frac{2h^3}{3h^3}=\frac23 .</span></div>
+<p>(Also <span class="mx">f(0,h)=0</span> ⇒ <span class="mx">f_y(0,0)=0</span>.)</p></div></details></div>
+
+<h3 class="ch" id="uyg2-chain">5 · Chain rule — "show that" identities</h3>
+
+<div class="box ex"><span class="lab">H17 — <span class="mx">w=f\!\left(\dfrac{y-x}{xy},\ \dfrac{z-y}{yz}\right)</span>. Show that <span class="mx">x^2w_x+y^2w_y+z^2w_z=0</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p><strong>Simplify the inner functions first.</strong> <span class="mx">u=\frac{y-x}{xy}=\frac1x-\frac1y</span>, <span class="mx">v=\frac{z-y}{yz}=\frac1y-\frac1z</span>. Then</p>
+<div class="mathblock"><span class="mx d">u_x=-\frac1{x^2},\ u_y=\frac1{y^2},\ u_z=0;\qquad v_x=0,\ v_y=-\frac1{y^2},\ v_z=\frac1{z^2}.</span></div>
+<div class="mathblock"><span class="mx d">w_x=w_uu_x+w_vv_x=-\frac{1}{x^2}w_u,\qquad w_y=\frac1{y^2}(w_u-w_v),\qquad w_z=\frac1{z^2}w_v .</span></div>
+<div class="mathblock"><span class="mx d">x^2w_x+y^2w_y+z^2w_z=-w_u+(w_u-w_v)+w_v=0 .\ \checkmark</span></div>
+<div class="box tr"><span class="lab">Türkçe not</span><p>Asıl hile ilk adımda: <span class="mx">\frac{y-x}{xy}=\frac1x-\frac1y</span> diye ayırınca türevler çok kolaylaşıyor. Bölüm kuralıyla gitseydin aynı sonuca daha uzun yoldan varırdın.</p></div></div></details></div>
+
+<div class="box ex"><span class="lab">H18 — <span class="mx">z=f(x-y)+e^{x-y}g(x+y)</span>. Show that <span class="mx">z_{xx}-z_{yy}=2(z_x+z_y)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Shorthand: <span class="mx">E=e^{x-y}</span>, and <span class="mx">f,f',f''</span> at <span class="mx">x-y</span>, <span class="mx">g,g',g''</span> at <span class="mx">x+y</span>. Note <span class="mx">E_x=E</span>, <span class="mx">E_y=-E</span>.</p>
+<div class="mathblock"><span class="mx d">z_x=f'+Eg+Eg',\qquad z_y=-f'-Eg+Eg' .</span></div>
+<div class="mathblock"><span class="mx d">z_{xx}=f''+Eg+2Eg'+Eg'',\qquad z_{yy}=f''+Eg-2Eg'+Eg'' .</span></div>
+<p>(For <span class="mx">z_{yy}</span>: differentiate <span class="mx">-f'</span> to get <span class="mx">+f''</span>; differentiate <span class="mx">-Eg</span> to get <span class="mx">Eg-Eg'</span>; differentiate <span class="mx">Eg'</span> to get <span class="mx">-Eg'+Eg''</span>.)</p>
+<div class="mathblock"><span class="mx d">z_{xx}-z_{yy}=4Eg',\qquad z_x+z_y=2Eg'\ \Rightarrow\ z_{xx}-z_{yy}=2(z_x+z_y).\ \checkmark</span></div></div></details></div>
+
+<div class="box ex"><span class="lab">H19 — Find <span class="mx">\dfrac{\partial^2}{\partial x\,\partial y}f(x^2,xy)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Let <span class="mx">u=x^2</span>, <span class="mx">v=xy</span>. First in <span class="mx">y</span>: <span class="mx">u_y=0</span>, <span class="mx">v_y=x</span> ⇒ <span class="mx">\frac{\partial f}{\partial y}=x\,f_v(u,v)</span>.</p>
+<p>Then in <span class="mx">x</span> (product rule, and <span class="mx">f_v</span> itself depends on <span class="mx">u,v</span>): <span class="mx">u_x=2x</span>, <span class="mx">v_x=y</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{\partial^2 f}{\partial x\partial y}=f_v+x\big(f_{vu}\cdot2x+f_{vv}\cdot y\big)=2x^2f_{uv}+xy\,f_{vv}+f_v .</span></div>
+<div class="box tr"><span class="lab">Türkçe not</span><p>En sık hata: <span class="mx">x\,f_v</span>'nin <span class="mx">x</span>'e göre türevinde <strong>çarpım kuralını</strong> unutup tek başına <span class="mx">f_v</span> terimini kaybetmek. İkinci sık hata: <span class="mx">f_v</span>'nin de <span class="mx">u</span> ve <span class="mx">v</span> üzerinden <span class="mx">x</span>'e bağlı olduğunu unutmak.</p></div></div></details></div>
+
+<div class="box ex"><span class="lab">H20 — Show that <span class="mx">x^2z_x-y^2z_y=0</span> for <span class="mx">z=f\!\left(\dfrac{xy}{x+y}\right)</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Let <span class="mx">t=\frac{xy}{x+y}</span>, so <span class="mx">z=f(t)</span>. Quotient rule:</p>
+<div class="mathblock"><span class="mx d">t_x=\frac{y(x+y)-xy}{(x+y)^2}=\frac{y^2}{(x+y)^2},\qquad t_y=\frac{x(x+y)-xy}{(x+y)^2}=\frac{x^2}{(x+y)^2}.</span></div>
+<div class="mathblock"><span class="mx d">x^2z_x-y^2z_y=x^2\frac{y^2}{(x+y)^2}f'(t)-y^2\frac{x^2}{(x+y)^2}f'(t)=0 .\ \checkmark</span></div></div></details></div>
+
+<div class="box ex"><span class="lab">H21 — <span class="mx">z=e^tf(s)</span>, <span class="mx">t=x+y</span>, <span class="mx">s=x^2-y^2</span>. Show that <span class="mx">y\,z_x+x\,z_y=(x+y)z</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p><span class="mx">t_x=t_y=1</span>, <span class="mx">s_x=2x</span>, <span class="mx">s_y=-2y</span>. Product rule:</p>
+<div class="mathblock"><span class="mx d">z_x=e^tf(s)+e^tf'(s)\cdot2x,\qquad z_y=e^tf(s)+e^tf'(s)\cdot(-2y).</span></div>
+<div class="mathblock"><span class="mx d">y\,z_x+x\,z_y=ye^tf+2xye^tf'+xe^tf-2xye^tf'=(x+y)e^tf(s)=(x+y)z .\ \checkmark</span></div></div></details></div>
+
+<h3 class="ch" id="uyg2-imp">6 · Implicit differentiation</h3>
+
+<div class="box ex"><span class="lab">H22 — <span class="mx">x=v\ln u</span>, <span class="mx">y=u\ln v</span>, where <span class="mx">u,v</span> are functions of <span class="mx">x,y</span>. Find <span class="mx">v_x</span> in terms of <span class="mx">u,v</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p>Differentiate both equations with respect to <span class="mx">x</span>. Since <span class="mx">y</span> is independent, <span class="mx">\partial y/\partial x=0</span>:</p>
+<div class="mathblock"><span class="mx d">1=v_x\ln u+v\,\frac{u_x}{u},\qquad 0=u_x\ln v+u\,\frac{v_x}{v}.</span></div>
+<p>From the second: <span class="mx">u_x=-\dfrac{u\,v_x}{v\ln v}</span>. Substitute into the first:</p>
+<div class="mathblock"><span class="mx d">1=v_x\ln u-\frac{v}{u}\cdot\frac{u\,v_x}{v\ln v}=v_x\Big(\ln u-\frac1{\ln v}\Big)=v_x\,\frac{\ln u\ln v-1}{\ln v}</span></div>
+<div class="mathblock"><span class="mx d">\Rightarrow\quad v_x=\frac{\ln v}{\ln u\,\ln v-1}.</span></div></div></details></div>
+
+<div class="box ex"><span class="lab">H23 — <span class="mx">F(x,y,z)=x^2y+xz+yz^2=0</span>. Find <span class="mx">z_x,\ z_y,\ y_x,\ y_z</span></span>
+<details class="key"><summary>Çözüm</summary><div class="inner">
+<p><span class="mx">F_x=2xy+z</span>, <span class="mx">F_y=x^2+z^2</span>, <span class="mx">F_z=x+2yz</span>. The rule: the derivative of a <strong>dependent</strong> variable with respect to an independent one is <span class="mx">-\frac{F_{\text{independent}}}{F_{\text{dependent}}}</span>.</p>
+<div class="mathblock"><span class="mx d">z_x=-\frac{F_x}{F_z}=-\frac{2xy+z}{x+2yz},\qquad z_y=-\frac{F_y}{F_z}=-\frac{x^2+z^2}{x+2yz},</span></div>
+<div class="mathblock"><span class="mx d">y_x=-\frac{F_x}{F_y}=-\frac{2xy+z}{x^2+z^2},\qquad y_z=-\frac{F_z}{F_y}=-\frac{x+2yz}{x^2+z^2}.</span></div>
+<div class="box warn"><span class="lab">Dikkat — slayttaki küçük yazım hatası</span><p>Slaytta <span class="mx">z_y</span>'nin payı <span class="mx">x^2+2yz</span> yazılmış. <span class="mx">F_y=\partial_y(x^2y+xz+yz^2)=x^2+z^2</span> olduğu için doğrusu <span class="mx">z_y=-\frac{x^2+z^2}{x+2yz}</span>. Aynı slaytta <span class="mx">y_x</span> ve <span class="mx">y_z</span> için hoca zaten <span class="mx">F_y=x^2+z^2</span> kullanmış.</p></div></div></details></div>
+</section>

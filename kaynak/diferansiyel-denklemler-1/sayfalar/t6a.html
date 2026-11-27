@@ -1,0 +1,23 @@
+<section class="sheet test" id="t6a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 6A · First-Order Linear Equations <span class="lvl m">Orta</span></h2>
+<div class="q " id="t6a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t6a-s1">çözüme git ↓</a></div><p>Solve <span class="mx">y'+2y=e^{-x}</span>.</p></div>
+<div class="q " id="t6a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t6a-s2">çözüme git ↓</a></div><p>Solve <span class="mx">xy'+2y=x^2</span> <span class="mx">(x&gt;0)</span>.</p></div>
+<div class="q " id="t6a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t6a-s3">çözüme git ↓</a></div><p>Solve <span class="mx">y'-y\tan x=\sec x</span> <span class="mx">\left(|x|&lt;\frac\pi2\right)</span>.</p></div>
+<div class="q " id="t6a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t6a-s4">çözüme git ↓</a></div><p>Solve the IVP <span class="mx">y'+\dfrac yx=3x,\ y(1)=2</span>.</p></div>
+<div class="q " id="t6a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t6a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y'-3y=e^{3x}</span> by the <strong>variation of parameters</strong> method.</p></div>
+<div class="q " id="t6a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t6a-s6">çözüme git ↓</a></div><p>Solve <span class="mx">y\,dx-(x+2y^3)\,dy=0</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 6A · First-Order Linear Equations</summary><div class="inner">
+<div class="sol" id="t6a-s1"><a class="goto" href="#t6a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">P=2</span>, <span class="mx">\lambda=e^{2x}</span>: <span class="mx">(e^{2x}y)'=e^{x}\Rightarrow e^{2x}y=e^x+C</span>.</p>
+<span class="ansbox"><span class="mx">y=e^{-x}+Ce^{-2x}</span></span></div>
+<div class="sol" id="t6a-s2"><a class="goto" href="#t6a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">y'+\dfrac2xy=x</span>, <span class="mx">\lambda=e^{2\ln x}=x^2</span>: <span class="mx">(x^2y)'=x^3\Rightarrow x^2y=\dfrac{x^4}{4}+C</span>.</p>
+<span class="ansbox"><span class="mx">y=\dfrac{x^2}{4}+\dfrac{C}{x^2}</span></span></div>
+<div class="sol" id="t6a-s3"><a class="goto" href="#t6a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">P=-\tan x</span>, <span class="mx">\int P\,dx=\ln|\cos x|</span>, so <span class="mx">\lambda=\cos x</span>.</p>
+<div class="mathblock"><span class="mx d">(y\cos x)'=\sec x\cos x=1\ \Rightarrow\ y\cos x=x+C .</span></div>
+<span class="ansbox"><span class="mx">y=(x+C)\sec x</span></span></div>
+<div class="sol" id="t6a-s4"><a class="goto" href="#t6a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">\lambda=x</span>: <span class="mx">(xy)'=3x^2\Rightarrow xy=x^3+C</span>. <span class="mx">y(1)=2</span>: <span class="mx">2=1+C\Rightarrow C=1</span>.</p>
+<span class="ansbox"><span class="mx">y=x^2+\dfrac1x</span></span></div>
+<div class="sol" id="t6a-s5"><a class="goto" href="#t6a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p>Homogeneous: <span class="mx">y'=3y\Rightarrow y_c=ce^{3x}</span>, <span class="mx">y_1=e^{3x}</span>. <span class="mx">y_p=c(x)e^{3x}</span>: <span class="mx">c'e^{3x}+3ce^{3x}-3ce^{3x}=e^{3x}\Rightarrow c'=1\Rightarrow c(x)=x</span>, <span class="mx">y_p=xe^{3x}</span>.</p>
+<span class="ansbox"><span class="mx">y=(x+C)e^{3x}</span></span></div>
+<div class="sol" id="t6a-s6"><a class="goto" href="#t6a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p>Not linear in <span class="mx">y</span>, but in <span class="mx">x</span>: <span class="mx">y\dfrac{dx}{dy}-x=2y^3\Rightarrow\dfrac{dx}{dy}-\dfrac1yx=2y^2</span>. <span class="mx">\lambda(y)=e^{-\ln y}=\dfrac1y</span>: <span class="mx">\left(\dfrac xy\right)'=2y\Rightarrow\dfrac xy=y^2+C</span>.</p>
+<span class="ansbox"><span class="mx">x=y^3+Cy</span></span></div>
+</div></details></section>

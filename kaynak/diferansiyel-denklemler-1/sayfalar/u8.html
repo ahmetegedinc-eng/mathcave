@@ -1,0 +1,70 @@
+<section class="sheet" id="u8"><div class="tab ">Unit 8 · Konu Anlatımı</div><h2 class="title">8. Clairaut and Lagrange (d'Alembert) Equations<small>y′ = p dönüşümü, genel çözüm, tekil çözüm, parametrik çözüm</small></h2>
+<p>These equations are not solved for <span class="mx">y'</span>; they are solved for <span class="mx">y</span>. The trick is to call <span class="mx">y'=p</span> and <strong>differentiate the equation with respect to <span class="mx">x</span></strong>.</p>
+<h3 class="ch" id="u8-cl">Clairaut equations</h3>
+<div class="box def"><span class="lab">Definition</span>
+<p>Equations of the type</p>
+<div class="mathblock"><span class="mx d">y=xy'+f(y')\qquad(1)</span></div>
+<p>are called <strong>Clairaut equations</strong>.</p>
+</div>
+<div class="box recipe"><span class="lab">Method (lecture)</span>
+<p>Put <span class="mx">y'=p</span>: <span class="mx">\ y=xp+f(p)</span>. Differentiate with respect to <span class="mx">x</span> (remember <span class="mx">p=p(x)</span>):</p>
+<div class="mathblock"><span class="mx d">\underbrace{y'}_{p}=p+xp'+f'(p)\,p'\ \Rightarrow\ p'\big(x+f'(p)\big)=0,\qquad\text{i.e.}\quad\frac{dp}{dx}\big(x+f'(p)\big)=0.\qquad(2)</span></div>
+<p><strong>(i)</strong> <span class="mx">\dfrac{dp}{dx}=0\Rightarrow p=c</span>. Substitute in <span class="mx">y=xp+f(p)</span>: <span class="ansbox"><span class="mx">y=cx+f(c)</span></span> — the <strong>general solution</strong> (a family of straight lines: just replace <span class="mx">y'</span> by <span class="mx">c</span>!).</p>
+<p><strong>(ii)</strong> <span class="mx">x+f'(p)=0</span> — the <strong>singular solution</strong>, in parametric form</p>
+<div class="mathblock"><span class="mx d">x=-f'(p),\qquad y=xp+f(p)=-pf'(p)+f(p).</span></div>
+<p>Eliminate <span class="mx">p</span> to get the cartesian equation. Geometrically it is the <strong>envelope</strong> of the lines <span class="mx">y=cx+f(c)</span>.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Clairaut: <span class="mx">y=x\,y'+(\text{sadece }y'\text{'nün bir fonksiyonu})</span>. <strong>Genel çözüm</strong> bedava: <span class="mx">y'</span> yerine <span class="mx">c</span> yaz. <strong>Tekil çözüm</strong> için <span class="mx">y'=p</span> de, türev al, <span class="mx">p'(x+f'(p))=0</span> çıkar; ikinci çarpanı sıfır yap: <span class="mx">x=-f'(p)</span>. Bunu <span class="mx">y=xp+f(p)</span>'de yerine koyup <span class="mx">p</span>'yi yok et. Soru "<strong>kartezyen formda</strong>" diyorsa mutlaka <span class="mx">p</span>'yi yok et (2016 ve 2017 sınavlarında istendi). Denklem ilk bakışta Clairaut görünmeyebilir: <span class="mx">(y-xy')^2=\dots</span> gibi ifadeleri önce <span class="mx">y=xy'+\dots</span> biçimine getir.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y=xy'-(y')^2</span></span>
+<p><span class="mx">y=xp-p^2</span>. Differentiate: <span class="mx">p=p+xp'-2pp'\Rightarrow p'(x-2p)=0</span>.</p>
+<p>(i) <span class="mx">p'=0\Rightarrow p=c</span>: <span class="ansbox"><span class="mx">y=cx-c^2</span></span> (general solution).</p>
+<p>(ii) <span class="mx">x-2p=0\Rightarrow p=\frac x2</span>: <span class="mx">y=x\cdot\frac x2-\frac{x^2}{4}</span> ⇒ <span class="ansbox"><span class="mx">y=\dfrac{x^2}{4}</span></span> (singular solution).</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture homework) — <span class="mx">y=xy'-(y')^3</span></span>
+<p><span class="mx">y=xp-p^3</span>, <span class="mx">p'(x-3p^2)=0</span>.</p>
+<p>General: <span class="mx">y=cx-c^3</span>. Singular: <span class="mx">x=3p^2</span>, <span class="mx">y=3p^3-p^3=2p^3</span>. Then <span class="mx">y^2=4p^6</span>, <span class="mx">x^3=27p^6</span> ⇒ <span class="ansbox"><span class="mx">27y^2=4x^3</span></span></p>
+</div>
+<div class="box ex"><span class="lab">Example 3 (YTÜ 2016) — <span class="mx">y-xy'=\dfrac{1}{(y')^2}</span></span>
+<p><span class="mx">y=xp+p^{-2}</span> (Clairaut, <span class="mx">f(p)=p^{-2}</span>). Differentiating: <span class="mx">p'\left(x-\dfrac{2}{p^3}\right)=0</span>.</p>
+<p>General: <span class="ansbox"><span class="mx">y=cx+\dfrac1{c^2}</span></span>. Singular: <span class="mx">x=\dfrac2{p^3}</span>, <span class="mx">y=\dfrac2{p^2}+\dfrac1{p^2}=\dfrac3{p^2}</span>. From <span class="mx">p^3=\frac2x</span> and <span class="mx">p^2=\frac3y</span>: <span class="mx">p^6=\frac4{x^2}=\frac{27}{y^3}</span> ⇒ <span class="ansbox"><span class="mx">4y^3=27x^2</span></span></p>
+</div>
+<div class="box ex"><span class="lab">Example 4 (notebook) — <span class="mx">xy'-y=e^{y'}</span></span>
+<p><span class="mx">y=xp-e^p</span>; <span class="mx">p'(x-e^p)=0</span>. General: <span class="mx">y=Cx-e^C</span>. Singular: <span class="mx">e^p=x\Rightarrow p=\ln x</span> (<span class="mx">x&gt;0</span>): <span class="mx">y=x\ln x-x</span> ⇒ <span class="ansbox"><span class="mx">y=x(\ln x-1)</span></span></p>
+</div>
+
+<h3 class="ch" id="u8-lag">Lagrange (d'Alembert) equations</h3>
+<div class="box def"><span class="lab">Definition</span>
+<div class="mathblock"><span class="mx d">y=x\,g(y')+f(y')\qquad(1)</span></div>
+<p>is called a <strong>Lagrange equation</strong> (Clairaut is the special case <span class="mx">g(p)=p</span>).</p>
+</div>
+<div class="box recipe"><span class="lab">Method (lecture)</span>
+<p><span class="mx">y'=p</span>: <span class="mx">y=xg(p)+f(p)</span>. Differentiate:</p>
+<div class="mathblock"><span class="mx d">p=g(p)+\big[xg'(p)+f'(p)\big]\frac{dp}{dx}\ \Rightarrow\ \big(p-g(p)\big)=\big[xg'(p)+f'(p)\big]\frac{dp}{dx}.</span></div>
+<p>Regard <span class="mx">x</span> as a function of <span class="mx">p</span> (<span class="mx">\frac{dp}{dx}=1/\frac{dx}{dp}</span>):</p>
+<div class="mathblock"><span class="mx d">\boxed{\big(p-g(p)\big)\frac{dx}{dp}-g'(p)\,x=f'(p)}\qquad\text{— LINEAR in }x(p).</span></div>
+<p><strong>(i)</strong> Solve this linear equation: <span class="mx">x=\varphi(p,c)</span>. Then <span class="mx">y=\varphi(p,c)\,g(p)+f(p)</span>. The pair <span class="mx">\{x(p),y(p)\}</span> is the <strong>general solution in parametric form</strong>.</p>
+<p><strong>(ii)</strong> Roots <span class="mx">p_0</span> of <span class="mx">p-g(p)=0</span>: the lines <span class="mx">y=xg(p_0)+f(p_0)</span> (here <span class="mx">g(p_0)=p_0</span>) are candidates for <strong>singular solutions</strong> — check them in the equation.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Lagrange'da <span class="mx">y'</span> hem <span class="mx">x</span>'in katsayısında hem de serbest terimde var. Yine <span class="mx">y'=p</span> deyip türev al. Bu sefer <span class="mx">p</span>'yi <span class="mx">x</span>'in fonksiyonu değil, <strong><span class="mx">x</span>'i <span class="mx">p</span>'nin fonksiyonu</strong> gibi düşün: denklem <span class="mx">x(p)</span> için <strong>lineer</strong> olur (Ünite 6, "<span class="mx">x</span>'e göre lineer"). Çözüm genelde parametrik bırakılır: <span class="mx">x=x(p)</span>, <span class="mx">y=y(p)</span>. <span class="mx">p-g(p)=0</span> yapan sabit <span class="mx">p</span> değerleri tekil çözüm adaylarıdır; denklemi sağlayıp sağlamadıklarını kontrol et.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">y=2xy'-(y')^2</span></span>
+<p><span class="mx">g(p)=2p</span>, <span class="mx">f(p)=-p^2</span>: <span class="mx">y=2xp-p^2</span>. Differentiate: <span class="mx">p=2p+2xp'-2pp'\Rightarrow-p=(2x-2p)\dfrac{dp}{dx}</span>, so</p>
+<div class="mathblock"><span class="mx d">-p\frac{dx}{dp}=2x-2p\ \Rightarrow\ \frac{dx}{dp}+\frac2px=2\qquad\text{(linear in }x).</span></div>
+<p><span class="mx">\lambda=p^2</span>: <span class="mx">(p^2x)'=2p^2\Rightarrow p^2x=\frac23p^3+c\Rightarrow x=\frac23p+\frac c{p^2}</span>. Then</p>
+<div class="mathblock"><span class="mx d">y=2p\left(\frac23p+\frac c{p^2}\right)-p^2=\frac43p^2+\frac{2c}p-p^2=\frac13p^2+\frac{2c}{p}.</span></div>
+<span class="ansbox"><span class="mx">x=\dfrac23p+\dfrac c{p^2},\quad y=\dfrac13p^2+\dfrac{2c}{p}</span></span> (parametric general solution)
+<p>(ii) <span class="mx">p-g(p)=-p=0\Rightarrow p=0</span>: <span class="mx">y=0</span>. Check: <span class="mx">0=2x\cdot0-0</span> ✓ — <span class="ansbox"><span class="mx">y=0</span></span> is a singular solution.</p>
+</div>
+<div class="box warn"><span class="lab">Correction from the notebook</span>
+<p>The notebook had <span class="mx">y=\frac43p^2+2c-p^2</span>. But <span class="mx">2p\cdot\dfrac{c}{p^2}=\dfrac{2c}{p}</span>, so <span class="mx">y=\dfrac13p^2+\dfrac{2c}{p}</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 6 (YTÜ exam) — <span class="mx">y=(1+y')x+(y')^2</span></span>
+<p><span class="mx">y=(1+p)x+p^2</span>: <span class="mx">p=1+p+(x+2p)p'\Rightarrow-1=(x+2p)\dfrac{dp}{dx}\Rightarrow\dfrac{dx}{dp}+x=-2p</span>. <span class="mx">\lambda=e^p</span>: <span class="mx">(e^px)'=-2pe^p\Rightarrow e^px=-2pe^p+2e^p+C</span>.</p>
+<span class="ansbox"><span class="mx">x=2-2p+Ce^{-p},\quad y=(1+p)x+p^2</span></span>. Here <span class="mx">p-g(p)=-1\ne0</span>, so there is no singular solution.
+</div>
+</section>

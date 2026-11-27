@@ -1,0 +1,107 @@
+<section class="sheet" id="u1"><div class="tab ">Unit 1 · Konu Anlatımı</div><h2 class="title">1. Basic Concepts<small>Tanım, sınıflandırma, çözüm kavramı, eğri ailesinin diferansiyel denklemi</small></h2>
+
+<h3 class="ch" id="u1-def">Definition and classification</h3>
+<div class="box def"><span class="lab">Definition — Differential equation</span>
+<p>An equation containing the derivatives of one or more <strong>dependent variables</strong> with respect to one or more <strong>independent variables</strong> is called a <strong>differential equation (D.E.)</strong>:</p>
+<div class="mathblock"><span class="mx d">F\big(x,y,y',y'',\dots,y^{(n)}\big)=0\qquad\text{or}\qquad F\Big(x,y,\tfrac{dy}{dx},\tfrac{d^2y}{dx^2},\dots\Big)=0 .</span></div>
+<p>A function can be given <strong>explicitly</strong> (<span class="mx">y=x^2</span>) or <strong>implicitly</strong> (<span class="mx">x^2y+y^3-xy^2=0</span>).</p>
+</div>
+<p>We classify a D.E. in four ways.</p>
+<div class="box def"><span class="lab">1) By type — ODE / PDE</span>
+<p>If the equation contains only <strong>ordinary derivatives</strong> of one or more dependent variables with respect to a <strong>single</strong> independent variable, it is an <strong>ordinary differential equation (ODE)</strong>. Otherwise (partial derivatives <span class="mx">\partial</span> appear) it is a <strong>partial differential equation (PDE)</strong>.</p>
+</div>
+<div class="box def"><span class="lab">2) By order</span>
+<p>The <strong>order</strong> of a D.E. is the order of the <strong>highest derivative</strong> in it.</p>
+</div>
+<div class="box def"><span class="lab">3) By degree and linearity</span>
+<p>The <strong>degree</strong> is the power of the highest derivative (after the equation is written as a polynomial in the derivatives). An <span class="mx">n</span>-th order ODE is <strong>linear</strong> if it can be written as</p>
+<div class="mathblock"><span class="mx d">a_0(x)y^{(n)}+a_1(x)y^{(n-1)}+\dots+a_{n-1}(x)y'+a_n(x)y=F(x),</span></div>
+<p>that is: <span class="mx">y</span> and every derivative appear to the <strong>first power</strong>, there are <strong>no products</strong> like <span class="mx">y\,y'</span>, <span class="mx">y'y''</span>, <span class="mx">y^2</span>, and there is no function of <span class="mx">y</span> like <span class="mx">\sin y</span>, <span class="mx">e^y</span>. Otherwise it is <strong>nonlinear</strong>. The coefficients may depend on <span class="mx">x</span> only.</p>
+</div>
+<div class="box def"><span class="lab">4) By coefficients — and homogeneity of a linear equation</span>
+<p>If all coefficients of <span class="mx">y</span> and its derivatives are constants, the equation has <strong>constant coefficients</strong>; otherwise <strong>variable coefficients</strong>. A linear equation is <strong>homogeneous</strong> if <span class="mx">F(x)=0</span>, otherwise <strong>nonhomogeneous</strong>.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example — Classify (from the lecture)</span>
+<table><thead><tr><th>Equation</th><th>Classification</th></tr></thead><tbody>
+<tr><td><span class="mx">\frac{dy}{dx}+x^2y=xe^x</span></td><td>ODE, 1st order, linear, variable coef., nonhomogeneous</td></tr>
+<tr><td><span class="mx">\left(\frac{d^2y}{dx^2}\right)^3+4y=\sin x^2</span></td><td>ODE, 2nd order, 3rd degree, nonlinear, constant coef.</td></tr>
+<tr><td><span class="mx">\frac{\partial^2 z}{\partial x\partial y}+x\frac{\partial z}{\partial y}=0</span></td><td>PDE, 2nd order, linear, variable coef.</td></tr>
+<tr><td><span class="mx">y^{(iv)}+5yy'+6y=0</span></td><td>ODE, 4th order, nonlinear (product <span class="mx">yy'</span>), constant coef.</td></tr>
+<tr><td><span class="mx">\frac{\partial^3 z}{\partial x^2\partial y}-\frac{\partial^2 z}{\partial x^2}=0</span></td><td>PDE, 3rd order (the notebook wrote "ODE": wrong, there are <span class="mx">\partial</span>'s)</td></tr>
+<tr><td><span class="mx">xy''-y^2=0</span></td><td>ODE, 2nd order, nonlinear (<span class="mx">y^2</span>), variable coef.</td></tr>
+</tbody></table>
+</div>
+
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<ul><li><strong>Mertebe (order)</strong> = en yüksek türevin mertebesi. <strong>Derece (degree)</strong> = o en yüksek türevin kuvveti. <span class="mx">(y'')^3+y'=\sin 2x</span> → 2. mertebe, 3. derece.</li><li><strong>Lineer</strong> olması için: <span class="mx">y</span>, <span class="mx">y'</span>, <span class="mx">y''</span>, … sadece <strong>birinci kuvvetten</strong>, birbirleriyle <strong>çarpılmadan</strong> ve <span class="mx">\sin y</span>, <span class="mx">e^y</span> gibi bir fonksiyonun içinde olmadan bulunmalı. Katsayılar sadece <span class="mx">x</span>'e bağlı olabilir. <span class="mx">x^2y''</span> lineerdir (katsayı <span class="mx">x^2</span>), ama <span class="mx">yy''</span> lineer değildir.</li><li>Defterde iki yerde ∂ olan denklemlere "ODE" yazılmış; ∂ görürsen her zaman <strong>PDE</strong>.</li><li>"Homojen" kelimesi iki farklı yerde geçiyor: lineer denklemde <span class="mx">F(x)=0</span> demek; Ünite 4'te ise "homojen fonksiyon" demek. Karıştırma.</li></ul>
+</div>
+
+<h3 class="ch" id="u1-sol">Solutions, general and particular solutions</h3>
+<div class="box def"><span class="lab">Definition — Solution</span>
+<p>A <strong>solution</strong> of an ODE on an interval <span class="mx">I</span> is any function <span class="mx">y=f(x)</span> that is defined on <span class="mx">I</span> and satisfies the equation identically there. Its graph is called an <strong>integral (solution) curve</strong>. A solution may be <strong>explicit</strong> <span class="mx">y=f(x)</span> or <strong>implicit</strong> <span class="mx">G(x,y)=0</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example — Verifying a solution</span>
+<p><strong>(a)</strong> <span class="mx">y=e^x</span> solves <span class="mx">y''-2y'+y=0</span>: <span class="mx">\;e^x-2e^x+e^x=0</span> ✓.</p>
+<p><strong>(b)</strong> <span class="mx">x^2+y^2=25</span> is an implicit solution of <span class="mx">y'=-\dfrac{x}{y}</span>: differentiate implicitly, <span class="mx">2x+2yy'=0\Rightarrow y'=-x/y</span> ✓.</p>
+</div>
+
+<div class="box def"><span class="lab">General solution (G.S.) and particular solution (P.S.)</span>
+<p>For an <span class="mx">n</span>-th order ODE, a family <span class="mx">F(x,y,c_1,\dots,c_n)=0</span> with <span class="mx">n</span> <strong>essential</strong> arbitrary constants, each member of which satisfies the equation, is called the <strong>general solution</strong>. Solutions obtained by giving the constants specific values are <strong>particular solutions</strong>. A solution that cannot be obtained from the G.S. for any choice of constants is called a <strong>singular solution</strong> (we will meet them in Units 3, 7, 8).</p>
+</div>
+<div class="box def"><span class="lab">Initial and boundary conditions</span>
+<ul><li><strong>Initial value problem (IVP):</strong> all conditions at the <strong>same point</strong>: <span class="mx">y(x_0)=a_1,\ y'(x_0)=a_2,\dots</span></li><li><strong>Boundary value problem (BVP):</strong> conditions at <strong>different points</strong>: <span class="mx">y(a)=c_1,\ y(b)=c_2</span>.</li></ul>
+</div>
+<div class="box ex"><span class="lab">Example — G.S. and P.S. (lecture)</span>
+<p>Find the G.S. of <span class="mx">y''=e^x</span> and the P.S. with <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span>.</p>
+<p>Integrate twice: <span class="mx">y'=e^x+c_1</span>, <span class="mx">\;y=e^x+c_1x+c_2</span> ← G.S.</p>
+<p><span class="mx">y'(0)=1+c_1=2\Rightarrow c_1=1</span>; <span class="mx">\;y(0)=1+c_2=1\Rightarrow c_2=0</span>. P.S.: <span class="ansbox"><span class="mx">y=e^x+x</span></span></p>
+</div>
+
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p><strong>Genel çözüm</strong>: <span class="mx">n</span>. mertebe denklemde <span class="mx">n</span> tane keyfi sabit içeren çözüm ailesi. <strong>Özel çözüm</strong>: sabitlere değer verilerek elde edilen tek çözüm. <strong>Tekil (singüler) çözüm</strong>: denklemi sağlayan ama genel çözümden hiçbir sabit değeriyle elde edilemeyen çözüm. <strong>Başlangıç koşulu</strong>: tüm koşullar aynı noktada; <strong>sınır koşulu</strong>: farklı noktalarda.</p>
+</div>
+
+<h3 class="ch" id="u1-fam">The differential equation of a family of curves</h3>
+<p>A <strong>family of curves</strong> is a set of curves whose equations have the same form but different values of one or more parameters, e.g. the circles <span class="mx">x^2+y^2=c^2</span>.</p>
+<div class="box recipe"><span class="lab">Method — eliminate the constants</span>
+<p>If the family has <span class="mx">n</span> parameters, differentiate it <span class="mx">n</span> times. You get <span class="mx">n+1</span> equations; eliminate <span class="mx">c_1,\dots,c_n</span> between them.</p>
+<p><strong>Don't forget:</strong> the result must contain the <span class="mx">n</span>-th derivative and <strong>no</strong> constant <span class="mx">c_1,c_2,\dots</span></p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 — <span class="mx">y=c_1e^{-x}+c_2e^{x}</span></span>
+<p><span class="mx">y'=-c_1e^{-x}+c_2e^x</span>, <span class="mx">\;y''=c_1e^{-x}+c_2e^x=y</span>. So the D.E. is <span class="ansbox"><span class="mx">y''=y</span></span></p>
+</div>
+<div class="box ex"><span class="lab">Example 2 — <span class="mx">\tan(y+c)=x</span></span>
+<p><span class="mx">y+c=\arctan x\Rightarrow y'=\dfrac{1}{1+x^2}</span>. (One constant → first order.)</p>
+</div>
+<div class="box ex"><span class="lab">Example 3 — <span class="mx">y=\dfrac{c_1}{x}+c_2</span></span>
+<p><span class="mx">y'=-\dfrac{c_1}{x^2}\Rightarrow c_1=-x^2y'</span>. <span class="mx">\;y''=\dfrac{2c_1}{x^3}=\dfrac{-2x^2y'}{x^3}=-\dfrac{2y'}{x}</span>, so <span class="ansbox"><span class="mx">xy''+2y'=0</span></span></p>
+</div>
+<div class="box ex"><span class="lab">Example 4 — <span class="mx">y=c_1\cos x+c_2\sin x</span></span>
+<p><span class="mx">y'=-c_1\sin x+c_2\cos x</span>, <span class="mx">\;y''=-c_1\cos x-c_2\sin x=-y</span> ⇒ <span class="ansbox"><span class="mx">y''+y=0</span></span>. Homework version: <span class="mx">y=c_1\cos 4t+c_2\sin 4t</span> gives <span class="mx">y''=-16y</span>, i.e. <span class="mx">y''+16y=0</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 5 — one parameter inside a function: <span class="mx">y=\dfrac{\sin(x+a)}{x}</span></span>
+<p>Multiply by <span class="mx">x</span>: <span class="mx">xy=\sin(x+a)</span>. Differentiate: <span class="mx">xy'+y=\cos(x+a)</span>. Square and add, using <span class="mx">\sin^2+\cos^2=1</span>:</p>
+<div class="mathblock"><span class="mx d">x^2y^2+(xy'+y)^2=1\quad\Longrightarrow\quad x^2(y')^2+2xyy'+x^2y^2+y^2-1=0 .</span></div>
+<p>Here no derivative "kills" <span class="mx">a</span> directly, so we use an identity instead.</p>
+</div>
+
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Kaç tane sabit varsa o kadar türev al, sonra sabitleri yok et. Bazen bir türev sabitleri tek başına yok eder (<span class="mx">y''=y</span> gibi); bazen bir türevden sabiti çekip (<span class="mx">c_1=-x^2y'</span>) diğerinde yerine koyarsın; bazen de <span class="mx">\sin^2+\cos^2=1</span> gibi bir özdeşlik gerekir. Sonuçta <strong>hiç sabit kalmamalı</strong> ve en yüksek türev, sabit sayısı kadar mertebeden olmalı.</p>
+</div>
+
+<h3 class="ch" id="u1-m">Finding exponents so that a given form is a solution</h3>
+<div class="box ex"><span class="lab">Example — <span class="mx">y=e^{mx}</span> for <span class="mx">y''-5y'+6y=0</span></span>
+<p><span class="mx">y'=me^{mx}</span>, <span class="mx">y''=m^2e^{mx}</span>: <span class="mx">\;e^{mx}(m^2-5m+6)=0</span>. Since <span class="mx">e^{mx}\neq 0</span>: <span class="mx">(m-3)(m-2)=0\Rightarrow</span> <span class="ansbox"><span class="mx">m=2,\ m=3</span></span></p>
+</div>
+<div class="box ex"><span class="lab">Example — <span class="mx">y=x^m</span> for <span class="mx">x^2y''-y=0\ (x\neq 0)</span></span>
+<p><span class="mx">y''=m(m-1)x^{m-2}</span>, so <span class="mx">x^2y''-y=m(m-1)x^m-x^m=x^m(m^2-m-1)=0</span> ⇒ <span class="ansbox"><span class="mx">m=\dfrac{1\pm\sqrt5}{2}</span></span></p>
+</div>
+<div class="box warn"><span class="lab">Correction from the notebook</span>
+<p>In the notebook the factor <span class="mx">x^2</span> was forgotten (<span class="mx">mx^m</span> was written instead of <span class="mx">x^2y''</span>) and the result was <span class="mx">m=1</span>. But <span class="mx">y=x</span> gives <span class="mx">x^2\cdot 0-x\neq 0</span>. The correct equation is <span class="mx">m^2-m-1=0</span>.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p><span class="mx">e^{mx}</span> denemesi <strong>sabit katsayılı</strong> denklemlerde, <span class="mx">x^m</span> denemesi ise <span class="mx">x^2y''</span>, <span class="mx">xy'</span>, <span class="mx">y</span> gibi "kuvveti mertebeyle eşleşen" (Euler tipi) denklemlerde işe yarar. Türevleri yerine koy, ortak çarpanı (<span class="mx">e^{mx}</span> ya da <span class="mx">x^m</span>) parantezine al, kalan polinomu sıfıra eşitle. Bu fikir Ünite 9'daki <strong>karakteristik denklemin</strong> ta kendisi.</p>
+</div>
+</section>

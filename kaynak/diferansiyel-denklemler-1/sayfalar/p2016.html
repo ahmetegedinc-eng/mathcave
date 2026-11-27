@@ -1,0 +1,29 @@
+<section class="sheet test" id="p2016"><div class="tab tv">Çıkmış Sınav</div>
+<h2 class="title tt">2016 · 1. Yıliçi Sınavı (12.11.2016)</h2>
+<div class="exam-head">MAT2411 Diferansiyel Denklemler · 70 dk · 4 soru</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu bölüm hakkında</span><p>Bu sınavlar servis dersi MAT2411'in vizeleri; bizim dersimiz değil ama hoca aynı konuları aynı tarzda soruyor. Her çözümde önce <strong>türü</strong> yazdım, sonra adımları. Kâğıt üzerinde süre tutarak (70–90 dk) çözmeyi dene.</p></div>
+<div class="q vq" id="p2016-q1"><div class="qhead"><span class="qn">1</span> <span class="tag">homogeneous</span><a class="goto" href="#p2016-s1">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">\left(x^2-y^2e^{y/x}\right)dx+\left(x^2+xy\right)e^{y/x}dy=0\quad(x&gt;0,\ y&gt;0)</span>.</p></div>
+<div class="q vq" id="p2016-q2"><div class="qhead"><span class="qn">2</span> <span class="tag">Bernoulli · IVP</span><a class="goto" href="#p2016-s2">çözüme git ↓</a></div><p>Solve the IVP <span class="mx">\ y^3y'+\dfrac{y^4}{2x}-x=0,\ \ y(1)=2\quad(x&gt;0)</span>.</p></div>
+<div class="q vq" id="p2016-q3"><div class="qhead"><span class="qn">3</span> <span class="tag">integrating factor xⁿ</span><a class="goto" href="#p2016-s3">çözüme git ↓</a></div><p>Find an integrating factor of the form <span class="mx">\lambda(x)=x^n</span> for <span class="mx">(4x+3y^2)\,dx+2xy\,dy=0</span> and solve the equation with it.</p></div>
+<div class="q vq" id="p2016-q4"><div class="qhead"><span class="qn">4</span> <span class="tag">Clairaut · singular solution</span><a class="goto" href="#p2016-s4">çözüme git ↓</a></div><p>Find the general and singular solutions of <span class="mx">\ y-xy'=\dfrac{1}{(y')^2}</span>.</p></div>
+<details class="key"><summary>Çözümler — 2016 · 1. Yıliçi Sınavı (12.11.2016)</summary><div class="inner">
+<div class="sol" id="p2016-s1"><a class="goto" href="#p2016-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><strong>Type:</strong> <span class="mx">M</span> and <span class="mx">N</span> are homogeneous of degree 2 (because <span class="mx">e^{y/x}</span> has degree 0) ⇒ homogeneous equation. <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>:</p>
+<div class="mathblock"><span class="mx d">x^2(1-u^2e^u)\,dx+x^2(1+u)e^u(u\,dx+x\,du)=0 .</span></div>
+<p>Divide by <span class="mx">x^2</span> and collect <span class="mx">dx</span>: <span class="mx">\;1-u^2e^u+ue^u+u^2e^u=1+ue^u</span>. So</p>
+<div class="mathblock"><span class="mx d">(1+ue^u)\,dx+x(1+u)e^u\,du=0\ \Rightarrow\ \frac{dx}{x}+\frac{(1+u)e^u}{1+ue^u}\,du=0 .</span></div>
+<p>The numerator is the derivative of the denominator: <span class="mx">t=1+ue^u</span>, <span class="mx">dt=(1+u)e^u du</span>.</p>
+<div class="mathblock"><span class="mx d">\ln x+\ln(1+ue^u)=\ln c\ \Rightarrow\ x(1+ue^u)=c\ \Rightarrow\ \boxed{x+y\,e^{y/x}=c}</span></div>
+<p><strong>2nd way (sheet):</strong> <span class="mx">M_y=-(2y+\frac{y^2}{x})e^{y/x}</span>, <span class="mx">N_x=(2x-\frac{y^2}{x})e^{y/x}</span> — not exact; <span class="mx">\dfrac{M_y-N_x}{N}=-\dfrac2x</span> ⇒ <span class="mx">\lambda=\dfrac1{x^2}</span> makes it exact and gives the same answer.</p></div>
+<div class="sol" id="p2016-s2"><a class="goto" href="#p2016-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>Divide by <span class="mx">y^3</span>: <span class="mx">y'+\dfrac1{2x}y=xy^{-3}</span> — <strong>Bernoulli</strong> with <span class="mx">n=-3</span>. <span class="mx">z=y^{1-n}=y^4</span>, <span class="mx">z'=4y^3y'</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{z'}{4}+\frac{z}{2x}=x\ \Rightarrow\ z'+\frac2xz=4x\quad\text{(linear)} .</span></div>
+<p><span class="mx">\lambda=e^{\int\frac2xdx}=x^2</span>: <span class="mx">(x^2z)'=4x^3\Rightarrow x^2z=x^4+K\Rightarrow y^4=x^2+\dfrac{K}{x^2}</span>.</p>
+<p><span class="mx">y(1)=2</span>: <span class="mx">16=1+K\Rightarrow K=15</span>. <span class="ansbox"><span class="mx">y^4=\dfrac{x^4+15}{x^2}</span></span></p></div>
+<div class="sol" id="p2016-s3"><a class="goto" href="#p2016-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">\dfrac{\partial}{\partial y}\big[x^n(4x+3y^2)\big]=6x^ny</span>, <span class="mx">\;\dfrac{\partial}{\partial x}\big[2x^{n+1}y\big]=2(n+1)x^ny</span>. Exactness: <span class="mx">6=2(n+1)\Rightarrow n=2</span>, <span class="ansbox"><span class="mx">\lambda=x^2</span></span></p>
+<p><span class="mx">(4x^3+3x^2y^2)\,dx+2x^3y\,dy=0</span>. <span class="mx">u=\int(4x^3+3x^2y^2)\,dx=x^4+x^3y^2+R(y)</span>; <span class="mx">u_y=2x^3y+R'(y)=2x^3y\Rightarrow R=K</span>.</p>
+<span class="ansbox"><span class="mx">x^4+x^3y^2=C</span></span></div>
+<div class="sol" id="p2016-s4"><a class="goto" href="#p2016-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">y=xy'+\dfrac1{(y')^2}</span> — <strong>Clairaut</strong>. <span class="mx">y'=p</span>: <span class="mx">y=xp+\dfrac1{p^2}</span>. Differentiate:</p>
+<div class="mathblock"><span class="mx d">p=p+xp'-\frac{2p'}{p^3}\ \Rightarrow\ p'\left(x-\frac2{p^3}\right)=0 .</span></div>
+<p><strong>1°</strong> <span class="mx">p'=0\Rightarrow p=c</span>: <span class="ansbox"><span class="mx">y=cx+\dfrac1{c^2}</span></span> (G.S.)</p>
+<p><strong>2°</strong> <span class="mx">x=\dfrac2{p^3}</span>, <span class="mx">y=\dfrac{2}{p^2}+\dfrac1{p^2}=\dfrac3{p^2}</span> (parametric singular solution). Eliminate <span class="mx">p</span>: <span class="mx">p^3=\dfrac2x</span>, <span class="mx">p^2=\dfrac3y</span> ⇒ <span class="mx">p^6=\dfrac4{x^2}=\dfrac{27}{y^3}</span>:</p>
+<span class="ansbox"><span class="mx">4y^3=27x^2</span></span>, i.e. <span class="mx">y=3\left(\dfrac x2\right)^{2/3}</span>.</div>
+</div></details></section>

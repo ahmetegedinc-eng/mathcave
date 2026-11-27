@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yönetim — Matematik Bölümü Ders Notları</title>
+  <meta name="robots" content="noindex">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/stil.css">
+  <style>
+    main { padding: 32px 0 120px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 6px; }
+    .aciklama { color: var(--soluk); max-width: 70ch; margin: 0 0 22px; }
+    .ders-secim { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .arac-satir { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .arac-satir input[type=search] { flex: 1; min-width: 200px; }
+    .arac-satir .secim { width: auto; }
+    .tablo-kutu { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yaricap); overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px 12px; border-bottom: 1px solid var(--cizgi); text-align: left; vertical-align: middle; }
+    th { font-size: 12px; font-weight: 600; color: var(--soluk); text-transform: uppercase; letter-spacing: .05em; position: sticky; top: 0; background: var(--kart-dolu); z-index: 1; }
+    tr:last-child td { border-bottom: 0; }
+    tr.gizli td:not(:first-child) { opacity: .45; }
+    tr.degisti td:first-child { box-shadow: inset 3px 0 0 var(--sari); }
+    .sid { font-family: var(--mono); font-size: 12px; color: var(--soluk); }
+    .filtre[aria-pressed="true"] .sid { color: inherit; opacity: .7; }
+    .sad { display: block; color: var(--yazi); }
+    td select { background: #000; color: var(--yazi); border: 1px solid var(--cizgi); border-radius: 8px; padding: 5px 8px; font: inherit; font-size: 13px; }
+    td input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--vurgu); }
+    .alt-cubuk { position: fixed; left: 0; right: 0; bottom: 0; background: #020503; border-top: 1px solid var(--cizgi-guclu); padding: 12px 0; z-index: 20; }
+    .alt-cubuk .kap { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .durum { color: var(--soluk); font-size: 14px; flex: 1; min-width: 200px; }
+    .durum.iyi { color: var(--vurgu); }
+    .durum.kotu { color: var(--kirmizi); }
+    pre.cikti { white-space: pre-wrap; font-family: var(--mono); font-size: 12px; color: var(--soluk); background: #000; border: 1px solid var(--cizgi); border-radius: 10px; padding: 12px; margin-top: 16px; display: none; }
+    .ipucu { font-size: 13px; color: var(--soluk); margin-top: 14px; }
+    .ipucu b { color: var(--yazi); }
+  </style>
+</head>
+<body>
+  <main class="kap">
+    <h1>Defter Yönetimi</h1>
+    <p class="aciklama">Sayfaları gizle ya da göster, hangi bölümde ve hangi sınavda görüneceğini seç.
+      Gizlenen sayfa silinmez; istediğin zaman geri açabilirsin. Değişiklikler <b>Kaydet</b>'e basınca siteye işlenir.</p>
+
+    <div class="ders-secim" id="dersler" role="group" aria-label="Ders"></div>
+
+    <div class="arac-satir">
+      <input id="ara" class="secim" type="search" placeholder="Sayfa ara (başlık ya da id)…" aria-label="Sayfa ara">
+      <select id="filtre-bolum" class="secim" aria-label="Bölüme göre süz">
+        <option value="">Tüm bölümler</option><option value="notlar">Notlar</option><option value="testler">Testler</option><option value="vizeler">Örnek Vizeler</option>
+      </select>
+      <select id="toplu-sinav" class="secim" aria-label="Görünen satırların sınavını değiştir">
+        <option value="">Görünen satırların sınavı…</option><option value="genel">→ Genel</option><option value="1v">→ 1. Vize</option><option value="2v">→ 2. Vize</option><option value="final">→ Final</option>
+      </select>
+    </div>
+
+    <div class="tablo-kutu">
+      <table>
+        <thead><tr><th style="width:44%">Sayfa</th><th>Bölüm</th><th>Sınav</th><th>Sitede göster</th></tr></thead>
+        <tbody id="satirlar"></tbody>
+      </table>
+    </div>
+
+    <p class="ipucu"><b>Genel</b> sayfalar her sınav seçiminde görünür (giriş sayfası gibi).
+      Final için sitede <b>Tümü</b>'nü seçmek yeterli; <b>Final</b> etiketi yalnızca finale özel sayfalar (final örnekleri gibi) içindir.
+      Yeni sayfa eklemek ya da bir sayfanın içeriğini değiştirmek için Claude'a yaz; ayrıntılar README.md dosyasında.</p>
+    <pre class="cikti" id="cikti"></pre>
+  </main>
+
+  <div class="alt-cubuk">
+    <div class="kap">
+      <span class="durum" id="durum">Yükleniyor…</span>
+      <a class="buton ikincil" href="/" target="_blank" rel="noopener">Siteyi aç ↗</a>
+      <button class="buton ikincil" id="geri-al" type="button" disabled>Değişiklikleri geri al</button>
+      <button class="buton" id="kaydet" type="button" disabled>Kaydet ve siteyi güncelle</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+  var BOLUM = { notlar: "Notlar", testler: "Testler", vizeler: "Örnek Vizeler" };
+  var SINAV = { genel: "Genel", "1v": "1. Vize", "2v": "2. Vize", final: "Final" };
+  var $ = function (s) { return document.querySelector(s); };
+  var kacis = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var veri = [], secili = 0, orijinal = {};
+
+  function ders() { return veri[secili]; }
+  function anahtar(p) { return p.bolum + "|" + p.sinav + "|" + (p.gizli ? 1 : 0); }
+  function degisenSayisi() {
+    return ders() ? ders().sayfalar.filter(function (p) { return orijinal[p.id] !== anahtar(p); }).length : 0;
+  }
+  function durum(metin, tur) { var d = $("#durum"); d.textContent = metin; d.className = "durum" + (tur ? " " + tur : ""); }
+  function durumuGuncelle() {
+    var n = degisenSayisi();
+    $("#kaydet").disabled = !n;
+    $("#geri-al").disabled = !n;
+    var d = ders(), gizli = d.sayfalar.filter(function (p) { return p.gizli; }).length;
+    durum(n ? n + " sayfada kaydedilmemiş değişiklik var." : d.kod + " · " + d.sayfalar.length + " sayfa" + (gizli ? " · " + gizli + " gizli" : ""));
+  }
+  function orijinaliAl() { orijinal = {}; ders().sayfalar.forEach(function (p) { orijinal[p.id] = anahtar(p); }); }
+
+  function secenekler(harita, deger) {
+    return Object.keys(harita).map(function (k) { return '<option value="' + k + '"' + (k === deger ? " selected" : "") + ">" + harita[k] + "</option>"; }).join("");
+  }
+  function gorunenler() {
+    var q = $("#ara").value.trim().toLocaleLowerCase("tr"), b = $("#filtre-bolum").value;
+    return ders().sayfalar.filter(function (p) {
+      return (!b || p.bolum === b) && (!q || (p.ad + " " + p.id).toLocaleLowerCase("tr").indexOf(q) >= 0);
+    });
+  }
+  function tabloCiz() {
+    $("#satirlar").innerHTML = gorunenler().map(function (p) {
+      var sinif = (p.gizli ? "gizli " : "") + (orijinal[p.id] !== anahtar(p) ? "degisti" : "");
+      return '<tr data-id="' + kacis(p.id) + '" class="' + sinif + '">' +
+        '<td><span class="sad">' + kacis(p.ad || "(başlıksız)") + '</span><span class="sid">' + kacis(p.id) + "</span></td>" +
+        '<td><select data-alan="bolum" aria-label="Bölüm">' + secenekler(BOLUM, p.bolum) + "</select></td>" +
+        '<td><select data-alan="sinav" aria-label="Sınav">' + secenekler(SINAV, p.sinav) + "</select></td>" +
+        '<td><input type="checkbox" data-alan="goster" aria-label="Sitede göster"' + (p.gizli ? "" : " checked") + "></td></tr>";
+    }).join("") || '<tr><td colspan="4" class="sid">Bu aramaya uyan sayfa yok.</td></tr>';
+    durumuGuncelle();
+  }
+  function dersleriCiz() {
+    $("#dersler").innerHTML = veri.map(function (d, i) {
+      return '<button type="button" class="filtre" data-i="' + i + '" aria-pressed="' + (i === secili) + '">' + kacis(d.ad) + ' <span class="sid">' + kacis(d.kod) + "</span></button>";
+    }).join("");
+  }
+
+  $("#dersler").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (degisenSayisi() && !confirm("Kaydedilmemiş değişiklikler kaybolacak. Devam edilsin mi?")) return;
+    if (degisenSayisi()) geriAl();
+    secili = +b.dataset.i; orijinaliAl(); dersleriCiz(); tabloCiz();
+  });
+  $("#satirlar").addEventListener("change", function (e) {
+    var tr = e.target.closest("tr"); if (!tr) return;
+    var p = ders().sayfalar.find(function (x) { return x.id === tr.dataset.id; });
+    var alan = e.target.dataset.alan;
+    if (alan === "goster") p.gizli = !e.target.checked; else p[alan] = e.target.value;
+    tr.classList.toggle("gizli", p.gizli);
+    tr.classList.toggle("degisti", orijinal[p.id] !== anahtar(p));
+    durumuGuncelle();
+  });
+  $("#ara").addEventListener("input", tabloCiz);
+  $("#filtre-bolum").addEventListener("change", tabloCiz);
+  $("#toplu-sinav").addEventListener("change", function (e) {
+    var s = e.target.value; e.target.value = ""; if (!s) return;
+    var liste = gorunenler();
+    if (!confirm(liste.length + " sayfanın sınavı \"" + SINAV[s] + "\" yapılsın mı?")) return;
+    liste.forEach(function (p) { p.sinav = s; });
+    tabloCiz();
+  });
+  function geriAl() {
+    ders().sayfalar.forEach(function (p) {
+      var o = orijinal[p.id].split("|"); p.bolum = o[0]; p.sinav = o[1]; p.gizli = o[2] === "1";
+    });
+  }
+  $("#geri-al").addEventListener("click", function () { geriAl(); tabloCiz(); });
+  $("#kaydet").addEventListener("click", function () {
+    var d = ders();
+    $("#kaydet").disabled = true;
+    durum("Kaydediliyor ve site yeniden oluşturuluyor…");
+    fetch("/api/kaydet", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ klasor: d.klasor, sayfalar: d.sayfalar.map(function (p) { return { id: p.id, bolum: p.bolum, sinav: p.sinav, gizli: p.gizli }; }) }),
+    }).then(function (r) { return r.json(); }).then(function (c) {
+      if (c.hata) throw new Error(c.hata);
+      orijinaliAl(); tabloCiz();
+      var cikti = $("#cikti"); cikti.textContent = c.cikti; cikti.style.display = "block";
+      if (c.uyarilar.length) durum("Kaydedildi, ama " + c.uyarilar.length + " uyarı var (aşağıda).", "kotu");
+      else durum("Kaydedildi. Site güncellendi.", "iyi");
+    }).catch(function (e) { durum("Kaydedilemedi: " + e.message, "kotu"); durumuGuncelle(); $("#kaydet").disabled = false; });
+  });
+  window.addEventListener("beforeunload", function (e) { if (veri.length && degisenSayisi()) { e.preventDefault(); e.returnValue = ""; } });
+
+  fetch("/api/dersler").then(function (r) { return r.json(); }).then(function (v) {
+    veri = v; orijinaliAl(); dersleriCiz(); tabloCiz();
+  }).catch(function () {
+    durum("Panel yalnızca 'python3 araclar/yonet.py' ile açıldığında çalışır.", "kotu");
+  });
+})();
+</script>
+</body>
+</html>

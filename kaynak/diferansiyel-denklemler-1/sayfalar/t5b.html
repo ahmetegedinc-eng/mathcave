@@ -1,0 +1,31 @@
+<section class="sheet test" id="t5b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 5B · Exact Equations and Integrating Factors <span class="lvl h">Zor</span></h2>
+<div class="q " id="t5b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t5b-s1">çözüme git ↓</a></div><p>Find an integrating factor of the form <span class="mx">x^my^n</span> for <span class="mx">(3y+4xy^2)\,dx+(2x+3x^2y)\,dy=0</span> and solve.</p></div>
+<div class="q " id="t5b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t5b-s2">çözüme git ↓</a></div><p>(a) Find <span class="mx">a</span> so that <span class="mx">\lambda=\dfrac{1}{x^2+y^2}</span> is an integrating factor of <span class="mx">(x+ay)\,dx+(y-x)\,dy=0</span>. (b) Solve.</p></div>
+<div class="q " id="t5b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t5b-s3">çözüme git ↓</a></div><p>Solve <span class="mx">(y\ln y+ye^x)\,dx+(x+y\cos y)\,dy=0</span>.</p></div>
+<div class="q " id="t5b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t5b-s4">çözüme git ↓</a></div><p>Solve the IVP <span class="mx">(xy-1)\,dx+(x^2-xy)\,dy=0,\ y(1)=0</span>.</p></div>
+<div class="q " id="t5b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t5b-s5">çözüme git ↓</a></div><p>Solve <span class="mx">(x^2+y^2+1)\,dx-2xy\,dy=0</span>.</p></div>
+<div class="q " id="t5b-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t5b-s6">çözüme git ↓</a></div><p>Find <span class="mx">a</span> such that <span class="mx">(2xy^3+y\cos x)\,dx+(ax^2y^2+\sin x)\,dy=0</span> is exact, then solve it with <span class="mx">y\!\left(\frac\pi2\right)=1</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 5B · Exact Equations and Integrating Factors</summary><div class="inner">
+<div class="sol" id="t5b-s1"><a class="goto" href="#t5b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">\big(3x^my^{n+1}+4x^{m+1}y^{n+2}\big)_y=3(n+1)x^my^n+4(n+2)x^{m+1}y^{n+1}</span> <span class="mx">\big(2x^{m+1}y^n+3x^{m+2}y^{n+1}\big)_x=2(m+1)x^my^n+3(m+2)x^{m+1}y^{n+1}</span></p>
+<div class="mathblock"><span class="mx d">3n+3=2m+2,\qquad 4n+8=3m+6\ \Rightarrow\ 2m-3n=1,\ 3m-4n=2\ \Rightarrow\ m=2,\ n=1 .</span></div>
+<p><span class="mx">\lambda=x^2y</span>: <span class="mx">(3x^2y^2+4x^3y^3)\,dx+(2x^3y+3x^4y^2)\,dy=0</span>. <span class="mx">f=x^3y^2+x^4y^3+g(y)</span>, <span class="mx">f_y=2x^3y+3x^4y^2+g'\Rightarrow g'=0</span>.</p>
+<span class="ansbox"><span class="mx">x^3y^2+x^4y^3=C</span></span></div>
+<div class="sol" id="t5b-s2"><a class="goto" href="#t5b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><strong>(a)</strong> With <span class="mx">r=x^2+y^2</span>: <span class="mx">\left(\dfrac{x+ay}{r}\right)_y=\dfrac{ar-2y(x+ay)}{r^2}=\dfrac{ax^2-ay^2-2xy}{r^2}</span>, <span class="mx">\left(\dfrac{y-x}{r}\right)_x=\dfrac{-r-2x(y-x)}{r^2}=\dfrac{x^2-y^2-2xy}{r^2}</span>. Equal for all <span class="mx">x,y</span> ⇔ <span class="ansbox"><span class="mx">a=1</span></span></p>
+<p><strong>(b)</strong> Group: <span class="mx">\dfrac{(x+y)dx+(y-x)dy}{x^2+y^2}=\dfrac{x\,dx+y\,dy}{x^2+y^2}-\dfrac{x\,dy-y\,dx}{x^2+y^2}=d\!\left(\tfrac12\ln(x^2+y^2)\right)-d\!\left(\arctan\tfrac yx\right)</span>.</p>
+<span class="ansbox"><span class="mx">\tfrac12\ln(x^2+y^2)-\arctan\dfrac yx=C</span></span>
+<p>(The equation is also homogeneous — compare with Test 4A, Q2.)</p></div>
+<div class="sol" id="t5b-s3"><a class="goto" href="#t5b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">M_y=\ln y+1+e^x</span>, <span class="mx">N_x=1</span>. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-(\ln y+e^x)}{y(\ln y+e^x)}=-\dfrac1y</span> ✓ ⇒ <span class="mx">\lambda(y)=e^{-\ln y}=\dfrac1y</span>.</p>
+<p><span class="mx">(\ln y+e^x)\,dx+\left(\dfrac xy+\cos y\right)dy=0</span>: <span class="mx">f=x\ln y+e^x+g(y)</span>, <span class="mx">f_y=\dfrac xy+g'=\dfrac xy+\cos y\Rightarrow g=\sin y</span>.</p>
+<span class="ansbox"><span class="mx">x\ln y+e^x+\sin y=C</span></span></div>
+<div class="sol" id="t5b-s4"><a class="goto" href="#t5b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">M_y=x</span>, <span class="mx">N_x=2x-y</span>. <span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{y-x}{x(x-y)}=-\dfrac1x</span> ⇒ <span class="mx">\lambda=e^{-\ln x}=\dfrac1x</span>.</p>
+<p><span class="mx">\left(y-\dfrac1x\right)dx+(x-y)\,dy=0</span> (<span class="mx">M_y=1=N_x</span> ✓). <span class="mx">f=xy-\ln|x|+g(y)</span>, <span class="mx">f_y=x+g'=x-y\Rightarrow g=-\dfrac{y^2}{2}</span>.</p>
+<p><span class="mx">xy-\ln|x|-\dfrac{y^2}2=C</span>; <span class="mx">(1,0)</span>: <span class="mx">C=0</span>. <span class="ansbox"><span class="mx">xy-\ln x-\dfrac{y^2}{2}=0</span></span></p></div>
+<div class="sol" id="t5b-s5"><a class="goto" href="#t5b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">M_y=2y</span>, <span class="mx">N_x=-2y</span>. <span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{4y}{-2xy}=-\dfrac2x</span> ⇒ <span class="mx">\lambda=e^{-2\ln x}=\dfrac1{x^2}</span>.</p>
+<p><span class="mx">\left(1+\dfrac{y^2}{x^2}+\dfrac1{x^2}\right)dx-\dfrac{2y}{x}dy=0</span>. <span class="mx">f=\int-\dfrac{2y}{x}dy=-\dfrac{y^2}{x}+h(x)</span>; <span class="mx">f_x=\dfrac{y^2}{x^2}+h'=1+\dfrac{y^2}{x^2}+\dfrac1{x^2}\Rightarrow h=x-\dfrac1x</span>.</p>
+<p><span class="mx">x-\dfrac{y^2}{x}-\dfrac1x=C</span> ⇒ <span class="ansbox"><span class="mx">x^2-y^2-1=Cx</span></span></p></div>
+<div class="sol" id="t5b-s6"><a class="goto" href="#t5b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">M_y=6xy^2+\cos x</span>, <span class="mx">N_x=2axy^2+\cos x</span> ⇒ <span class="ansbox"><span class="mx">a=3</span></span></p>
+<p><span class="mx">f=\int(2xy^3+y\cos x)\,dx=x^2y^3+y\sin x+g(y)</span>, <span class="mx">f_y=3x^2y^2+\sin x+g'\Rightarrow g'=0</span>.</p>
+<p><span class="mx">x^2y^3+y\sin x=C</span>; at <span class="mx">(\frac\pi2,1)</span>: <span class="mx">C=\dfrac{\pi^2}{4}+1</span>.</p>
+<span class="ansbox"><span class="mx">x^2y^3+y\sin x=\dfrac{\pi^2}{4}+1</span></span></div>
+</div></details></section>

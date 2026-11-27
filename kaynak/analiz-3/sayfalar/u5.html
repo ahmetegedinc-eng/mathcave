@@ -1,0 +1,89 @@
+<section class="sheet" id="u5"><div class="tab">Unit 5 · Konu Anlatımı</div><h2 class="title">5. Higher-Order Partial Derivatives<small>Yüksek Mertebeden Kısmi Türevler — Karışık Türevler, Schwarz / Clairaut Teoremi ve İhlal Örnekleri</small></h2><h3 class="ch" id="u5-def">Second-order partial derivatives</h3><div class="box def"><span class="lab">Definition — Notation</span><p>For <span class="mx">z=f(x,y)</span>, the first-order partials <span class="mx">f_x,f_y</span> are again functions of <span class="mx">x,y</span>, so we can differentiate them:</p>
+<div class="mathblock"><span class="mx d">f_{xx}=\frac{\partial^2f}{\partial x^2}=\frac{\partial}{\partial x}\Big(\frac{\partial f}{\partial x}\Big),\qquad f_{yy}=\frac{\partial^2f}{\partial y^2}\quad\text{(pure)}</span></div>
+<div class="mathblock"><span class="mx d">f_{xy}=(f_x)_y=\frac{\partial^2f}{\partial y\,\partial x}=\frac{\partial}{\partial y}\Big(\frac{\partial f}{\partial x}\Big),\qquad f_{yx}=(f_y)_x=\frac{\partial^2f}{\partial x\,\partial y}\quad\text{(mixed)}</span></div>
+<p>Subscripts are read <strong>left to right</strong> (first <span class="mx">x</span>, then <span class="mx">y</span>); in the <span class="mx">\partial</span>-notation the order is <strong>right to left</strong>. Example: <span class="mx">w_{yzy}=\dfrac{\partial}{\partial y}\Big(\dfrac{\partial}{\partial z}\Big(\dfrac{\partial w}{\partial y}\Big)\Big)</span>.</p></div><div class="box tr"><span class="lab">Türkçe açıklama</span><p><span class="mx">f_{xy}</span>: <strong>önce <span class="mx">x</span>'e göre</strong>, sonra <span class="mx">y</span>'ye göre türev. <span class="mx">\frac{\partial^2 f}{\partial y\partial x}</span> yazımında da sağdaki (<span class="mx">\partial x</span>) önce yapılır. Karıştırmamak için alt indis yazımını tercih et.</p></div><div class="box ex"><span class="lab">Example — 1 — show <span class="mx">y\,z_{xy}-x\,z_{xx}=z_x</span> for <span class="mx">z=y^2+xy\ln(xy)</span></span><p><span class="mx">z_x=y\ln(xy)+xy\cdot\frac{y}{xy}=y\ln(xy)+y</span>.</p>
+<p><span class="mx">z_{xx}=\frac{\partial}{\partial x}\big(y\ln(xy)+y\big)=y\cdot\frac{y}{xy}=\frac yx</span>.</p>
+<p><span class="mx">z_{xy}=\frac{\partial}{\partial y}\big(y\ln(xy)+y\big)=\ln(xy)+y\cdot\frac{x}{xy}+1=\ln(xy)+2</span>.</p>
+<p>LHS <span class="mx">=y(\ln(xy)+2)-x\cdot\frac yx=y\ln(xy)+2y-y=y\ln(xy)+y=z_x</span> ✓</p></div><div class="box ex"><span class="lab">Example — 2 — Laplace's equation: <span class="mx">u=\ln(x^2+y^2)</span></span><p><span class="mx">u_x=\frac{2x}{x^2+y^2}</span>, <span class="mx">\ u_{xx}=\frac{2(x^2+y^2)-2x\cdot2x}{(x^2+y^2)^2}=\frac{2(y^2-x^2)}{(x^2+y^2)^2}</span>. By symmetry <span class="mx">u_{yy}=\frac{2(x^2-y^2)}{(x^2+y^2)^2}</span>. So <span class="mx">u_{xx}+u_{yy}=0</span> — <span class="mx">u</span> is <strong>harmonic</strong>.</p></div><h3 class="ch" id="u5-lim">Second derivatives by the limit definition</h3>
+<div class="box tr"><span class="lab">Türkçe açıklama — Fikir: "türevin türevi"</span><p>Tek değişkende ikinci türev, <strong>birinci türevin türevidir</strong>: <span class="mx">f''(a)=\lim_{h\to0}\dfrac{f'(a+h)-f'(a)}{h}</span>. Yani birinci türevin tanımında <span class="mx">f</span> yerine <span class="mx">f'</span> yazıyoruz. İki değişkende de aynısı: <strong>iç fonksiyon</strong> olarak <span class="mx">f_x</span> ya da <span class="mx">f_y</span> alırsın, sonra onu istediğin değişkene göre tanımla türetirsin. Hangi değişkene göre türetiyorsan <strong>o koordinatı <span class="mx">h</span> kadar kaydırırsın</strong>.</p></div>
+<div class="box def"><span class="lab">Definition — Second partials as limits at <span class="mx">(a,b)</span></span>
+<div class="mathblock"><span class="mx d">\begin{aligned}f_{xx}(a,b)&amp;=\lim_{h\to0}\frac{f_x(a+h,\,b)-f_x(a,b)}{h}\\[4pt]f_{xy}(a,b)&amp;=\lim_{h\to0}\frac{f_x(a,\,b+h)-f_x(a,b)}{h}\qquad(f_x\text{'i y'ye göre türet})\\[4pt]f_{yx}(a,b)&amp;=\lim_{h\to0}\frac{f_y(a+h,\,b)-f_y(a,b)}{h}\qquad(f_y\text{'yi x'e göre türet})\\[4pt]f_{yy}(a,b)&amp;=\lim_{h\to0}\frac{f_y(a,\,b+h)-f_y(a,b)}{h}\end{aligned}</span></div>
+<p>Hatırlatma: <span class="mx">f_{xy}=(f_x)_y</span> (önce x, sonra y). Bu defterde sıra böyle.</p></div>
+<div class="box recipe"><span class="lab">Recipe — 3 adımda hesapla</span><ol>
+<li><strong>İç türevi bul, ama formül olarak:</strong> <span class="mx">f_x</span> (ya da <span class="mx">f_y</span>), (a,b) civarındaki noktalar için (örneğin <span class="mx">f_x(0,y)</span>). Parçalı fonksiyonda bunu <strong>tanımla</strong> bul: <span class="mx">f_x(0,y)=\lim_{t\to0}\dfrac{f(t,y)-f(0,y)}{t}</span>.</li>
+<li><strong>Limit formülüne koy:</strong> hangi değişkene göre türetiyorsan onu <span class="mx">h</span> kadar kaydır. <span class="mx">f_{xy}</span> için: <span class="mx">f_x(a,b+h)</span> ve <span class="mx">f_x(a,b)</span>.</li>
+<li><strong>Limiti hesapla</strong> (<span class="mx">h</span> sadeleşir, kalan sayı cevaptır).</li></ol></div>
+<div class="box warn"><span class="lab">Dikkat — <span class="mx">f_x(0,0)</span> tek başına yetmez</span><p>İkinci türevin içinde <span class="mx">f_x(a,b+h)</span> var: yani <span class="mx">f_x</span>'in <strong>(a,b)'nin yanındaki</strong> noktalardaki değeri. Bu yüzden önce <span class="mx">f_x(0,y)</span> gibi bir <strong>formül</strong> bulmalısın, yalnızca <span class="mx">f_x(0,0)</span> değil.</p></div>
+
+<div class="box ex"><span class="lab">Example 5 — ısınma: <span class="mx">f=x^2y</span>, <span class="mx">f_{xy}(1,2)</span> limit tanımıyla</span>
+<p><strong>Adım 1.</strong> İç türev: <span class="mx">f_x=2xy</span>. Bu fonksiyonun (1,2) civarındaki değerleri: <span class="mx">f_x(1,2+h)=2(2+h)=4+2h</span>, <span class="mx">f_x(1,2)=4</span>.</p>
+<p><strong>Adım 2–3.</strong> y'yi <span class="mx">h</span> kadar kaydırıp limiti al:</p>
+<div class="mathblock"><span class="mx d">f_{xy}(1,2)=\lim_{h\to0}\frac{f_x(1,2+h)-f_x(1,2)}{h}=\lim_{h\to0}\frac{(4+2h)-4}{h}=\lim_{h\to0}2=2 .</span></div>
+<p>Kontrol: <span class="mx">f_{xy}=(2xy)_y=2x=2</span> ✓. Kuralla aynı cevap, sadece yolu tanımla gittik.</p></div>
+
+<div class="box ex"><span class="lab">Example 6 — parçalı: <span class="mx">f=\dfrac{x^3y}{x^2+y^2}</span>, <span class="mx">f(0,0)=0</span>. <span class="mx">f_{xy}(0,0)</span> ve <span class="mx">f_{yx}(0,0)</span></span>
+<p><strong>(1) <span class="mx">f_{xy}(0,0)</span>: iç türev <span class="mx">f_x(0,y)</span> lazım.</strong></p>
+<div class="mathblock"><span class="mx d">f_x(0,y)=\lim_{t\to0}\frac{f(t,y)-f(0,y)}{t}=\lim_{t\to0}\frac{t^3y}{t\,(t^2+y^2)}=\lim_{t\to0}\frac{t^2y}{t^2+y^2}=0 .</span></div>
+<p>(<span class="mx">f(0,y)=0</span> çünkü pay <span class="mx">x^3</span> içeriyor.) <span class="mx">y=0</span> için de <span class="mx">f_x(0,0)=0</span>. Yani <span class="mx">f_x(0,h)=0</span>, <span class="mx">f_x(0,0)=0</span>:</p>
+<div class="mathblock"><span class="mx d">f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}{h}=\lim_{h\to0}\frac{0-0}{h}=\boxed{0}.</span></div>
+<p><strong>(2) <span class="mx">f_{yx}(0,0)</span>: iç türev <span class="mx">f_y(x,0)</span> lazım.</strong></p>
+<div class="mathblock"><span class="mx d">f_y(x,0)=\lim_{k\to0}\frac{f(x,k)-f(x,0)}{k}=\lim_{k\to0}\frac{x^3k}{k\,(x^2+k^2)}=\lim_{k\to0}\frac{x^3}{x^2+k^2}=x .</span></div>
+<p>(Burada <span class="mx">x\ne0</span> alındı.) <span class="mx">x=0</span> için <span class="mx">f_y(0,0)=0</span>, bu da <span class="mx">x</span> formülüne uyuyor. Yani <span class="mx">f_y(t,0)=t</span>:</p>
+<div class="mathblock"><span class="mx d">f_{yx}(0,0)=\lim_{t\to0}\frac{f_y(t,0)-f_y(0,0)}{t}=\lim_{t\to0}\frac{t-0}{t}=\boxed{1}.</span></div>
+<p>İki karışık türev eşit değil: <span class="mx">(0,1)</span>. Test 5C Soru 2'nin cevabı bu. Soru 1'in çözümü de aynı şablonla gidiyor.</p></div>
+<div class="box note"><span class="lab">Note — Bu şablonu ezberle</span><p><strong>"Kaydır ve böl":</strong> <span class="mx">f_{xy}</span> için iç fonksiyon <span class="mx">f_x</span>, kaydırılan koordinat y. <span class="mx">f_{yx}</span> için iç fonksiyon <span class="mx">f_y</span>, kaydırılan koordinat x. İç fonksiyonun formülünü <strong>önce eksen üzerinde</strong> (<span class="mx">f_x(0,y)</span>, <span class="mx">f_y(x,0)</span>) tanımla bul.</p></div>
+
+<h3 class="ch" id="u5-schwarz">Schwarz (Clairaut) theorem</h3><div class="box thm"><span class="lab">Theorem — Schwarz / Clairaut</span><p>If <span class="mx">f</span> and its partial derivatives <span class="mx">f_x,f_y,f_{xy},f_{yx}</span> are defined throughout an open region containing <span class="mx">(a,b)</span> and are all <strong>continuous at <span class="mx">(a,b)</span></strong>, then</p>
+<div class="mathblock"><span class="mx d">f_{xy}(a,b)=f_{yx}(a,b).</span></div></div><div class="box note"><span class="lab">Note — Remark (higher orders)</span><p>The theorem extends: for <span class="mx">\dfrac{\partial^{m+n}f}{\partial x^m\partial y^n}</span> with continuous partials, <strong>the order does not matter</strong> — differentiate <span class="mx">m</span> times in <span class="mx">x</span> and <span class="mx">n</span> times in <span class="mx">y</span> in any order (herhangi bir sıra ile). E.g. <span class="mx">f_{xyy}=f_{yxy}=f_{yyx}</span>.</p></div><div class="box tr"><span class="lab">Türkçe açıklama</span><p>Pratikte: polinom, <span class="mx">e^x</span>, <span class="mx">\sin</span>, <span class="mx">\ln</span> gibi "güzel" fonksiyonların tanımlı olduğu her yerde <span class="mx">f_{xy}=f_{yx}</span> olur, hangi sırayla türev alırsan al. Bu yüzden kolay sırayı seç! Teorem <strong>sadece</strong> ikinci türevler o noktada sürekli değilse bozulabilir — o da tipik olarak parçalı fonksiyonun <span class="mx">(0,0)</span> noktasında olur.</p></div><div class="box ex"><span class="lab">Example — 3 — Schwarz fails: <span class="mx">f=\begin{cases}\dfrac{2xy(x^2-y^2)}{x^2+y^2},&amp;(x,y)\ne(0,0)\\0,&amp;(x,y)=(0,0)\end{cases}</span></span><p><strong>Step 1 — first partials at the origin (definition):</strong> <span class="mx">f(h,0)=0</span>, <span class="mx">f(0,h)=0</span> ⇒ <span class="mx">f_x(0,0)=0</span>, <span class="mx">f_y(0,0)=0</span>.</p>
+<p><strong>Step 2 — first partials away from the origin:</strong></p>
+<div class="mathblock"><span class="mx d">f_x=2y\,\frac{x^2-y^2}{x^2+y^2}+2xy\,\frac{2x(x^2+y^2)-2x(x^2-y^2)}{(x^2+y^2)^2},\qquad f_y=2x\,\frac{x^2-y^2}{x^2+y^2}+2xy\,\frac{-2y(x^2+y^2)-2y(x^2-y^2)}{(x^2+y^2)^2}.</span></div>
+<p>On the axes the second terms vanish (they contain <span class="mx">xy</span>): <span class="mx">f_x(0,h)=2h\cdot\frac{-h^2}{h^2}=-2h</span>, <span class="mx">\ f_y(t,0)=2t\cdot\frac{t^2}{t^2}=2t</span>.</p>
+<p><strong>Step 3 — mixed partials at the origin (definition):</strong></p>
+<div class="mathblock"><span class="mx d">f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}{h}=\lim_{h\to0}\frac{-2h-0}{h}=-2,\qquad f_{yx}(0,0)=\lim_{t\to0}\frac{f_y(t,0)-f_y(0,0)}{t}=\lim_{t\to0}\frac{2t}{t}=2 .</span></div>
+<p>So <span class="mx">f_{xy}(0,0)=-2\neq2=f_{yx}(0,0)</span>. Schwarz's hypotheses fail: the mixed partials are <strong>not continuous</strong> at the origin.</p></div><div class="box recipe"><span class="lab">Recipe — Recipe for "is <span class="mx">f_{xy}(0,0)=f_{yx}(0,0)</span>?"</span><ol>
+<li><span class="mx">f_x(0,0),f_y(0,0)</span> by definition.</li>
+<li><span class="mx">f_x(0,y)</span> for <span class="mx">y\neq0</span> and <span class="mx">f_y(x,0)</span> for <span class="mx">x\ne0</span> (formula, or definition).</li>
+<li><span class="mx">f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}{h}</span>, <span class="mx">\ f_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}{h}</span>.</li>
+</ol>
+<p>Shortcut for step 2: <span class="mx">f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}</span> — often easier than the full quotient rule.</p></div><h3 class="ch" id="u5-pde">Verifying a PDE with arbitrary functions</h3><div class="box ex"><span class="lab">Example — 4 — <span class="mx">z=x\,h\!\left(\frac yx\right)+g\!\left(\frac yx\right)</span>: show <span class="mx">x^2z_{xx}+2xyz_{xy}+y^2z_{yy}=0</span></span><p>Let <span class="mx">u=\frac yx</span>: <span class="mx">u_x=-\frac{y}{x^2}</span>, <span class="mx">u_y=\frac1x</span>.</p>
+<p><span class="mx">z_x=h(u)+xh'(u)\left(-\frac y{x^2}\right)+g'(u)\left(-\frac y{x^2}\right)=h-\frac yxh'-\frac{y}{x^2}g'</span></p>
+<p><span class="mx">z_{xx}=\frac{y^2}{x^3}h''+\frac{2y}{x^3}g'+\frac{y^2}{x^4}g''</span> (the <span class="mx">h'</span> terms cancel)</p>
+<p><span class="mx">z_y=h'+\frac1xg'</span>, <span class="mx">\quad z_{yy}=\frac1xh''+\frac1{x^2}g''</span></p>
+<p><span class="mx">z_{xy}=\frac{\partial}{\partial y}\Big(h-\frac yxh'-\frac{y}{x^2}g'\Big)=\frac1xh'-\frac1xh'-\frac{y}{x^2}h''-\frac1{x^2}g'-\frac{y}{x^3}g''=-\frac{y}{x^2}h''-\frac1{x^2}g'-\frac{y}{x^3}g''</span></p>
+<p>Now combine:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><span class="mx">h''</span></th>
+<th><span class="mx">g'</span></th>
+<th><span class="mx">g''</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="mx">x^2z_{xx}</span></td>
+<td><span class="mx">\frac{y^2}{x}</span></td>
+<td><span class="mx">\frac{2y}{x}</span></td>
+<td><span class="mx">\frac{y^2}{x^2}</span></td>
+</tr>
+<tr>
+<td><span class="mx">2xyz_{xy}</span></td>
+<td><span class="mx">-\frac{2y^2}{x}</span></td>
+<td><span class="mx">-\frac{2y}{x}</span></td>
+<td><span class="mx">-\frac{2y^2}{x^2}</span></td>
+</tr>
+<tr>
+<td><span class="mx">y^2z_{yy}</span></td>
+<td><span class="mx">\frac{y^2}{x}</span></td>
+<td><span class="mx">0</span></td>
+<td><span class="mx">\frac{y^2}{x^2}</span></td>
+</tr>
+<tr>
+<td><strong>sum</strong></td>
+<td><span class="mx">0</span></td>
+<td><span class="mx">0</span></td>
+<td><span class="mx">0</span> ✓</td>
+</tr>
+</tbody>
+</table></div><div class="box tr"><span class="lab">Türkçe açıklama — Keyfi fonksiyonlu sorularda taktik</span><p><span class="mx">h,g</span> bilinmeyen fonksiyonlar; türevlerini <span class="mx">h',h'',g',g''</span> diye bırakırsın, argümanlarını (<span class="mx">u=y/x</span>) her seferinde yazma, başta "<span class="mx">u=y/x</span>" de. Zincir kuralı: <span class="mx">\frac{\partial}{\partial x}h(u)=h'(u)\,u_x</span>. Sonunda terimleri <span class="mx">h'',g',g''</span> diye <strong>gruplayıp tablo yap</strong> — sadeleşme gözünün önünde olur, hata yapma ihtimalin düşer.</p></div></section>

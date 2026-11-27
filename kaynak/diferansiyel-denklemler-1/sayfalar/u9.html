@@ -1,0 +1,114 @@
+<section class="sheet" id="u9"><div class="tab ">Unit 9 · Konu Anlatımı</div><h2 class="title">9. Higher-Order Linear Equations<small>Temel teoremler, lineer bağımsızlık, Wronskian, sabit katsayılı homojen denklemler</small></h2>
+
+<h3 class="ch" id="u9-thm">Basic theory</h3>
+<p>We study <span class="mx">n</span>-th order linear equations, in particular second-order ones:</p>
+<div class="mathblock"><span class="mx d">a_0(x)\frac{d^ny}{dx^n}+a_1(x)\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}(x)\frac{dy}{dx}+a_n(x)y=F(x)\qquad(1)</span></div>
+<div class="box thm"><span class="lab">Theorem 1 (existence and uniqueness)</span>
+<p>If <span class="mx">a_0,\dots,a_n,F</span> are continuous on <span class="mx">a\le x\le b</span> and <span class="mx">a_0(x)\ne0</span> there, then for any <span class="mx">x_0\in[a,b]</span> and any constants <span class="mx">c_0,\dots,c_{n-1}</span> there is a <strong>unique</strong> solution <span class="mx">f</span> with</p>
+<div class="mathblock"><span class="mx d">f(x_0)=c_0,\quad f'(x_0)=c_1,\ \dots,\ f^{(n-1)}(x_0)=c_{n-1}</span></div>
+<p>on the whole interval <span class="mx">a\le x\le b</span>. Example: <span class="mx">y''+3y'+5y=e^x</span>, <span class="mx">y(0)=5</span>, <span class="mx">y'(0)=-1</span> is an IVP with <span class="mx">x_0=0</span>.</p>
+</div>
+<div class="box thm"><span class="lab">Theorem 2 (superposition)</span>
+<p>Let <span class="mx">f_1,\dots,f_n</span> be any solutions of the <strong>homogeneous</strong> equation</p>
+<div class="mathblock"><span class="mx d">a_0(x)y^{(n)}+\dots+a_{n-1}(x)y'+a_n(x)y=0.\qquad(2)</span></div>
+<p>Then every <strong>linear combination</strong> <span class="mx">c_1f_1+c_2f_2+\dots+c_nf_n</span> is also a solution of (2).</p>
+</div>
+<div class="box ex"><span class="lab">Example</span>
+<p><span class="mx">y''+y=0</span> has the solutions <span class="mx">\sin x</span> and <span class="mx">\cos x</span>, so <span class="mx">y=c_1\sin x+c_2\cos x</span> (e.g. <span class="mx">2\sin x+5\cos x</span>, <span class="mx">100\sin x-7\cos x</span>) is a solution too: <span class="mx">y''=-c_1\sin x-c_2\cos x=-y</span>.</p>
+</div>
+
+<h3 class="ch" id="u9-dep">Linear dependence and independence</h3>
+<div class="box def"><span class="lab">Definitions</span>
+<p>The functions <span class="mx">f_1,\dots,f_n</span> are <strong>linearly dependent</strong> on <span class="mx">a\le x\le b</span> if there exist constants <span class="mx">c_1,\dots,c_n</span>, <strong>not all zero</strong>, such that</p>
+<div class="mathblock"><span class="mx d">c_1f_1(x)+c_2f_2(x)+\dots+c_nf_n(x)=0\quad\text{for all }x\in[a,b].</span></div>
+<p>If the only such constants are <span class="mx">c_1=c_2=\dots=c_n=0</span>, the functions are <strong>linearly independent</strong>.</p>
+</div>
+<div class="box warn"><span class="lab">Correction from the notebook</span>
+<p>In the first definition the notebook wrote "linearly independent". If we can get zero with constants that are <strong>not all zero</strong>, the functions are linearly <strong>dependent</strong>.</p>
+</div>
+<div class="box thm"><span class="lab">Theorem 3 (fundamental set, general solution)</span>
+<p>The <span class="mx">n</span>-th order homogeneous equation (2) always has <span class="mx">n</span> linearly independent solutions <span class="mx">f_1,\dots,f_n</span> (a <strong>fundamental set</strong>). Every solution of (2) can be written as</p>
+<div class="mathblock"><span class="mx d">f=c_1f_1+c_2f_2+\dots+c_nf_n,</span></div>
+<p>and this is the <strong>general solution</strong> of (2).</p>
+</div>
+
+<h3 class="ch" id="u9-w">The Wronskian</h3>
+<div class="box def"><span class="lab">Definition</span>
+<p>Let <span class="mx">f_1,\dots,f_n</span> have <span class="mx">n-1</span> derivatives on <span class="mx">[a,b]</span>. The determinant</p>
+<div class="mathblock"><span class="mx d">W(f_1,\dots,f_n)=\begin{vmatrix}f_1&amp;f_2&amp;\cdots&amp;f_n\\ f_1'&amp;f_2'&amp;\cdots&amp;f_n'\\ \vdots&amp;\vdots&amp;&amp;\vdots\\ f_1^{(n-1)}&amp;f_2^{(n-1)}&amp;\cdots&amp;f_n^{(n-1)}\end{vmatrix}</span></div>
+<p>is the <strong>Wronskian</strong> of <span class="mx">f_1,\dots,f_n</span>.</p>
+</div>
+<div class="box thm"><span class="lab">Theorem 4</span>
+<p>If <span class="mx">W(f_1,\dots,f_n)\ne0</span> (at some point) on <span class="mx">[a,b]</span>, then <span class="mx">f_1,\dots,f_n</span> are <strong>linearly independent</strong> there. For <span class="mx">n</span> <strong>solutions</strong> of (2) more is true: their Wronskian is either identically zero (dependent) or <strong>never</strong> zero on <span class="mx">[a,b]</span> (independent).</p>
+</div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">\sin x,\cos x</span></span>
+<div class="mathblock"><span class="mx d">W=\begin{vmatrix}\sin x&amp;\cos x\\\cos x&amp;-\sin x\end{vmatrix}=-\sin^2x-\cos^2x=-1\ne0 .</span></div>
+<p>So they are independent and <span class="mx">y=c_1\sin x+c_2\cos x</span> is the general solution of <span class="mx">y''+y=0</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example (lecture homework) — <span class="mx">e^x,e^{2x},e^{3x}</span> for <span class="mx">y'''-6y''+11y'-6y=0</span></span>
+<div class="mathblock"><span class="mx d">W=\begin{vmatrix}e^x&amp;e^{2x}&amp;e^{3x}\\e^x&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\big[1(18-12)-1(9-3)+1(4-2)\big]=2e^{6x}\ne0 .</span></div>
+<p>They are linearly independent; G.S.: <span class="mx">y=c_1e^x+c_2e^{2x}+c_3e^{3x}</span>.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p><span class="mx">n</span>. mertebeden homojen lineer denklemin genel çözümü için <strong><span class="mx">n</span> tane lineer bağımsız</strong> çözüm bulmak yeter. Bağımsızlığı <strong>Wronskian</strong> ile gösteririz: ilk satır fonksiyonlar, ikinci satır türevleri, … Determinant sıfırdan farklıysa bağımsızdırlar. Dikkat: <span class="mx">W\equiv0</span> olması genel fonksiyonlar için bağımlılığı garanti etmez, ama aynı denklemin çözümleri için eder.</p>
+</div>
+
+<h3 class="ch" id="u9-cc">Homogeneous equations with constant coefficients</h3>
+<div class="mathblock"><span class="mx d">a_0y^{(n)}+a_1y^{(n-1)}+\dots+a_{n-1}y'+a_ny=0,\qquad a_0,\dots,a_n\ \text{constants}.\qquad(1)</span></div>
+<p>We look for a function whose derivatives are multiples of itself: <span class="mx">f(x)=e^{mx}</span> satisfies <span class="mx">\frac{d^k}{dx^k}e^{mx}=m^ke^{mx}</span>. Substituting <span class="mx">y=e^{mx}</span>:</p>
+<div class="mathblock"><span class="mx d">\big(a_0m^n+a_1m^{n-1}+\dots+a_{n-1}m+a_n\big)e^{mx}=0 .</span></div>
+<p>Since <span class="mx">e^{mx}\ne0</span>:</p>
+<div class="mathblock"><span class="mx d">\boxed{a_0m^n+a_1m^{n-1}+\dots+a_{n-1}m+a_n=0}\qquad(2)</span></div>
+<p>the <strong>auxiliary (characteristic) equation</strong>. There are three cases according to its roots.</p>
+<div class="box thm"><span class="lab">Case 1 — distinct real roots <span class="mx">m_1,\dots,m_n</span></span>
+<div class="mathblock"><span class="mx d">y=c_1e^{m_1x}+c_2e^{m_2x}+\dots+c_ne^{m_nx}.</span></div>
+</div>
+<div class="box thm"><span class="lab">Case 2 — repeated real roots</span>
+<p>If <span class="mx">m</span> is a root of multiplicity <span class="mx">k</span>, it contributes</p>
+<div class="mathblock"><span class="mx d">c_1e^{mx}+c_2xe^{mx}+c_3x^2e^{mx}+\dots+c_kx^{k-1}e^{mx}.</span></div>
+</div>
+<div class="box thm"><span class="lab">Case 3 — complex roots <span class="mx">a\pm bi</span> <span class="mx">(b\ne0)</span></span>
+<p>Using Euler's identity <span class="mx">e^{i\theta}=\cos\theta+i\sin\theta</span>:</p>
+<div class="mathblock"><span class="mx d">c_1e^{(a+bi)x}+c_2e^{(a-bi)x}=e^{ax}\big[i(c_1-c_2)\sin bx+(c_1+c_2)\cos bx\big]=e^{ax}\big(k_1\sin bx+k_2\cos bx\big).</span></div>
+<p>If <span class="mx">a\pm bi</span> are repeated <span class="mx">k</span> times, multiply by <span class="mx">1,x,\dots,x^{k-1}</span> as in Case 2.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — tablo halinde</span>
+<table><thead><tr><th>Kök</th><th>Genel çözüme katkısı</th></tr></thead><tbody>
+<tr><td>basit reel <span class="mx">m</span></td><td><span class="mx">c\,e^{mx}</span></td></tr>
+<tr><td><span class="mx">k</span> katlı reel <span class="mx">m</span></td><td><span class="mx">(c_1+c_2x+\dots+c_kx^{k-1})e^{mx}</span></td></tr>
+<tr><td>basit kompleks <span class="mx">a\pm bi</span></td><td><span class="mx">e^{ax}(c_1\cos bx+c_2\sin bx)</span></td></tr>
+<tr><td><span class="mx">k</span> katlı kompleks <span class="mx">a\pm bi</span></td><td><span class="mx">e^{ax}\big[(c_1+\dots+c_kx^{k-1})\cos bx+(d_1+\dots+d_kx^{k-1})\sin bx\big]</span></td></tr>
+</tbody></table>
+<p>Katlı kökte neden <span class="mx">x</span> ile çarpıyoruz? Çünkü <span class="mx">c_1e^{3x}+c_2e^{3x}</span> aslında tek bir sabit gibi davranır (lineer bağımlı); ikinci bağımsız çözüm <span class="mx">xe^{3x}</span>'tir. Toplam sabit sayısı her zaman mertebeye (<span class="mx">n</span>) eşit olmalı.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y''-3y'+2y=0</span></span>
+<p><span class="mx">m^2-3m+2=0\Rightarrow m=1,2</span>. <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}</span></span>. Independence: <span class="mx">W(e^x,e^{2x})=\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=e^{3x}\ne0</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture homework) — <span class="mx">y'''-4y''+y'+6y=0</span></span>
+<p>Try divisors of 6: <span class="mx">m=-1</span>: <span class="mx">-1-4-1+6=0</span> ✓. Divide: <span class="mx">m^3-4m^2+m+6=(m+1)(m^2-5m+6)=(m+1)(m-2)(m-3)</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1e^{-x}+c_2e^{2x}+c_3e^{3x}</span></span>
+</div>
+<div class="box note"><span class="lab">About the notebook photo</span>
+<p>In the notebook photo the sign in front of <span class="mx">\frac{d^2y}{dx^2}</span> is unclear. With <span class="mx">-4</span> the polynomial factors nicely as <span class="mx">(m+1)(m-2)(m-3)</span>, so <span class="mx">-4</span> is almost certainly right — check your own notebook.</p>
+</div>
+<div class="box ex"><span class="lab">Example 3 (lecture) — <span class="mx">y''-6y'+9y=0</span></span>
+<p><span class="mx">(m-3)^2=0</span>, <span class="mx">m=3</span> double. <span class="mx">c_1e^{3x}</span> and <span class="mx">c_2e^{3x}</span> are dependent, so we take <span class="mx">xe^{3x}</span>:</p>
+<span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2xe^{3x}</span></span>, <span class="mx">\;W(e^{3x},xe^{3x})=\begin{vmatrix}e^{3x}&amp;xe^{3x}\\3e^{3x}&amp;(1+3x)e^{3x}\end{vmatrix}=e^{6x}\ne0</span>.
+</div>
+<div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">y'''-4y''-3y'+18y=0</span></span>
+<p><span class="mx">m=-2</span>: <span class="mx">-8-16+6+18=0</span> ✓. <span class="mx">m^3-4m^2-3m+18=(m+2)(m^2-6m+9)=(m+2)(m-3)^2</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2xe^{3x}+c_3e^{-2x}</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">y''+y=0</span> and a repeated complex pair</span>
+<p><span class="mx">m^2+1=0\Rightarrow m=\pm i</span> (<span class="mx">a=0,b=1</span>): <span class="mx">y=c_1\sin x+c_2\cos x</span>.</p>
+<p><span class="mx">y^{(4)}-4y'''+14y''-20y'+25y=0</span>: <span class="mx">m^4-4m^3+14m^2-20m+25=(m^2-2m+5)^2</span>, roots <span class="mx">1\pm2i</span>, each twice:</p>
+<span class="ansbox"><span class="mx">y=e^x\big[(c_1+c_2x)\cos2x+(c_3+c_4x)\sin2x\big]</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 6 (YTÜ exam) — from the roots back to the equation</span>
+<p>The roots of the characteristic equation are <span class="mx">i,-i,2,2,3</span>. Then</p>
+<div class="mathblock"><span class="mx d">(r^2+1)(r-2)^2(r-3)=r^5-7r^4+17r^3-19r^2+16r-12=0,</span></div>
+<p>so the equation is <span class="mx">y^{(5)}-7y^{(4)}+17y'''-19y''+16y'-12y=0</span> and</p>
+<span class="ansbox"><span class="mx">y=c_1\cos x+c_2\sin x+c_3e^{2x}+c_4xe^{2x}+c_5e^{3x}</span></span>
+</div>
+</section>
