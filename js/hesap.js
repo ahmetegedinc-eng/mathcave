@@ -14,7 +14,7 @@
  *   mbdn.oturum  : Supabase oturumu (eşitlenmez)
  */
 const Hesap = (() => {
-  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim"];
+  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar"];
 
   // ---- birleştirme (ilk girişte: tarayıcıdaki hesapsız ilerleme + hesaptaki) ----
   const nesne = (x) => x && typeof x === "object" && !Array.isArray(x);
@@ -62,6 +62,24 @@ const Hesap = (() => {
             r[ders][id] = !(id in a) ? b[id] : !(id in b) ? a[id] : ((a[id].z || 0) >= (b[id].z || 0) ? a[id] : b[id]);
           }
         }
+        return r;
+      }
+      case "mbdn.hatalar": {
+        // Hata defteri: iki tarafın soruları birleşir; aynı soruda daha yeni kayıt kalır.
+        if (!nesne(yerel) || !nesne(uzak)) return yerel;
+        const r = {};
+        for (const ders of new Set([...Object.keys(uzak), ...Object.keys(yerel)])) {
+          const a = yerel[ders] || {}, b = uzak[ders] || {};
+          r[ders] = { ...b };
+          for (const k of Object.keys(a)) if (!b[k] || (a[k].z || 0) >= (b[k].z || 0)) r[ders][k] = a[k];
+        }
+        return r;
+      }
+      case "mbdn.kartlar": {
+        // Tekrar kartları: her kartta en son tekrar edilen kayıt kalır.
+        if (!nesne(yerel) || !nesne(uzak)) return yerel;
+        const r = { ...uzak };
+        for (const k of Object.keys(yerel)) if (!uzak[k] || (yerel[k].s || 0) >= (uzak[k].s || 0)) r[k] = yerel[k];
         return r;
       }
       case "mbdn.son":

@@ -95,6 +95,18 @@ aynı sayfada "Hazır vizeler" altında durur.
 Havuz `kaynak/<ders>/sorular.json` ve `sorular/` klasöründedir. Yeni soru eklemek için Claude'a
 "Analiz 3 vize havuzuna 2. vize konularından soru ekle" demen yeterli.
 
+## Çalışma araçları
+
+- **Kalem** (defterlerde sağ alttaki ✎): kalem, fosforlu, silgi, çizgi, dikdörtgen, elips. Çizimler
+  `mbdn.cizim`e kaydedilir ve hesapla eşitlenir. iPad'de Apple Pencil kullanılınca parmak sayfayı kaydırır.
+- **Gece modu** (defterlerde ☾ düğmesi): notları koyu zemine çevirir; tercih bütün defterlerde geçerli.
+- **PDF indir** (ders sayfasında): tüm ders, notlar, testler ya da örnek vizeler; çözümler ve çizimler isteğe bağlı.
+  Tarayıcının yazdırma penceresinde "PDF olarak kaydet" seçilir.
+- **Hata defteri** (Pratik → Hata defterim): testlerde yanlış seçilen şıklar kendiliğinden eklenir, açık uçlu
+  sorular "Hata defterime ekle" düğmesiyle; "Tekrar çöz" yalnızca bu soruları gösterir, doğru çözülen çıkar.
+- **Tekrar kartları** (Pratik → Tekrar kartları): `js/sozluk.js`teki terimlerden aralıklı tekrar kartları.
+  Yeni terim eklemek sözlüğe satır eklemek kadar kolay; kartlar kendiliğinden oluşur.
+
 ## Defterleri Claude ile güncellemek
 
 Yeni konu, test ya da vize eklemek veya bir sayfanın içeriğini değiştirmek için bu klasörü

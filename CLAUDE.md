@@ -42,6 +42,8 @@ Eski örnek vize sayfaları (`bolum: "vizeler"`) "Hazır vizeler" olarak oluştu
 `defterler/` ve `js/dizin.js` **üretilen** dosyalardır; elle düzenlenmez.
 İstisna: `defterler/defter-ek.js` (ilerleme, `?yazdir=1` PDF görünümü) ve `defterler/defter-kalem.js` (kalem, `mbdn.cizim`) elle yazılır.
 `defterler/<ders>/tumu.html` (notlar+testler+vizeler) yalnızca "PDF indir" içindir.
+Hata defteri soruları sayfa id'si + sayfadaki `.q, .tf` sırasıyla tutar (`defter-ek.js`); bir test sayfasında
+soruların sırasını değiştirmek o sayfanın hata kayıtlarını kaydırır, gerekmedikçe yeni soruyu sona ekle.
 Her değişiklikten sonra şu komut çalıştırılmalı ve uyarı kalmamalı:
 
 ```bash

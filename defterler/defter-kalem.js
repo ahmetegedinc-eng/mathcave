@@ -312,6 +312,9 @@
     '<button type="button" class="mbdn-kalem-ac" title="Kalem" aria-label="Kalemi aç" aria-expanded="false">' + svgIkon("kalem") + "</button>";
   doc.body.appendChild(kutu);
   var panel = kutu.querySelector(".mbdn-kalem-panel"), ac = kutu.querySelector(".mbdn-kalem-ac"), uyariKutu = kutu.querySelector(".mbdn-kalem-uyari");
+  // defter-ek.js'in gece modu düğmesi kalem düğmesinin üstünde dursun (üst üste binmesin).
+  var gece = doc.querySelector(".mbdn-gece-dugme");
+  if (gece) kutu.insertBefore(gece, ac);
 
   var uyariZaman = null;
   function uyari(m) {

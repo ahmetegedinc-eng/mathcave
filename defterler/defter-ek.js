@@ -24,6 +24,7 @@
   // ---- 0) PDF / yazdırma: ?yazdir=1[&cozum=1][&cizim=1][&ad=Başlık] -----------
   var yazdir = !!params.get("yazdir");
   if (yazdir) yazdirmaHazirla();
+  else geceKur();
 
   // ---- 1) seçili sayfalar ----------------------------------------------------
   if (sec) {
@@ -206,6 +207,140 @@
     };
     new MutationObserver(oku_).observe(kutu, { childList: true, characterData: true, subtree: true });
   });
+
+  // ---- 4) hata defteri ---------------------------------------------------------
+  // mbdn.hatalar = { ders: { "<sayfa>:<sıra>": { s: sayfa, i: sıra, q: "3", n: kaç kez yanlış, z: ms, el: 1 } } }
+  //  - çoktan seçmeli / doğru-yanlış: yanlış şık seçilince eklenir, doğru çözülünce çıkar
+  //  - açık uçlu sorular: "Hata defterime ekle" düğmesiyle elle
+  //  - ?sec=…&hata=1: yalnızca hata defterindeki sorular gösterilir (sitedeki "Tekrar çöz")
+  if (C.b !== "testler" && C.b !== "vizeler") return;
+  var HATA = "mbdn.hatalar", hataModu = params.get("hata") === "1";
+  function hatalar() { try { return (JSON.parse(localStorage.getItem(HATA)) || {})[C.k] || {}; } catch (e) { return {}; } }
+  function hataGuncelle(fn) {
+    try {
+      var d = JSON.parse(localStorage.getItem(HATA)) || {};
+      var ders = d[C.k] || (d[C.k] = {});
+      fn(ders);
+      if (!Object.keys(ders).length) delete d[C.k];
+      localStorage.setItem(HATA, JSON.stringify(d));
+    } catch (e) {}
+  }
+  var hs = doc.createElement("style");
+  hs.textContent =
+    ".mbdn-hata{font:600 12px/1 system-ui,-apple-system,sans-serif;padding:6px 10px;margin:6px 0 2px;border-radius:999px;cursor:pointer;border:1.5px solid #c9a227;background:transparent;color:#8a6d00}" +
+    ".mbdn-hata[aria-pressed=true]{background:#fff4cc;border-color:#d4a300;color:#6b5400}" +
+    ".mbdn-hata-gizli{display:none!important}" +
+    ".mbdn-hata-bas{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#fff4cc;color:#5c4800;font:500 14px/1.5 system-ui,-apple-system,sans-serif}" +
+    "@media print{.mbdn-hata{display:none}}";
+  doc.head.appendChild(hs);
+
+  sayfalar.forEach(function (s) {
+    var sorular = hepsi(".q, .tf", s).filter(function (q) { return !q.parentElement.closest(".q, .tf"); });
+    if (!sorular.length) return;
+    var anahtar = function (i) { return s.id + ":" + i; };
+    var etiket = function (q, i) {
+      var n = q.querySelector(".qn, .num");
+      return ((n && n.textContent) || String(i + 1)).replace(/[.)\s]+$/, "").trim().slice(0, 12);
+    };
+    var dugmeler = [];
+    var ciz = function () {
+      var h = hatalar();
+      dugmeler.forEach(function (x) {
+        var var_ = !!h[anahtar(x.i)];
+        x.b.setAttribute("aria-pressed", String(var_));
+        x.b.textContent = var_ ? "★ Hata defterimde · çıkar" : "＋ Hata defterime ekle";
+      });
+    };
+    sorular.forEach(function (q, i) {
+      if (q.classList.contains("tf")) return; // çok sayıda kısa ifade: yalnızca otomatik
+      var b = doc.createElement("button");
+      b.type = "button";
+      b.className = "mbdn-hata";
+      b.addEventListener("click", function () {
+        var k = anahtar(i);
+        hataGuncelle(function (d) {
+          if (d[k]) delete d[k];
+          else d[k] = { s: s.id, i: i, q: etiket(q, i), n: 1, z: Date.now(), el: 1 };
+        });
+        ciz();
+      });
+      var yer = q.querySelector(".qhead");
+      if (yer) yer.insertAdjacentElement("afterend", b); else q.appendChild(b);
+      dugmeler.push({ b: b, i: i });
+    });
+    // Çoktan seçmeli / doğru-yanlış: defterin betiği şıkkı ok/no diye işaretledikten sonra bak.
+    s.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button");
+      if (!b || b.classList.contains("mbdn-hata") || b.closest(".mbdn-bitir")) return;
+      var q = b.closest(".q, .tf"), i = sorular.indexOf(q);
+      if (i < 0) return;
+      setTimeout(function () {
+        var tf = q.classList.contains("tf");
+        var yanlis = tf ? q.classList.contains("no") : !!q.querySelector(".opt.no");
+        var dogru = tf ? q.classList.contains("ok") : !yanlis && !!q.querySelector(".opt.ok");
+        if (!yanlis && !dogru) return;
+        var k = anahtar(i);
+        hataGuncelle(function (d) {
+          if (yanlis) d[k] = { s: s.id, i: i, q: etiket(q, i), n: ((d[k] && d[k].n) || 0) + 1, z: Date.now() };
+          else delete d[k];
+        });
+        ciz();
+      }, 30);
+    });
+    ciz();
+    window.addEventListener("storage", function (e) { if (e.key === HATA) ciz(); });
+
+    if (hataModu) {
+      var h = hatalar(), kalan = 0;
+      sorular.forEach(function (q, i) { if (h[anahtar(i)]) kalan++; else q.classList.add("mbdn-hata-gizli"); });
+      var bas = doc.createElement("div");
+      bas.className = "mbdn-hata-bas";
+      bas.textContent = kalan
+        ? "Hata defterindeki " + kalan + " soru gösteriliyor. Doğru çözdüğün soru defterden çıkar."
+        : "Bu testte hata defterinde soru kalmadı.";
+      var baslik = s.querySelector("h2, h3");
+      if (baslik) baslik.insertAdjacentElement("afterend", bas); else s.insertBefore(bas, s.firstChild);
+    }
+  });
+  // ---- gece modu: sayfa içeriği (main) renk tonları korunarak koyulaştırılır -------------------
+  // Defterlerde renkler yüzlerce yerde sabit yazıldığı için değişkenleri değiştirmek yetmez;
+  // içerik ters çevrilip renk tonu geri döndürülür, resimler eski haline getirilir.
+  // Tercih: localStorage "mbdn.gece" = "1" (bütün defterler ve sekmeler için ortak).
+  function geceKur() {
+    var GECE = "mbdn.gece", kok = doc.documentElement;
+    var acikMi = function () { try { return localStorage.getItem(GECE) === "1"; } catch (e) { return false; } };
+    var st = doc.createElement("style");
+    st.textContent =
+      "html.mbdn-gece,html.mbdn-gece body{background:#17191a!important}" +
+      "html.mbdn-gece main{filter:invert(.9) hue-rotate(180deg)}" +
+      "html.mbdn-gece main img,html.mbdn-gece main video,html.mbdn-gece main picture{filter:invert(1) hue-rotate(180deg)}" +
+      ".mbdn-gece-dugme{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:9999;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#24302a;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:0}" +
+      "html.mbdn-gece .mbdn-gece-dugme{background:#ece8dc;color:#17191a}" +
+      ".mbdn-gece-dugme svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}" +
+      ".mbdn-kalem .mbdn-gece-dugme{position:static;align-self:flex-end;margin-right:4px}" +
+      "@media print{.mbdn-gece-dugme{display:none!important}html.mbdn-gece main{filter:none}html.mbdn-gece,html.mbdn-gece body{background:#fff!important}}";
+    doc.head.appendChild(st);
+    var AY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>';
+    var GUNES = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    var btn = doc.createElement("button");
+    btn.type = "button";
+    btn.className = "mbdn-gece-dugme";
+    var uygula = function () {
+      var acik = acikMi();
+      kok.classList.toggle("mbdn-gece", acik);
+      btn.innerHTML = acik ? GUNES : AY;
+      btn.title = acik ? "Gündüz modu" : "Gece modu";
+      btn.setAttribute("aria-label", btn.title);
+    };
+    btn.addEventListener("click", function () {
+      try { localStorage.setItem(GECE, acikMi() ? "0" : "1"); } catch (e) {}
+      uygula();
+    });
+    window.addEventListener("storage", function (e) { if (e.key === GECE) uygula(); });
+    uygula();
+    doc.body.appendChild(btn);
+  }
+
   function yazdirmaHazirla() {
     // Bazı defterler formülleri ekrana geldikçe işler (IntersectionObserver). Defterin kendi
     // betiklerinden önce çalıştığımız için gözlemciyi "hepsi hemen görünür" diyen bir sürümle

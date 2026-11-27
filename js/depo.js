@@ -7,6 +7,10 @@
  *   mbdn.sinav    : { KOD: "1v" | "2v" | "final" }  ders sayfasında seçili sınav (yoksa tümü)
  *   mbdn.vize     : vize oluşturucunun son ayarları
  *   mbdn.gorulen  : { KOD: { soruId: zaman } }  oluşturulan vizelerde çıkan sorular
+ *   mbdn.cizim    : kalem çizimleri (defterler/defter-kalem.js)
+ *   mbdn.hatalar  : { KOD: { "sayfa:sıra": {...} } }  hata defteri (defterler/defter-ek.js yazar)
+ *   mbdn.kartlar  : { terim: { k: kutu, t: sonraki tekrar, s: son tekrar } }  tekrar kartları
+ *   mbdn.gece     : "1" ise defterler gece modunda (yalnızca bu tarayıcı)
  */
 const Depo = (() => {
   const oku = (anahtar, varsayilan) => {

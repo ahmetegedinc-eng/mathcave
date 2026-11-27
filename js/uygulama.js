@@ -765,6 +765,20 @@
         <h1>Pratik</h1>
         <p class="alt">Her gün yeni bir test ya da seçtiğin konulardan karışık bir deneme.</p>
       </section>
+      <section class="kap kisayol-izgara">${(() => {
+        const hata = hataListesi().reduce((n, x) => n + x.adet, 0), k = kartOzeti("");
+        return `
+        <a class="kisayol" href="#/pratik/hatalar">
+          <span class="kisayol-simge" aria-hidden="true">✗</span>
+          <span><b>Hata defterim</b><small>${hata ? `${hata} soruyu tekrar çöz` : "Yanlış yaptığın sorular burada toplanır"}</small></span>
+          ${hata ? `<span class="kisayol-sayi">${hata}</span>` : ""}
+        </a>
+        <a class="kisayol" href="#/pratik/kartlar">
+          <span class="kisayol-simge" aria-hidden="true">⟳</span>
+          <span><b>Tekrar kartları</b><small>${k.bekleyen.length ? `Bugün ${k.bekleyen.length} kart seni bekliyor` : `${k.yeni.length} yeni terim kartı`}</small></span>
+          ${k.bekleyen.length ? `<span class="kisayol-sayi">${k.bekleyen.length}</span>` : ""}
+        </a>`;
+      })()}</section>
       <section class="kap pratik-izgara">
         <div class="panel" id="gunun-testi"></div>
         <form class="panel" id="deneme-formu">
@@ -1570,6 +1584,205 @@
     };
   }
 
+  // ---------------- hata defteri ----------------
+  // Kayıtları defterler yazar (defter-ek.js): mbdn.hatalar = { ders: { "<sayfa>:<sıra>": { s, i, q, n, z, el } } }
+  function hataListesi() {
+    const tum = Depo.oku("mbdn.hatalar", {}) || {};
+    return HAZIR.map((d) => {
+      const sayfalar = new Map();
+      for (const [k, x] of Object.entries(tum[d.kod] || {})) {
+        const b = d.dizin.testler.some((t) => t.id === x.s) ? "testler" : d.dizin.vizeler.some((t) => t.id === x.s) ? "vizeler" : "";
+        if (!b) continue; // sayfa gizlenmiş ya da kaldırılmış
+        if (!sayfalar.has(x.s)) sayfalar.set(x.s, { t: d.dizin[b].find((t) => t.id === x.s), b, sorular: [] });
+        sayfalar.get(x.s).sorular.push({ k, ...x });
+      }
+      const liste = [...sayfalar.values()];
+      liste.forEach((s) => s.sorular.sort((a, b) => a.i - b.i));
+      liste.sort((a, b) => Math.max(...b.sorular.map((x) => x.z)) - Math.max(...a.sorular.map((x) => x.z)));
+      return { d, sayfalar: liste, adet: liste.reduce((n, s) => n + s.sorular.length, 0) };
+    }).filter((x) => x.adet);
+  }
+  function hataDefteri() {
+    document.title = `Hata defteri — ${AYARLAR.siteAdi}`;
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <nav class="kirinti" aria-label="Konum"><a href="#/pratik">Pratik</a><span>›</span><span>Hata defteri</span></nav>
+        <h1>Hata defteri</h1>
+        <p class="alt">Testlerde yanlış yaptığın sorular buraya kendiliğinden düşer; açık uçlu soruları sorunun altındaki
+          “Hata defterime ekle” düğmesiyle eklersin. Bir soruyu doğru çözünce defterden çıkar.</p>
+      </section>
+      <section class="kap" id="hata-liste"></section>
+      <section class="kap" id="izleyici-alan" hidden>
+        <div class="izleyici-ust">
+          <div><h2 id="izleyici-baslik"></h2></div>
+          <a class="ikon-buton" id="izleyici-yeni" target="_blank" rel="noopener" title="Yeni sekmede aç" aria-label="Yeni sekmede aç">↗</a>
+        </div>
+      </section>
+      <section class="defter-alan" id="izleyici-cerceve" hidden><iframe id="izleyici" title="Hata defteri"></iframe></section>`;
+    const ciz = () => {
+      const dersler = hataListesi();
+      $("#hata-liste").innerHTML = dersler.length ? `<div class="bh-liste">${dersler.map(({ d, sayfalar, adet }) => {
+        const grup = (b) => sayfalar.filter((s) => s.b === b);
+        const dugme = (b, ad) => grup(b).length ? `<button class="buton kucuk" type="button" data-coz="${d.slug}" data-b="${b}">${ad} (${grup(b).reduce((n, s) => n + s.sorular.length, 0)})</button>` : "";
+        return `
+        <article class="panel bh-ders">
+          <div class="bh-ders-ust"><span class="kod-cip">${kacis(d.kod)}</span><h2>${kacis(d.ad)}</h2><span class="soluk kucuk-metin">${adet} soru</span></div>
+          <div class="buton-satir hata-dugmeler">${dugme("testler", "Test hatalarını tekrar çöz")}${dugme("vizeler", "Vize hatalarını tekrar çöz")}</div>
+          ${sayfalar.map((s) => `
+            <div class="hata-test">
+              <a class="hata-test-ad" href="${dersYolu(d, s.b, s.t.id)}">${kacis(s.t.ad)}</a>
+              <div class="etiketler">${s.sorular.map((x) => `<span class="etiket hata-cip">Soru ${kacis(x.q)}${x.n > 1 ? ` · ${x.n}×` : ""}${x.el ? " · elle" : ""}<button type="button" class="hata-sil" data-ders="${kacis(d.kod)}" data-k="${kacis(x.k)}" title="Defterden çıkar" aria-label="Soru ${kacis(x.q)} defterden çıkar">×</button></span>`).join("")}</div>
+            </div>`).join("")}
+        </article>`;
+      }).join("")}</div>` : `
+        <div class="bos-kutu"><div class="bos-simge" aria-hidden="true">✓</div><h2>Hata defterin boş</h2>
+          <p>Testleri çözdükçe yanlış yaptığın sorular burada toplanacak.</p><a class="buton" href="#/pratik">Pratiğe dön</a></div>`;
+    };
+    const izle = (d, b) => {
+      const g = hataListesi().find((x) => x.d === d);
+      const ids = g ? g.sayfalar.filter((s) => s.b === b).map((s) => s.t.id) : [];
+      if (!ids.length) return;
+      const etiket = "Hata defteri";
+      const src = defterYolu(d, b, `?sec=${ids.join(",")}&hata=1&etiket=${encodeURIComponent(etiket)}`);
+      $("#izleyici-alan").hidden = false;
+      $("#izleyici-cerceve").hidden = false;
+      $("#izleyici-baslik").textContent = `${etiket} · ${d.ad} · ${b === "testler" ? "testler" : "vizeler"}`;
+      $("#izleyici").src = src;
+      $("#izleyici-yeni").href = src;
+      $("#izleyici").style.height = Math.max(520, window.innerHeight - 90) + "px";
+      requestAnimationFrame(() => $("#izleyici-alan").scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    const tikla = (e) => {
+      const c = e.target.closest("[data-coz]");
+      if (c) return izle(dersBul(c.dataset.coz), c.dataset.b);
+      const s = e.target.closest(".hata-sil");
+      if (s) {
+        const tum = Depo.oku("mbdn.hatalar", {}) || {};
+        if (tum[s.dataset.ders]) { delete tum[s.dataset.ders][s.dataset.k]; if (!Object.keys(tum[s.dataset.ders]).length) delete tum[s.dataset.ders]; }
+        Depo.yaz("mbdn.hatalar", tum);
+        ciz();
+      }
+    };
+    const depoDinle = (e) => { if (!e.key || e.key === "mbdn.hatalar") ciz(); };
+    app.addEventListener("click", tikla);
+    window.addEventListener("storage", depoDinle);
+    window.addEventListener("mbdn:senkron", ciz);
+    ciz();
+    return { yokEt: () => { app.removeEventListener("click", tikla); window.removeEventListener("storage", depoDinle); window.removeEventListener("mbdn:senkron", ciz); } };
+  }
+
+  // ---------------- tekrar kartları (sözlükten, aralıklı tekrar) ----------------
+  // mbdn.kartlar = { "<Türkçe terim>": { k: kutu 1–5, t: sonraki tekrar (ms), s: son tekrar (ms) } }
+  const KART_GUN = [0, 1, 3, 7, 16, 35]; // kutu → kaç gün sonra
+  const KART_YENI = 10; // bir oturumdaki en fazla yeni kart
+  const kartDurumu = () => Depo.oku("mbdn.kartlar", {}) || {};
+  const kartGrubu = (t) => t[2] === "GENEL" ? "GENEL" : t[2];
+  function kartOzeti(grup) {
+    const durum = kartDurumu(), simdi = Date.now();
+    const terimler = SOZLUK.filter((t) => !grup || kartGrubu(t) === grup);
+    const bekleyen = terimler.filter((t) => durum[t[0]] && durum[t[0]].t <= simdi);
+    const yeni = terimler.filter((t) => !durum[t[0]]);
+    const ogrenilen = terimler.filter((t) => durum[t[0]] && durum[t[0]].k >= 4);
+    return { terimler, bekleyen, yeni, ogrenilen };
+  }
+  function kartlarSayfasi() {
+    document.title = `Tekrar kartları — ${AYARLAR.siteAdi}`;
+    let grup = "", yon = "tr", sira = [], cevap = false, sayac = { bildi: 0, toplam: 0, gorulen: new Set() };
+    try { const a = JSON.parse(localStorage.getItem("mbdn.kartayar")) || {}; grup = a.g || ""; yon = a.y || "tr"; } catch (e) {}
+    const ayarYaz = () => { try { localStorage.setItem("mbdn.kartayar", JSON.stringify({ g: grup, y: yon })); } catch (e) {} };
+    const gruplar = [["", "Tümü"], ["GENEL", "Genel"], ...HAZIR.filter((d) => SOZLUK.some((t) => t[2] === d.kod)).map((d) => [d.kod, d.ad])];
+    const grupAdi = (kod) => (gruplar.find((g) => g[0] === kod) || [, "Genel"])[1];
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <nav class="kirinti" aria-label="Konum"><a href="#/pratik">Pratik</a><span>›</span><span>Tekrar kartları</span></nav>
+        <h1>Tekrar kartları</h1>
+        <p class="alt">Sözlükteki terimlerden kartlar. Bildiğin kart giderek daha seyrek, bilemediğin daha sık karşına çıkar;
+          her gün birkaç dakika yeter.</p>
+      </section>
+      <section class="kap kart-alan">
+        <div class="kart-ust">
+          <div class="secim-satir" role="group" aria-label="Ders">${gruplar.map(([g, ad]) => `<button type="button" class="filtre" data-grup="${g}">${kacis(ad)}</button>`).join("")}</div>
+          <div class="secim-satir" role="group" aria-label="Yön">
+            <button type="button" class="filtre" data-yon="tr">Türkçe → İngilizce</button>
+            <button type="button" class="filtre" data-yon="en">İngilizce → Türkçe</button>
+          </div>
+        </div>
+        <div id="kart-govde"></div>
+      </section>`;
+
+    const oturumKur = () => {
+      const o = kartOzeti(grup), durum = kartDurumu();
+      const bekleyen = o.bekleyen.sort((a, b) => durum[a[0]].t - durum[b[0]].t);
+      sira = [...bekleyen, ...o.yeni.slice(0, KART_YENI)];
+      cevap = false;
+      sayac = { bildi: 0, toplam: 0, gorulen: new Set() };
+    };
+    const ciz = () => {
+      $$(".kart-ust [data-grup]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.grup === grup)));
+      $$(".kart-ust [data-yon]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.yon === yon)));
+      const o = kartOzeti(grup);
+      const ozet = `<div class="kart-ozet"><span><b>${o.bekleyen.length}</b> tekrar</span><span><b>${o.yeni.length}</b> yeni</span><span><b>${o.ogrenilen.length}</b>/${o.terimler.length} öğrenildi</span></div>`;
+      const t = sira[0];
+      if (!t) {
+        $("#kart-govde").innerHTML = `${ozet}
+          <div class="panel kart-bitti">
+            <h2>${sayac.toplam ? "Bugünlük bu kadar!" : "Şu an tekrar edilecek kart yok"}</h2>
+            <p class="alt">${sayac.toplam ? `${sayac.toplam} kart çalıştın, ${sayac.bildi} tanesini ilk seferde bildin. ` : ""}${o.yeni.length ? "İstersen yeni kartlarla devam edebilirsin." : "Bütün kartları gördün; sıradaki tekrarlar zamanı gelince burada olacak."}</p>
+            ${o.yeni.length ? `<button class="buton" type="button" id="kart-devam">${Math.min(KART_YENI, o.yeni.length)} yeni kart</button>` : ""}
+          </div>`;
+        return;
+      }
+      const on = yon === "tr" ? t[0] : t[1], arka = yon === "tr" ? t[1] : t[0];
+      const yeni = !kartDurumu()[t[0]];
+      $("#kart-govde").innerHTML = `${ozet}
+        <div class="panel kart" aria-live="polite">
+          <div class="kart-bas"><span class="etiket">${kacis(grupAdi(kartGrubu(t)))}</span>${yeni ? `<span class="yeni-rozet">yeni</span>` : ""}<span class="soluk kucuk-metin">${sira.length} kart kaldı</span></div>
+          <p class="kart-on">${kacis(on)}</p>
+          ${cevap ? `<div class="kart-arka"><p class="kart-cevap">${kacis(arka)}</p><p class="alt">${kacis(t[3])}</p></div>
+            <div class="kart-dugmeler">
+              <button class="buton kart-b0" type="button" data-not="0">Bilemedim <kbd>1</kbd></button>
+              <button class="buton ikincil kart-b1" type="button" data-not="1">Zorlandım <kbd>2</kbd></button>
+              <button class="buton kart-b2" type="button" data-not="2">Bildim <kbd>3</kbd></button>
+            </div>`
+          : `<button class="buton kart-goster" type="button" id="kart-goster">Cevabı göster <kbd>boşluk</kbd></button>`}
+        </div>`;
+    };
+    const notVer = (n) => {
+      const t = sira.shift();
+      if (!t) return;
+      const durum = kartDurumu(), simdi = Date.now(), eski = durum[t[0]] || { k: 0 };
+      let k = eski.k, sonra;
+      if (n === 0) { k = 1; sonra = simdi + 10 * 60000; sira.push(t); }           // bu oturumda tekrar gelir
+      else if (n === 1) { k = Math.max(1, k); sonra = simdi + Math.max(1, Math.round(KART_GUN[k] / 2)) * 864e5; }
+      else { k = Math.min(5, k + 1); sonra = simdi + KART_GUN[k] * 864e5; }
+      // Oturum özeti: her kart bir kez sayılır; "ilk seferde bildin" yalnızca ilk cevaba bakar.
+      if (!sayac.gorulen.has(t[0])) { sayac.gorulen.add(t[0]); sayac.toplam++; if (n === 2) sayac.bildi++; }
+      durum[t[0]] = { k, t: sonra, s: simdi };
+      Depo.yaz("mbdn.kartlar", durum);
+      cevap = false;
+      ciz();
+    };
+    const tikla = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.grup !== undefined) { grup = b.dataset.grup; ayarYaz(); oturumKur(); ciz(); }
+      else if (b.dataset.yon) { yon = b.dataset.yon; ayarYaz(); ciz(); }
+      else if (b.id === "kart-goster") { cevap = true; ciz(); }
+      else if (b.dataset.not) notVer(+b.dataset.not);
+      else if (b.id === "kart-devam") { oturumKur(); ciz(); }
+    };
+    const tus = (e) => {
+      if ((e.target.closest && e.target.closest("input, select, textarea")) || e.metaKey || e.ctrlKey || e.altKey || !sira.length) return;
+      if (!cevap && (e.key === " " || e.key === "Enter")) { e.preventDefault(); cevap = true; ciz(); }
+      else if (cevap && ["1", "2", "3"].includes(e.key)) { e.preventDefault(); notVer(+e.key - 1); }
+    };
+    app.addEventListener("click", tikla);
+    document.addEventListener("keydown", tus);
+    oturumKur();
+    ciz();
+    return { yokEt: () => { app.removeEventListener("click", tikla); document.removeEventListener("keydown", tus); } };
+  }
+
   // ---------------- bu haftanın notları ----------------
   // ders.json'daki "eklendi" tarihi (araç yeni sayfalara kendisi yazar) ve "hafta" numarasına göre.
   const GUN = 86400000;
@@ -1674,6 +1887,8 @@
     ["takvim", /^\/takvim\/?$/, takvim],
     ["hesap", /^\/hesap\/?$/, hesapSayfasi],
     ["bu-hafta", /^\/bu-hafta\/?$/, buHafta],
+    ["hatalar", /^\/pratik\/hatalar\/?$/, hataDefteri],
+    ["kartlar", /^\/pratik\/kartlar\/?$/, kartlarSayfasi],
   ];
   let aktif = null;
   function yonlendir() {
