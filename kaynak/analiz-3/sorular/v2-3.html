@@ -1,0 +1,15 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">15 puan</span></div><p>Let <span class="mx">f(x,y)=\begin{cases}\dfrac{xy(x^2-y^2)}{x^2+y^2},&amp;(x,y)\neq(0,0)\\[4pt]0,&amp;(x,y)=(0,0)\end{cases}</span></p>
+<p><strong>(a)</strong> Find <span class="mx">f_x(0,y)</span> and <span class="mx">f_y(x,0)</span>.</p>
+<p><strong>(b)</strong> Compute <span class="mx">f_{xy}(0,0)</span> and <span class="mx">f_{yx}(0,0)</span>.</p>
+<p><strong>(c)</strong> Explain why this does not contradict Schwarz's theorem.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v2-q3-s"><span class="sn">3.</span> <span class="pts">15 puan</span><p><strong>(a)</strong> <span class="mx">f(0,0)=0</span>, <span class="mx">f(h,0)=f(0,h)=0</span> ⇒ <span class="mx">f_x(0,0)=f_y(0,0)=0</span>. For <span class="mx">y\neq0</span>, by definition:</p>
+<div class="mathblock"><span class="mx d">f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}=\lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}=\frac{-y^3}{y^2}=-y .</span></div>
+<p>Similarly <span class="mx">f_y(x,0)=\lim_{k\to0}\frac{f(x,k)-f(x,0)}{k}=\lim_{k\to0}\frac{x(x^2-k^2)}{x^2+k^2}=x</span>. (Both formulas also hold at <span class="mx">0</span>.) <strong>(6p)</strong></p>
+<p><strong>(b)</strong></p>
+<div class="mathblock"><span class="mx d">f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}{h}=\lim\frac{-h}{h}=-1,\qquad f_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}{h}=\lim\frac hh=1 .</span></div>
+<p><strong>(6p)</strong>
+<strong>(c)</strong> Schwarz requires <span class="mx">f_{xy}</span> and <span class="mx">f_{yx}</span> to be <strong>continuous</strong> at <span class="mx">(0,0)</span>. Here they are not (e.g. away from the origin <span class="mx">f_{xy}=\frac{x^6+9x^4y^2-9x^2y^4-y^6}{(x^2+y^2)^3}</span> equals <span class="mx">1</span> on the <span class="mx">x</span>-axis and <span class="mx">-1</span> on the <span class="mx">y</span>-axis), so the hypotheses fail and the conclusion need not hold. <strong>(3p)</strong></p></div>
+</div>

@@ -16,6 +16,25 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
 - `menu.html` — kenar menüsü (`<nav id="side">`). Yeni sayfa eklenince buraya bağlantı eklenmeli.
 - `ust.html` / `alt.html` — defterin başı (stiller) ve sonu (betikler). Genelde dokunulmaz.
+- `sorular.json` + `sorular/<qid>.html` — **vize oluşturucunun soru havuzu** (aşağıya bak).
+
+### Vize soru havuzu
+
+Sitede vizeler notlardan ayrıdır: kullanıcı `#/vize` sayfasında ders, konu, zorluk, teorik/uygulama
+ağırlığı ve soru sayısı seçer; site havuzdan soru seçip `defterler/<klasör>/vize.html?soru=…` ile gösterir.
+Eski örnek vize sayfaları (`bolum: "vizeler"`) "Hazır vizeler" olarak oluşturucudan açılır.
+
+- `sorular.json`: `{ "konular": [{ "id", "ad" }], "sorular": [{ "id", "kaynak", "puan", "zorluk", "tur", "konular" }] }`
+  - `zorluk`: `Kolay` | `Orta` | `Zor`; `tur`: `teorik` (tanım/ispat/kavram) | `uygulama` (hesap)
+  - `konular`: sorunun ölçtüğü konu id'leri (ders.json'daki konu sayfaları; ör. Analiz 3 `u4`)
+  - `kaynak`: sorunun geldiği sayfa (ör. `v3`) ya da yeni yazılanlar için `yeni`; `gizli: true` havuzdan çıkarır
+- `sorular/<qid>.html` tam olarak iki bloktan oluşur:
+  ```html
+  <div class="mbdn-soru-metin"> …soru (dersin vize sayfalarındaki biçimle)… </div>
+  <div class="mbdn-cozum"> …çözüm ve puanlama… </div>
+  ```
+  Biçim için aynı dersten birkaç `sorular/*.html` dosyasını oku ve taklit et (Analiz 3/Dif: `.q.vq`,
+  Analitik Geometri: `.vq`, Cebir: `p.part` + önceden işlenmiş KaTeX).
 
 `defterler/` ve `js/dizin.js` **üretilen** dosyalardır; elle düzenlenmez.
 Her değişiklikten sonra şu komut çalıştırılmalı ve uyarı kalmamalı:
@@ -35,6 +54,11 @@ python3 araclar/defter-hazirla.py
 3. `ders.json`'a doğru yere ekle; yeni konular için `"sinav": "2v"` (ya da kullanıcının dediği sınav).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
 5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve ders sayfasında sınav seçimini dene.
+
+**"X dersinin vize havuzuna 2. vize soruları ekle"** → her soru için `sorular/<qid>.html` yaz
+(id: `v2-…` ya da `y-<konu>-<n>`), `sorular.json`'a etiketleriyle ekle; yeni konu gerekiyorsa `konular`'a da ekle.
+Her konu için Kolay/Orta/Zor ve teorik/uygulama karışık olsun ki oluşturucu her seçimi karşılayabilsin.
+Aracı çalıştır, `#/vize` sayfasında o konuları seçip birkaç vize oluşturarak dene.
 
 **"Şu sayfayı kaldır"** → `ders.json`'da `"gizli": true` yap (dosyayı silme). Kullanıcı açıkça kalıcı
 silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.html'den bağlantıyı çıkar.

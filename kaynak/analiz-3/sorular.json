@@ -1,0 +1,449 @@
+{
+ "konular": [
+  {
+   "id": "u1",
+   "ad": "1. Functions of Several Variables"
+  },
+  {
+   "id": "u2",
+   "ad": "2. Limits"
+  },
+  {
+   "id": "u3",
+   "ad": "3. Continuity"
+  },
+  {
+   "id": "u4",
+   "ad": "4. Partial Derivatives"
+  },
+  {
+   "id": "u5",
+   "ad": "5. Higher-Order Partial Derivatives"
+  },
+  {
+   "id": "u6",
+   "ad": "6. Composite Functions and the Chain Rule"
+  },
+  {
+   "id": "u7",
+   "ad": "7. Total Differential"
+  },
+  {
+   "id": "u8",
+   "ad": "8. Linear Approximation"
+  },
+  {
+   "id": "u9",
+   "ad": "9. Implicit Differentiation"
+  }
+ ],
+ "sorular": [
+  {
+   "id": "v1-1",
+   "kaynak": "v1",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u1",
+    "u2"
+   ]
+  },
+  {
+   "id": "v1-2",
+   "kaynak": "v1",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u2"
+   ]
+  },
+  {
+   "id": "v1-3",
+   "kaynak": "v1",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "v1-4",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u6",
+    "u5"
+   ]
+  },
+  {
+   "id": "v1-5",
+   "kaynak": "v1",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u7",
+    "u8"
+   ]
+  },
+  {
+   "id": "v1-6",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "v2-1",
+   "kaynak": "v2",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u1",
+    "u2"
+   ]
+  },
+  {
+   "id": "v2-2",
+   "kaynak": "v2",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u2",
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "v2-3",
+   "kaynak": "v2",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u5"
+   ]
+  },
+  {
+   "id": "v2-4",
+   "kaynak": "v2",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u6",
+    "u5"
+   ]
+  },
+  {
+   "id": "v2-5",
+   "kaynak": "v2",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u7",
+    "u8"
+   ]
+  },
+  {
+   "id": "v2-6",
+   "kaynak": "v2",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "v3-1",
+   "kaynak": "v3",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u1",
+    "u2"
+   ]
+  },
+  {
+   "id": "v3-2",
+   "kaynak": "v3",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u3"
+   ]
+  },
+  {
+   "id": "v3-3",
+   "kaynak": "v3",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u4",
+    "u3"
+   ]
+  },
+  {
+   "id": "v3-4",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u6",
+    "u5"
+   ]
+  },
+  {
+   "id": "v3-5",
+   "kaynak": "v3",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u8",
+    "u7"
+   ]
+  },
+  {
+   "id": "v3-6",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "v4-1",
+   "kaynak": "v4",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u1",
+    "u2"
+   ]
+  },
+  {
+   "id": "v4-2",
+   "kaynak": "v4",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u2"
+   ]
+  },
+  {
+   "id": "v4-3",
+   "kaynak": "v4",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "v4-4",
+   "kaynak": "v4",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u6"
+   ]
+  },
+  {
+   "id": "v4-5",
+   "kaynak": "v4",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u7",
+    "u8"
+   ]
+  },
+  {
+   "id": "v4-6",
+   "kaynak": "v4",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "v5-1",
+   "kaynak": "v5",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u1",
+    "u2"
+   ]
+  },
+  {
+   "id": "v5-2",
+   "kaynak": "v5",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u2",
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "v5-3",
+   "kaynak": "v5",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u5"
+   ]
+  },
+  {
+   "id": "v5-4",
+   "kaynak": "v5",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u6"
+   ]
+  },
+  {
+   "id": "v5-5",
+   "kaynak": "v5",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u8",
+    "u7"
+   ]
+  },
+  {
+   "id": "v5-6",
+   "kaynak": "v5",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "oz1-1",
+   "kaynak": "oz1",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "oz1-2",
+   "kaynak": "oz1",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u6",
+    "u7"
+   ]
+  },
+  {
+   "id": "oz1-3",
+   "kaynak": "oz1",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u3",
+    "u4",
+    "u5"
+   ]
+  },
+  {
+   "id": "oz1-4",
+   "kaynak": "oz1",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "oz2-1",
+   "kaynak": "oz2",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u3"
+   ]
+  },
+  {
+   "id": "oz2-2",
+   "kaynak": "oz2",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "oz2-3",
+   "kaynak": "oz2",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u6",
+    "u7",
+    "u5"
+   ]
+  },
+  {
+   "id": "oz2-4",
+   "kaynak": "oz2",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  }
+ ]
+}

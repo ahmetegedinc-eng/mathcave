@@ -1,0 +1,10 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="tag">separable · IVP</span></div><p>Solve <span class="mx">\ y'+9xe^{y+3x}=0</span> under the condition <span class="mx">y(0)=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="p2016y-s1"><span class="sn">Çözüm 1</span><p><span class="mx">e^{y+3x}=e^ye^{3x}</span> ⇒ <strong>separable</strong>: <span class="mx">\dfrac{dy}{e^y}+9xe^{3x}dx=0</span>, i.e. <span class="mx">e^{-y}dy+9xe^{3x}dx=0</span>.</p>
+<p>By parts (<span class="mx">u=x</span>, <span class="mx">dv=e^{3x}dx</span>): <span class="mx">\int9xe^{3x}dx=9\left[\dfrac{x}{3}e^{3x}-\dfrac19e^{3x}\right]=3xe^{3x}-e^{3x}</span>.</p>
+<div class="mathblock"><span class="mx d">-e^{-y}+3xe^{3x}-e^{3x}=C .</span></div>
+<p><span class="mx">y(0)=0</span>: <span class="mx">-1+0-1=C=-2</span>. So <span class="mx">e^{-y}=3xe^{3x}-e^{3x}+2</span>:</p>
+<span class="ansbox"><span class="mx">y=-\ln\big(e^{3x}(3x-1)+2\big)</span></span></div>
+</div>

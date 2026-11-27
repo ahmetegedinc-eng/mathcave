@@ -1,0 +1,24 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
+<div class="mathblock"><span class="mx d">f(x,y)=\begin{cases}(x+y)^2\sin\dfrac{1}{x+y},&amp;x+y\neq0\\[4pt]0,&amp;x+y=0.\end{cases}</span></div>
+<p>Let <span class="mx">(a,-a)</span> be an arbitrary point of the line <span class="mx">x+y=0</span>.</p>
+<p><strong>(a)</strong> Prove with ε–δ that <span class="mx">f</span> is continuous at <span class="mx">(a,-a)</span>.</p>
+<p><strong>(b)</strong> Find <span class="mx">f_x(a,-a)</span> and <span class="mx">f_y(a,-a)</span> by the definition.</p>
+<p><strong>(c)</strong> Compute <span class="mx">f_x</span> for <span class="mx">x+y\neq0</span> and show that <span class="mx">f_x</span> is discontinuous at <strong>every</strong> point of the line <span class="mx">x+y=0</span>.</p>
+<p><strong>(d)</strong> Does <span class="mx">f_{xy}(a,-a)</span> exist? Justify using the definition.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz2-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Put <span class="mx">x=a+p</span>, <span class="mx">y=-a+q</span>, <span class="mx">\rho=\sqrt{p^2+q^2}</span>. Then <span class="mx">x+y=p+q</span> and, using <span class="mx">|\sin|\le1</span> and <span class="mx">(p+q)^2\le2(p^2+q^2)</span>:</p>
+<div class="mathblock"><span class="mx d">|f(x,y)-f(a,-a)|\le(p+q)^2\le2\rho^2 .</span></div>
+<p>(On the line itself <span class="mx">f=0</span>, so the bound holds there too.) Given <span class="mx">\varepsilon&gt;0</span>, choose <span class="mx">\delta=\sqrt{\varepsilon/2}</span>: <span class="mx">0&lt;\rho&lt;\delta\Rightarrow|f-0|&lt;2\delta^2=\varepsilon</span>. Continuous. <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">f(a+h,-a)=h^2\sin\frac1h</span> for <span class="mx">h\neq0</span>, and <span class="mx">f(a,-a)=0</span>:</p>
+<div class="mathblock"><span class="mx d">f_x(a,-a)=\lim_{h\to0}\frac{h^2\sin(1/h)}{h}=\lim_{h\to0}h\sin\frac1h=0\quad(|h\sin\tfrac1h|\le|h|).</span></div>
+<p>By symmetry (<span class="mx">f(a,-a+h)=h^2\sin\frac1h</span>), <span class="mx">f_y(a,-a)=0</span>. <strong>(5p)</strong></p>
+<p><strong>(c)</strong> For <span class="mx">w=x+y\neq0</span> (with <span class="mx">w_x=1</span>):</p>
+<div class="mathblock"><span class="mx d">f_x=2w\sin\frac1w+w^2\cos\frac1w\cdot\Big(-\frac{1}{w^2}\Big)=2(x+y)\sin\frac{1}{x+y}-\cos\frac{1}{x+y}.</span></div>
+<p>Approach <span class="mx">(a,-a)</span> along <span class="mx">x=a+w</span>, <span class="mx">y=-a</span>, <span class="mx">w\to0</span>: the first term <span class="mx">\to0</span>, but <span class="mx">\cos\frac1w</span> takes the value <span class="mx">1</span> at <span class="mx">w=\frac{1}{2n\pi}</span> and <span class="mx">-1</span> at <span class="mx">w=\frac{1}{(2n+1)\pi}</span>. So <span class="mx">\lim f_x</span> does not exist, and <span class="mx">f_x</span> is discontinuous at <span class="mx">(a,-a)</span>. Since <span class="mx">a</span> was arbitrary, this happens at every point of the line. <strong>(8p)</strong></p>
+<p><strong>(d)</strong> <span class="mx">f_{xy}(a,-a)=\lim_{h\to0}\frac{f_x(a,-a+h)-f_x(a,-a)}{h}</span>. At <span class="mx">(a,-a+h)</span> we have <span class="mx">x+y=h\neq0</span>, so by (c):</p>
+<div class="mathblock"><span class="mx d">\frac{f_x(a,-a+h)-0}{h}=\frac{2h\sin(1/h)-\cos(1/h)}{h}=2\sin\frac1h-\frac{\cos(1/h)}{h}.</span></div>
+<p>Along <span class="mx">h_n=\frac{1}{2n\pi}\to0</span> this equals <span class="mx">0-2n\pi\to-\infty</span>. So the limit does not exist: <span class="mx">f_{xy}(a,-a)</span> <strong>does not exist</strong>. <strong>(7p)</strong></p></div>
+</div>

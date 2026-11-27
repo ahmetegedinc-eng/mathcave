@@ -1,0 +1,19 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">20 puan</span></div><p>Let <span class="mx">z=f(x,y)</span> with <span class="mx">x=s^2-t^2</span>, <span class="mx">y=2st</span> (<span class="mx">f</span> has continuous second partials).</p>
+<p><strong>(a)</strong> Express <span class="mx">z_s</span> and <span class="mx">z_t</span> in terms of <span class="mx">f_x,f_y</span>.</p>
+<p><strong>(b)</strong> Show that <span class="mx">z_s^2+z_t^2=4(s^2+t^2)\left(f_x^2+f_y^2\right)</span>.</p>
+<p><strong>(c)</strong> Find <span class="mx">z_{ss}</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v1-q4-s"><span class="sn">4.</span> <span class="pts">20 puan</span><p>Tree: <span class="mx">z\to x\to(s,t)</span>, <span class="mx">z\to y\to(s,t)</span>. <span class="mx">x_s=2s</span>, <span class="mx">x_t=-2t</span>, <span class="mx">y_s=2t</span>, <span class="mx">y_t=2s</span>.</p>
+<p><strong>(a)</strong> <strong>(5p)</strong></p>
+<div class="mathblock"><span class="mx d">z_s=2s\,f_x+2t\,f_y,\qquad z_t=-2t\,f_x+2s\,f_y .</span></div>
+<p><strong>(b)</strong> <strong>(6p)</strong></p>
+<div class="mathblock"><span class="mx d">z_s^2=4s^2f_x^2+8st\,f_xf_y+4t^2f_y^2,\qquad z_t^2=4t^2f_x^2-8st\,f_xf_y+4s^2f_y^2,</span></div>
+<p>the mixed terms cancel: <span class="mx">z_s^2+z_t^2=4(s^2+t^2)f_x^2+4(s^2+t^2)f_y^2=4(s^2+t^2)(f_x^2+f_y^2)</span> ✓</p>
+<p><strong>(c)</strong> Differentiate <span class="mx">z_s=2sf_x+2tf_y</span> with respect to <span class="mx">s</span>; <span class="mx">f_x,f_y</span> depend on <span class="mx">s</span> through <span class="mx">x,y</span>:</p>
+<div class="mathblock"><span class="mx d">(f_x)_s=f_{xx}\cdot2s+f_{xy}\cdot2t,\qquad(f_y)_s=f_{yx}\cdot2s+f_{yy}\cdot2t .</span></div>
+<p><strong>(4p)</strong></p>
+<div class="mathblock"><span class="mx d">z_{ss}=2f_x+2s(2sf_{xx}+2tf_{xy})+2t(2sf_{xy}+2tf_{yy})=4s^2f_{xx}+8st\,f_{xy}+4t^2f_{yy}+2f_x .</span></div>
+<p><strong>(5p)</strong> (Using <span class="mx">f_{xy}=f_{yx}</span> by Schwarz.)</p></div>
+</div>

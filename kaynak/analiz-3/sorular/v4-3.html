@@ -1,0 +1,13 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">15 puan</span></div><p>Let <span class="mx">f(x,y)=\begin{cases}(x^2+y^2)\sin\dfrac{1}{\sqrt{x^2+y^2}},&amp;(x,y)\neq(0,0)\\[4pt]0,&amp;(x,y)=(0,0)\end{cases}</span></p>
+<p><strong>(a)</strong> Using the <strong>ε–δ definition</strong>, show that <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>.</p>
+<p><strong>(b)</strong> Find <span class="mx">f_x(0,0)</span> and <span class="mx">f_y(0,0)</span>.</p>
+<p><strong>(c)</strong> Find <span class="mx">f_x(x,y)</span> for <span class="mx">(x,y)\ne(0,0)</span> and show that <span class="mx">f_x</span> is <strong>not</strong> continuous at <span class="mx">(0,0)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v4-q3-s"><span class="sn">3.</span> <span class="pts">15 puan</span><p><strong>(a)</strong> Let <span class="mx">\varepsilon&gt;0</span>. We need <span class="mx">\delta&gt;0</span> such that <span class="mx">0&lt;\sqrt{x^2+y^2}&lt;\delta\Rightarrow|f(x,y)-0|&lt;\varepsilon</span>. Since <span class="mx">\left|\sin\frac1{\sqrt{x^2+y^2}}\right|\le1</span>,</p><div class="mathblock"><span class="mx d">|f(x,y)-0|=(x^2+y^2)\left|\sin\frac{1}{\sqrt{x^2+y^2}}\right|\le x^2+y^2&lt;\delta^2 .</span></div><p>Choose <span class="mx">\delta=\sqrt\varepsilon</span>; then <span class="mx">|f|&lt;\varepsilon</span>. So <span class="mx">\lim_{(x,y)\to(0,0)}f=0=f(0,0)</span> ⇒ continuous. <strong>(4p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">f_x(0,0)=\lim_{h\to0}\frac{h^2\sin(1/|h|)}{h}=\lim h\sin\frac1{|h|}=0</span> (sandwich: <span class="mx">|h\sin|\le|h|</span>). Similarly <span class="mx">f_y(0,0)=0</span>. <strong>(5p)</strong></p>
+<p><strong>(c)</strong> With <span class="mx">r=\sqrt{x^2+y^2}</span>, <span class="mx">r_x=\frac xr</span>:</p>
+<div class="mathblock"><span class="mx d">f_x=2x\sin\frac1r+r^2\cos\frac1r\cdot\Big(-\frac{1}{r^2}\Big)\frac xr=2x\sin\frac1r-\frac xr\cos\frac1r .</span></div>
+<p>Along the positive <span class="mx">x</span>-axis (<span class="mx">y=0</span>, <span class="mx">x&gt;0</span>): <span class="mx">f_x=2x\sin\frac1x-\cos\frac1x</span>. The first term <span class="mx">\to0</span> but <span class="mx">\cos\frac1x</span> oscillates between <span class="mx">-1</span> and <span class="mx">1</span> ⇒ <span class="mx">\lim f_x</span> does not exist ⇒ <span class="mx">f_x</span> is not continuous at the origin. <strong>(6p)</strong></p></div>
+</div>

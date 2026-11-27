@@ -1,0 +1,22 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>For <span class="mx">k&gt;0</span> let</p>
+<div class="mathblock"><span class="mx d">f_k(x,y)=\begin{cases}\dfrac{|x|^k\,y}{x^4+y^2},&amp;(x,y)\neq(0,0)\\[4pt]0,&amp;(x,y)=(0,0).\end{cases}</span></div>
+<p><strong>(a)</strong> Find <strong>all</strong> <span class="mx">k&gt;0</span> for which <span class="mx">f_k</span> is continuous at <span class="mx">(0,0)</span>. Prove continuity with ε–δ (give δ explicitly) and prove discontinuity for the remaining values.</p>
+<p><strong>(b)</strong> For <span class="mx">k=2</span>, show that the limit of <span class="mx">f_2</span> along <strong>every straight line</strong> through the origin equals <span class="mx">0</span>, and explain why this does not contradict (a).</p>
+<p><strong>(c)</strong> For every <span class="mx">k&gt;0</span>, find <span class="mx">\dfrac{\partial f_k}{\partial x}(0,0)</span> and <span class="mx">\dfrac{\partial f_k}{\partial y}(0,0)</span> by the definition.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz2-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>Key idea.</strong> The denominator <span class="mx">x^4+y^2</span> balances <span class="mx">x^2</span> against <span class="mx">y</span>, so the dangerous paths are the parabolas <span class="mx">y=mx^2</span>:</p>
+<div class="mathblock"><span class="mx d">f_k(x,mx^2)=\frac{|x|^k\,m x^2}{x^4+m^2x^4}=\frac{m}{1+m^2}\,|x|^{k-2}\qquad(x\neq0).</span></div>
+<p><strong>(a) Case <span class="mx">k&lt;2</span>:</strong> with <span class="mx">m=1</span>, <span class="mx">f_k=\frac12|x|^{k-2}\to+\infty</span> ⇒ not continuous.
+<strong>Case <span class="mx">k=2</span>:</strong> <span class="mx">f_2(x,mx^2)=\frac{m}{1+m^2}</span>: <span class="mx">m=0</span> gives <span class="mx">0</span>, <span class="mx">m=1</span> gives <span class="mx">\frac12</span> ⇒ no limit ⇒ not continuous. <strong>(6p)</strong></p>
+<p><strong>Case <span class="mx">k&gt;2</span>:</strong> By <span class="mx">(x^2-|y|)^2\ge0</span> we have <span class="mx">x^4+y^2\ge2x^2|y|</span>. So for <span class="mx">x\neq0,y\neq0</span>:</p>
+<div class="mathblock"><span class="mx d">|f_k(x,y)|=\frac{|x|^k|y|}{x^4+y^2}\le\frac{|x|^k|y|}{2x^2|y|}=\frac12|x|^{k-2}\le\frac12r^{k-2},</span></div>
+<p>and if <span class="mx">x=0</span> or <span class="mx">y=0</span> then <span class="mx">f_k=0</span>, so the bound holds everywhere. Given <span class="mx">\varepsilon&gt;0</span>, choose</p>
+<div class="mathblock"><span class="mx d">\delta=(2\varepsilon)^{1/(k-2)}:\qquad0&lt;r&lt;\delta\Rightarrow|f_k|&lt;\tfrac12\delta^{k-2}=\varepsilon .</span></div>
+<p>So <span class="mx">f_k</span> is continuous at the origin <strong>if and only if <span class="mx">k&gt;2</span></strong>. <strong>(9p)</strong></p>
+<p><strong>(b)</strong> Lines <span class="mx">y=mx</span>: <span class="mx">f_2(x,mx)=\frac{x^2\cdot mx}{x^4+m^2x^2}=\frac{mx}{x^2+m^2}\to\frac{0}{m^2}=0</span> for <span class="mx">m\neq0</span>; for <span class="mx">m=0</span> and on the line <span class="mx">x=0</span>, <span class="mx">f_2\equiv0</span>. So all straight-line limits are <span class="mx">0</span>. But the curved paths <span class="mx">y=mx^2</span> give different values, and a limit must be the same along <strong>every</strong> path, not only lines. No contradiction. <strong>(5p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">f_k(h,0)=\frac{|h|^k\cdot0}{h^4}=0</span>, <span class="mx">f_k(0,h)=\frac{0\cdot h}{h^2}=0</span>. Hence <span class="mx">\partial_xf_k(0,0)=\partial_yf_k(0,0)=0</span> for every <span class="mx">k&gt;0</span>, even when <span class="mx">f_k</span> is discontinuous. <strong>(5p)</strong></p></div>
+</div>

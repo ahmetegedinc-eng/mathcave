@@ -57,6 +57,8 @@ Her ders `kaynak/<ders>/` altında parça parça durur:
 kaynak/analiz-3/
   ders.json       sayfa listesi: id, bölüm, sınav, gizli
   sayfalar/       her sayfa ayrı dosya (u1.html, t1a.html, …)
+  sorular.json    vize oluşturucunun soru havuzu: konu, zorluk, teorik/uygulama etiketleri
+  sorular/        havuzdaki her soru çözümüyle ayrı dosya (v1-2.html, …)
   menu.html       defterin kenar menüsü
   ust.html        defterin başı (stiller) — <!--MENU--> yerine menu.html girer
   alt.html        defterin sonu (betikler)
@@ -70,6 +72,16 @@ python3 araclar/defter-hazirla.py
 
 Araç eksik dosya, listede olmayan sayfa ya da geçersiz değer görürse uyarı verir.
 
+## Vize oluşturucu
+
+Menüdeki **Vize** sayfasında ders, konular, zorluk (Kolay / Orta / Zor / Karışık), teorik–uygulama
+ağırlığı, soru sayısı ve süre seçilir; site soru havuzundan sana özel bir vize hazırlar (sayaç,
+çözümler, yazdırma). Aynı ayarlarla "Yeniden karıştır" farklı sorular getirir. Eski örnek vizeler
+aynı sayfada "Hazır vizeler" altında durur.
+
+Havuz `kaynak/<ders>/sorular.json` ve `sorular/` klasöründedir. Yeni soru eklemek için Claude'a
+"Analiz 3 vize havuzuna 2. vize konularından soru ekle" demen yeterli.
+
 ## Defterleri Claude ile güncellemek
 
 Yeni konu, test ya da vize eklemek veya bir sayfanın içeriğini değiştirmek için bu klasörü
@@ -77,7 +89,7 @@ Claude Code'da açıp isteğini yazman yeterli. Örnekler:
 
 - "Analiz 3'e 10–14. haftaların konularını ve testlerini ekle, 2. vize olarak işaretle."
 - "Cebir 1'deki Problem Set 2'nin 3. sorusunda hata var, düzelt."
-- "Diferansiyel Denklemler'e 2. vize için iki örnek vize ekle."
+- "Diferansiyel Denklemler vize havuzuna 2. vize konularından 15 soru ekle."
 
 Claude, `CLAUDE.md` dosyasındaki notlara göre yeni sayfaları `sayfalar/` altına yazar, `ders.json`'a ve
 `menu.html`'e ekler ve siteyi yeniden oluşturur. Notlarının kaynağını (ders notu, PDF, fotoğraf) da

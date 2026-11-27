@@ -1,0 +1,27 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">u=f(t,s)</span> with <span class="mx">t=x+y+z</span>, <span class="mx">s=x^2+y^2+z^2</span>, where <span class="mx">f</span> has continuous second partials and <span class="mx">x,y,z</span> are independent variables. Write <span class="mx">f_1=\partial f/\partial t</span>, <span class="mx">f_2=\partial f/\partial s</span>, <span class="mx">f_{11},f_{12},f_{22}</span>.</p>
+<p><strong>(a)</strong> Find <span class="mx">dt,\ ds,\ d^2t,\ d^2s</span> and show that</p>
+<div class="mathblock"><span class="mx d">d^2u=f_{11}\,dt^2+2f_{12}\,dt\,ds+f_{22}\,ds^2+f_2\,d^2s .</span></div>
+<p>Write <span class="mx">d^2u</span> explicitly in terms of <span class="mx">x,y,z,dx,dy,dz</span>.</p>
+<p><strong>(b)</strong> Reading coefficients from (a), find <span class="mx">u_{xy}</span> and <span class="mx">u_{xx}+u_{yy}+u_{zz}</span> in terms of <span class="mx">t,s</span> and the partials of <span class="mx">f</span>.</p>
+<p><strong>(c)</strong> Check your formula for <span class="mx">d^2u</span> with <span class="mx">f(t,s)=t^2-s</span> by computing <span class="mx">u</span> directly.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz2-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Since <span class="mx">x,y,z</span> are independent, <span class="mx">d^2x=d^2y=d^2z=0</span> and <span class="mx">dx,dy,dz</span> are constants:</p>
+<div class="mathblock"><span class="mx d">dt=dx+dy+dz,\quad d^2t=0;\qquad ds=2(x\,dx+y\,dy+z\,dz),\quad d^2s=2(dx^2+dy^2+dz^2).</span></div>
+<p>Now <span class="mx">du=f_1\,dt+f_2\,ds</span>. Take <span class="mx">d</span> again. Here <span class="mx">dt,ds</span> are <strong>not</strong> constants (t and s are not independent variables), so the product rule gives</p>
+<div class="mathblock"><span class="mx d">\begin{gathered}d^2u=d(f_1)\,dt+f_1\,d^2t+d(f_2)\,ds+f_2\,d^2s,\\ d(f_1)=f_{11}dt+f_{12}ds,\quad d(f_2)=f_{21}dt+f_{22}ds .\end{gathered}</span></div>
+<p>With <span class="mx">f_{12}=f_{21}</span> and <span class="mx">d^2t=0</span>: <span class="mx">d^2u=f_{11}dt^2+2f_{12}dt\,ds+f_{22}ds^2+f_2\,d^2s</span>. Explicitly: <strong>(7p)</strong></p>
+<div class="mathblock"><span class="mx d">\begin{aligned}d^2u=\;&f_{11}(dx+dy+dz)^2+4f_{12}(dx+dy+dz)(x\,dx+y\,dy+z\,dz)\\&+4f_{22}(x\,dx+y\,dy+z\,dz)^2+2f_2(dx^2+dy^2+dz^2).\end{aligned}</span></div>
+<p><strong>(3p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">d^2u=\sum u_{x_ix_j}dx_i\,dx_j</span>, so <span class="mx">u_{xx}</span> = coefficient of <span class="mx">dx^2</span> and <span class="mx">2u_{xy}</span> = coefficient of <span class="mx">dx\,dy</span>.</p>
+<p>Coefficient of <span class="mx">dx\,dy</span>: <span class="mx">2f_{11}+4f_{12}(x+y)+8xy\,f_{22}</span> ⇒</p>
+<div class="mathblock"><span class="mx d">u_{xy}=f_{11}+2(x+y)f_{12}+4xy\,f_{22}.</span></div>
+<p>Coefficient of <span class="mx">dx^2</span>: <span class="mx">u_{xx}=f_{11}+4xf_{12}+4x^2f_{22}+2f_2</span>, and similarly for <span class="mx">y,z</span>. Adding:</p>
+<div class="mathblock"><span class="mx d">u_{xx}+u_{yy}+u_{zz}=3f_{11}+4t\,f_{12}+4s\,f_{22}+6f_2 .</span></div>
+<p>(Check of <span class="mx">u_{xy}</span> by the chain rule: <span class="mx">u_x=f_1+2xf_2</span>, <span class="mx">u_{xy}=f_{11}+2yf_{12}+2x(f_{21}+2yf_{22})</span> ✓.) <strong>(9p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">f=t^2-s</span>: <span class="mx">f_{11}=2</span>, <span class="mx">f_{12}=f_{22}=0</span>, <span class="mx">f_2=-1</span>. Formula: <span class="mx">d^2u=2(dx+dy+dz)^2-2(dx^2+dy^2+dz^2)=4(dx\,dy+dy\,dz+dz\,dx)</span>.
+Directly: <span class="mx">u=(x+y+z)^2-(x^2+y^2+z^2)=2(xy+yz+zx)</span>, so <span class="mx">u_{xx}=u_{yy}=u_{zz}=0</span> and <span class="mx">u_{xy}=u_{yz}=u_{zx}=2</span>, giving <span class="mx">d^2u=2\cdot2(dx\,dy+dy\,dz+dz\,dx)</span> ✓. <strong>(6p)</strong></p></div>
+</div>

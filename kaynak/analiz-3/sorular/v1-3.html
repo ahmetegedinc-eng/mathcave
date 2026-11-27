@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">15 puan</span></div><p>Let <span class="mx">f(x,y)=\begin{cases}\dfrac{x^3+y^3}{x^2+y^2},&amp;(x,y)\neq(0,0)\\[4pt]0,&amp;(x,y)=(0,0)\end{cases}</span></p>
+<p><strong>(a)</strong> Using the <strong>ε–δ definition</strong>, decide whether <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>. Prove your answer.</p>
+<p><strong>(b)</strong> Find <span class="mx">f_x(0,0)</span> and <span class="mx">f_y(0,0)</span> using the definition.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v1-q3-s"><span class="sn">3.</span> <span class="pts">15 puan</span><p><strong>(a)</strong> Polar: <span class="mx">x=r\cos\theta</span>, <span class="mx">y=r\sin\theta</span>:</p>
+<div class="mathblock"><span class="mx d">|f-0|=\frac{r^3|\cos^3\theta+\sin^3\theta|}{r^2}=r\,|\cos^3\theta+\sin^3\theta|\le2r .</span></div>
+<p><strong>(4p)</strong> For any <span class="mx">\varepsilon&gt;0</span> choose <span class="mx">\delta=\varepsilon/2</span>: if <span class="mx">0&lt;r&lt;\delta</span> then <span class="mx">|f|&lt;2\delta=\varepsilon</span> (for <strong>every</strong> θ). So <span class="mx">\lim_{(x,y)\to(0,0)}f=0=f(0,0)</span> ⇒ <strong>continuous</strong>. <strong>(4p)</strong>
+(Cartesian version: <span class="mx">\frac{|x|^3}{x^2+y^2}\le|x|</span>, <span class="mx">\frac{|y|^3}{x^2+y^2}\le|y|</span> ⇒ <span class="mx">|f|&lt;2\delta</span>.)</p>
+<p><strong>(b)</strong></p>
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=\lim_{h\to0}\frac{h^3/h^2}{h}=1,\qquad f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-0}{h}=\lim_{h\to0}\frac{h^3/h^2}{h}=1 .</span></div>
+<p><strong>(7p)</strong></p></div>
+</div>

@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">20 puan</span></div><p><strong>(a)</strong> Let <span class="mx">z=f(x,y)</span> with <span class="mx">x=u+v</span>, <span class="mx">y=u-v</span>. Show that <span class="mx">z_{uv}=f_{xx}-f_{yy}</span>.</p>
+<p><strong>(b)</strong> Let <span class="mx">w=f(r)</span> where <span class="mx">r=\sqrt{x^2+y^2+z^2}</span> and <span class="mx">f</span> is twice differentiable. Show that <span class="mx">w_{xx}+w_{yy}+w_{zz}=f''(r)+\dfrac2rf'(r)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v3-q4-s"><span class="sn">4.</span> <span class="pts">20 puan</span><p><strong>(a)</strong> <span class="mx">x_u=x_v=1</span>, <span class="mx">y_u=1</span>, <span class="mx">y_v=-1</span>. <span class="mx">z_u=f_x+f_y</span>. <strong>(3p)</strong> Differentiate in <span class="mx">v</span> (chain rule on <span class="mx">f_x</span>, <span class="mx">f_y</span>):</p>
+<div class="mathblock"><span class="mx d">z_{uv}=(f_{xx}x_v+f_{xy}y_v)+(f_{yx}x_v+f_{yy}y_v)=f_{xx}-f_{xy}+f_{yx}-f_{yy}=f_{xx}-f_{yy}</span></div>
+<p>using <span class="mx">f_{xy}=f_{yx}</span>. <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">r_x=\frac xr</span>. <span class="mx">w_x=f'(r)\frac xr</span>. <strong>(3p)</strong></p>
+<div class="mathblock"><span class="mx d">w_{xx}=f''(r)\frac{x^2}{r^2}+f'(r)\,\frac{\partial}{\partial x}\Big(\frac xr\Big)=f''\frac{x^2}{r^2}+f'\Big(\frac1r-\frac{x^2}{r^3}\Big).</span></div>
+<p><strong>(5p)</strong> Analogous for <span class="mx">y,z</span>. Summing, with <span class="mx">x^2+y^2+z^2=r^2</span>:</p>
+<div class="mathblock"><span class="mx d">\sum w_{ii}=f''\cdot\frac{r^2}{r^2}+f'\Big(\frac3r-\frac{r^2}{r^3}\Big)=f''+\frac2rf' .\ ✓</span></div>
+<p><strong>(4p)</strong></p></div>
+</div>

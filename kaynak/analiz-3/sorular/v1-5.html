@@ -1,0 +1,16 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">5.</span><span class="pts">15 puan</span></div><p>Let <span class="mx">f(x,y)=x\,e^{xy}</span>.</p>
+<p><strong>(a)</strong> Find the total differential <span class="mx">df</span>.</p>
+<p><strong>(b)</strong> Find the linearization <span class="mx">L(x,y)</span> of <span class="mx">f</span> at <span class="mx">(1,0)</span>.</p>
+<p><strong>(c)</strong> Use (b) to approximate <span class="mx">0.97\,e^{0.0194}</span>. (Hint: <span class="mx">0.0194=0.97\cdot0.02</span>.)</p>
+<p><strong>(d)</strong> Find the second-order differential <span class="mx">d^2f</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v1-q5-s"><span class="sn">5.</span> <span class="pts">15 puan</span><p><strong>(a)</strong> <span class="mx">f_x=e^{xy}+xy\,e^{xy}=(1+xy)e^{xy}</span>, <span class="mx">f_y=x^2e^{xy}</span> <strong>(3p)</strong></p>
+<div class="mathblock"><span class="mx d">df=(1+xy)e^{xy}\,dx+x^2e^{xy}\,dy .</span></div>
+<p><strong>(b)</strong> At <span class="mx">(1,0)</span>: <span class="mx">f=1</span>, <span class="mx">f_x=1</span>, <span class="mx">f_y=1</span>. <strong>(2p)</strong></p>
+<div class="mathblock"><span class="mx d">L(x,y)=1+1\cdot(x-1)+1\cdot(y-0)=x+y .</span></div>
+<p><strong>(2p)</strong>
+<strong>(c)</strong> <span class="mx">0.97\,e^{0.97\cdot0.02}=f(0.97,\,0.02)\approx L(0.97,0.02)=0.97+0.02=0.99</span>. <strong>(3p)</strong>
+(True value <span class="mx">0.98900\ldots</span>)</p><p><strong>(d)</strong> Second partials (from <span class="mx">f_x=(1+xy)e^{xy}</span>, <span class="mx">f_y=x^2e^{xy}</span>):</p><div class="mathblock"><span class="mx d">\begin{gathered}f_{xx}=y\,e^{xy}+(1+xy)\,y\,e^{xy}=y(2+xy)e^{xy},\\ f_{xy}=x\,e^{xy}+(1+xy)\,x\,e^{xy}=x(2+xy)e^{xy},\qquad f_{yy}=x^3e^{xy}.\end{gathered}</span></div><p><strong>(3p)</strong> Check: <span class="mx">f_{yx}=\partial_x(x^2e^{xy})=2xe^{xy}+x^2y\,e^{xy}=x(2+xy)e^{xy}=f_{xy}</span> ✓</p><div class="mathblock"><span class="mx d">d^2f=f_{xx}dx^2+2f_{xy}\,dx\,dy+f_{yy}dy^2=e^{xy}\Big[y(2+xy)\,dx^2+2x(2+xy)\,dx\,dy+x^3\,dy^2\Big].</span></div><p><strong>(2p)</strong> Do not forget the factor <strong>2</strong> in front of the mixed term.</p></div>
+</div>

@@ -10,9 +10,11 @@ Her dersin kaynağı kaynak/<klasör>/ altında parça parça durur:
     menu.html        kenar menüsü (<nav id="side">)
     alt.html         defterin sonu (betikler)
     sayfalar/<id>.html   her sayfa ayrı dosyada (<section class="sheet" id="<id>">)
+    sorular.json     vize oluşturucunun soru havuzu (isteğe bağlı, aşağıya bak)
+    sorular/<id>.html    havuzdaki her soru: mbdn-soru-metin + mbdn-cozum blokları
 
-Araç bunları birleştirip her ders için defterler/<klasör>/ altına dört dosya üretir
-(notlar.html, testler.html, vizeler.html, formul.html) ve js/dizin.js dosyasını yazar.
+Araç bunları birleştirip her ders için defterler/<klasör>/ altına notlar.html, testler.html,
+vizeler.html, formul.html ve (havuz varsa) vize.html üretir, js/dizin.js dosyasını yazar.
 
 Kullanım (sitenin ana klasöründe):
 
@@ -28,6 +30,15 @@ ders.json alanları
         bolum : notlar | testler | vizeler
         sinav : genel | 1v | 2v | final     (genel: her sınav seçiminde görünür)
         gizli : true ise sayfa sitede gösterilmez (dosyası silinmez)
+
+sorular.json alanları
+---------------------
+    konular : [{ id, ad }]   seçilebilir konular (id'ler ders.json'daki konu sayfalarıdır)
+    sorular : [{ id, kaynak, puan, zorluk, tur, konular, gizli? }]
+        zorluk : Kolay | Orta | Zor
+        tur    : teorik | uygulama
+        konular: yukarıdaki konu id'leri
+    vize.html?soru=a,b,c  yalnızca seçilen soruları sırayla gösterir (defter-ek.js)
 """
 import glob
 import html
@@ -197,6 +208,68 @@ def hazirla(d, dizin):
         formul=[ozet(i) for i in gruplar["formul"]],
         konular=konular,
     )
+    havuz = soru_havuzu(d, ust, arka, sinav_of)
+    if havuz:
+        dizin[d["kod"]]["havuz"] = havuz
+
+
+ZORLUKLAR = ["Kolay", "Orta", "Zor"]
+TURLER = ["teorik", "uygulama"]
+
+
+def soru_havuzu(d, ust, arka, sinav_of):
+    """kaynak/<ders>/sorular.json + sorular/<id>.html → defterler/<ders>/vize.html ve dizin bilgisi."""
+    kaynak = os.path.join(KOK, "kaynak", d["klasor"])
+    yol = os.path.join(kaynak, "sorular.json")
+    if not os.path.isfile(yol):
+        return None
+    with open(yol, encoding="utf-8") as f:
+        h = json.load(f)
+    konu_id = {k["id"] for k in h["konular"]}
+    dosyalar = {os.path.basename(y)[:-5] for y in glob.glob(os.path.join(kaynak, "sorular", "*.html"))}
+    bloklar, kayitlar, gorulen = [], [], set()
+    for q in h["sorular"]:
+        qid = q["id"]
+        if qid in gorulen:
+            uyar(f"{d['kod']}: soru '{qid}' iki kez var")
+        gorulen.add(qid)
+        if qid not in dosyalar:
+            uyar(f"{d['kod']}: sorular/{qid}.html dosyası yok")
+            continue
+        if q.get("zorluk") not in ZORLUKLAR or q.get("tur") not in TURLER:
+            uyar(f"{d['kod']}: soru '{qid}' için zorluk/tür geçersiz")
+        eksik = [k for k in q.get("konular", []) if k not in konu_id]
+        if eksik or not q.get("konular"):
+            uyar(f"{d['kod']}: soru '{qid}' konuları geçersiz: {eksik or 'boş'}")
+        if q.get("gizli"):
+            continue
+        metin = oku(os.path.join(kaynak, "sorular", qid + ".html"))
+        m = re.search(r'<div class="mbdn-soru-metin">(.*)</div>\s*<div class="mbdn-cozum">(.*)</div>\s*$', metin, re.S)
+        if not m:
+            uyar(f"{d['kod']}: sorular/{qid}.html biçimi bozuk (mbdn-soru-metin / mbdn-cozum)")
+            continue
+        soru, cozum = m.group(1).strip(), m.group(2).strip()
+        if not cozum.startswith('<div class="inner">'):
+            cozum = '<div class="inner">' + cozum + "</div>"
+        bloklar.append(
+            f'<div class="mbdn-soru" data-id="{qid}" data-puan="{q.get("puan", 0)}">\n{soru}\n'
+            f'<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary>{cozum}</details>\n</div>')
+        kayit = dict(id=qid, k=q.get("kaynak", ""), p=q.get("puan", 0), z=q["zorluk"], t=q["tur"], u=q["konular"])
+        kayitlar.append(kayit)
+    for fazla in sorted(dosyalar - gorulen):
+        uyar(f"{d['kod']}: sorular/{fazla}.html sorular.json listesinde yok")
+
+    on = ust.replace("<!--MENU-->", '<nav id="side"></nav>')
+    ayar = dict(k=d["kod"], b="vize", R={}, S={})
+    ek = ("\n<script>window.MBDN=" + json.dumps(ayar, ensure_ascii=False, separators=(",", ":")) +
+          ";</script>\n<script src=\"../defter-ek.js\"></script>\n")
+    govde = ('<section class="sheet test vize mbdn-vize" id="vize">\n<h2 class="title">Vize</h2>\n'
+             '<div class="exam-head mbdn-vize-bas"></div>\n' + "\n".join(bloklar) + "\n</section>")
+    with open(os.path.join(KOK, "defterler", d["klasor"], "vize.html"), "w", encoding="utf-8") as f:
+        f.write(on + govde + ek + arka)
+    print(f"    soru havuzu: {len(kayitlar)} soru")
+    konular = [dict(id=k["id"], ad=k["ad"], s=sinav_of.get(k["id"], "genel")) for k in h["konular"]]
+    return dict(konular=konular, sorular=kayitlar)
 
 
 def main():

@@ -1,0 +1,10 @@
+<div class="mbdn-soru-metin">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>(a) Let $n$ be a unit vector and $N$ the skew-symmetric matrix with $Nx=n\wedge x$. Prove that $nn^t=I+N^2$.
+(b) Derive the Rodrigues formula $R(\theta,n)=I+\sin\theta N+(1-\cos\theta)N^2$. (c) Show $\tr R(\theta,n)=1+2\cos\theta$.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="inner"><p>(a) [5p] $N^2x=n\wedge(n\wedge x)=\ip nxn-\ip nnx=(nn^t-I)x$ for all $x$.
+ <br>(b) [11p] $x=x_\perp+\ip xnn$; the parallel part is fixed; with $y=n\wedge x$ ($\perp n$, $\perp x_\perp$, $\nm y=\nm{x_\perp}$), $x_{\perp,rot}=\cos\theta x_\perp+\sin\theta y$. Hence
+ $x_{rot}=\cos\theta(x-nn^tx)+\sin\theta Nx+nn^tx=[\cos\theta I+(1-\cos\theta)nn^t+\sin\theta N]x$ and by (a) this is $I+\sin\theta N+(1-\cos\theta)N^2$.
+ <br>(c) [4p] $\tr N=0$, $\tr N^2=\tr(nn^t)-3=1-3=-2$ ⇒ $\tr R=3-2(1-\cos\theta)=1+2\cos\theta$.</p></div></div>
+</div>

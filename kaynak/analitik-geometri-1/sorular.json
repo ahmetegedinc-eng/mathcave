@@ -1,0 +1,304 @@
+{
+ "konular": [
+  {
+   "id": "k1",
+   "ad": "1. Affine Space & Affine Frames"
+  },
+  {
+   "id": "k2",
+   "ad": "2. Coordinate Systems in E²"
+  },
+  {
+   "id": "k3",
+   "ad": "3. Coordinate Systems in E³"
+  },
+  {
+   "id": "k4",
+   "ad": "4. Cross Product, Mixed Product & Identities"
+  },
+  {
+   "id": "k5",
+   "ad": "5. Angles Between Vectors & Geometric Meaning (Area, Volume)"
+  },
+  {
+   "id": "k6",
+   "ad": "6. Rotation in R³ — Rodrigues Formula"
+  },
+  {
+   "id": "k7",
+   "ad": "7. Lines in the Plane (E²)"
+  },
+  {
+   "id": "k8",
+   "ad": "8. Lines in Space (E³)"
+  },
+  {
+   "id": "k9",
+   "ad": "9. Relative Positions of Lines in E³ & Plücker Coordinates"
+  },
+  {
+   "id": "k10",
+   "ad": "10. Planes in E³"
+  }
+ ],
+ "sorular": [
+  {
+   "id": "v1-1",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k1"
+   ]
+  },
+  {
+   "id": "v1-2",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k2",
+    "k3"
+   ]
+  },
+  {
+   "id": "v1-3",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k4",
+    "k5"
+   ]
+  },
+  {
+   "id": "v1-4",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k7"
+   ]
+  },
+  {
+   "id": "v1-5",
+   "kaynak": "v1",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k10",
+    "k5"
+   ]
+  },
+  {
+   "id": "v2-1",
+   "kaynak": "v2",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "k1"
+   ]
+  },
+  {
+   "id": "v2-2",
+   "kaynak": "v2",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k2"
+   ]
+  },
+  {
+   "id": "v2-3",
+   "kaynak": "v2",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "k4"
+   ]
+  },
+  {
+   "id": "v2-4",
+   "kaynak": "v2",
+   "puan": 25,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k8"
+   ]
+  },
+  {
+   "id": "v2-5",
+   "kaynak": "v2",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k8",
+    "k10"
+   ]
+  },
+  {
+   "id": "v3-1",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "k1"
+   ]
+  },
+  {
+   "id": "v3-2",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "k3"
+   ]
+  },
+  {
+   "id": "v3-3",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "k4"
+   ]
+  },
+  {
+   "id": "v3-4",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "k6"
+   ]
+  },
+  {
+   "id": "v3-5",
+   "kaynak": "v3",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "k9"
+   ]
+  },
+  {
+   "id": "v4-1",
+   "kaynak": "v4",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "k6"
+   ]
+  },
+  {
+   "id": "v4-2",
+   "kaynak": "v4",
+   "puan": 15,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "k4"
+   ]
+  },
+  {
+   "id": "v4-3",
+   "kaynak": "v4",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k9"
+   ]
+  },
+  {
+   "id": "v4-4",
+   "kaynak": "v4",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k10"
+   ]
+  },
+  {
+   "id": "v4-5",
+   "kaynak": "v4",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k8",
+    "k10"
+   ]
+  },
+  {
+   "id": "v5-1",
+   "kaynak": "v5",
+   "puan": 15,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "k4",
+    "k5"
+   ]
+  },
+  {
+   "id": "v5-2",
+   "kaynak": "v5",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k6"
+   ]
+  },
+  {
+   "id": "v5-3",
+   "kaynak": "v5",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k8",
+    "k10"
+   ]
+  },
+  {
+   "id": "v5-4",
+   "kaynak": "v5",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k7"
+   ]
+  },
+  {
+   "id": "v5-5",
+   "kaynak": "v5",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k5",
+    "k10"
+   ]
+  }
+ ]
+}

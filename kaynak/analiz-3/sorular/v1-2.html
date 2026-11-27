@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">15 puan</span></div><p>Using the <strong>ε–δ definition</strong>, prove that <span class="mx">\displaystyle\lim_{(x,y)\to(2,1)}(x^2+3y)=7</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="v1-q2-s"><span class="sn">2.</span> <span class="pts">15 puan</span><p><strong>Goal.</strong> For every <span class="mx">\varepsilon&gt;0</span> find <span class="mx">\delta&gt;0</span> such that <span class="mx">|x^2+3y-7|&lt;\varepsilon</span> whenever <span class="mx">|x-2|&lt;\delta</span>, <span class="mx">|y-1|&lt;\delta</span>. <strong>(3p)</strong></p>
+<p><strong>Rewrite.</strong> <span class="mx">x^2+3y-7=(x^2-4)+3(y-1)=(x-2)(x+2)+3(y-1)</span>, so</p>
+<div class="mathblock"><span class="mx d">|x^2+3y-7|\le|x-2|\,|x+2|+3|y-1| .</span></div>
+<p><strong>(4p)</strong>
+<strong>Bound <span class="mx">|x+2|</span>.</strong> Assume <span class="mx">\delta\le1</span>. Then <span class="mx">|x-2|&lt;1\Rightarrow1&lt;x&lt;3\Rightarrow|x+2|&lt;5</span>. <strong>(3p)</strong></p>
+<p>Hence <span class="mx">|x^2+3y-7|&lt;5\delta+3\delta=8\delta</span>. Choose <span class="mx">8\delta=\varepsilon</span> together with <span class="mx">\delta\le1</span>:</p>
+<div class="mathblock"><span class="mx d">\delta=\min\left(1,\ \frac{\varepsilon}{8}\right).</span></div>
+<p><strong>(3p)</strong> Then <span class="mx">|x^2+3y-7|&lt;8\cdot\frac\varepsilon8=\varepsilon</span>, which proves the limit. <strong>(2p)</strong></p>
+<p><em>Alternative:</em> <span class="mx">|x+2|\le|x-2|+4&lt;\delta+4</span> gives <span class="mx">|\cdot|&lt;\delta^2+7\delta</span>; solving <span class="mx">\delta^2+7\delta=\varepsilon</span>: <span class="mx">\delta=\frac{-7+\sqrt{49+4\varepsilon}}{2}&gt;0</span>. Also full credit.</p></div>
+</div>

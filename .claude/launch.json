@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "yonetim",
+      "name": "notlar",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["araclar/yonet.py", "8767"],
-      "port": 8767
+      "runtimeArgs": ["/Users/egedinc/matematik-ders-notlari/araclar/yonet.py", "8768"],
+      "port": 8768
     }
   ]
 }

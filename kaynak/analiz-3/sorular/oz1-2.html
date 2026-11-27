@@ -1,0 +1,27 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">z=xy+x\,\varphi\!\left(\dfrac yx\right)</span> for <span class="mx">x\neq0</span>, where <span class="mx">\varphi</span> is an arbitrary twice differentiable function of one variable.</p>
+<p><strong>(a)</strong> Show that <span class="mx">x\,z_x+y\,z_y=xy+z</span>.</p>
+<p><strong>(b)</strong> Show that</p>
+<div class="mathblock"><span class="mx d">d^2z=2\,dx\,dy+\frac{\varphi''(y/x)}{x^3}\,\big(y\,dx-x\,dy\big)^2 .</span></div>
+<p><strong>(c)</strong> Deduce that <span class="mx">x^2z_{xx}+2xy\,z_{xy}+y^2z_{yy}=2xy</span>, whatever <span class="mx">\varphi</span> is.</p>
+<p><strong>(d)</strong> Without knowing <span class="mx">\varphi</span>, compute <span class="mx">d^2z</span> at the point <span class="mx">(1,2)</span> for <span class="mx">dx=0.1</span>, <span class="mx">dy=0.2</span>. Explain why the answer does not depend on <span class="mx">\varphi</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz1-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
+<p>Write <span class="mx">t=\frac yx</span>, so <span class="mx">t_x=-\frac{y}{x^2}=-\frac tx</span>, <span class="mx">t_y=\frac1x</span>. Below, <span class="mx">\varphi,\varphi',\varphi''</span> are evaluated at <span class="mx">t</span>.</p>
+<p><strong>(a)</strong> First partials (product + chain rule):</p>
+<div class="mathblock"><span class="mx d">z_x=y+\varphi+x\varphi'\cdot\Big(-\frac{t}{x}\Big)=y+\varphi-t\varphi',\qquad z_y=x+x\varphi'\cdot\frac1x=x+\varphi' .</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}x z_x+y z_y&=xy+x\varphi-xt\varphi'+xy+y\varphi'\\&=2xy+x\varphi-y\varphi'+y\varphi'=xy+\big(xy+x\varphi\big)=xy+z .\end{aligned}</span></div>
+<p>(We used <span class="mx">xt=y</span>.) <strong>(5p)</strong></p>
+<p><strong>(b)</strong> Second partials. Differentiating <span class="mx">z_x=y+\varphi(t)-t\varphi'(t)</span>:</p>
+<div class="mathblock"><span class="mx d">z_{xx}=\varphi'\,t_x-\big(t_x\varphi'+t\varphi''t_x\big)=-t\varphi''\,t_x=\frac{t^2}{x}\varphi'',</span></div>
+<div class="mathblock"><span class="mx d">z_{xy}=1+\varphi'\,t_y-\big(t_y\varphi'+t\varphi''t_y\big)=1-\frac{t}{x}\varphi'',\qquad z_{yy}=\varphi''\,t_y=\frac1x\varphi'' .</span></div>
+<p><strong>(6p)</strong> Therefore</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}d^2z&=z_{xx}dx^2+2z_{xy}dx\,dy+z_{yy}dy^2\\&=2\,dx\,dy+\frac{\varphi''}{x}\Big(t^2dx^2-2t\,dx\,dy+dy^2\Big)=2\,dx\,dy+\frac{\varphi''}{x}\big(t\,dx-dy\big)^2 .\end{aligned}</span></div>
+<p>Since <span class="mx">t\,dx-dy=\frac{y\,dx-x\,dy}{x}</span>, we get <span class="mx">d^2z=2\,dx\,dy+\dfrac{\varphi''(y/x)}{x^3}(y\,dx-x\,dy)^2</span>. <strong>(5p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">x^2z_{xx}+2xy\,z_{xy}+y^2z_{yy}</span> is exactly <span class="mx">d^2z</span> with <span class="mx">dx=x</span>, <span class="mx">dy=y</span>. Then <span class="mx">y\,dx-x\,dy=yx-xy=0</span>, so by (b) it equals <span class="mx">2\cdot x\cdot y=2xy</span>. (Directly: <span class="mx">\varphi''\big(xt^2-2yt+\frac{y^2}{x}\big)=\varphi''\big(\frac{y^2}{x}-\frac{2y^2}{x}+\frac{y^2}{x}\big)=0</span>.) <strong>(5p)</strong></p>
+<p><strong>(d)</strong> At <span class="mx">(1,2)</span>: <span class="mx">y\,dx-x\,dy=2(0.1)-1(0.2)=0</span>. So the <span class="mx">\varphi''</span> term vanishes and</p>
+<div class="mathblock"><span class="mx d">d^2z=2\,dx\,dy=2(0.1)(0.2)=0.04 .</span></div>
+<p>The increment <span class="mx">(dx,dy)=(0.1,0.2)=0.1\cdot(1,2)</span> points along the ray <span class="mx">y/x=2</span>, on which <span class="mx">t</span> is constant, so <span class="mx">\varphi</span> plays no role. <strong>(4p)</strong></p></div>
+</div>

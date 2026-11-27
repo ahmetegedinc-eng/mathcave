@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p>The equations</p>
+<div class="mathblock"><span class="mx d">x=u+v,\qquad y=u^2+v^2,\qquad z=u^3+v^3</span></div>
+<p>define <span class="mx">z</span> as a function of <span class="mx">(x,y)</span> near points where <span class="mx">u\neq v</span>.</p>
+<p><strong>(a)</strong> Treating <span class="mx">u=u(x,y)</span>, <span class="mx">v=v(x,y)</span> as implicit functions, find <span class="mx">u_x,v_x,u_y,v_y</span>, and show that <span class="mx">z_x=-3uv</span>, <span class="mx">z_y=\frac32(u+v)</span>.</p>
+<p><strong>(b)</strong> Express <span class="mx">z</span> explicitly as a function of <span class="mx">x</span> and <span class="mx">y</span>, and use it to check (a).</p>
+<p><strong>(c)</strong> Find <span class="mx">d^2z</span>.</p>
+<p><strong>(d)</strong> Where does the implicit function theorem fail for the first two equations? Describe this set in the <span class="mx">xy</span>-plane, and show that every point <span class="mx">(x,y)</span> obtained from real <span class="mx">u,v</span> satisfies <span class="mx">y\ge\frac{x^2}{2}</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz2-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Differentiate the first two equations with respect to <span class="mx">x</span>:</p>
+<div class="mathblock"><span class="mx d">1=u_x+v_x,\qquad0=2u\,u_x+2v\,v_x\ \Rightarrow\ u_x=\frac{v}{v-u},\quad v_x=\frac{-u}{v-u}=\frac{u}{u-v}.</span></div>
+<p>With respect to <span class="mx">y</span>:</p>
+<div class="mathblock"><span class="mx d">0=u_y+v_y,\qquad1=2u\,u_y+2v\,v_y\ \Rightarrow\ u_y=\frac{1}{2(u-v)},\quad v_y=\frac{-1}{2(u-v)}.</span></div>
+<p><strong>(6p)</strong> Then</p>
+<div class="mathblock"><span class="mx d">z_x=3u^2u_x+3v^2v_x=\frac{3u^2v-3v^2u}{v-u}=\frac{3uv(u-v)}{v-u}=-3uv,</span></div>
+<div class="mathblock"><span class="mx d">z_y=3u^2u_y+3v^2v_y=\frac{3(u^2-v^2)}{2(u-v)}=\frac32(u+v).</span></div>
+<p><strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">uv=\frac{(u+v)^2-(u^2+v^2)}{2}=\frac{x^2-y}{2}</span> and <span class="mx">u^3+v^3=(u+v)^3-3uv(u+v)</span>, so</p>
+<div class="mathblock"><span class="mx d">z=x^3-\frac32x(x^2-y)=-\frac12x^3+\frac32xy .</span></div>
+<p>Then <span class="mx">z_x=-\frac32x^2+\frac32y=-3\cdot\frac{x^2-y}{2}=-3uv</span> ✓ and <span class="mx">z_y=\frac32x=\frac32(u+v)</span> ✓. <strong>(5p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">z_{xx}=-3x</span>, <span class="mx">z_{xy}=\frac32</span>, <span class="mx">z_{yy}=0</span> ⇒</p>
+<div class="mathblock"><span class="mx d">d^2z=-3x\,dx^2+3\,dx\,dy .</span></div>
+<p><strong>(4p)</strong></p>
+<p><strong>(d)</strong> The Jacobian of <span class="mx">(u+v,\ u^2+v^2)</span> with respect to <span class="mx">(u,v)</span> is</p>
+<div class="mathblock"><span class="mx d">\frac{\partial(x,y)}{\partial(u,v)}=\begin{vmatrix}1&amp;1\\2u&amp;2v\end{vmatrix}=2(v-u),</span></div>
+<p>which vanishes exactly when <span class="mx">u=v</span>. Then <span class="mx">x=2u</span>, <span class="mx">y=2u^2=\frac{x^2}{2}</span>: the theorem fails on the parabola <span class="mx">y=\frac{x^2}{2}</span>. For real <span class="mx">u,v</span>: <span class="mx">2y-x^2=2(u^2+v^2)-(u+v)^2=(u-v)^2\ge0</span>, so <span class="mx">y\ge\frac{x^2}{2}</span>. The parabola is the boundary of the region that can be reached. <strong>(5p)</strong></p></div>
+</div>

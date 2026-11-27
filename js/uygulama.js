@@ -7,6 +7,9 @@
  *   /sozluk?ders=&q=            terim sözlüğü
  *   /grafik[?d=…]               grafik çizici
  *   /pratik[/deneme/<ders>/<id,id>]   günün testi, karma deneme
+ *   /vize[?ders=]               vize oluşturucu
+ *   /vize/<ders>/<id,id>?baslik=&sure=   oluşturulan vize
+ *   /vize/<ders>/hazir[/<sayfa>]         hazır örnek vizeler
  *   /ilerleme                   ilerleme
  *   /takvim                     sınav takvimi ve çalışma planı
  */
@@ -32,6 +35,7 @@
     { a: "formul", ad: "Formül Kâğıdı", birim: "" },
   ];
   const BOLUM_AD = Object.fromEntries(BOLUMLER.map((b) => [b.a, b.ad]));
+  const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
   const ZORLUK_SINIF = { Kolay: "kolay", Orta: "orta", Zor: "zor" };
 
   DERSLER.forEach((d) => {
@@ -215,7 +219,7 @@
     const ozet = d.hazir ? Depo.dersOzeti(d.kod) : null;
     const dz = d.dizin;
     const bilgi = d.hazir
-      ? [`${dz.notlar.length} not`, `${dz.testler.length} test`, `${dz.vizeler.length} örnek vize`].join(" · ")
+      ? [`${dz.notlar.length} not`, `${dz.testler.length} test`, dz.havuz ? `${dz.havuz.sorular.length} vize sorusu` : ""].filter(Boolean).join(" · ")
       : [dersKonumu(d), d.akts ? `${d.akts} AKTS` : ""].filter(Boolean).join(" · ");
     return `
       <article class="kart ${d.hazir ? "" : "yakinda"}">
@@ -229,7 +233,8 @@
         ${ozet && ozet.oran > 0 ? `<div class="kart-ilerleme">${ilerlemeCubugu(ozet.oran, "İlerleme")}<span>${yuzde(ozet.oran)}</span></div>` : ""}
         <div class="etiketler">${d.konular.slice(0, d.hazir ? 8 : 4).map((k) => `<span class="etiket">${kacis(k)}</span>`).join("")}</div>
         ${d.hazir ? `<div class="kart-alt bolum-butonlari">
-          ${BOLUMLER.slice(0, 3).map((b, i) => `<a class="buton ${i ? "ikincil" : ""}" href="${dersYolu(d, b.a)}">${b.ad}</a>`).join("")}
+          ${BOLUMLER.slice(0, 2).map((b, i) => `<a class="buton ${i ? "ikincil" : ""}" href="${dersYolu(d, b.a)}">${b.ad}</a>`).join("")}
+          ${dz.havuz ? `<a class="buton ikincil" href="#/vize?ders=${d.slug}">Vize oluştur</a>` : ""}
         </div>` : ""}
       </article>`;
   }
@@ -464,6 +469,10 @@
       return {};
     }
 
+    if (bolum === "vizeler") {
+      location.replace(`#/vize/${d.slug}/hazir${id ? "/" + id : ""}`);
+      return {};
+    }
     bolum = BOLUM_AD[bolum] ? bolum : "notlar";
     // Sınav seçimi: ders birden çok sınavın sayfalarını içeriyorsa görünür.
     const sinavlar = d.dizin.sinavlar || [];
@@ -489,9 +498,10 @@
         ${sinavSecimi}
         <div class="sekme-satir">
           <div class="sekmeler" role="tablist" aria-label="Bölümler">
-            ${BOLUMLER.map((b) => `<a class="sekme" role="tab" href="${dersYolu(d, b.a)}" data-bolum="${b.a}">${sekmeIcerik(b)}</a>`).join("")}
+            ${NOT_BOLUMLERI.map((b) => `<a class="sekme" role="tab" href="${dersYolu(d, b.a)}" data-bolum="${b.a}">${sekmeIcerik(b)}</a>`).join("")}
           </div>
           <div class="sekme-araclar">
+            ${d.dizin.havuz ? `<a class="buton ikincil kucuk" href="#/vize?ders=${d.slug}">Vize oluştur</a>` : ""}
             <a class="ikon-buton" id="yeni-sekme" target="_blank" rel="noopener" title="Yeni sekmede aç" aria-label="Yeni sekmede aç">↗</a>
             <button class="ikon-buton" id="tam-ekran" title="Tam ekran" aria-label="Tam ekran">⤢</button>
           </div>
@@ -1068,6 +1078,285 @@
     indir(`${slugla(ad)}.ics`, satirlar.join("\r\n"), "text/calendar");
   }
 
+  // ---------------- vize oluşturucu ----------------
+  const VIZE_DERSLER = () => HAZIR.filter((d) => d.dizin.havuz && d.dizin.havuz.sorular.length);
+  const ZORLUK_SIRA = { Kolay: 0, Orta: 1, Zor: 2 };
+
+  /**
+   * Havuzdan soru seçer.
+   *  konular: Set, zorluk: "Kolay" | "Orta" | "Zor" | "Karisik", teorik: 0..1, adet: n
+   * Döndürür: { sorular, notlar[] }  (notlar: istenen karşılanamadıysa açıklama)
+   */
+  function vizeSec(d, { konular, zorluk, teorik, adet }) {
+    const havuz = d.dizin.havuz.sorular.filter((q) => q.u.some((u) => konular.has(u)));
+    const notlar = [];
+    if (!havuz.length) return { sorular: [], notlar: ["Seçtiğin konularda soru yok."] };
+    if (havuz.length < adet) {
+      notlar.push(`Seçtiğin konularda yalnızca ${havuz.length} soru var; vize ${havuz.length} sorudan oluştu.`);
+      adet = havuz.length;
+    }
+    // hedef zorluklar (her soru için)
+    const hedefler = [];
+    if (zorluk === "Karisik") {
+      const k = Math.round(adet * 0.3), z = Math.round(adet * 0.3);
+      for (let i = 0; i < adet; i++) hedefler.push(i < k ? 0 : i < adet - z ? 1 : 2);
+    } else for (let i = 0; i < adet; i++) hedefler.push(ZORLUK_SIRA[zorluk]);
+    // hedef türler
+    let nT = Math.round(adet * teorik);
+    const varT = havuz.filter((q) => q.t === "teorik").length, varU = havuz.length - varT;
+    if (nT > varT) { notlar.push(`Bu konularda yalnızca ${varT} teorik soru var; kalanlar uygulama sorusu.`); nT = varT; }
+    if (adet - nT > varU) { notlar.push(`Bu konularda yalnızca ${varU} uygulama sorusu var; kalanlar teorik.`); nT = adet - varU; }
+    const turler = hedefler.map((_, i) => i);
+    // teorik yuvaları hedef zorluklara dağıt: karıştırıp ilk nT'yi teorik yap
+    const karistir = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const teorikYuva = new Set(karistir(turler).slice(0, nT));
+
+    const secilen = [], konuSay = {}, kaynakSay = {};
+    let zorlukSapma = 0;
+    hedefler.forEach((h, i) => {
+      const tur = teorikYuva.has(i) ? "teorik" : "uygulama";
+      let en = null, enPuan = Infinity;
+      for (const q of havuz) {
+        if (secilen.includes(q) || q.t !== tur) continue;
+        const fark = Math.abs(ZORLUK_SIRA[q.z] - h);
+        const puan = fark * 100 + q.u.reduce((a, u) => a + (konuSay[u] || 0), 0) * 3 + (kaynakSay[q.k] || 0) * 1.5 + Math.random() * 2;
+        if (puan < enPuan) { enPuan = puan; en = q; }
+      }
+      if (!en) return;
+      if (Math.abs(ZORLUK_SIRA[en.z] - h) > 0) zorlukSapma++;
+      secilen.push(en);
+      en.u.forEach((u) => (konuSay[u] = (konuSay[u] || 0) + 1));
+      kaynakSay[en.k] = (kaynakSay[en.k] || 0) + 1;
+    });
+    if (zorlukSapma && zorluk !== "Karisik") notlar.push(`Seçtiğin konularda yeterince "${zorluk}" soru olmadığı için ${zorlukSapma} soru yakın zorluktan seçildi.`);
+    // sıralama: kolaydan zora, aynı zorlukta konu sırasına göre
+    const konuSira = Object.fromEntries(d.dizin.havuz.konular.map((k, i) => [k.id, i]));
+    secilen.sort((a, b) => ZORLUK_SIRA[a.z] - ZORLUK_SIRA[b.z] || konuSira[a.u[0]] - konuSira[b.u[0]]);
+    return { sorular: secilen, notlar };
+  }
+
+  function vizeOlusturucu([slug, idler, hazirId], q) {
+    document.title = `Vize Oluşturucu — ${AYARLAR.siteAdi}`;
+    const dersler = VIZE_DERSLER();
+    if (!dersler.length) return bulunamadi();
+    const ayar = Depo.oku("mbdn.vize", {}) || {};
+    const ilkDers = dersBul(slug || q.get("ders") || ayar.ders) || dersler[0];
+    const d0 = dersler.includes(ilkDers) ? ilkDers : dersler[0];
+
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <h1>Vize Oluşturucu</h1>
+        <p class="alt">Dersini, konularını ve zorluğu seç; çözümlü soru havuzundan sana özel bir vize hazırlansın.</p>
+      </section>
+      <section class="kap vize-izgara">
+        <form class="panel" id="vize-formu">
+          <h2>Vizeni ayarla</h2>
+          <label class="alan"><span>Ders</span>
+            <select id="vz-ders" class="secim">${dersler.map((d) => `<option value="${d.slug}" ${d === d0 ? "selected" : ""}>${kacis(d.ad)} · ${kacis(d.kod)}</option>`).join("")}</select>
+          </label>
+          <fieldset class="alan"><legend>Konular</legend>
+            <div id="vz-sinav-kisayol" class="secim-satir vz-kisayol"></div>
+            <div id="vz-konular" class="secim-listesi"></div>
+            <div class="kucuk-baglar"><button type="button" class="bag-buton" data-vz-hepsi="1">Tümünü seç</button><button type="button" class="bag-buton" data-vz-hepsi="0">Hiçbiri</button></div>
+          </fieldset>
+          <fieldset class="alan"><legend>Zorluk</legend>
+            <div class="secim-satir" role="radiogroup">
+              ${[["Kolay", "Kolay"], ["Orta", "Orta"], ["Zor", "Zor"], ["Karisik", "Karışık"]].map(([v, ad]) =>
+                `<label class="onay cip"><input type="radio" name="vz-zorluk" value="${v}" ${v === (ayar.zorluk || "Karisik") ? "checked" : ""}><span>${ad}</span></label>`).join("")}
+            </div>
+          </fieldset>
+          <fieldset class="alan"><legend>Teorik / uygulama ağırlığı</legend>
+            <div class="vz-agirlik">
+              <span>Uygulama</span>
+              <input type="range" id="vz-teorik" min="0" max="100" step="10" value="${ayar.teorik ?? 30}" aria-describedby="vz-agirlik-metin">
+              <span>Teorik</span>
+            </div>
+            <p class="vz-agirlik-metin" id="vz-agirlik-metin"></p>
+          </fieldset>
+          <div class="alan-satir">
+            <label class="alan"><span>Soru sayısı</span>
+              <select id="vz-adet" class="secim">${[3, 4, 5, 6, 7, 8].map((n) => `<option ${n === (ayar.adet || 5) ? "selected" : ""}>${n}</option>`).join("")}</select>
+            </label>
+            <label class="alan"><span>Süre</span>
+              <select id="vz-sure" class="secim">${[45, 60, 75, 90, 120].map((n) => `<option value="${n}" ${n === (ayar.sure || 90) ? "selected" : ""}>${n} dk</option>`).join("")}</select>
+            </label>
+          </div>
+          <p class="vz-havuz" id="vz-havuz"></p>
+          <button class="buton" type="submit">Vizemi oluştur</button>
+          <p class="form-hata" id="vz-hata" role="alert"></p>
+        </form>
+        <div class="panel" id="vz-hazir"></div>
+      </section>
+      <section class="kap" id="vz-sonuc" hidden>
+        <div class="izleyici-ust">
+          <div>
+            <h2 id="vz-baslik"></h2>
+            <div class="etiketler" id="vz-ozet"></div>
+            <ul class="vz-notlar" id="vz-notlar"></ul>
+          </div>
+          <div class="vz-araclar">
+            <div class="vz-sayac" id="vz-sayac" hidden><span id="vz-kalan">--:--</span><button type="button" class="buton ikincil kucuk" id="vz-sayac-dugme">Başlat</button></div>
+            <button type="button" class="buton ikincil kucuk" id="vz-yeniden" hidden>Yeniden karıştır</button>
+            <a class="ikon-buton" id="vz-yeni-sekme" target="_blank" rel="noopener" title="Yeni sekmede aç (yazdırmak için)" aria-label="Yeni sekmede aç">↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="defter-alan" id="vz-cerceve" hidden><iframe id="vz-izleyici" title="Vize"></iframe></section>`;
+
+    const dersSec = $("#vz-ders");
+    const ders = () => dersBul(dersSec.value);
+    const secili = () => new Set($$("#vz-konular input:checked", app).map((i) => i.value));
+
+    const havuzBilgisi = () => {
+      const d = ders(), k = secili();
+      const h = d.dizin.havuz.sorular.filter((x) => x.u.some((u) => k.has(u)));
+      const say = (f) => h.filter(f).length;
+      $("#vz-havuz").textContent = h.length
+        ? `Seçili konularda ${h.length} soru: ${say((x) => x.z === "Kolay")} kolay, ${say((x) => x.z === "Orta")} orta, ${say((x) => x.z === "Zor")} zor · ${say((x) => x.t === "teorik")} teorik, ${say((x) => x.t === "uygulama")} uygulama.`
+        : "Seçili konu yok.";
+    };
+    const agirlikMetni = () => {
+      const v = +$("#vz-teorik").value, n = +$("#vz-adet").value, t = Math.round(n * v / 100);
+      const ad = v === 0 ? "Tamamen uygulama" : v === 100 ? "Tamamen teorik" : v < 40 ? "Uygulama ağırlıklı" : v > 60 ? "Teorik ağırlıklı" : "Dengeli";
+      $("#vz-agirlik-metin").textContent = `${ad}: ${n} sorunun yaklaşık ${t} tanesi teorik (tanım, teorem, ispat), ${n - t} tanesi uygulama (hesap, çözüm).`;
+    };
+    const konulariCiz = () => {
+      const d = ders(), h = d.dizin.havuz;
+      const onceki = ayar.ders === d.slug && Array.isArray(ayar.konular) ? new Set(ayar.konular) : null;
+      $("#vz-konular").innerHTML = h.konular.map((k) => {
+        const n = h.sorular.filter((x) => x.u.includes(k.id)).length;
+        return `<label class="onay"><input type="checkbox" value="${kacis(k.id)}" data-sinav="${k.s}" ${!onceki || onceki.has(k.id) ? "checked" : ""}><span>${kacis(k.ad)} <small class="soluk">· ${n} soru</small></span></label>`;
+      }).join("");
+      const sinavlar = [...new Set(h.konular.map((k) => k.s).filter((s) => s !== "genel"))];
+      $("#vz-sinav-kisayol").innerHTML = sinavlar.length > 1
+        ? sinavlar.map((s) => `<button type="button" class="filtre" data-vz-sinav="${s}">${SINAV_AD[s]} konuları</button>`).join("") : "";
+      $("#vz-sinav-kisayol").hidden = sinavlar.length < 2;
+      havuzBilgisi();
+      hazirCiz();
+    };
+    const hazirCiz = () => {
+      const d = ders();
+      const liste = d.dizin.vizeler;
+      $("#vz-hazir").innerHTML = `
+        <h2>Hazır vizeler</h2>
+        <p class="alt kucuk-metin">${kacis(d.ad)} için önceden hazırlanmış deneme ve çıkmış vizeler.</p>
+        ${liste.length ? `<ul class="vz-hazir-liste">${liste.map((v) => `<li><a href="#/vize/${d.slug}/hazir/${encodeURIComponent(v.id)}">${kacis(v.ad || v.id)}</a></li>`).join("")}</ul>` : `<p class="soluk">Bu ders için hazır vize yok.</p>`}`;
+    };
+
+    dersSec.addEventListener("change", konulariCiz);
+    $("#vz-konular").addEventListener("change", havuzBilgisi);
+    $("#vz-teorik").addEventListener("input", agirlikMetni);
+    $("#vz-adet").addEventListener("change", agirlikMetni);
+    $$("[data-vz-hepsi]", app).forEach((b) => b.addEventListener("click", () => {
+      $$("#vz-konular input", app).forEach((i) => (i.checked = b.dataset.vzHepsi === "1"));
+      havuzBilgisi();
+    }));
+    $("#vz-sinav-kisayol").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-vz-sinav]"); if (!b) return;
+      $$("#vz-konular input", app).forEach((i) => (i.checked = i.dataset.sinav === b.dataset.vzSinav));
+      havuzBilgisi();
+    });
+    konulariCiz();
+    agirlikMetni();
+
+    let sonAyar = null;
+    const olustur = () => {
+      const d = ders();
+      const s = {
+        konular: secili(),
+        zorluk: ($("input[name=vz-zorluk]:checked", app) || {}).value || "Karisik",
+        teorik: +$("#vz-teorik").value / 100,
+        adet: +$("#vz-adet").value,
+      };
+      if (!s.konular.size) { $("#vz-hata").textContent = "En az bir konu seç."; return; }
+      const sonuc = vizeSec(d, s);
+      if (!sonuc.sorular.length) { $("#vz-hata").textContent = sonuc.notlar[0]; return; }
+      $("#vz-hata").textContent = "";
+      Depo.yaz("mbdn.vize", { ders: d.slug, konular: [...s.konular], zorluk: s.zorluk, teorik: Math.round(s.teorik * 100), adet: s.adet, sure: +$("#vz-sure").value });
+      sonAyar = s;
+      vizeNotlari = sonuc.notlar;
+      const baslik = `${d.ad} · Vize`;
+      location.hash = `#/vize/${d.slug}/${sonuc.sorular.map((x) => x.id).join(",")}?baslik=${encodeURIComponent(baslik)}&sure=${$("#vz-sure").value}`;
+    };
+    let vizeNotlari = [];
+    $("#vize-formu").addEventListener("submit", (e) => { e.preventDefault(); olustur(); });
+    $("#vz-yeniden").addEventListener("click", () => { if (sonAyar) olustur(); });
+
+    // ---- sayaç ----
+    let sayacKalan = 0, sayacId = null;
+    const sayacCiz = () => {
+      const m = Math.floor(Math.max(0, sayacKalan) / 60), sn = Math.max(0, sayacKalan) % 60;
+      $("#vz-kalan").textContent = sayacKalan <= 0 && sayacId === null && $("#vz-sayac-dugme").dataset.bitti ? "Süre doldu" : `${String(m).padStart(2, "0")}:${String(sn).padStart(2, "0")}`;
+    };
+    const sayacDur = () => { clearInterval(sayacId); sayacId = null; };
+    $("#vz-sayac-dugme").addEventListener("click", () => {
+      const b = $("#vz-sayac-dugme");
+      if (sayacId !== null) { sayacDur(); b.textContent = "Devam"; return; }
+      if (b.dataset.bitti) return;
+      b.textContent = "Duraklat";
+      sayacId = setInterval(() => {
+        sayacKalan--;
+        if (sayacKalan <= 0) { sayacDur(); b.dataset.bitti = "1"; b.textContent = "Bitti"; b.disabled = true; }
+        sayacCiz();
+      }, 1000);
+    });
+
+    const goster = (d, src, baslik, ozetHtml, sure) => {
+      $("#vz-sonuc").hidden = false;
+      $("#vz-cerceve").hidden = false;
+      $("#vz-baslik").textContent = baslik;
+      $("#vz-ozet").innerHTML = ozetHtml;
+      $("#vz-notlar").innerHTML = vizeNotlari.map((n) => `<li>${kacis(n)}</li>`).join("");
+      vizeNotlari = [];
+      $("#vz-izleyici").src = src;
+      $("#vz-yeni-sekme").href = src;
+      $("#vz-izleyici").style.height = Math.max(520, window.innerHeight - 90) + "px";
+      sayacDur();
+      const b = $("#vz-sayac-dugme");
+      delete b.dataset.bitti; b.disabled = false; b.textContent = "Başlat";
+      $("#vz-sayac").hidden = !sure;
+      sayacKalan = (sure || 0) * 60;
+      sayacCiz();
+      requestAnimationFrame(() => $("#vz-sonuc").scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    const ac = (s, ids, hid, sorgu) => {
+      const d = dersBul(s);
+      if (!d || !d.dizin || !d.dizin.havuz) return;
+      if (dersSec.value !== d.slug) { dersSec.value = d.slug; konulariCiz(); }
+      if (ids === "hazir") {
+        const v = d.dizin.vizeler.find((x) => x.id === hid) || d.dizin.vizeler[0];
+        if (!v) return;
+        $("#vz-yeniden").hidden = true;
+        goster(d, defterYolu(d, "vizeler", `#${encodeURIComponent(v.id)}`), `${d.ad} · ${v.ad || "Hazır vize"}`, `<span class="etiket">Hazır vize</span>`, 0);
+        return;
+      }
+      const liste = decodeURIComponent(ids).split(",");
+      const sorular = liste.map((i) => d.dizin.havuz.sorular.find((x) => x.id === i)).filter(Boolean);
+      if (!sorular.length) return;
+      const sure = +(sorgu.get("sure") || 90);
+      const baslik = sorgu.get("baslik") || `${d.ad} · Vize`;
+      const say = (f) => sorular.filter(f).length;
+      const puan = sorular.reduce((a, x) => a + (x.p || 0), 0);
+      const ozet = [
+        `${sorular.length} soru`, `${puan} puan`, `${sure} dk`,
+        `${say((x) => x.t === "teorik")} teorik · ${say((x) => x.t === "uygulama")} uygulama`,
+        ...["Kolay", "Orta", "Zor"].filter((z) => say((x) => x.z === z)).map((z) => `<span class="etiket ${ZORLUK_SINIF[z]}">${say((x) => x.z === z)} ${z.toLocaleLowerCase("tr")}</span>`),
+      ].map((x) => (x.startsWith("<") ? x : `<span class="etiket">${x}</span>`)).join("");
+      $("#vz-yeniden").hidden = !sonAyar;
+      goster(d, defterYolu(d, "vize", `?soru=${sorular.map((x) => x.id).join(",")}&baslik=${encodeURIComponent(baslik)}&sure=${sure}`), baslik, ozet, sure);
+    };
+    if (slug && idler) ac(slug, idler, hazirId, q);
+    return {
+      anahtar: "vize",
+      guncelle: ([s, ids, hid], sorgu) => {
+        if (s && ids) ac(s, ids, hid, sorgu);
+        else { sayacDur(); $("#vz-sonuc").hidden = true; $("#vz-cerceve").hidden = true; window.scrollTo(0, 0); }
+        return true;
+      },
+      yokEt: sayacDur,
+    };
+  }
+
   function bulunamadi() {
     document.title = `Sayfa bulunamadı — ${AYARLAR.siteAdi}`;
     app.innerHTML = `<section class="kap"><div class="bos-kutu"><div class="bos-simge" aria-hidden="true">?</div><h2>Bu sayfa bulunamadı</h2><p>Adres yanlış olabilir.</p><a class="buton" href="#/">Ana sayfaya dön</a></div></section>`;
@@ -1084,6 +1373,7 @@
     ["sozluk", /^\/sozluk\/?$/, sozluk],
     ["grafik", /^\/grafik\/?$/, grafik],
     ["pratik", /^\/pratik(?:\/deneme\/([^/]+)\/([^/]+))?\/?$/, pratik],
+    ["vize", /^\/vize(?:\/([^/]+)\/([^/]+)(?:\/([^/]+))?)?\/?$/, vizeOlusturucu],
     ["ilerleme", /^\/ilerleme\/?$/, ilerleme],
     ["takvim", /^\/takvim\/?$/, takvim],
   ];

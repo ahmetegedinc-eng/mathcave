@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">a&gt;0</span>, <span class="mx">b&gt;0</span> and</p>
+<div class="mathblock"><span class="mx d">f(x,y)=\begin{cases}\dfrac{|x|^a\,|y|^b}{x^2+y^2},&amp;(x,y)\neq(0,0)\\[4pt]0,&amp;(x,y)=(0,0).\end{cases}</span></div>
+<p><strong>(a)</strong> Prove, using the ε–δ definition, that if <span class="mx">a+b&gt;2</span> then <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>. Your δ must be given explicitly in terms of ε, a and b.</p>
+<p><strong>(b)</strong> Prove that if <span class="mx">a+b\le2</span> then <span class="mx">f</span> is not continuous at <span class="mx">(0,0)</span>.</p>
+<p><strong>(c)</strong> Show that <span class="mx">f_x(0,0)</span> and <span class="mx">f_y(0,0)</span> exist for <strong>all</strong> <span class="mx">a,b&gt;0</span>, and find them.</p>
+<p><strong>(d)</strong> Let <span class="mx">a=3</span>, <span class="mx">b=1</span>. Using only the definition, show that <span class="mx">f_x(0,y)</span> exists for every <span class="mx">y</span>, and compute <span class="mx">f_{xy}(0,0)</span>. Then decide whether <span class="mx">f_{yx}(0,0)</span> exists.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz1-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Let <span class="mx">r=\sqrt{x^2+y^2}</span>. Since <span class="mx">|x|\le r</span> and <span class="mx">|y|\le r</span> and <span class="mx">a,b&gt;0</span>, we have <span class="mx">|x|^a\le r^a</span> and <span class="mx">|y|^b\le r^b</span>. Hence for <span class="mx">(x,y)\neq(0,0)</span>:</p>
+<div class="mathblock"><span class="mx d">|f(x,y)-0|=\frac{|x|^a|y|^b}{r^2}\le\frac{r^{a}r^{b}}{r^2}=r^{\,a+b-2}.</span></div>
+<p>Let <span class="mx">\varepsilon&gt;0</span>. Because <span class="mx">c=a+b-2&gt;0</span>, the function <span class="mx">r\mapsto r^c</span> is increasing, so <span class="mx">0&lt;r&lt;\delta\Rightarrow|f|\le r^c&lt;\delta^c</span>. Choose</p>
+<div class="mathblock"><span class="mx d">\delta=\varepsilon^{1/(a+b-2)}\quad\Longrightarrow\quad|f(x,y)-0|&lt;\delta^{a+b-2}=\varepsilon .</span></div>
+<p>So <span class="mx">\lim_{(x,y)\to(0,0)}f=0=f(0,0)</span> ⇒ continuous. <strong>(8p)</strong></p>
+<p><strong>(b)</strong> Take the path <span class="mx">y=x</span>, <span class="mx">x\neq0</span>:</p>
+<div class="mathblock"><span class="mx d">f(x,x)=\frac{|x|^{a+b}}{2x^2}=\frac12|x|^{a+b-2}.</span></div>
+<p>If <span class="mx">a+b=2</span>: <span class="mx">f(x,x)=\frac12\to\frac12\neq0=f(0,0)</span>. If <span class="mx">a+b&lt;2</span>: <span class="mx">f(x,x)\to+\infty</span>. In both cases <span class="mx">f(x,y)\not\to f(0,0)</span> along this path, so <span class="mx">f</span> is not continuous. <strong>(5p)</strong></p>
+<p><strong>(c)</strong> On the axes: <span class="mx">f(h,0)=\frac{|h|^a\cdot0}{h^2}=0</span> (because <span class="mx">b&gt;0</span>), and similarly <span class="mx">f(0,h)=0</span>. So</p>
+<div class="mathblock"><span class="mx d">f_x(0,0)=\lim_{h\to0}\frac{0-0}{h}=0,\qquad f_y(0,0)=\lim_{h\to0}\frac{0-0}{h}=0 .</span></div>
+<p>This holds for all <span class="mx">a,b&gt;0</span>, including the discontinuous cases of (b). <strong>(4p)</strong></p>
+<p><strong>(d)</strong> Now <span class="mx">f=\frac{|x|^3|y|}{x^2+y^2}</span>. For <span class="mx">y\neq0</span>, <span class="mx">f(0,y)=0</span> and</p>
+<div class="mathblock"><span class="mx d">f_x(0,y)=\lim_{t\to0}\frac{f(t,y)-0}{t}=\lim_{t\to0}\frac{|t|^3}{t}\cdot\frac{|y|}{t^2+y^2}=\lim_{t\to0}\big(t\,|t|\big)\frac{|y|}{t^2+y^2}=0\cdot\frac{|y|}{y^2}=0 .</span></div>
+<p>With <span class="mx">f_x(0,0)=0</span> from (c), <span class="mx">f_x(0,y)=0</span> for every <span class="mx">y</span>. Hence</p>
+<div class="mathblock"><span class="mx d">f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}{h}=\lim_{h\to0}\frac{0-0}{h}=0 .</span></div>
+<p>For <span class="mx">f_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}{h}</span> we need <span class="mx">f_y(x,0)</span> for small <span class="mx">x\neq0</span>:</p>
+<div class="mathblock"><span class="mx d">f_y(x,0)=\lim_{s\to0}\frac{f(x,s)-0}{s}=\lim_{s\to0}\frac{|s|}{s}\cdot\frac{|x|^3}{x^2+s^2}:\qquad s\to0^+\Rightarrow|x|,\quad s\to0^-\Rightarrow-|x| .</span></div>
+<p>The one-sided limits differ (<span class="mx">|x|\neq0</span>), so <span class="mx">f_y(x,0)</span> <strong>does not exist</strong> for any <span class="mx">x\neq0</span>. The difference quotient defining <span class="mx">f_{yx}(0,0)</span> cannot even be formed, so <span class="mx">f_{yx}(0,0)</span> <strong>does not exist</strong>, while <span class="mx">f_{xy}(0,0)=0</span>. <strong>(8p)</strong></p></div>
+</div>

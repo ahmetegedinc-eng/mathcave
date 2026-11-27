@@ -1,0 +1,29 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p><strong>(a)</strong> Let <span class="mx">F(u,v)</span> be differentiable and suppose <span class="mx">F\!\left(x+\dfrac zy,\ y+\dfrac zx\right)=0</span> defines <span class="mx">z=z(x,y)</span>. Show that</p>
+<div class="mathblock"><span class="mx d">x\,z_x+y\,z_y=z-xy .</span></div>
+<p><strong>(b)</strong> The equation <span class="mx">z^3+xz-y=0</span> defines <span class="mx">z=z(x,y)</span> near <span class="mx">P(0,1,1)</span>. Check that the implicit function theorem applies at <span class="mx">P</span>, and find <span class="mx">z_x</span>, <span class="mx">z_y</span> at <span class="mx">(0,1)</span>.</p>
+<p><strong>(c)</strong> Find <span class="mx">z_{xx}</span>, <span class="mx">z_{xy}</span>, <span class="mx">z_{yy}</span> at <span class="mx">(0,1)</span> and write <span class="mx">d^2z</span> there.</p>
+<p><strong>(d)</strong> Using <span class="mx">z(x_0+dx,\,y_0+dy)\approx z_0+dz+\tfrac12d^2z</span>, estimate <span class="mx">z(0.1,\,0.9)</span>. Compare with the linear estimate <span class="mx">z_0+dz</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz1-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Let <span class="mx">u=x+\frac zy</span>, <span class="mx">v=y+\frac zx</span>. Differentiate <span class="mx">F(u,v)=0</span> with respect to <span class="mx">x</span> and to <span class="mx">y</span> (z depends on both):</p>
+<div class="mathblock"><span class="mx d">F_u\Big(1+\frac{z_x}{y}\Big)+F_v\Big(\frac{z_x}{x}-\frac{z}{x^2}\Big)=0,\qquad F_u\Big(\frac{z_y}{y}-\frac{z}{y^2}\Big)+F_v\Big(1+\frac{z_y}{x}\Big)=0 .</span></div>
+<p>With <span class="mx">D=\frac{F_u}{y}+\frac{F_v}{x}</span> (assumed <span class="mx">\neq0</span>):</p>
+<div class="mathblock"><span class="mx d">z_x=\frac{-F_u+F_v\,z/x^2}{D},\qquad z_y=\frac{F_u\,z/y^2-F_v}{D}.</span></div>
+<div class="mathblock"><span class="mx d">x z_x+y z_y=\frac{F_u\big(\frac zy-x\big)+F_v\big(\frac zx-y\big)}{D}=\frac{\frac{z-xy}{y}F_u+\frac{z-xy}{x}F_v}{D}=(z-xy)\frac{D}{D}=z-xy .</span></div>
+<p><strong>(9p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">G=z^3+xz-y</span>: <span class="mx">G(0,1,1)=1+0-1=0</span> ✓, <span class="mx">G_z=3z^2+x=3\neq0</span> at <span class="mx">P</span> ✓, so <span class="mx">z(x,y)</span> exists near <span class="mx">(0,1)</span>. Differentiating:</p>
+<div class="mathblock"><span class="mx d">3z^2z_x+z+xz_x=0\Rightarrow z_x=\frac{-z}{3z^2+x},\qquad 3z^2z_y+xz_y-1=0\Rightarrow z_y=\frac{1}{3z^2+x}.</span></div>
+<p>At <span class="mx">(0,1)</span>: <span class="mx">z_x=-\frac13</span>, <span class="mx">z_y=\frac13</span>. <strong>(4p)</strong></p>
+<p><strong>(c)</strong> Let <span class="mx">N=3z^2+x</span> (so <span class="mx">N=3</span> at P). Quotient rule, remembering that <span class="mx">z</span> depends on <span class="mx">x,y</span>:</p>
+<div class="mathblock"><span class="mx d">z_{xx}=-\frac{z_xN-z\,(6zz_x+1)}{N^2}=-\frac{(-\frac13)(3)-1\cdot(-2+1)}{9}=-\frac{-1+1}{9}=0,</span></div>
+<div class="mathblock"><span class="mx d">z_{xy}=-\frac{z_yN-z\,(6zz_y)}{N^2}=-\frac{1-2}{9}=\frac19,\qquad z_{yy}=-\frac{6zz_y}{N^2}=-\frac{2}{9}.</span></div>
+<div class="mathblock"><span class="mx d">d^2z\big|_{(0,1)}=0\cdot dx^2+\frac29\,dx\,dy-\frac29\,dy^2 .</span></div>
+<p><strong>(8p)</strong></p>
+<p><strong>(d)</strong> <span class="mx">dx=0.1</span>, <span class="mx">dy=-0.1</span>: <span class="mx">dz=-\frac13(0.1)+\frac13(-0.1)=-0.0667</span>,
+<span class="mx">d^2z=\frac29(0.1)(-0.1)-\frac29(0.01)=-0.00444</span>.</p>
+<div class="mathblock"><span class="mx d">z(0.1,0.9)\approx1-0.0667-\tfrac12(0.00444)=0.9311,\qquad\text{linear: }0.9333 .</span></div>
+<p>(The true value is <span class="mx">0.93098\ldots</span>, so the second-order term really improves the estimate.) <strong>(4p)</strong></p></div>
+</div>

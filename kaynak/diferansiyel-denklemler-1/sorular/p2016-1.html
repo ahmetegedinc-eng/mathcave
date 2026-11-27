@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="tag">homogeneous</span></div><p>Find the general solution of <span class="mx">\left(x^2-y^2e^{y/x}\right)dx+\left(x^2+xy\right)e^{y/x}dy=0\quad(x&gt;0,\ y&gt;0)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="p2016-s1"><span class="sn">Çözüm 1</span><p><strong>Type:</strong> <span class="mx">M</span> and <span class="mx">N</span> are homogeneous of degree 2 (because <span class="mx">e^{y/x}</span> has degree 0) ⇒ homogeneous equation. <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>:</p>
+<div class="mathblock"><span class="mx d">x^2(1-u^2e^u)\,dx+x^2(1+u)e^u(u\,dx+x\,du)=0 .</span></div>
+<p>Divide by <span class="mx">x^2</span> and collect <span class="mx">dx</span>: <span class="mx">\;1-u^2e^u+ue^u+u^2e^u=1+ue^u</span>. So</p>
+<div class="mathblock"><span class="mx d">(1+ue^u)\,dx+x(1+u)e^u\,du=0\ \Rightarrow\ \frac{dx}{x}+\frac{(1+u)e^u}{1+ue^u}\,du=0 .</span></div>
+<p>The numerator is the derivative of the denominator: <span class="mx">t=1+ue^u</span>, <span class="mx">dt=(1+u)e^u du</span>.</p>
+<div class="mathblock"><span class="mx d">\ln x+\ln(1+ue^u)=\ln c\ \Rightarrow\ x(1+ue^u)=c\ \Rightarrow\ \boxed{x+y\,e^{y/x}=c}</span></div>
+<p><strong>2nd way (sheet):</strong> <span class="mx">M_y=-(2y+\frac{y^2}{x})e^{y/x}</span>, <span class="mx">N_x=(2x-\frac{y^2}{x})e^{y/x}</span> — not exact; <span class="mx">\dfrac{M_y-N_x}{N}=-\dfrac2x</span> ⇒ <span class="mx">\lambda=\dfrac1{x^2}</span> makes it exact and gives the same answer.</p></div>
+</div>

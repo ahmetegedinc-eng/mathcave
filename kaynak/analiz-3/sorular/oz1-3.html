@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div>
+<div class="mathblock"><span class="mx d">f(x,y)=\begin{cases}x^2\arctan\dfrac yx-y^2\arctan\dfrac xy,&amp;xy\neq0\\[4pt]0,&amp;xy=0.\end{cases}</span></div>
+<p><strong>(a)</strong> Prove with ε–δ that <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>.</p>
+<p><strong>(b)</strong> Using the definition, find <span class="mx">f_x(0,0)</span>, <span class="mx">f_y(0,0)</span>, and <span class="mx">f_x(0,y)</span> (<span class="mx">y\neq0</span>), <span class="mx">f_y(x,0)</span> (<span class="mx">x\neq0</span>).</p>
+<p><strong>(c)</strong> Compute <span class="mx">f_{xy}(0,0)</span> and <span class="mx">f_{yx}(0,0)</span>.</p>
+<p><strong>(d)</strong> For <span class="mx">xy\neq0</span>, show that <span class="mx">f_x=2x\arctan\dfrac yx-y</span> and <span class="mx">f_{xy}=\dfrac{x^2-y^2}{x^2+y^2}</span>. Use this to explain why the result of (c) does not contradict Schwarz's theorem.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="oz1-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">|\arctan u|&lt;\frac\pi2</span> for all <span class="mx">u</span>, so for <span class="mx">xy\neq0</span></p>
+<div class="mathblock"><span class="mx d">|f(x,y)|\le x^2\cdot\frac\pi2+y^2\cdot\frac\pi2=\frac\pi2(x^2+y^2)=\frac\pi2r^2 ,</span></div>
+<p>and on the axes <span class="mx">f=0</span>. Given <span class="mx">\varepsilon&gt;0</span>, choose <span class="mx">\delta=\sqrt{2\varepsilon/\pi}</span>: <span class="mx">0&lt;r&lt;\delta\Rightarrow|f|&lt;\frac\pi2\delta^2=\varepsilon</span>. So <span class="mx">\lim f=0=f(0,0)</span>, continuous. <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">f(h,0)=f(0,h)=0</span> ⇒ <span class="mx">f_x(0,0)=f_y(0,0)=0</span>. For <span class="mx">y\neq0</span>, <span class="mx">f(0,y)=0</span> and</p>
+<div class="mathblock"><span class="mx d">f_x(0,y)=\lim_{t\to0}\frac{f(t,y)}{t}=\lim_{t\to0}\Big[t\arctan\frac yt-y^2\,\frac{\arctan(t/y)}{t}\Big]=0-y^2\cdot\frac1y=-y ,</span></div>
+<p>because <span class="mx">|t\arctan\frac yt|\le\frac\pi2|t|\to0</span> and <span class="mx">\frac{\arctan(t/y)}{t}\to\frac1y</span> (since <span class="mx">\arctan u\sim u</span>). Similarly for <span class="mx">x\neq0</span>:</p>
+<div class="mathblock"><span class="mx d">f_y(x,0)=\lim_{s\to0}\frac{f(x,s)}{s}=\lim_{s\to0}\Big[x^2\,\frac{\arctan(s/x)}{s}-s\arctan\frac xs\Big]=x^2\cdot\frac1x-0=x .</span></div>
+<p>(Both formulas also hold at <span class="mx">0</span>.) <strong>(8p)</strong></p>
+<p><strong>(c)</strong></p>
+<div class="mathblock"><span class="mx d">\begin{gathered}f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}{h}=\lim_{h\to0}\frac{-h}{h}=-1,\\ f_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}{h}=\lim_{h\to0}\frac{h}{h}=1 .\end{gathered}</span></div>
+<p><strong>(4p)</strong></p>
+<p><strong>(d)</strong> For <span class="mx">xy\neq0</span>, using <span class="mx">\frac{1}{1+y^2/x^2}=\frac{x^2}{x^2+y^2}</span> and <span class="mx">\frac{1}{1+x^2/y^2}=\frac{y^2}{x^2+y^2}</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}f_x&=2x\arctan\frac yx+x^2\cdot\frac{x^2}{x^2+y^2}\cdot\Big(-\frac{y}{x^2}\Big)-y^2\cdot\frac{y^2}{x^2+y^2}\cdot\frac1y\\&=2x\arctan\frac yx-\frac{x^2y+y^3}{x^2+y^2}=2x\arctan\frac yx-y .\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">f_{xy}=2x\cdot\frac{x^2}{x^2+y^2}\cdot\frac1x-1=\frac{2x^2}{x^2+y^2}-1=\frac{x^2-y^2}{x^2+y^2}.</span></div>
+<p>On <span class="mx">y=mx</span>: <span class="mx">f_{xy}=\frac{1-m^2}{1+m^2}</span>, which depends on <span class="mx">m</span>. So <span class="mx">\lim_{(x,y)\to(0,0)}f_{xy}</span> does not exist and <span class="mx">f_{xy}</span> is <strong>not continuous</strong> at the origin. Schwarz's theorem requires continuous mixed partials near the point, so its hypothesis fails and there is no contradiction. <strong>(8p)</strong></p></div>
+</div>

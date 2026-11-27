@@ -122,7 +122,7 @@ class Isleyici(SimpleHTTPRequestHandler):
             self.json_gonder({"hata": str(e)}, 400)
 
     def log_message(self, bicim, *a):
-        if "/api/" in (a[0] if a else ""):
+        if a and "/api/" in str(a[0]):
             sys.stderr.write("  " + (bicim % a) + "\n")
 
 

@@ -257,6 +257,7 @@ const ARACLAR = [
   { yol: "#/sozluk", ad: "Terim Sözlüğü", aciklama: "Türkçe–İngilizce matematik terimleri ve kısa tanımları.", simge: "Aa" },
   { yol: "#/grafik", ad: "Grafik Çizici", aciklama: "Fonksiyon, kutupsal, parametrik, kapalı eğri, seviye eğrisi, eğim alanı.", simge: "ƒ" },
   { yol: "#/pratik", ad: "Pratik", aciklama: "Günün testi ve konulardan karışık deneme.", simge: "✎" },
+  { yol: "#/vize", ad: "Vize Oluşturucu", aciklama: "Ders, konu, zorluk ve teorik/uygulama ağırlığına göre sana özel vize.", simge: "✓" },
   { yol: "#/ilerleme", ad: "İlerleme", aciklama: "Çalıştığın bölümler, test skorların, zayıf konuların.", simge: "▲" },
   { yol: "#/takvim", ad: "Sınav Takvimi", aciklama: "Sınav tarihleri, geri sayım ve çalışma planı.", simge: "◷" },
 ];

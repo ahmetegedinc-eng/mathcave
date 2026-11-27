@@ -4,6 +4,7 @@
  *
  *  - ?sec=t1a,t3b   : yalnızca seçilen sayfaları gösterir (günün testi, karma deneme)
  *  - ?sinav=2v      : yalnızca o sınavın sayfalarını (ve "genel" sayfaları) gösterir
+ *  - vize.html?soru=a,b&baslik=…&sure=90 : vize oluşturucunun seçtiği soruları gösterir
  *  - kenar menüsünü bu dosyada olmayan başlıklardan temizler
  *  - başka bölümdeki sayfalara giden bağlantıları o bölümün dosyasına yönlendirir
  *  - ilerlemeyi kaydeder: görülen sayfalar, "çalıştım" işaretleri, test skorları, kaldığın yer
@@ -29,6 +30,9 @@
   if (sinav && !sec && C.S) {
     hepsi("section.sheet").forEach(function (s) { if (C.S[s.id] && C.S[s.id] !== sinav) s.remove(); });
   }
+
+  // ---- 1c) vize oluşturucu: ?soru=v1-1,v3-2 seçilen soruları bu sırayla gösterir
+  if (C.b === "vize") vizeHazirla();
 
   // ---- 2) bağlantılar ve kenar menüsü ---------------------------------------
   var side = doc.getElementById("side");
@@ -98,7 +102,7 @@
       localStorage.setItem(ANAHTAR, JSON.stringify(d));
     } catch (e) {}
   }
-  if (!C.k || C.b === "formul") return;
+  if (!C.k || C.b === "formul" || C.b === "vize") return;
 
   var sayfalar = hepsi("section.sheet");
 
@@ -195,4 +199,63 @@
     };
     new MutationObserver(oku_).observe(kutu, { childList: true, characterData: true, subtree: true });
   });
+  function vizeHazirla() {
+    var bolum = doc.querySelector(".mbdn-vize");
+    if (!bolum) return;
+    var istenen = (params.get("soru") || "").split(",").filter(Boolean);
+    var bloklar = {};
+    hepsi(".mbdn-soru", bolum).forEach(function (b) { bloklar[b.getAttribute("data-id")] = b; b.remove(); });
+    var sira = istenen.length ? istenen : Object.keys(bloklar);
+    var toplam = 0, n = 0;
+    sira.forEach(function (id) {
+      var b = bloklar[id];
+      if (!b) return;
+      n++;
+      toplam += +b.getAttribute("data-puan") || 0;
+      // numarayı yenile: .qn ya da Cebir'deki "Q2)" başlığı
+      var ilk = b.querySelector(".qn, p.part");
+      if (ilk && ilk.classList.contains("qn")) ilk.textContent = n + ".";
+      else if (ilk) ilk.textContent = "Soru " + n;
+      else {
+        var e = doc.createElement("p");
+        e.className = "part";
+        e.textContent = "Soru " + n;
+        b.insertBefore(e, b.firstChild);
+      }
+      bolum.appendChild(b);
+    });
+    var baslik = bolum.querySelector("h2.title");
+    if (baslik) baslik.textContent = params.get("baslik") || "Vize";
+    var bas = bolum.querySelector(".mbdn-vize-bas");
+    if (bas) {
+      var parca = [n + " soru", toplam + " puan"];
+      if (params.get("sure")) parca.push("Süre: " + params.get("sure") + " dk");
+      bas.innerHTML = parca.map(function (x) { return "<span>" + x + "</span>"; }).join("");
+    }
+    var arac = doc.createElement("div");
+    arac.className = "mbdn-vize-arac";
+    var btn = doc.createElement("button");
+    btn.type = "button";
+    btn.textContent = "Tüm çözümleri aç";
+    btn.addEventListener("click", function () {
+      var ac = btn.getAttribute("aria-pressed") !== "true";
+      hepsi("details.mbdn-cozum").forEach(function (d) { d.open = ac; });
+      btn.setAttribute("aria-pressed", String(ac));
+      btn.textContent = ac ? "Tüm çözümleri kapat" : "Tüm çözümleri aç";
+    });
+    arac.appendChild(btn);
+    if (bas) bas.insertAdjacentElement("afterend", arac);
+    var st = doc.createElement("style");
+    st.textContent =
+      "#side,#menuBtn{display:none!important}" +
+      "main{margin:0 auto!important;max-width:960px;padding:28px 18px 80px!important}" +
+      ".mbdn-soru{margin:18px 0 26px}" +
+      ".mbdn-soru>details.mbdn-cozum{margin-top:10px}" +
+      ".mbdn-vize-arac{display:flex;justify-content:flex-end;margin:10px 0 4px}" +
+      ".mbdn-vize-arac button{font:600 14px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;border:2px solid #1f9d55;background:transparent;color:#17733f}" +
+      ".mbdn-vize-arac button[aria-pressed=true]{background:#1f9d55;color:#fff}" +
+      "@media print{.mbdn-vize-arac,details.mbdn-cozum{display:none!important}}";
+    doc.head.appendChild(st);
+    if (params.get("baslik")) doc.title = params.get("baslik");
+  }
 })();
