@@ -202,6 +202,19 @@
   function vizeHazirla() {
     var bolum = doc.querySelector(".mbdn-vize");
     if (!bolum) return;
+    // Bazı defterler formülleri ekrana geldikçe işler; vize kısa olduğu için hepsini hemen işle
+    // (yoksa yazdırırken ekrana gelmemiş formüller ham kod olarak çıkar).
+    window.addEventListener("load", function () {
+      if (!window.katex) return;
+      hepsi(".mx", bolum).forEach(function (el) {
+        if (el.querySelector(".katex")) return;
+        try {
+          katex.render(el.textContent, el, { displayMode: el.classList.contains("d"), throwOnError: false, strict: false,
+            macros: { "\\R": "\\mathbb{R}", "\\eps": "\\varepsilon", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}" } });
+        } catch (e) {}
+        el.classList.add("r");
+      });
+    });
     var istenen = (params.get("soru") || "").split(",").filter(Boolean);
     var bloklar = {};
     hepsi(".mbdn-soru", bolum).forEach(function (b) { bloklar[b.getAttribute("data-id")] = b; b.remove(); });

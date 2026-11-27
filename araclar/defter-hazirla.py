@@ -74,11 +74,12 @@ def duz_metin(parca):
 
 
 def sayfa_basligi(parca):
-    m = re.search(r"<h[12][^>]*>(.*?)</h[12]>", parca, re.S)
+    m = re.search(r"<h[12][^>]*>(.*?)</h[12]>", parca, re.S) or \
+        re.search(r'<h3 class="ch"[^>]*>(.*?)</h3>', parca, re.S)  # Cebir konu sayfaları
     if not m:
         return ""
     ic = re.sub(r'<span class="lvl[^"]*">.*?</span>|<small>.*?</small>', "", m.group(1), flags=re.S)
-    return duz_metin(ic)
+    return duz_metin(ic).replace("\u200b", "")  # işlenmiş KaTeX'ten kalan sıfır genişlikli boşluk
 
 
 def zorluk(parca):

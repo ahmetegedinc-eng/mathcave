@@ -322,7 +322,9 @@
     document.title = AYARLAR.siteAdi;
     const son = Depo.oku("mbdn.son", null);
     const sonDers = son && dersKod(son.k);
-    const sonSayfa = sonDers && sayfaBul(sonDers, son.id);
+    // kapak sayfasının başlığı ("… Notları") bilgi taşımıyor; yalnızca bölüm adını göster
+    const kapak = sonDers && sonDers.dizin && (sonDers.dizin.notlar || [])[0];
+    const sonSayfa = sonDers && !(kapak && kapak.id === son.id) && sayfaBul(sonDers, son.id);
     const yaklasan = sinavlar().find((s) => s.zaman >= gunBasi(Date.now()).getTime());
     const gt = gununTesti();
     const plan = yaklasan && planKur(yaklasan);
@@ -1376,7 +1378,10 @@
       anahtar: "vize",
       guncelle: ([s, ids, hid], sorgu) => {
         if (s && ids) ac(s, ids, hid, sorgu);
-        else { sayacDur(); $("#vz-sonuc").hidden = true; $("#vz-cerceve").hidden = true; window.scrollTo(0, 0); }
+        else {
+          const istenen = dersBul(sorgu.get("ders"));
+          if (istenen && dersler.includes(istenen) && dersSec.value !== istenen.slug) { dersSec.value = istenen.slug; konulariCiz(); }
+          sayacDur(); $("#vz-sonuc").hidden = true; $("#vz-cerceve").hidden = true; window.scrollTo(0, 0); }
         return true;
       },
       yokEt: sayacDur,
