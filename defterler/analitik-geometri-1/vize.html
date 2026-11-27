@@ -268,6 +268,80 @@ details.key>.inner{padding:2px 16px 14px}
  <br>(c) [4p] $h=\frac{|\det|}{\nm{\vv{AB}\wedge\vv{AC}}}=\frac9{\sqrt{21}}$.
  <br>(d) [5p] $\sin\varphi=\frac{|\ip{(0,2,1)}{(-2,4,1)}|}{\sqrt5\sqrt{21}}=\frac9{\sqrt{105}}$ (equivalently $\sin\varphi=\frac{h}{\nm{\vv{AD}}}$ ✓).</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-k1-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>Let $A$ be an affine space associated with the vector space $V$ (axioms A1: $\vv{PQ}+\vv{QR}=\vv{PR}$; A2: for every $P\in A$ and $\alpha\in V$ there is a unique $Q$ with $\vv{PQ}=\alpha$). Using only the axioms prove: (a) $\vv{PP}=\vec0$; (b) $\vv{QP}=-\vv{PQ}$; (c) $\vv{PQ}=\vec0\Rightarrow P=Q$; (d) for four points, $\vv{PQ}=\vv{SR}\iff\vv{PS}=\vv{QR}$ (parallelogram rule).</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [4p] A1 with $P=Q=R$: $\vv{PP}+\vv{PP}=\vv{PP}$, so $\vv{PP}=\vec0$.
+ <br>(b) [4p] A1 with $R=P$: $\vv{PQ}+\vv{QP}=\vv{PP}=\vec0$, hence $\vv{QP}=-\vv{PQ}$.
+ <br>(c) [5p] If $\vv{PQ}=\vec0$, then $\vv{PQ}=\vec0=\vv{PP}$ by (a). By the uniqueness in A2 (attach $\vec0$ at $P$) we get $Q=P$.
+ <br>(d) [7p] By A1, $\vv{PQ}+\vv{QR}=\vv{PR}=\vv{PS}+\vv{SR}$. If $\vv{PQ}=\vv{SR}$, cancelling gives $\vv{QR}=\vv{PS}$; conversely, if $\vv{PS}=\vv{QR}$, cancelling gives $\vv{PQ}=\vv{SR}$. ∎</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k2-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>(a) In an oblique coordinate system with angle $\omega=\tfrac\pi3$ between the axes, find the distance between $A(1,2)$ and $B(3,-1)$. (b) Convert the Cartesian point $(-1,\sqrt3)$ to polar coordinates. (c) Write the polar curve $r=4\cos\theta$ in Cartesian form and identify it.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [8p] $\Delta x=2$, $\Delta y=-3$: $d^2=\Delta x^2+\Delta y^2+2\Delta x\Delta y\cos\omega=4+9+2\cdot2\cdot(-3)\cdot\tfrac12=7$, so $d=\sqrt7$. (In a Cartesian system it would be $\sqrt{13}$.)
+ <br>(b) [6p] $r=\sqrt{1+3}=2$, $\cos\theta=-\tfrac12$, $\sin\theta=\tfrac{\sqrt3}2$ ⇒ $\theta=\tfrac{2\pi}3$: $(2,\tfrac{2\pi}3)$.
+ <br>(c) [6p] Multiply by $r$: $r^2=4r\cos\theta\iff x^2+y^2=4x\iff(x-2)^2+y^2=4$: the circle with centre $(2,0)$ and radius $2$ (through the origin).</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k3-o1" data-puan="15">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div><p>(a) Find the cylindrical coordinates $(r,\alpha,z)$ of the point $(1,-1,2)$. (b) Write the surface $r=2\sin\alpha$ in Cartesian coordinates and describe it. (c) Find the distance between the points with cylindrical coordinates $(2,0,1)$ and $(2,\tfrac\pi2,3)$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [5p] $r=\sqrt2$, $\cos\alpha=\tfrac1{\sqrt2}$, $\sin\alpha=-\tfrac1{\sqrt2}$ ⇒ $\alpha=-\tfrac\pi4$ (or $\tfrac{7\pi}4$): $(\sqrt2,-\tfrac\pi4,2)$.
+ <br>(b) [5p] $r^2=2r\sin\alpha\iff x^2+y^2=2y\iff x^2+(y-1)^2=1$: a circular cylinder of radius $1$ whose axis is the line $x=0,\ y=1$ (parallel to the $z$-axis).
+ <br>(c) [5p] Cartesian: $(2,0,1)$ and $(0,2,3)$, so $d=\sqrt{4+4+4}=2\sqrt3$. (Formula: $d^2=r_1^2+r_2^2-2r_1r_2\cos(\alpha_1-\alpha_2)+(z_1-z_2)^2=8+4$.)</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k4-k1" data-puan="15">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div><p>Using $\ip{\alpha\wedge\beta}{\gamma}=\det(\gamma,\alpha,\beta)$, prove that (a) $\alpha\wedge\beta$ is orthogonal to both $\alpha$ and $\beta$; (b) $\det(\alpha,\beta,\alpha\wedge\beta)=\nm{\alpha\wedge\beta}^2$; (c) if $\alpha,\beta$ are linearly independent, then $\{\alpha,\beta,\alpha\wedge\beta\}$ is a positively oriented basis of $\R^3$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [5p] $\ip{\alpha\wedge\beta}{\alpha}=\det(\alpha,\alpha,\beta)=0$ (two equal rows); similarly $\ip{\alpha\wedge\beta}{\beta}=\det(\beta,\alpha,\beta)=0$.
+ <br>(b) [5p] $\nm{\alpha\wedge\beta}^2=\ip{\alpha\wedge\beta}{\alpha\wedge\beta}=\det(\alpha\wedge\beta,\alpha,\beta)=\det(\alpha,\beta,\alpha\wedge\beta)$ (a cyclic permutation does not change the determinant).
+ <br>(c) [5p] Independent ⇒ $\alpha\wedge\beta\neq\vec0$, so by (b) $\det(\alpha,\beta,\alpha\wedge\beta)=\nm{\alpha\wedge\beta}^2&gt;0$: the three vectors are independent (a basis) and positively oriented.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k4-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>Let $\alpha=(1,2,-1)$, $\beta=(2,0,1)$, $\gamma=(0,1,3)$. (a) Compute $\alpha\wedge\beta$ and the volume of the parallelepiped spanned by $\alpha,\beta,\gamma$. Is $\{\alpha,\beta,\gamma\}$ positively oriented? (b) Compute $\alpha\wedge(\beta\wedge\gamma)$ directly and check the identity $\alpha\wedge(\beta\wedge\gamma)=\ip\alpha\gamma\beta-\ip\alpha\beta\gamma$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [9p] $\alpha\wedge\beta=(2\cdot1-(-1)\cdot0,\ (-1)\cdot2-1\cdot1,\ 1\cdot0-2\cdot2)=(2,-3,-4)$.
+ $\det(\alpha,\beta,\gamma)=\ip{\alpha\wedge\beta}\gamma=0-3-12=-15$ ⇒ volume $15$; the determinant is negative, so the triple is <strong>negatively</strong> oriented.
+ <br>(b) [11p] $\beta\wedge\gamma=(0\cdot3-1\cdot1,\ 1\cdot0-2\cdot3,\ 2\cdot1-0\cdot0)=(-1,-6,2)$,
+ $\alpha\wedge(\beta\wedge\gamma)=(2\cdot2-(-1)(-6),\ (-1)(-1)-1\cdot2,\ 1\cdot(-6)-2\cdot(-1))=(-2,-1,-4)$.
+ Right side: $\ip\alpha\gamma=-1$, $\ip\alpha\beta=1$: $-\beta-\gamma=(-2,0,-1)-(0,1,3)=(-2,-1,-4)$ ✓</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k5-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>$A(1,0,0)$, $B(0,2,0)$, $C(0,0,3)$. (a) Find the area of triangle $ABC$ and the angle at $A$. (b) Find the volume of the tetrahedron $OABC$ and use it to find the distance from $O$ to the plane $ABC$. (c) Check (b) with the equation of the plane.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [8p] $\vv{AB}=(-1,2,0)$, $\vv{AC}=(-1,0,3)$, $\vv{AB}\wedge\vv{AC}=(6,3,2)$, $\nm{\cdot}=7$ ⇒ area $=\tfrac72$.
+ $\cos\hat A=\dfrac{\ip{\vv{AB}}{\vv{AC}}}{\nm{\vv{AB}}\nm{\vv{AC}}}=\dfrac1{\sqrt5\sqrt{10}}=\dfrac{\sqrt2}{10}$, so $\hat A=\arccos\tfrac{\sqrt2}{10}\approx81.9^\circ$.
+ <br>(b) [8p] $V=\tfrac16|\det(\vv{OA},\vv{OB},\vv{OC})|=\tfrac16\cdot6=1$. Since $V=\tfrac13\cdot\text{area}\cdot h$: $h=\dfrac{3V}{\text{area}}=\dfrac{3}{7/2}=\dfrac67$.
+ <br>(c) [4p] Intercept form: $x+\tfrac y2+\tfrac z3=1\iff6x+3y+2z-6=0$; $d(O)=\dfrac{|-6|}{\sqrt{36+9+4}}=\dfrac67$ ✓</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k6-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>Let $n=\tfrac1{\sqrt3}(1,1,1)$ and $\theta=\tfrac{2\pi}3$. (a) Using the Rodrigues formula $R(\theta,n)=I_3+\sin\theta\,N+(1-\cos\theta)N^2$ (where $Nx=n\wedge x$), compute $R e_1$. (b) Explain why $Re_2=e_3$ and $Re_3=e_1$, and write the matrix $R$. (c) Find the image of $x=(1,2,3)$ and check that $\nm{Rx}=\nm x$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [10p] $N^2x=n\wedge(n\wedge x)=\ip nx n-x$, so $Rx=\cos\theta\,x+\sin\theta\,(n\wedge x)+(1-\cos\theta)\ip nx n$.
+ With $\cos\theta=-\tfrac12$, $\sin\theta=\tfrac{\sqrt3}2$, $n\wedge e_1=\tfrac1{\sqrt3}(0,1,-1)$, $\ip n{e_1}=\tfrac1{\sqrt3}$:
+ $Re_1=(-\tfrac12,0,0)+(0,\tfrac12,-\tfrac12)+\tfrac32\cdot\tfrac13(1,1,1)=(0,1,0)=e_2$.
+ <br>(b) [6p] $n$ is symmetric in the coordinates, so the cyclic relabelling $x\to y\to z\to x$ commutes with $R$: $Re_2=e_3$, $Re_3=e_1$. Columns of $R$ are the images: $R=\begin{pmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}$ (trace $0=1+2\cos\theta$ ✓).
+ <br>(c) [4p] $Rx=1\cdot e_2+2e_3+3e_1=(3,1,2)$, $\nm{Rx}=\sqrt{14}=\nm x$ ✓</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k7-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>$d_1:\ 3x-4y+5=0$, $d_2:\ x+7y-2=0$, $P(2,-1)$. (a) Write the Hesse normal form of $d_1$ and find $\mathrm{dist}(P,d_1)$. (b) Find the foot of the perpendicular from $P$ to $d_1$. (c) Find the angle between $d_1$ and $d_2$. (d) Write the line through $P$ parallel to $d_1$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [6p] $\nm{(3,-4)}=5$. For $p\ge0$ divide by $-5$: $-\tfrac35x+\tfrac45y-1=0$ ($p=1$). $\mathrm{dist}(P,d_1)=\dfrac{|3\cdot2-4\cdot(-1)+5|}{5}=\dfrac{15}5=3$.
+ <br>(b) [6p] $H=P-\dfrac{3\cdot2-4\cdot(-1)+5}{25}(3,-4)=(2,-1)-\tfrac35(3,-4)=(\tfrac15,\tfrac75)$. Check: $\tfrac35-\tfrac{28}5+5=0$ ✓, $\nm{\vv{PH}}=\tfrac35\cdot5=3$ ✓
+ <br>(c) [5p] Normals $(3,-4)$, $(1,7)$: $\cos\varphi=\dfrac{|3-28|}{5\sqrt{50}}=\dfrac1{\sqrt2}$ ⇒ $\varphi=\tfrac\pi4$.
+ <br>(d) [3p] $3x-4y+c=0$ through $P$: $6+4+c=0$ ⇒ $3x-4y-10=0$.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k8-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>The line $d$ is the intersection of the planes $x+y-z=1$ and $2x-y+z=2$. (a) Find a direction vector and a point of $d$; write $d$ in parametric form. (b) Find the direction angles of $d$. (c) Find $\mathrm{dist}(P,d)$ for $P(1,2,0)$ and the foot of the perpendicular.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [8p] $u\parallel(1,1,-1)\wedge(2,-1,1)=(0,-3,-3)$, take $u=(0,1,1)$. With $z=0$: $x+y=1,\ 2x-y=2$ ⇒ $A=(1,0,0)$. $d:\ x=1,\ y=\lambda,\ z=\lambda$.
+ <br>(b) [4p] $\tfrac u{\nm u}=(0,\tfrac1{\sqrt2},\tfrac1{\sqrt2})=(\cos\alpha,\cos\beta,\cos\gamma)$ ⇒ $\alpha=\tfrac\pi2$, $\beta=\gamma=\tfrac\pi4$.
+ <br>(c) [8p] $\vv{AP}=(0,2,0)$, $\vv{AP}\wedge u=(2,0,0)$ ⇒ $d=\dfrac{2}{\sqrt2}=\sqrt2$. Foot $S=(1,\lambda,\lambda)$ with $\ip{\vv{PS}}u=(\lambda-2)+\lambda=0$ ⇒ $\lambda=1$, $S=(1,1,1)$, $\nm{\vv{PS}}=\nm{(0,-1,1)}=\sqrt2$ ✓</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k9-o1" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>$d_1:\ x=1+t,\ y=2-t,\ z=t$ and $d_2:\ x=2s,\ y=1+s,\ z=3+s$. (a) Determine the relative position of $d_1,d_2$. (b) Find the shortest distance between them. (c) Find the feet $P\in d_1$, $Q\in d_2$ of the common perpendicular.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [8p] $u_1=(1,-1,1)$, $u_2=(2,1,1)$ not parallel; $A=(1,2,0)$, $B=(0,1,3)$, $\vv{AB}=(-1,-1,3)$. $u_1\wedge u_2=(-2,1,3)$, $\det(u_1,u_2,\vv{AB})=\ip{u_1\wedge u_2}{\vv{AB}}=2-1+9=10\neq0$ ⇒ <strong>skew</strong>.
+ <br>(b) [6p] $\mathrm{dist}=\dfrac{|\det(u_1,u_2,\vv{AB})|}{\nm{u_1\wedge u_2}}=\dfrac{10}{\sqrt{14}}=\dfrac{5\sqrt{14}}7$.
+ <br>(c) [11p] $\vv{PQ}=(-1+2s-t,\ -1+s+t,\ 3+s-t)$. $\ip{\vv{PQ}}{u_1}=3+2s-3t=0$, $\ip{\vv{PQ}}{u_2}=6s-2t=0$ ⇒ $t=3s$, $s=\tfrac37$, $t=\tfrac97$.
+ $P=(\tfrac{16}7,\tfrac57,\tfrac97)$, $Q=(\tfrac67,\tfrac{10}7,\tfrac{24}7)$, $\vv{PQ}=\tfrac57(-2,1,3)\parallel u_1\wedge u_2$ and $\nm{\vv{PQ}}=\tfrac{5\sqrt{14}}7$ ✓</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-k10-o1" data-puan="20">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>(a) Find the plane $\pi$ through $A(1,0,2)$ that contains the line $d:\ \frac{x-2}1=\frac{y+1}2=\frac z{-1}$. (b) Find the angle between $\pi$ and the plane $x+y+z=0$. (c) Find the intersection point of $\pi$ with the line $\ell:\ x=t,\ y=1+t,\ z=2t$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [9p] $B=(2,-1,0)\in d$, $u=(1,2,-1)$, $\vv{AB}=(1,-1,-2)$. $n=u\wedge\vv{AB}=(-5,1,-3)$ ⇒ $5x-y+3z+D=0$; $A$: $5+6+D=0$ ⇒ $\pi:\ 5x-y+3z=11$. Check: a general point of $d$, $(2+\lambda,-1+2\lambda,-\lambda)$, gives $10+5\lambda+1-2\lambda-3\lambda=11$ ✓
+ <br>(b) [5p] $\cos\varphi=\dfrac{|\ip{(5,-1,3)}{(1,1,1)}|}{\sqrt{35}\sqrt3}=\dfrac7{\sqrt{105}}$, $\varphi=\arccos\tfrac{7}{\sqrt{105}}\approx46.9^\circ$.
+ <br>(c) [6p] $5t-(1+t)+6t=11$ ⇒ $10t=12$, $t=\tfrac65$: $(\tfrac65,\tfrac{11}5,\tfrac{12}5)$. Check: $6-\tfrac{11}5+\tfrac{36}5=11$ ✓</p></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2141","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js"></script>

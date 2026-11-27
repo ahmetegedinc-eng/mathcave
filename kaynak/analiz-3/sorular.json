@@ -444,6 +444,130 @@
    "konular": [
     "u9"
    ]
+  },
+  {
+   "id": "y-u1-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u1"
+   ]
+  },
+  {
+   "id": "y-u2-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u2"
+   ]
+  },
+  {
+   "id": "y-u2-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u2"
+   ]
+  },
+  {
+   "id": "y-u3-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u3"
+   ]
+  },
+  {
+   "id": "y-u4-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u4",
+    "u3"
+   ]
+  },
+  {
+   "id": "y-u4-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u4"
+   ]
+  },
+  {
+   "id": "y-u5-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u5"
+   ]
+  },
+  {
+   "id": "y-u6-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u6"
+   ]
+  },
+  {
+   "id": "y-u7-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u7",
+    "u3",
+    "u4"
+   ]
+  },
+  {
+   "id": "y-u8-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u8"
+   ]
+  },
+  {
+   "id": "y-u9-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u9"
+   ]
+  },
+  {
+   "id": "y-u9-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u9",
+    "u8"
+   ]
   }
  ]
 }

@@ -1087,6 +1087,15 @@
    *  konular: Set, zorluk: "Kolay" | "Orta" | "Zor" | "Karisik", teorik: 0..1, adet: n
    * Döndürür: { sorular, notlar[] }  (notlar: istenen karşılanamadıysa açıklama)
    */
+  // Oluşturulan vizelerde çıkan sorular: { "MAT2041": { "v1-2": zaman, … } }
+  const gorulen = (d) => (Depo.oku("mbdn.gorulen", {}) || {})[d.kod] || {};
+  const gorulduYaz = (d, idler) => {
+    const t = Depo.oku("mbdn.gorulen", {}) || {}, simdi = Date.now();
+    t[d.kod] = t[d.kod] || {};
+    idler.forEach((id) => (t[d.kod][id] = simdi));
+    Depo.yaz("mbdn.gorulen", t);
+  };
+
   function vizeSec(d, { konular, zorluk, teorik, adet }) {
     const havuz = d.dizin.havuz.sorular.filter((q) => q.u.some((u) => konular.has(u)));
     const notlar = [];
@@ -1111,6 +1120,10 @@
     const karistir = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const teorikYuva = new Set(karistir(turler).slice(0, nT));
 
+    // daha önce çıkan sorular geri plana: hiç görülmemiş olan önce, görülenlerden en eskisi önce
+    const g = gorulen(d), zamanlar = Object.values(g).sort((a, b) => a - b);
+    const tekrarCezasi = (q) => (g[q.id] ? 50 + 20 * (zamanlar.indexOf(g[q.id]) + 1) / zamanlar.length : 0);
+
     const secilen = [], konuSay = {}, kaynakSay = {};
     let zorlukSapma = 0;
     hedefler.forEach((h, i) => {
@@ -1119,7 +1132,7 @@
       for (const q of havuz) {
         if (secilen.includes(q) || q.t !== tur) continue;
         const fark = Math.abs(ZORLUK_SIRA[q.z] - h);
-        const puan = fark * 100 + q.u.reduce((a, u) => a + (konuSay[u] || 0), 0) * 3 + (kaynakSay[q.k] || 0) * 1.5 + Math.random() * 2;
+        const puan = fark * 100 + tekrarCezasi(q) + q.u.reduce((a, u) => a + (konuSay[u] || 0), 0) * 3 + (kaynakSay[q.k] || 0) * 1.5 + Math.random() * 2;
         if (puan < enPuan) { enPuan = puan; en = q; }
       }
       if (!en) return;
@@ -1128,6 +1141,8 @@
       en.u.forEach((u) => (konuSay[u] = (konuSay[u] || 0) + 1));
       kaynakSay[en.k] = (kaynakSay[en.k] || 0) + 1;
     });
+    const tekrar = secilen.filter((q) => g[q.id]).length;
+    if (tekrar) notlar.push(`Bu ayarlarla görmediğin uygun soru kalmadığı için ${tekrar} soru daha önce çıkmış sorulardan (en eskileri) seçildi.`);
     if (zorlukSapma && zorluk !== "Karisik") notlar.push(`Seçtiğin konularda yeterince "${zorluk}" soru olmadığı için ${zorlukSapma} soru yakın zorluktan seçildi.`);
     // sıralama: kolaydan zora, aynı zorlukta konu sırasına göre
     const konuSira = Object.fromEntries(d.dizin.havuz.konular.map((k, i) => [k.id, i]));
@@ -1181,7 +1196,7 @@
               <select id="vz-sure" class="secim">${[45, 60, 75, 90, 120].map((n) => `<option value="${n}" ${n === (ayar.sure || 90) ? "selected" : ""}>${n} dk</option>`).join("")}</select>
             </label>
           </div>
-          <p class="vz-havuz" id="vz-havuz"></p>
+          <p class="vz-havuz"><span id="vz-havuz"></span> <button type="button" class="bag-buton" id="vz-gecmis-sifirla" hidden>Çıkan soruları sıfırla</button></p>
           <button class="buton" type="submit">Vizemi oluştur</button>
           <p class="form-hata" id="vz-hata" role="alert"></p>
         </form>
@@ -1211,9 +1226,12 @@
       const d = ders(), k = secili();
       const h = d.dizin.havuz.sorular.filter((x) => x.u.some((u) => k.has(u)));
       const say = (f) => h.filter(f).length;
+      const g = gorulen(d), gorulmemis = say((x) => !g[x.id]);
       $("#vz-havuz").textContent = h.length
-        ? `Seçili konularda ${h.length} soru: ${say((x) => x.z === "Kolay")} kolay, ${say((x) => x.z === "Orta")} orta, ${say((x) => x.z === "Zor")} zor · ${say((x) => x.t === "teorik")} teorik, ${say((x) => x.t === "uygulama")} uygulama.`
+        ? `Seçili konularda ${h.length} soru: ${say((x) => x.z === "Kolay")} kolay, ${say((x) => x.z === "Orta")} orta, ${say((x) => x.z === "Zor")} zor · ${say((x) => x.t === "teorik")} teorik, ${say((x) => x.t === "uygulama")} uygulama. ` +
+          (gorulmemis === h.length ? "Hiçbiri henüz karşına çıkmadı." : `${gorulmemis} tanesi henüz karşına çıkmadı.`)
         : "Seçili konu yok.";
+      $("#vz-gecmis-sifirla").hidden = !Object.keys(g).length;
     };
     const agirlikMetni = () => {
       const v = +$("#vz-teorik").value, n = +$("#vz-adet").value, t = Math.round(n * v / 100);
@@ -1244,6 +1262,12 @@
     };
 
     dersSec.addEventListener("change", konulariCiz);
+    $("#vz-gecmis-sifirla").addEventListener("click", () => {
+      const t = Depo.oku("mbdn.gorulen", {}) || {};
+      delete t[ders().kod];
+      Depo.yaz("mbdn.gorulen", t);
+      havuzBilgisi();
+    });
     $("#vz-konular").addEventListener("change", havuzBilgisi);
     $("#vz-teorik").addEventListener("input", agirlikMetni);
     $("#vz-adet").addEventListener("change", agirlikMetni);
@@ -1342,6 +1366,8 @@
         `${say((x) => x.t === "teorik")} teorik · ${say((x) => x.t === "uygulama")} uygulama`,
         ...["Kolay", "Orta", "Zor"].filter((z) => say((x) => x.z === z)).map((z) => `<span class="etiket ${ZORLUK_SINIF[z]}">${say((x) => x.z === z)} ${z.toLocaleLowerCase("tr")}</span>`),
       ].map((x) => (x.startsWith("<") ? x : `<span class="etiket">${x}</span>`)).join("");
+      gorulduYaz(d, sorular.map((x) => x.id));
+      havuzBilgisi();
       $("#vz-yeniden").hidden = !sonAyar;
       goster(d, defterYolu(d, "vize", `?soru=${sorular.map((x) => x.id).join(",")}&baslik=${encodeURIComponent(baslik)}&sure=${sure}`), baslik, ozet, sure);
     };

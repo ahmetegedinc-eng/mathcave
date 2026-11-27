@@ -5,6 +5,8 @@
  *   mbdn.takvim   : [ { id, k, tur, tarih, saat } ]
  *   mbdn.grafik   : grafik çizicinin son durumu
  *   mbdn.sinav    : { KOD: "1v" | "2v" | "final" }  ders sayfasında seçili sınav (yoksa tümü)
+ *   mbdn.vize     : vize oluşturucunun son ayarları
+ *   mbdn.gorulen  : { KOD: { soruId: zaman } }  oluşturulan vizelerde çıkan sorular
  */
 const Depo = (() => {
   const oku = (anahtar, varsayilan) => {

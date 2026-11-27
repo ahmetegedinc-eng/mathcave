@@ -423,6 +423,119 @@ table.dec td{text-align:left}
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="d5-s4"><span class="sn">Çözüm 4</span><p><span class="mx">y_1=\cos2x,\ y_2=\sin2x,\ W=2</span>, <span class="mx">g=4\csc2x</span> (not UC). [5p] <span class="mx">u_1'=-\dfrac{\sin2x\cdot4\csc2x}{2}=-2\Rightarrow u_1=-2x</span>; <span class="mx">\;u_2'=\dfrac{\cos2x\cdot4\csc2x}{2}=2\cot2x\Rightarrow u_2=\ln(\sin2x)</span>. [9p] <span class="mx">y=c_1\cos2x+c_2\sin2x-2x\cos2x+\sin2x\ln(\sin2x)</span>. [2p] <span class="mx">y'=-2c_1\sin2x+2c_2\cos2x-2\cos2x+4x\sin2x+2\cos2x\ln(\sin2x)+2\cos2x</span>. At <span class="mx">x=\frac\pi4</span>: <span class="mx">\cos\frac\pi2=0,\ \sin\frac\pi2=1,\ \ln1=0</span>: <span class="mx">y=c_2=0</span>; <span class="mx">y'=-2c_1+\pi=\pi\Rightarrow c_1=0</span>. [6p]</p>
 <span class="ansbox"><span class="mx">y=-2x\cos2x+\sin2x\ln(\sin2x)</span></span> [3p]</div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u1-k1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · classification · family of curves</span></div>
+<p><strong>a)</strong> Give the order of each equation and say whether it is linear or nonlinear:
+(i) <span class="mx">y''+xy'=\sin x</span> &nbsp; (ii) <span class="mx">yy'=x</span> &nbsp; (iii) <span class="mx">(y''')^2+y=0</span> &nbsp; (iv) <span class="mx">x^2y''+y=e^x</span>.</p>
+<p><strong>b)</strong> Show that <span class="mx">y=c_1e^{2x}+c_2e^{-x}</span> is a solution of <span class="mx">y''-y'-2y=0</span> for all constants <span class="mx">c_1,c_2</span>.</p>
+<p><strong>c)</strong> Find the differential equation of the family <span class="mx">y=cx^2</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u1-k1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> (i) 2nd order, linear; (ii) 1st order, nonlinear (<span class="mx">yy'</span>); (iii) 3rd order, nonlinear (degree 2); (iv) 2nd order, linear. [8p]</p>
+<p><strong>b)</strong> <span class="mx">y'=2c_1e^{2x}-c_2e^{-x}</span>, <span class="mx">y''=4c_1e^{2x}+c_2e^{-x}</span>: <span class="mx">y''-y'-2y=(4-2-2)c_1e^{2x}+(1+1-2)c_2e^{-x}=0</span> ✓ [6p]</p>
+<p><strong>c)</strong> <span class="mx">y'=2cx\Rightarrow c=\dfrac{y'}{2x}</span>; substitute: <span class="mx">y=\dfrac{y'}{2x}x^2</span> ⇒ <span class="ansbox"><span class="mx">xy'-2y=0</span></span> [6p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u2-k1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · existence–uniqueness</span></div>
+<p><strong>a)</strong> State the (practical) existence–uniqueness theorem for <span class="mx">y'=f(x,y)</span>, <span class="mx">y(x_0)=y_0</span>.</p>
+<p><strong>b)</strong> Does the theorem guarantee a unique solution of <span class="mx">y'=x^2+y^2,\ y(0)=1</span>?</p>
+<p><strong>c)</strong> Consider <span class="mx">y'=3y^{2/3},\ y(0)=0</span>. Does the theorem apply? Show that <span class="mx">y\equiv0</span> and <span class="mx">y=x^3</span> are both solutions.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u2-k1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> If <span class="mx">f</span> and <span class="mx">\partial f/\partial y</span> are continuous on a rectangle <span class="mx">R:\ |x-x_0|\le a,\ |y-y_0|\le b</span>, then the IVP has a unique solution on some interval <span class="mx">|x-x_0|\le h</span>, <span class="mx">h\le a</span>. [8p]</p>
+<p><strong>b)</strong> <span class="mx">f=x^2+y^2</span>, <span class="mx">f_y=2y</span> are continuous everywhere ⇒ <strong>yes</strong>, a unique solution exists near <span class="mx">x=0</span>. [4p]</p>
+<p><strong>c)</strong> <span class="mx">f_y=2y^{-1/3}</span> is not continuous (not even defined) at <span class="mx">y=0</span>, so no rectangle around <span class="mx">(0,0)</span> works: the theorem does <strong>not</strong> apply. [4p] Indeed <span class="mx">y\equiv0</span> works, and <span class="mx">y=x^3</span>: <span class="mx">y'=3x^2=3(x^3)^{2/3}</span>, <span class="mx">y(0)=0</span> ✓ — uniqueness fails. [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u2-o1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · Lipschitz · Picard interval</span></div>
+<p><strong>a)</strong> Define the Lipschitz condition with respect to <span class="mx">y</span>. Show that if <span class="mx">f_y</span> is continuous on a closed rectangle <span class="mx">R</span>, then <span class="mx">f</span> is Lipschitz on <span class="mx">R</span>. Is the converse true?</p>
+<p><strong>b)</strong> For <span class="mx">y'=y^2,\ y(0)=1</span> on <span class="mx">R:\ |x|\le a,\ |y-1|\le b</span>, find <span class="mx">M</span> and the Picard interval <span class="mx">h=\min\{a,b/M\}</span>. What is the largest <span class="mx">h</span> you can get by choosing <span class="mx">b</span>? Compare with the exact solution.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u2-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">f</span> is Lipschitz in <span class="mx">y</span> on <span class="mx">D</span> if <span class="mx">\exists L&gt;0</span>: <span class="mx">|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|</span> for all <span class="mx">(x,y_1),(x,y_2)\in D</span>. [4p]</p>
+<p>If <span class="mx">f_y</span> is continuous on the closed rectangle it is bounded, <span class="mx">|f_y|\le L</span>. By the MVT, <span class="mx">|f(x,y_1)-f(x,y_2)|=|f_y(x,\xi)||y_1-y_2|\le L|y_1-y_2|</span>. [5p] The converse is false: <span class="mx">f=|y|</span> is Lipschitz with <span class="mx">L=1</span> (<span class="mx">\big||y_1|-|y_2|\big|\le|y_1-y_2|</span>) but <span class="mx">f_y</span> does not exist at <span class="mx">y=0</span>. [3p]</p>
+<p><strong>b)</strong> On <span class="mx">R</span>, <span class="mx">|y|\le1+b</span>, so <span class="mx">M=(1+b)^2</span> and <span class="mx">h=\min\left\{a,\dfrac{b}{(1+b)^2}\right\}</span>. [5p]</p>
+<p><span class="mx">g(b)=\dfrac{b}{(1+b)^2}</span>: <span class="mx">g'(b)=\dfrac{1-b}{(1+b)^3}=0\Rightarrow b=1</span>, <span class="mx">g(1)=\tfrac14</span>. So (for <span class="mx">a\ge\tfrac14</span>) the best guaranteed interval is <span class="ansbox"><span class="mx">|x|\le\tfrac14</span></span> [5p]</p>
+<p>Exact: <span class="mx">-y^{-1}=x+C</span>, <span class="mx">y=\dfrac1{1-x}</span>, which exists on <span class="mx">(-\infty,1)</span>. The theorem only guarantees a (smaller) interval. [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u3-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Separable · y′ = f(ax+by+c)</span></div>
+<p><strong>a)</strong> Solve <span class="mx">y'=(x+y+1)^2</span>.</p>
+<p><strong>b)</strong> Solve the IVP <span class="mx">y'=\dfrac{e^{x-y}}{1+e^x},\ y(0)=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u3-z1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> Let <span class="mx">u=x+y+1</span>: <span class="mx">u'=1+y'=1+u^2</span>. [4p] Separable: <span class="mx">\dfrac{du}{1+u^2}=dx\Rightarrow\arctan u=x+C</span>. [5p]</p>
+<p><span class="ansbox"><span class="mx">y=\tan(x+C)-x-1</span></span> [3p]</p>
+<p><strong>b)</strong> <span class="mx">e^y\,dy=\dfrac{e^x}{1+e^x}dx\Rightarrow e^y=\ln(1+e^x)+C</span>. [7p] <span class="mx">y(0)=0</span>: <span class="mx">1=\ln2+C\Rightarrow C=1-\ln2</span>. [3p]</p>
+<p><span class="ansbox"><span class="mx">y=\ln\!\big(\ln(1+e^x)+1-\ln2\big)</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u4-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Reducible to homogeneous</span></div>
+<p>Solve <span class="mx">(x+y-2)\,dx+(x-y+4)\,dy=0</span> by moving the origin to the intersection of the lines <span class="mx">x+y-2=0</span>, <span class="mx">x-y+4=0</span>. Check your answer by showing that the equation is also exact.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u4-z1-s"><span class="sn">Çözüm</span>
+<p>Intersection: <span class="mx">x+y=2,\ x-y=-4\Rightarrow(x,y)=(-1,3)</span>. Put <span class="mx">x=X-1,\ y=Y+3</span>: <span class="mx">(X+Y)dX+(X-Y)dY=0</span> (homogeneous). [6p]</p>
+<p><span class="mx">Y=vX</span>, <span class="mx">dY=v\,dX+X\,dv</span>: <span class="mx">(1+v)dX+(1-v)(v\,dX+X\,dv)=0\Rightarrow(1+2v-v^2)dX+X(1-v)dv=0</span>. [6p]</p>
+<p><span class="mx">\dfrac{dX}{X}+\dfrac{1-v}{1+2v-v^2}dv=0\Rightarrow\ln|X|+\tfrac12\ln|1+2v-v^2|=C\Rightarrow X^2+2XY-Y^2=C</span>. [7p]</p>
+<p><span class="ansbox"><span class="mx">(x+1)^2+2(x+1)(y-3)-(y-3)^2=C</span></span> [2p]</p>
+<p>Check: <span class="mx">M_y=1=N_x</span> ⇒ exact; <span class="mx">F=\tfrac{x^2}2+xy-2x-\tfrac{y^2}2+4y</span>, and <span class="mx">2F</span> differs from the answer above only by a constant ✓ [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u5-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Integrating factor μ(y)</span></div>
+<p>Solve <span class="mx">(2xy^2-3y^3)\,dx+(7-3xy^2)\,dy=0</span>. (Show that the equation is not exact and find an integrating factor depending only on <span class="mx">y</span>.)</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u5-z1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">M_y=4xy-9y^2</span>, <span class="mx">N_x=-3y^2</span>: not exact. [4p]</p>
+<div class="mathblock"><span class="mx d">\frac{N_x-M_y}{M}=\frac{6y^2-4xy}{y^2(2x-3y)}=\frac{-2y(2x-3y)}{y^2(2x-3y)}=-\frac2y\ \Rightarrow\ \mu=e^{\int-2/y\,dy}=y^{-2}.</span></div>
+<p>[8p] New equation: <span class="mx">(2x-3y)dx+\left(\dfrac7{y^2}-3x\right)dy=0</span>, <span class="mx">M_y=-3=N_x</span> ✓ [3p]</p>
+<p><span class="mx">F=x^2-3xy+g(y)</span>, <span class="mx">F_y=-3x+g'(y)=\dfrac7{y^2}-3x\Rightarrow g=-\dfrac7y</span>. [6p]</p>
+<p><span class="ansbox"><span class="mx">x^2-3xy-\dfrac7y=C</span></span>, and <span class="mx">y\equiv0</span> (lost when multiplying by <span class="mx">y^{-2}</span>) is also a solution. [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-k1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Linear · IVP</span></div>
+<p>Solve the IVP <span class="mx">y'+\dfrac2xy=x^2,\ y(1)=1\ (x&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-k1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">P=\tfrac2x</span>, <span class="mx">\mu=e^{\int P}=x^2</span>. [5p] <span class="mx">(x^2y)'=x^4\Rightarrow x^2y=\dfrac{x^5}5+C</span>. [7p]</p>
+<p><span class="mx">y=\dfrac{x^3}5+\dfrac C{x^2}</span>; <span class="mx">y(1)=\tfrac15+C=1\Rightarrow C=\tfrac45</span>. [5p]</p>
+<p><span class="ansbox"><span class="mx">y=\dfrac{x^3}5+\dfrac4{5x^2}</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · linear equation structure</span></div>
+<p>Consider <span class="mx">y'+P(x)y=Q(x)</span> with <span class="mx">P,Q</span> continuous on an interval <span class="mx">I</span>.</p>
+<p><strong>a)</strong> Derive the general solution formula using the integrating factor <span class="mx">\mu=e^{\int P\,dx}</span>.</p>
+<p><strong>b)</strong> Show that if <span class="mx">y_1,y_2</span> are two solutions, then <span class="mx">y_1-y_2</span> solves the homogeneous equation <span class="mx">y'+Py=0</span>. Conclude that the general solution is <span class="mx">y=y_p+Ce^{-\int P\,dx}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">\mu'=P\mu</span>. Multiply: <span class="mx">\mu y'+P\mu y=\mu Q\iff(\mu y)'=\mu Q</span>. [6p] Integrate:</p>
+<div class="mathblock"><span class="mx d">y=e^{-\int P\,dx}\left(\int Q\,e^{\int P\,dx}dx+C\right).</span></div>
+<p>[4p]</p>
+<p><strong>b)</strong> <span class="mx">(y_1-y_2)'+P(y_1-y_2)=(y_1'+Py_1)-(y_2'+Py_2)=Q-Q=0</span>. [5p] The homogeneous equation is separable: <span class="mx">y_h=Ce^{-\int P\,dx}</span>. So any solution <span class="mx">y</span> satisfies <span class="mx">y-y_p=Ce^{-\int P}</span> for one fixed particular solution <span class="mx">y_p</span>, i.e. <span class="mx">y=y_p+Ce^{-\int P\,dx}</span>. [5p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-o1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · Bernoulli & Riccati reductions</span></div>
+<p><strong>a)</strong> Show that the substitution <span class="mx">v=y^{1-n}</span> (<span class="mx">n\ne0,1</span>) turns the Bernoulli equation <span class="mx">y'+P(x)y=Q(x)y^n</span> into a linear equation.</p>
+<p><strong>b)</strong> Let <span class="mx">y_1</span> be a particular solution of the Riccati equation <span class="mx">y'=P(x)+Q(x)y+R(x)y^2</span>. Show that <span class="mx">y=y_1+\dfrac1v</span> gives a linear equation for <span class="mx">v</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> Divide by <span class="mx">y^n</span>: <span class="mx">y^{-n}y'+Py^{1-n}=Q</span>. [3p] <span class="mx">v=y^{1-n}\Rightarrow v'=(1-n)y^{-n}y'</span>. [3p] So</p>
+<div class="mathblock"><span class="mx d">\frac{v'}{1-n}+Pv=Q\iff v'+(1-n)P\,v=(1-n)Q\quad\text{(linear)}.</span></div>
+<p>[5p]</p>
+<p><strong>b)</strong> <span class="mx">y'=y_1'-\dfrac{v'}{v^2}</span>; right side: <span class="mx">P+Qy_1+\dfrac Qv+R\left(y_1^2+\dfrac{2y_1}v+\dfrac1{v^2}\right)</span>. [5p] Since <span class="mx">y_1'=P+Qy_1+Ry_1^2</span>, these terms cancel: [3p]</p>
+<div class="mathblock"><span class="mx d">-\frac{v'}{v^2}=\frac{Q+2Ry_1}{v}+\frac R{v^2}\ \Longrightarrow\ v'+(Q+2Ry_1)v=-R\quad\text{(linear)}.</span></div>
+<p>[6p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Theory · Clairaut singular solution = envelope</span></div>
+<p>Consider the Clairaut equation <span class="mx">y=xy'+f(y')</span> with <span class="mx">f''\neq0</span>.</p>
+<p><strong>a)</strong> Show that the singular solution <span class="mx">x=-f'(p),\ y=-pf'(p)+f(p)</span> has slope <span class="mx">dy/dx=p</span>, and that at the point with parameter <span class="mx">p=c</span> it touches the line <span class="mx">y=cx+f(c)</span> of the general solution. (So the singular solution is the envelope of the family.)</p>
+<p><strong>b)</strong> Apply this to <span class="mx">y=xy'+\dfrac1{y'}</span>: give the general solution and the singular solution in cartesian form.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-z1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">\dfrac{dx}{dp}=-f''(p)</span>, <span class="mx">\dfrac{dy}{dp}=-f'(p)-pf''(p)+f'(p)=-pf''(p)</span>. [5p] Hence <span class="mx">\dfrac{dy}{dx}=\dfrac{-pf''(p)}{-f''(p)}=p</span> (here <span class="mx">f''\neq0</span> is used). [3p]</p>
+<p>At <span class="mx">p=c</span>: <span class="mx">cx+f(c)=-cf'(c)+f(c)=y</span>, so the point lies on the line <span class="mx">y=cx+f(c)</span>, and the curve's slope there is <span class="mx">c</span> = the slope of the line: they are tangent. [5p]</p>
+<p><strong>b)</strong> <span class="mx">f(p)=\tfrac1p</span>. General solution: <span class="ansbox"><span class="mx">y=cx+\tfrac1c</span></span> [4p]</p>
+<p>Singular: <span class="mx">x=-f'(p)=\dfrac1{p^2}</span>, <span class="mx">y=xp+\dfrac1p=\dfrac2p</span>. Then <span class="mx">y^2=\dfrac4{p^2}=4x</span> ⇒ <span class="ansbox"><span class="mx">y^2=4x</span></span> [8p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-k1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · Wronskian · superposition</span></div>
+<p><strong>a)</strong> Define the Wronskian of <span class="mx">y_1,y_2</span> and state how it is used to test linear independence of two solutions of <span class="mx">y''+p(x)y'+q(x)y=0</span>.</p>
+<p><strong>b)</strong> Show that <span class="mx">e^x</span> and <span class="mx">e^{2x}</span> form a fundamental set of solutions of <span class="mx">y''-3y'+2y=0</span>, and write the general solution.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-k1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">W(y_1,y_2)=\begin{vmatrix}y_1&amp;y_2\\y_1'&amp;y_2'\end{vmatrix}=y_1y_2'-y_1'y_2</span>. [4p] For two solutions on an interval where <span class="mx">p,q</span> are continuous: they are linearly independent <span class="mx">\iff W\neq0</span> at some (equivalently every) point of the interval. [5p]</p>
+<p><strong>b)</strong> <span class="mx">(e^x)''-3(e^x)'+2e^x=(1-3+2)e^x=0</span>; <span class="mx">(4-6+2)e^{2x}=0</span> ✓ [4p] <span class="mx">W=e^x\cdot2e^{2x}-e^x\cdot e^{2x}=e^{3x}\neq0</span> ⇒ independent, a fundamental set. [4p]</p>
+<p>By superposition <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}</span></span> [3p]</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2171","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js"></script>

@@ -1,0 +1,10 @@
+<div class="mbdn-soru-metin">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>Let $n=\tfrac1{\sqrt3}(1,1,1)$ and $\theta=\tfrac{2\pi}3$. (a) Using the Rodrigues formula $R(\theta,n)=I_3+\sin\theta\,N+(1-\cos\theta)N^2$ (where $Nx=n\wedge x$), compute $R e_1$. (b) Explain why $Re_2=e_3$ and $Re_3=e_1$, and write the matrix $R$. (c) Find the image of $x=(1,2,3)$ and check that $\nm{Rx}=\nm x$.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="inner"><p>(a) [10p] $N^2x=n\wedge(n\wedge x)=\ip nx n-x$, so $Rx=\cos\theta\,x+\sin\theta\,(n\wedge x)+(1-\cos\theta)\ip nx n$.
+ With $\cos\theta=-\tfrac12$, $\sin\theta=\tfrac{\sqrt3}2$, $n\wedge e_1=\tfrac1{\sqrt3}(0,1,-1)$, $\ip n{e_1}=\tfrac1{\sqrt3}$:
+ $Re_1=(-\tfrac12,0,0)+(0,\tfrac12,-\tfrac12)+\tfrac32\cdot\tfrac13(1,1,1)=(0,1,0)=e_2$.
+ <br>(b) [6p] $n$ is symmetric in the coordinates, so the cyclic relabelling $x\to y\to z\to x$ commutes with $R$: $Re_2=e_3$, $Re_3=e_1$. Columns of $R$ are the images: $R=\begin{pmatrix}0&amp;0&amp;1\\1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}$ (trace $0=1+2\cos\theta$ ✓).
+ <br>(c) [4p] $Rx=1\cdot e_2+2e_3+3e_1=(3,1,2)$, $\nm{Rx}=\sqrt{14}=\nm x$ ✓</p></div>
+</div>
