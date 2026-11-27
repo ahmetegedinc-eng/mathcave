@@ -133,6 +133,7 @@ const Hesap = (() => {
   });
 
   const MESAJLAR = [
+    [/permission denied for table/i, "sunucuda tablo izinleri eksik (site yöneticisi kurulum SQL'ini çalıştırmalı). İlerlemen bu tarayıcıda güvende."],
     [/invalid login credentials/i, "E-posta ya da şifre yanlış."],
     [/already registered|already been registered/i, "Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene."],
     [/email not confirmed/i, "E-postanı henüz onaylamadın. Gelen kutundaki onay bağlantısına tıkla."],
