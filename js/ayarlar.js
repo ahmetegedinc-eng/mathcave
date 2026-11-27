@@ -22,7 +22,7 @@ const AYARLAR = {
   // veriyi koruyan şey araclar/supabase-kurulum.sql'deki güvenlik kurallarıdır.
   // "service_role" / "secret" anahtarını ASLA buraya yazma.
   hesap: {
-    supabaseUrl: "", // ör. "https://abcdefgh.supabase.co"
-    anonKey: "",
+    supabaseUrl: "https://epmqxlmsmmnravvoolrf.supabase.co", // ör. "https://abcdefgh.supabase.co"
+    anonKey: "sb_publishable_J6EDsUPsWaU2T4cLbCeUMw_qnVhSo7a",
   },
 };
