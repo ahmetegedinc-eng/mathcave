@@ -5,6 +5,9 @@
  *  - ?sec=t1a,t3b   : yalnızca seçilen sayfaları gösterir (günün testi, karma deneme)
  *  - ?sinav=2v      : yalnızca o sınavın sayfalarını (ve "genel" sayfaları) gösterir
  *  - vize.html?soru=a,b&baslik=…&sure=90 : vize oluşturucunun seçtiği soruları gösterir
+ *  - ?yazdir=1      : PDF/yazdırma görünümü (menü gizli, bütün formüller işlenir, yazdırma açılır);
+ *                     &cozum=1 test/vize çözümlerini de ekler, &ad=… dosya adı, &otomatik=0 yazdırmayı açmaz.
+ *                     tumu.html = notlar + testler + vizeler ("Tüm dersi PDF indir")
  *  - kenar menüsünü bu dosyada olmayan başlıklardan temizler
  *  - başka bölümdeki sayfalara giden bağlantıları o bölümün dosyasına yönlendirir
  *  - ilerlemeyi kaydeder: görülen sayfalar, "çalıştım" işaretleri, test skorları, kaldığın yer
@@ -13,10 +16,14 @@
   "use strict";
   var C = window.MBDN || {};
   var doc = document;
-  var ETIKET = { notlar: "Notlar", testler: "Testler", vizeler: "Örnek Vizeler", formul: "Formül Kâğıdı" };
+  var ETIKET = { notlar: "Notlar", testler: "Testler", vizeler: "Örnek Vizeler", formul: "Formül Kâğıdı", tumu: "Tüm Ders" };
   var params = new URLSearchParams(location.search);
   var sec = params.get("sec");
   var hepsi = function (sel, kok) { return [].slice.call((kok || doc).querySelectorAll(sel)); };
+
+  // ---- 0) PDF / yazdırma: ?yazdir=1[&cozum=1][&cizim=1][&ad=Başlık] -----------
+  var yazdir = !!params.get("yazdir");
+  if (yazdir) yazdirmaHazirla();
 
   // ---- 1) seçili sayfalar ----------------------------------------------------
   if (sec) {
@@ -102,7 +109,7 @@
       localStorage.setItem(ANAHTAR, JSON.stringify(d));
     } catch (e) {}
   }
-  if (!C.k || C.b === "formul" || C.b === "vize") return;
+  if (!C.k || C.b === "formul" || C.b === "vize" || C.b === "tumu" || yazdir) return;
 
   var sayfalar = hepsi("section.sheet");
 
@@ -199,6 +206,67 @@
     };
     new MutationObserver(oku_).observe(kutu, { childList: true, characterData: true, subtree: true });
   });
+  function yazdirmaHazirla() {
+    // Bazı defterler formülleri ekrana geldikçe işler (IntersectionObserver). Defterin kendi
+    // betiklerinden önce çalıştığımız için gözlemciyi "hepsi hemen görünür" diyen bir sürümle
+    // değiştiriyoruz: böylece bütün formüller defterin kendi ayarlarıyla hemen işlenir.
+    var Gozlemci = function (cb) { this.cb = cb; };
+    Gozlemci.prototype.observe = function (el) {
+      var o = this;
+      setTimeout(function () { o.cb([{ target: el, isIntersecting: true, intersectionRatio: 1 }], o); }, 0);
+    };
+    Gozlemci.prototype.unobserve = Gozlemci.prototype.disconnect = function () {};
+    Gozlemci.prototype.takeRecords = function () { return []; };
+    window.IntersectionObserver = Gozlemci;
+
+    // Çözümler: notlardakiler hep açık; test ve vizelerdekiler yalnızca &cozum=1 ise.
+    var cozum = params.get("cozum") === "1", B = C.B || {};
+    hepsi("section.sheet").forEach(function (s) {
+      var b = B[s.id] || C.b;
+      hepsi("details", s).forEach(function (d) {
+        if (cozum || b === "notlar" || b === "formul") d.open = true;
+        else d.classList.add("mbdn-yazdirma");
+      });
+    });
+    if (params.get("ad")) doc.title = params.get("ad");
+
+    var st = doc.createElement("style");
+    st.textContent =
+      "#side,#menuBtn,.mbdn-yazdirma{display:none!important}" +
+      "main{margin:0 auto!important;max-width:920px}" +
+      ".mbdn-bant{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;padding:10px 16px;background:#103b24;color:#fff;font:500 14px/1.4 system-ui,-apple-system,sans-serif;text-align:center}" +
+      ".mbdn-bant button{font:600 14px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:0;background:#3ddc84;color:#04130a;cursor:pointer}" +
+      ".mbdn-bant button:disabled{opacity:.6;cursor:wait}" +
+      "@media print{" +
+        "@page{margin:12mm 11mm}" +
+        ".mbdn-bant{display:none!important}" +
+        "html,body{background:#fff!important}" +
+        "main{max-width:none!important;padding:0!important;margin:0!important}" +
+        "section.sheet{box-shadow:none!important;margin:0!important;border-radius:0!important}" +
+        "section.sheet+section.sheet{break-before:page}" +
+        "details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}" +
+        "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+      "}";
+    doc.head.appendChild(st);
+
+    var bant = doc.createElement("div");
+    bant.className = "mbdn-bant";
+    bant.innerHTML = "<span>Sayfa hazırlanıyor… Formüller işleniyor.</span><button type=\"button\" disabled>Yazdır / PDF olarak kaydet</button>";
+    doc.body.insertBefore(bant, doc.body.firstChild);
+    var btn = bant.querySelector("button");
+    btn.addEventListener("click", function () { window.print(); });
+    window.addEventListener("load", function () {
+      var hazir = function () {
+        bant.firstChild.innerHTML = "Yazdırma penceresinde hedef olarak <b>PDF olarak kaydet</b>i seç. " +
+          "iPad/iPhone'da: Yazdır → önizlemeyi iki parmakla büyüt → Paylaş → <b>Dosyalar'a Kaydet</b>.";
+        btn.disabled = false;
+        if (params.get("otomatik") !== "0") window.print();
+      };
+      var yaziTipi = doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve();
+      yaziTipi.then(function () { setTimeout(hazir, 700); });
+    });
+  }
+
   function vizeHazirla() {
     var bolum = doc.querySelector(".mbdn-vize");
     if (!bolum) return;

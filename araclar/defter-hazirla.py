@@ -206,14 +206,21 @@ def hazirla(d, dizin):
     os.makedirs(klasor, exist_ok=True)
     gruplar = {k: [i for i in bilgiler if bolum_of[i] == k] for k in BOLUM_SIRASI}
     gruplar["formul"] = [i for i in d.get("formul", []) if i in bilgiler]
+    # tumu.html: notlar + testler + vizeler tek dosyada (yalnızca "PDF indir" için, ?yazdir=1 ile açılır)
+    gruplar["tumu"] = gruplar["notlar"] + gruplar["testler"] + gruplar["vizeler"]
     sinav_haritasi = {i: s for i, s in sinav_of.items() if s != "genel"}
     for bolum, ids in gruplar.items():
         ayar = dict(k=d["kod"], b=bolum, R=yer, S=sinav_haritasi)
+        if bolum == "tumu":
+            ayar["B"] = {i: bolum_of[i] for i in ids}
         ek = ("\n<script>window.MBDN=" + json.dumps(ayar, ensure_ascii=False, separators=(",", ":")) +
               ";</script>\n<script src=\"../defter-ek.js\"></script>\n")
         govde_html = "\n".join(bilgiler[i]["parca"] for i in ids)
+        # Kalem en sonda yüklenir: defterin kendi betikleri sayfaları kurduktan sonra katman ekler.
+        kalem = "<script src=\"../defter-kalem.js\"></script>\n"
+        son = arka.replace("</body>", kalem + "</body>", 1) if "</body>" in arka else arka + kalem
         with open(os.path.join(klasor, bolum + ".html"), "w", encoding="utf-8") as f:
-            f.write(on + govde_html + ek + arka)
+            f.write(on + govde_html + ek + son)
     boyut = {b: round(os.path.getsize(os.path.join(klasor, b + ".html")) / 1e6, 2) for b in gruplar}
     gizli = len(d["sayfalar"]) - len(gorunen)
     print("   ", {k: len(v) for k, v in gruplar.items()}, f"gizli: {gizli}", "MB:", boyut)

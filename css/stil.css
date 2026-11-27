@@ -545,6 +545,15 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .yeni-rozet { font-size: 11px; font-weight: 700; color: #04130a; background: var(--vurgu); padding: 2px 7px; border-radius: 999px; }
 .bh-tamam { color: var(--vurgu); font-weight: 700; }
 .bh-bekliyor { margin: 2px 0 0; }
+/* ---- PDF indir menüsü ---- */
+.pdf-menu { position: relative; }
+.pdf-menu > summary { list-style: none; }
+.pdf-menu > summary::-webkit-details-marker { display: none; }
+.pdf-panel { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; width: min(320px, calc(100vw - 32px)); display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 12px; background: var(--kart); border: 1px solid var(--cizgi); box-shadow: var(--golge); }
+.pdf-baslik { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+.pdf-panel hr { border: 0; border-top: 1px solid var(--cizgi); margin: 8px 0; width: 100%; }
+.pdf-panel .buton { margin-top: 10px; align-self: flex-start; }
+.pdf-panel .kucuk-metin { margin: 8px 0 0; }
 @media (max-width: 1180px) {
   .ana-menu a { padding: 6px 8px; font-size: 13px; }
   .arama-buton span, .arama-buton kbd { display: none; }

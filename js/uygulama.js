@@ -510,6 +510,10 @@
           </div>
           <div class="sekme-araclar">
             ${d.dizin.havuz ? `<a class="buton ikincil kucuk" href="#/vize?ders=${d.slug}">Vize oluştur</a>` : ""}
+            <details class="pdf-menu" id="pdf-menu">
+              <summary class="buton ikincil kucuk">PDF indir</summary>
+              <form class="pdf-panel" id="pdf-form"></form>
+            </details>
             <a class="ikon-buton" id="yeni-sekme" target="_blank" rel="noopener" title="Yeni sekmede aç" aria-label="Yeni sekmede aç">↗</a>
             <button class="ikon-buton" id="tam-ekran" title="Tam ekran" aria-label="Tam ekran">⤢</button>
           </div>
@@ -591,6 +595,41 @@
       } catch (e) {}
     });
     $("#tam-ekran").addEventListener("click", () => (cerceve.requestFullscreen ? cerceve.requestFullscreen() : null));
+
+    // PDF indir: yazdırma görünümünü yeni sekmede açar (tarayıcının "PDF olarak kaydet"i).
+    const pdfMenu = $("#pdf-menu"), pdfForm = $("#pdf-form");
+    const PDF_SECENEK = [
+      ["tumu", "Tüm ders", "notlar, testler ve örnek vizeler"],
+      ["notlar", "Notlar", `${d.dizin.notlar.length} sayfa`],
+      ["testler", "Testler", `${d.dizin.testler.length} test`],
+      ["vizeler", "Örnek vizeler", `${d.dizin.vizeler.length} vize`],
+    ].filter(([b]) => b === "tumu" || d.dizin[b].length);
+    const pdfCiz = () => {
+      const secili = (pdfForm.elements.ne && pdfForm.elements.ne.value) || (mevcut.bolum && mevcut.bolum !== "formul" ? mevcut.bolum : "tumu");
+      pdfForm.innerHTML = `
+        <p class="pdf-baslik">Ne indirmek istiyorsun?</p>
+        ${PDF_SECENEK.map(([b, ad, ac]) => `<label class="onay"><input type="radio" name="ne" value="${b}" ${b === secili ? "checked" : ""}><span>${ad} <small class="soluk">· ${ac}</small></span></label>`).join("")}
+        <hr>
+        <label class="onay"><input type="checkbox" name="cozum"><span>Test ve vize çözümlerini de ekle</span></label>
+        <label class="onay"><input type="checkbox" name="cizim"><span>Kalemle çizdiklerimi de ekle</span></label>
+        ${sinav ? `<label class="onay"><input type="checkbox" name="sinav" checked><span>Yalnızca ${SINAV_AD[sinav]} konuları</span></label>` : ""}
+        <button class="buton kucuk" type="submit">PDF hazırla</button>
+        <p class="kucuk-metin soluk">Yeni sekmede yazdırma penceresi açılır; hedef olarak <b>PDF olarak kaydet</b>i seç.</p>`;
+    };
+    pdfMenu.addEventListener("toggle", () => { if (pdfMenu.open) pdfCiz(); });
+    pdfForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = pdfForm.elements, b = f.ne.value;
+      const ad = `${d.ad} — ${PDF_SECENEK.find((x) => x[0] === b)[1]}`;
+      const q = new URLSearchParams({ yazdir: "1", ad });
+      if (f.cozum.checked) q.set("cozum", "1");
+      if (f.cizim.checked) q.set("cizim", "1");
+      if (f.sinav && f.sinav.checked) q.set("sinav", sinav);
+      window.open(defterYolu(d, b, "?" + q.toString()), "_blank", "noopener");
+      pdfMenu.open = false;
+    });
+    const pdfDisari = (e) => { if (pdfMenu.open && !pdfMenu.contains(e.target)) pdfMenu.open = false; };
+    document.addEventListener("click", pdfDisari);
     const depoDinle = (e) => { if (!e.key || e.key.startsWith("mbdn.")) ozetCiz(); };
     window.addEventListener("storage", depoDinle);
     window.addEventListener("resize", yukseklik);
@@ -601,7 +640,7 @@
     return {
       anahtar: d.slug,
       guncelle: ([, b, sid]) => { goster(b, sid ? decodeURIComponent(sid) : null); return true; },
-      yokEt: () => { window.removeEventListener("storage", depoDinle); window.removeEventListener("resize", yukseklik); },
+      yokEt: () => { window.removeEventListener("storage", depoDinle); window.removeEventListener("resize", yukseklik); document.removeEventListener("click", pdfDisari); },
     };
   }
 

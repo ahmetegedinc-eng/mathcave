@@ -14,7 +14,7 @@
  *   mbdn.oturum  : Supabase oturumu (eşitlenmez)
  */
 const Hesap = (() => {
-  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik"];
+  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim"];
 
   // ---- birleştirme (ilk girişte: tarayıcıdaki hesapsız ilerleme + hesaptaki) ----
   const nesne = (x) => x && typeof x === "object" && !Array.isArray(x);
@@ -49,6 +49,19 @@ const Hesap = (() => {
         if (!Array.isArray(yerel) || !Array.isArray(uzak)) return yerel;
         const kimlik = (s) => s.id || JSON.stringify(s), gorulen = new Set(), r = [];
         for (const s of [...yerel, ...uzak]) if (!gorulen.has(kimlik(s))) { gorulen.add(kimlik(s)); r.push(s); }
+        return r;
+      }
+      case "mbdn.cizim": {
+        // Kalem çizimleri: { ders: { sayfa: { z, c } } } — her sayfada en son değişen kalır.
+        if (!nesne(yerel) || !nesne(uzak)) return yerel;
+        const r = {};
+        for (const ders of new Set([...Object.keys(uzak), ...Object.keys(yerel)])) {
+          const a = yerel[ders] || {}, b = uzak[ders] || {};
+          r[ders] = {};
+          for (const id of new Set([...Object.keys(b), ...Object.keys(a)])) {
+            r[ders][id] = !(id in a) ? b[id] : !(id in b) ? a[id] : ((a[id].z || 0) >= (b[id].z || 0) ? a[id] : b[id]);
+          }
+        }
         return r;
       }
       case "mbdn.son":
@@ -150,8 +163,18 @@ const Hesap = (() => {
     for (const k of ANAHTARLAR) {
       const u = uz[k] || 0, y = meta.zaman[k] || 0;
       if (u > y) {
-        const ham = k in (satir.veri || {}) ? JSON.stringify(satir.veri[k]) : null;
-        ls.koy(k, ham); meta.anlik[k] = ham; meta.zaman[k] = u; uzaktanGeldi = true;
+        let deger = k in (satir.veri || {}) ? satir.veri[k] : null;
+        let zaman = u;
+        if (k === "mbdn.cizim" && y) {
+          // Çizimler sayfa sayfa birleştirilir: iki cihazda farklı sayfalara çizilenler kaybolmaz.
+          let yerel = null;
+          try { yerel = JSON.parse(ls.al(k)); } catch (e) {}
+          const birlesik = birlestir(k, yerel, deger);
+          if (JSON.stringify(birlesik) !== JSON.stringify(deger)) { yereldeYeni = true; zaman = Date.now(); }
+          deger = birlesik;
+        }
+        const ham = deger == null ? null : JSON.stringify(deger);
+        ls.koy(k, ham); meta.anlik[k] = ham; meta.zaman[k] = zaman; uzaktanGeldi = true;
       } else if (y > u) yereldeYeni = true;
     }
     metaYaz();
