@@ -1,4 +1,4 @@
-# Matematik Bölümü Ders Notları
+# MathCave — Matematik Bölümü Ders Notları
 
 Derleme adımı olmayan, tamamen statik bir site. Her şey tarayıcıda çalışır:
 dosyaları herhangi bir statik barındırmaya (GitHub Pages, Netlify, Cloudflare Pages…)

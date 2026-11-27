@@ -1,5 +1,5 @@
 /*
- * Matematik Bölümü Ders Notları — tek sayfalık uygulama.
+ * MathCave — tek sayfalık uygulama.
  * Adresler (#/…):
  *   /                           ana sayfa
  *   /ders/<ders>[/<bölüm>[/<sayfa>]]   ders sayfası (bölüm: notlar, testler, vizeler, formul)
@@ -325,7 +325,7 @@
   // ---------------- ana sayfa ----------------
   let sinifFiltresi = "hazir";
   function anaSayfa() {
-    document.title = AYARLAR.siteAdi;
+    document.title = `${AYARLAR.siteAdi} — Matematik Bölümü Ders Notları`;
     const son = Depo.oku("mbdn.son", null);
     const sonDers = son && dersKod(son.k);
     // kapak sayfasının başlığı ("… Notları") bilgi taşımıyor; yalnızca bölüm adını göster
@@ -369,6 +369,7 @@
     app.innerHTML = `
       <section class="giris kap">
         <h1>${kacis(AYARLAR.siteAdi)}</h1>
+        <p class="giris-alt">${kacis(AYARLAR.slogan)}</p>
         <div class="arama-alan">
           <div class="arama-kutu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
