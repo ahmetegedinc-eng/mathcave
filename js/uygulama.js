@@ -1793,7 +1793,6 @@
   // ders.json'daki "eklendi" tarihi (araç yeni sayfalara kendisi yazar) ve "hafta" numarasına göre.
   const GUN = 86400000;
   const tarihOku = (s) => { const [y, a, g] = String(s).split("-").map(Number); return new Date(y, a - 1, g).getTime(); };
-  const kisaTarih = (t) => tarihMetni(new Date(t), { day: "numeric", month: "long" });
   function haftaninEklenenleri() {
     const tumu = [];
     for (const d of HAZIR) for (const b of ["notlar", "testler", "vizeler"]) {
@@ -1811,7 +1810,7 @@
   }
   function buHafta() {
     document.title = `Bu hafta — ${AYARLAR.siteAdi}`;
-    const { secilen, bas, son, guncel } = haftaninEklenenleri();
+    const { secilen, guncel } = haftaninEklenenleri();
     const kayit = Depo.ilerleme();
     const yeniMi = new Set(secilen.map((o) => o.d.kod + "/" + o.x.id));
     const dersler = HAZIR.filter((d) => secilen.some((o) => o.d === d)).map((d) => {
@@ -1838,34 +1837,50 @@
       return { d, k, gruplar: sirali };
     });
 
-    const yeni = (d, x) => yeniMi.has(d.kod + "/" + x.id) ? `<span class="yeni-rozet">yeni</span>` : "";
-    const tamam = (bitti) => bitti ? `<span class="bh-tamam" title="Tamamlandı">✓</span>` : "";
-    const konu = ({ d, k }, g) => {
-      const ad = g.not ? g.not.ad : g.testler.length ? "Testler" : "Örnek vizeler";
-      return `<div class="bh-konu">
-        <div class="bh-konu-bas">${g.hafta ? `<span class="bh-hafta">${g.hafta}. hafta</span>` : ""}<h3>${kacis(ad)}</h3>
-          ${g.not && g.not.s ? `<span class="bh-sinav">${SINAV_AD[g.not.s] || ""}</span>` : ""}</div>
-        <div class="bh-baglar">
-          ${g.not ? `<a class="bh-bag" href="${dersYolu(d, "notlar", g.not.id)}"><span class="bh-tur">Not</span><b>Konuyu oku</b>${yeni(d, g.not)}${tamam(k[g.not.id] && k[g.not.id].c)}</a>` : ""}
-          ${g.testler.map((t) => `<a class="bh-bag" href="${dersYolu(d, "testler", t.id)}"><span class="bh-tur">Test</span><b>${kacis(t.ad)}</b>${t.z ? `<span class="etiket ${ZORLUK_SINIF[t.z] || ""}">${t.z}</span>` : ""}${yeni(d, t)}${tamam(k[t.id] && (k[t.id].n || k[t.id].c))}</a>`).join("")}
-          ${g.vizeler.map((v) => `<a class="bh-bag" href="${dersYolu(d, "vizeler", v.id)}"><span class="bh-tur">Vize</span><b>${kacis(v.ad)}</b>${yeni(d, v)}</a>`).join("")}
-          ${g.not && !g.testler.length ? `<p class="kucuk-metin soluk bh-bekliyor">Bu konunun testleri yakında eklenecek.</p>` : ""}
-        </div>
-      </div>`;
+    // Gün akışı: her konu, derste işlendiği güne (yoksa eklendiği güne) göre tek satır.
+    const ilkTarih = (g) => {
+      const x = g.not || g.testler[0] || g.vizeler[0];
+      return tarihOku((g.not && g.not.i) || (x && x.e) || "");
     };
+    const satirlar = [];
+    for (const x of dersler) for (const g of x.gruplar) satirlar.push({ ...x, g, t: ilkTarih(g) });
+    const gunler = new Map();
+    for (const r of satirlar.sort((a, b) => a.t - b.t)) {
+      if (!gunler.has(r.t)) gunler.set(r.t, []);
+      gunler.get(r.t).push(r);
+    }
+    const kisaDers = (d) => d.ad.replace(/^Matematik /, "");
+    const satir = ({ d, k, g }) => {
+      const ad = g.not ? g.not.ad : g.testler.length ? "Testler" : "Örnek vizeler";
+      const hedef = g.not ? dersYolu(d, "notlar", g.not.id) : g.testler.length ? dersYolu(d, "testler", g.testler[0].id) : dersYolu(d, "vizeler", g.vizeler[0].id);
+      const bitti = g.not && k[g.not.id] && k[g.not.id].c;
+      const testler = g.testler.length
+        ? `<span class="bh-testler">${g.testler.map((t) => {
+            const yapildi = k[t.id] && (k[t.id].n || k[t.id].c);
+            const harf = (t.id.match(/([a-z])$/) || ["", "•"])[1].toUpperCase();
+            return `<a class="bh-test ${ZORLUK_SINIF[t.z] || ""}${yapildi ? " yapildi" : ""}" href="${dersYolu(d, "testler", t.id)}" title="${kacis(t.ad)}${t.z ? " · " + t.z : ""}${yapildi ? " · çözüldü" : ""}">${harf}</a>`;
+          }).join("")}</span>`
+        : g.not ? `<span class="bh-az">test yakında</span>` : "";
+      return `<li class="bh-satir">
+        <span class="bh-nokta${bitti ? " bitti" : ""}" aria-hidden="true"></span>
+        <a class="bh-konu-bag" href="${hedef}"><span class="bh-ders-ad">${kacis(kisaDers(d))}</span>${kacis(ad)}</a>
+        ${testler}
+      </li>`;
+    };
+    const haftaNo = Math.max(0, ...satirlar.map((r) => r.g.hafta || 0));
     app.innerHTML = `
       <section class="kap sayfa-ust">
-        <h1>${guncel ? "Bu haftanın notları" : "Son eklenen notlar"}</h1>
-        <p class="alt">${secilen.length
-          ? `${kisaTarih(bas)} – ${kisaTarih(son)} arasında eklenen konular ve testleri. Hepsi dersin notlarında da yerinde duruyor.`
-          : "Yeni not eklendiğinde o haftanın konuları ve testleri burada ders ders görünecek."}</p>
+        <h1>${guncel ? "Bu hafta" : "Son eklenenler"}</h1>
+        <p class="alt">${satirlar.length
+          ? `${haftaNo ? haftaNo + ". hafta · " : ""}Derste işlenenler, güne göre. Harfler konunun testleri: <span class="bh-ornek kolay">yeşil</span> kolay, <span class="bh-ornek orta">sarı</span> orta, <span class="bh-ornek zor">kırmızı</span> zor.`
+          : "Yeni not eklendiğinde o haftanın konuları burada güne göre görünecek."}</p>
       </section>
       <section class="kap">
-        ${dersler.length ? `<div class="bh-liste">${dersler.map((x) => `
-          <article class="panel bh-ders">
-            <div class="bh-ders-ust"><span class="kod-cip">${kacis(x.d.kod)}</span><h2><a href="${dersYolu(x.d)}">${kacis(x.d.ad)}</a></h2></div>
-            ${x.gruplar.map((g) => konu(x, g)).join("")}
-          </article>`).join("")}</div>` : `
+        ${satirlar.length ? `<div class="bh-akis">${[...gunler].map(([t, rs]) => `
+          <div class="bh-gun">
+            <h2 class="bh-gun-ad">${kacis(isNaN(t) ? "Tarihsiz" : tarihMetni(new Date(t)))}</h2>
+            <ul class="bh-satirlar">${rs.map(satir).join("")}</ul>
+          </div>`).join("")}</div>` : `
           <div class="bos-kutu"><div class="bos-simge" aria-hidden="true">∅</div><h2>Henüz yeni not eklenmedi</h2>
             <p>Bu hafta eklenen notlar burada görünecek. O zamana kadar tüm notlar ders sayfalarında.</p><a class="buton" href="#/">Derslere git</a></div>`}
       </section>`;
