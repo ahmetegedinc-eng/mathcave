@@ -308,7 +308,14 @@
   // Tercih: localStorage "mbdn.gece" = "1" (bütün defterler ve sekmeler için ortak).
   function geceKur() {
     var GECE = "mbdn.gece", kok = doc.documentElement;
-    var acikMi = function () { try { return localStorage.getItem(GECE) === "1"; } catch (e) { return false; } };
+    // Hiç seçim yapılmadıysa cihazın koyu/açık ayarı izlenir; düğmeye basınca seçim kaydedilir.
+    var sistem = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    var acikMi = function () {
+      var k = null;
+      try { k = localStorage.getItem(GECE); } catch (e) {}
+      if (k === "1" || k === "0") return k === "1";
+      return !!(sistem && sistem.matches);
+    };
     var st = doc.createElement("style");
     st.textContent =
       "html.mbdn-gece,html.mbdn-gece body{background:#17191a!important}" +
@@ -337,6 +344,7 @@
       uygula();
     });
     window.addEventListener("storage", function (e) { if (e.key === GECE) uygula(); });
+    if (sistem && sistem.addEventListener) sistem.addEventListener("change", uygula);
     uygula();
     doc.body.appendChild(btn);
   }

@@ -1,0 +1,284 @@
+// =====================================================================
+//  TEKRAR KARTLARI  —  önemli formüller ve teoremler (Pratik → Tekrar kartları)
+//
+//  Her kart bir K`…` bloğudur, satır satır:
+//    1. satır : <ders kodu> <konu sayfası id'si> <Formül|Teorem> <kart id'si>
+//    2. satır : ön yüz (soru)
+//    3. satır : arka yüz (cevap)
+//    4. satır : (isteğe bağlı) kısa not
+//  Matematik: $…$ satır içi, $$…$$ blok (KaTeX). Ters eğik çizgiler olduğu gibi yazılır.
+//  Kart id'si ilerleme kaydının anahtarıdır (mbdn.kartlar): değiştirirsen o kartın geçmişi sıfırlanır.
+//  Dikkat: "$" işaretinden hemen sonra "{" yazma (JS'de ${ özel anlamlıdır); "$ {" ya da "$\{" kullan.
+// =====================================================================
+
+const KARTLAR = (() => {
+  const K = (s) => {
+    const [meta, on, arka, not = ""] = s.raw[0].trim().split("\n").map((x) => x.trim());
+    const [d, konu, tur, id] = meta.split(/\s+/);
+    return { id: d + ":" + id, d, konu, tur, on, arka, not };
+  };
+  return [
+  // ---------------------------------------------------------------- Analiz 3
+  K`MAT2041 u2 Teorem a3-iki-yol
+İki değişkenli bir limitin var olmadığını nasıl gösterirsin?
+İki farklı yol boyunca ($y=mx$, $y=mx^2$, $x=my^2$, …) farklı değerler ya da farklı ardışık limitler bulunursa limit yoktur.
+Ardışık limitlerin eşit çıkması limitin var olduğunu göstermez.`,
+  K`MAT2041 u2 Teorem a3-kutupsal
+Kutupsal koordinatlarla bir limitin var olduğunu nasıl gösterirsin?
+$x=r\cos\theta,\ y=r\sin\theta$ ile $$|f-L|\le g(r)\xrightarrow[r\to0]{}0$$ ve $g$, $\theta$'dan bağımsız olmalı.
+Sınır $\theta$'ya bağlı kalırsa sonuç çıkmaz; sıkıştırma ya da ε–δ dene.`,
+  K`MAT2041 u3 Teorem a3-sureklilik
+$f$'nin $(a,b)$'de sürekli olmasının üç şartı nedir?
+$f(a,b)$ tanımlı, $\displaystyle\lim_{(x,y)\to(a,b)}f$ var ve $\displaystyle\lim_{(x,y)\to(a,b)}f=f(a,b)$.
+Heine–Cantor: kompakt kümede sürekli ⇒ düzgün sürekli.`,
+  K`MAT2041 u4 Formül a3-kismi-tanim
+Kısmi türevin tanımı: $f_x(a,b)=\ ?$
+$$f_x(a,b)=\lim_{h\to0}\frac{f(a+h,b)-f(a,b)}{h}$$
+Parçalı fonksiyonda özel noktada yalnızca tanım kullanılır. Kısmi türevler, $f$'nin süreksiz olduğu bir noktada da var olabilir.`,
+  K`MAT2041 u5 Teorem a3-schwarz
+Schwarz teoremi: $f_{xy}=f_{yx}$ ne zaman garanti?
+$f_{xy}$ ve $f_{yx}$, $(a,b)$'de sürekli ise $f_{xy}(a,b)=f_{yx}(a,b)$.
+Kontrol: $f_{xy}(0,0)=\lim_{h\to0}\frac{f_x(0,h)-f_x(0,0)}h$, $f_{yx}(0,0)=\lim_{h\to0}\frac{f_y(h,0)-f_y(0,0)}h$.`,
+  K`MAT2041 u6 Formül a3-zincir
+$z=f(x,y)$, $x=x(t)$, $y=y(t)$ için $z_t$ ve $z_{tt}$?
+$$z_t=f_xx_t+f_yy_t,\qquad z_{tt}=f_{xx}x_t^2+2f_{xy}x_ty_t+f_{yy}y_t^2+f_xx_{tt}+f_yy_{tt}$$
+Ağaç diyagramı: her yol boyunca çarp, yolları topla.`,
+  K`MAT2041 u7 Formül a3-tam-dif
+Tam diferansiyel $dz$ ve $d^2z$?
+$$dz=f_x\,dx+f_y\,dy,\qquad d^2z=f_{xx}dx^2+2f_{xy}\,dx\,dy+f_{yy}dy^2$$
+$\Delta z=dz+\varepsilon_1\Delta x+\varepsilon_2\Delta y$; $d^3z$'de katsayılar $1,3,3,1$.`,
+  K`MAT2041 u8 Formül a3-lineer-yak
+$(a,b)$ çevresinde lineer yaklaşım (teğet düzlem)?
+$$L(x,y)=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$$
+$f(a+\Delta x,b+\Delta y)\approx f+f_x\Delta x+f_y\Delta y$; bağıl hata $df/f$.`,
+  K`MAT2041 u9 Teorem a3-kapali
+Kapalı fonksiyon teoremi: $F(x,y,z)=0$ ne zaman $z=z(x,y)$ tanımlar, türevleri nedir?
+$F(P_0)=0$, birinci kısmi türevler $P_0$ çevresinde sürekli ve $F_z(P_0)\neq0$ ise; $$z_x=-\frac{F_x}{F_z},\qquad z_y=-\frac{F_y}{F_z}$$
+Tek değişkende $F(x,y)=0$: $y'=-F_x/F_y$.`,
+  K`MAT2041 u10 Formül a3-jacobian
+$u(x,y),\,v(x,y)$ için Jacobian $\dfrac{D(u,v)}{D(x,y)}$?
+$$\frac{D(u,v)}{D(x,y)}=\begin{vmatrix}u_x&u_y\\v_x&v_y\end{vmatrix}$$
+Fonksiyonlar satırlara, değişkenler sütunlara. Kutupsal: $\frac{D(x,y)}{D(\rho,\theta)}=\rho$; küresel: $r^2\sin\varphi$.`,
+  K`MAT2041 u10 Teorem a3-jk1
+Ters dönüşümün Jacobian'ı ve Jacobian'lar için zincir kuralı?
+$$\frac{D(x,y)}{D(u,v)}=\frac{1}{\dfrac{D(u,v)}{D(x,y)}},\qquad\frac{D(u,v)}{D(t,s)}=\frac{D(u,v)}{D(x,y)}\cdot\frac{D(x,y)}{D(t,s)}$$
+İspat: $u=f_1,\ v=f_2$ özdeşliklerini $u$ ve $v$'ye göre türet, Cramer.`,
+  K`MAT2041 u10 Teorem a3-bagimlilik
+$u,v$ fonksiyonel bağımlı mı? Nasıl test edilir?
+$\dfrac{D(u,v)}{D(x,y)}\equiv0$ (bir bölgede özdeş olarak) ⇔ bağımlı: $v=F(u)$ gibi bir ilişki var.
+Yalnızca bir noktada 0 olması yetmez. İlişkiyi bulmak için bir değişkeni yok et.`,
+  K`MAT2041 u11 Teorem a3-sistem
+$F(u,v,x,y)=0,\ G(u,v,x,y)=0$ sistemi $u(x,y),v(x,y)$'yi ne zaman tanımlar? $u_x=\ ?$
+$P_0$'da $F=G=0$, kısmi türevler sürekli ve $\dfrac{D(F,G)}{D(u,v)}\neq0$ ise; $$u_x=-\frac{D(F,G)/D(x,v)}{D(F,G)/D(u,v)},\qquad v_x=-\frac{D(F,G)/D(u,x)}{D(F,G)/D(u,v)}$$
+Pay: paydadaki Jacobian'da türevi aranan değişkenin yerine türev alınan değişkeni yaz, başına eksi koy.`,
+  K`MAT2041 u12 Formül a3-donusum
+Değişken dönüşümünde ($z=z(u,v)$, $u,v$ $x,y$'nin fonksiyonu) $z_x$ ve $\dfrac{\partial}{\partial x}z_u$?
+$$z_x=z_uu_x+z_vv_x,\qquad\frac{\partial}{\partial x}(z_u)=z_{uu}u_x+z_{uv}v_x$$
+$z_u$ sabit değildir! Katsayı değişkene bağlıysa çarpım kuralını unutma. Sonda katsayıları $u,v$ cinsinden yaz.`,
+
+  // ---------------------------------------------------------------- Diferansiyel Denklemler 1
+  K`MAT2171 u2 Teorem dd-picard
+$y'=f(x,y)$, $y(x_0)=y_0$ için varlık–teklik teoremi?
+$f$ ve $f_y$, $(x_0,y_0)$ çevresindeki $R$ dikdörtgeninde sürekli ise $|x-x_0|\le h$ üzerinde tek çözüm var: $$h=\min\Big\{a,\frac bM\Big\},\qquad M=\max_R|f|$$
+Koşullar sağlanmazsa "çözüm yok" değil, "teorem bir şey söylemez".`,
+  K`MAT2171 u3 Formül dd-ayrilabilir
+Ayrılabilir denklem nasıl çözülür, neye dikkat?
+$$\frac{dy}{h(y)}=g(x)\,dx\ \Rightarrow\ \int\frac{dy}{h(y)}=\int g(x)\,dx+C$$
+$h(y)=0$ köklerini kontrol et: sabit (kayıp) çözümler. $y'=f(ax+by+c)$ ⇒ $u=ax+by+c$.`,
+  K`MAT2171 u4 Formül dd-homojen
+Homojen denklemi ($y'=F(y/x)$) çözen dönüşüm?
+$$y=ux,\qquad dy=u\,dx+x\,du$$
+Test: $M(tx,ty)=t^\alpha M$, $N$ için aynı $\alpha$. $\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}$: doğrular kesişiyorsa $x=X+x_0,\ y=Y+y_0$.`,
+  K`MAT2171 u5 Teorem dd-tam
+$M\,dx+N\,dy=0$ ne zaman tam, nasıl çözülür?
+Tam ⇔ $M_y=N_x$. $$f=\int M\,dx+g(y),\qquad f_y=N\Rightarrow g'(y),\qquad f(x,y)=C$$`,
+  K`MAT2171 u5 Formül dd-carpan
+Yalnız $x$'e ya da yalnız $y$'ye bağlı integral çarpanı?
+$$\lambda(x)=e^{\int\frac{M_y-N_x}{N}dx},\qquad\lambda(y)=e^{\int\frac{N_x-M_y}{M}dy}$$
+Üsteki kesir yalnız $x$'e (ya da $y$'ye) bağlı çıkmalı.`,
+  K`MAT2171 u6 Formül dd-lineer
+$y'+P(x)y=Q(x)$'in genel çözümü?
+$$y=e^{-\int P\,dx}\left[\int e^{\int P\,dx}Q\,dx+C\right]$$
+Önce $y'$'nün katsayısını 1 yap. $\lambda=e^{\int P}$, $(\lambda y)'=\lambda Q$.`,
+  K`MAT2171 u7 Formül dd-bernoulli
+Bernoulli denklemi $y'+Py=Qy^n$ ($n\neq0,1$) hangi dönüşümle lineer olur?
+$v=y^{1-n}$: $$v'+(1-n)Pv=(1-n)Q$$
+$n>0$ ise $y\equiv0$ da çözüm.`,
+  K`MAT2171 u7 Formül dd-riccati
+Riccati $y'=Py^2+Qy+R$, bir çözüm $y_1$ biliniyor: dönüşüm ve yeni denklem?
+$y=y_1+\dfrac1u$: $$u'+(2Py_1+Q)u=-P$$`,
+  K`MAT2171 u8 Formül dd-clairaut
+Clairaut $y=xp+f(p)$: genel ve tekil çözüm?
+Genel: $y=cx+f(c)$. Tekil: $x=-f'(p),\ y=xp+f(p)$'den $p$'yi yok et.
+Türev: $p'\,(x+f'(p))=0$. Lagrange $y=xg(p)+f(p)$: $x$'e göre lineer denklem çıkar.`,
+  K`MAT2171 u9 Teorem dd-wronskian
+Wronskian ve lineer bağımsızlık?
+$$W(y_1,\dots,y_n)=\begin{vmatrix}y_1&\cdots&y_n\\y_1'&\cdots&y_n'\\\vdots&&\vdots\\y_1^{(n-1)}&\cdots&y_n^{(n-1)}\end{vmatrix}\neq0\ \Rightarrow\ \text{bağımsız}$$
+$n$ bağımsız çözüm ⇒ genel çözüm $c_1y_1+\dots+c_ny_n$; homojen olmayanda $y=y_c+y_p$.`,
+  K`MAT2171 u9 Formül dd-karakteristik
+Karakteristik denklemin kökleri → çözümler?
+Basit reel $m$: $e^{mx}$ · $k$ katlı $m$: $e^{mx},xe^{mx},\dots,x^{k-1}e^{mx}$ · $a\pm bi$: $e^{ax}\cos bx,\ e^{ax}\sin bx$
+Katlı karmaşık kökte $1,x,\dots,x^{k-1}$ ile çarp.`,
+  K`MAT2171 u10 Teorem dd-uc
+Belirsiz katsayılar (UC) yönteminde çakışma kuralı?
+UC kümesinin bir elemanı $y_c$'de varsa bütün kümeyi, çakışma kalmayacak en küçük $x^k$ ile çarp.
+$\sin bx$ varsa $\cos bx$ da alınır. Kaydırma: $L(D)[e^{ax}w]=e^{ax}L(D+a)w$.`,
+  K`MAT2171 u10 Formül dd-parametre
+Parametrelerin değişimi (2. mertebe, $y''+py'+qy=g$): $u_1',u_2'$?
+$$u_1'=-\frac{y_2g}{W},\qquad u_2'=\frac{y_1g}{W},\qquad y_p=u_1y_1+u_2y_2$$
+Önce $y''$'nün katsayısını 1 yap. $W=y_1y_2'-y_1'y_2$.`,
+  K`MAT2171 u11 Formül dd-parametre-n
+$n$. mertebede parametrelerin değişimi: $v_k'$ nasıl bulunur?
+Katsayı matrisi Wronskian matrisi, sağ taraf $(0,\dots,0,f/a_0)^T$: $$v_k'=\frac{W_k}{W}$$
+$W_k$: $W$'nin $k$. sütunu $(0,\dots,0,f/a_0)^T$ ile değiştirilmiş hâli.`,
+  K`MAT2171 u12 Formül dd-euler
+Cauchy–Euler denkleminde $x=e^t$ ile $xy'$ ve $x^2y''$?
+$$x\frac{dy}{dx}=\frac{dy}{dt},\qquad x^2\frac{d^2y}{dx^2}=\frac{d^2y}{dt^2}-\frac{dy}{dt}$$
+Genel: $x^nD^n=D_1(D_1-1)\cdots(D_1-n+1)$, $D_1=\frac d{dt}$.`,
+  K`MAT2171 u12 Formül dd-euler-kok
+Cauchy–Euler: $y=x^m$ denemesinin kökleri → çözümler?
+Reel farklı: $x^{m_1},x^{m_2}$ · çift kök: $x^m,\ x^m\ln x$ · $\alpha\pm\beta i$: $x^\alpha\cos(\beta\ln x),\ x^\alpha\sin(\beta\ln x)$
+2. mertebede karakteristik denklem: $a_0m(m-1)+a_1m+a_2=0$.`,
+  K`MAT2171 u13 Formül dd-mertebe
+Mertebe düşürme: $y$ yoksa / $x$ yoksa hangi dönüşüm?
+$y$ yok: $y'=t(x)$, $y''=t'$. $x$ yok: $y'=p(y)$, $$y''=p\frac{dp}{dy}$$
+Bölerken kaybolan çözümleri ($t=0$, $p=0$ …) kontrol et.`,
+  K`MAT2171 u10 Formül dd-integraller
+$\int\sec x\,dx$, $\int\tan x\,dx$, $\int\cot x\,dx$?
+$$\int\sec x\,dx=\ln|\sec x+\tan x|,\quad\int\tan x\,dx=-\ln|\cos x|,\quad\int\cot x\,dx=\ln|\sin x|$$`,
+
+  // ---------------------------------------------------------------- Analitik Geometri 1
+  K`MAT2141 k1 Teorem ag-cerceve
+Çerçeve değişimi $Y=AX+C$: $A$ ve $C$ ne?
+$C$: eski başlangıç noktasının yeni koordinatları; $A$'nın sütunları: eski baz vektörlerinin yeni koordinatları.
+Türetme: $\vv{Q_0P}=\vv{Q_0P_0}+\vv{P_0P}$.`,
+  K`MAT2141 k2 Formül ag-egik
+Eğik koordinatlarda ($\omega$ açılı birim eksenler) uzaklık?
+$$d^2=\Delta x^2+\Delta y^2+2\,\Delta x\,\Delta y\cos\omega$$
+Alan: $\tfrac12|u_1v_2-u_2v_1|\sin\omega$.`,
+  K`MAT2141 k2 Formül ag-kutupsal
+Kutupsal koordinatlarda iki nokta arası uzaklık ve $OAB$ alanı?
+$$d^2=r_1^2+r_2^2-2r_1r_2\cos(\theta_2-\theta_1),\qquad\text{Alan}=\tfrac12|r_1r_2\sin(\theta_2-\theta_1)|$$
+$\tan\theta=y/x$'te çeyreği kontrol et.`,
+  K`MAT2141 k3 Formül ag-kuresel
+Küresel koordinatlar (ders gösterimi, $\theta$ $xy$-düzleminden)?
+$$x=\rho\cos\theta\cos\alpha,\quad y=\rho\cos\theta\sin\alpha,\quad z=\rho\sin\theta$$
+$\rho^2=x^2+y^2+z^2$, $\theta=\arcsin\frac z\rho$. Ders kitabında $\varphi=\frac\pi2-\theta$.`,
+  K`MAT2141 k4 Formül ag-karma
+Karma çarpım: $\ip{\alpha\wedge\beta}{\gamma}=\ ?$ Sıfır olması ne demek?
+$$\ip{\alpha\wedge\beta}{\gamma}=\det(\alpha,\beta,\gamma)=\ip{\alpha}{\beta\wedge\gamma}$$
+Devirli yer değiştirmede değişmez; $=0$ ⇔ üç vektör aynı düzlemde.`,
+  K`MAT2141 k4 Teorem ag-ciftvektorel
+Çift vektörel çarpım $(\alpha\wedge\beta)\wedge\gamma$ ve $\alpha\wedge(\beta\wedge\gamma)$?
+$$(\alpha\wedge\beta)\wedge\gamma=\ip\alpha\gamma\beta-\ip\beta\gamma\alpha,\qquad\alpha\wedge(\beta\wedge\gamma)=\ip\alpha\gamma\beta-\ip\alpha\beta\gamma$$
+Jacobi: $\sum_{\text{devirli}}(\alpha\wedge\beta)\wedge\gamma=0$.`,
+  K`MAT2141 k4 Teorem ag-lagrange
+Lagrange özdeşliği?
+$$\ip{\alpha\wedge\beta}{\gamma\wedge\delta}=\ip\alpha\gamma\ip\beta\delta-\ip\alpha\delta\ip\beta\gamma$$
+Sonuç: $\nm{\alpha\wedge\beta}=\nm\alpha\nm\beta\sin\theta$.`,
+  K`MAT2141 k5 Formül ag-hacim
+Paralelkenar, üçgen, paralelyüz ve dörtyüzlü için alan/hacim?
+Paralelkenar $\nm{\alpha\wedge\beta}$ · üçgen $\tfrac12\nm{\vv{AB}\wedge\vv{AC}}$ · paralelyüz $|\det(\alpha,\beta,\gamma)|$ · dörtyüzlü $\tfrac16|\det(\vv{AB},\vv{AC},\vv{AD})|$
+Yükseklik $=\dfrac{|\det|}{\nm{\alpha\wedge\beta}}$.`,
+  K`MAT2141 k6 Formül ag-rodrigues
+Rodrigues: $n$ birim eksen etrafında $\theta$ dönmesinin matrisi?
+$$R(\theta,n)=I+\sin\theta\,N+(1-\cos\theta)N^2,\qquad N=\begin{pmatrix}0&-n_3&n_2\\n_3&0&-n_1\\-n_2&n_1&0\end{pmatrix}$$
+$Rn=n$, $R^{-1}=R^t$, $\det R=1$, $\operatorname{tr}R=1+2\cos\theta$. Ekseni önce normalize et.`,
+  K`MAT2141 k7 Formül ag-hesse
+Düzlemde noktanın doğruya uzaklığı ve Hesse normal biçimi?
+$$d=\frac{|ax_0+by_0+c|}{\sqrt{a^2+b^2}},\qquad x\cos\alpha+y\sin\alpha-p=0$$
+Hesse: $ax+by+c$'yi $\mp\sqrt{a^2+b^2}$'ye böl (işaret $c$'nin tersi).`,
+  K`MAT2141 k8 Formül ag-nokta-dogru
+Uzayda $P$ noktasının $d$ doğrusuna ($R\in d$, doğrultu $u$) uzaklığı?
+$$\operatorname{dist}(P,d)=\frac{\nm{\vv{RP}\wedge u}}{\nm u}$$
+Ayak noktası $S$: $\ip{\vv{PS}}u=0$. Simetrik nokta $P'=2M-P$.`,
+  K`MAT2141 k9 Teorem ag-iki-dogru
+Uzayda iki doğrunun konumu nasıl belirlenir? Aykırı doğrular arası uzaklık?
+$u_1\parallel u_2$: $\vv{AB}\parallel u_1$ ise çakışık, değilse paralel. $u_1\nparallel u_2$: $\det(u_1,u_2,\vv{AB})=0$ kesişir, $\neq0$ aykırı. $$\operatorname{dist}=\frac{|\det(u_1,u_2,\vv{AB})|}{\nm{u_1\wedge u_2}}$$`,
+  K`MAT2141 k10 Formül ag-nokta-duzlem
+Noktanın $Ax+By+Cz+D=0$ düzlemine uzaklığı?
+$$\operatorname{dist}(P,H)=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$$
+Paralel düzlemler: $\frac{|D_1-D_2|}{\nm n}$. Doğru–düzlem açısı: $\sin\varphi=\frac{|\ip un|}{\nm u\nm n}$.`,
+  K`MAT2141 k10 Teorem ag-uc-duzlem
+Üç düzlemin konumu (rank ile)?
+rank$A$ = rank$[A|B]$ = 3: tek nokta · = 2: bir doğru · = 1: çakışık. rank$A$ < rank$[A|B]$: ortak nokta yok (paralel / prizma).
+Düzlem demeti: $H_1+\lambda H_2=0$.`,
+  K`MAT2141 k11 Formül ag-elips
+Elips $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ ($a>b$): odaklar, dışmerkezlik, doğrultmanlar?
+$$c^2=a^2-b^2,\quad F=(\pm c,0),\quad e=\frac ca<1,\quad x=\pm\frac{a^2}{c}$$
+Tanım: $\nm{\vv{PF_1}}+\nm{\vv{PF_2}}=2a$.`,
+  K`MAT2141 k11 Formül ag-hiperbol
+Hiperbol $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$: odaklar, asimptotlar, dışmerkezlik?
+$$c^2=a^2+b^2,\quad F=(\pm c,0),\quad y=\pm\frac bax,\quad e=\frac ca>1,\quad x=\pm\frac{a^2}c$$
+Tanım: $\big|\nm{\vv{PF_1}}-\nm{\vv{PF_2}}\big|=2a$.`,
+  K`MAT2141 k11 Teorem ag-dismerkezlik
+Koniklerin dışmerkezlikle ortak tanımı?
+$\nm{\vv{PF}}=e\cdot d(P,\ \text{doğrultman})$: $e<1$ elips, $e=1$ parabol, $e>1$ hiperbol ($e=0$: çember).
+Parabol $y^2=4cx$: odak $(c,0)$, doğrultman $x=-c$.`,
+  K`MAT2141 k12 Formül ag-oteleme
+Genel konikte ötelemeyle ($x=x'+h,\ y=y'+k$) merkez ve yeni sabit terim?
+Merkez: $f_x=f_y=0$, yani $2Ah+Bk+D=0,\ Bh+2Ck+E=0$. $$F'=f(h,k)=\tfrac12(Dh+Ek)+F$$
+$A,B,C$ değişmez. Merkez tek ⇔ $\Delta=4AC-B^2\neq0$.`,
+
+  // ---------------------------------------------------------------- Cebir 1
+  K`MAT2091 n-cyclic Teorem cb-mertebe
+$a^m=e$ ise $O(a)$ hakkında ne söylenir?
+$$a^m=e\iff O(a)\mid m$$
+$a^n=e$ ⇒ $O(a)=n$ demek yanlış; yalnızca $O(a)\mid n$.`,
+  K`MAT2091 n-cyclic Formül cb-kuvvet
+$O(a^t)=\ ?$
+$$O(a^t)=\frac{O(a)}{\gcd(O(a),t)}$$
+$|\langle a\rangle|=O(a)$; mertebesi $n$ olan devirli grubun $\varphi(n)$ üreteci var.`,
+  K`MAT2091 n-groups Formül cb-esit-mertebe
+$O(a^{-1})$, $O(gag^{-1})$ ve $O(ab)$ için eşitlikler?
+$$O(a^{-1})=O(a),\qquad O(gag^{-1})=O(a),\qquad O(ab)=O(ba)$$`,
+  K`MAT2091 n-coset Teorem cb-lagrange
+Lagrange teoremi ve bölüm grubunun mertebesi?
+$$|G|=[G:H]\,|H|,\qquad|G/N|=\frac{|G|}{|N|}$$
+Tersi yanlış: $A_4$'ün 6 elemanlı alt grubu yok.`,
+  K`MAT2091 n-coset Formül cb-hk
+$|HK|=\ ?$
+$$|HK|=\frac{|H|\,|K|}{|H\cap K|}$$
+$HK$ her zaman alt grup değil: $\langle(1\,2)\rangle\langle(1\,3)\rangle\subset S_3$.`,
+  K`MAT2091 n-perm Formül cb-sayilar
+$|S_n|$, $|A_n|$, $|U_n|$?
+$$|S_n|=n!,\qquad|A_n|=\frac{n!}{2},\qquad|U_n|=\varphi(n)$$`,
+  K`MAT2091 n-sub Teorem cb-altgrup
+Alt grup testi (tek adım)?
+$H\neq\varnothing$ ($e\in H$) ve $a,b\in H\Rightarrow ab^{-1}\in H$ ise $H\le G$.`,
+  K`MAT2091 n-coset Teorem cb-koset
+Koset eşitliği $aH=bH$ ne zaman?
+$$aH=bH\iff b^{-1}a\in H$$
+Sık hata: $ab^{-1}\in H$ yazmak. $aH=Ha$, "$ah=ha$" demek değildir.`,
+  K`MAT2091 n-perm Formül cb-devir
+Ayrık devirlerin mertebesi, $k$-devrin mertebesi ve eşleniği?
+Ayrık devirler: mertebe = EKOK. $k$-devir: mertebe $k$, $k-1$ transpozisyon. $$\alpha(i_1\,\cdots\,i_k)\alpha^{-1}=(\alpha(i_1)\,\cdots\,\alpha(i_k))$$
+Çarpım sağdan sola; ayrık olmayan devirlerde önce çarp, sonra EKOK.`,
+  K`MAT2091 n-cyclic Teorem cb-asal
+Mertebesi asal olan grup hakkında ne söylenir?
+$|G|=p$ asal ⇒ $G$ devirli ⇒ değişmeli; ayrıca basit.
+Devirli grubun alt grupları devirlidir ve her bölen için tek alt grup vardır.`,
+  K`MAT2091 n-normal Teorem cb-normal
+Normallik testi ve indeks 2 kuralı?
+$H\trianglelefteq G\iff$ her $g\in G,\ h\in H$ için $ghg^{-1}\in H$. $[G:H]=2$ ⇒ $H\trianglelefteq G$.
+Değişmeli grupta her alt grup normal. Tek $k$-mertebeli alt grup normaldir.`,
+  K`MAT2091 n-quot Teorem cb-merkez
+$G/Z(G)$ devirli ise?
+$G$ değişmelidir (ve o zaman $G/Z(G)$ aşikârdır).
+$G/N$ değişmeli $\iff$ bütün komütatörler $N$'de.`,
+  K`MAT2091 n-quot Formül cb-bolum
+Bölüm grubunda $aN=N$ ne zaman, $(aN)^k=\ ?$
+$$aN=N\iff a\in N,\qquad(aN)^k=a^kN$$
+$O(aN)\mid O(a)$ ve $O(aN)\mid|G/N|$; $a^{[G:N]}\in N$.`,
+  K`MAT2091 n-simple Teorem cb-an
+$A_n$'in basitliği?
+$n\ge5$ için $A_n$ basittir. Normal bir alt grubu bir 3-devir ya da $(a\,b)(c\,d)$ içeriyorsa $A_n$'in tamamıdır.`,
+  K`MAT2091 n-cyclic Teorem cb-fermat
+Fermat'nın küçük teoremi?
+$p$ asal ve $p\nmid a$ ise $$a^{p-1}\equiv1\pmod p$$`,
+  K`MAT2091 n-normal Teorem cb-nh
+$N\trianglelefteq G$, $H\le G$ ise $NH$ ve $N\cap H$?
+$$NH\le G,\qquad N\cap H\trianglelefteq H$$
+$H,K\trianglelefteq G$ ve $H\cap K=\{e\}$ ⇒ $hk=kh$.`,
+  ];
+})();

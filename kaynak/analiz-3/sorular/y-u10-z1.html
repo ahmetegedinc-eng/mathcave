@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p><strong>(a)</strong> Show that <span class="mx">u=\dfrac{x+y}{1-xy}</span> and <span class="mx">v=\arctan x+\arctan y</span> <span class="mx">(xy\neq1)</span> are functionally dependent, and find the relation between them.</p>
+<p><strong>(b)</strong> Are <span class="mx">u=x+y</span> and <span class="mx">w=xy</span> functionally dependent? Justify with the Jacobian.</p>
+<p><strong>(c)</strong> Explain why the Jacobian of (a) being <span class="mx">0</span> only at a single point would <em>not</em> be enough.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u10-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">u_x=\dfrac{(1-xy)+y(x+y)}{(1-xy)^2}=\dfrac{1+y^2}{(1-xy)^2}</span>, and by symmetry <span class="mx">u_y=\dfrac{1+x^2}{(1-xy)^2}</span>; <span class="mx">v_x=\dfrac1{1+x^2}</span>, <span class="mx">v_y=\dfrac1{1+y^2}</span>. <strong>(6p)</strong></p>
+<div class="mathblock"><span class="mx d">\frac{D(u,v)}{D(x,y)}=\frac{1+y^2}{(1-xy)^2}\cdot\frac1{1+y^2}-\frac{1+x^2}{(1-xy)^2}\cdot\frac1{1+x^2}=0</span></div><p> identically ⇒ dependent (Theorem 3). <strong>(5p)</strong></p>
+<p>Relation: with <span class="mx">\alpha=\arctan x,\ \beta=\arctan y</span>, <span class="mx">\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}=\dfrac{x+y}{1-xy}</span>, so <span class="mx">u=\tan v</span>. <strong>(6p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\dfrac{D(u,w)}{D(x,y)}=\begin{vmatrix}1&amp;1\\y&amp;x\end{vmatrix}=x-y\not\equiv0</span> ⇒ independent (Theorem 4, contrapositive). <strong>(5p)</strong></p>
+<p><strong>(c)</strong> Theorem 3 needs <span class="mx">\dfrac{D(u,v)}{D(x,y)}=0</span> in a whole neighbourhood; e.g. in (b) the Jacobian vanishes on the line <span class="mx">y=x</span>, yet <span class="mx">u,w</span> are independent. <strong>(3p)</strong></p></div>
+</div>

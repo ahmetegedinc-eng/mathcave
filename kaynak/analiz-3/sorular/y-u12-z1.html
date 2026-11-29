@@ -1,0 +1,18 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Show that in polar coordinates <span class="mx">x=\rho\cos\theta,\ y=\rho\sin\theta</span> the Laplace equation <span class="mx">\dfrac{\partial^2z}{\partial x^2}+\dfrac{\partial^2z}{\partial y^2}=0</span> takes the form</p>
+<div class="mathblock"><span class="mx d">\frac{\partial^2z}{\partial\rho^2}+\frac1\rho\frac{\partial z}{\partial\rho}+\frac1{\rho^2}\frac{\partial^2z}{\partial\theta^2}=0.</span></div>
+<p>(Hint: work from <span class="mx">z=z(x,y)</span> towards <span class="mx">\rho,\theta</span>; assume mixed partials are equal.)</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u12-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p>Here the old variables are functions of the new ones, so differentiate <span class="mx">z(\rho\cos\theta,\rho\sin\theta)</span>:</p>
+<p><span class="mx">z_\rho=z_x\cos\theta+z_y\sin\theta</span>, <span class="mx">z_\theta=\rho(-z_x\sin\theta+z_y\cos\theta)</span>. <strong>(5p)</strong></p>
+<p><span class="mx">z_x,z_y</span> again depend on <span class="mx">\rho,\theta</span> through <span class="mx">x,y</span>: <span class="mx">\dfrac{\partial}{\partial\rho}z_x=z_{xx}\cos\theta+z_{xy}\sin\theta</span>, etc. Hence</p>
+<div class="mathblock"><span class="mx d">z_{\rho\rho}=z_{xx}\cos^2\theta+2z_{xy}\sin\theta\cos\theta+z_{yy}\sin^2\theta.</span></div><p> <strong>(6p)</strong></p>
+<p>For <span class="mx">z_{\theta\theta}</span> the coefficients <span class="mx">-\rho\sin\theta,\ \rho\cos\theta</span> depend on <span class="mx">\theta</span>, so the product rule gives extra first-order terms:</p>
+<div class="mathblock"><span class="mx d">z_{\theta\theta}=\rho^2\big(z_{xx}\sin^2\theta-2z_{xy}\sin\theta\cos\theta+z_{yy}\cos^2\theta\big)-\rho\big(z_x\cos\theta+z_y\sin\theta\big)=\rho^2(\dots)-\rho\,z_\rho.</span></div><p> <strong>(8p)</strong></p>
+<p>Therefore <span class="mx">\dfrac{z_{\theta\theta}}{\rho^2}=z_{xx}\sin^2\theta-2z_{xy}\sin\theta\cos\theta+z_{yy}\cos^2\theta-\dfrac{z_\rho}\rho</span>, and</p>
+<div class="mathblock"><span class="mx d">z_{\rho\rho}+\frac{z_\rho}\rho+\frac{z_{\theta\theta}}{\rho^2}=z_{xx}(\cos^2\theta+\sin^2\theta)+z_{yy}(\sin^2\theta+\cos^2\theta)=z_{xx}+z_{yy}.</span></div>
+<p>So <span class="mx">z_{xx}+z_{yy}=0\iff z_{\rho\rho}+\dfrac1\rho z_\rho+\dfrac1{\rho^2}z_{\theta\theta}=0</span>. <span class="mx">\blacksquare</span> <strong>(6p)</strong></p></div>
+</div>

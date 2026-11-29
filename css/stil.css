@@ -575,9 +575,15 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .kart { min-height: 280px; display: flex; flex-direction: column; }
 .kart-bas { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .kart-bas .kucuk-metin { margin-left: auto; }
-.kart-on { font-family: var(--baslik-font); font-size: clamp(24px, 5vw, 34px); text-align: center; margin: 36px 0 24px; line-height: 1.25; }
+.kart-konu { margin: 10px 0 0; color: var(--soluk); font-size: 13px; text-align: center; }
+.kart-on { font-family: var(--baslik-font); font-size: clamp(19px, 3.6vw, 24px); text-align: center; margin: 22px 0 24px; line-height: 1.4; }
 .kart-arka { text-align: center; border-top: 1px dashed var(--cizgi); padding-top: 18px; }
-.kart-cevap { font-size: 22px; font-weight: 600; color: var(--vurgu); margin: 0 0 8px; }
+.kart-cevap { font-size: 18px; line-height: 1.6; color: var(--yazi); margin: 0 0 10px; }
+.kart-cevap .katex-display { color: var(--vurgu); margin: .7em 0; }
+.kart .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.kart .katex { font-size: 1.08em; }
+.kart-not { font-size: 14px; }
+.kart code.tex { font-family: var(--mono); font-size: .85em; color: var(--soluk); }
 .kart-goster { align-self: center; margin-top: auto; }
 .kart-dugmeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; padding-top: 18px; }
 .kart-dugmeler .buton { justify-content: center; }

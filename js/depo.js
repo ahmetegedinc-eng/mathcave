@@ -10,7 +10,7 @@
  *   mbdn.cizim    : kalem çizimleri (defterler/defter-kalem.js)
  *   mbdn.hatalar  : { KOD: { "sayfa:sıra": {...} } }  hata defteri (defterler/defter-ek.js yazar)
  *   mbdn.kartlar  : { terim: { k: kutu, t: sonraki tekrar, s: son tekrar } }  tekrar kartları
- *   mbdn.gece     : "1" ise defterler gece modunda (yalnızca bu tarayıcı)
+ *   mbdn.gece     : "1"/"0" defterler gece/gündüz modunda; yoksa cihazın koyu ayarı izlenir (yalnızca bu tarayıcı)
  */
 const Depo = (() => {
   const oku = (anahtar, varsayilan) => {

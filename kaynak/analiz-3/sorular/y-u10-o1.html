@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">u=f_1(x,y),\ v=f_2(x,y)</span> have the inverse <span class="mx">x=g_1(u,v),\ y=g_2(u,v)</span>, and let <span class="mx">J=\dfrac{D(u,v)}{D(x,y)}\neq0</span>, <span class="mx">K=\dfrac{D(x,y)}{D(u,v)}</span>.</p>
+<p><strong>(a)</strong> Prove that <span class="mx">J\cdot K=1</span>.</p>
+<p><strong>(b)</strong> Use the result to find <span class="mx">\dfrac{D(\rho,\theta)}{D(x,y)}</span> for polar coordinates <span class="mx">x=\rho\cos\theta,\ y=\rho\sin\theta</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u10-o1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> In <span class="mx">u=f_1(x,y),\ v=f_2(x,y)</span> the variables <span class="mx">x,y</span> are functions of <span class="mx">u,v</span>. Differentiating both identities with respect to <span class="mx">u</span> and then <span class="mx">v</span>:</p>
+<div class="mathblock"><span class="mx d">1=f_{1x}x_u+f_{1y}y_u,\quad 0=f_{2x}x_u+f_{2y}y_u;\qquad 0=f_{1x}x_v+f_{1y}y_v,\quad 1=f_{2x}x_v+f_{2y}y_v.</span></div><p> <strong>(5p)</strong></p>
+<p>Each pair is a linear system with coefficient determinant <span class="mx">J</span>. Cramer: <span class="mx">x_u=\dfrac{f_{2y}}J,\ y_u=-\dfrac{f_{2x}}J,\ x_v=-\dfrac{f_{1y}}J,\ y_v=\dfrac{f_{1x}}J</span>. <strong>(5p)</strong></p>
+<div class="mathblock"><span class="mx d">K=\begin{vmatrix}x_u&amp;x_v\\y_u&amp;y_v\end{vmatrix}=\frac1{J^2}\big(f_{1x}f_{2y}-f_{1y}f_{2x}\big)=\frac{J}{J^2}=\frac1J\ \Rightarrow\ J\cdot K=1.</span></div><p> <strong>(4p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\dfrac{D(x,y)}{D(\rho,\theta)}=\begin{vmatrix}\cos\theta&amp;-\rho\sin\theta\\\sin\theta&amp;\rho\cos\theta\end{vmatrix}=\rho</span>, hence <span class="mx">\dfrac{D(\rho,\theta)}{D(x,y)}=\dfrac1\rho=\dfrac1{\sqrt{x^2+y^2}}</span>. <strong>(6p)</strong></p></div>
+</div>

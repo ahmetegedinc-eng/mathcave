@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>The system <span class="mx">x=u^2-v^2,\ y=2uv</span> defines <span class="mx">u=u(x,y),\ v=v(x,y)</span> near the point <span class="mx">(u,v)=(1,1)</span>, i.e. <span class="mx">(x,y)=(0,2)</span>.</p>
+<p><strong>(a)</strong> Find <span class="mx">u_x,u_y,v_x,v_y</span> in terms of <span class="mx">u,v</span> using the Jacobian formulas.</p>
+<p><strong>(b)</strong> Evaluate them at <span class="mx">(x,y)=(0,2)</span> and check that <span class="mx">\dfrac{D(u,v)}{D(x,y)}\cdot\dfrac{D(x,y)}{D(u,v)}=1</span> there.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u11-o2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> <span class="mx">F=u^2-v^2-x,\ G=2uv-y</span>. <span class="mx">\dfrac{D(F,G)}{D(u,v)}=\begin{vmatrix}2u&amp;-2v\\2v&amp;2u\end{vmatrix}=4(u^2+v^2)</span>. <strong>(4p)</strong></p>
+<p><span class="mx">F_x=-1,F_y=0,G_x=0,G_y=-1</span>:</p>
+<div class="mathblock"><span class="mx d">u_x=-\frac{\begin{vmatrix}-1&amp;-2v\\0&amp;2u\end{vmatrix}}{4(u^2+v^2)}=\frac{u}{2(u^2+v^2)},\quad u_y=-\frac{\begin{vmatrix}0&amp;-2v\\-1&amp;2u\end{vmatrix}}{4(u^2+v^2)}=\frac{v}{2(u^2+v^2)},</span></div>
+<div class="mathblock"><span class="mx d">v_x=-\frac{\begin{vmatrix}2u&amp;-1\\2v&amp;0\end{vmatrix}}{4(u^2+v^2)}=-\frac{v}{2(u^2+v^2)},\quad v_y=-\frac{\begin{vmatrix}2u&amp;0\\2v&amp;-1\end{vmatrix}}{4(u^2+v^2)}=\frac{u}{2(u^2+v^2)}.</span></div><p> <strong>(10p)</strong></p>
+<p><strong>(b)</strong> At <span class="mx">u=v=1</span>: <span class="mx">u_x=u_y=v_y=\tfrac14,\ v_x=-\tfrac14</span>. <span class="mx">\dfrac{D(u,v)}{D(x,y)}=\tfrac14\cdot\tfrac14-\tfrac14\cdot(-\tfrac14)=\tfrac18</span> and <span class="mx">\dfrac{D(x,y)}{D(u,v)}=4(1+1)=8</span>; product <span class="mx">=1</span> ✓ <strong>(6p)</strong></p></div>
+</div>

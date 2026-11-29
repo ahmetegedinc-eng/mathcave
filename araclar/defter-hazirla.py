@@ -196,6 +196,17 @@ def hazirla(d, dizin):
         if k in tumu:
             uyar(f"'{k}' hâlâ geçiyor ({tumu.count(k)} kez)")
 
+    # ---- içerik denetimi: test cevapları, matematik yazımı, kırık bağlantılar ----
+    for sid, b in bilgiler.items():
+        if bolum_of[sid] == "testler":
+            test_denetle(d, sid, b["parca"])
+        for sorun in mat_denetle(b["parca"]):
+            uyar(f"{d['kod']}: sayfalar/{sid}.html: {sorun}")
+    tum_idler = set(re.findall(r'\bid="([^"]+)"', tumu))
+    for hedef in sorted(set(re.findall(r'href="#([^"]+)"', tumu)) - tum_idler):
+        kim = [sid for sid, b in bilgiler.items() if f'href="#{hedef}"' in b["parca"]] or ["menu.html"]
+        uyar(f"{d['kod']}: '#{hedef}' bağlantısı hiçbir yere gitmiyor ({', '.join(kim[:3])})")
+
     # hangi id hangi bölümde? (yalnızca bağlantı hedefi olan id'ler)
     hedefler = set(re.findall(r'href="#([^"]+)"', tumu))
     yer, sayfa_of = {}, {}
@@ -281,6 +292,67 @@ def hazirla(d, dizin):
                             for y in sorted(glob.glob(os.path.join(klasor, "*.html")))}
 
 
+def test_denetle(d, sid, parca):
+    """Çoktan seçmeli her soruda tam bir doğru şık olmalı (data-ok="1" ya da data-ans ↔ data-k)."""
+    bloklar = re.split(r'(?=<div class="q mcq")', parca)[1:]
+    for n, blok in enumerate(bloklar, 1):
+        ans = re.match(r'<div class="q mcq"[^>]*\bdata-ans="([^"]*)"', blok)
+        if ans:
+            harfler = re.findall(r'data-k="([^"]+)"', blok)
+            if ans.group(1) not in harfler:
+                uyar(f"{d['kod']}: {sid} {n}. soru: cevap '{ans.group(1)}' şıklarda yok ({''.join(harfler)})")
+        else:
+            dogru = blok.count('data-ok="1"')
+            if dogru != 1:
+                uyar(f"{d['kod']}: {sid} {n}. soru: {dogru} doğru şık var (tam 1 olmalı)")
+
+
+def _ifade_denetle(tex):
+    """Tek bir TeX ifadesinde kaba yazım denetimi; sorun yoksa None."""
+    t = re.sub(r"\\[{}]", " ", tex.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">"))
+    derinlik = 0
+    for c in t:
+        derinlik += (c == "{") - (c == "}")
+        if derinlik < 0:
+            return "fazla '}'"
+    if derinlik:
+        return "kapanmamış '{'"
+    if len(re.findall(r"\\left\b", t)) != len(re.findall(r"\\right\b", t)):
+        return "\\left / \\right sayısı tutmuyor"
+    acik = re.findall(r"\\(begin|end)\{([a-z*]+)\}", t)
+    yigin = []
+    for tur, ad in acik:
+        if tur == "begin":
+            yigin.append(ad)
+        elif not yigin or yigin.pop() != ad:
+            return f"\\end{{{ad}}} eşleşmiyor"
+    if yigin:
+        return f"\\begin{{{yigin[-1]}}} kapanmamış"
+    return None
+
+
+def mat_denetle(parca):
+    """<span class="mx">…</span> ve $…$ ifadelerinde kapanmamış parantez, eşleşmeyen \\begin/\\end, tek kalan $."""
+    sorunlar = []
+    govde = re.sub(r"<(script|style|svg)\b.*?</\1>", "", parca, flags=re.S)
+    for m in re.finditer(r'<span class="mx(?: d)?">(.*?)</span>', govde, re.S):
+        s = _ifade_denetle(m.group(1))
+        if s:
+            sorunlar.append(f"{s}: {duz_metin(m.group(1))[:60]}")
+    # $…$ (Analitik Geometri): yalnızca etiket dışı metin, \$ hariç
+    metin = re.sub(r"<[^>]+>", " ", re.sub(r'<span class="mx(?: d)?">.*?</span>', "", govde, flags=re.S))
+    metin = metin.replace("\\$", "")
+    if metin.count("$") % 2:
+        sorunlar.append("tek sayıda '$' var (kapanmamış formül)")
+    else:
+        for m in re.finditer(r"\$\$(.+?)\$\$|\$(.+?)\$", metin, re.S):
+            ifade = m.group(1) or m.group(2)
+            s = _ifade_denetle(ifade)
+            if s:
+                sorunlar.append(f"{s}: {re.sub(chr(10), ' ', ifade)[:60]}")
+    return sorunlar
+
+
 ZORLUKLAR = ["Kolay", "Orta", "Zor"]
 TURLER = ["teorik", "uygulama"]
 
@@ -317,6 +389,8 @@ def soru_havuzu(d, ust, arka, sinav_of):
             uyar(f"{d['kod']}: sorular/{qid}.html biçimi bozuk (mbdn-soru-metin / mbdn-cozum)")
             continue
         soru, cozum = m.group(1).strip(), m.group(2).strip()
+        for sorun in mat_denetle(metin):
+            uyar(f"{d['kod']}: sorular/{qid}.html: {sorun}")
         if not cozum.startswith('<div class="inner">'):
             cozum = '<div class="inner">' + cozum + "</div>"
         bloklar.append(

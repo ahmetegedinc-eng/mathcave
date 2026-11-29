@@ -39,6 +39,18 @@
   {
    "id": "u10",
    "ad": "10. Nonhomogeneous Equations — UC Method and Variation of Parameters"
+  },
+  {
+   "id": "u11",
+   "ad": "11. Variation of Parameters — Order n"
+  },
+  {
+   "id": "u12",
+   "ad": "12. The Cauchy–Euler Equation"
+  },
+  {
+   "id": "u13",
+   "ad": "13. Reducing the Order — Missing Variables"
   }
  ],
  "sorular": [
@@ -617,6 +629,127 @@
    "tur": "teorik",
    "konular": [
     "u9"
+   ]
+  },
+  {
+   "id": "y-u11-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u11",
+    "u10"
+   ]
+  },
+  {
+   "id": "y-u11-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u12-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u13-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
    ]
   }
  ]
