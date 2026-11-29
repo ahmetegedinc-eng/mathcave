@@ -72,7 +72,6 @@
     if (!v) return yol + ek;
     return ek.startsWith("?") ? `${yol}?v=${v}&${ek.slice(1)}` : `${yol}?v=${v}${ek}`;
   };
-  const SINAV_AD = { "1v": "1. Vize", "2v": "2. Vize", final: "Final" };
   const dersYolu = (d, b, id) => `#/ders/${d.slug}${b ? "/" + b : ""}${id ? "/" + encodeURIComponent(id) : ""}`;
   function sayfaBul(d, id) {
     if (!d || !d.dizin) return null;
@@ -488,20 +487,10 @@
       return {};
     }
     bolum = BOLUM_AD[bolum] ? bolum : "notlar";
-    // Sınav seçimi: ders birden çok sınavın sayfalarını içeriyorsa görünür.
-    const sinavlar = d.dizin.sinavlar || [];
-    let sinav = (Depo.oku("mbdn.sinav", {}) || {})[d.kod] || "";
-    if (!sinavlar.includes(sinav)) sinav = "";
-    const sayilar = () => {
-      const say = (l) => l.filter((x) => !sinav || !x.s || x.s === sinav).length;
-      return { notlar: say(d.dizin.notlar), testler: say(d.dizin.testler), vizeler: say(d.dizin.vizeler) };
-    };
+    // Sınav (1. vize / 2. vize) seçimi yok: konuların hangi sınava gireceği değişebilir,
+    // yanıltıcı olmasın diye ders sayfası her zaman bütün sayfaları gösterir.
+    const sayilar = () => ({ notlar: d.dizin.notlar.length, testler: d.dizin.testler.length, vizeler: d.dizin.vizeler.length });
     const sekmeIcerik = (b) => { const n = sayilar()[b.a]; return `${b.ad}${n ? ` <span class="sayi">${n}</span>` : ""}`; };
-    const sinavSecimi = sinavlar.length > 1 ? `
-        <div class="sinav-secim" role="group" aria-label="Sınav">
-          <span class="sinav-etiket">Sınav</span>
-          ${["", ...sinavlar].map((s) => `<button type="button" class="filtre" data-sinav="${s}" aria-pressed="${s === sinav}">${s ? SINAV_AD[s] : "Tümü"}</button>`).join("")}
-        </div>` : "";
     app.innerHTML = `
       <section class="kap ders-ust">
         ${kirinti}
@@ -509,7 +498,6 @@
           <div><span class="kod-cip">${kacis(d.kod)}</span><h1>${kacis(d.ad)} Notları</h1></div>
           <div class="ders-ozet" id="ders-ozet"></div>
         </div>
-        ${sinavSecimi}
         <div class="sekme-satir">
           <div class="sekmeler" role="tablist" aria-label="Bölümler">
             ${NOT_BOLUMLERI.map((b) => `<a class="sekme" role="tab" href="${dersYolu(d, b.a)}" data-bolum="${b.a}">${sekmeIcerik(b)}</a>`).join("")}
@@ -538,7 +526,7 @@
     let mevcut = { bolum: null, id: null };
 
     const ozetCiz = () => {
-      const o = Depo.dersOzeti(d.kod, sinav);
+      const o = Depo.dersOzeti(d.kod);
       $("#ders-ozet").innerHTML = o ? `
         <div class="ozet-satir"><span>Notlar</span>${ilerlemeCubugu(o.notlar.bitti / o.notlar.toplam)}<b>${o.notlar.bitti}/${o.notlar.toplam}</b></div>
         <div class="ozet-satir"><span>Testler</span>${ilerlemeCubugu(o.testler.bitti / o.testler.toplam)}<b>${o.testler.bitti}/${o.testler.toplam}</b></div>
@@ -552,20 +540,8 @@
       const ust = cerceve.getBoundingClientRect().top + window.scrollY;
       cerceve.style.height = Math.max(480, window.innerHeight - Math.min(ust, 260) - 12) + "px";
     };
-    const sinavArayuzu = () => {
-      $$(".sinav-secim .filtre", app).forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.sinav === sinav)));
-      $$(".sekme", app).forEach((x) => { x.innerHTML = sekmeIcerik(BOLUMLER.find((b) => b.a === x.dataset.bolum)); });
-      ozetCiz();
-    };
-    const sayfaSinavi = (sid) => {
-      for (const b of ["notlar", "testler", "vizeler"]) { const x = d.dizin[b].find((y) => y.id === sid); if (x) return x.s || ""; }
-      return "";
-    };
     const goster = (b, sid) => {
       b = BOLUM_AD[b] ? b : "notlar";
-      // Bağlantı seçili sınavın dışındaki bir sayfaya gidiyorsa (ör. "Bu hafta"dan 2. vize konusu) "Tümü"ne geç.
-      const s = sid ? sayfaSinavi(sid) : "";
-      if (sinav && s && s !== sinav) { sinav = ""; sinavArayuzu(); mevcut = { bolum: null, id: null }; }
       sekmeleriIsaretle(b);
       if (mevcut.bolum === b && mevcut.id === (sid || null)) return;
       const ayni = mevcut.bolum === b;
@@ -573,18 +549,8 @@
       if (ayni && sid && cerceve.contentWindow) {
         try { cerceve.contentWindow.location.hash = sid; return; } catch (e) {}
       }
-      cerceve.src = defterYolu(d, b, (sinav ? "?sinav=" + sinav : "") + (sid ? "#" + sid : ""));
+      cerceve.src = defterYolu(d, b, sid ? "#" + sid : "");
     };
-    $$(".sinav-secim .filtre", app).forEach((dugme) => dugme.addEventListener("click", () => {
-      sinav = dugme.dataset.sinav;
-      const kayit = Depo.oku("mbdn.sinav", {}) || {};
-      if (sinav) kayit[d.kod] = sinav; else delete kayit[d.kod];
-      Depo.yaz("mbdn.sinav", kayit);
-      sinavArayuzu();
-      const b = mevcut.bolum;
-      mevcut = { bolum: null, id: null };
-      goster(b, null);
-    }));
     cerceve.addEventListener("load", () => {
       try {
         const w = cerceve.contentWindow;
@@ -618,7 +584,6 @@
         <hr>
         <label class="onay"><input type="checkbox" name="cozum"><span>Test ve vize çözümlerini de ekle</span></label>
         <label class="onay"><input type="checkbox" name="cizim"><span>Kalemle çizdiklerimi de ekle</span></label>
-        ${sinav ? `<label class="onay"><input type="checkbox" name="sinav" checked><span>Yalnızca ${SINAV_AD[sinav]} konuları</span></label>` : ""}
         <button class="buton kucuk" type="submit">PDF hazırla</button>
         <p class="kucuk-metin soluk">Yeni sekmede yazdırma penceresi açılır; hedef olarak <b>PDF olarak kaydet</b>i seç.</p>`;
     };
@@ -630,7 +595,6 @@
       const q = new URLSearchParams({ yazdir: "1", ad });
       if (f.cozum.checked) q.set("cozum", "1");
       if (f.cizim.checked) q.set("cizim", "1");
-      if (f.sinav && f.sinav.checked) q.set("sinav", sinav);
       window.open(defterYolu(d, b, "?" + q.toString()), "_blank", "noopener");
       pdfMenu.open = false;
     });
@@ -1247,7 +1211,6 @@
             <select id="vz-ders" class="secim">${dersler.map((d) => `<option value="${d.slug}" ${d === d0 ? "selected" : ""}>${kacis(d.ad)} · ${kacis(d.kod)}</option>`).join("")}</select>
           </label>
           <fieldset class="alan"><legend>Konular</legend>
-            <div id="vz-sinav-kisayol" class="secim-satir vz-kisayol"></div>
             <div id="vz-konular" class="secim-listesi"></div>
             <div class="kucuk-baglar"><button type="button" class="bag-buton" data-vz-hepsi="1">Tümünü seç</button><button type="button" class="bag-buton" data-vz-hepsi="0">Hiçbiri</button></div>
           </fieldset>
@@ -1320,12 +1283,8 @@
       const onceki = ayar.ders === d.slug && Array.isArray(ayar.konular) ? new Set(ayar.konular) : null;
       $("#vz-konular").innerHTML = h.konular.map((k) => {
         const n = h.sorular.filter((x) => x.u.includes(k.id)).length;
-        return `<label class="onay"><input type="checkbox" value="${kacis(k.id)}" data-sinav="${k.s}" ${!onceki || onceki.has(k.id) ? "checked" : ""}><span>${kacis(k.ad)} <small class="soluk">· ${n} soru</small></span></label>`;
+        return `<label class="onay"><input type="checkbox" value="${kacis(k.id)}" ${!onceki || onceki.has(k.id) ? "checked" : ""}><span>${kacis(k.ad)} <small class="soluk">· ${n} soru</small></span></label>`;
       }).join("");
-      const sinavlar = [...new Set(h.konular.map((k) => k.s).filter((s) => s !== "genel"))];
-      $("#vz-sinav-kisayol").innerHTML = sinavlar.length > 1
-        ? sinavlar.map((s) => `<button type="button" class="filtre" data-vz-sinav="${s}">${SINAV_AD[s]} konuları</button>`).join("") : "";
-      $("#vz-sinav-kisayol").hidden = sinavlar.length < 2;
       havuzBilgisi();
       hazirCiz();
     };
@@ -1352,11 +1311,6 @@
       $$("#vz-konular input", app).forEach((i) => (i.checked = b.dataset.vzHepsi === "1"));
       havuzBilgisi();
     }));
-    $("#vz-sinav-kisayol").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-vz-sinav]"); if (!b) return;
-      $$("#vz-konular input", app).forEach((i) => (i.checked = i.dataset.sinav === b.dataset.vzSinav));
-      havuzBilgisi();
-    });
     konulariCiz();
     agirlikMetni();
 

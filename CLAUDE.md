@@ -9,7 +9,7 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
 
 - `ders.json` — sayfa listesi. Her kayıt: `{ "id", "bolum", "sinav", "gizli" }`
   - `bolum`: `notlar` | `testler` | `vizeler`
-  - `sinav`: `genel` | `1v` | `2v` | `final` (`genel` her sınav seçiminde görünür)
+  - `sinav`: `genel` | `1v` | `2v` | `final` — iç kayıt; sitede 1./2. vize seçimi ya da etiketi **gösterilmez** (değişebilir, yanıltıcı olmasın)
   - `gizli: true` → sayfa sitede görünmez, dosyası durur
   - `hafta`: konunun dönemdeki haftası (ör. `9`); "Bu hafta" sayfasında "9. hafta" diye görünür
   - `eklendi`: `"YYYY-AA-GG"`; git'te olmayan yeni sayfalara araç bugünün tarihini kendisi yazar.
@@ -69,7 +69,7 @@ python3 araclar/defter-hazirla.py
    `birim` ile konudan alır; `birim`i olmayan derslerde (Cebir) testlere de `hafta` yaz.
    `eklendi`yi elle yazma, araç yazar (commit'ten önce aracı çalıştır).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
-5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve ders sayfasında sınav seçimini dene.
+5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve yeni sayfaları ders sayfasında aç.
 
 **"X dersinin vize havuzuna 2. vize soruları ekle"** → her soru için `sorular/<qid>.html` yaz
 (id: `v2-…` ya da `y-<konu>-<n>`), `sorular.json`'a etiketleriyle ekle; yeni konu gerekiyorsa `konular`'a da ekle.
