@@ -1,0 +1,86 @@
+<section class="sheet" id="u12"><div class="tab ">Unit 12 · Konu Anlatımı</div><h2 class="title">12. The Cauchy–Euler Equation<small>x = eᵗ dönüşümü, sabit katsayılı denkleme indirgeme, D₁ operatörü, karakteristik denklem, örnekler</small></h2>
+
+<h3 class="ch" id="u12-def">The Cauchy–Euler differential equation</h3>
+<div class="box def"><span class="lab">Definition</span>
+<p>The <strong>Cauchy–Euler equation</strong> is an equation of the form</p>
+<div class="mathblock"><span class="mx d">a_0x^n\frac{d^ny}{dx^n}+a_1x^{n-1}\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}x\frac{dy}{dx}+a_ny=F(x)\qquad(1)</span></div>
+<p>where <span class="mx">a_0,a_1,\dots,a_n</span> are <strong>constants</strong>. Every term has the form</p>
+<div class="mathblock"><span class="mx d">x^k\,\frac{d^ky}{dx^k}\qquad(\text{degree of the power of }x\ =\ \text{order of the derivative}).</span></div>
+</div>
+<p>The coefficients <span class="mx">a_kx^{n-k}</span> are variable, so the methods of Units 9–10 do not apply directly. But we have a change of variable: <strong>denoting <span class="mx">x=e^t</span> we can reduce the Cauchy–Euler equation into a linear equation with constant coefficients.</strong> (We work on <span class="mx">x&gt;0</span>; for <span class="mx">x&lt;0</span> use <span class="mx">x=-e^t</span>, which amounts to replacing <span class="mx">\ln x</span> by <span class="mx">\ln|x|</span>.)</p>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Cauchy–Euler denklemini tanımanın yolu: her terimde <strong><span class="mx">x</span>'in kuvveti = türevin mertebesi</strong>. <span class="mx">x^2y''</span>, <span class="mx">xy'</span>, <span class="mx">y</span> (yani <span class="mx">x^0y</span>) birlikte geliyorsa bu denklemdir. <span class="mx">x=e^t</span> (yani <span class="mx">t=\ln x</span>) dönüşümü denklemi <span class="mx">t</span>'ye göre <strong>sabit katsayılı</strong> hâle getirir; sonra Unit 9–10'daki her şey (karakteristik denklem, UC, parametrelerin değişimi) kullanılabilir. En sonda <span class="mx">t=\ln x</span> yazıp <span class="mx">x</span>'e döneriz.</p>
+</div>
+
+<h3 class="ch" id="u12-two">The method for a second-order equation (lecture)</h3>
+<p>Let us develop the solution method for</p>
+<div class="mathblock"><span class="mx d">a_0x^2\frac{d^2y}{dx^2}+a_1x\frac{dy}{dx}+a_2y=F(x).\qquad(2)</span></div>
+<p>We denote <span class="mx">x=e^t\Rightarrow t=\ln x</span>, so <span class="mx">\dfrac{dt}{dx}=\dfrac1x</span>. The dependence is <span class="mx">y\to t\to x</span>, so by the chain rule</p>
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}=\frac{dy}{dt}\frac{dt}{dx}=\frac1x\frac{dy}{dt}\quad\Longrightarrow\quad x\frac{dy}{dx}=\frac{dy}{dt}.</span></div>
+<p>Differentiate once more (product rule; <span class="mx">\frac{dy}{dt}</span> is again a function of <span class="mx">t</span>, so its <span class="mx">x</span>-derivative needs another <span class="mx">\frac{dt}{dx}</span>):</p>
+<div class="mathblock"><span class="mx d">\frac{d^2y}{dx^2}=\frac{d^2y}{dt^2}\frac{dt}{dx}\cdot\frac1x-\frac1{x^2}\frac{dy}{dt}=\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)\quad\Longrightarrow\quad x^2\frac{d^2y}{dx^2}=\frac{d^2y}{dt^2}-\frac{dy}{dt}.</span></div>
+<p>Substituting these in equation (2) we get</p>
+<div class="mathblock"><span class="mx d">a_0x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)+a_1x\cdot\frac1x\frac{dy}{dt}+a_2y=g(t),\qquad g(t)=F(e^t),</span></div>
+<div class="mathblock"><span class="mx d">a_0\frac{d^2y}{dt^2}+(a_1-a_0)\frac{dy}{dt}+a_2y=g(t)\qquad(3)</span></div>
+<p>which is a linear differential equation with <strong>constant coefficients</strong>.</p>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3</span></span>
+<p>The variable coefficients are <span class="mx">x^2,\ -2x,\ 2</span>: this is a Cauchy–Euler equation (<span class="mx">a_0=1,\ a_1=-2,\ a_2=2</span>).</p>
+<p>Let <span class="mx">x=e^t\Rightarrow t=\ln x</span>. We have</p>
+<div class="mathblock"><span class="mx d">x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-2x\cdot\frac1x\frac{dy}{dt}+2y=(e^t)^3\ \Longrightarrow\ \frac{d^2y}{dt^2}-3\frac{dy}{dt}+2y=e^{3t},</span></div>
+<p>a linear D.E. in <span class="mx">t</span>. <span class="mx">y(t)=y_c(t)+y_p(t)=u(t)+v(t)</span>.</p>
+<p><strong><span class="mx">y_c(t)</span>:</strong> <span class="mx">u''-3u'+2u=0\Rightarrow m^2-3m+2=0\Rightarrow m_1=1,\ m_2=2</span>: <span class="mx">y_c(t)=c_1e^t+c_2e^{2t}</span>.</p>
+<p><strong><span class="mx">y_p(t)</span>:</strong> assume <span class="mx">v(t)=Ae^{3t}</span> (UC, no overlap). <span class="mx">v'=3Ae^{3t},\ v''=9Ae^{3t}</span>:</p>
+<div class="mathblock"><span class="mx d">9Ae^{3t}-3\cdot3Ae^{3t}+2Ae^{3t}=e^{3t}\ \Rightarrow\ 2A=1,\ A=\tfrac12,\qquad y_p=\tfrac12e^{3t}.</span></div>
+<p>The general solution is <span class="mx">y(t)=c_1e^t+c_2e^{2t}+\frac12e^{3t}</span>. Since <span class="mx">t=\ln x</span>, <span class="mx">x=e^t</span>, we denote</p>
+<span class="ansbox"><span class="mx">y(x)=c_1x+c_2x^2+\dfrac12x^3</span></span>
+<p>— the same answer as Unit 10, Example 10, where this equation was solved by variation of parameters.</p>
+</div>
+
+<h3 class="ch" id="u12-op">The operator form and higher order</h3>
+<div class="box thm"><span class="lab">Remark (lecture) — the operators <span class="mx">D</span> and <span class="mx">D_1</span></span>
+<p>Let the differential operators be <span class="mx">D=\dfrac{d}{dx}</span>, <span class="mx">D_1=\dfrac{d}{dt}</span>, with <span class="mx">x=e^t\Rightarrow t=\ln x</span>. Then <span class="mx">\dfrac{dy}{dx}=\dfrac1x\dfrac{dy}{dt}</span>, i.e. <span class="mx">D=\dfrac1xD_1</span>, and the chain-rule formulas generalize as follows:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}xD&amp;=D_1\qquad\left(x\frac{d}{dx}=\frac{d}{dt}\right)\\ x^2D^2&amp;=D_1(D_1-1)=D_1^2-D_1=\frac{d^2}{dt^2}-\frac{d}{dt}\\ x^3D^3&amp;=D_1(D_1-1)(D_1-2)\\ &amp;\ \,\vdots\\ x^nD^n&amp;=D_1(D_1-1)(D_1-2)\cdots\big(D_1-(n-1)\big)\end{aligned}</span></div>
+</div>
+<div class="box proof"><span class="lab">Why the pattern continues</span>
+<p>Apply <span class="mx">D</span> to <span class="mx">x^{k}D^{k}y</span>: <span class="mx">D(x^kD^ky)=kx^{k-1}D^ky+x^kD^{k+1}y</span>. Multiply by <span class="mx">x</span>: <span class="mx">xD(x^kD^ky)=k\,x^kD^ky+x^{k+1}D^{k+1}y</span>, so</p>
+<div class="mathblock"><span class="mx d">x^{k+1}D^{k+1}=(xD-k)\,x^kD^k=(D_1-k)\,x^kD^k .</span></div>
+<p>Starting from <span class="mx">xD=D_1</span>, induction gives <span class="mx">x^nD^n=D_1(D_1-1)\cdots(D_1-n+1)</span>. (The factors commute, since <span class="mx">D_1</span> has constant coefficients.) <span class="mx">\blacksquare</span></p>
+</div>
+<div class="box recipe"><span class="lab">Method — shortcut with the characteristic equation</span>
+<ol><li>Replace each <span class="mx">x^ky^{(k)}</span> by <span class="mx">D_1(D_1-1)\cdots(D_1-k+1)\,y</span>. The equation becomes <span class="mx">P(D_1)y=F(e^t)</span>.</li><li>For the homogeneous part, solve <span class="mx">P(m)=0</span>. For order 2: <span class="mx">a_0m(m-1)+a_1m+a_2=0</span>. (Equivalently: try <span class="mx">y=x^m</span>.)</li><li>Translate back (<span class="mx">e^{mt}=x^m</span>, <span class="mx">t=\ln x</span>):
+<table class="dec"><thead><tr><th>Roots of <span class="mx">P(m)</span></th><th>Solutions in <span class="mx">x</span></th></tr></thead><tbody>
+<tr><td>real, distinct <span class="mx">m_1\neq m_2</span></td><td><span class="mx">x^{m_1},\ x^{m_2}</span></td></tr>
+<tr><td>double root <span class="mx">m</span></td><td><span class="mx">x^m,\ x^m\ln x</span></td></tr>
+<tr><td>complex <span class="mx">\alpha\pm\beta i</span></td><td><span class="mx">x^\alpha\cos(\beta\ln x),\ x^\alpha\sin(\beta\ln x)</span></td></tr>
+</tbody></table></li><li>For <span class="mx">y_p</span>: UC in <span class="mx">t</span> if <span class="mx">F(e^t)</span> is a UC function of <span class="mx">t</span> (e.g. <span class="mx">F=x^k</span> or <span class="mx">\ln x</span>); otherwise variation of parameters directly in <span class="mx">x</span>, after dividing by <span class="mx">a_0x^n</span>.</li></ol>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Pratikte türevleri her seferinde yeniden hesaplamazsın: <span class="mx">xy'\to D_1y</span>, <span class="mx">x^2y''\to D_1(D_1-1)y</span>, <span class="mx">x^3y'''\to D_1(D_1-1)(D_1-2)y</span> yaz, <span class="mx">D_1</span> yerine <span class="mx">m</span> koy, karakteristik denklemi çöz. Kök <span class="mx">m</span> ise çözüm <span class="mx">e^{mt}=x^m</span>; çift kökte <span class="mx">t=\ln x</span> ile çarp (<span class="mx">x^m\ln x</span>); karmaşık kökte <span class="mx">\cos(\beta\ln x)</span>, <span class="mx">\sin(\beta\ln x)</span>. En sık yapılan hata: <span class="mx">x^2y''</span>'yi <span class="mx">m^2</span> sanmak; doğrusu <span class="mx">m(m-1)=m^2-m</span>. Bu yüzden (3)'te <span class="mx">y_t</span>'nin katsayısı <span class="mx">a_1</span> değil <span class="mx">a_1-a_0</span>.</p>
+</div>
+
+<h3 class="ch" id="u12-ex">More examples</h3>
+<div class="box ex"><span class="lab">Example 2 — complex roots: <span class="mx">x^2y''+xy'+4y=0</span></span>
+<p><span class="mx">m(m-1)+m+4=m^2+4=0\Rightarrow m=\pm2i</span> (<span class="mx">\alpha=0,\ \beta=2</span>). In <span class="mx">t</span>: <span class="mx">y=c_1\cos2t+c_2\sin2t</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1\cos(2\ln x)+c_2\sin(2\ln x)</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 3 — double root: <span class="mx">x^2y''-3xy'+4y=0</span></span>
+<p><span class="mx">m(m-1)-3m+4=m^2-4m+4=(m-2)^2</span>. In <span class="mx">t</span>: <span class="mx">y=(c_1+c_2t)e^{2t}</span>.</p>
+<span class="ansbox"><span class="mx">y=(c_1+c_2\ln x)\,x^2</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 4 — third order: <span class="mx">x^3y'''+xy'-y=0</span></span>
+<p><span class="mx">D_1(D_1-1)(D_1-2)+D_1-1=(D_1-1)\big[D_1(D_1-2)+1\big]=(D_1-1)^3</span>: triple root <span class="mx">m=1</span>, so <span class="mx">y=(c_1+c_2t+c_3t^2)e^t</span>.</p>
+<span class="ansbox"><span class="mx">y=x\left(c_1+c_2\ln x+c_3\ln^2x\right)</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 5 — <span class="mx">F=\ln x</span>: <span class="mx">x^2y''+xy'-y=\ln x</span></span>
+<p>(3) with <span class="mx">a_0=1,\ a_1=1,\ a_2=-1</span>: <span class="mx">y_{tt}+0\cdot y_t-y=t</span>. <span class="mx">y_c=c_1e^t+c_2e^{-t}</span>; UC: <span class="mx">y_p=At+B\Rightarrow-At-B=t\Rightarrow A=-1,\ B=0</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1x+\dfrac{c_2}{x}-\ln x</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 6 (lecture, at home) — solve <span class="mx">x^2y''-3xy'+3y=2x^4e^x</span></span>
+<p><strong>Homogeneous part.</strong> <span class="mx">m(m-1)-3m+3=m^2-4m+3=(m-1)(m-3)</span>, so <span class="mx">y_c=c_1x+c_2x^3</span>. (In <span class="mx">t</span> the equation is <span class="mx">y_{tt}-4y_t+3y=2e^{4t}e^{e^t}</span>; the right side is not a UC function of <span class="mx">t</span>, so UC is out.)</p>
+<p><strong>Particular solution: variation of parameters in <span class="mx">x</span>.</strong> Divide by <span class="mx">x^2</span>: <span class="mx">y''-\frac3xy'+\frac3{x^2}y=2x^2e^x</span>, so <span class="mx">f=2x^2e^x</span>. <span class="mx">y_1=x,\ y_2=x^3</span>, <span class="mx">W=x\cdot3x^2-1\cdot x^3=2x^3</span>.</p>
+<div class="mathblock"><span class="mx d">v_1'=-\frac{y_2f}{W}=-\frac{x^3\cdot2x^2e^x}{2x^3}=-x^2e^x\ \Rightarrow\ v_1=-(x^2-2x+2)e^x,</span></div>
+<div class="mathblock"><span class="mx d">v_2'=\frac{y_1f}{W}=\frac{x\cdot2x^2e^x}{2x^3}=e^x\ \Rightarrow\ v_2=e^x .</span></div>
+<div class="mathblock"><span class="mx d">y_p=-x(x^2-2x+2)e^x+x^3e^x=(2x^2-2x)e^x .</span></div>
+<span class="ansbox"><span class="mx">y=c_1x+c_2x^3+2x(x-1)e^x</span></span>
+</div>
+</section>
