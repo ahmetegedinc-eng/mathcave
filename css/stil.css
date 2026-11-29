@@ -583,6 +583,8 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .kart .katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
 .kart .katex { font-size: 1.08em; }
 .kart-not { font-size: 14px; }
+.kart-konu-git { display: inline-block; margin-top: 4px; font-size: 14px; color: var(--vurgu); text-decoration: none; }
+.kart-konu-git:hover { text-decoration: underline; }
 .kart code.tex { font-family: var(--mono); font-size: .85em; color: var(--soluk); }
 .kart-goster { align-self: center; margin-top: auto; }
 .kart-dugmeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: auto; padding-top: 18px; }

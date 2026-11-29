@@ -4,7 +4,10 @@
   "formul": [
     "bilinmesi"
   ],
-  "birim": null,
+  "birim": [
+    "t-(.+)",
+    "n-\\1"
+  ],
   "sayfalar": [
     {
       "id": "kapak",
@@ -65,6 +68,62 @@
       "bolum": "notlar",
       "sinav": "1v",
       "gizli": false
+    },
+    {
+      "id": "t-groups",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-perm",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-sub",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-cyclic",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-coset",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-normal",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-quot",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-simple",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
     },
     {
       "id": "uygulama",
