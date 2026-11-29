@@ -1814,7 +1814,13 @@
   function haftaninEklenenleri() {
     const tumu = [];
     for (const d of HAZIR) for (const b of ["notlar", "testler", "vizeler"]) {
-      for (const x of d.dizin[b]) if (x.e) tumu.push({ d, b, x, t: tarihOku(x.e) });
+      for (const x of d.dizin[b]) {
+        if (!x.e) continue;
+        // Konusu tarihsiz olan testler (ör. Cebir'in eski konularının tekrar testleri) gün akışına girmez.
+        const konu = b === "testler" && x.u && d.dizin.notlar.find((n) => n.id === x.u);
+        if (konu && !konu.i && !konu.e) continue;
+        tumu.push({ d, b, x, t: tarihOku(x.e) });
+      }
     }
     const bugun = gunBasi(Date.now()).getTime();
     let bas = bugun - 6 * GUN, son = bugun, guncel = true;

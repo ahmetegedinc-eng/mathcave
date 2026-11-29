@@ -91,7 +91,11 @@
     ".mbdn-bitir{display:flex;justify-content:flex-end;margin-top:22px}" +
     ".mbdn-bitir button{font:600 14px/1 system-ui,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;border:2px solid #1f9d55;background:transparent;color:#17733f;transition:all .15s}" +
     ".mbdn-bitir button:hover{background:#e7f7ee}" +
-    ".mbdn-bitir button[aria-pressed=true]{background:#1f9d55;color:#fff}";
+    ".mbdn-bitir button[aria-pressed=true]{background:#1f9d55;color:#fff}" +
+    ".mbdn-bitir{align-items:center;gap:10px;flex-wrap:wrap}" +
+    ".mbdn-testler{margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/1 system-ui,sans-serif;color:#555}" +
+    ".mbdn-testler a{padding:10px 16px;border-radius:999px;background:#1f9d55;color:#fff!important;text-decoration:none!important}" +
+    ".mbdn-testler a:hover{background:#17733f}";
   doc.head.appendChild(stil);
   if (params.get("etiket")) doc.title = params.get("etiket") + " — " + doc.title;
 
@@ -131,6 +135,20 @@
       ciz();
     });
     ciz();
+    // Konu sonu: bu konunun testlerine bağlantı (araç MBDN.T ile verir; tek test = genel tekrar testi).
+    var tl = C.b === "notlar" && C.T && C.T[s.id];
+    if (tl && tl.length) {
+      var tk = doc.createElement("div");
+      tk.className = "mbdn-testler";
+      if (tl.length > 1) tk.appendChild(doc.createTextNode("Konunun testleri:"));
+      tl.forEach(function (t, i) {
+        var a = doc.createElement("a");
+        a.href = "testler.html#" + encodeURIComponent(t[0]);
+        a.textContent = tl.length === 1 ? "Genel tekrar testine git →" : (t[1] || "Test " + String.fromCharCode(65 + i));
+        tk.appendChild(a);
+      });
+      kutu.appendChild(tk);
+    }
     kutu.appendChild(btn);
     s.appendChild(kutu);
   });

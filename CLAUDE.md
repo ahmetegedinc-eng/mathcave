@@ -72,6 +72,8 @@ python3 araclar/defter-hazirla.py
    `birim` ile konudan alır; Cebir'de `birim` yalnızca `t-<konu>` → `n-<konu>` tekrar testlerini bağlar; diğer Cebir testlerine `hafta` yaz.
    Cebir defterinde çoktan seçmeli sorular Analitik Geometri biçimindedir (`.q.mcq`, `button.opt data-ok`, `details.qs`; betiği `alt.html`'de).
    `eklendi`yi elle yazma, araç yazar (commit'ten önce aracı çalıştır).
+   Konu sayfasının sonundaki test bağlantıları ("Genel tekrar testine git" / "Konunun testleri") `birim`den otomatik gelir.
+   Konusunda `islendi`/`eklendi` olmayan testler "Bu hafta"da görünmez.
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
 5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve yeni sayfaları ders sayfasında aç.
 
