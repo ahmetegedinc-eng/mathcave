@@ -224,8 +224,17 @@ def hazirla(d, dizin):
     # tumu.html: notlar + testler + vizeler tek dosyada (yalnızca "PDF indir" için, ?yazdir=1 ile açılır)
     gruplar["tumu"] = gruplar["notlar"] + gruplar["testler"] + gruplar["vizeler"]
     sinav_haritasi = {i: s for i, s in sinav_of.items() if s != "genel"}
+    # Konu sonu bağlantıları: birim ile konuya bağlanan testler → {konu id: [[test id, zorluk], …]}
+    birim = d.get("birim")
+    konu_testleri = {}
+    for i in gruplar["testler"]:
+        u = re.sub(birim[0], birim[1], i) if birim and re.fullmatch(birim[0], i) else ""
+        if bolum_of.get(u) == "notlar":
+            konu_testleri.setdefault(u, []).append([i, zorluk(bilgiler[i]["parca"]) or ""])
     for bolum, ids in gruplar.items():
         ayar = dict(k=d["kod"], b=bolum, R=yer, S=sinav_haritasi)
+        if bolum == "notlar" and konu_testleri:
+            ayar["T"] = konu_testleri
         if bolum == "tumu":
             ayar["B"] = {i: bolum_of[i] for i in ids}
         ek = ("\n<script>window.MBDN=" + json.dumps(ayar, ensure_ascii=False, separators=(",", ":")) +
@@ -266,7 +275,6 @@ def hazirla(d, dizin):
             o["i"] = kayit_of[i]["islendi"]
         return o
 
-    birim = d.get("birim")
     testler = []
     for i in gruplar["testler"]:
         t = ozet(i)
