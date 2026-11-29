@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · variation of parameters · order n</span></div>
+<p><strong>a)</strong> For <span class="mx">a_0(x)y^{(n)}+\dots+a_n(x)y=f(x)</span> with fundamental set <span class="mx">y_1,\dots,y_n</span>, write the system that <span class="mx">v_1',\dots,v_n'</span> satisfy when <span class="mx">y_p=\sum v_ky_k</span>. Why does it always have a unique solution?</p>
+<p><strong>b)</strong> For <span class="mx">n=2</span>, derive the conditions: explain why one imposes <span class="mx">y_1v_1'+y_2v_2'=0</span> and where <span class="mx">f/a_0</span> comes from.</p>
+<p><strong>c)</strong> Write the system (do not solve) for <span class="mx">y'''-y'=\dfrac{e^x}{1+e^x}</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u11-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> </p><div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+\dots+y_nv_n'=0\\ \quad\vdots\\ y_1^{(n-2)}v_1'+\dots+y_n^{(n-2)}v_n'=0\\ y_1^{(n-1)}v_1'+\dots+y_n^{(n-1)}v_n'=f/a_0\end{cases}</span></div><p> Its coefficient matrix is the Wronskian matrix; <span class="mx">W(y_1,\dots,y_n)\neq0</span> for a fundamental set, so Cramer gives <span class="mx">v_k'=W_k/W</span> uniquely. [7p]</p>
+<p><strong>b)</strong> <span class="mx">y_p=v_1y_1+v_2y_2</span> ⇒ <span class="mx">y_p'=v_1y_1'+v_2y_2'+(v_1'y_1+v_2'y_2)</span>. Setting the bracket <span class="mx">=0</span> keeps <span class="mx">y_p''</span> free of <span class="mx">v''</span>. Then <span class="mx">y_p''=v_1y_1''+v_2y_2''+v_1'y_1'+v_2'y_2'</span>; substituting into <span class="mx">a_0y''+a_1y'+a_2y=f</span> the terms with <span class="mx">v_1,v_2</span> vanish (each <span class="mx">y_k</span> solves the homogeneous equation), leaving <span class="mx">a_0(v_1'y_1'+v_2'y_2')=f</span>, i.e. the second equation with right side <span class="mx">f/a_0</span>. [8p]</p>
+<p><strong>c)</strong> <span class="mx">m^3-m=0</span> ⇒ <span class="mx">y_1=1,\ y_2=e^x,\ y_3=e^{-x}</span>: </p><div class="mathblock"><span class="mx d">\begin{cases}v_1'+e^xv_2'+e^{-x}v_3'=0\\ e^xv_2'-e^{-x}v_3'=0\\ e^xv_2'+e^{-x}v_3'=\dfrac{e^x}{1+e^x}\end{cases}</span></div><p> [5p]</p></div>
+</div>

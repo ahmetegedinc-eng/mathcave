@@ -35,6 +35,18 @@
   {
    "id": "u9",
    "ad": "9. Implicit Differentiation"
+  },
+  {
+   "id": "u10",
+   "ad": "10. Jacobians and Functional Dependence"
+  },
+  {
+   "id": "u11",
+   "ad": "11. Systems of Implicit Functions"
+  },
+  {
+   "id": "u12",
+   "ad": "12. Change of Variables"
   }
  ],
  "sorular": [
@@ -567,6 +579,128 @@
    "konular": [
     "u9",
     "u8"
+   ]
+  },
+  {
+   "id": "y-u10-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u10"
+   ]
+  },
+  {
+   "id": "y-u10-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u10"
+   ]
+  },
+  {
+   "id": "y-u10-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u10"
+   ]
+  },
+  {
+   "id": "y-u10-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u10"
+   ]
+  },
+  {
+   "id": "y-u11-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u11",
+    "u10"
+   ]
+  },
+  {
+   "id": "y-u11-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u11",
+    "u8"
+   ]
+  },
+  {
+   "id": "y-u12-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u12"
    ]
   }
  ]

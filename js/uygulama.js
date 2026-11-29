@@ -745,7 +745,7 @@
         </a>
         <a class="kisayol" href="#/pratik/kartlar">
           <span class="kisayol-simge" aria-hidden="true">⟳</span>
-          <span><b>Tekrar kartları</b><small>${k.bekleyen.length ? `Bugün ${k.bekleyen.length} kart seni bekliyor` : `${k.yeni.length} yeni terim kartı`}</small></span>
+          <span><b>Tekrar kartları</b><small>${k.bekleyen.length ? `Bugün ${k.bekleyen.length} kart seni bekliyor` : `${k.yeni.length} yeni formül ve teorem kartı`}</small></span>
           ${k.bekleyen.length ? `<span class="kisayol-sayi">${k.bekleyen.length}</span>` : ""}
         </a>`;
       })()}</section>
@@ -1636,56 +1636,94 @@
     return { yokEt: () => { app.removeEventListener("click", tikla); window.removeEventListener("storage", depoDinle); window.removeEventListener("mbdn:senkron", ciz); } };
   }
 
-  // ---------------- tekrar kartları (sözlükten, aralıklı tekrar) ----------------
-  // mbdn.kartlar = { "<Türkçe terim>": { k: kutu 1–5, t: sonraki tekrar (ms), s: son tekrar (ms) } }
+  // ---------------- tekrar kartları (formül ve teoremler, aralıklı tekrar) ----------------
+  // Kartlar js/kartlar.js'te (KARTLAR). mbdn.kartlar = { "<kart id>": { k: kutu 1–5, t: sonraki tekrar (ms), s: son tekrar (ms) } }
+  // (Eski terim kartlarının kayıtları anahtarları eşleşmediği için yok sayılır.)
   const KART_GUN = [0, 1, 3, 7, 16, 35]; // kutu → kaç gün sonra
   const KART_YENI = 10; // bir oturumdaki en fazla yeni kart
   const kartDurumu = () => Depo.oku("mbdn.kartlar", {}) || {};
-  const kartGrubu = (t) => t[2] === "GENEL" ? "GENEL" : t[2];
-  function kartOzeti(grup) {
+  function kartOzeti(grup, tur) {
     const durum = kartDurumu(), simdi = Date.now();
-    const terimler = SOZLUK.filter((t) => !grup || kartGrubu(t) === grup);
-    const bekleyen = terimler.filter((t) => durum[t[0]] && durum[t[0]].t <= simdi);
-    const yeni = terimler.filter((t) => !durum[t[0]]);
-    const ogrenilen = terimler.filter((t) => durum[t[0]] && durum[t[0]].k >= 4);
+    const terimler = KARTLAR.filter((t) => (!grup || t.d === grup) && (!tur || t.tur === tur));
+    const bekleyen = terimler.filter((t) => durum[t.id] && durum[t.id].t <= simdi);
+    const yeni = terimler.filter((t) => !durum[t.id]);
+    const ogrenilen = terimler.filter((t) => durum[t.id] && durum[t.id].k >= 4);
     return { terimler, bekleyen, yeni, ogrenilen };
   }
+
+  // KaTeX yalnızca kartlar sayfasında, ilk açılışta yüklenir (defterler kendi kopyasını kullanır).
+  const KATEX = "https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/";
+  let katexSozu = null;
+  const katexYukle = () => katexSozu || (katexSozu = new Promise((tamam, hata) => {
+    if (window.katex) return tamam(window.katex);
+    const css = document.createElement("link");
+    css.rel = "stylesheet"; css.href = KATEX + "katex.min.css";
+    document.head.appendChild(css);
+    const js = document.createElement("script");
+    js.src = KATEX + "katex.min.js";
+    js.onload = () => tamam(window.katex);
+    js.onerror = () => { katexSozu = null; hata(new Error("KaTeX yüklenemedi")); };
+    document.head.appendChild(js);
+  }));
+  const KATEX_MAKRO = {
+    "\\vv": "\\overrightarrow{#1}", "\\ip": "\\langle #1,#2\\rangle", "\\nm": "\\lVert #1\\rVert",
+    "\\R": "\\mathbb{R}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}",
+  };
+  // "metin $x$ metin $$blok$$" → HTML. KaTeX henüz yoksa formül kaynağı düz yazı olarak görünür.
+  function formulHtml(metin) {
+    return String(metin).split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map((p) => {
+      const blok = p.startsWith("$$") && p.length > 4, satir = !blok && p.startsWith("$") && p.length > 2;
+      if (!blok && !satir) return kacis(p);
+      const tex = blok ? p.slice(2, -2) : p.slice(1, -1);
+      if (!window.katex) return `<code class="tex">${kacis(tex)}</code>`;
+      return window.katex.renderToString(tex, { displayMode: blok, throwOnError: false, macros: { ...KATEX_MAKRO } });
+    }).join("");
+  }
+
   function kartlarSayfasi() {
     document.title = `Tekrar kartları — ${AYARLAR.siteAdi}`;
-    let grup = "", yon = "tr", sira = [], cevap = false, sayac = { bildi: 0, toplam: 0, gorulen: new Set() };
-    try { const a = JSON.parse(localStorage.getItem("mbdn.kartayar")) || {}; grup = a.g || ""; yon = a.y || "tr"; } catch (e) {}
-    const ayarYaz = () => { try { localStorage.setItem("mbdn.kartayar", JSON.stringify({ g: grup, y: yon })); } catch (e) {} };
-    const gruplar = [["", "Tümü"], ["GENEL", "Genel"], ...HAZIR.filter((d) => SOZLUK.some((t) => t[2] === d.kod)).map((d) => [d.kod, d.ad])];
-    const grupAdi = (kod) => (gruplar.find((g) => g[0] === kod) || [, "Genel"])[1];
+    let grup = "", tur = "", sira = [], cevap = false, sayac = { bildi: 0, toplam: 0, gorulen: new Set() }, bitti = false;
+    try { const a = JSON.parse(localStorage.getItem("mbdn.kartayar")) || {}; grup = a.g || ""; tur = a.t || ""; } catch (e) {}
+    const ayarYaz = () => { try { localStorage.setItem("mbdn.kartayar", JSON.stringify({ g: grup, t: tur })); } catch (e) {} };
+    const gruplar = [["", "Tümü"], ...HAZIR.filter((d) => KARTLAR.some((t) => t.d === d.kod)).map((d) => [d.kod, d.ad])];
+    if (!gruplar.some((g) => g[0] === grup)) grup = "";
+    if (!["", "Formül", "Teorem"].includes(tur)) tur = "";
+    const grupAdi = (kod) => (gruplar.find((g) => g[0] === kod) || [, ""])[1];
+    const konuAdi = (t) => {
+      const d = HAZIR.find((x) => x.kod === t.d), n = d && d.dizin.notlar.find((x) => x.id === t.konu);
+      return n ? n.ad : "";
+    };
     app.innerHTML = `
       <section class="kap sayfa-ust">
         <nav class="kirinti" aria-label="Konum"><a href="#/pratik">Pratik</a><span>›</span><span>Tekrar kartları</span></nav>
         <h1>Tekrar kartları</h1>
-        <p class="alt">Sözlükteki terimlerden kartlar. Bildiğin kart giderek daha seyrek, bilemediğin daha sık karşına çıkar;
-          her gün birkaç dakika yeter.</p>
+        <p class="alt">Derslerdeki önemli formül ve teoremler. Önce cevabı aklından söyle, sonra kartı çevir.
+          Bildiğin kart giderek daha seyrek, bilemediğin daha sık karşına çıkar; her gün birkaç dakika yeter.</p>
       </section>
       <section class="kap kart-alan">
         <div class="kart-ust">
           <div class="secim-satir" role="group" aria-label="Ders">${gruplar.map(([g, ad]) => `<button type="button" class="filtre" data-grup="${g}">${kacis(ad)}</button>`).join("")}</div>
-          <div class="secim-satir" role="group" aria-label="Yön">
-            <button type="button" class="filtre" data-yon="tr">Türkçe → İngilizce</button>
-            <button type="button" class="filtre" data-yon="en">İngilizce → Türkçe</button>
+          <div class="secim-satir" role="group" aria-label="Tür">
+            <button type="button" class="filtre" data-tur="">Hepsi</button>
+            <button type="button" class="filtre" data-tur="Formül">Formüller</button>
+            <button type="button" class="filtre" data-tur="Teorem">Teoremler</button>
           </div>
         </div>
         <div id="kart-govde"></div>
       </section>`;
 
     const oturumKur = () => {
-      const o = kartOzeti(grup), durum = kartDurumu();
-      const bekleyen = o.bekleyen.sort((a, b) => durum[a[0]].t - durum[b[0]].t);
+      const o = kartOzeti(grup, tur), durum = kartDurumu();
+      const bekleyen = o.bekleyen.sort((a, b) => durum[a.id].t - durum[b.id].t);
       sira = [...bekleyen, ...o.yeni.slice(0, KART_YENI)];
       cevap = false;
       sayac = { bildi: 0, toplam: 0, gorulen: new Set() };
     };
     const ciz = () => {
+      if (bitti) return;
       $$(".kart-ust [data-grup]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.grup === grup)));
-      $$(".kart-ust [data-yon]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.yon === yon)));
-      const o = kartOzeti(grup);
+      $$(".kart-ust [data-tur]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tur === tur)));
+      const o = kartOzeti(grup, tur);
       const ozet = `<div class="kart-ozet"><span><b>${o.bekleyen.length}</b> tekrar</span><span><b>${o.yeni.length}</b> yeni</span><span><b>${o.ogrenilen.length}</b>/${o.terimler.length} öğrenildi</span></div>`;
       const t = sira[0];
       if (!t) {
@@ -1697,13 +1735,13 @@
           </div>`;
         return;
       }
-      const on = yon === "tr" ? t[0] : t[1], arka = yon === "tr" ? t[1] : t[0];
-      const yeni = !kartDurumu()[t[0]];
+      const yeni = !kartDurumu()[t.id], konu = konuAdi(t);
       $("#kart-govde").innerHTML = `${ozet}
         <div class="panel kart" aria-live="polite">
-          <div class="kart-bas"><span class="etiket">${kacis(grupAdi(kartGrubu(t)))}</span>${yeni ? `<span class="yeni-rozet">yeni</span>` : ""}<span class="soluk kucuk-metin">${sira.length} kart kaldı</span></div>
-          <p class="kart-on">${kacis(on)}</p>
-          ${cevap ? `<div class="kart-arka"><p class="kart-cevap">${kacis(arka)}</p><p class="alt">${kacis(t[3])}</p></div>
+          <div class="kart-bas"><span class="etiket">${kacis(grupAdi(t.d))}</span><span class="etiket kart-tur">${kacis(t.tur)}</span>${yeni ? `<span class="yeni-rozet">yeni</span>` : ""}<span class="soluk kucuk-metin">${sira.length} kart kaldı</span></div>
+          ${konu ? `<p class="kart-konu">${kacis(konu)}</p>` : ""}
+          <p class="kart-on">${formulHtml(t.on)}</p>
+          ${cevap ? `<div class="kart-arka"><div class="kart-cevap">${formulHtml(t.arka)}</div>${t.not ? `<p class="alt kart-not">${formulHtml(t.not)}</p>` : ""}</div>
             <div class="kart-dugmeler">
               <button class="buton kart-b0" type="button" data-not="0">Bilemedim <kbd>1</kbd></button>
               <button class="buton ikincil kart-b1" type="button" data-not="1">Zorlandım <kbd>2</kbd></button>
@@ -1715,14 +1753,14 @@
     const notVer = (n) => {
       const t = sira.shift();
       if (!t) return;
-      const durum = kartDurumu(), simdi = Date.now(), eski = durum[t[0]] || { k: 0 };
+      const durum = kartDurumu(), simdi = Date.now(), eski = durum[t.id] || { k: 0 };
       let k = eski.k, sonra;
       if (n === 0) { k = 1; sonra = simdi + 10 * 60000; sira.push(t); }           // bu oturumda tekrar gelir
       else if (n === 1) { k = Math.max(1, k); sonra = simdi + Math.max(1, Math.round(KART_GUN[k] / 2)) * 864e5; }
       else { k = Math.min(5, k + 1); sonra = simdi + KART_GUN[k] * 864e5; }
       // Oturum özeti: her kart bir kez sayılır; "ilk seferde bildin" yalnızca ilk cevaba bakar.
-      if (!sayac.gorulen.has(t[0])) { sayac.gorulen.add(t[0]); sayac.toplam++; if (n === 2) sayac.bildi++; }
-      durum[t[0]] = { k, t: sonra, s: simdi };
+      if (!sayac.gorulen.has(t.id)) { sayac.gorulen.add(t.id); sayac.toplam++; if (n === 2) sayac.bildi++; }
+      durum[t.id] = { k, t: sonra, s: simdi };
       Depo.yaz("mbdn.kartlar", durum);
       cevap = false;
       ciz();
@@ -1731,7 +1769,7 @@
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.grup !== undefined) { grup = b.dataset.grup; ayarYaz(); oturumKur(); ciz(); }
-      else if (b.dataset.yon) { yon = b.dataset.yon; ayarYaz(); ciz(); }
+      else if (b.dataset.tur !== undefined) { tur = b.dataset.tur; ayarYaz(); oturumKur(); ciz(); }
       else if (b.id === "kart-goster") { cevap = true; ciz(); }
       else if (b.dataset.not) notVer(+b.dataset.not);
       else if (b.id === "kart-devam") { oturumKur(); ciz(); }
@@ -1745,7 +1783,9 @@
     document.addEventListener("keydown", tus);
     oturumKur();
     ciz();
-    return { yokEt: () => { app.removeEventListener("click", tikla); document.removeEventListener("keydown", tus); } };
+    // KaTeX gelince kartı formüllerle yeniden çiz (bağlantı yoksa kaynak metin görünür kalır).
+    katexYukle().then(ciz, () => {});
+    return { yokEt: () => { bitti = true; app.removeEventListener("click", tikla); document.removeEventListener("keydown", tus); } };
   }
 
   // ---------------- bu haftanın notları ----------------

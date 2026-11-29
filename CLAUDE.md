@@ -50,6 +50,9 @@ aracı çalıştır; `?v=` değerlerini elle yazma.
 `defterler/<ders>/tumu.html` (notlar+testler+vizeler) yalnızca "PDF indir" içindir.
 Hata defteri soruları sayfa id'si + sayfadaki `.q, .tf` sırasıyla tutar (`defter-ek.js`); bir test sayfasında
 soruların sırasını değiştirmek o sayfanın hata kayıtlarını kaydırır, gerekmedikçe yeni soruyu sona ekle.
+Araç içeriği de denetler: her çoktan seçmeli soruda tam bir doğru şık (`data-ok="1"` ya da `data-ans` ↔ `data-k`),
+`.mx` / `$…$` formüllerinde kapanmamış `{`, eşleşmeyen `\begin/\end`, `\left/\right`, tek kalan `$`, ve hiçbir yere
+gitmeyen `href="#…"` bağlantıları uyarı verir.
 Her değişiklikten sonra şu komut çalıştırılmalı ve uyarı kalmamalı:
 
 ```bash
@@ -94,6 +97,9 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 ## Diğer
 
 - Yeni bir ders eklemek: README.md → "Yeni ders eklemek".
+- Pratik → Tekrar kartları: `js/kartlar.js` (önemli formül ve teoremler; biçim dosyanın başında). Yeni konu
+  eklenince o konunun 1–3 temel formül/teoremini kart olarak eklemek iyi olur. Terim sözlüğü (`js/sozluk.js`) ayrı durur.
+- Defterlerdeki gece modu (`defter-ek.js`): kullanıcı seçmediyse cihazın koyu/açık ayarını izler.
 - Kullanıcı yerel yönetim panelini `python3 araclar/yonet.py` ile açar (http://localhost:8000/yonetim);
   panel yalnızca ders.json'daki `bolum`, `sinav`, `gizli` alanlarını değiştirir.
 - Hesap sistemi: `js/hesap.js` (Supabase, README → "Hesap sistemi"). Eşitlenen anahtarlar

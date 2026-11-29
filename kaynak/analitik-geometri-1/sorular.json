@@ -39,6 +39,14 @@
   {
    "id": "k10",
    "ad": "10. Planes in E³"
+  },
+  {
+   "id": "k11",
+   "ad": "11. Central Conics"
+  },
+  {
+   "id": "k12",
+   "ad": "12. General Conics — Translation"
   }
  ],
  "sorular": [
@@ -412,6 +420,87 @@
    "konular": [
     "k10",
     "k8"
+   ]
+  },
+  {
+   "id": "y-k11-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k11"
+   ]
+  },
+  {
+   "id": "y-k11-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "k11"
+   ]
+  },
+  {
+   "id": "y-k11-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "k11"
+   ]
+  },
+  {
+   "id": "y-k11-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "k11"
+   ]
+  },
+  {
+   "id": "y-k12-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "k12"
+   ]
+  },
+  {
+   "id": "y-k12-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "k12"
+   ]
+  },
+  {
+   "id": "y-k12-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "k12"
+   ]
+  },
+  {
+   "id": "y-k12-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "k12",
+    "k11"
    ]
   }
  ]

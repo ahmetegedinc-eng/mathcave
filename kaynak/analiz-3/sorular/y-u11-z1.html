@@ -1,0 +1,16 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Consider the system <span class="mx">u^3+xv=y,\ v^3+yu=x</span>.</p>
+<p><strong>(a)</strong> Show that near <span class="mx">(x,y)=(1,1)</span> it defines unique functions <span class="mx">u=u(x,y),\ v=v(x,y)</span> with <span class="mx">u(1,1)=1,\ v(1,1)=0</span>.</p>
+<p><strong>(b)</strong> Find <span class="mx">u_x,u_y,v_x,v_y</span> at <span class="mx">(1,1)</span>.</p>
+<p><strong>(c)</strong> Estimate <span class="mx">u(1.02,\ 0.99)</span> and <span class="mx">v(1.02,\ 0.99)</span> by linear approximation.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u11-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">F=u^3+xv-y,\ G=v^3+yu-x</span>. At <span class="mx">P_0(u,v,x,y)=(1,0,1,1)</span>: <span class="mx">F=1+0-1=0</span>, <span class="mx">G=0+1-1=0</span> ✓; <span class="mx">F,G</span> are polynomials. <strong>(3p)</strong></p>
+<p><span class="mx">\dfrac{D(F,G)}{D(u,v)}=\begin{vmatrix}3u^2&amp;x\\y&amp;3v^2\end{vmatrix}=\begin{vmatrix}3&amp;1\\1&amp;0\end{vmatrix}=-1\neq0</span> ⇒ the existence theorem applies. <strong>(4p)</strong></p>
+<p><strong>(b)</strong> At <span class="mx">P_0</span>: <span class="mx">F_x=v=0,\ F_y=-1,\ G_x=-1,\ G_y=u=1</span>.</p>
+<div class="mathblock"><span class="mx d">u_x=-\frac{\begin{vmatrix}0&amp;1\\-1&amp;0\end{vmatrix}}{-1}=1,\quad v_x=-\frac{\begin{vmatrix}3&amp;0\\1&amp;-1\end{vmatrix}}{-1}=-3,\quad u_y=-\frac{\begin{vmatrix}-1&amp;1\\1&amp;0\end{vmatrix}}{-1}=-1,\quad v_y=-\frac{\begin{vmatrix}3&amp;-1\\1&amp;1\end{vmatrix}}{-1}=4.</span></div><p> <strong>(12p)</strong></p>
+<p>(Check by differentiating: <span class="mx">3u^2u_x+v+xv_x=0\Rightarrow3u_x+v_x=0</span> ✓.)</p>
+<p><strong>(c)</strong> <span class="mx">\Delta x=0.02,\ \Delta y=-0.01</span>: <span class="mx">u\approx1+1(0.02)-1(-0.01)=1.03</span>, <span class="mx">v\approx0-3(0.02)+4(-0.01)=-0.10</span>. <strong>(6p)</strong></p></div>
+</div>

@@ -536,9 +536,124 @@ table.dec td{text-align:left}
 <p><strong>b)</strong> <span class="mx">(e^x)''-3(e^x)'+2e^x=(1-3+2)e^x=0</span>; <span class="mx">(4-6+2)e^{2x}=0</span> ✓ [4p] <span class="mx">W=e^x\cdot2e^{2x}-e^x\cdot e^{2x}=e^{3x}\neq0</span> ⇒ independent, a fundamental set. [4p]</p>
 <p>By superposition <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}</span></span> [3p]</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u11-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Variation of parameters · sec x</span></div>
+<p>Solve <span class="mx">y''+y=\sec x</span> <span class="mx">\ (|x|&lt;\pi/2)</span> by variation of parameters.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-k1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">y_c=c_1\cos x+c_2\sin x</span>. Try <span class="mx">y_p=v_1\cos x+v_2\sin x</span>: [3p]</p>
+<div class="mathblock"><span class="mx d">\begin{cases}\cos x\,v_1'+\sin x\,v_2'=0\\-\sin x\,v_1'+\cos x\,v_2'=\sec x\end{cases},\qquad W=1.</span></div><p> [4p]</p>
+<p>Cramer: <span class="mx">v_1'=\begin{vmatrix}0&amp;\sin x\\\sec x&amp;\cos x\end{vmatrix}=-\tan x</span>, <span class="mx">v_2'=\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\sec x\end{vmatrix}=1</span>. [4p]</p>
+<p><span class="mx">v_1=\ln|\cos x|</span>, <span class="mx">v_2=x</span> ⇒ <span class="mx">y_p=\cos x\ln|\cos x|+x\sin x</span>. [2p]</p>
+<p><span class="ansbox"><span class="mx">y=c_1\cos x+c_2\sin x+\cos x\ln|\cos x|+x\sin x</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · variation of parameters · order n</span></div>
+<p><strong>a)</strong> For <span class="mx">a_0(x)y^{(n)}+\dots+a_n(x)y=f(x)</span> with fundamental set <span class="mx">y_1,\dots,y_n</span>, write the system that <span class="mx">v_1',\dots,v_n'</span> satisfy when <span class="mx">y_p=\sum v_ky_k</span>. Why does it always have a unique solution?</p>
+<p><strong>b)</strong> For <span class="mx">n=2</span>, derive the conditions: explain why one imposes <span class="mx">y_1v_1'+y_2v_2'=0</span> and where <span class="mx">f/a_0</span> comes from.</p>
+<p><strong>c)</strong> Write the system (do not solve) for <span class="mx">y'''-y'=\dfrac{e^x}{1+e^x}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> </p><div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+\dots+y_nv_n'=0\\ \quad\vdots\\ y_1^{(n-2)}v_1'+\dots+y_n^{(n-2)}v_n'=0\\ y_1^{(n-1)}v_1'+\dots+y_n^{(n-1)}v_n'=f/a_0\end{cases}</span></div><p> Its coefficient matrix is the Wronskian matrix; <span class="mx">W(y_1,\dots,y_n)\neq0</span> for a fundamental set, so Cramer gives <span class="mx">v_k'=W_k/W</span> uniquely. [7p]</p>
+<p><strong>b)</strong> <span class="mx">y_p=v_1y_1+v_2y_2</span> ⇒ <span class="mx">y_p'=v_1y_1'+v_2y_2'+(v_1'y_1+v_2'y_2)</span>. Setting the bracket <span class="mx">=0</span> keeps <span class="mx">y_p''</span> free of <span class="mx">v''</span>. Then <span class="mx">y_p''=v_1y_1''+v_2y_2''+v_1'y_1'+v_2'y_2'</span>; substituting into <span class="mx">a_0y''+a_1y'+a_2y=f</span> the terms with <span class="mx">v_1,v_2</span> vanish (each <span class="mx">y_k</span> solves the homogeneous equation), leaving <span class="mx">a_0(v_1'y_1'+v_2'y_2')=f</span>, i.e. the second equation with right side <span class="mx">f/a_0</span>. [8p]</p>
+<p><strong>c)</strong> <span class="mx">m^3-m=0</span> ⇒ <span class="mx">y_1=1,\ y_2=e^x,\ y_3=e^{-x}</span>: </p><div class="mathblock"><span class="mx d">\begin{cases}v_1'+e^xv_2'+e^{-x}v_3'=0\\ e^xv_2'-e^{-x}v_3'=0\\ e^xv_2'+e^{-x}v_3'=\dfrac{e^x}{1+e^x}\end{cases}</span></div><p> [5p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Variation of parameters · repeated root</span></div>
+<p>Solve <span class="mx">y''-2y'+y=\dfrac{e^x}{x}</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">m^2-2m+1=0</span>, <span class="mx">m=1</span> double: <span class="mx">y_c=(c_1+c_2x)e^x</span>; <span class="mx">y_1=e^x,\ y_2=xe^x</span>. [4p]</p>
+<p><span class="mx">W=\begin{vmatrix}e^x&amp;xe^x\\e^x&amp;(1+x)e^x\end{vmatrix}=e^{2x}</span>. [3p]</p>
+<p><span class="mx">v_1'=\dfrac{-xe^x\cdot e^x/x}{e^{2x}}=-1</span>, <span class="mx">v_2'=\dfrac{e^x\cdot e^x/x}{e^{2x}}=\dfrac1x</span>. [6p]</p>
+<p><span class="mx">v_1=-x,\ v_2=\ln x</span> ⇒ <span class="mx">y_p=-xe^x+xe^x\ln x</span>; the term <span class="mx">-xe^x</span> is a multiple of <span class="mx">y_2</span> and is dropped. [4p]</p>
+<p><span class="ansbox"><span class="mx">y=(c_1+c_2x)e^x+xe^x\ln x</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Variation of parameters · third order</span></div>
+<p>Solve <span class="mx">y'''+y'=\sec x</span> <span class="mx">\ (|x|&lt;\pi/2)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-z1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">m^3+m=0</span> ⇒ <span class="mx">m=0,\pm i</span>: <span class="mx">y_1=1,\ y_2=\cos x,\ y_3=\sin x</span>. [3p]</p>
+<div class="mathblock"><span class="mx d">\begin{cases}v_1'+\cos x\,v_2'+\sin x\,v_3'=0\\-\sin x\,v_2'+\cos x\,v_3'=0\\-\cos x\,v_2'-\sin x\,v_3'=\sec x\end{cases},\qquad W=\begin{vmatrix}1&amp;\cos x&amp;\sin x\\0&amp;-\sin x&amp;\cos x\\0&amp;-\cos x&amp;-\sin x\end{vmatrix}=1.</span></div><p> [6p]</p>
+<p>From rows 2–3: <span class="mx">v_2'=-1</span>, <span class="mx">v_3'=-\tan x</span>; then row 1: <span class="mx">v_1'=\cos x\cdot1+\sin x\tan x=\cos x+\dfrac{\sin^2x}{\cos x}=\sec x</span>. [8p]</p>
+<p><span class="mx">v_1=\ln|\sec x+\tan x|</span>, <span class="mx">v_2=-x</span>, <span class="mx">v_3=\ln|\cos x|</span>. [4p]</p>
+<p><span class="ansbox"><span class="mx">y=c_1+c_2\cos x+c_3\sin x+\ln|\sec x+\tan x|-x\cos x+\sin x\ln|\cos x|</span></span> [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Cauchy–Euler · homogeneous</span></div>
+<p>Solve (<span class="mx">x&gt;0</span>): <strong>a)</strong> <span class="mx">x^2y''+xy'-y=0</span>; <strong>b)</strong> <span class="mx">x^2y''-3xy'+4y=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-k1-s"><span class="sn">Çözüm</span>
+<p>Try <span class="mx">y=x^m</span>: characteristic equation <span class="mx">m(m-1)+a_1m+a_2=0</span>. [3p]</p>
+<p><strong>a)</strong> <span class="mx">m^2-1=0</span>, <span class="mx">m=\pm1</span>: <span class="ansbox"><span class="mx">y=c_1x+\dfrac{c_2}{x}</span></span> [6p]</p>
+<p><strong>b)</strong> <span class="mx">m^2-4m+4=0</span>, <span class="mx">m=2</span> double: <span class="ansbox"><span class="mx">y=x^2(c_1+c_2\ln x)</span></span> [6p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · x = eᵗ substitution</span></div>
+<p><strong>a)</strong> Define the Cauchy–Euler equation of order <span class="mx">n</span>.</p>
+<p><strong>b)</strong> With <span class="mx">x=e^t</span> <span class="mx">(x&gt;0)</span>, prove <span class="mx">x\dfrac{dy}{dx}=\dfrac{dy}{dt}</span> and <span class="mx">x^2\dfrac{d^2y}{dx^2}=\dfrac{d^2y}{dt^2}-\dfrac{dy}{dt}</span>.</p>
+<p><strong>c)</strong> Deduce that <span class="mx">a_0x^2y''+a_1xy'+a_2y=F(x)</span> becomes an equation with constant coefficients and write it.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">a_0x^ny^{(n)}+a_1x^{n-1}y^{(n-1)}+\dots+a_{n-1}xy'+a_ny=F(x)</span>, <span class="mx">a_k</span> constants (power of <span class="mx">x</span> = order of the derivative). [4p]</p>
+<p><strong>b)</strong> <span class="mx">t=\ln x</span>, <span class="mx">\dfrac{dt}{dx}=\dfrac1x</span>: <span class="mx">\dfrac{dy}{dx}=\dfrac{dy}{dt}\dfrac1x</span> ⇒ <span class="mx">xy'=\dfrac{dy}{dt}</span>. [4p]</p>
+<p><span class="mx">\dfrac{d^2y}{dx^2}=\dfrac{d}{dx}\Big(\dfrac1x\dfrac{dy}{dt}\Big)=-\dfrac1{x^2}\dfrac{dy}{dt}+\dfrac1x\dfrac{d^2y}{dt^2}\dfrac1x</span> ⇒ <span class="mx">x^2y''=\dfrac{d^2y}{dt^2}-\dfrac{dy}{dt}</span>. [6p]</p>
+<p><strong>c)</strong> Substituting: <span class="mx">a_0\dfrac{d^2y}{dt^2}+(a_1-a_0)\dfrac{dy}{dt}+a_2y=F(e^t)</span> — constant coefficients. [6p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler · complex roots</span></div>
+<p>Solve <span class="mx">x^2y''+xy'+4y=\ln x</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x=e^t</span>: <span class="mx">\dfrac{d^2y}{dt^2}-\dfrac{dy}{dt}+\dfrac{dy}{dt}+4y=t</span>, i.e. <span class="mx">\ddot y+4y=t</span>. [5p]</p>
+<p><span class="mx">m^2+4=0</span>, <span class="mx">m=\pm2i</span>: <span class="mx">y_c=c_1\cos2t+c_2\sin2t</span>. [5p]</p>
+<p>UC: <span class="mx">y_p=At+B</span> ⇒ <span class="mx">4At+4B=t</span> ⇒ <span class="mx">A=\tfrac14,\ B=0</span>. [5p]</p>
+<p>Back to <span class="mx">x</span> (<span class="mx">t=\ln x</span>): <span class="ansbox"><span class="mx">y=c_1\cos(2\ln x)+c_2\sin(2\ln x)+\tfrac14\ln x</span></span> [5p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler · third order · D₁ operator</span></div>
+<p>Solve <span class="mx">x^3y'''+2x^2y''-xy'+y=x^2</span> <span class="mx">\ (x&gt;0)</span> using the operator <span class="mx">D_1=\dfrac{d}{dt}</span>, <span class="mx">x=e^t</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-z1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x^3D^3=D_1(D_1-1)(D_1-2)</span>, <span class="mx">x^2D^2=D_1(D_1-1)</span>, <span class="mx">xD=D_1</span>. [4p]</p>
+<p><span class="mx">P(D_1)=D_1^3-3D_1^2+2D_1+2D_1^2-2D_1-D_1+1=D_1^3-D_1^2-D_1+1=(D_1-1)^2(D_1+1)</span>. [7p]</p>
+<p><span class="mx">P(m)=0</span>: <span class="mx">m=1</span> (double), <span class="mx">m=-1</span> ⇒ <span class="mx">y_c=c_1e^t+c_2te^t+c_3e^{-t}=c_1x+c_2x\ln x+\dfrac{c_3}{x}</span>. [6p]</p>
+<p>Right side <span class="mx">e^{2t}</span>, <span class="mx">P(2)=1\cdot3=3\neq0</span> ⇒ <span class="mx">y_p=\tfrac13e^{2t}=\tfrac13x^2</span>. [5p]</p>
+<p><span class="ansbox"><span class="mx">y=c_1x+c_2x\ln x+\dfrac{c_3}{x}+\dfrac{x^2}{3}</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Reduction of order · y missing</span></div>
+<p>Solve <span class="mx">xy''+y'=4x</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-k1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">y</span> is missing: <span class="mx">y'=t</span>, <span class="mx">y''=t'</span> ⇒ <span class="mx">xt'+t=4x</span>. [4p]</p>
+<p>The left side is <span class="mx">(xt)'</span>: <span class="mx">xt=2x^2+c_1</span> ⇒ <span class="mx">t=2x+\dfrac{c_1}{x}</span>. [6p]</p>
+<p><span class="mx">y=\int t\,dx</span>: <span class="ansbox"><span class="mx">y=x^2+c_1\ln x+c_2</span></span> [5p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · which substitution?</span></div>
+<p><strong>a)</strong> For an equation <span class="mx">g(y,y',y'')=0</span> in which <span class="mx">x</span> is missing, explain why the substitution <span class="mx">y'=p(y)</span> gives <span class="mx">y''=p\dfrac{dp}{dy}</span> (and not <span class="mx">\dfrac{dp}{dy}</span>).</p>
+<p><strong>b)</strong> For each equation state the substitution and the resulting first-order equation (do not solve): (i) <span class="mx">x^2y''=(y')^2</span>, (ii) <span class="mx">y''+y=0</span> written as an equation in <span class="mx">p(y)</span>, (iii) <span class="mx">y''=1+(y')^2</span>.</p>
+<p><strong>c)</strong> Why may solutions be lost, and how do you recover them?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">p</span> is a function of <span class="mx">y</span>, and <span class="mx">y</span> of <span class="mx">x</span>. Chain rule: <span class="mx">y''=\dfrac{dp}{dx}=\dfrac{dp}{dy}\dfrac{dy}{dx}=p\dfrac{dp}{dy}</span>. [6p]</p>
+<p><strong>b)</strong> (i) <span class="mx">y</span> missing: <span class="mx">y'=t(x)</span>, <span class="mx">x^2t'=t^2</span> (separable). (ii) <span class="mx">x</span> missing: <span class="mx">p\dfrac{dp}{dy}+y=0</span>. (iii) both missing: <span class="mx">y'=t</span>, <span class="mx">t'=1+t^2</span> (shorter than <span class="mx">p\,dp/dy=1+p^2</span>). [9p]</p>
+<p><strong>c)</strong> Dividing by expressions such as <span class="mx">t</span>, <span class="mx">p</span> or <span class="mx">1+t</span> assumes they are nonzero; the cases <span class="mx">t=0</span> (<span class="mx">y=c</span>), <span class="mx">t=-1</span> (<span class="mx">y=-x+c</span>), <span class="mx">p=0</span> … must be checked separately in the original equation. [5p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Reduction of order · x missing</span></div>
+<p>Solve <span class="mx">2yy''=1+(y')^2</span> <span class="mx">\ (y&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x</span> missing: <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\dfrac{dp}{dy}</span> ⇒ <span class="mx">2yp\dfrac{dp}{dy}=1+p^2</span>. [5p]</p>
+<p>Separate: <span class="mx">\dfrac{2p\,dp}{1+p^2}=\dfrac{dy}{y}</span> ⇒ <span class="mx">\ln(1+p^2)=\ln y+\ln c_1</span> ⇒ <span class="mx">1+p^2=c_1y</span>. [6p]</p>
+<p><span class="mx">\dfrac{dy}{dx}=\pm\sqrt{c_1y-1}</span> ⇒ <span class="mx">\dfrac{dy}{\sqrt{c_1y-1}}=\pm dx</span> ⇒ <span class="mx">\dfrac2{c_1}\sqrt{c_1y-1}=\pm x+c</span>. [6p]</p>
+<p><span class="ansbox"><span class="mx">4(c_1y-1)=c_1^2(x+c_2)^2</span></span>, i.e. <span class="mx">y=\dfrac{c_1}{4}(x+c_2)^2+\dfrac1{c_1}</span> — a family of parabolas. [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Reduction of order · IVP</span></div>
+<p><strong>a)</strong> Solve the initial value problem <span class="mx">y''=3\sqrt y,\ y(0)=1,\ y'(0)=2</span>.</p>
+<p><strong>b)</strong> Find the general solution of <span class="mx">y''=1+(y')^2</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-z1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">x</span> missing: <span class="mx">p\dfrac{dp}{dy}=3y^{1/2}</span> ⇒ <span class="mx">\dfrac{p^2}2=2y^{3/2}+C</span>. [5p]</p>
+<p>Use the data now: <span class="mx">y=1,\ p=2</span> ⇒ <span class="mx">2=2+C</span>, <span class="mx">C=0</span>; <span class="mx">p=2y^{3/4}</span> (positive since <span class="mx">p(0)=2&gt;0</span>). [5p]</p>
+<p><span class="mx">y^{-3/4}dy=2\,dx</span> ⇒ <span class="mx">4y^{1/4}=2x+c</span>; <span class="mx">y(0)=1</span> ⇒ <span class="mx">c=4</span> ⇒ <span class="ansbox"><span class="mx">y=\dfrac{(x+2)^4}{16}</span></span>. Check: <span class="mx">y''=\tfrac34(x+2)^2=3\sqrt y</span> ✓ [7p]</p>
+<p><strong>b)</strong> <span class="mx">y'=t</span>: <span class="mx">t'=1+t^2</span> ⇒ <span class="mx">\arctan t=x+c_1</span>, <span class="mx">t=\tan(x+c_1)</span> ⇒ <span class="ansbox"><span class="mx">y=-\ln|\cos(x+c_1)|+c_2</span></span> [8p]</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2171","b":"vize","R":{},"S":{}};</script>
-<script src="../defter-ek.js?v=8f01ee52"></script>
+<script src="../defter-ek.js?v=fc5100a6"></script>
 
 
 </main>
