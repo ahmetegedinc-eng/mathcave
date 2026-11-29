@@ -1,0 +1,67 @@
+<section class="sheet" id="u13"><div class="tab ">Unit 13 · Konu Anlatımı</div><h2 class="title">13. Reducing the Order — Missing Variables<small>Bağımlı değişken (y) içermeyen ve bağımsız değişken (x) içermeyen denklemler, y′ = t ve y′ = p dönüşümleri</small></h2>
+
+<p>The equations in this unit are usually <strong>nonlinear</strong>, so the theory of Units 9–12 does not apply. When one of the variables does not appear in the equation, a substitution lowers the order by one, and we are back to first-order methods (separable, linear, Bernoulli, homogeneous…).</p>
+
+<h3 class="ch" id="u13-dep">Equations with the dependent variable missing</h3>
+<div class="box def"><span class="lab">Type 1 — <span class="mx">y</span> does not appear</span>
+<p>We consider the equations of the form</p>
+<div class="mathblock"><span class="mx d">f\big(x,\,y',\,y'',\,\dots,\,y^{(n)}\big)=0\qquad(1)</span></div>
+<p>(<span class="mx">y</span> itself is missing). To solve this kind of equation we denote <span class="mx">y'=t</span> (a new unknown function <span class="mx">t(x)</span>), so <span class="mx">y''=t',\ \dots,\ y^{(n)}=t^{(n-1)}</span>, and reduce the order by one:</p>
+<div class="mathblock"><span class="mx d">f\big(x,\,t,\,t',\,\dots,\,t^{(n-1)}\big)=0 .</span></div>
+<p>After finding <span class="mx">t(x)</span>, integrate once: <span class="mx">y=\int t\,dx+c</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
+<p>Let <span class="mx">y'=t\Rightarrow y''=t'</span>. We can write</p>
+<div class="mathblock"><span class="mx d">xt'-t-t^2=0\quad\Longrightarrow\quad x\frac{dt}{dx}=t+t^2\quad\Longrightarrow\quad\frac{dt}{t(1+t)}=\frac{dx}{x}\quad(\text{separable}).</span></div>
+<div class="mathblock"><span class="mx d">\int\left(\frac1t-\frac1{t+1}\right)dt=\int\frac{dx}x\ \Rightarrow\ \ln t-\ln(t+1)=\ln x+\ln c_1\ \Rightarrow\ \frac{t}{t+1}=c_1x .</span></div>
+<p>Since <span class="mx">y'=t</span>, we denote</p>
+<div class="mathblock"><span class="mx d">\frac{y'}{y'+1}=c_1x\ \Rightarrow\ y'(1-c_1x)=c_1x\ \Rightarrow\ \frac{dy}{dx}=\frac{c_1x}{1-c_1x}\ \Rightarrow\ dy=-\frac{c_1x}{c_1x-1}\,dx .</span></div>
+<div class="mathblock"><span class="mx d">\int dy=-\int\frac{c_1x-1+1}{c_1x-1}\,dx=-\int\left(1+\frac1{c_1x-1}\right)dx .</span></div>
+<span class="ansbox"><span class="mx">y=-x-\dfrac1{c_1}\ln|c_1x-1|+c_2</span></span>
+<p><strong>Lost solutions.</strong> Dividing by <span class="mx">t(1+t)</span> assumed <span class="mx">t\neq0,-1</span>. <span class="mx">t=0</span> gives <span class="mx">y=c</span> (constants); <span class="mx">t=-1</span> gives <span class="mx">y=-x+c</span>. Both satisfy the equation (check: <span class="mx">y'=-1,\ y''=0</span>: <span class="mx">0+1-1=0</span>) and are not in the family above.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 — <span class="mx">xy''-y'=x^2\ (x&gt;0)</span></span>
+<p><span class="mx">y'=t</span>: <span class="mx">xt'-t=x^2\Rightarrow t'-\frac1xt=x</span>, a first-order <strong>linear</strong> equation (Unit 6). Integrating factor <span class="mx">\frac1x</span>: <span class="mx">\left(\frac tx\right)'=1\Rightarrow t=x^2+c_1x</span>.</p>
+<span class="ansbox"><span class="mx">y=\dfrac{x^3}3+\dfrac{c_1}{2}x^2+c_2</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 3 — <span class="mx">(1+x^2)y''+2xy'=0</span></span>
+<p><span class="mx">y'=t</span>: <span class="mx">(1+x^2)t'+2xt=\big((1+x^2)t\big)'=0\Rightarrow t=\dfrac{c_1}{1+x^2}</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1\arctan x+c_2</span></span>
+</div>
+<div class="box note"><span class="lab">Higher order</span>
+<p>If the lowest derivative that appears is <span class="mx">y^{(k)}</span>, put <span class="mx">t=y^{(k)}</span>: the order drops by <span class="mx">k</span>. Example: <span class="mx">xy'''-y''=0</span>, <span class="mx">t=y''</span>: <span class="mx">xt'=t\Rightarrow t=c_1x</span>, then integrate twice: <span class="mx">y=C_1x^3+C_2x+C_3</span>.</p>
+</div>
+
+<h3 class="ch" id="u13-ind">Equations with the independent variable missing</h3>
+<div class="box def"><span class="lab">Type 2 — <span class="mx">x</span> does not appear</span>
+<p>We consider the equations of the type</p>
+<div class="mathblock"><span class="mx d">g\big(y,\,y',\,\dots,\,y^{(n)}\big)=0\qquad(2)</span></div>
+<p>(<span class="mx">x</span> is missing). For the solution we denote <span class="mx">y'=p</span>, but now we regard <span class="mx">p</span> as a function of <span class="mx">y</span>. By the chain rule</p>
+<div class="mathblock"><span class="mx d">\frac{d(y')}{dx}=\frac{d^2y}{dx^2}=\frac{dp}{dy}\underbrace{\frac{dy}{dx}}_{p}=p\,\frac{dp}{dy}.</span></div>
+<p>So <span class="mx">y''=p\dfrac{dp}{dy}</span> and the equation becomes first order in <span class="mx">p(y)</span>. After finding <span class="mx">p</span>, solve <span class="mx">\dfrac{dy}{dx}=p(y)</span> (separable).</p>
+</div>
+<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span></span>
+<p>Let <span class="mx">y'=p\Rightarrow y''=p\dfrac{dp}{dy}</span>. We have</p>
+<div class="mathblock"><span class="mx d">yp\frac{dp}{dy}-p^2=0\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln p=\ln y+\ln c_1\ \Rightarrow\ p=c_1y .</span></div>
+<p>So <span class="mx">y'=c_1y</span>, <span class="mx">\dfrac{dy}{dx}=c_1y</span>, <span class="mx">\dfrac{dy}y=c_1\,dx</span>, <span class="mx">\ln y=c_1x+\tilde c_2</span>, <span class="mx">y=e^{c_1x+\tilde c_2}</span>. With <span class="mx">e^{\tilde c_2}=c_2</span>:</p>
+<span class="ansbox"><span class="mx">y=c_2e^{c_1x}</span></span>
+<p>(Dividing by <span class="mx">p</span> loses <span class="mx">p=0</span>, i.e. <span class="mx">y=c</span>; it is already in the family with <span class="mx">c_1=0</span>.)</p>
+</div>
+<div class="box ex"><span class="lab">Example 5 — <span class="mx">yy''+(y')^2=0</span></span>
+<p><span class="mx">yp\dfrac{dp}{dy}+p^2=0\Rightarrow\dfrac{dp}p=-\dfrac{dy}y\Rightarrow p=\dfrac{c_1}y</span>. Then <span class="mx">y\,dy=c_1\,dx\Rightarrow\frac{y^2}2=c_1x+c</span>.</p>
+<span class="ansbox"><span class="mx">y^2=C_1x+C_2</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 6 — an initial value problem: <span class="mx">y''=2y^3,\ y(0)=1,\ y'(0)=1</span></span>
+<p><span class="mx">p\dfrac{dp}{dy}=2y^3\Rightarrow\dfrac{p^2}2=\dfrac{y^4}2+C</span>. Use the initial data <strong>now</strong> (at <span class="mx">x=0</span>: <span class="mx">y=1,\ p=1</span>): <span class="mx">\frac12=\frac12+C\Rightarrow C=0</span>, so <span class="mx">p=y^2</span> (positive sign, since <span class="mx">p=1&gt;0</span>).</p>
+<p><span class="mx">\dfrac{dy}{y^2}=dx\Rightarrow-\dfrac1y=x+c</span>; <span class="mx">y(0)=1\Rightarrow c=-1</span>.</p>
+<span class="ansbox"><span class="mx">y=\dfrac1{1-x}</span></span>
+</div>
+<div class="box warn"><span class="lab">Watch out</span>
+<p>In Type 2, <span class="mx">y''</span> is <strong>not</strong> <span class="mx">\dfrac{dp}{dy}</span>; it is <span class="mx">p\dfrac{dp}{dy}</span>. In an initial value problem, find the first constant from <span class="mx">y(x_0),\ y'(x_0)</span> right after the first integration: it often makes the second integration much easier (Example 6).</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>İkinci mertebeden bir denklemde hangi değişken <strong>yok</strong>, ona bak:</p>
+<ul><li><strong><span class="mx">y</span> yok</strong> (sadece <span class="mx">x,y',y''</span>): <span class="mx">y'=t(x)</span>, <span class="mx">y''=t'</span>. <span class="mx">x</span> hâlâ bağımsız değişken. Birinci mertebeden denklemi çöz, sonra <span class="mx">y=\int t\,dx</span>.</li><li><strong><span class="mx">x</span> yok</strong> (sadece <span class="mx">y,y',y''</span>): <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\,\dfrac{dp}{dy}</span>. Artık bağımsız değişken <span class="mx">y</span>. <span class="mx">p(y)</span>'yi bul, sonra <span class="mx">dy/p(y)=dx</span> ile ayır.</li><li><strong>İkisi de yok</strong> (<span class="mx">y''=f(y')</span> gibi): iki yol da çalışır; genelde birincisi daha kısa.</li></ul>
+<p>Bölme yaparken kaybolan çözümleri (<span class="mx">t=0</span>, <span class="mx">t=-1</span>, <span class="mx">p=0</span> gibi) unutma; Unit 3'teki "kayıp çözüm" mantığının aynısı.</p>
+</div>
+</section>
