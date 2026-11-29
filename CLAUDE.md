@@ -43,6 +43,9 @@ Eski örnek vize sayfaları (`bolum: "vizeler"`) "Hazır vizeler" olarak oluştu
   Analitik Geometri: `.vq`, Cebir: `p.part` + `.q`; yeni Cebir soruları `<span class="mx">` ile, bkz. `sorular/y-*.html`).
 
 `defterler/` ve `js/dizin.js` **üretilen** dosyalardır; elle düzenlenmez.
+Araç ayrıca `index.html`'deki `css/`, `js/` bağlantılarına ve defter adreslerine içerikten üretilen `?v=` sürümü
+ekler (tarayıcı eski kopyayı kullanmasın diye). Bu yüzden `js/` ya da `css/` altında bir dosya değişince de
+aracı çalıştır; `?v=` değerlerini elle yazma.
 İstisna: `defterler/defter-ek.js` (ilerleme, `?yazdir=1` PDF görünümü) ve `defterler/defter-kalem.js` (kalem, `mbdn.cizim`) elle yazılır.
 `defterler/<ders>/tumu.html` (notlar+testler+vizeler) yalnızca "PDF indir" içindir.
 Hata defteri soruları sayfa id'si + sayfadaki `.q, .tf` sırasıyla tutar (`defter-ek.js`); bir test sayfasında
