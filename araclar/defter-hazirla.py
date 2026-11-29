@@ -46,6 +46,7 @@ sorular.json alanları
     vize.html?soru=a,b,c  yalnızca seçilen soruları sırayla gösterir (defter-ek.js)
 """
 import datetime
+import hashlib
 import glob
 import html
 import subprocess
@@ -217,10 +218,10 @@ def hazirla(d, dizin):
         if bolum == "tumu":
             ayar["B"] = {i: bolum_of[i] for i in ids}
         ek = ("\n<script>window.MBDN=" + json.dumps(ayar, ensure_ascii=False, separators=(",", ":")) +
-              ";</script>\n<script src=\"../defter-ek.js\"></script>\n")
+              ";</script>\n" + betik("defter-ek.js") + "\n")
         govde_html = "\n".join(bilgiler[i]["parca"] for i in ids)
         # Kalem en sonda yüklenir: defterin kendi betikleri sayfaları kurduktan sonra katman ekler.
-        kalem = "<script src=\"../defter-kalem.js\"></script>\n"
+        kalem = betik("defter-kalem.js") + "\n"
         son = arka.replace("</body>", kalem + "</body>", 1) if "</body>" in arka else arka + kalem
         with open(os.path.join(klasor, bolum + ".html"), "w", encoding="utf-8") as f:
             f.write(on + govde_html + ek + son)
@@ -275,6 +276,9 @@ def hazirla(d, dizin):
     havuz = soru_havuzu(d, ust, arka, sinav_of)
     if havuz:
         dizin[d["kod"]]["havuz"] = havuz
+    # Defter dosyalarının sürümleri: site bağlantılara ?v= ekler (js/uygulama.js → defterYolu).
+    dizin[d["kod"]]["v"] = {os.path.basename(y)[:-5]: surum(y)
+                            for y in sorted(glob.glob(os.path.join(klasor, "*.html")))}
 
 
 ZORLUKLAR = ["Kolay", "Orta", "Zor"]
@@ -326,7 +330,7 @@ def soru_havuzu(d, ust, arka, sinav_of):
     on = ust.replace("<!--MENU-->", '<nav id="side"></nav>')
     ayar = dict(k=d["kod"], b="vize", R={}, S={})
     ek = ("\n<script>window.MBDN=" + json.dumps(ayar, ensure_ascii=False, separators=(",", ":")) +
-          ";</script>\n<script src=\"../defter-ek.js\"></script>\n")
+          ";</script>\n" + betik("defter-ek.js") + "\n")
     govde = ('<section class="sheet test vize mbdn-vize" id="vize">\n<h2 class="title">Vize</h2>\n'
              '<div class="exam-head mbdn-vize-bas"></div>\n' + "\n".join(bloklar) + "\n</section>")
     with open(os.path.join(KOK, "defterler", d["klasor"], "vize.html"), "w", encoding="utf-8") as f:
@@ -334,6 +338,35 @@ def soru_havuzu(d, ust, arka, sinav_of):
     print(f"    soru havuzu: {len(kayitlar)} soru")
     konular = [dict(id=k["id"], ad=k["ad"], s=sinav_of.get(k["id"], "genel")) for k in h["konular"]]
     return dict(konular=konular, sorular=kayitlar)
+
+
+def surum(yol):
+    """Dosya içeriğinden kısa sürüm etiketi: içerik değişince adres de değişir, tarayıcı eski kopyayı kullanmaz."""
+    with open(yol, "rb") as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
+def betik(ad):
+    return f'<script src="../{ad}?v={surum(os.path.join(KOK, "defterler", ad))}"></script>'
+
+
+def index_surumle():
+    """index.html'deki css/ ve js/ bağlantılarına ?v=<içerik özeti> ekler."""
+    yol = os.path.join(KOK, "index.html")
+    with open(yol, encoding="utf-8") as f:
+        eski = f.read()
+    def degis(m):
+        dosya = m.group(2)
+        hedef = os.path.join(KOK, dosya)
+        if not os.path.exists(hedef):
+            uyar(f"index.html: {dosya} bulunamadı")
+            return m.group(0)
+        return f'{m.group(1)}="{dosya}?v={surum(hedef)}"'
+    yeni = re.sub(r'(src|href)="((?:css|js)/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]*)?"', degis, eski)
+    if yeni != eski:
+        with open(yol, "w", encoding="utf-8") as f:
+            f.write(yeni)
+    print("✓ index.html: css/js sürümleri güncel")
 
 
 def main():
@@ -346,6 +379,7 @@ def main():
         f.write("// Bu dosya araclar/defter-hazirla.py tarafından üretilir. Elle düzenleme.\n")
         f.write("const DIZIN = " + json.dumps(dizin, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("✓ js/dizin.js yazıldı,", sum(len(v["konular"]) for v in dizin.values()), "konu başlığı")
+    index_surumle()
     return 1 if UYARILAR else 0
 
 

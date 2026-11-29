@@ -66,7 +66,12 @@
   }
   const dersBul = (slug) => DERSLER.find((d) => d.slug === slug);
   const dersKod = (kod) => DERSLER.find((d) => d.kod === kod);
-  const defterYolu = (d, b, ek = "") => `defterler/${d.klasor}/${b}.html${ek}`;
+  // ?v= dosyanın sürümü (araç yazar): defter değişince tarayıcı eski kopyayı kullanmaz.
+  const defterYolu = (d, b, ek = "") => {
+    const yol = `defterler/${d.klasor}/${b}.html`, v = d.dizin && d.dizin.v && d.dizin.v[b];
+    if (!v) return yol + ek;
+    return ek.startsWith("?") ? `${yol}?v=${v}&${ek.slice(1)}` : `${yol}?v=${v}${ek}`;
+  };
   const SINAV_AD = { "1v": "1. Vize", "2v": "2. Vize", final: "Final" };
   const dersYolu = (d, b, id) => `#/ders/${d.slug}${b ? "/" + b : ""}${id ? "/" + encodeURIComponent(id) : ""}`;
   function sayfaBul(d, id) {
