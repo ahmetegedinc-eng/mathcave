@@ -256,6 +256,66 @@
       "gizli": false
     },
     {
+      "id": "k11",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 9,
+      "islendi": "2026-11-23",
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k11-e",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k11-m",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k11-h",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k12",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 9,
+      "islendi": "2026-11-24",
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k12-e",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k12-m",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
+      "id": "k12-h",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-11-29"
+    },
+    {
       "id": "cozumlu",
       "bolum": "testler",
       "sinav": "1v",
