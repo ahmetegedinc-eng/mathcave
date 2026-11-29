@@ -303,9 +303,6 @@ h1 { font-family: var(--baslik-font); font-weight: 700; font-size: clamp(30px, 5
 .ozet-satir b { color: var(--yazi); font-weight: 600; min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
 .ozet-not { font-size: 13px; color: var(--soluk); text-align: right; }
 .ozet-not b { color: var(--vurgu); }
-.sinav-secim { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
-.sinav-etiket { font-size: 13px; color: var(--soluk); margin-right: 2px; }
-.sinav-secim .filtre { padding: 5px 12px; font-size: 13px; }
 .sekme-satir { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding-bottom: 12px; }
 .sekmeler { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .sekmeler::-webkit-scrollbar { display: none; }
@@ -419,8 +416,6 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .gunun-kart p { margin: 0 0 10px; color: var(--soluk); }
 /* ---------------- vize oluşturucu ---------------- */
 .vize-izgara { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.vz-kisayol { margin-bottom: 8px; }
-.vz-kisayol .filtre { padding: 5px 12px; font-size: 13px; }
 .vz-agirlik { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--soluk); }
 .vz-agirlik input[type=range] { flex: 1; accent-color: var(--vurgu); }
 .vz-agirlik-metin, .vz-havuz { font-size: 13px; color: var(--soluk); margin: 6px 0 0; }
