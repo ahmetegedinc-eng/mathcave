@@ -66,10 +66,11 @@ python3 araclar/defter-hazirla.py
    sınıf adları, test yapısı (`.q.mcq`, `data-ans`, `.score`), çözüm bağlantıları, zorluk rozetleri.
    Sayfa dosyalarını tek tek oku; ust.html / alt.html çok büyük, tamamını okuma.
 2. Yeni sayfaları `sayfalar/` altına yaz, id'leri mevcut düzene uydur (Analiz 3: `u10`, `t10a`…;
-   Analitik Geometri: `k11`, `k11-e`…; Cebir: `n-…`, `ps4`…).
+   Analitik Geometri: `k11`, `k11-e`…; Cebir: `n-…`, `ps4`…; Cebir konu tekrar testi `t-<konu>`, ör. `n-cyclic` → `t-cyclic`).
 3. `ders.json`'a doğru yere ekle; yeni konular için `"sinav": "2v"` (ya da kullanıcının dediği sınav).
    Konu sayfasına `"hafta": N` ve `"islendi": "YYYY-AA-GG"` yaz (kullanıcı "9. hafta" dediyse 9; bilinmiyorsa sor). Testler haftayı
-   `birim` ile konudan alır; `birim`i olmayan derslerde (Cebir) testlere de `hafta` yaz.
+   `birim` ile konudan alır; Cebir'de `birim` yalnızca `t-<konu>` → `n-<konu>` tekrar testlerini bağlar; diğer Cebir testlerine `hafta` yaz.
+   Cebir defterinde çoktan seçmeli sorular Analitik Geometri biçimindedir (`.q.mcq`, `button.opt data-ok`, `details.qs`; betiği `alt.html`'de).
    `eklendi`yi elle yazma, araç yazar (commit'ten önce aracı çalıştır).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
 5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve yeni sayfaları ders sayfasında aç.

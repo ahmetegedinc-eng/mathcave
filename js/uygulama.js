@@ -114,6 +114,16 @@
       const d = dersKod(kod);
       ogeler.push({ tur: "Terim", b: `${tr} — ${en}`, a: (d ? d.ad + " · " : "") + ac, yol: `#/sozluk?q=${encodeURIComponent(tr)}`, m: norm(tr + " " + en), w: 15 });
     }
+    // Formül ve teorem kartları: TeX komutları düz metne indirgenir, sonuç kartı cevabıyla açar.
+    const duzTex = (x) => String(x || "").replace(/\\[a-zA-Z]+/g, " ").replace(/[$\\{}]/g, "").replace(/\s+/g, " ").trim();
+    for (const k of KARTLAR) {
+      const d = dersKod(k.d), n = d && d.dizin && d.dizin.notlar.find((x) => x.id === k.konu);
+      ogeler.push({
+        tur: "Formül", b: duzTex(k.on), a: [d ? d.ad : "", n ? n.ad : "", k.tur].filter(Boolean).join(" · "),
+        yol: `#/pratik/kartlar?kart=${encodeURIComponent(k.id)}`,
+        m: norm(`${duzTex(k.on)} ${duzTex(k.arka)} ${duzTex(k.not)} ${n ? n.ad : ""} ${k.tur}`), w: 14,
+      });
+    }
     for (const d of HAZIR) {
       for (const [b, id, metin, ust] of d.dizin.konular) {
         ogeler.push({
@@ -149,10 +159,10 @@
       kap.innerHTML = `<p class="sonuc-yok">“${kacis(sorgu)}” için sonuç bulunamadı.</p>`;
       return;
     }
-    const sira = ["Ders", "Araç", "Terim", "Konu"];
+    const sira = ["Ders", "Araç", "Formül", "Terim", "Konu"];
     const gruplar = sira.map((t) => [t, sonuclar.filter((s) => s.tur === t)]).filter(([, l]) => l.length);
     kap.innerHTML = gruplar.map(([t, l]) => `
-      <div class="sonuc-grup"><div class="sonuc-grup-ad">${t === "Konu" ? "Konular" : t === "Terim" ? "Terimler" : t === "Ders" ? "Dersler" : "Araçlar"}</div>
+      <div class="sonuc-grup"><div class="sonuc-grup-ad">${t === "Konu" ? "Konular" : t === "Terim" ? "Terimler" : t === "Formül" ? "Formüller ve teoremler" : t === "Ders" ? "Dersler" : "Araçlar"}</div>
       ${l.slice(0, t === "Konu" ? 14 : 6).map((s) => `
         <a class="sonuc" href="${s.yol}"><span class="sonuc-baslik">${kacis(s.b)}</span><span class="sonuc-alt">${kacis(s.a)}</span></a>`).join("")}
       </div>`).join("");
@@ -1680,7 +1690,7 @@
     }).join("");
   }
 
-  function kartlarSayfasi() {
+  function kartlarSayfasi(_, q) {
     document.title = `Tekrar kartları — ${AYARLAR.siteAdi}`;
     let grup = "", tur = "", sira = [], cevap = false, sayac = { bildi: 0, toplam: 0, gorulen: new Set() }, bitti = false;
     try { const a = JSON.parse(localStorage.getItem("mbdn.kartayar")) || {}; grup = a.g || ""; tur = a.t || ""; } catch (e) {}
@@ -1741,7 +1751,7 @@
           <div class="kart-bas"><span class="etiket">${kacis(grupAdi(t.d))}</span><span class="etiket kart-tur">${kacis(t.tur)}</span>${yeni ? `<span class="yeni-rozet">yeni</span>` : ""}<span class="soluk kucuk-metin">${sira.length} kart kaldı</span></div>
           ${konu ? `<p class="kart-konu">${kacis(konu)}</p>` : ""}
           <p class="kart-on">${formulHtml(t.on)}</p>
-          ${cevap ? `<div class="kart-arka"><div class="kart-cevap">${formulHtml(t.arka)}</div>${t.not ? `<p class="alt kart-not">${formulHtml(t.not)}</p>` : ""}</div>
+          ${cevap ? `<div class="kart-arka"><div class="kart-cevap">${formulHtml(t.arka)}</div>${t.not ? `<p class="alt kart-not">${formulHtml(t.not)}</p>` : ""}${konu ? `<a class="kart-konu-git" href="${dersYolu(HAZIR.find((x) => x.kod === t.d), "notlar", t.konu)}">Konuya git →</a>` : ""}</div>
             <div class="kart-dugmeler">
               <button class="buton kart-b0" type="button" data-not="0">Bilemedim <kbd>1</kbd></button>
               <button class="buton ikincil kart-b1" type="button" data-not="1">Zorlandım <kbd>2</kbd></button>
@@ -1782,6 +1792,15 @@
     app.addEventListener("click", tikla);
     document.addEventListener("keydown", tus);
     oturumKur();
+    // Aramadan gelindiyse (?kart=<id>) o kart en başta ve cevabı açık gösterilir.
+    const istenen = q && KARTLAR.find((t) => t.id === q.get("kart"));
+    if (istenen) {
+      if (grup && istenen.d !== grup) { grup = ""; }
+      if (tur && istenen.tur !== tur) { tur = ""; }
+      oturumKur();
+      sira = [istenen, ...sira.filter((t) => t !== istenen)];
+      cevap = true;
+    }
     ciz();
     // KaTeX gelince kartı formüllerle yeniden çiz (bağlantı yoksa kaynak metin görünür kalır).
     katexYukle().then(ciz, () => {});
