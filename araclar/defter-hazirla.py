@@ -33,6 +33,8 @@ ders.json alanları
         eklendi: "YYYY-AA-GG"  sayfanın siteye eklendiği gün ("Bu hafta" sayfası bunu kullanır).
                  Git'te henüz kayıtlı olmayan yeni bir sayfada yoksa araç bugünün tarihini yazar.
         hafta : dönemin kaçıncı haftasının konusu (ör. 9). Testler haftayı konu sayfasından alır.
+        islendi: "YYYY-AA-GG"  konunun derste işlendiği gün. "Bu hafta" sayfası konuları bu güne göre
+                 sıralar; yoksa eklendi tarihini kullanır.
 
 sorular.json alanları
 ---------------------
@@ -146,12 +148,13 @@ def hazirla(d, dizin):
     # ---- ders.json denetimi ----
     gorulen_id = set()
     for p in d["sayfalar"]:
-        e = p.get("eklendi")
-        if e is not None:
-            try:
-                datetime.date.fromisoformat(e)
-            except (TypeError, ValueError):
-                uyar(f"{d['kod']}: '{p['id']}' için eklendi tarihi geçersiz: {e} (YYYY-AA-GG olmalı)")
+        for alan in ("eklendi", "islendi"):
+            e = p.get(alan)
+            if e is not None:
+                try:
+                    datetime.date.fromisoformat(e)
+                except (TypeError, ValueError):
+                    uyar(f"{d['kod']}: '{p['id']}' için {alan} tarihi geçersiz: {e} (YYYY-AA-GG olmalı)")
         h = p.get("hafta")
         if h is not None and not (isinstance(h, int) and 1 <= h <= 20):
             uyar(f"{d['kod']}: '{p['id']}' için hafta geçersiz: {h} (1–20 arası bir sayı olmalı)")
@@ -247,6 +250,8 @@ def hazirla(d, dizin):
             o["e"] = kayit_of[i]["eklendi"]
         if kayit_of[i].get("hafta"):
             o["h"] = kayit_of[i]["hafta"]
+        if kayit_of[i].get("islendi"):
+            o["i"] = kayit_of[i]["islendi"]
         return o
 
     birim = d.get("birim")
