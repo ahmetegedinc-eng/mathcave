@@ -1814,9 +1814,10 @@
       const hedef = g.not ? dersYolu(d, "notlar", g.not.id) : g.testler.length ? dersYolu(d, "testler", g.testler[0].id) : dersYolu(d, "vizeler", g.vizeler[0].id);
       const bitti = g.not && k[g.not.id] && k[g.not.id].c;
       const testler = g.testler.length
-        ? `<span class="bh-testler">${g.testler.map((t) => {
+        ? `<span class="bh-testler">${g.testler.map((t, i) => {
             const yapildi = k[t.id] && (k[t.id].n || k[t.id].c);
-            const harf = (t.id.match(/([a-z])$/) || ["", "•"])[1].toUpperCase();
+            // Sıradan harf (A, B, C…): test id'leri derse göre t10a / k11-e gibi farklı bitiyor.
+            const harf = String.fromCharCode(65 + i);
             return `<a class="bh-test ${ZORLUK_SINIF[t.z] || ""}${yapildi ? " yapildi" : ""}" href="${dersYolu(d, "testler", t.id)}" title="${kacis(t.ad)}${t.z ? " · " + t.z : ""}${yapildi ? " · çözüldü" : ""}">${harf}</a>`;
           }).join("")}</span>`
         : g.not ? `<span class="bh-az">test yakında</span>` : "";
