@@ -219,6 +219,14 @@ Parabol $y^2=4cx$: odak $(c,0)$, doğrultman $x=-c$.`,
 Genel konikte ötelemeyle ($x=x'+h,\ y=y'+k$) merkez ve yeni sabit terim?
 Merkez: $f_x=f_y=0$, yani $2Ah+Bk+D=0,\ Bh+2Ck+E=0$. $$F'=f(h,k)=\tfrac12(Dh+Ek)+F$$
 $A,B,C$ değişmez. Merkez tek ⇔ $\Delta=4AC-B^2\neq0$.`,
+  K`MAT2141 k13 Formül ag-donme
+Genel konikte karışık terimi ($Bxy$) yok eden dönme açısı?
+$x=x'\cos\alpha-y'\sin\alpha,\ y=x'\sin\alpha+y'\cos\alpha$ ve $$\tan2\alpha=\frac{B}{A-C}$$
+$A=C$ ise $\alpha=\frac\pi4$. $F$ değişmez; kontrol: $A'+C'=A+C$, $4A'C'=4AC-B^2$.`,
+  K`MAT2141 k13 Teorem ag-siniflandirma
+Genel koniğin türü $\Delta$ ve $\Delta'$ ile nasıl belirlenir?
+$\Delta=4AC-B^2$: $\gt0$ elips, $=0$ parabol, $\lt0$ hiperbol sınıfı. $$\Delta'=\begin{vmatrix}2A&B&D\\B&2C&E\\D&E&2F\end{vmatrix}$$
+$\Delta'=0$ → bozulmuş konik (nokta, paralel ya da kesişen iki doğru). Elips sınıfında ($A\gt0$) $\Delta'\lt0$ gerçek, $\Delta'\gt0$ sanal elips.`,
 
   // ---------------------------------------------------------------- Cebir 1
   K`MAT2091 n-cyclic Teorem cb-mertebe

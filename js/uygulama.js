@@ -1811,30 +1811,36 @@
   // ders.json'daki "eklendi" tarihi (araç yeni sayfalara kendisi yazar) ve "hafta" numarasına göre.
   const GUN = 86400000;
   const tarihOku = (s) => { const [y, a, g] = String(s).split("-").map(Number); return new Date(y, a - 1, g).getTime(); };
+  // Haftalar pazartesi başlar. Her sayfa, konusunun derste işlendiği güne (yoksa eklendiği güne) göre bir haftaya düşer.
+  const haftaBasi = (t) => { const d = gunBasi(t); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
   function haftaninEklenenleri() {
     const tumu = [];
+    let yeni = 0;
+    const bugun = gunBasi(Date.now()).getTime();
     for (const d of HAZIR) for (const b of ["notlar", "testler", "vizeler"]) {
       for (const x of d.dizin[b]) {
-        if (!x.e) continue;
-        // Konusu tarihsiz olan testler (ör. Cebir'in eski konularının tekrar testleri) gün akışına girmez.
+        if (x.e && tarihOku(x.e) >= bugun - 6 * GUN && tarihOku(x.e) <= bugun) yeni++;
+        // Testler konularının gününü alır; konusu tarihsiz olan testler (ör. Cebir'in eski konularının
+        // tekrar testleri) gün akışına girmez.
         const konu = b === "testler" && x.u && d.dizin.notlar.find((n) => n.id === x.u);
-        if (konu && !konu.i && !konu.e) continue;
-        tumu.push({ d, b, x, t: tarihOku(x.e) });
+        const gun = konu ? konu.i || konu.e : x.i || x.e;
+        if (!gun || (konu && !x.e && !x.i)) continue;
+        tumu.push({ d, b, x, t: tarihOku(gun) });
       }
     }
-    const bugun = gunBasi(Date.now()).getTime();
-    let bas = bugun - 6 * GUN, son = bugun, guncel = true;
-    let secilen = tumu.filter((o) => o.t >= bas && o.t <= son);
+    let bu = haftaBasi(bugun), guncel = true;
+    const aralikta = (o) => o.t >= bu - 7 * GUN && o.t < bu + 7 * GUN;
+    let secilen = tumu.filter(aralikta);
     if (!secilen.length && tumu.length) {
-      // Bu hafta bir şey eklenmediyse en son eklenen haftayı göster.
-      son = Math.max(...tumu.map((o) => o.t)); bas = son - 6 * GUN; guncel = false;
-      secilen = tumu.filter((o) => o.t >= bas && o.t <= son);
+      // Bu hafta ve geçen hafta bir şey yoksa en son içerik olan iki haftayı göster.
+      bu = haftaBasi(Math.max(...tumu.map((o) => o.t))); guncel = false;
+      secilen = tumu.filter(aralikta);
     }
-    return { secilen, bas, son, guncel };
+    return { secilen, bu, once: bu - 7 * GUN, guncel, yeni };
   }
   function buHafta() {
     document.title = `Bu hafta — ${AYARLAR.siteAdi}`;
-    const { secilen, guncel } = haftaninEklenenleri();
+    const { secilen, guncel, bu, once } = haftaninEklenenleri();
     const kayit = Depo.ilerleme();
     const yeniMi = new Set(secilen.map((o) => o.d.kod + "/" + o.x.id));
     const dersler = HAZIR.filter((d) => secilen.some((o) => o.d === d)).map((d) => {
@@ -1868,11 +1874,15 @@
     };
     const satirlar = [];
     for (const x of dersler) for (const g of x.gruplar) satirlar.push({ ...x, g, t: ilkTarih(g) });
-    const gunler = new Map();
-    for (const r of satirlar.sort((a, b) => a.t - b.t)) {
-      if (!gunler.has(r.t)) gunler.set(r.t, []);
-      gunler.get(r.t).push(r);
-    }
+    satirlar.sort((a, b) => a.t - b.t);
+    const gunlereAyir = (rs) => {
+      const gunler = new Map();
+      for (const r of rs) {
+        if (!gunler.has(r.t)) gunler.set(r.t, []);
+        gunler.get(r.t).push(r);
+      }
+      return gunler;
+    };
     const kisaDers = (d) => d.ad.replace(/^Matematik /, "");
     const satir = ({ d, k, g }) => {
       const ad = g.not ? g.not.ad : g.testler.length ? "Testler" : "Örnek vizeler";
@@ -1892,23 +1902,32 @@
         ${testler}
       </li>`;
     };
-    const haftaNo = Math.max(0, ...satirlar.map((r) => r.g.hafta || 0));
+    const kisaTarih = (t) => tarihMetni(new Date(t), { day: "numeric", month: "long" });
+    const haftaBolumu = (bas, ad) => {
+      const rs = satirlar.filter((r) => r.t >= bas && r.t < bas + 7 * GUN);
+      const no = Math.max(0, ...rs.map((r) => r.g.hafta || 0));
+      return `<section class="kap bh-hafta">
+        <h2 class="bh-hafta-ad">${ad}${no ? ` <span class="bh-hafta-no">${no}. hafta</span>` : ""}</h2>
+        <p class="bh-hafta-alt">${kisaTarih(bas)} – ${kisaTarih(bas + 6 * GUN)}</p>
+        ${rs.length ? `<div class="bh-akis">${[...gunlereAyir(rs)].map(([t, gs]) => `
+          <div class="bh-gun">
+            <h3 class="bh-gun-ad">${kacis(tarihMetni(new Date(t)))}</h3>
+            <ul class="bh-satirlar">${gs.map(satir).join("")}</ul>
+          </div>`).join("")}</div>` : `<p class="bh-bos">Bu hafta için henüz not eklenmedi.</p>`}
+      </section>`;
+    };
     app.innerHTML = `
       <section class="kap sayfa-ust">
         <h1>${guncel ? "Bu hafta" : "Son eklenenler"}</h1>
         <p class="alt">${satirlar.length
-          ? `${haftaNo ? haftaNo + ". hafta · " : ""}Derste işlenenler, güne göre. Harfler konunun testleri: <span class="bh-ornek kolay">yeşil</span> kolay, <span class="bh-ornek orta">sarı</span> orta, <span class="bh-ornek zor">kırmızı</span> zor.`
+          ? `Derste işlenenler, güne göre; altta bir önceki hafta. Harfler konunun testleri: <span class="bh-ornek kolay">yeşil</span> kolay, <span class="bh-ornek orta">sarı</span> orta, <span class="bh-ornek zor">kırmızı</span> zor.`
           : "Yeni not eklendiğinde o haftanın konuları burada güne göre görünecek."}</p>
       </section>
+      ${satirlar.length ? haftaBolumu(bu, guncel ? "Bu hafta" : "Son hafta") + haftaBolumu(once, guncel ? "Geçen hafta" : "Bir önceki hafta") : `
       <section class="kap">
-        ${satirlar.length ? `<div class="bh-akis">${[...gunler].map(([t, rs]) => `
-          <div class="bh-gun">
-            <h2 class="bh-gun-ad">${kacis(isNaN(t) ? "Tarihsiz" : tarihMetni(new Date(t)))}</h2>
-            <ul class="bh-satirlar">${rs.map(satir).join("")}</ul>
-          </div>`).join("")}</div>` : `
           <div class="bos-kutu"><div class="bos-simge" aria-hidden="true">∅</div><h2>Henüz yeni not eklenmedi</h2>
-            <p>Bu hafta eklenen notlar burada görünecek. O zamana kadar tüm notlar ders sayfalarında.</p><a class="buton" href="#/">Derslere git</a></div>`}
-      </section>`;
+            <p>Bu hafta eklenen notlar burada görünecek. O zamana kadar tüm notlar ders sayfalarında.</p><a class="buton" href="#/">Derslere git</a></div>
+      </section>`}`;
     return {};
   }
 
@@ -1980,7 +1999,7 @@
   // Bu hafta yeni not eklendiyse menüdeki "Bu hafta" bağlantısında küçük bir nokta görünür.
   {
     const h = haftaninEklenenleri(), bag = $('#ana-menu a[href="#/bu-hafta"]');
-    if (bag && h.guncel && h.secilen.length) { bag.classList.add("yeni-var"); bag.title = `Bu hafta ${h.secilen.length} yeni sayfa eklendi`; }
+    if (bag && h.yeni) { bag.classList.add("yeni-var"); bag.title = `Son 7 günde ${h.yeni} yeni sayfa eklendi`; }
   }
   Hesap.dinle(hesapDugmesi);
   $("#yil").textContent = new Date().getFullYear();

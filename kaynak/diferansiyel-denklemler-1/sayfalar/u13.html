@@ -2,7 +2,9 @@
 
 <p>The equations in this unit are usually <strong>nonlinear</strong>, so the theory of Units 9–12 does not apply. When one of the variables does not appear in the equation, a substitution lowers the order by one, and we are back to first-order methods (separable, linear, Bernoulli, homogeneous…).</p>
 
-<h3 class="ch" id="u13-dep">Equations with the dependent variable missing</h3>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu derste ne yapıyoruz?</span><p>Şimdiye kadarki yüksek mertebe yöntemleri (karakteristik denklem, UC, parametrelerin değişimi, Cauchy–Euler) yalnızca <strong>doğrusal</strong> denklemler içindi. <span class="mx">(y')^2</span>, <span class="mx">yy''</span>, <span class="mx">y^3</span> gibi terimler varsa denklem doğrusal değildir ve bu yöntemler çalışmaz.</p>
+<p>Ama denklemde bir değişken <strong>hiç geçmiyorsa</strong> bir hile var: türevlerden birini yeni bilinmeyen kabul edip mertebeyi bir düşürürüz. İkinci mertebeden denklem birinci mertebeye iner ve dönemin başında öğrendiğimiz yöntemlerden biriyle (değişkenlerine ayrılabilir, doğrusal, Bernoulli, homojen, tam…) çözülür. Sonra bir kez daha integral alıp <span class="mx">y</span>'ye döneriz.</p>
+<p>Her ikinci mertebe denklemin çözümünde <strong>iki</strong> keyfî sabit olmalı (<span class="mx">c_1,c_2</span>): biri indirgenmiş denklemden, biri son integralden gelir. Cevabında iki sabit yoksa bir şey eksik.</p></div><h3 class="ch" id="u13-dep">Equations with the dependent variable missing</h3>
 <div class="box def"><span class="lab">Type 1 — <span class="mx">y</span> does not appear</span>
 <p>We consider the equations of the form</p>
 <div class="mathblock"><span class="mx d">f\big(x,\,y',\,y'',\,\dots,\,y^{(n)}\big)=0\qquad(1)</span></div>
@@ -14,6 +16,12 @@
 <p>Let <span class="mx">y'=t\Rightarrow y''=t'</span>. We can write</p>
 <div class="mathblock"><span class="mx d">xt'-t-t^2=0\quad\Longrightarrow\quad x\frac{dt}{dx}=t+t^2\quad\Longrightarrow\quad\frac{dt}{t(1+t)}=\frac{dx}{x}\quad(\text{separable}).</span></div>
 <div class="mathblock"><span class="mx d">\int\left(\frac1t-\frac1{t+1}\right)dt=\int\frac{dx}x\ \Rightarrow\ \ln t-\ln(t+1)=\ln x+\ln c_1\ \Rightarrow\ \frac{t}{t+1}=c_1x .</span></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 1'deki ara adımlar</span><ul>
+<li><strong>Basit kesirler:</strong> <span class="mx">\frac{1}{t(1+t)}=\frac At+\frac B{1+t}</span> → <span class="mx">A(1+t)+Bt=1</span>. <span class="mx">t=0</span>: <span class="mx">A=1</span>; <span class="mx">t=-1</span>: <span class="mx">B=-1</span>.</li>
+<li><strong>Logaritmaları birleştirme:</strong> <span class="mx">\ln t-\ln(t+1)=\ln\frac{t}{t+1}</span>, sağda <span class="mx">\ln x+\ln c_1=\ln(c_1x)</span>. Sabiti <span class="mx">\ln c_1</span> biçiminde yazmak, iki tarafın üstelini alınca temiz bir çarpım verir.</li>
+<li><strong><span class="mx">t</span>'yi çekme:</strong> <span class="mx">t=c_1x(t+1)\Rightarrow t-c_1xt=c_1x\Rightarrow t=\frac{c_1x}{1-c_1x}</span>.</li>
+<li><strong>Son integral:</strong> Payı paydaya benzetmek için <span class="mx">c_1x=(c_1x-1)+1</span> yazıyoruz; kesir <span class="mx">1+\frac1{c_1x-1}</span>'e ayrılıyor. <span class="mx">\int\frac{dx}{c_1x-1}=\frac1{c_1}\ln|c_1x-1|</span> (içerinin türevi <span class="mx">c_1</span>, bu yüzden <span class="mx">\frac1{c_1}</span>).</li>
+</ul></div>
 <p>Since <span class="mx">y'=t</span>, we denote</p>
 <div class="mathblock"><span class="mx d">\frac{y'}{y'+1}=c_1x\ \Rightarrow\ y'(1-c_1x)=c_1x\ \Rightarrow\ \frac{dy}{dx}=\frac{c_1x}{1-c_1x}\ \Rightarrow\ dy=-\frac{c_1x}{c_1x-1}\,dx .</span></div>
 <div class="mathblock"><span class="mx d">\int dy=-\int\frac{c_1x-1+1}{c_1x-1}\,dx=-\int\left(1+\frac1{c_1x-1}\right)dx .</span></div>
@@ -22,14 +30,16 @@
 </div>
 <div class="box ex"><span class="lab">Example 2 — <span class="mx">xy''-y'=x^2\ (x&gt;0)</span></span>
 <p><span class="mx">y'=t</span>: <span class="mx">xt'-t=x^2\Rightarrow t'-\frac1xt=x</span>, a first-order <strong>linear</strong> equation (Unit 6). Integrating factor <span class="mx">\frac1x</span>: <span class="mx">\left(\frac tx\right)'=1\Rightarrow t=x^2+c_1x</span>.</p>
+<p><em>Ayrıntı:</em> <span class="mx">t'+P(x)t=Q(x)</span> biçiminde <span class="mx">P=-\frac1x</span>, <span class="mx">Q=x</span>. İntegral çarpanı <span class="mx">\mu=e^{\int P\,dx}=e^{-\ln x}=\frac1x</span>. Denklemi <span class="mx">\mu</span> ile çarpınca sol taraf <span class="mx">\frac{t'}{x}-\frac{t}{x^2}=\big(\frac tx\big)'</span> olur, sağ taraf <span class="mx">\frac1x\cdot x=1</span>. İntegral: <span class="mx">\frac tx=x+c_1</span>. Son olarak <span class="mx">y=\int(x^2+c_1x)\,dx</span>.</p>
 <span class="ansbox"><span class="mx">y=\dfrac{x^3}3+\dfrac{c_1}{2}x^2+c_2</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 3 — <span class="mx">(1+x^2)y''+2xy'=0</span></span>
 <p><span class="mx">y'=t</span>: <span class="mx">(1+x^2)t'+2xt=\big((1+x^2)t\big)'=0\Rightarrow t=\dfrac{c_1}{1+x^2}</span>.</p>
+<p><em>Sol tarafın bir çarpımın türevi olduğunu fark etmek</em> en kısa yol: <span class="mx">\big((1+x^2)t\big)'=(1+x^2)t'+2xt</span>. Fark etmezsen değişkenlerine ayır: <span class="mx">\frac{dt}{t}=-\frac{2x}{1+x^2}dx\Rightarrow\ln t=-\ln(1+x^2)+\ln c_1</span>; aynı sonuç. Son adım <span class="mx">\int\frac{c_1}{1+x^2}dx=c_1\arctan x</span>.</p>
 <span class="ansbox"><span class="mx">y=c_1\arctan x+c_2</span></span>
 </div>
 <div class="box note"><span class="lab">Higher order</span>
-<p>If the lowest derivative that appears is <span class="mx">y^{(k)}</span>, put <span class="mx">t=y^{(k)}</span>: the order drops by <span class="mx">k</span>. Example: <span class="mx">xy'''-y''=0</span>, <span class="mx">t=y''</span>: <span class="mx">xt'=t\Rightarrow t=c_1x</span>, then integrate twice: <span class="mx">y=C_1x^3+C_2x+C_3</span>.</p>
+<p>If the lowest derivative that appears is <span class="mx">y^{(k)}</span>, put <span class="mx">t=y^{(k)}</span>: the order drops by <span class="mx">k</span>. Example: <span class="mx">xy'''-y''=0</span>, <span class="mx">t=y''</span>: <span class="mx">xt'=t\Rightarrow t=c_1x</span>, then integrate twice: <span class="mx">y'=\frac{c_1}2x^2+C_2</span>, <span class="mx">y=\frac{c_1}6x^3+C_2x+C_3=C_1x^3+C_2x+C_3</span>. (Third order → three constants.)</p>
 </div>
 
 <h3 class="ch" id="u13-ind">Equations with the independent variable missing</h3>
@@ -38,6 +48,8 @@
 <div class="mathblock"><span class="mx d">g\big(y,\,y',\,\dots,\,y^{(n)}\big)=0\qquad(2)</span></div>
 <p>(<span class="mx">x</span> is missing). For the solution we denote <span class="mx">y'=p</span>, but now we regard <span class="mx">p</span> as a function of <span class="mx">y</span>. By the chain rule</p>
 <div class="mathblock"><span class="mx d">\frac{d(y')}{dx}=\frac{d^2y}{dx^2}=\frac{dp}{dy}\underbrace{\frac{dy}{dx}}_{p}=p\,\frac{dp}{dy}.</span></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Neden <span class="mx">p</span>'yi <span class="mx">y</span>'nin fonksiyonu yapıyoruz?</span><p>Tip 1'deki gibi <span class="mx">y'=t(x)</span> yazsaydık <span class="mx">y''=t'(x)</span> olurdu ama denklemde <span class="mx">y</span> de geçtiği için <span class="mx">x</span>, <span class="mx">y</span> ve <span class="mx">t</span> üçü birden kalırdı; mertebe düşmezdi. Denklemde <span class="mx">x</span> hiç yok; bu yüzden <span class="mx">x</span>'i tamamen bırakıp <strong><span class="mx">y</span>'yi yeni bağımsız değişken</strong> yaparız. Eğim <span class="mx">p</span>, artık "<span class="mx">y</span> şu değerdeyken eğim ne?" sorusunun cevabı: <span class="mx">p=p(y)</span>.</p>
+<p><span class="mx">y''</span>'yi <span class="mx">p</span> cinsinden yazmak için zincir kuralı: <span class="mx">y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=\frac{dp}{dy}\cdot p</span>. Ortaya çıkan denklemde yalnızca <span class="mx">y</span>, <span class="mx">p</span> ve <span class="mx">\frac{dp}{dy}</span> var: birinci mertebe. (Fizikte bu, enerjinin korunumu hesabına karşılık gelir: <span class="mx">y''=F(y)</span> denkleminde <span class="mx">p\,dp=F(y)\,dy</span> integrali "kinetik enerji = potansiyel enerji farkı" verir.)</p></div>
 <p>So <span class="mx">y''=p\dfrac{dp}{dy}</span> and the equation becomes first order in <span class="mx">p(y)</span>. After finding <span class="mx">p</span>, solve <span class="mx">\dfrac{dy}{dx}=p(y)</span> (separable).</p>
 </div>
 <div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span></span>
@@ -46,15 +58,20 @@
 <p>So <span class="mx">y'=c_1y</span>, <span class="mx">\dfrac{dy}{dx}=c_1y</span>, <span class="mx">\dfrac{dy}y=c_1\,dx</span>, <span class="mx">\ln y=c_1x+\tilde c_2</span>, <span class="mx">y=e^{c_1x+\tilde c_2}</span>. With <span class="mx">e^{\tilde c_2}=c_2</span>:</p>
 <span class="ansbox"><span class="mx">y=c_2e^{c_1x}</span></span>
 <p>(Dividing by <span class="mx">p</span> loses <span class="mx">p=0</span>, i.e. <span class="mx">y=c</span>; it is already in the family with <span class="mx">c_1=0</span>.)</p>
+<p><em>Kısa yol (bölüm kuralını tanımak):</em> <span class="mx">\big(\frac{y'}{y}\big)'=\frac{yy''-(y')^2}{y^2}</span>. Denklem bu payın sıfır olduğunu söylüyor, yani <span class="mx">\frac{y'}{y}=c_1</span>, <span class="mx">(\ln y)'=c_1</span>, <span class="mx">y=c_2e^{c_1x}</span>. Sol taraf tanıdık bir türeve benziyorsa bu yol çok hızlı.</p>
 </div>
 <div class="box ex"><span class="lab">Example 5 — <span class="mx">yy''+(y')^2=0</span></span>
 <p><span class="mx">yp\dfrac{dp}{dy}+p^2=0\Rightarrow\dfrac{dp}p=-\dfrac{dy}y\Rightarrow p=\dfrac{c_1}y</span>. Then <span class="mx">y\,dy=c_1\,dx\Rightarrow\frac{y^2}2=c_1x+c</span>.</p>
+<p>(<span class="mx">\frac{dp}{p}=-\frac{dy}{y}\Rightarrow\ln p=-\ln y+\ln c_1=\ln\frac{c_1}{y}</span>. Sonra <span class="mx">\frac{dy}{dx}=\frac{c_1}{y}</span> ayrılabilir: <span class="mx">y\,dy=c_1dx</span>. Sabitleri <span class="mx">2</span> ile çarpıp yeniden adlandırıyoruz: <span class="mx">C_1=2c_1,\ C_2=2c</span>.)</p>
+<p><em>Kısa yol:</em> <span class="mx">(yy')'=(y')^2+yy''</span>, denklemin sol tarafı tam olarak bu. O hâlde <span class="mx">yy'=c_1</span>, yani <span class="mx">\big(\frac{y^2}{2}\big)'=c_1</span>.</p>
 <span class="ansbox"><span class="mx">y^2=C_1x+C_2</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 6 — an initial value problem: <span class="mx">y''=2y^3,\ y(0)=1,\ y'(0)=1</span></span>
 <p><span class="mx">p\dfrac{dp}{dy}=2y^3\Rightarrow\dfrac{p^2}2=\dfrac{y^4}2+C</span>. Use the initial data <strong>now</strong> (at <span class="mx">x=0</span>: <span class="mx">y=1,\ p=1</span>): <span class="mx">\frac12=\frac12+C\Rightarrow C=0</span>, so <span class="mx">p=y^2</span> (positive sign, since <span class="mx">p=1&gt;0</span>).</p>
 <p><span class="mx">\dfrac{dy}{y^2}=dx\Rightarrow-\dfrac1y=x+c</span>; <span class="mx">y(0)=1\Rightarrow c=-1</span>.</p>
+<p>(<span class="mx">p\,dp=2y^3dy</span> ayrılabilir; iki tarafın integrali <span class="mx">\frac{p^2}{2}=\frac{2y^4}{4}+C</span>. <span class="mx">C=0</span> olunca <span class="mx">p^2=y^4</span>, <span class="mx">p=\pm y^2</span>; başlangıçta <span class="mx">p=1</span> pozitif olduğundan artı işaret. <span class="mx">C\neq0</span> olsaydı <span class="mx">\int\frac{dy}{\sqrt{y^4+2C}}</span> gibi temel fonksiyonlarla çözülemeyen bir integral çıkacaktı; sabiti erken bulmanın faydası bu.)</p>
 <span class="ansbox"><span class="mx">y=\dfrac1{1-x}</span></span>
+<p>Kontrol: <span class="mx">y'=\frac{1}{(1-x)^2}=y^2</span>, <span class="mx">y''=\frac{2}{(1-x)^3}=2y^3</span> ✓, <span class="mx">y(0)=1,\ y'(0)=1</span> ✓. Çözüm <span class="mx">x&lt;1</span> aralığında geçerli (<span class="mx">x=1</span>'de sonsuza gidiyor).</p>
 </div>
 <div class="box warn"><span class="lab">Watch out</span>
 <p>In Type 2, <span class="mx">y''</span> is <strong>not</strong> <span class="mx">\dfrac{dp}{dy}</span>; it is <span class="mx">p\dfrac{dp}{dy}</span>. In an initial value problem, find the first constant from <span class="mx">y(x_0),\ y'(x_0)</span> right after the first integration: it often makes the second integration much easier (Example 6).</p>
@@ -63,5 +80,12 @@
 <p>İkinci mertebeden bir denklemde hangi değişken <strong>yok</strong>, ona bak:</p>
 <ul><li><strong><span class="mx">y</span> yok</strong> (sadece <span class="mx">x,y',y''</span>): <span class="mx">y'=t(x)</span>, <span class="mx">y''=t'</span>. <span class="mx">x</span> hâlâ bağımsız değişken. Birinci mertebeden denklemi çöz, sonra <span class="mx">y=\int t\,dx</span>.</li><li><strong><span class="mx">x</span> yok</strong> (sadece <span class="mx">y,y',y''</span>): <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\,\dfrac{dp}{dy}</span>. Artık bağımsız değişken <span class="mx">y</span>. <span class="mx">p(y)</span>'yi bul, sonra <span class="mx">dy/p(y)=dx</span> ile ayır.</li><li><strong>İkisi de yok</strong> (<span class="mx">y''=f(y')</span> gibi): iki yol da çalışır; genelde birincisi daha kısa.</li></ul>
 <p>Bölme yaparken kaybolan çözümleri (<span class="mx">t=0</span>, <span class="mx">t=-1</span>, <span class="mx">p=0</span> gibi) unutma; Unit 3'teki "kayıp çözüm" mantığının aynısı.</p>
-</div>
+</div><div class="box tr"><span class="lab">Türkçe özet — 13. derste bilmen gerekenler</span><ol>
+<li><strong>Denkleme bak:</strong> <span class="mx">y</span> mi yok, <span class="mx">x</span> mi yok?</li>
+<li><strong><span class="mx">y</span> yoksa:</strong> <span class="mx">y'=t(x)</span>, <span class="mx">y''=\frac{dt}{dx}</span>. Birinci mertebe denklemin tipini belirle (ayrılabilir / doğrusal / Bernoulli…), çöz, <span class="mx">y=\int t\,dx+c_2</span>.</li>
+<li><strong><span class="mx">x</span> yoksa:</strong> <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\frac{dp}{dy}</span>. <span class="mx">p(y)</span>'yi bul, sonra <span class="mx">\frac{dy}{p(y)}=dx</span>.</li>
+<li><strong>Başlangıç değerleri varsa</strong> ilk sabiti hemen bul (<span class="mx">x_0</span>'daki <span class="mx">y</span> ve <span class="mx">y'</span> değerlerini <span class="mx">p</span> ve <span class="mx">y</span>'ye yaz).</li>
+<li><strong>Kayıp çözümleri kontrol et:</strong> <span class="mx">t</span> veya <span class="mx">p</span> ile böldüysen <span class="mx">t=0</span> (<span class="mx">y=c</span>) gibi durumları ayrıca denkleme koy.</li>
+<li><strong>Kısa yol fırsatları:</strong> <span class="mx">yy''+(y')^2=(yy')'</span>, <span class="mx">yy''-(y')^2=y^2\big(\frac{y'}{y}\big)'</span>, <span class="mx">(1+x^2)y''+2xy'=\big((1+x^2)y'\big)'</span>.</li>
+</ol></div>
 </section>
