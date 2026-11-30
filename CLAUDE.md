@@ -13,7 +13,8 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   - `gizli: true` → sayfa sitede görünmez, dosyası durur
   - `hafta`: konunun dönemdeki haftası (ör. `9`); "Bu hafta" sayfasında "9. hafta" diye görünür
   - `eklendi`: `"YYYY-AA-GG"`; git'te olmayan yeni sayfalara araç bugünün tarihini kendisi yazar.
-    Son 7 günde eklenenler sitedeki **Bu hafta** sayfasında (`#/bu-hafta`) listelenir.
+    Sitedeki **Bu hafta** sayfası (`#/bu-hafta`) bu takvim haftasını (pazartesi–pazar) ve geçen haftayı ayrı ayrı gösterir;
+    sayfalar konunun `islendi` gününe (yoksa `eklendi`) göre haftaya düşer. Menüdeki nokta son 7 günde eklenenleri sayar.
   - `islendi`: `"YYYY-AA-GG"`, konunun derste işlendiği gün (konu sayfasına yazılır). "Bu hafta" sayfası
     konuları bu güne göre gün gün sıralar; yoksa `eklendi` kullanılır. Kullanıcı notları gönderirken
     tarihi söyler (ör. "23 Kasım defteri, 27 Kasım tahta"); bilinmiyorsa sor.

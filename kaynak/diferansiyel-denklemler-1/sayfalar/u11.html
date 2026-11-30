@@ -2,7 +2,10 @@
 
 <p>Unit 10 introduced variation of parameters for second-order equations. In this lecture we redo it in the <strong>system form</strong> (the way it is written in class), solve the classic <span class="mx">\tan x</span> example, and extend the method to equations of any order <span class="mx">n</span>.</p>
 
-<h3 class="ch" id="u11-tan">The system form — <span class="mx">y''+y=\tan x</span> (lecture)</h3>
+<div class="box tr"><span class="lab">Türkçe açıklama — Yöntemin fikri: neden "sabitlerin değişimi"?</span><p>Homojen denklemin genel çözümü <span class="mx">y_c=c_1y_1+c_2y_2</span>. Bu ifade sağ tarafı sıfır olan denklemi sağlar; sağ taraf <span class="mx">f(x)\neq0</span> olunca yetmez. Fikir şu: <strong>sabitleri fonksiyon yap</strong> ve <span class="mx">y_p=v_1(x)y_1+v_2(x)y_2</span> biçiminde bir çözüm ara. İki bilinmeyen fonksiyon (<span class="mx">v_1,v_2</span>) var ama denklem bir tane; bu yüzden bir şartı <strong>kendimiz seçebiliriz</strong>. Hesabı en kolay yapan seçim sistemin ilk satırı:</p>
+<div class="mathblock"><span class="mx d">y_p'=v_1y_1'+v_2y_2'+\underbrace{(v_1'y_1+v_2'y_2)}_{\text{bunu }0\text{ seçiyoruz}}\ \Rightarrow\ y_p''=v_1y_1''+v_2y_2''+v_1'y_1'+v_2'y_2' .</span></div>
+<p>Bunu <span class="mx">y''+P(x)y'+Q(x)y=f(x)</span>'te yerine koyunca <span class="mx">v_1(y_1''+Py_1'+Qy_1)+v_2(y_2''+Py_2'+Qy_2)</span> kısmı <strong>sıfır</strong> olur (çünkü <span class="mx">y_1,y_2</span> homojen denklemin çözümleri) ve geriye yalnızca <span class="mx">v_1'y_1'+v_2'y_2'=f(x)</span> kalır. İşte sistemin ikinci satırı. Yani sistem ezberlenecek bir kural değil, bu iki adımın sonucu.</p>
+<p><span class="mx">n</span>. mertebede de aynısı yapılır: her türevde ortaya çıkan <span class="mx">v'</span>'li parçayı sıfıra eşitleriz (ilk <span class="mx">n-1</span> satır), en son türevde kalan parça <span class="mx">f/a_0</span>'a eşit olur (son satır).</p></div><h3 class="ch" id="u11-tan">The system form — <span class="mx">y''+y=\tan x</span> (lecture)</h3>
 <div class="box ex"><span class="lab">Example 1 (lecture) — find the general solution of <span class="mx">\dfrac{d^2y}{dx^2}+y=\tan x</span></span>
 <p><span class="mx">y(x)=y_c+y_p=u(x)+v(x)</span>.</p>
 <p><strong>Complementary solution.</strong> <span class="mx">u''+u=0\Rightarrow m^2+1=0\Rightarrow m_{1,2}=\pm i</span>, so</p>
@@ -13,6 +16,12 @@
 <div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+y_2v_2'=0\\ y_1'v_1'+y_2'v_2'=f(x)\end{cases}\quad\Longrightarrow\quad\begin{cases}\cos x\,v_1'+\sin x\,v_2'=0\\ -\sin x\,v_1'+\cos x\,v_2'=\tan x\end{cases}\quad\Longleftrightarrow\quad\begin{bmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{bmatrix}\begin{bmatrix}v_1'\\v_2'\end{bmatrix}=\begin{bmatrix}0\\\tan x\end{bmatrix}</span></div>
 <p><strong>Cramer solution.</strong> The determinant of the coefficient matrix is <span class="mx">\cos^2x+\sin^2x=1</span>.</p>
 <div class="mathblock"><span class="mx d">v_1'=\frac{\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}}{1}=-\sin x\tan x,\qquad v_2'=\frac{\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}}{1}=\sin x .</span></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Determinantlar nasıl açıldı?</span><p>Cramer'de <span class="mx">v_1'</span> için <strong>birinci sütunu</strong>, <span class="mx">v_2'</span> için <strong>ikinci sütunu</strong> sağ taraf <span class="mx">\binom{0}{\tan x}</span> ile değiştiriyoruz:</p>
+<ul>
+<li><span class="mx">v_1'=\begin{vmatrix}0&\sin x\\\tan x&\cos x\end{vmatrix}=0\cdot\cos x-\sin x\cdot\tan x=-\sin x\tan x</span></li>
+<li><span class="mx">v_2'=\begin{vmatrix}\cos x&0\\-\sin x&\tan x\end{vmatrix}=\cos x\tan x-0=\cos x\cdot\frac{\sin x}{\cos x}=\sin x</span></li>
+</ul>
+<p>Payda (Wronskian) 1 olduğu için bölmeye gerek kalmadı. <span class="mx">\sin x\tan x</span>'i integre etmek için <span class="mx">\sin^2x=1-\cos^2x</span> yazıp kesri ikiye ayırıyoruz.</p></div>
 <p>Integrate. Since <span class="mx">\sin x\tan x=\dfrac{\sin^2x}{\cos x}=\dfrac{1-\cos^2x}{\cos x}=\sec x-\cos x</span>,</p>
 <div class="mathblock"><span class="mx d">v_1=-\int(\sec x-\cos x)\,dx=-\ln|\sec x+\tan x|+\sin x,\qquad v_2=\int\sin x\,dx=-\cos x .</span></div>
 <div class="mathblock"><span class="mx d">v(x)=\big(\sin x-\ln|\sec x+\tan x|\big)\cos x-\cos x\sin x=-\cos x\,\ln|\sec x+\tan x| .</span></div>
@@ -21,7 +30,10 @@
 </div>
 <div class="box warn"><span class="lab">Watch out</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span> — memorize it, it appears in almost every <span class="mx">\tan x</span>/<span class="mx">\sec x</span> problem. The right side <span class="mx">f(x)</span> in the second equation of the system is the right side <strong>after</strong> the leading coefficient is made 1.</p>
-</div>
+</div><div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">\int\sec x\,dx</span> nereden geliyor?</span><p>Hileli bir çarpma ile: pay ve paydayı <span class="mx">\sec x+\tan x</span> ile çarp.</p>
+<div class="mathblock"><span class="mx d">\int\sec x\,dx=\int\frac{\sec x(\sec x+\tan x)}{\sec x+\tan x}\,dx=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}\,dx .</span></div>
+<p>Pay, paydanın türevi: <span class="mx">(\sec x+\tan x)'=\sec x\tan x+\sec^2x</span>. <span class="mx">\int\frac{g'}{g}=\ln|g|</span> olduğundan sonuç <span class="mx">\ln|\sec x+\tan x|+C</span>. Sınavda ispat istenmez ama formülü bilmen gerekir.</p>
+<p><strong>Son sadeleştirme:</strong> <span class="mx">v=v_1\cos x+v_2\sin x=(\sin x-\ln|\sec x+\tan x|)\cos x+(-\cos x)\sin x</span>. Açınca <span class="mx">\sin x\cos x-\sin x\cos x=0</span> gider ve yalnızca <span class="mx">-\cos x\ln|\sec x+\tan x|</span> kalır.</p></div>
 
 <h3 class="ch" id="u11-n">The method for an equation of order n</h3>
 <div class="box thm"><span class="lab">Remark (lecture) — the system for order n</span>
@@ -47,9 +59,14 @@
 <p>Wronskian: take <span class="mx">e^x,e^{2x},e^{3x}</span> out of the columns:</p>
 <div class="mathblock"><span class="mx d">W=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\,(2-1)(3-1)(3-2)=2e^{6x}.</span></div>
 <div class="mathblock"><span class="mx d">v_1'=\frac{\begin{vmatrix}0&amp;e^{2x}&amp;e^{3x}\\0&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}}{2e^{6x}}=\frac{e^x\cdot(3e^{5x}-2e^{5x})}{2e^{6x}}=\frac12\ \Rightarrow\ v_1=\frac x2 .</span></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">3\times3</span> determinantlar nasıl açılıyor?</span><p><strong>Wronskian:</strong> Her sütunda ortak bir üstel çarpan var (1. sütunda <span class="mx">e^x</span>, 2.'de <span class="mx">e^{2x}</span>, 3.'te <span class="mx">e^{3x}</span>). Bir sütundaki ortak çarpan determinantın dışına çıkar; çarpanların çarpımı <span class="mx">e^{x+2x+3x}=e^{6x}</span>. İçeride kalan <span class="mx">\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}</span> biçiminde bir <strong>Vandermonde</strong> determinantı ve değeri <span class="mx">(b-a)(c-a)(c-b)</span>. Burada <span class="mx">a=1,b=2,c=3</span>: <span class="mx">(1)(2)(1)=2</span>.</p>
+<p><strong><span class="mx">W_k</span>'lar:</strong> Değiştirilen sütun <span class="mx">(0,0,e^x)^T</span> olduğundan determinantı <strong>o sütuna göre</strong> açmak en kolayı: yalnızca son satırdaki <span class="mx">e^x</span> kalır. O elemanın işareti satranç tahtası düzeninden gelir:</p>
+<div class="mathblock"><span class="mx d">\begin{matrix}+&-&+\\-&+&-\\+&-&+\end{matrix}\qquad\Rightarrow\qquad (3,1):+,\quad(3,2):-,\quad(3,3):+ .</span></div>
+<p>Örneğin <span class="mx">v_1'</span>: <span class="mx">e^x\cdot(+1)\cdot\begin{vmatrix}e^{2x}&e^{3x}\\2e^{2x}&3e^{3x}\end{vmatrix}=e^x(3e^{5x}-2e^{5x})=e^{6x}</span>, bölü <span class="mx">2e^{6x}</span> eşittir <span class="mx">\frac12</span>. <span class="mx">v_2'</span>'de aynı eleman <strong>eksi</strong> işaretle gelir, bu yüzden <span class="mx">v_2'</span> negatif çıkıyor.</p></div>
 <p>The notebook stops here ("at home"). The other two:</p>
 <div class="mathblock"><span class="mx d">v_2'=\frac{\begin{vmatrix}e^x&amp;0&amp;e^{3x}\\e^x&amp;0&amp;3e^{3x}\\e^x&amp;e^x&amp;9e^{3x}\end{vmatrix}}{2e^{6x}}=\frac{-e^x(3e^{4x}-e^{4x})}{2e^{6x}}=-e^{-x}\ \Rightarrow\ v_2=e^{-x},</span></div>
 <div class="mathblock"><span class="mx d">v_3'=\frac{\begin{vmatrix}e^x&amp;e^{2x}&amp;0\\e^x&amp;2e^{2x}&amp;0\\e^x&amp;4e^{2x}&amp;e^x\end{vmatrix}}{2e^{6x}}=\frac{e^x(2e^{3x}-e^{3x})}{2e^{6x}}=\frac12e^{-2x}\ \Rightarrow\ v_3=-\frac14e^{-2x}.</span></div>
+<p>Integrals (no constants needed): <span class="mx">\int\frac12dx=\frac x2</span>, <span class="mx">\int-e^{-x}dx=e^{-x}</span>, <span class="mx">\int\frac12e^{-2x}dx=-\frac14e^{-2x}</span>. Now multiply each <span class="mx">v_k</span> by its <span class="mx">y_k</span> and add:</p>
 <div class="mathblock"><span class="mx d">v=\frac x2e^x+e^{-x}e^{2x}-\frac14e^{-2x}e^{3x}=\frac x2e^x+\frac34e^x .</span></div>
 <p><span class="mx">\frac34e^x</span> is a multiple of <span class="mx">y_1=e^x</span>, so it is absorbed into <span class="mx">c_1</span>:</p>
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+c_3e^{3x}+\dfrac x2e^x</span></span>
@@ -58,12 +75,27 @@
 <div class="box ex"><span class="lab">Example 3 — <span class="mx">y'''+y'=\sec x\ \left(-\frac\pi2&lt;x&lt;\frac\pi2\right)</span></span>
 <p><span class="mx">m^3+m=m(m^2+1)</span>: <span class="mx">y_1=1,\ y_2=\cos x,\ y_3=\sin x</span>.</p>
 <div class="mathblock"><span class="mx d">W=\begin{vmatrix}1&amp;\cos x&amp;\sin x\\0&amp;-\sin x&amp;\cos x\\0&amp;-\cos x&amp;-\sin x\end{vmatrix}=\sin^2x+\cos^2x=1 .</span></div>
+<p>(<span class="mx">W</span>: expand along the first column — only the <span class="mx">1</span> in the top-left survives, leaving <span class="mx">\begin{vmatrix}-\sin x&\cos x\\-\cos x&-\sin x\end{vmatrix}=\sin^2x+\cos^2x</span>.)</p>
 <p>The right side of the last row is <span class="mx">\sec x</span>. Expanding each <span class="mx">W_k</span> along the replaced column:</p>
 <div class="mathblock"><span class="mx d">v_1'=\sec x\begin{vmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{vmatrix}=\sec x,\quad v_2'=-\sec x\begin{vmatrix}1&amp;\sin x\\0&amp;\cos x\end{vmatrix}=-1,\quad v_3'=\sec x\begin{vmatrix}1&amp;\cos x\\0&amp;-\sin x\end{vmatrix}=-\tan x .</span></div>
 <p><span class="mx">v_1=\ln|\sec x+\tan x|,\ v_2=-x,\ v_3=\ln|\cos x|</span>.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 3'te adımlar</span><ul>
+<li><strong>İşaretler:</strong> <span class="mx">\sec x</span> son satırda; <span class="mx">v_1'</span> için konumu <span class="mx">(3,1)</span> → <span class="mx">+</span>, <span class="mx">v_2'</span> için <span class="mx">(3,2)</span> → <span class="mx">-</span>, <span class="mx">v_3'</span> için <span class="mx">(3,3)</span> → <span class="mx">+</span>. Her seferinde <span class="mx">\sec x</span>'in satırını ve sütununu silip kalan <span class="mx">2\times2</span> determinantı hesaplıyoruz.</li>
+<li><strong>Sadeleştirme:</strong> <span class="mx">v_2'=-\sec x\cdot\cos x=-1</span> (çünkü <span class="mx">\sec x=\frac1{\cos x}</span>), <span class="mx">v_3'=\sec x\cdot(-\sin x)=-\tan x</span>.</li>
+<li><strong>İntegraller:</strong> <span class="mx">\int-\tan x\,dx=\int\frac{-\sin x}{\cos x}dx=\ln|\cos x|</span> (pay paydanın türevi). Aralık <span class="mx">-\frac\pi2&lt;x&lt;\frac\pi2</span> seçildi, çünkü orada <span class="mx">\cos x&gt;0</span> ve <span class="mx">\sec x</span> tanımlı.</li>
+<li><strong>Birleştirme:</strong> <span class="mx">y_p=v_1\cdot1+v_2\cos x+v_3\sin x</span>.</li>
+</ul></div>
 <span class="ansbox"><span class="mx">y=c_1+c_2\cos x+c_3\sin x+\ln|\sec x+\tan x|-x\cos x+\sin x\ln|\cos x|</span></span>
 </div>
 <div class="box note"><span class="lab">When to use which method</span>
 <p>Constant coefficients and <span class="mx">f</span> a UC function (Example 2): UC is faster. <span class="mx">f=\tan x,\ \sec x,\ \ln x,\ 1/x,\ e^x/x</span>… (Examples 1, 3) or variable coefficients with known <span class="mx">y_k</span> (Unit 12): variation of parameters is the only one of the two that works.</p>
-</div>
+</div><div class="box tr"><span class="lab">Türkçe özet — 11. derste bilmen gerekenler</span><ul>
+<li><strong>Önce</strong> denklemi baş katsayı 1 olacak şekilde böl; sağ taraf <span class="mx">f/a_0</span> olur.</li>
+<li><strong><span class="mx">y_c</span>'yi bul</strong> (karakteristik denklem) ve <span class="mx">y_p=v_1y_1+\dots+v_ny_n</span> yaz.</li>
+<li><strong>Sistem:</strong> katsayı matrisi Wronskian matrisi; sağ taraf <span class="mx">(0,\dots,0,f/a_0)</span>.</li>
+<li><strong>Cramer:</strong> <span class="mx">v_k'=W_k/W</span>. <span class="mx">W_k</span>'yı değiştirilen sütuna göre aç; işaret <span class="mx">(-1)^{n+k}</span>.</li>
+<li><strong>İntegre et</strong> (sabit ekleme), <span class="mx">y_p=\sum v_ky_k</span>; <span class="mx">y_c</span>'deki bir terimin katı olan parçaları at.</li>
+<li><strong>Ezber:</strong> <span class="mx">\int\sec x=\ln|\sec x+\tan x|</span>, <span class="mx">\int\tan x=-\ln|\cos x|</span>, Vandermonde <span class="mx">(b-a)(c-a)(c-b)</span>.</li>
+<li><strong>Kontrol:</strong> Sağ taraf UC fonksiyonuysa sonucu belirsiz katsayılar yöntemiyle de doğrulayabilirsin (Örnek 2).</li>
+</ul></div>
 </section>
