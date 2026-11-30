@@ -1,10 +1,14 @@
-<section class="sheet" id="u13"><div class="tab ">Unit 13 · Konu Anlatımı</div><h2 class="title">13. Reducing the Order — Missing Variables<small>Bağımlı değişken (y) içermeyen ve bağımsız değişken (x) içermeyen denklemler, y′ = t ve y′ = p dönüşümleri</small></h2>
-
+<section class="sheet" id="u13"><div class="tab ">Unit 13 · Konu Anlatımı</div><h2 class="title">13. Reducing the Order — Missing Variables<small>y yoksa y′ = t(x) · x yoksa y′ = p(y), y″ = p dp/dy · mertebe bir düşer, birinci mertebe yöntemleri · 27 Kasım dersi · her bölümden sonra çözümlü alıştırmalar</small></h2>
 <p>The equations in this unit are usually <strong>nonlinear</strong>, so the theory of Units 9–12 does not apply. When one of the variables does not appear in the equation, a substitution lowers the order by one, and we are back to first-order methods (separable, linear, Bernoulli, homogeneous…).</p>
-
-<div class="box tr"><span class="lab">Türkçe açıklama — Bu derste ne yapıyoruz?</span><p>Şimdiye kadarki yüksek mertebe yöntemleri (karakteristik denklem, UC, parametrelerin değişimi, Cauchy–Euler) yalnızca <strong>doğrusal</strong> denklemler içindi. <span class="mx">(y')^2</span>, <span class="mx">yy''</span>, <span class="mx">y^3</span> gibi terimler varsa denklem doğrusal değildir ve bu yöntemler çalışmaz.</p>
+<div class="box idea"><span class="lab">Idea — a missing letter is a gift</span>
+<p>Look at <span class="mx">y''=y'</span>. There is no <span class="mx">y</span> in it, only its derivatives. Call the slope <span class="mx">t=y'</span>: the equation says <span class="mx">t'=t</span>, a first-order equation, so <span class="mx">t=c_1e^x</span>. One more integral: <span class="mx">y=c_1e^x+c_2</span>. A second-order problem became two first-order problems.</p>
+<p>Two cases, two substitutions:</p>
+<div class="steps"><b><span class="mx">y</span> missing</b><div><span class="mx">y'=t(x)</span>, <span class="mx">y''=t'</span>. The variable stays <span class="mx">x</span>.</div>
+<b><span class="mx">x</span> missing</b><div><span class="mx">y'=p(y)</span>, <span class="mx">y''=p\dfrac{dp}{dy}</span>. The new variable is <span class="mx">y</span>.</div></div></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span><p>Şimdiye kadarki yüksek mertebe yöntemleri (karakteristik denklem, UC, parametrelerin değişimi, Cauchy–Euler) yalnızca <strong>doğrusal</strong> denklemler içindi. <span class="mx">(y')^2</span>, <span class="mx">yy''</span>, <span class="mx">y^3</span> gibi terimler varsa denklem doğrusal değildir ve bu yöntemler çalışmaz.</p>
 <p>Ama denklemde bir değişken <strong>hiç geçmiyorsa</strong> bir hile var: türevlerden birini yeni bilinmeyen kabul edip mertebeyi bir düşürürüz. İkinci mertebeden denklem birinci mertebeye iner ve dönemin başında öğrendiğimiz yöntemlerden biriyle (değişkenlerine ayrılabilir, doğrusal, Bernoulli, homojen, tam…) çözülür. Sonra bir kez daha integral alıp <span class="mx">y</span>'ye döneriz.</p>
-<p>Her ikinci mertebe denklemin çözümünde <strong>iki</strong> keyfî sabit olmalı (<span class="mx">c_1,c_2</span>): biri indirgenmiş denklemden, biri son integralden gelir. Cevabında iki sabit yoksa bir şey eksik.</p></div><h3 class="ch" id="u13-dep">Equations with the dependent variable missing</h3>
+<p>Her ikinci mertebe denklemin çözümünde <strong>iki</strong> keyfî sabit olmalı (<span class="mx">c_1,c_2</span>): biri indirgenmiş denklemden, biri son integralden gelir. Cevabında iki sabit yoksa bir şey eksik.</p></div>
+<h3 class="ch" id="u13-dep">13.1 The dependent variable <span class="mx">y</span> is missing <span class="gun">27 Kasım</span></h3>
 <div class="box def"><span class="lab">Type 1 — <span class="mx">y</span> does not appear</span>
 <p>We consider the equations of the form</p>
 <div class="mathblock"><span class="mx d">f\big(x,\,y',\,y'',\,\dots,\,y^{(n)}\big)=0\qquad(1)</span></div>
@@ -12,7 +16,7 @@
 <div class="mathblock"><span class="mx d">f\big(x,\,t,\,t',\,\dots,\,t^{(n-1)}\big)=0 .</span></div>
 <p>After finding <span class="mx">t(x)</span>, integrate once: <span class="mx">y=\int t\,dx+c</span>.</p>
 </div>
-<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
+<div class="box ex"><span class="lab">Example 1 (lecture, 27 Kasım) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
 <p>Let <span class="mx">y'=t\Rightarrow y''=t'</span>. We can write</p>
 <div class="mathblock"><span class="mx d">xt'-t-t^2=0\quad\Longrightarrow\quad x\frac{dt}{dx}=t+t^2\quad\Longrightarrow\quad\frac{dt}{t(1+t)}=\frac{dx}{x}\quad(\text{separable}).</span></div>
 <div class="mathblock"><span class="mx d">\int\left(\frac1t-\frac1{t+1}\right)dt=\int\frac{dx}x\ \Rightarrow\ \ln t-\ln(t+1)=\ln x+\ln c_1\ \Rightarrow\ \frac{t}{t+1}=c_1x .</span></div>
@@ -41,8 +45,27 @@
 <div class="box note"><span class="lab">Higher order</span>
 <p>If the lowest derivative that appears is <span class="mx">y^{(k)}</span>, put <span class="mx">t=y^{(k)}</span>: the order drops by <span class="mx">k</span>. Example: <span class="mx">xy'''-y''=0</span>, <span class="mx">t=y''</span>: <span class="mx">xt'=t\Rightarrow t=c_1x</span>, then integrate twice: <span class="mx">y'=\frac{c_1}2x^2+C_2</span>, <span class="mx">y=\frac{c_1}6x^3+C_2x+C_3=C_1x^3+C_2x+C_3</span>. (Third order → three constants.)</p>
 </div>
-
-<h3 class="ch" id="u13-ind">Equations with the independent variable missing</h3>
+<div class="box prac"><span class="lab">Practice — <span class="mx">y</span> missing</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">xy''=2y'</span> <span class="mx">(x\gt0)</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">y'=t</span>: <span class="mx">x\dfrac{dt}{dx}=2t\Rightarrow\dfrac{dt}{t}=\dfrac{2\,dx}{x}\Rightarrow t=c_1x^2</span>. Integrate: <span class="ans"><span class="mx">y=C_1x^3+C_2</span></span> (<span class="mx">C_1=\tfrac{c_1}3</span>).
+<p class="trn">Ayrılabilir bir denklem çıktı. Sabiti yeniden adlandırmak (<span class="mx">\frac{c_1}{3}\to C_1</span>) serbest.</p></div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">y''+\dfrac1xy'=x</span> <span class="mx">(x\gt0)</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">t'+\tfrac1xt=x</span>: first-order linear.</div>
+<b>Integrating factor</b><div><span class="mx">\mu=e^{\int dx/x}=x</span>: <span class="mx">(xt)'=x^2\Rightarrow xt=\tfrac{x^3}3+c_1</span></div>
+<b><span class="mx">t</span></b><div><span class="mx">t=\tfrac{x^2}{3}+\tfrac{c_1}{x}</span></div>
+<b><span class="mx">y</span></b><div><span class="mx">\int t\,dx=\tfrac{x^3}9+c_1\ln x+c_2</span></div></div>
+<span class="ans"><span class="mx">y=\dfrac{x^3}{9}+c_1\ln x+c_2</span></span>
+<p class="trn">İndirgenmiş denklemin tipini doğru tanımak işin yarısı: burada doğrusal, integrasyon çarpanı <span class="mx">x</span>.</p></div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y''=1+(y')^2</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">Both <span class="mx">x</span> and <span class="mx">y</span> are missing; <span class="mx">y'=t(x)</span> is shorter.
+<div class="steps"><b>Reduce</b><div><span class="mx">\dfrac{dt}{dx}=1+t^2\Rightarrow\dfrac{dt}{1+t^2}=dx</span></div>
+<b>Integrate</b><div><span class="mx">\arctan t=x+c_1\Rightarrow t=\tan(x+c_1)</span></div>
+<b><span class="mx">y</span></b><div><span class="mx">\int\tan(x+c_1)\,dx=-\ln|\cos(x+c_1)|+c_2</span></div></div>
+<span class="ans"><span class="mx">y=c_2-\ln|\cos(x+c_1)|</span></span>
+<p class="trn">Kontrol: <span class="mx">y'=\tan(x+c_1)</span>, <span class="mx">y''=\sec^2(x+c_1)=1+\tan^2(x+c_1)</span> ✓. İki sabit var, doğru.</p></div></details></div>
+</div>
+<h3 class="ch" id="u13-ind">13.2 The independent variable <span class="mx">x</span> is missing <span class="gun">27 Kasım</span></h3>
+<p class="trn">Neden <span class="mx">y''=p\,\frac{dp}{dy}</span>? Sayıyla düşün: eğim <span class="mx">p</span>, <span class="mx">y</span> bir birim artınca <span class="mx">\frac{dp}{dy}</span> kadar değişiyor; <span class="mx">x</span> bir birim artınca <span class="mx">y</span> zaten <span class="mx">p</span> birim artıyor. Yani eğimin <span class="mx">x</span>'e göre değişimi <span class="mx">p\cdot\frac{dp}{dy}</span>.</p>
 <div class="box def"><span class="lab">Type 2 — <span class="mx">x</span> does not appear</span>
 <p>We consider the equations of the type</p>
 <div class="mathblock"><span class="mx d">g\big(y,\,y',\,\dots,\,y^{(n)}\big)=0\qquad(2)</span></div>
@@ -52,7 +75,7 @@
 <p><span class="mx">y''</span>'yi <span class="mx">p</span> cinsinden yazmak için zincir kuralı: <span class="mx">y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=\frac{dp}{dy}\cdot p</span>. Ortaya çıkan denklemde yalnızca <span class="mx">y</span>, <span class="mx">p</span> ve <span class="mx">\frac{dp}{dy}</span> var: birinci mertebe. (Fizikte bu, enerjinin korunumu hesabına karşılık gelir: <span class="mx">y''=F(y)</span> denkleminde <span class="mx">p\,dp=F(y)\,dy</span> integrali "kinetik enerji = potansiyel enerji farkı" verir.)</p></div>
 <p>So <span class="mx">y''=p\dfrac{dp}{dy}</span> and the equation becomes first order in <span class="mx">p(y)</span>. After finding <span class="mx">p</span>, solve <span class="mx">\dfrac{dy}{dx}=p(y)</span> (separable).</p>
 </div>
-<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span></span>
+<div class="box ex"><span class="lab">Example 4 (lecture, 27 Kasım) — solve <span class="mx">yy''-(y')^2=0</span></span>
 <p>Let <span class="mx">y'=p\Rightarrow y''=p\dfrac{dp}{dy}</span>. We have</p>
 <div class="mathblock"><span class="mx d">yp\frac{dp}{dy}-p^2=0\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln p=\ln y+\ln c_1\ \Rightarrow\ p=c_1y .</span></div>
 <p>So <span class="mx">y'=c_1y</span>, <span class="mx">\dfrac{dy}{dx}=c_1y</span>, <span class="mx">\dfrac{dy}y=c_1\,dx</span>, <span class="mx">\ln y=c_1x+\tilde c_2</span>, <span class="mx">y=e^{c_1x+\tilde c_2}</span>. With <span class="mx">e^{\tilde c_2}=c_2</span>:</p>
@@ -80,7 +103,25 @@
 <p>İkinci mertebeden bir denklemde hangi değişken <strong>yok</strong>, ona bak:</p>
 <ul><li><strong><span class="mx">y</span> yok</strong> (sadece <span class="mx">x,y',y''</span>): <span class="mx">y'=t(x)</span>, <span class="mx">y''=t'</span>. <span class="mx">x</span> hâlâ bağımsız değişken. Birinci mertebeden denklemi çöz, sonra <span class="mx">y=\int t\,dx</span>.</li><li><strong><span class="mx">x</span> yok</strong> (sadece <span class="mx">y,y',y''</span>): <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\,\dfrac{dp}{dy}</span>. Artık bağımsız değişken <span class="mx">y</span>. <span class="mx">p(y)</span>'yi bul, sonra <span class="mx">dy/p(y)=dx</span> ile ayır.</li><li><strong>İkisi de yok</strong> (<span class="mx">y''=f(y')</span> gibi): iki yol da çalışır; genelde birincisi daha kısa.</li></ul>
 <p>Bölme yaparken kaybolan çözümleri (<span class="mx">t=0</span>, <span class="mx">t=-1</span>, <span class="mx">p=0</span> gibi) unutma; Unit 3'teki "kayıp çözüm" mantığının aynısı.</p>
-</div><div class="box tr"><span class="lab">Türkçe özet — 13. derste bilmen gerekenler</span><ol>
+</div>
+<div class="box prac"><span class="lab">Practice — <span class="mx">x</span> missing</span>
+<div class="pq"><span class="no">B1.</span>Rewrite <span class="mx">y''+(y')^2=y</span> with <span class="mx">y'=p(y)</span>. Which first-order type do you get for <span class="mx">w=p^2</span>? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">p\dfrac{dp}{dy}+p^2=y</span>. Since <span class="mx">\dfrac{dw}{dy}=2p\dfrac{dp}{dy}</span>: <span class="mx">\tfrac12\dfrac{dw}{dy}+w=y</span>, i.e. <span class="ans"><span class="mx">w'+2w=2y</span>, linear in <span class="mx">w</span></span>.
+<p class="trn"><span class="mx">p\,\frac{dp}{dy}=\frac12\frac{d(p^2)}{dy}</span> gözlemi <span class="mx">x</span>-yok denklemlerinde çok işe yarar: <span class="mx">p^2</span> yeni bilinmeyen olur.</p></div></details></div>
+<div class="pq"><span class="no">B2.</span>Solve <span class="mx">yy''=2(y')^2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">y\,p\dfrac{dp}{dy}=2p^2\Rightarrow\dfrac{dp}{p}=\dfrac{2\,dy}{y}</span> (<span class="mx">p\neq0</span>)</div>
+<b><span class="mx">p</span></b><div><span class="mx">p=c_1y^2</span></div>
+<b>Separate</b><div><span class="mx">\dfrac{dy}{y^2}=c_1dx\Rightarrow-\dfrac1y=c_1x+c_2</span></div></div>
+<span class="ans"><span class="mx">y=\dfrac{1}{C_1x+C_2}</span></span> (and the constants <span class="mx">y=c</span> from <span class="mx">p=0</span>, which are the case <span class="mx">C_1=0</span>).
+<p class="trn"><span class="mx">p</span> ile bölünce <span class="mx">p=0</span>, yani sabit çözümler kaybolabilir; burada genel çözümün içinde kalıyorlar (<span class="mx">C_1=0</span>).</p></div></details></div>
+<div class="pq"><span class="no">B3.</span>Solve <span class="mx">y''=\dfrac1{y^3},\ y(0)=1,\ y'(0)=0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">p\dfrac{dp}{dy}=y^{-3}\Rightarrow\dfrac{p^2}{2}=-\dfrac1{2y^2}+c_1</span></div>
+<b>First constant now</b><div>At <span class="mx">x=0</span>: <span class="mx">y=1,\ p=0</span>, so <span class="mx">0=-\tfrac12+c_1\Rightarrow c_1=\tfrac12</span> and <span class="mx">p^2=1-\dfrac1{y^2}=\dfrac{y^2-1}{y^2}</span></div>
+<b>Separate</b><div><span class="mx">\dfrac{y\,dy}{\sqrt{y^2-1}}=\pm dx\Rightarrow\sqrt{y^2-1}=\pm x+c_2</span>; <span class="mx">y(0)=1</span> gives <span class="mx">c_2=0</span>.</div></div>
+<span class="ans"><span class="mx">y=\sqrt{1+x^2}</span></span>
+<p class="trn">Uyarı kutusundaki tavsiye: ilk sabiti hemen bul. <span class="mx">c_1</span> bilinmeseydi kökün içinde fazladan bir sabit kalır, integral çok zorlaşırdı. Kontrol: <span class="mx">y''=(1+x^2)^{-3/2}=y^{-3}</span> ✓.</p></div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 13. konuda bilmen gerekenler</span><ol>
 <li><strong>Denkleme bak:</strong> <span class="mx">y</span> mi yok, <span class="mx">x</span> mi yok?</li>
 <li><strong><span class="mx">y</span> yoksa:</strong> <span class="mx">y'=t(x)</span>, <span class="mx">y''=\frac{dt}{dx}</span>. Birinci mertebe denklemin tipini belirle (ayrılabilir / doğrusal / Bernoulli…), çöz, <span class="mx">y=\int t\,dx+c_2</span>.</li>
 <li><strong><span class="mx">x</span> yoksa:</strong> <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\frac{dp}{dy}</span>. <span class="mx">p(y)</span>'yi bul, sonra <span class="mx">\frac{dy}{p(y)}=dx</span>.</li>

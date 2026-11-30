@@ -123,7 +123,7 @@ Katlı karmaşık kökte $1,x,\dots,x^{k-1}$ ile çarp.`,
 Belirsiz katsayılar (UC) yönteminde çakışma kuralı?
 UC kümesinin bir elemanı $y_c$'de varsa bütün kümeyi, çakışma kalmayacak en küçük $x^k$ ile çarp.
 $\sin bx$ varsa $\cos bx$ da alınır. Kaydırma: $L(D)[e^{ax}w]=e^{ax}L(D+a)w$.`,
-  K`MAT2171 u10 Formül dd-parametre
+  K`MAT2171 u11 Formül dd-parametre
 Parametrelerin değişimi (2. mertebe, $y''+py'+qy=g$): $u_1',u_2'$?
 $$u_1'=-\frac{y_2g}{W},\qquad u_2'=\frac{y_1g}{W},\qquad y_p=u_1y_1+u_2y_2$$
 Önce $y''$'nün katsayısını 1 yap. $W=y_1y_2'-y_1'y_2$.`,
@@ -219,11 +219,11 @@ Parabol $y^2=4cx$: odak $(c,0)$, doğrultman $x=-c$.`,
 Genel konikte ötelemeyle ($x=x'+h,\ y=y'+k$) merkez ve yeni sabit terim?
 Merkez: $f_x=f_y=0$, yani $2Ah+Bk+D=0,\ Bh+2Ck+E=0$. $$F'=f(h,k)=\tfrac12(Dh+Ek)+F$$
 $A,B,C$ değişmez. Merkez tek ⇔ $\Delta=4AC-B^2\neq0$.`,
-  K`MAT2141 k13 Formül ag-donme
+  K`MAT2141 k12 Formül ag-donme
 Genel konikte karışık terimi ($Bxy$) yok eden dönme açısı?
 $x=x'\cos\alpha-y'\sin\alpha,\ y=x'\sin\alpha+y'\cos\alpha$ ve $$\tan2\alpha=\frac{B}{A-C}$$
 $A=C$ ise $\alpha=\frac\pi4$. $F$ değişmez; kontrol: $A'+C'=A+C$, $4A'C'=4AC-B^2$.`,
-  K`MAT2141 k13 Teorem ag-siniflandirma
+  K`MAT2141 k12 Teorem ag-siniflandirma
 Genel koniğin türü $\Delta$ ve $\Delta'$ ile nasıl belirlenir?
 $\Delta=4AC-B^2$: $\gt0$ elips, $=0$ parabol, $\lt0$ hiperbol sınıfı. $$\Delta'=\begin{vmatrix}2A&B&D\\B&2C&E\\D&E&2F\end{vmatrix}$$
 $\Delta'=0$ → bozulmuş konik (nokta, paralel ya da kesişen iki doğru). Elips sınıfında ($A\gt0$) $\Delta'\lt0$ gerçek, $\Delta'\gt0$ sanal elips.`,
