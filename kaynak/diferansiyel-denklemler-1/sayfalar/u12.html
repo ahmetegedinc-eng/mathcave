@@ -1,6 +1,12 @@
-<section class="sheet" id="u12"><div class="tab ">Unit 12 · Konu Anlatımı</div><h2 class="title">12. The Cauchy–Euler Equation<small>x = eᵗ dönüşümü, sabit katsayılı denkleme indirgeme, D₁ operatörü, karakteristik denklem, örnekler</small></h2>
-
-<h3 class="ch" id="u12-def">The Cauchy–Euler differential equation</h3>
+<section class="sheet" id="u12"><div class="tab ">Unit 12 · Konu Anlatımı</div><h2 class="title">12. The Cauchy–Euler Equation<small>Tanıma · neden x = eᵗ · sabit katsayılı denkleme indirgeme · karakteristik denklem m(m−1)… · sağ taraflar · 27 Kasım dersi · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>Topics 9–11 solved equations with <b>constant</b> coefficients. The Cauchy–Euler equation is the most important equation with <b>variable</b> coefficients that we can still solve completely: one change of variable turns it into a constant-coefficient equation, and everything we know works again.</p>
+<h3 class="ch" id="u12-def">12.1 The equation and why <span class="mx">x=e^t</span> works <span class="gun">27 Kasım</span></h3>
+<div class="box idea"><span class="lab">Idea — powers of x play the role of exponentials</span>
+<p>For <span class="mx">y''-3y'+2y=0</span> we tried <span class="mx">y=e^{mx}</span>, because every derivative of <span class="mx">e^{mx}</span> is a multiple of <span class="mx">e^{mx}</span>. In <span class="mx">x^2y''-2xy'+2y=0</span> the coefficients are powers of <span class="mx">x</span>, so we try <span class="mx">y=x^m</span>:</p>
+<div class="steps"><b>Try <span class="mx">y=x^2</span></b><div><span class="mx">x^2\cdot2-2x\cdot2x+2x^2=2x^2-4x^2+2x^2=0</span> ✓</div>
+<b>Try <span class="mx">y=x</span></b><div><span class="mx">x^2\cdot0-2x\cdot1+2x=0</span> ✓</div>
+<b>Why it works</b><div>Each derivative lowers the power by one, and the factor <span class="mx">x^k</span> in front of <span class="mx">y^{(k)}</span> raises it back. Every term is a multiple of <span class="mx">x^m</span>.</div></div>
+<p>So <span class="mx">y=c_1x+c_2x^2</span> — found without solving anything, just by trying powers. The substitution <span class="mx">x=e^t</span> is the systematic version of this trick: <span class="mx">x^m=e^{mt}</span>.</p></div>
 <div class="box def"><span class="lab">Definition</span>
 <p>The <strong>Cauchy–Euler equation</strong> is an equation of the form</p>
 <div class="mathblock"><span class="mx d">a_0x^n\frac{d^ny}{dx^n}+a_1x^{n-1}\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}x\frac{dy}{dx}+a_ny=F(x)\qquad(1)</span></div>
@@ -11,11 +17,19 @@
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p>Cauchy–Euler denklemini tanımanın yolu: her terimde <strong><span class="mx">x</span>'in kuvveti = türevin mertebesi</strong>. <span class="mx">x^2y''</span>, <span class="mx">xy'</span>, <span class="mx">y</span> (yani <span class="mx">x^0y</span>) birlikte geliyorsa bu denklemdir. <span class="mx">x=e^t</span> (yani <span class="mx">t=\ln x</span>) dönüşümü denklemi <span class="mx">t</span>'ye göre <strong>sabit katsayılı</strong> hâle getirir; sonra Unit 9–10'daki her şey (karakteristik denklem, UC, parametrelerin değişimi) kullanılabilir. En sonda <span class="mx">t=\ln x</span> yazıp <span class="mx">x</span>'e döneriz.</p>
 </div>
-
 <div class="box tr"><span class="lab">Türkçe açıklama — Neden <span class="mx">x=e^t</span>? (sezgi)</span><p>Sabit katsayılı denklemlerde <span class="mx">y=e^{mx}</span> denememiz işe yarıyordu, çünkü <span class="mx">e^{mx}</span>'in her türevi yine <span class="mx">e^{mx}</span>'in katıydı. Cauchy–Euler'de aynı rolü <span class="mx">y=x^m</span> oynar:</p>
 <div class="mathblock"><span class="mx d">x\,(x^m)'=m\,x^m,\qquad x^2(x^m)''=m(m-1)\,x^m,\qquad x^3(x^m)^{\prime\prime\prime}=m(m-1)(m-2)\,x^m .</span></div>
 <p>Her terim <span class="mx">x^m</span>'in bir katı oluyor: <span class="mx">x^k</span> çarpanı, türevin düşürdüğü <span class="mx">k</span> kuvveti tam olarak geri veriyor. Bu yüzden denklem <span class="mx">x^m</span> ile bölününce <span class="mx">m</span> için cebirsel bir denklem kalır. <span class="mx">x=e^t</span> dönüşümü bu gözlemin sistemli hâli: <span class="mx">x^m=e^{mt}</span>, yani <span class="mx">t</span> değişkeninde bildiğimiz üstel çözümler.</p>
-<p><strong>Tanıma alıştırması:</strong> <span class="mx">x^2y''+5xy'-3y=0</span> ✓ Cauchy–Euler. <span class="mx">x^2y''+y'+y=0</span> ✗ (<span class="mx">y'</span>'nün önünde <span class="mx">x</span> yok). <span class="mx">(x^2+1)y''+xy'=0</span> ✗ (<span class="mx">x^2+1</span> bir kuvvet değil).</p></div><h3 class="ch" id="u12-two">The method for a second-order equation (lecture)</h3>
+<p><strong>Tanıma alıştırması:</strong> <span class="mx">x^2y''+5xy'-3y=0</span> ✓ Cauchy–Euler. <span class="mx">x^2y''+y'+y=0</span> ✗ (<span class="mx">y'</span>'nün önünde <span class="mx">x</span> yok). <span class="mx">(x^2+1)y''+xy'=0</span> ✗ (<span class="mx">x^2+1</span> bir kuvvet değil).</p></div>
+<div class="box prac"><span class="lab">Practice — Recognising the equation</span>
+<div class="pq"><span class="no">R1.</span>Which are Cauchy–Euler equations? (a) <span class="mx">x^2y''-7xy'+16y=0</span> (b) <span class="mx">x^2y''+2y'-y=0</span> (c) <span class="mx">x^3y'''-x^2y''+4y=\ln x</span> (d) <span class="mx">(x+1)^2y''+(x+1)y'+y=0</span> <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">(a) yes. (b) no: <span class="mx">y'</span> has no factor <span class="mx">x</span>. (c) yes — the right side may be anything. (d) not in the standard form, but with <span class="mx">s=x+1</span> it becomes <span class="mx">s^2y''+sy'+y=0</span>: a Cauchy–Euler equation in <span class="mx">s</span> (use <span class="mx">x+1=e^t</span>).
+<p class="trn">Kontrol: her terimde <span class="mx">x</span>'in kuvveti = türevin mertebesi mi? Sağ taraf (<span class="mx">\ln x</span> gibi) bu kurala dahil değil.</p></div></details></div>
+<div class="pq"><span class="no">R2.</span>Try <span class="mx">y=x^m</span> in <span class="mx">x^2y''-2y=0</span>: which <span class="mx">m</span> work? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">x^2\cdot m(m-1)x^{m-2}-2x^m=\big(m^2-m-2\big)x^m=0</span>, so <span class="mx">(m-2)(m+1)=0</span>: <span class="mx">m=2</span> or <span class="mx">m=-1</span>. <span class="ans"><span class="mx">y=c_1x^2+\dfrac{c_2}{x}</span></span>
+<p class="trn"><span class="mx">x^2y''</span> terimi <span class="mx">m(m-1)</span> verir, <span class="mx">m^2</span> değil. Konunun en sık hatası bu.</p></div></details></div>
+</div>
+<h3 class="ch" id="u12-two">12.2 Solving: <span class="mx">x=e^t</span> and the characteristic equation <span class="gun">27 Kasım</span></h3>
 <p>Let us develop the solution method for</p>
 <div class="mathblock"><span class="mx d">a_0x^2\frac{d^2y}{dx^2}+a_1x\frac{dy}{dx}+a_2y=F(x).\qquad(2)</span></div>
 <p>We denote <span class="mx">x=e^t\Rightarrow t=\ln x</span>, so <span class="mx">\dfrac{dt}{dx}=\dfrac1x</span>. The dependence is <span class="mx">y\to t\to x</span>, so by the chain rule</p>
@@ -29,7 +43,7 @@
 <div class="mathblock"><span class="mx d">a_0x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)+a_1x\cdot\frac1x\frac{dy}{dt}+a_2y=g(t),\qquad g(t)=F(e^t),</span></div>
 <div class="mathblock"><span class="mx d">a_0\frac{d^2y}{dt^2}+(a_1-a_0)\frac{dy}{dt}+a_2y=g(t)\qquad(3)</span></div>
 <p>which is a linear differential equation with <strong>constant coefficients</strong>.</p>
-<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3</span></span>
+<div class="box ex"><span class="lab">Example 1 (lecture, 27 Kasım) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3</span></span>
 <p>The variable coefficients are <span class="mx">x^2,\ -2x,\ 2</span>: this is a Cauchy–Euler equation (<span class="mx">a_0=1,\ a_1=-2,\ a_2=2</span>).</p>
 <p>Let <span class="mx">x=e^t\Rightarrow t=\ln x</span>. We have</p>
 <div class="mathblock"><span class="mx d">x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-2x\cdot\frac1x\frac{dy}{dt}+2y=(e^t)^3\ \Longrightarrow\ \frac{d^2y}{dt^2}-3\frac{dy}{dt}+2y=e^{3t},</span></div>
@@ -40,11 +54,10 @@
 <div class="mathblock"><span class="mx d">9Ae^{3t}-3\cdot3Ae^{3t}+2Ae^{3t}=e^{3t}\ \Rightarrow\ 2A=1,\ A=\tfrac12,\qquad y_p=\tfrac12e^{3t}.</span></div>
 <p>The general solution is <span class="mx">y(t)=c_1e^t+c_2e^{2t}+\frac12e^{3t}</span>. Since <span class="mx">t=\ln x</span>, <span class="mx">x=e^t</span>, we denote</p>
 <span class="ansbox"><span class="mx">y(x)=c_1x+c_2x^2+\dfrac12x^3</span></span>
-<p>— the same answer as Unit 10, Example 10, where this equation was solved by variation of parameters.</p>
+<p>— the same answer as Topic 11, Example 4, where this equation was solved by variation of parameters.</p>
 <div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">x</span>'e dönüş ve kontrol</span><p><span class="mx">e^t=x</span>, <span class="mx">e^{2t}=(e^t)^2=x^2</span>, <span class="mx">e^{3t}=x^3</span>. Cevabı denklemde kontrol etmek kolay: <span class="mx">y_p=\frac12x^3</span> için <span class="mx">y_p'=\frac32x^2</span>, <span class="mx">y_p''=3x</span>; <span class="mx">x^2\cdot3x-2x\cdot\frac32x^2+2\cdot\frac12x^3=3x^3-3x^3+x^3=x^3</span> ✓. Sınavda vaktin varsa <span class="mx">y_p</span>'yi böyle yerine koyup kontrol et; Cauchy–Euler'de bu çok hızlı.</p></div>
 </div>
-
-<h3 class="ch" id="u12-op">The operator form and higher order</h3>
+<p class="trn">Örnek 1'in yol haritası: (1) <span class="mx">x=e^t</span> yaz, (2) <span class="mx">x^ky^{(k)}</span> terimlerini <span class="mx">t</span>-türevleriyle değiştir, (3) sabit katsayılı denklemi çöz, (4) <span class="mx">t=\ln x</span> ile geri dön. Aşağıdaki operatör kısa yolu (1)–(2)'yi tek satıra indiriyor.</p>
 <div class="box thm"><span class="lab">Remark (lecture) — the operators <span class="mx">D</span> and <span class="mx">D_1</span></span>
 <p>Let the differential operators be <span class="mx">D=\dfrac{d}{dx}</span>, <span class="mx">D_1=\dfrac{d}{dt}</span>, with <span class="mx">x=e^t\Rightarrow t=\ln x</span>. Then <span class="mx">\dfrac{dy}{dx}=\dfrac1x\dfrac{dy}{dt}</span>, i.e. <span class="mx">D=\dfrac1xD_1</span>, and the chain-rule formulas generalize as follows:</p>
 <div class="mathblock"><span class="mx d">\begin{aligned}xD&amp;=D_1\qquad\left(x\frac{d}{dx}=\frac{d}{dt}\right)\\ x^2D^2&amp;=D_1(D_1-1)=D_1^2-D_1=\frac{d^2}{dt^2}-\frac{d}{dt}\\ x^3D^3&amp;=D_1(D_1-1)(D_1-2)\\ &amp;\ \,\vdots\\ x^nD^n&amp;=D_1(D_1-1)(D_1-2)\cdots\big(D_1-(n-1)\big)\end{aligned}</span></div>
@@ -64,13 +77,12 @@
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p>Pratikte türevleri her seferinde yeniden hesaplamazsın: <span class="mx">xy'\to D_1y</span>, <span class="mx">x^2y''\to D_1(D_1-1)y</span>, <span class="mx">x^3y'''\to D_1(D_1-1)(D_1-2)y</span> yaz, <span class="mx">D_1</span> yerine <span class="mx">m</span> koy, karakteristik denklemi çöz. Kök <span class="mx">m</span> ise çözüm <span class="mx">e^{mt}=x^m</span>; çift kökte <span class="mx">t=\ln x</span> ile çarp (<span class="mx">x^m\ln x</span>); karmaşık kökte <span class="mx">\cos(\beta\ln x)</span>, <span class="mx">\sin(\beta\ln x)</span>. En sık yapılan hata: <span class="mx">x^2y''</span>'yi <span class="mx">m^2</span> sanmak; doğrusu <span class="mx">m(m-1)=m^2-m</span>. Bu yüzden (3)'te <span class="mx">y_t</span>'nin katsayısı <span class="mx">a_1</span> değil <span class="mx">a_1-a_0</span>.</p>
-</div><div class="box tr"><span class="lab">Türkçe açıklama — Tablodaki çözümler nereden geliyor?</span><ul>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Tablodaki çözümler nereden geliyor?</span><ul>
 <li><strong>Farklı reel kökler:</strong> <span class="mx">t</span>'de çözüm <span class="mx">e^{m_1t},e^{m_2t}</span>; <span class="mx">e^{mt}=(e^t)^m=x^m</span>.</li>
 <li><strong>Çift kök:</strong> Sabit katsayılı denklemde çift kökte ikinci çözüm <span class="mx">t\,e^{mt}</span> idi. <span class="mx">t=\ln x</span> yazınca <span class="mx">x^m\ln x</span>. (Üçlü kökte <span class="mx">t^2e^{mt}=x^m\ln^2x</span> de eklenir — Örnek 4.)</li>
 <li><strong>Karmaşık kök:</strong> <span class="mx">t</span>'de çözümler <span class="mx">e^{\alpha t}\cos\beta t,\ e^{\alpha t}\sin\beta t</span>; <span class="mx">e^{\alpha t}=x^\alpha</span> ve <span class="mx">\beta t=\beta\ln x</span>. Dikkat: <span class="mx">\cos(\beta x)</span> <strong>değil</strong>, <span class="mx">\cos(\beta\ln x)</span>.</li>
 </ul></div>
-
-<h3 class="ch" id="u12-ex">More examples</h3>
 <div class="box ex"><span class="lab">Example 2 — complex roots: <span class="mx">x^2y''+xy'+4y=0</span></span>
 <p><span class="mx">x^2y''\to m(m-1)</span>, <span class="mx">xy'\to m</span>, <span class="mx">4y\to4</span>: <span class="mx">m(m-1)+m+4=m^2+4=0\Rightarrow m=\pm2i</span> (<span class="mx">\alpha=0,\ \beta=2</span>). In <span class="mx">t</span>: <span class="mx">y=c_1\cos2t+c_2\sin2t</span>.</p>
 <span class="ansbox"><span class="mx">y=c_1\cos(2\ln x)+c_2\sin(2\ln x)</span></span>
@@ -84,6 +96,32 @@
 <p><span class="mx">D_1(D_1-1)(D_1-2)+D_1-1=(D_1-1)\big[D_1(D_1-2)+1\big]=(D_1-1)^3</span>: triple root <span class="mx">m=1</span>, so <span class="mx">y=(c_1+c_2t+c_3t^2)e^t</span>.</p>
 <span class="ansbox"><span class="mx">y=x\left(c_1+c_2\ln x+c_3\ln^2x\right)</span></span>
 </div>
+<div class="box prac"><span class="lab">Practice — Homogeneous equations</span>
+<div class="pq"><span class="no">C1.</span>Solve <span class="mx">x^2y''+5xy'+4y=0</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)+5m+4=m^2+4m+4=(m+2)^2</span>: double root <span class="mx">m=-2</span>. <span class="ans"><span class="mx">y=\dfrac{c_1+c_2\ln x}{x^2}</span></span>
+<p class="trn">Çift kökte ikinci çözüm <span class="mx">\ln x</span> ile çarpılır (çünkü <span class="mx">t</span>'de <span class="mx">te^{mt}</span> idi).</p></div></details></div>
+<div class="pq"><span class="no">C2.</span>Solve <span class="mx">x^2y''-xy'+5y=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)-m+5=m^2-2m+5=0\Rightarrow m=1\pm2i</span> (<span class="mx">\alpha=1,\ \beta=2</span>).
+<span class="ans"><span class="mx">y=x\big(c_1\cos(2\ln x)+c_2\sin(2\ln x)\big)</span></span>
+<p class="trn"><span class="mx">x^\alpha</span> çarpanı reel kısımdan, <span class="mx">\ln x</span>'in önündeki <span class="mx">2</span> sanal kısımdan geliyor.</p></div></details></div>
+<div class="pq"><span class="no">C3.</span>Solve <span class="mx">x^2y''+xy'-4y=0,\ y(1)=0,\ y'(1)=4</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Roots</b><div><span class="mx">m(m-1)+m-4=m^2-4=0\Rightarrow m=\pm2</span>: <span class="mx">y=c_1x^2+c_2x^{-2}</span></div>
+<b><span class="mx">y(1)=0</span></b><div><span class="mx">c_1+c_2=0</span></div>
+<b><span class="mx">y'(1)=4</span></b><div><span class="mx">2c_1-2c_2=4</span>, so <span class="mx">c_1=1,\ c_2=-1</span></div></div>
+<span class="ans"><span class="mx">y=x^2-\dfrac1{x^2}</span></span>
+<p class="trn">Başlangıç koşulları <span class="mx">x=1</span>'de verilir çünkü orada <span class="mx">\ln x=0</span>, <span class="mx">x^m=1</span>; hesap çok kolaylaşır.</p></div></details></div>
+<div class="pq"><span class="no">C4.</span>Solve <span class="mx">x^3y'''+2x^2y''-xy'+y=0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)(m-2)+2m(m-1)-m+1=m^3-m^2-m+1=(m-1)^2(m+1)</span>.
+<br>(Group: <span class="mx">m^2(m-1)-(m-1)=(m-1)(m^2-1)</span>.) Roots <span class="mx">1,1,-1</span>.
+<span class="ans"><span class="mx">y=(c_1+c_2\ln x)\,x+\dfrac{c_3}{x}</span></span>
+<p class="trn">Üçüncü mertebede <span class="mx">x^3y'''\to m(m-1)(m-2)</span>. Kübik polinomu çarpanlarına ayırırken önce <span class="mx">m=1</span>'i dene; Cauchy–Euler sorularında çok sık kök çıkar.</p></div></details></div>
+</div>
+<h3 class="ch" id="u12-ex">12.3 Right-hand sides: UC in t or variation of parameters in x <span class="gun">27 Kasım</span></h3>
+<div class="box idea"><span class="lab">Idea — translate the right side first</span>
+<p>After <span class="mx">x=e^t</span> the right side <span class="mx">F(x)</span> becomes <span class="mx">F(e^t)</span>. Look at it in <span class="mx">t</span>:</p>
+<div class="steps"><b><span class="mx">x^k</span></b><div><span class="mx">\to e^{kt}</span>: a UC function, use UC in <span class="mx">t</span>.</div>
+<b><span class="mx">\ln x</span></b><div><span class="mx">\to t</span>: a polynomial, use UC in <span class="mx">t</span>.</div>
+<b>anything else</b><div>(<span class="mx">e^x</span>, <span class="mx">\sec(\ln x)</span>, …) <span class="mx">\to</span> not UC in <span class="mx">t</span>: use variation of parameters directly in <span class="mx">x</span>, after dividing by <span class="mx">a_0x^2</span>.</div></div></div>
 <div class="box ex"><span class="lab">Example 5 — <span class="mx">F=\ln x</span>: <span class="mx">x^2y''+xy'-y=\ln x</span></span>
 <p>(3) with <span class="mx">a_0=1,\ a_1=1,\ a_2=-1</span>: <span class="mx">y_{tt}+0\cdot y_t-y=t</span> (sağ taraf: <span class="mx">\ln x=\ln e^t=t</span>, <span class="mx">t</span>'de bir polinom, yani UC fonksiyonu). <span class="mx">y_c=c_1e^t+c_2e^{-t}</span>; UC: <span class="mx">y_p=At+B\Rightarrow-At-B=t\Rightarrow A=-1,\ B=0</span>.</p>
 <p>(<span class="mx">y_p=At+B</span> için <span class="mx">y_p''=0</span>; denklem <span class="mx">0-(At+B)=t</span>. Katsayıları eşitle: <span class="mx">t</span>: <span class="mx">-A=1</span>, sabit: <span class="mx">-B=0</span>. Geri dönüş: <span class="mx">e^{-t}=\frac1x</span>, <span class="mx">-t=-\ln x</span>.)</p>
@@ -103,7 +141,28 @@
 </ul></div>
 <div class="mathblock"><span class="mx d">y_p=-x(x^2-2x+2)e^x+x^3e^x=(2x^2-2x)e^x .</span></div>
 <span class="ansbox"><span class="mx">y=c_1x+c_2x^3+2x(x-1)e^x</span></span>
-</div><div class="box tr"><span class="lab">Türkçe özet — 12. derste bilmen gerekenler</span><ul>
+</div>
+<div class="box prac"><span class="lab">Practice — Right-hand sides</span>
+<div class="pq"><span class="no">F1.</span>Find a particular solution of <span class="mx">x^2y''+xy'-y=x^2</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">In <span class="mx">t</span>: <span class="mx">\ddot y-y=e^{2t}</span>. Guess <span class="mx">Ae^{2t}</span>: <span class="mx">4A-A=1\Rightarrow A=\tfrac13</span>. <span class="ans"><span class="mx">y_p=\tfrac13x^2</span></span>
+<p class="trn">Kısa yol: <span class="mx">y=Ax^2</span> dene: <span class="mx">x^2\cdot2A+x\cdot2Ax-Ax^2=3Ax^2=x^2</span>. Sağ taraf <span class="mx">x^k</span> ise <span class="mx">Ax^k</span> denemesi yeter (<span class="mx">k</span> bir kök değilse).</p></div></details></div>
+<div class="pq"><span class="no">F2.</span>Solve <span class="mx">x^2y''-3xy'+3y=\ln x</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">m^2-4m+3=(m-1)(m-3)</span>: <span class="mx">c_1x+c_2x^3</span></div>
+<b>In <span class="mx">t</span></b><div><span class="mx">\ddot y-4\dot y+3y=t</span>; guess <span class="mx">At+B</span>: <span class="mx">-4A+3At+3B=t</span></div>
+<b>Compare</b><div><span class="mx">3A=1,\ -4A+3B=0\Rightarrow A=\tfrac13,\ B=\tfrac49</span></div></div>
+<span class="ans"><span class="mx">y=c_1x+c_2x^3+\tfrac13\ln x+\tfrac49</span></span>
+<p class="trn"><span class="mx">\ln x</span> sağ tarafı <span class="mx">t</span>'de bir polinom olur; deneme <span class="mx">At+B</span> (sabit terimi unutma!).</p></div></details></div>
+<div class="pq"><span class="no">F3.</span>Solve <span class="mx">x^2y''-2xy'+2y=x^3e^x</span> <span class="mx">(x\gt0)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">e^x=e^{e^t}</span> is not UC in <span class="mx">t</span>: use variation of parameters in <span class="mx">x</span>.
+<div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">y_1=x,\ y_2=x^2,\ W=x^2</span></div>
+<b>Divide</b><div><span class="mx">g=\dfrac{x^3e^x}{x^2}=xe^x</span></div>
+<b><span class="mx">v_1'</span></b><div><span class="mx">-\dfrac{x^2\cdot xe^x}{x^2}=-xe^x\Rightarrow v_1=-(x-1)e^x</span></div>
+<b><span class="mx">v_2'</span></b><div><span class="mx">\dfrac{x\cdot xe^x}{x^2}=e^x\Rightarrow v_2=e^x</span></div>
+<b><span class="mx">y_p</span></b><div><span class="mx">-x(x-1)e^x+x^2e^x=xe^x</span></div></div>
+<span class="ans"><span class="mx">y=c_1x+c_2x^2+xe^x</span></span>
+<p class="trn">Örnek 6 ile aynı yol. Kontrol: <span class="mx">y=xe^x</span>, <span class="mx">y'=(x+1)e^x</span>, <span class="mx">y''=(x+2)e^x</span>; <span class="mx">x^2(x+2)e^x-2x(x+1)e^x+2xe^x=x^3e^x</span> ✓.</p></div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 12. konuda bilmen gerekenler</span><ul>
 <li><strong>Tanı:</strong> Her terimde <span class="mx">x</span>'in kuvveti = türevin mertebesi, katsayılar sabit.</li>
 <li><strong>Dönüşüm:</strong> <span class="mx">x=e^t</span>, <span class="mx">t=\ln x</span>; <span class="mx">xy'=\dot y</span>, <span class="mx">x^2y''=\ddot y-\dot y</span>, genel olarak <span class="mx">x^nD^n=D_1(D_1-1)\cdots(D_1-n+1)</span>.</li>
 <li><strong>Kısa yol:</strong> <span class="mx">x^ky^{(k)}\to m(m-1)\cdots(m-k+1)</span> yazıp karakteristik denklemi çöz. En sık hata: <span class="mx">x^2y''\to m^2</span> yazmak (doğrusu <span class="mx">m^2-m</span>).</li>
@@ -111,4 +170,8 @@
 <li><strong>Özel çözüm:</strong> <span class="mx">F(e^t)</span>, <span class="mx">t</span>'de UC ise (<span class="mx">x^k\to e^{kt}</span>, <span class="mx">\ln x\to t</span>) belirsiz katsayılar; değilse <span class="mx">x</span>'te parametrelerin değişimi (önce <span class="mx">a_0x^n</span>'e böl).</li>
 <li><strong>Tanım aralığı:</strong> <span class="mx">x&gt;0</span>; <span class="mx">x&lt;0</span> için <span class="mx">\ln x</span> yerine <span class="mx">\ln|x|</span>.</li>
 </ul></div>
+<div class="box sum"><span class="lab">Summary of Topic 12</span><ul>
+<li>Cauchy–Euler: every term is <span class="mx">a_kx^ky^{(k)}</span>. With <span class="mx">x=e^t</span>: <span class="mx">x^kD^k=D_1(D_1-1)\cdots(D_1-k+1)</span>.</li>
+<li>Roots of <span class="mx">P(m)</span>: <span class="mx">x^{m}</span>; double root <span class="mx">x^m\ln x</span>; complex <span class="mx">x^\alpha\cos(\beta\ln x),\ x^\alpha\sin(\beta\ln x)</span>.</li>
+<li>Right side: UC in <span class="mx">t</span> for <span class="mx">x^k</span>, <span class="mx">\ln x</span>; otherwise variation of parameters in <span class="mx">x</span>.</li></ul></div>
 </section>

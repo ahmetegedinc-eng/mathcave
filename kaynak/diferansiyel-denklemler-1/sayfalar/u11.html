@@ -1,12 +1,35 @@
-<section class="sheet" id="u11"><div class="tab ">Unit 11 · Konu Anlatımı</div><h2 class="title">11. Variation of Parameters — Order n<small>Sabitlerin değişimi: tan x örneği, n. mertebeden sistem, Cramer kuralı, üçüncü mertebe örneği</small></h2>
-
-<p>Unit 10 introduced variation of parameters for second-order equations. In this lecture we redo it in the <strong>system form</strong> (the way it is written in class), solve the classic <span class="mx">\tan x</span> example, and extend the method to equations of any order <span class="mx">n</span>.</p>
-
+<section class="sheet" id="u11"><div class="tab ">Unit 11 · Konu Anlatımı</div><h2 class="title">11. Variation of Parameters<small>Sabitlerin değişimi · neden işe yarıyor · ikinci mertebe formülü · Cramer ile sistem · n. mertebe · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>The UC method of Topic 10 is fast, but it only works when the right side is a polynomial, an exponential, a sine/cosine or a product of these. For right sides like <span class="mx">\tan x</span>, <span class="mx">\sec x</span>, <span class="mx">\ln x</span>, <span class="mx">e^x/x</span>, and for equations with variable coefficients, we need a method that always works: <b>variation of parameters</b>. The price is that we have to integrate.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konu neyi kapsıyor?</span><p>Parametrelerin değişimi iki derse yayıldı: ikinci mertebe formülü daha önceki derste görüldü ve <b>23 Kasım</b> dersinde sistem biçiminde (<span class="mx">\tan x</span> örneğiyle) tekrar edildi; aynı derste yöntem <b>n. mertebeye</b> genişletildi. Aynı yöntem olduğu için hepsi bu tek konuda; başlıkların yanındaki etiket dersin gününü gösteriyor.</p>
+<p><b>Ne zaman bu yöntem?</b> Sağ taraf "türev alınca kendine benzeyen" bir fonksiyon değilse (UC değilse) ya da katsayılar sabit değilse. Diğer durumlarda UC daha hızlı.</p></div>
+<h3 class="ch" id="u11-tan">11.1 Second order: the idea and the formula <span class="gun">önceki ders · 23 Kasım tekrar</span></h3>
+<div class="box idea"><span class="lab">Idea — let the constants move</span>
+<p>The homogeneous solution <span class="mx">y_c=c_1y_1+c_2y_2</span> solves the equation with right side <span class="mx">0</span>. With constant <span class="mx">c_1,c_2</span> we can never produce a nonzero right side. So we let the constants <b>depend on <span class="mx">x</span></b>:</p>
+<div class="mathblock"><span class="mx d">y_p=u_1(x)\,y_1+u_2(x)\,y_2 .</span></div>
+<p>Two unknown functions but only one equation: we are free to impose one extra condition. We choose the one that kills the second derivatives of <span class="mx">u_1,u_2</span>: <span class="mx">u_1'y_1+u_2'y_2=0</span>. Then the equation itself gives the second condition <span class="mx">u_1'y_1'+u_2'y_2'=g</span>. Two linear equations for <span class="mx">u_1',u_2'</span> — solve, integrate, done.</p>
+<p><b>A tiny example to see it work.</b> <span class="mx">y''=1</span>: <span class="mx">y_1=1,\ y_2=x</span>, <span class="mx">W=1</span>. Then <span class="mx">u_1'=-x\cdot1=-x</span>, <span class="mx">u_2'=1\cdot1=1</span>, so <span class="mx">u_1=-\tfrac{x^2}2,\ u_2=x</span> and <span class="mx">y_p=-\tfrac{x^2}2+x\cdot x=\tfrac{x^2}2</span>. Indeed <span class="mx">(\tfrac{x^2}{2})''=1</span> ✓.</p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Yöntemin fikri: neden "sabitlerin değişimi"?</span><p>Homojen denklemin genel çözümü <span class="mx">y_c=c_1y_1+c_2y_2</span>. Bu ifade sağ tarafı sıfır olan denklemi sağlar; sağ taraf <span class="mx">f(x)\neq0</span> olunca yetmez. Fikir şu: <strong>sabitleri fonksiyon yap</strong> ve <span class="mx">y_p=v_1(x)y_1+v_2(x)y_2</span> biçiminde bir çözüm ara. İki bilinmeyen fonksiyon (<span class="mx">v_1,v_2</span>) var ama denklem bir tane; bu yüzden bir şartı <strong>kendimiz seçebiliriz</strong>. Hesabı en kolay yapan seçim sistemin ilk satırı:</p>
 <div class="mathblock"><span class="mx d">y_p'=v_1y_1'+v_2y_2'+\underbrace{(v_1'y_1+v_2'y_2)}_{\text{bunu }0\text{ seçiyoruz}}\ \Rightarrow\ y_p''=v_1y_1''+v_2y_2''+v_1'y_1'+v_2'y_2' .</span></div>
 <p>Bunu <span class="mx">y''+P(x)y'+Q(x)y=f(x)</span>'te yerine koyunca <span class="mx">v_1(y_1''+Py_1'+Qy_1)+v_2(y_2''+Py_2'+Qy_2)</span> kısmı <strong>sıfır</strong> olur (çünkü <span class="mx">y_1,y_2</span> homojen denklemin çözümleri) ve geriye yalnızca <span class="mx">v_1'y_1'+v_2'y_2'=f(x)</span> kalır. İşte sistemin ikinci satırı. Yani sistem ezberlenecek bir kural değil, bu iki adımın sonucu.</p>
-<p><span class="mx">n</span>. mertebede de aynısı yapılır: her türevde ortaya çıkan <span class="mx">v'</span>'li parçayı sıfıra eşitleriz (ilk <span class="mx">n-1</span> satır), en son türevde kalan parça <span class="mx">f/a_0</span>'a eşit olur (son satır).</p></div><h3 class="ch" id="u11-tan">The system form — <span class="mx">y''+y=\tan x</span> (lecture)</h3>
-<div class="box ex"><span class="lab">Example 1 (lecture) — find the general solution of <span class="mx">\dfrac{d^2y}{dx^2}+y=\tan x</span></span>
+<p><span class="mx">n</span>. mertebede de aynısı yapılır: her türevde ortaya çıkan <span class="mx">v'</span>'li parçayı sıfıra eşitleriz (ilk <span class="mx">n-1</span> satır), en son türevde kalan parça <span class="mx">f/a_0</span>'a eşit olur (son satır).</p></div>
+<div class="box thm"><span class="lab">Theorem (variation of parameters)</span>
+<p>Let <span class="mx">y''+p(x)y'+q(x)y=g(x)</span> with <span class="mx">p,q,g</span> continuous, and let <span class="mx">y_1,y_2</span> be linearly independent solutions of the homogeneous equation, <span class="mx">W=W(y_1,y_2)=y_1y_2'-y_1'y_2\neq0</span>. Then</p>
+<div class="mathblock"><span class="mx d">y_p=u_1y_1+u_2y_2,\qquad u_1'=-\frac{y_2\,g}{W},\qquad u_2'=\frac{y_1\,g}{W}.</span></div>
+<p>The general solution is <span class="mx">y=c_1y_1+c_2y_2+y_p</span>.</p>
+</div>
+<div class="box proof"><span class="lab">Where the formulas come from</span>
+<p>Look for <span class="mx">y_p=u_1y_1+u_2y_2</span> and <strong>impose</strong> the extra condition <span class="mx">u_1'y_1+u_2'y_2=0</span> (1). Then <span class="mx">y_p'=u_1y_1'+u_2y_2'</span> and <span class="mx">y_p''=u_1y_1''+u_2y_2''+u_1'y_1'+u_2'y_2'</span>. Substitute in the equation; the terms with <span class="mx">u_1</span> and <span class="mx">u_2</span> vanish because <span class="mx">y_1,y_2</span> solve the homogeneous equation, leaving</p>
+<div class="mathblock"><span class="mx d">u_1'y_1'+u_2'y_2'=g\qquad(2)</span></div>
+<p>(1) and (2) are a linear system for <span class="mx">u_1',u_2'</span> with determinant <span class="mx">W</span>. Cramer's rule gives <span class="mx">u_1'=\dfrac{\begin{vmatrix}0&amp;y_2\\g&amp;y_2'\end{vmatrix}}{W}=-\dfrac{y_2g}{W}</span> and <span class="mx">u_2'=\dfrac{\begin{vmatrix}y_1&amp;0\\y_1'&amp;g\end{vmatrix}}{W}=\dfrac{y_1g}{W}</span>. <span class="mx">\blacksquare</span></p>
+</div>
+<div class="box recipe"><span class="lab">Method</span>
+<ol><li>Solve the homogeneous equation: <span class="mx">y_1,y_2</span>. Compute <span class="mx">W=y_1y_2'-y_1'y_2</span>.</li><li><strong>Make the coefficient of <span class="mx">y''</span> equal to 1</strong> (divide the whole equation) — <span class="mx">g</span> is the right side <em>after</em> dividing.</li><li>Compute <span class="mx">u_1'=-\dfrac{y_2g}{W}</span>, <span class="mx">u_2'=\dfrac{y_1g}{W}</span>, integrate (no constants needed).</li><li><span class="mx">y_p=u_1y_1+u_2y_2</span>; drop any part of <span class="mx">y_p</span> that is a multiple of <span class="mx">y_1</span> or <span class="mx">y_2</span> (it is absorbed by <span class="mx">c_1,c_2</span>).</li></ol>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p>Parametrelerin değişimi: <span class="mx">y_c=c_1y_1+c_2y_2</span> sabitlerini <span class="mx">x</span>'e bağlı <span class="mx">u_1(x),u_2(x)</span> yaparsın. Sağ taraf <span class="mx">\sec x,\ \tan x,\ \ln x,\ 1/x</span> gibi <strong>UC kümesi olmayan</strong> bir fonksiyonsa ya da katsayılar değişkense UC çalışmaz, bu yöntem her zaman çalışır (ama integral almak gerekir). Üç tuzak: (i) önce denklemi <span class="mx">y''</span> katsayısı <strong>1</strong> olacak şekilde böl, <span class="mx">g</span>'yi ondan sonra oku; (ii) <span class="mx">W=y_1y_2'-y_1'y_2</span> işaretine dikkat, <span class="mx">u_1'</span>'nin önünde <strong>eksi</strong> var; (iii) integral sabiti yazma, <span class="mx">y_p</span> içinde <span class="mx">y_1</span> ya da <span class="mx">y_2</span>'nin katı çıkarsa at.</p>
+</div>
+<p class="trn">Önceki derste fonksiyonlara <span class="mx">u_1,u_2</span>, 23 Kasım dersinde <span class="mx">v_1,v_2</span> dendi; ikisi aynı şey. Aşağıda her örnek kendi gösterimini koruyor.</p>
+<div class="box ex"><span class="lab">Example 1 (lecture, 23 Kasım) — find the general solution of <span class="mx">\dfrac{d^2y}{dx^2}+y=\tan x</span></span>
 <p><span class="mx">y(x)=y_c+y_p=u(x)+v(x)</span>.</p>
 <p><strong>Complementary solution.</strong> <span class="mx">u''+u=0\Rightarrow m^2+1=0\Rightarrow m_{1,2}=\pm i</span>, so</p>
 <div class="mathblock"><span class="mx d">y_c(x)=u(x)=c_1\cos x+c_2\sin x .</span></div>
@@ -30,12 +53,78 @@
 </div>
 <div class="box warn"><span class="lab">Watch out</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span> — memorize it, it appears in almost every <span class="mx">\tan x</span>/<span class="mx">\sec x</span> problem. The right side <span class="mx">f(x)</span> in the second equation of the system is the right side <strong>after</strong> the leading coefficient is made 1.</p>
-</div><div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">\int\sec x\,dx</span> nereden geliyor?</span><p>Hileli bir çarpma ile: pay ve paydayı <span class="mx">\sec x+\tan x</span> ile çarp.</p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">\int\sec x\,dx</span> nereden geliyor?</span><p>Hileli bir çarpma ile: pay ve paydayı <span class="mx">\sec x+\tan x</span> ile çarp.</p>
 <div class="mathblock"><span class="mx d">\int\sec x\,dx=\int\frac{\sec x(\sec x+\tan x)}{\sec x+\tan x}\,dx=\int\frac{\sec^2x+\sec x\tan x}{\sec x+\tan x}\,dx .</span></div>
 <p>Pay, paydanın türevi: <span class="mx">(\sec x+\tan x)'=\sec x\tan x+\sec^2x</span>. <span class="mx">\int\frac{g'}{g}=\ln|g|</span> olduğundan sonuç <span class="mx">\ln|\sec x+\tan x|+C</span>. Sınavda ispat istenmez ama formülü bilmen gerekir.</p>
 <p><strong>Son sadeleştirme:</strong> <span class="mx">v=v_1\cos x+v_2\sin x=(\sin x-\ln|\sec x+\tan x|)\cos x+(-\cos x)\sin x</span>. Açınca <span class="mx">\sin x\cos x-\sin x\cos x=0</span> gider ve yalnızca <span class="mx">-\cos x\ln|\sec x+\tan x|</span> kalır.</p></div>
-
-<h3 class="ch" id="u11-n">The method for an equation of order n</h3>
+<div class="box ex"><span class="lab">Example 2 (earlier lecture) — <span class="mx">y''+y=\sec x</span></span>
+<p><span class="mx">y_c=c_1\cos x+c_2\sin x</span>, so <span class="mx">y_1=\cos x,\ y_2=\sin x</span>, <span class="mx">W=\cos^2x+\sin^2x=1</span>, <span class="mx">g=\sec x</span>.</p>
+<div class="mathblock"><span class="mx d">u_1'=-\sin x\sec x=-\tan x\Rightarrow u_1=\ln|\cos x|,\qquad u_2'=\cos x\sec x=1\Rightarrow u_2=x .</span></div>
+<p><span class="mx">y_p=\cos x\ln|\cos x|+x\sin x</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1\cos x+c_2\sin x+\cos x\ln|\cos x|+x\sin x</span></span>
+<p>UC cannot do this one: <span class="mx">\sec x</span> has infinitely many different derivatives, so no finite UC set exists.</p>
+</div>
+<div class="box ex"><span class="lab">Example 3 — <span class="mx">y''-2y'+y=\dfrac{e^x}{x}\ (x&gt;0)</span></span>
+<p><span class="mx">y_c=(c_1+c_2x)e^x</span>: <span class="mx">y_1=e^x,\ y_2=xe^x</span>. <span class="mx">W=e^x(e^x+xe^x)-e^x\cdot xe^x=e^{2x}</span>.</p>
+<div class="mathblock"><span class="mx d">u_1'=-\frac{xe^x\cdot e^x/x}{e^{2x}}=-1\Rightarrow u_1=-x,\qquad u_2'=\frac{e^x\cdot e^x/x}{e^{2x}}=\frac1x\Rightarrow u_2=\ln x .</span></div>
+<p><span class="mx">y_p=-xe^x+xe^x\ln x</span>. The term <span class="mx">-xe^x=-y_2</span> is a multiple of <span class="mx">y_2</span>, so drop it (it is already inside <span class="mx">c_2y_2</span>):</p>
+<span class="ansbox"><span class="mx">y=(c_1+c_2x)e^x+xe^x\ln x</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 4 — variable coefficients: <span class="mx">x^2y''-2xy'+2y=x^3\ (x&gt;0)</span></span>
+<p>The homogeneous equation is of Euler type: <span class="mx">y=x^m</span> gives <span class="mx">m(m-1)-2m+2=(m-1)(m-2)=0</span>, so <span class="mx">y_1=x,\ y_2=x^2</span>, <span class="mx">W=x\cdot2x-1\cdot x^2=x^2</span>.</p>
+<p><strong>Divide by <span class="mx">x^2</span> first:</strong> <span class="mx">y''-\dfrac2xy'+\dfrac2{x^2}y=x</span>, so <span class="mx">g=x</span> (not <span class="mx">x^3</span>!).</p>
+<div class="mathblock"><span class="mx d">u_1'=-\frac{x^2\cdot x}{x^2}=-x\Rightarrow u_1=-\frac{x^2}{2},\qquad u_2'=\frac{x\cdot x}{x^2}=1\Rightarrow u_2=x .</span></div>
+<p><span class="mx">y_p=-\dfrac{x^3}{2}+x^3=\dfrac{x^3}{2}</span>.</p>
+<span class="ansbox"><span class="mx">y=c_1x+c_2x^2+\dfrac{x^3}{2}</span></span>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 3 ve 4'te dikkat</span><ul>
+<li><b>Örnek 3:</b> <span class="mx">y_p</span> içinde <span class="mx">-xe^x</span> çıktı; bu <span class="mx">y_2=xe^x</span>'in katı, zaten <span class="mx">c_2xe^x</span> içinde var. Atmak yanlış değil, gereksiz tekrarı silmek.</li>
+<li><b>Örnek 4:</b> En sık hata <span class="mx">g=x^3</span> almak. Formül <span class="mx">y''</span> katsayısı 1 iken geçerli: önce <span class="mx">x^2</span>'ye böl, <span class="mx">g=x</span>.</li>
+<li>Örnek 4'teki homojen kısım bir Cauchy–Euler denklemi; <span class="mx">y=x^m</span> denemesi 12. konuda ayrıntılı.</li></ul></div>
+<div class="box prac"><span class="lab">Practice — Second order</span>
+<div class="pq"><span class="no">V1.</span>UC or variation of parameters? (a) <span class="mx">y''-y=x^2e^x</span> (b) <span class="mx">y''+y=\ln x</span> (c) <span class="mx">y''+9y=\sin3x</span> (d) <span class="mx">y''+y=\csc x</span> (e) <span class="mx">x^2y''+xy'-y=x</span> <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">(a) UC (<span class="mx">x^2e^x</span> is a UC function). (b) VP (<span class="mx">\ln x</span> has infinitely many different derivatives). (c) UC — with the overlap rule, guess <span class="mx">x(A\sin3x+B\cos3x)</span>. (d) VP. (e) VP: the coefficients are not constant (or Cauchy–Euler, Topic 12).
+<p class="trn">Kural: sağ tarafın türevlerini al. Sonlu sayıda farklı fonksiyon çıkıyorsa UC, çıkmıyorsa ya da katsayılar değişkense parametrelerin değişimi.</p></div></details></div>
+<div class="pq"><span class="no">V2.</span>Solve <span class="mx">y''+y=\sec^2x</span> <span class="mx">(-\tfrac\pi2\lt x\lt\tfrac\pi2)</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">y_1=\cos x,\ y_2=\sin x,\ W=1,\ g=\sec^2x</span></div>
+<b><span class="mx">u_1'</span></b><div><span class="mx">-\sin x\sec^2x=-\dfrac{\sin x}{\cos^2x}\Rightarrow u_1=-\dfrac1{\cos x}=-\sec x</span></div>
+<b><span class="mx">u_2'</span></b><div><span class="mx">\cos x\sec^2x=\sec x\Rightarrow u_2=\ln|\sec x+\tan x|</span></div>
+<b><span class="mx">y_p</span></b><div><span class="mx">-\sec x\cos x+\sin x\ln|\sec x+\tan x|=-1+\sin x\ln|\sec x+\tan x|</span></div></div>
+<span class="ans"><span class="mx">y=c_1\cos x+c_2\sin x-1+\sin x\ln|\sec x+\tan x|</span></span>
+<p class="trn"><span class="mx">\int\frac{\sin x}{\cos^2x}dx</span> için <span class="mx">w=\cos x</span> koy: <span class="mx">-\int w^{-2}dw=\frac1w</span>. Buradaki <span class="mx">-1</span>, <span class="mx">y_c</span>'deki <span class="mx">\cos x</span> ya da <span class="mx">\sin x</span>'in katı değil; bu yüzden atılmaz, <span class="mx">y_p</span>'nin parçası olarak kalır.</p></div></details></div>
+<div class="pq"><span class="no">V3.</span>Solve <span class="mx">y''-4y'+4y=\dfrac{e^{2x}}{1+x^2}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">(m-2)^2=0</span>: <span class="mx">y_1=e^{2x},\ y_2=xe^{2x},\ W=e^{4x}</span></div>
+<b><span class="mx">u_1'</span></b><div><span class="mx">-\dfrac{xe^{2x}\cdot e^{2x}/(1+x^2)}{e^{4x}}=-\dfrac{x}{1+x^2}\Rightarrow u_1=-\tfrac12\ln(1+x^2)</span></div>
+<b><span class="mx">u_2'</span></b><div><span class="mx">\dfrac{e^{2x}\cdot e^{2x}/(1+x^2)}{e^{4x}}=\dfrac1{1+x^2}\Rightarrow u_2=\arctan x</span></div></div>
+<span class="ans"><span class="mx">y=(c_1+c_2x)e^{2x}-\tfrac12e^{2x}\ln(1+x^2)+xe^{2x}\arctan x</span></span>
+<p class="trn">Üstel çarpanlar her zaman sadeleşir; geriye standart integraller kalır: <span class="mx">\int\frac{x}{1+x^2}=\frac12\ln(1+x^2)</span>, <span class="mx">\int\frac1{1+x^2}=\arctan x</span>. (Çift kökte <span class="mx">W=e^{2mx}</span>.)</p></div></details></div>
+<div class="pq"><span class="no">V4.</span>Solve <span class="mx">y''+4y=\tan2x</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">y_1=\cos2x,\ y_2=\sin2x</span>, <span class="mx">W=2</span> (careful: not 1, because of the <span class="mx">2</span> in the derivatives).
+<br><span class="mx">u_1'=-\dfrac{\sin2x\tan2x}{2}=-\tfrac12(\sec2x-\cos2x)\Rightarrow u_1=-\tfrac14\ln|\sec2x+\tan2x|+\tfrac14\sin2x</span>
+<br><span class="mx">u_2'=\dfrac{\cos2x\tan2x}{2}=\tfrac12\sin2x\Rightarrow u_2=-\tfrac14\cos2x</span>
+<br>The <span class="mx">\sin2x\cos2x</span> terms cancel: <span class="ans"><span class="mx">y=c_1\cos2x+c_2\sin2x-\tfrac14\cos2x\ln|\sec2x+\tan2x|</span></span>
+<p class="trn"><span class="mx">\int\sec2x\,dx=\frac12\ln|\sec2x+\tan2x|</span>: iç fonksiyonun türevi 2 olduğu için <span class="mx">\frac12</span> gelir.</p></div></details></div>
+<div class="pq"><span class="no">V5.</span><span class="mx">y_1=x^2</span> and <span class="mx">y_2=x^3</span> solve <span class="mx">x^2y''-4xy'+6y=0</span>. Solve <span class="mx">x^2y''-4xy'+6y=x^4\sin x</span> <span class="mx">(x\gt0)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Divide</b><div>by <span class="mx">x^2</span>: <span class="mx">g=x^2\sin x</span></div>
+<b><span class="mx">W</span></b><div><span class="mx">x^2\cdot3x^2-2x\cdot x^3=x^4</span></div>
+<b><span class="mx">u_1'</span></b><div><span class="mx">-\dfrac{x^3\cdot x^2\sin x}{x^4}=-x\sin x\Rightarrow u_1=x\cos x-\sin x</span> (by parts)</div>
+<b><span class="mx">u_2'</span></b><div><span class="mx">\dfrac{x^2\cdot x^2\sin x}{x^4}=\sin x\Rightarrow u_2=-\cos x</span></div>
+<b><span class="mx">y_p</span></b><div><span class="mx">x^2(x\cos x-\sin x)-x^3\cos x=-x^2\sin x</span></div></div>
+<span class="ans"><span class="mx">y=c_1x^2+c_2x^3-x^2\sin x</span></span>
+<p class="trn">İki tuzak bir arada: önce <span class="mx">x^2</span>'ye bölmek (<span class="mx">g</span> <span class="mx">x^4\sin x</span> değil <span class="mx">x^2\sin x</span>) ve kısmi integrasyon <span class="mx">\int x\sin x\,dx=-x\cos x+\sin x</span>. Sonunda <span class="mx">x^3\cos x</span>'ler sadeleşiyor.</p></div></details></div>
+<div class="pq"><span class="no">V6.</span>Solve <span class="mx">y''-3y'+2y=\dfrac1{1+e^{-x}}</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">y_1=e^x,\ y_2=e^{2x},\ W=e^{3x}</span>.
+<br><span class="mx">u_1'=-\dfrac{e^{-x}}{1+e^{-x}}\Rightarrow u_1=\ln(1+e^{-x})</span> (the numerator is the derivative of the denominator, up to sign).
+<br><span class="mx">u_2'=\dfrac{e^{-2x}}{1+e^{-x}}</span>; with <span class="mx">t=e^{-x}</span>: <span class="mx">u_2=-e^{-x}+\ln(1+e^{-x})</span>.
+<br><span class="mx">y_p=(e^x+e^{2x})\ln(1+e^{-x})-e^x</span>; drop <span class="mx">-e^x</span>.
+<span class="ans"><span class="mx">y=c_1e^x+c_2e^{2x}+(e^x+e^{2x})\ln(1+e^{-x})</span></span>
+<p class="trn">Üstel kesirlerde <span class="mx">t=e^{-x}</span> (ya da <span class="mx">t=e^x</span>) dönüşümü integrali rasyonel fonksiyona çevirir: <span class="mx">\int\frac{t}{1+t}dt=t-\ln(1+t)</span>.</p></div></details></div>
+</div>
+<h3 class="ch" id="u11-n">11.2 Any order n: the system and Cramer's rule <span class="gun">23 Kasım</span></h3>
+<div class="box idea"><span class="lab">Idea — same trick, more unknowns</span>
+<p>For order <span class="mx">n</span> we look for <span class="mx">y_p=v_1y_1+\dots+v_ny_n</span>: <span class="mx">n</span> unknown functions, so we may impose <span class="mx">n-1</span> conditions. At every derivative we set the part with the <span class="mx">v'</span>s equal to <span class="mx">0</span>; only at the last derivative the part is not zero, it equals the right side. The matrix of the system is always the <b>Wronskian matrix</b>: functions in the first row, their derivatives below.</p>
+<p><b>Shape for <span class="mx">n=3</span>:</b> <span class="mx">\begin{bmatrix}y_1&amp;y_2&amp;y_3\\y_1'&amp;y_2'&amp;y_3'\\y_1''&amp;y_2''&amp;y_3''\end{bmatrix}\begin{bmatrix}v_1'\\v_2'\\v_3'\end{bmatrix}=\begin{bmatrix}0\\0\\f/a_0\end{bmatrix}</span></p></div>
 <div class="box thm"><span class="lab">Remark (lecture) — the system for order n</span>
 <p>Let <span class="mx">y_1,\dots,y_n</span> be <span class="mx">n</span> linearly independent solutions of the <span class="mx">n</span>-th order homogeneous equation <span class="mx">a_0(x)y^{(n)}+\dots+a_n(x)y=0</span>. To solve <span class="mx">a_0(x)y^{(n)}+\dots+a_n(x)y=f(x)</span> we look for</p>
 <div class="mathblock"><span class="mx d">y_p=v_1(x)y_1+v_2(x)y_2+\dots+v_n(x)y_n ,</span></div>
@@ -50,9 +139,7 @@
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p>İkinci mertebede iki bilinmeyen <span class="mx">v_1',v_2'</span> vardı; <span class="mx">n</span>. mertebede <span class="mx">n</span> bilinmeyen var. Sistemin katsayı matrisi her zaman <strong>Wronskian matrisi</strong>: ilk satır fonksiyonlar, sonraki satırlar türevleri. Sağ taraf <strong>son satır hariç hep 0</strong>, son satırda <span class="mx">f(x)/a_0(x)</span>. Cramer ile her <span class="mx">v_k'</span> bir determinant bölümü; payda hep aynı <span class="mx">W</span>. Üstel çözümlerde <span class="mx">e^{x},e^{2x},e^{3x}</span> gibi çarpanları sütunlardan dışarı al, geriye sayılardan oluşan küçük bir determinant kalır (Vandermonde).</p>
 </div>
-
-<h3 class="ch" id="u11-ex">A third-order example (lecture, finished)</h3>
-<div class="box ex"><span class="lab">Example 2 (lecture) — solve <span class="mx">y'''-6y''+11y'-6y=e^x</span></span>
+<div class="box ex"><span class="lab">Example 5 (lecture, 23 Kasım) — solve <span class="mx">y'''-6y''+11y'-6y=e^x</span></span>
 <p><strong><span class="mx">y_c</span>:</strong> <span class="mx">m^3-6m^2+11m-6=(m-1)(m-2)(m-3)=0</span>, so <span class="mx">y_c=c_1e^x+c_2e^{2x}+c_3e^{3x}</span>.</p>
 <p><strong><span class="mx">y_p</span>:</strong> assume <span class="mx">v(x)=v_1e^x+v_2e^{2x}+v_3e^{3x}</span>. The system is</p>
 <div class="mathblock"><span class="mx d">\begin{cases}e^xv_1'+e^{2x}v_2'+e^{3x}v_3'=0\\ e^xv_1'+2e^{2x}v_2'+3e^{3x}v_3'=0\\ e^xv_1'+4e^{2x}v_2'+9e^{3x}v_3'=e^x\end{cases}</span></div>
@@ -72,14 +159,14 @@
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+c_3e^{3x}+\dfrac x2e^x</span></span>
 <p><strong>Check with UC:</strong> <span class="mx">e^x</span> overlaps <span class="mx">y_c</span>, so <span class="mx">y_p=Axe^x</span>; substituting gives <span class="mx">2A=1</span>, the same <span class="mx">A=\frac12</span>.</p>
 </div>
-<div class="box ex"><span class="lab">Example 3 — <span class="mx">y'''+y'=\sec x\ \left(-\frac\pi2&lt;x&lt;\frac\pi2\right)</span></span>
+<div class="box ex"><span class="lab">Example 6 — <span class="mx">y'''+y'=\sec x\ \left(-\frac\pi2&lt;x&lt;\frac\pi2\right)</span></span>
 <p><span class="mx">m^3+m=m(m^2+1)</span>: <span class="mx">y_1=1,\ y_2=\cos x,\ y_3=\sin x</span>.</p>
 <div class="mathblock"><span class="mx d">W=\begin{vmatrix}1&amp;\cos x&amp;\sin x\\0&amp;-\sin x&amp;\cos x\\0&amp;-\cos x&amp;-\sin x\end{vmatrix}=\sin^2x+\cos^2x=1 .</span></div>
 <p>(<span class="mx">W</span>: expand along the first column — only the <span class="mx">1</span> in the top-left survives, leaving <span class="mx">\begin{vmatrix}-\sin x&\cos x\\-\cos x&-\sin x\end{vmatrix}=\sin^2x+\cos^2x</span>.)</p>
 <p>The right side of the last row is <span class="mx">\sec x</span>. Expanding each <span class="mx">W_k</span> along the replaced column:</p>
 <div class="mathblock"><span class="mx d">v_1'=\sec x\begin{vmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{vmatrix}=\sec x,\quad v_2'=-\sec x\begin{vmatrix}1&amp;\sin x\\0&amp;\cos x\end{vmatrix}=-1,\quad v_3'=\sec x\begin{vmatrix}1&amp;\cos x\\0&amp;-\sin x\end{vmatrix}=-\tan x .</span></div>
 <p><span class="mx">v_1=\ln|\sec x+\tan x|,\ v_2=-x,\ v_3=\ln|\cos x|</span>.</p>
-<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 3'te adımlar</span><ul>
+<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 6'da adımlar</span><ul>
 <li><strong>İşaretler:</strong> <span class="mx">\sec x</span> son satırda; <span class="mx">v_1'</span> için konumu <span class="mx">(3,1)</span> → <span class="mx">+</span>, <span class="mx">v_2'</span> için <span class="mx">(3,2)</span> → <span class="mx">-</span>, <span class="mx">v_3'</span> için <span class="mx">(3,3)</span> → <span class="mx">+</span>. Her seferinde <span class="mx">\sec x</span>'in satırını ve sütununu silip kalan <span class="mx">2\times2</span> determinantı hesaplıyoruz.</li>
 <li><strong>Sadeleştirme:</strong> <span class="mx">v_2'=-\sec x\cdot\cos x=-1</span> (çünkü <span class="mx">\sec x=\frac1{\cos x}</span>), <span class="mx">v_3'=\sec x\cdot(-\sin x)=-\tan x</span>.</li>
 <li><strong>İntegraller:</strong> <span class="mx">\int-\tan x\,dx=\int\frac{-\sin x}{\cos x}dx=\ln|\cos x|</span> (pay paydanın türevi). Aralık <span class="mx">-\frac\pi2&lt;x&lt;\frac\pi2</span> seçildi, çünkü orada <span class="mx">\cos x&gt;0</span> ve <span class="mx">\sec x</span> tanımlı.</li>
@@ -88,14 +175,42 @@
 <span class="ansbox"><span class="mx">y=c_1+c_2\cos x+c_3\sin x+\ln|\sec x+\tan x|-x\cos x+\sin x\ln|\cos x|</span></span>
 </div>
 <div class="box note"><span class="lab">When to use which method</span>
-<p>Constant coefficients and <span class="mx">f</span> a UC function (Example 2): UC is faster. <span class="mx">f=\tan x,\ \sec x,\ \ln x,\ 1/x,\ e^x/x</span>… (Examples 1, 3) or variable coefficients with known <span class="mx">y_k</span> (Unit 12): variation of parameters is the only one of the two that works.</p>
-</div><div class="box tr"><span class="lab">Türkçe özet — 11. derste bilmen gerekenler</span><ul>
+<p>Constant coefficients and <span class="mx">f</span> a UC function (Example 5): UC is faster. <span class="mx">f=\tan x,\ \sec x,\ \ln x,\ 1/x,\ e^x/x</span>… (Examples 1–4, 6) or variable coefficients with known <span class="mx">y_k</span> (Example 4, Topic 12): variation of parameters is the only one of the two that works.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — Order n</span>
+<div class="pq"><span class="no">N1.</span>Write the system for <span class="mx">y'''-y'=f(x)</span> and compute <span class="mx">W</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m^3-m=m(m-1)(m+1)</span>: <span class="mx">y_1=1,\ y_2=e^x,\ y_3=e^{-x}</span>.
+<div class="mathblock"><span class="mx d">\begin{cases}v_1'+e^xv_2'+e^{-x}v_3'=0\\ \quad\ \,e^xv_2'-e^{-x}v_3'=0\\ \quad\ \,e^xv_2'+e^{-x}v_3'=f(x)\end{cases}\qquad W=\begin{vmatrix}1&amp;e^x&amp;e^{-x}\\0&amp;e^x&amp;-e^{-x}\\0&amp;e^x&amp;e^{-x}\end{vmatrix}=1\cdot(1+1)=2 .</span></div>
+<p class="trn"><span class="mx">y_1=1</span> sabit olduğu için türev satırlarında sıfır oluyor; determinantı birinci sütuna göre açmak tek terim bırakıyor.</p></div></details></div>
+<div class="pq"><span class="no">N2.</span>Solve <span class="mx">y'''+4y'=\sec2x</span> <span class="mx">(-\tfrac\pi4\lt x\lt\tfrac\pi4)</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m^3+4m=m(m^2+4)</span>: <span class="mx">y_1=1,\ y_2=\cos2x,\ y_3=\sin2x</span>.
+<span class="mx">W=\begin{vmatrix}1&amp;\cos2x&amp;\sin2x\\0&amp;-2\sin2x&amp;2\cos2x\\0&amp;-4\cos2x&amp;-4\sin2x\end{vmatrix}=8\sin^22x+8\cos^22x=8</span>.
+<div class="steps"><b><span class="mx">v_1'</span></b><div><span class="mx">+\sec2x\cdot2\big/8=\tfrac14\sec2x\Rightarrow v_1=\tfrac18\ln|\sec2x+\tan2x|</span></div>
+<b><span class="mx">v_2'</span></b><div><span class="mx">-\sec2x\cdot2\cos2x\big/8=-\tfrac14\Rightarrow v_2=-\tfrac x4</span></div>
+<b><span class="mx">v_3'</span></b><div><span class="mx">+\sec2x\cdot(-2\sin2x)\big/8=-\tfrac14\tan2x\Rightarrow v_3=\tfrac18\ln|\cos2x|</span></div></div>
+<span class="ans"><span class="mx">y=c_1+c_2\cos2x+c_3\sin2x+\tfrac18\ln|\sec2x+\tan2x|-\tfrac x4\cos2x+\tfrac18\sin2x\ln|\cos2x|</span></span>
+<p class="trn">Örnek 6'nın <span class="mx">2x</span>'li hâli. Fark: <span class="mx">W=8</span> (türevlerden gelen <span class="mx">2</span> ve <span class="mx">4</span> çarpanları) ve her integralde <span class="mx">\frac12</span>.</p></div></details></div>
+<div class="pq"><span class="no">N3.</span>Solve <span class="mx">y'''+y'=\sec x\tan x</span> <span class="mx">(-\tfrac\pi2\lt x\lt\tfrac\pi2)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">y_1=1,\ y_2=\cos x,\ y_3=\sin x,\ W=1</span> (Example 6), last row <span class="mx">\sec x\tan x</span>.
+<div class="steps"><b><span class="mx">v_1'</span></b><div><span class="mx">\sec x\tan x\Rightarrow v_1=\sec x</span></div>
+<b><span class="mx">v_2'</span></b><div><span class="mx">-\sec x\tan x\cos x=-\tan x\Rightarrow v_2=\ln|\cos x|</span></div>
+<b><span class="mx">v_3'</span></b><div><span class="mx">\sec x\tan x\cdot(-\sin x)=-\tan^2x=1-\sec^2x\Rightarrow v_3=x-\tan x</span></div>
+<b><span class="mx">y_p</span></b><div><span class="mx">\sec x+\cos x\ln|\cos x|+x\sin x-\sin x\tan x</span></div>
+<b>Simplify</b><div><span class="mx">\sec x-\sin x\tan x=\dfrac{1-\sin^2x}{\cos x}=\cos x</span>: a multiple of <span class="mx">y_2</span>, drop it.</div></div>
+<span class="ans"><span class="mx">y=c_1+c_2\cos x+c_3\sin x+\cos x\ln|\cos x|+x\sin x</span></span>
+<p class="trn">Zor kısmı sadeleştirmeyi görmek: <span class="mx">\sec x</span> ile <span class="mx">-\sin x\tan x</span>'i ortak paydada birleştirince <span class="mx">\cos x</span> çıkıyor ve <span class="mx">y_c</span>'ye karışıyor.</p></div></details></div>
+</div>
+<div class="box sum"><span class="lab">Summary of Topic 11</span><ul>
+<li><span class="mx">y_p=\sum v_ky_k</span>; the <span class="mx">v_k'</span> solve the Wronskian system with right side <span class="mx">(0,\dots,0,f/a_0)</span>.</li>
+<li>Order 2: <span class="mx">v_1'=-\dfrac{y_2g}{W},\ v_2'=\dfrac{y_1g}{W}</span>, <span class="mx">g</span> read after dividing by the leading coefficient.</li>
+<li>Integrate without constants; drop parts of <span class="mx">y_p</span> that are multiples of some <span class="mx">y_k</span>.</li></ul></div>
+<div class="box tr"><span class="lab">Türkçe özet — 11. konuda bilmen gerekenler</span><ul>
 <li><strong>Önce</strong> denklemi baş katsayı 1 olacak şekilde böl; sağ taraf <span class="mx">f/a_0</span> olur.</li>
 <li><strong><span class="mx">y_c</span>'yi bul</strong> (karakteristik denklem) ve <span class="mx">y_p=v_1y_1+\dots+v_ny_n</span> yaz.</li>
 <li><strong>Sistem:</strong> katsayı matrisi Wronskian matrisi; sağ taraf <span class="mx">(0,\dots,0,f/a_0)</span>.</li>
 <li><strong>Cramer:</strong> <span class="mx">v_k'=W_k/W</span>. <span class="mx">W_k</span>'yı değiştirilen sütuna göre aç; işaret <span class="mx">(-1)^{n+k}</span>.</li>
 <li><strong>İntegre et</strong> (sabit ekleme), <span class="mx">y_p=\sum v_ky_k</span>; <span class="mx">y_c</span>'deki bir terimin katı olan parçaları at.</li>
 <li><strong>Ezber:</strong> <span class="mx">\int\sec x=\ln|\sec x+\tan x|</span>, <span class="mx">\int\tan x=-\ln|\cos x|</span>, Vandermonde <span class="mx">(b-a)(c-a)(c-b)</span>.</li>
-<li><strong>Kontrol:</strong> Sağ taraf UC fonksiyonuysa sonucu belirsiz katsayılar yöntemiyle de doğrulayabilirsin (Örnek 2).</li>
+<li><strong>Kontrol:</strong> Sağ taraf UC fonksiyonuysa sonucu belirsiz katsayılar yöntemiyle de doğrulayabilirsin (Örnek 5).</li>
 </ul></div>
 </section>

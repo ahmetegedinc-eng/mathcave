@@ -38,11 +38,11 @@
   },
   {
    "id": "u10",
-   "ad": "10. Nonhomogeneous Equations — UC Method and Variation of Parameters"
+   "ad": "10. Nonhomogeneous Equations — UC Method"
   },
   {
    "id": "u11",
-   "ad": "11. Variation of Parameters — Order n"
+   "ad": "11. Variation of Parameters"
   },
   {
    "id": "u12",
@@ -355,7 +355,7 @@
    "zorluk": "Zor",
    "tur": "uygulama",
    "konular": [
-    "u10"
+    "u11"
    ]
   },
   {
@@ -415,7 +415,7 @@
    "zorluk": "Orta",
    "tur": "uygulama",
    "konular": [
-    "u10"
+    "u11"
    ]
   },
   {
@@ -477,7 +477,7 @@
    "zorluk": "Zor",
    "tur": "uygulama",
    "konular": [
-    "u10"
+    "u11"
    ]
   },
   {
@@ -517,7 +517,7 @@
    "zorluk": "Zor",
    "tur": "uygulama",
    "konular": [
-    "u10"
+    "u11"
    ]
   },
   {

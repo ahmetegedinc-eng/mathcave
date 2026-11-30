@@ -199,13 +199,13 @@
       "id": "t10c",
       "bolum": "testler",
       "sinav": "1v",
-      "gizli": false
+      "gizli": true
     },
     {
       "id": "t10d",
       "bolum": "testler",
       "sinav": "1v",
-      "gizli": false
+      "gizli": true
     },
     {
       "id": "u11",

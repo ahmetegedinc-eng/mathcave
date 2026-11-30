@@ -113,6 +113,28 @@ details.key>.inner{padding:2px 16px 14px}
 @media print{#side,#menuBtn{display:none}main{margin:0}details.key{display:block}}
 .mx:not(.r){color:transparent}
 .mathblock .katex-display{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}
+.idea{border-left:5px solid var(--orange);background:#fff3e3}
+.idea>.lab{color:var(--orange)}
+.prac{background:#ecf8f0;border:1.5px solid #bfe5cb}
+.prac>.lab{color:var(--green);font-size:15px}
+.pq{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.pq>.no{color:var(--green);font-weight:800;margin-right:4px}
+.lv{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;border-radius:99px;padding:0 9px;margin-left:6px;border:1.5px solid currentColor;vertical-align:1px}
+.lv.e{color:#2f9a55}.lv.m{color:#b86e00}.lv.h{color:#d24a43}
+.trn{background:#fff7c2;border-radius:4px 12px 4px 12px;padding:6px 12px;margin:8px 0;font-size:15.5px;box-shadow:1px 2px 0 #ecd970}
+.trn::before{content:"TR";display:inline-block;background:#e3b700;color:#fff;font-weight:800;font-size:11px;padding:0 6px;border-radius:5px;margin-right:7px;vertical-align:1px}
+.steps{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;align-items:baseline}
+.steps>b{color:var(--muted);font-size:14px;white-space:nowrap}
+.steps>div{min-width:0;overflow-x:auto}
+@media(max-width:640px){.steps{grid-template-columns:1fr;gap:2px}.steps>div{margin-bottom:6px}}
+.qs{margin-top:8px}
+.qs>summary{cursor:pointer;font-weight:800;color:var(--blue);font-size:14.5px;list-style:none}
+.qs>summary::-webkit-details-marker{display:none}
+.qs>summary::before{content:"▸ "}
+.qs[open]>summary::before{content:"▾ "}
+.qs>.inner{margin-top:6px;padding:10px 14px;border-radius:10px;background:#f4f8ff;border:1.5px dashed #b9c9e6}
+span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px;padding:1px 10px}
+.gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:3px;font-family:Nunito,sans-serif}
 
 .sol p,.q p{margin:6px 0}
 .steps{counter-reset:st;list-style:none;padding-left:0}

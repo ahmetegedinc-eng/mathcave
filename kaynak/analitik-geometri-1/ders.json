@@ -290,8 +290,8 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 9,
-      "islendi": "2026-11-24",
+      "hafta": 10,
+      "islendi": "2026-11-30",
       "eklendi": "2026-11-29"
     },
     {
@@ -319,7 +319,7 @@
       "id": "k13",
       "bolum": "notlar",
       "sinav": "2v",
-      "gizli": false,
+      "gizli": true,
       "hafta": 10,
       "islendi": "2026-11-30",
       "eklendi": "2026-11-30"
@@ -328,21 +328,21 @@
       "id": "k13-e",
       "bolum": "testler",
       "sinav": "2v",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-11-30"
     },
     {
       "id": "k13-m",
       "bolum": "testler",
       "sinav": "2v",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-11-30"
     },
     {
       "id": "k13-h",
       "bolum": "testler",
       "sinav": "2v",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-11-30"
     },
     {
