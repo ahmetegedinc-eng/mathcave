@@ -150,6 +150,21 @@ details.key > .inner{padding:4px 18px 16px}
 .pill{display:inline-block;font-size:12px;font-weight:800;background:#efe9fb;color:var(--violet);border-radius:20px;padding:0 9px;margin-left:4px}
 .star{color:#e0a100;font-weight:800}
 mjx-container[display="true"]{margin:8px 0 !important}
+.idea{border-left:5px solid #e07b1a;background:#fff3e3}
+.idea>.lab{color:#c4650b}
+.prac{background:#ecf8f0;border:1.5px solid #bfe5cb}
+.prac>.lab{color:var(--green);font-size:15px}
+.pq{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.pq>.no{color:var(--green);font-weight:800;margin-right:4px}
+.lv{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;border-radius:99px;padding:0 9px;margin-left:6px;border:1.5px solid currentColor;vertical-align:1px}
+.lv.e{color:#2f9a55}.lv.m{color:#b86e00}.lv.h{color:#d24a43}
+.trn{background:#fff7c2;border-radius:4px 12px 4px 12px;padding:6px 12px;margin:8px 0;font-size:15.5px;box-shadow:1px 2px 0 #ecd970}
+.trn::before{content:"TR";display:inline-block;background:#e3b700;color:#fff;font-weight:800;font-size:11px;padding:0 6px;border-radius:5px;margin-right:7px;vertical-align:1px}
+.steps{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;align-items:baseline}
+.steps>b{color:var(--muted);font-size:14px;white-space:nowrap}
+.steps>div{min-width:0;overflow-x:auto}
+span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px;padding:1px 10px;font-size:inherit}
+.gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:6px;font-family:Nunito,sans-serif}
 @media (max-width:980px){
   #side{transform:translateX(-100%);transition:transform .25s;width:270px}
   #side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
@@ -157,6 +172,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
   .sheet{padding:34px 18px 34px}
   #menuBtn{display:block;position:fixed;top:12px;left:12px;z-index:6;background:var(--side);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-family:'Nunito';font-weight:800;font-size:15px}
   .two,.cheat{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:2px}.steps>div{margin-bottom:6px}
   h2.title{font-size:42px}
   body{font-size:16.5px}
 }
@@ -169,7 +185,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
 <button id="menuBtn" type="button">☰ İçindekiler</button>
 <nav id="side">
   <h1>Cebir 1<br>Notları</h1>
-  <div class="sub">MAT2091 · 29 Eylül – 11 Kasım notları</div>
+  <div class="sub">MAT2091 · 29 Eylül – 2 Aralık notları</div>
   <a href="#kapak">Kapak &amp; içindekiler</a>
   <div class="grp">0 · Özet</div>
   <a href="#ozet">Gruplar · Permütasyonlar · Alt gruplar · Devirli gruplar</a>
@@ -190,6 +206,12 @@ mjx-container[display="true"]{margin:8px 0 !important}
   <a class="lvl2 tt" href="#t-quot">↳ Tekrar testi</a>
   <a class="lvl2" href="#n-simple">1.8 Basit gruplar &amp; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></a>
   <a class="lvl2 tt" href="#t-simple">↳ Tekrar testi</a>
+  <a class="lvl2" href="#n-hom">1.9 Homomorfizmalar &amp; izomorfizmalar</a>
+  <a class="lvl2 tt" href="#t-hom">↳ Tekrar testi</a>
+  <a class="lvl2" href="#n-isothm">1.10 İzomorfizma teoremleri &amp; otomorfizmalar</a>
+  <a class="lvl2 tt" href="#t-isothm">↳ Tekrar testi</a>
+  <a class="lvl2" href="#n-small">1.11 Küçük mertebeli gruplar (D₈, Q₈, 2p)</a>
+  <a class="lvl2 tt" href="#t-small">↳ Tekrar testi</a>
   <div class="grp">2 · Pratik</div>
   <a href="#uygulama">Uygulama / hesap soruları</a>
   <a href="#ispatlar">Tüm ispatlar</a>
@@ -827,7 +849,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
   <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">G</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0715em;">Z</span><span class="mopen">(</span><span class="mord mathnormal">G</span><span class="mclose">)</span></span></span></span> devirli ⇒ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> değişmeli. Merkez sorularının hepsi bu teoremle çözülüyor.</li></ul></div>
 </section>
 <section class="sheet" id="n-simple">
-  <div class="tab">1 · Ders Notları · son hafta ★</div>
+  <div class="tab">1 · Ders Notları</div>
   <h3 class="ch">1.8 Simple Groups and the Simplicity of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></h3>
   <div class="box def"><span class="lab">Definition</span> A group <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">G</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mspace nobreak"></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">e</span><span class="mclose">}</span></span></span></span> is <span class="hl">simple</span> if its only normal subgroups are <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">e</span><span class="mclose">}</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span>.</div>
   <div class="box tr"><span class="lab">Sezgi</span> Basit grup “daha küçük parçalara bölünemeyen” gruptur: <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">e</span><span class="mclose">}</span></span></span></span> ve <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">G</span></span></span></span> dışında <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">G</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> kurabileceğimiz hiçbir <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span></span></span></span> yok. Asal sayılar tamsayılar için ne ise, basit gruplar da gruplar için o.</div>
@@ -875,6 +897,709 @@ mjx-container[display="true"]{margin:8px 0 !important}
   <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> içinde her iki 3-devir konjugedir. <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> içinde de öyle, ama konjuge eden permütasyon tek çıkarsa onu ayrık bir <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">e</span><span class="mclose">)</span></span></span></span> ile çarpıp çift yapıyoruz. Bunun için 5 nokta lazım.</li>
   <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.82em;vertical-align:-0.1367em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel amsrm">⊴</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>) bir 3-devir ya da <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span> içeriyorsa <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. Bu yüzden <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>) basit.</li>
   <li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> basit değil (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.2222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">4</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>), <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>'in 30 elemanlı alt grubu yok, <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>'in (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>) normal alt grupları sadece <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal">e</span><span class="mclose">}</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0576em;">S</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0576em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>.</li></ul></div>
+</section>
+<section class="sheet" id="n-hom">
+  <div class="tab">1 · Ders Notları</div>
+  <h3 class="ch">1.9 Homomorphisms and Isomorphisms</h3>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">23 Kasım dersi (1.9.1–1.9.4), 25 Kasım ve 1 Aralık dersleri (1.9.5) · her bölümden sonra çözümlü alıştırmalar</p>
+
+  <div class="box idea"><span class="lab">Idea — a map that respects the operation</span>
+  <p>Look at <span class="mx">e^x</span>. It turns addition into multiplication: <span class="mx">e^{a+b}=e^a\cdot e^b</span>. So the group <span class="mx">(\R,+)</span> and the group <span class="mx">(\R^+,\cdot)</span> “compute in the same way”: add two numbers in <span class="mx">\R</span>, or multiply their images in <span class="mx">\R^+</span>, you land at the same place.</p>
+  <p>A <b>homomorphism</b> is exactly such a map: there are two routes from a pair <span class="mx">a,b</span>, and they must agree.</p>
+  <div class="steps"><b>Route 1</b><div>operate in <span class="mx">G</span> first, then map: <span class="mx">a,b\ \longmapsto\ a*b\ \longmapsto\ f(a*b)</span></div>
+  <b>Route 2</b><div>map first, then operate in <span class="mx">G_1</span>: <span class="mx">a,b\ \longmapsto\ f(a),f(b)\ \longmapsto\ f(a)*_1f(b)</span></div></div>
+  <p class="trn">Homomorfizma, işlemi “taşıyan” fonksiyondur: önce <span class="mx">G</span>'de çarpıp sonra göndermek ile önce gönderip sonra <span class="mx">G_1</span>'de çarpmak aynı sonucu verir. Bijektif (birebir ve örten) ise iki grup “aynı grubun iki farklı yazılışı” olur: buna izomorfizma diyeceğiz.</p></div>
+
+  <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span>
+  <ul><li><b>23 Kasım:</b> homomorfizmanın tanımı ve örnekleri; mono-, epi- ve izomorfizma; homomorfizmanın 6 temel özelliği; çekirdek (kernel), “birebir ⇔ çekirdek aşikâr” testi, doğal homomorfizma; izomorfizmanın koruduğu özellikler.</li>
+  <li><b>25 Kasım · 1 Aralık:</b> devirli gruplar <span class="mx">\Z_n</span> ya da <span class="mx">\Z</span>'dir; Cayley teoremi (her grup bir permütasyon grubudur). Aynı derslerdeki 4 ve 6 elemanlı grupların sınıflandırması <a href="#n-small">1.11</a>'de, izomorfizma teoremleri <a href="#n-isothm">1.10</a>'da.</li>
+  <li>Sıra Malik, Mordeson &amp; Sen'in <i>Fundamentals of Abstract Algebra</i> kitabındaki gibi. Tahtada “Exercise” denen ispatlar burada çözüldü (<span class="pill">Ders: alıştırma</span>).</li></ul></div>
+
+  <!-- ============================================================ 1.9.1 -->
+  <h4 class="sec" id="n-hom-def">1.9.1 Definition, examples and kinds of homomorphisms <span class="gun">23 Kasım</span></h4>
+  <div class="box def"><span class="lab">Definition</span> Let <span class="mx">(G,*)</span> and <span class="mx">(G_1,*_1)</span> be groups. A function <span class="mx">f:G\to G_1</span> is called a <span class="hl">(group) homomorphism</span> if
+  <span class="mx d">f(a*b)=f(a)*_1f(b)\qquad\text{for all } a,b\in G.</span></div>
+  <p class="trn">Soldaki çarpım <span class="mx">G</span>'nin işlemi (<span class="mx">*</span>), sağdaki çarpım <span class="mx">G_1</span>'in işlemi (<span class="mx">*_1</span>). İki işlem farklı olabilir: toplama ↔ çarpma gibi. Karışıklık yoksa ikisini de yan yana yazarız: <span class="mx">f(ab)=f(a)f(b)</span>.</p>
+  <div class="box note"><span class="lab">How to check it</span>
+  <div class="steps"><b>1. Well-defined</b><div>If the elements of <span class="mx">G</span> have several names (classes <span class="mx">\overline a\in\Z_n</span>, cosets <span class="mx">aH</span>, powers <span class="mx">a^k</span>), check that equal inputs give equal outputs.</div>
+  <b>2. Take arbitrary</b><div><span class="mx">a,b\in G</span>. Never check only a few numbers.</div>
+  <b>3. Compute both sides</b><div><span class="mx">f(a*b)</span> and <span class="mx">f(a)*_1f(b)</span> separately, then show they are equal.</div></div>
+  <p class="trn">İyi tanımlılık (well-defined) sadece elemanların birden çok yazılışı olduğunda gerekir. Örneğin <span class="mx">\Z_6</span>'da <span class="mx">\overline{1}=\overline{7}</span>, bu yüzden <span class="mx">f(\overline 1)</span> ile <span class="mx">f(\overline 7)</span> aynı çıkmalı.</p></div>
+
+  <div class="box ex"><span class="lab">Example 1 (lecture, 23 Kasım) — the trivial homomorphism</span> For any groups <span class="mx">G,G_1</span> define <span class="mx">f:G\to G_1</span>, <span class="mx">f(a)=e_1</span> for all <span class="mx">a</span>.
+  <div class="steps"><b>Left side</b><div><span class="mx">f(a*b)=e_1</span></div>
+  <b>Right side</b><div><span class="mx">f(a)*_1f(b)=e_1*_1e_1=e_1</span> ✓</div></div>
+  It is called the <span class="hl">trivial homomorphism</span>. So between any two groups there is at least one homomorphism.
+  <p class="trn">Her şeyi birime gönderen fonksiyon her zaman homomorfizmadır. “İki grup arasında homomorfizma var mı?” sorusunun cevabı bu yüzden her zaman evet. Asıl soru, aşikâr olmayan homomorfizma var mı?</p></div>
+
+  <div class="box ex"><span class="lab">Example 2 (lecture, 23 Kasım) — absolute value</span> <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. For <span class="mx">a,b\in\R^*</span>:
+  <span class="mx d">f(a\cdot b)=|ab|=|a|\,|b|=f(a)\cdot f(b).</span>
+  So <span class="mx">f</span> is a homomorphism.
+  <p class="trn">Burada iki taraf da çarpma grubu. Tek kullandığımız şey <span class="mx">|ab|=|a||b|</span> kuralı.</p></div>
+
+  <div class="box ex"><span class="lab">Example 3 (lecture, 23 Kasım) — the exponential</span> <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=e^a</span>. For <span class="mx">a,b\in\R</span>:
+  <span class="mx d">f(a+b)=e^{a+b}=e^a\cdot e^b=f(a)\cdot f(b).</span>
+  <p class="trn">Soldaki işlem <b>toplama</b>, sağdaki <b>çarpma</b>. Homomorfizma tanımına <span class="mx">f(a+b)=f(a)\cdot f(b)</span> diye yerleştirmek gerekiyor, <span class="mx">f(a)+f(b)</span> diye değil.</p></div>
+
+  <div class="box warn"><span class="lab">Non-examples</span> <span class="pill">Kitaptan ek</span>
+  <ul><li><span class="mx">g:(\Z,+)\to(\Z,+)</span>, <span class="mx">g(a)=a+1</span>: <span class="mx">g(0+0)=1</span> but <span class="mx">g(0)+g(0)=2</span>.</li>
+  <li><span class="mx">h:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">h(a)=-a</span>: <span class="mx">h(1\cdot1)=-1</span> but <span class="mx">h(1)h(1)=1</span>.</li>
+  <li><span class="mx">e^x</span> as a map <span class="mx">(\R,+)\to(\R,+)</span> is <b>not</b> a homomorphism: <span class="mx">e^{a+b}\ne e^a+e^b</span>. The operations are part of the data.</li></ul>
+  <p class="trn">Bir fonksiyonun homomorfizma olması hangi işlemlerle baktığına bağlı. Aynı <span class="mx">e^x</span> bir yerde homomorfizma, başka yerde değil. İpucu: ileride göreceğiz ki homomorfizma birimi birime gönderir. <span class="mx">g(0)=1\ne0</span> bunu bozduğu için hemen elenir.</p></div>
+
+  <div class="box def"><span class="lab">Definition (lecture, 23 Kasım) — kinds of homomorphisms</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism.
+  <ol><li><span class="mx">f</span> is a <span class="hl">monomorphism</span> if <span class="mx">f</span> is one-one.</li>
+  <li><span class="mx">f</span> is an <span class="hl">epimorphism</span> if <span class="mx">f</span> is onto.</li>
+  <li>If there is an epimorphism from <span class="mx">G</span> onto <span class="mx">G_1</span>, then <span class="mx">G_1</span> is called a <span class="hl">homomorphic image</span> of <span class="mx">G</span>.</li>
+  <li>If <span class="mx">f</span> is one-one and onto, <span class="mx">f</span> is an <span class="hl">isomorphism</span>. If there is an isomorphism of <span class="mx">G</span> onto <span class="mx">G_1</span>, we say <span class="mx">G</span> and <span class="mx">G_1</span> are <span class="hl">isomorphic</span> and write <span class="mx">G\simeq G_1</span>.</li></ol></div>
+  <p class="trn">Mono = birebir, epi = örten, izo = ikisi birden. İzomorf iki grup, elemanların adları farklı ama çarpım tablosu aynı olan gruplardır. Cebirsel olarak onları ayırt edemeyiz.</p>
+  <div class="box ex"><span class="lab">Which kind?</span>
+  <table class="t"><tr><th>map</th><th>one-one?</th><th>onto?</th><th>kind</th></tr>
+  <tr><td><span class="mx">a\mapsto e_1</span> (<span class="mx">G\neq\{e\}</span>)</td><td>✗</td><td>only if <span class="mx">G_1=\{e_1\}</span></td><td>homomorphism</td></tr>
+  <tr><td><span class="mx">|\cdot|:\R^*\to\R^*</span></td><td>✗ (<span class="mx">|-1|=|1|</span>)</td><td>✗ (<span class="mx">-1</span> missed)</td><td>homomorphism</td></tr>
+  <tr><td><span class="mx">|\cdot|:\R^*\to\R^+</span></td><td>✗</td><td>✓</td><td>epimorphism</td></tr>
+  <tr><td><span class="mx">a\mapsto 2a:\Z\to\Z</span></td><td>✓</td><td>✗ (odd numbers missed)</td><td>monomorphism</td></tr>
+  <tr><td><span class="mx">e^x:\R\to\R^+</span></td><td>✓ (increasing)</td><td>✓ (<span class="mx">\ln</span>)</td><td>isomorphism: <span class="mx">\R\simeq\R^+</span></td></tr></table>
+  <p class="trn">Örten olup olmamak hedef kümeye bağlı: <span class="mx">|\cdot|</span> fonksiyonu <span class="mx">\R^*</span>'a giderken örten değil, <span class="mx">\R^+</span>'ya giderken örten.</p></div>
+
+  <div class="box prac"><span class="lab">Practice — definition and kinds</span>
+  <div class="pq"><span class="no">H1.</span>Which of these are homomorphisms <span class="mx">(\Z,+)\to(\Z,+)</span>? (a) <span class="mx">f(a)=3a</span> (b) <span class="mx">g(a)=a+3</span> (c) <span class="mx">h(a)=a^2</span> <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>(a)</b><div><span class="mx">f(a+b)=3a+3b=f(a)+f(b)</span> ✓</div>
+  <b>(b)</b><div><span class="mx">g(0+0)=3</span>, <span class="mx">g(0)+g(0)=6</span> ✗</div>
+  <b>(c)</b><div><span class="mx">h(1+1)=4</span>, <span class="mx">h(1)+h(1)=2</span> ✗</div></div>
+  <span class="ans">only (a)</span>
+  <p class="trn">“Değil” demek için tek bir karşı örnek yeter, “evet” demek için ise keyfi <span class="mx">a,b</span> ile genel hesap gerekir.</p></div></details></div>
+  <div class="pq"><span class="no">H2.</span>Let <span class="mx">n\in\Z</span> be fixed and <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=a^n</span>. Show that <span class="mx">f</span> is a homomorphism. For which <span class="mx">n</span> is it a monomorphism? <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Homomorphism</b><div><span class="mx">f(ab)=(ab)^n=a^nb^n=f(a)f(b)</span>, using that <span class="mx">\R^*</span> is commutative.</div>
+  <b><span class="mx">n</span> even</b><div><span class="mx">f(-1)=1=f(1)</span>, not one-one (also <span class="mx">n=0</span>).</div>
+  <b><span class="mx">n</span> odd</b><div><span class="mx">a\mapsto a^n</span> is strictly increasing on <span class="mx">\R</span>, so one-one.</div></div>
+  <span class="ans">homomorphism for every <span class="mx">n</span>; monomorphism ⇔ <span class="mx">n</span> odd</span>
+  <p class="trn"><span class="mx">(ab)^n=a^nb^n</span> eşitliği değişmeli grupta doğru. Değişmeli olmayan grupta genelde yanlış, o yüzden <span class="mx">a\mapsto a^n</span> her grupta homomorfizma olmayabilir.</p></div></details></div>
+  <div class="pq"><span class="no">H3.</span>Let <span class="mx">G</span> be a group and <span class="mx">f:G\to G</span>, <span class="mx">f(a)=a^{-1}</span>. Prove: <span class="mx">f</span> is a homomorphism <span class="mx">\iff</span> <span class="mx">G</span> is commutative. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Two sides</b><div><span class="mx">f(ab)=(ab)^{-1}=b^{-1}a^{-1}</span> and <span class="mx">f(a)f(b)=a^{-1}b^{-1}</span>.</div>
+  <b>(⇐)</b><div>If <span class="mx">G</span> is commutative, <span class="mx">b^{-1}a^{-1}=a^{-1}b^{-1}</span>, so <span class="mx">f(ab)=f(a)f(b)</span>.</div>
+  <b>(⇒)</b><div>For all <span class="mx">a,b</span>: <span class="mx">b^{-1}a^{-1}=a^{-1}b^{-1}</span>. Take inverses: <span class="mx">ab=ba</span>.</div></div>
+  <p class="trn">Tersini almak sırayı değiştirir: <span class="mx">(ab)^{-1}=b^{-1}a^{-1}</span>. Sıranın önemli olmaması tam olarak değişmelilik demek. <span class="mx">S_3</span>'te <span class="mx">a=(1\,2)</span>, <span class="mx">b=(1\,3)</span> ile eşitlik bozulur.</p></div></details></div>
+  <div class="pq"><span class="no">H4.</span>Show that <span class="mx">(\Z,+)\simeq(2\Z,+)</span>: a group can be isomorphic to a proper subgroup of itself. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">f:\Z\to2\Z</span>, <span class="mx">f(a)=2a</span>. Homomorphism: <span class="mx">2(a+b)=2a+2b</span>. One-one: <span class="mx">2a=2b\Rightarrow a=b</span>. Onto: every element of <span class="mx">2\Z</span> is <span class="mx">2k=f(k)</span>. <span class="ans">isomorphism</span>
+  <p class="trn">Sonsuz gruplarda bu olabilir. Sonlu bir grup kendi öz alt grubuna izomorf olamaz, çünkü izomorfizma birebir ve örten olduğundan eleman sayısı aynı olmalı.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.9.2 -->
+  <h4 class="sec" id="n-hom-prop">1.9.2 Basic properties of homomorphisms <span class="gun">23 Kasım</span></h4>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">f</span> be a homomorphism of a group <span class="mx">G</span> into a group <span class="mx">G_1</span>. Then
+  <ol><li><span class="mx">f(e)=e_1</span>, where <span class="mx">e,e_1</span> are the identities of <span class="mx">G,G_1</span>.</li>
+  <li><span class="mx">f(a)^{-1}=f(a^{-1})</span> for all <span class="mx">a\in G</span>.</li>
+  <li>If <span class="mx">H\le G</span>, then <span class="mx">f(H)=\{f(h)\mid h\in H\}</span> is a subgroup of <span class="mx">G_1</span>.</li>
+  <li>If <span class="mx">H_1\le G_1</span>, then <span class="mx">f^{-1}(H_1)=\{g\in G\mid f(g)\in H_1\}</span> is a subgroup of <span class="mx">G</span>.</li>
+  <li>If <span class="mx">G</span> is commutative, then <span class="mx">f(G)</span> is commutative.</li>
+  <li>If <span class="mx">o(a)</span> is finite, then <span class="mx">o(f(a))</span> divides <span class="mx">o(a)</span>, for all <span class="mx">a\in G</span>.</li></ol></div>
+  <div class="box tr"><span class="lab">Türkçe</span> Homomorfizma birimi birime, tersi terse götürür. Alt grubun görüntüsü de alt grup, alt grubun ters görüntüsü de alt grup. Değişmelilik görüntüye geçer. Mertebe en fazla küçülür: <span class="mx">o(f(a))</span>, <span class="mx">o(a)</span>'yı böler.</div>
+
+  <div class="box proof"><span class="lab">Proof of (1)</span>
+  <div class="steps"><b>Use <span class="mx">e=e*e</span></b><div><span class="mx">f(e)=f(e*e)=f(e)*_1f(e)</span></div>
+  <b>Multiply by <span class="mx">f(e)^{-1}</span></b><div><span class="mx">f(e)*_1f(e)^{-1}=f(e)*_1\big(f(e)*_1f(e)^{-1}\big)</span></div>
+  <b>Simplify</b><div><span class="mx">e_1=f(e)*_1e_1=f(e)</span> <span class="qed">∎</span></div></div>
+  <p class="trn"><span class="mx">f(e)</span> kendisiyle çarpılınca yine kendisi çıkıyor. Bir grupta <span class="mx">x\cdot x=x</span> olan tek eleman birimdir (iki tarafı <span class="mx">x^{-1}</span> ile çarp).</p></div>
+  <div class="box proof"><span class="lab">Proof of (2)</span>
+  <div class="steps"><b>Right</b><div><span class="mx">e_1=f(e)=f(a*a^{-1})=f(a)*_1f(a^{-1})</span> (hom.)</div>
+  <b>Left</b><div><span class="mx">e_1=f(e)=f(a^{-1}*a)=f(a^{-1})*_1f(a)</span> (hom.)</div>
+  <b>Uniqueness</b><div><span class="mx">f(a^{-1})</span> is a two-sided inverse of <span class="mx">f(a)</span>. Since the inverse of <span class="mx">f(a)</span> is unique, <span class="mx">f(a)^{-1}=f(a^{-1})</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Tersin tek olması burada anahtar: <span class="mx">f(a)</span> ile iki taraftan çarpınca birim veren bir eleman bulduk, o hâlde o eleman tersin ta kendisi.</p></div>
+  <div class="box proof"><span class="lab">Proof of (3)</span>
+  <div class="steps"><b>Nonempty</b><div><span class="mx">e_1=f(e)\in f(H)</span>, so <span class="mx">\emptyset\ne f(H)\subseteq G_1</span>.</div>
+  <b>Take</b><div><span class="mx">a,b\in f(H)</span>. We want <span class="mx">ab^{-1}\in f(H)</span>.</div>
+  <b>Names</b><div><span class="mx">a=f(h_1)</span>, <span class="mx">b=f(h_2)</span> for some <span class="mx">h_1,h_2\in H</span>.</div>
+  <b>Compute</b><div><span class="mx">ab^{-1}=f(h_1)f(h_2)^{-1}\overset{(2)}=f(h_1)f(h_2^{-1})\overset{\text{hom.}}=f(h_1h_2^{-1})</span></div>
+  <b>Conclude</b><div><span class="mx">h_1h_2^{-1}\in H</span> since <span class="mx">H\le G</span>, so <span class="mx">ab^{-1}\in f(H)</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Tek adımlı alt grup testi: boş değil ve <span class="mx">a,b</span> içerideyse <span class="mx">ab^{-1}</span> de içeride. <span class="mx">H=G</span> alınırsa: görüntü <span class="mx">f(G)</span> her zaman <span class="mx">G_1</span>'in alt grubudur.</p></div>
+  <div class="box proof"><span class="lab">Proof of (4)</span>
+  <div class="steps"><b>Nonempty</b><div><span class="mx">f(e)=e_1\in H_1</span>, so <span class="mx">e\in f^{-1}(H_1)</span>.</div>
+  <b>Take</b><div><span class="mx">g_1,g_2\in f^{-1}(H_1)</span>, i.e. <span class="mx">f(g_1),f(g_2)\in H_1</span>.</div>
+  <b>Compute</b><div><span class="mx">f(g_1g_2^{-1})=f(g_1)f(g_2^{-1})\overset{(2)}=f(g_1)f(g_2)^{-1}\in H_1</span>, since <span class="mx">H_1\le G_1</span>.</div>
+  <b>Conclude</b><div><span class="mx">g_1g_2^{-1}\in f^{-1}(H_1)</span>, so <span class="mx">f^{-1}(H_1)\le G</span>. <span class="qed">∎</span></div></div>
+  <p class="trn"><span class="mx">f^{-1}(H_1)</span> “ters görüntü” demek. <span class="mx">f</span>'nin tersinin var olması gerekmez: sadece görüntüsü <span class="mx">H_1</span>'e düşen elemanların kümesi. <span class="mx">H_1=\{e_1\}</span> alınca birazdan göreceğimiz çekirdek çıkar.</p></div>
+  <div class="box proof"><span class="lab">Proof of (5)</span> Let <span class="mx">a,b\in f(G)</span>: <span class="mx">a=f(g_1)</span>, <span class="mx">b=f(g_2)</span> for some <span class="mx">g_1,g_2\in G</span>.
+  <span class="mx d">a*_1b=f(g_1)*_1f(g_2)\overset{\text{hom.}}=f(g_1*g_2)\overset{G\text{ comm.}}=f(g_2*g_1)=f(g_2)*_1f(g_1)=b*_1a.</span>
+  Thus <span class="mx">f(G)</span> is commutative. <span class="qed">∎</span>
+  <p class="trn">Dikkat: sonuç <span class="mx">f(G)</span> için, bütün <span class="mx">G_1</span> için değil. <span class="mx">G_1</span>'in görüntü dışındaki elemanları hakkında hiçbir şey bilmiyoruz.</p></div>
+  <div class="box warn"><span class="lab">Careful</span> <span class="pill">Kitaptan ek</span>
+  <ul><li>The inclusion <span class="mx">A_3\to S_3</span> is a homomorphism, <span class="mx">A_3</span> is commutative, but <span class="mx">G_1=S_3</span> is not. Only the image <span class="mx">f(A_3)=A_3</span> is.</li>
+  <li>The converse of (5) is false: the trivial homomorphism <span class="mx">S_3\to G_1</span> has commutative image <span class="mx">\{e_1\}</span>, but <span class="mx">S_3</span> is not commutative.</li></ul></div>
+  <div class="box proof"><span class="lab">Proof of (6)</span> Let <span class="mx">o(a)=n</span>.
+  <span class="mx d">f(a)^n=\underbrace{f(a)*_1\cdots*_1f(a)}_{n\text{ times}}\overset{\text{hom.}}=f(\underbrace{a*\cdots*a}_{n\text{ times}})=f(a^n)=f(e)\overset{(1)}=e_1.</span>
+  Since <span class="mx">f(a)^n=e_1</span>, <span class="mx">o(f(a))\mid n</span>. <span class="qed">∎</span>
+  <p class="trn">Hatırlatma (1.4): <span class="mx">x^n=e\iff o(x)\mid n</span>. <span class="mx">f(a)</span> en geç <span class="mx">n</span> adımda birime döner, belki daha erken. Örnek: <span class="mx">\Z_6\to\Z_3</span>, <span class="mx">\overline a\mapsto a \bmod 3</span>: <span class="mx">o(\overline1)=6</span>, görüntünün mertebesi <span class="mx">3</span>, ve <span class="mx">3\mid6</span>.</p></div>
+  <div class="box note"><span class="lab">Useful consequence</span> <span class="pill">Kitaptan ek</span> By the same computation and (2): <span class="mx">f(a^k)=f(a)^k</span> for <b>every</b> integer <span class="mx">k</span>. So a homomorphism defined on a cyclic group <span class="mx">\langle a\rangle</span> is completely determined by the single value <span class="mx">f(a)</span>.</div>
+
+  <div class="box prac"><span class="lab">Practice — properties</span>
+  <div class="pq"><span class="no">P1.</span><span class="mx">f:G\to G_1</span> is a homomorphism and <span class="mx">o(a)=10</span>. Which values are possible for <span class="mx">o(f(a))</span>: <span class="mx">1,2,4,5,10</span>? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner">By (6), <span class="mx">o(f(a))\mid10</span>. <span class="ans"><span class="mx">1,2,5,10</span> (not <span class="mx">4</span>)</span>
+  <p class="trn"><span class="mx">1</span> de mümkün: aşikâr homomorfizmada her elemanın görüntüsü birimdir.</p></div></details></div>
+  <div class="pq"><span class="no">P2.</span>How many homomorphisms <span class="mx">f:\Z_6\to\Z_4</span> are there? <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Determined by <span class="mx">f(\overline1)</span></b><div><span class="mx">\Z_6=\langle\overline1\rangle</span>, so <span class="mx">f(\overline k)=k\cdot x</span> where <span class="mx">x=f(\overline1)\in\Z_4</span>.</div>
+  <b>Order condition</b><div><span class="mx">o(x)\mid6</span> by (6) and <span class="mx">o(x)\mid4</span> by Lagrange in <span class="mx">\Z_4</span>, so <span class="mx">o(x)\in\{1,2\}</span>, i.e. <span class="mx">x\in\{\overline0,\overline2\}</span>.</div>
+  <b>Well-defined</b><div><span class="mx">\overline k=\overline l</span> in <span class="mx">\Z_6</span> means <span class="mx">6\mid k-l</span>; then <span class="mx">kx-lx=(k-l)x=0</span> in <span class="mx">\Z_4</span> because <span class="mx">6x=0</span> for <span class="mx">x=\overline0,\overline2</span>. Hom: <span class="mx">(k+l)x=kx+lx</span>.</div></div>
+  <span class="ans">2 homomorphisms: <span class="mx">\overline k\mapsto\overline0</span> and <span class="mx">\overline k\mapsto\overline{2k}</span></span>
+  <p class="trn">Devirli gruptan homomorfizma saymak: üretecin görüntüsünü seç, mertebesi hem kaynaktaki mertebeyi hem de hedef grubun mertebesini bölmeli.</p></div></details></div>
+  <div class="pq"><span class="no">P3.</span>Let <span class="mx">f:G\to G_1</span> be an <b>epimorphism</b> and <span class="mx">H\trianglelefteq G</span>. Prove that <span class="mx">f(H)\trianglelefteq G_1</span>. Show by an example that “onto” is needed. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Subgroup</b><div><span class="mx">f(H)\le G_1</span> by (3).</div>
+  <b>Take</b><div><span class="mx">y\in G_1</span>, <span class="mx">x\in f(H)</span>. Since <span class="mx">f</span> is onto, <span class="mx">y=f(g)</span>; also <span class="mx">x=f(h)</span>, <span class="mx">h\in H</span>.</div>
+  <b>Conjugate</b><div><span class="mx">yxy^{-1}=f(g)f(h)f(g)^{-1}=f(ghg^{-1})\in f(H)</span>, because <span class="mx">ghg^{-1}\in H</span>.</div>
+  <b>Counterexample</b><div><span class="mx">H=G=\langle(1\,2)\rangle</span>, <span class="mx">f</span> = inclusion into <span class="mx">S_3</span>. <span class="mx">H\trianglelefteq G</span>, but <span class="mx">\langle(1\,2)\rangle</span> is not normal in <span class="mx">S_3</span>.</div></div>
+  <p class="trn">Örtenlik, <span class="mx">G_1</span>'in her elemanını <span class="mx">f(g)</span> diye yazabilmek için lazım. Örten değilse görüntü dışındaki elemanlarla eşlenik almayı kontrol edemeyiz.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.9.3 -->
+  <h4 class="sec" id="n-hom-ker">1.9.3 The kernel <span class="gun">23 Kasım</span></h4>
+  <div class="box def"><span class="lab">Definition (lecture)</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism. The <span class="hl">kernel</span> of <span class="mx">f</span> is
+  <span class="mx d">\operatorname{Ker}f=\{a\in G\mid f(a)=e_1\}.</span></div>
+  <p class="trn">Çekirdek, birime giden elemanlar. <span class="mx">f</span>'nin “gözden kaybettiği” bilgiyi ölçer: çekirdek büyüdükçe <span class="mx">f</span> daha çok elemanı birbirine yapıştırır.</p>
+  <div class="box thm"><span class="lab">Proposition (lecture)</span> If <span class="mx">f:G\to G_1</span> is a homomorphism, then <span class="mx">\operatorname{Ker}f\trianglelefteq G</span>.</div>
+  <div class="box proof"><span class="lab">Proof</span> <span class="pill">Ders: alıştırma</span>
+  <div class="steps"><b>Subgroup</b><div><span class="mx">\operatorname{Ker}f=f^{-1}(\{e_1\})</span> and <span class="mx">\{e_1\}\le G_1</span>, so <span class="mx">\operatorname{Ker}f\le G</span> by (4) of 1.9.2.</div>
+  <b>Normal</b><div>Let <span class="mx">a\in\operatorname{Ker}f</span>, <span class="mx">g\in G</span>: <span class="mx">f(gag^{-1})=f(g)f(a)f(g)^{-1}=f(g)\,e_1\,f(g)^{-1}=e_1</span>.</div>
+  <b>Conclude</b><div><span class="mx">gag^{-1}\in\operatorname{Ker}f</span> for all <span class="mx">g</span>, so <span class="mx">\operatorname{Ker}f\trianglelefteq G</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Normal alt grup testi (1.6): her <span class="mx">g</span> için <span class="mx">gNg^{-1}\subseteq N</span>. Birimin eşleniği yine birim olduğu için çekirdek eşlenik altında kapalı.</p></div>
+
+  <div class="box ex"><span class="lab">Example 4 (lecture, 23 Kasım)</span> <span class="mx">f:\Z\to\Z_6</span>, <span class="mx">a\mapsto\overline a</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
+  <div class="steps"><b>Well-defined</b><div><span class="mx">a=b\Rightarrow\overline a=\overline b\Rightarrow f(a)=f(b)</span></div>
+  <b>Homomorphism</b><div><span class="mx">f(a+b)=\overline{a+b}=\overline a+\overline b=f(a)+f(b)</span></div>
+  <b>Kernel</b><div><span class="mx">\operatorname{Ker}f=\{a\in\Z\mid\overline a=\overline0\}=\{a\in\Z\mid a=6k,\ \exists k\in\Z\}=6\Z</span></div></div>
+  <p class="trn">Birim burada <span class="mx">\overline0</span>, çünkü <span class="mx">\Z_6</span>'nın işlemi toplama. <span class="mx">f</span> örten (her <span class="mx">\overline k=f(k)</span>), yani bir epimorfizma: <span class="mx">\Z_6</span>, <span class="mx">\Z</span>'nin homomorfik görüntüsü.</p></div>
+
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism. Then <span class="mx">f</span> is one-one <span class="mx">\iff\operatorname{Ker}f=\{e\}</span>.</div>
+  <div class="box proof"><span class="lab">Proof</span>
+  <div class="steps"><b>(⇒)</b><div>Assume <span class="mx">f</span> one-one, <span class="mx">a\in\operatorname{Ker}f</span>. Then <span class="mx">f(a)=e_1=f(e)</span>, and one-one gives <span class="mx">a=e</span>. So <span class="mx">\operatorname{Ker}f=\{e\}</span>.</div>
+  <b>(⇐)</b><div>Assume <span class="mx">\operatorname{Ker}f=\{e\}</span>, and let <span class="mx">a,b\in G</span> with <span class="mx">f(a)=f(b)</span>.</div>
+  <b>Move to one side</b><div><span class="mx">f(a)f(b)^{-1}=f(b)f(b)^{-1}\Rightarrow f(a)f(b^{-1})=e_1\overset{\text{hom.}}\Rightarrow f(ab^{-1})=e_1</span></div>
+  <b>Use the kernel</b><div><span class="mx">ab^{-1}\in\operatorname{Ker}f=\{e\}</span>, hence <span class="mx">ab^{-1}=e</span> and <span class="mx">a=b</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Pratik anlamı: birebirliği kontrol etmek için her <span class="mx">a,b</span> çiftine bakmak yerine tek bir denklemi çöz, <span class="mx">f(a)=e_1</span>. Sadece <span class="mx">a=e</span> çıkıyorsa <span class="mx">f</span> birebir.</p></div>
+
+  <div class="box ex"><span class="lab">Example 5 (lecture, 23 Kasım)</span> <span class="mx">f:\Z\times\Z\to\Z</span>, <span class="mx">(a,b)\mapsto b</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
+  <div class="steps"><b>Well-defined</b><div><span class="mx">(a,b)=(c,d)\Rightarrow b=d</span> <span class="pill">Ders: alıştırma</span></div>
+  <b>Homomorphism</b><div><span class="mx">f\big((a,b)+(c,d)\big)=f\big((a+c,b+d)\big)=b+d=f((a,b))+f((c,d))</span></div>
+  <b>Kernel</b><div><span class="mx">\{(a,b)\in\Z\times\Z\mid b=0\}=\Z\times\{0\}=\{(a,0)\mid a\in\Z\}</span></div></div>
+  <p class="trn">Çekirdek <span class="mx">\{(0,0)\}</span> değil, bu yüzden <span class="mx">f</span> birebir değil: örneğin <span class="mx">f((1,0))=f((0,0))=0</span>. Ama örten: <span class="mx">b=f((0,b))</span>.</p></div>
+
+  <div class="box def"><span class="lab">Definition (lecture) — natural homomorphism</span> Let <span class="mx">H\trianglelefteq G</span>. The homomorphism
+  <span class="mx d">\pi:G\to G/H,\qquad \pi(a)=aH</span>
+  is called the <span class="hl">natural homomorphism</span>, and <span class="mx">\operatorname{Ker}\pi=H</span>.</div>
+  <div class="box proof"><span class="lab">Why</span>
+  <div class="steps"><b>Homomorphism</b><div><span class="mx">\pi(ab)=abH=aH\cdot bH=\pi(a)\pi(b)</span> (coset product of 1.7) <span class="pill">Kitaptan ek</span></div>
+  <b>Onto</b><div>Every coset is <span class="mx">aH=\pi(a)</span>.</div>
+  <b>Kernel</b><div><span class="mx">\operatorname{Ker}\pi=\{a\in G\mid \pi(a)=eH=H\}=\{a\in G\mid aH=H\}=\{a\in G\mid a\in H\}=H</span></div></div>
+  <p class="trn"><span class="mx">G/H</span>'nin birimi <span class="mx">eH=H</span> kosetidir. <span class="mx">aH=H\iff a\in H</span> (1.5). Sonuç: <b>çekirdekler tam olarak normal alt gruplardır</b>. Her çekirdek normal, ve her normal alt grup <span class="mx">H</span> da <span class="mx">\pi</span>'nin çekirdeği.</p></div>
+
+  <div class="box prac"><span class="lab">Practice — kernels</span>
+  <div class="pq"><span class="no">K1.</span>Find the kernel of <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. Is <span class="mx">f</span> one-one? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner">The identity of <span class="mx">(\R^*,\cdot)</span> is <span class="mx">1</span>: <span class="mx">|a|=1\iff a=\pm1</span>. <span class="ans"><span class="mx">\operatorname{Ker}f=\{1,-1\}</span>, not one-one</span>
+  <p class="trn">Çarpma grubunda birim <span class="mx">0</span> değil <span class="mx">1</span>. Çekirdek iki elemanlı olduğu için <span class="mx">f</span> her görüntüyü tam iki elemandan alıyor.</p></div></details></div>
+  <div class="pq"><span class="no">K2.</span><span class="mx">f:\Z_{12}\to\Z_{12}</span>, <span class="mx">f(\overline x)=\overline{3x}</span>. Show <span class="mx">f</span> is a homomorphism; find <span class="mx">\operatorname{Ker}f</span> and <span class="mx">f(\Z_{12})</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Well-defined</b><div><span class="mx">12\mid x-y\Rightarrow12\mid3x-3y</span></div>
+  <b>Hom.</b><div><span class="mx">\overline{3(x+y)}=\overline{3x}+\overline{3y}</span></div>
+  <b>Kernel</b><div><span class="mx">12\mid3x\iff4\mid x</span>: <span class="mx">\{\overline0,\overline4,\overline8\}</span></div>
+  <b>Image</b><div><span class="mx">\{\overline0,\overline3,\overline6,\overline9\}</span></div></div>
+  <span class="ans"><span class="mx">\operatorname{Ker}f=\langle\overline4\rangle</span>, <span class="mx">f(\Z_{12})=\langle\overline3\rangle</span></span>
+  <p class="trn">Dikkat: <span class="mx">3\cdot4=12</span>, yani <span class="mx">|\operatorname{Ker}f|\cdot|f(G)|=|G|</span>. Bu tesadüf değil, 1.10'daki birinci izomorfizma teoreminin sonucu.</p></div></details></div>
+  <div class="pq"><span class="no">K3.</span>Let <span class="mx">\operatorname{sgn}:S_n\to(\{1,-1\},\cdot)</span>, <span class="mx">\operatorname{sgn}\sigma=1</span> if <span class="mx">\sigma</span> is even and <span class="mx">-1</span> if odd (<span class="mx">n\ge2</span>). Show it is an epimorphism, find its kernel, and deduce <span class="mx">A_n\trianglelefteq S_n</span>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Hom.</b><div>If <span class="mx">\sigma</span> is a product of <span class="mx">r</span> transpositions and <span class="mx">\tau</span> of <span class="mx">s</span>, then <span class="mx">\sigma\tau</span> is a product of <span class="mx">r+s</span>, so <span class="mx">\operatorname{sgn}(\sigma\tau)=(-1)^{r+s}=(-1)^r(-1)^s</span>.</div>
+  <b>Onto</b><div><span class="mx">\operatorname{sgn}(e)=1</span>, <span class="mx">\operatorname{sgn}(1\,2)=-1</span>.</div>
+  <b>Kernel</b><div>even permutations: <span class="mx">\operatorname{Ker}\operatorname{sgn}=A_n</span>.</div>
+  <b>Conclude</b><div>A kernel is normal, so <span class="mx">A_n\trianglelefteq S_n</span>.</div></div>
+  <p class="trn">Normal olduğunu göstermenin en kısa yolu çoğu zaman “bu bir homomorfizmanın çekirdeği” demektir: eşlenik hesabına gerek kalmaz.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.9.4 -->
+  <h4 class="sec" id="n-hom-iso">1.9.4 What an isomorphism preserves <span class="gun">23 Kasım</span></h4>
+  <div class="box def"><span class="lab">Recall</span> A group is <span class="hl">torsion</span> if every element has finite order. If every non-identity element has infinite order, the group is <span class="hl">torsion free</span>.</div>
+  <p class="trn">Örnek: her sonlu grup torsiyondur. <span class="mx">(\Z,+)</span> ve <span class="mx">(\R,+)</span> torsiyonsuzdur. <span class="mx">(\R^*,\cdot)</span> ikisi de değil: <span class="mx">o(-1)=2</span> ama <span class="mx">o(2)=\infty</span>.</p>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">f:G\to G_1</span> be an isomorphism. Then
+  <ol><li><span class="mx">f^{-1}</span> is an isomorphism.</li>
+  <li><span class="mx">G</span> is commutative iff <span class="mx">G_1</span> is commutative.</li>
+  <li><span class="mx">o(f(a))=o(a)</span> for all <span class="mx">a\in G</span>.</li>
+  <li><span class="mx">G</span> is a torsion group iff <span class="mx">G_1</span> is a torsion group.</li>
+  <li><span class="mx">G</span> is cyclic iff <span class="mx">G_1</span> is cyclic.</li></ol></div>
+  <div class="box proof"><span class="lab">Proof of (1)</span> <span class="pill">Ders: alıştırma</span> <span class="mx">f</span> is a bijection, so <span class="mx">f^{-1}:G_1\to G</span> exists and is a bijection. Let <span class="mx">c,d\in G_1</span>, <span class="mx">c=f(a)</span>, <span class="mx">d=f(b)</span>:
+  <span class="mx d">f^{-1}(cd)=f^{-1}\big(f(a)f(b)\big)=f^{-1}\big(f(ab)\big)=ab=f^{-1}(c)f^{-1}(d).</span> <span class="qed">∎</span>
+  <p class="trn">Bu yüzden “<span class="mx">G\simeq G_1</span>” simetrik bir ilişki: <span class="mx">G_1\simeq G</span> de doğru.</p></div>
+  <div class="box proof"><span class="lab">Proof of (2)</span>
+  <div class="steps"><b>(⇒)</b><div><span class="mx">G</span> commutative, <span class="mx">c,d\in G_1</span>. Since <span class="mx">f</span> is onto, <span class="mx">c=f(a)</span>, <span class="mx">d=f(b)</span>: <span class="mx">c*_1d=f(a)*_1f(b)=f(a*b)=f(b*a)=f(b)*_1f(a)=d*_1c</span>.</div>
+  <b>(⇐)</b><div><span class="mx">G_1</span> commutative, <span class="mx">a,b\in G</span>: <span class="mx">f(a*b)=f(a)*_1f(b)=f(b)*_1f(a)=f(b*a)</span>. Since <span class="mx">f</span> is one-one, <span class="mx">a*b=b*a</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">(⇒) için örtenlik, (⇐) için birebirlik kullanıldı. İzomorfizmanın iki özelliği de iş görüyor.</p></div>
+  <div class="box proof"><span class="lab">Proof of (3)</span> Let <span class="mx">o(a)=n</span> and <span class="mx">o(f(a))=m</span>.
+  <div class="steps"><b><span class="mx">m\mid n</span></b><div><span class="mx">f(a)^n\overset{\text{hom.}}=f(a^n)\overset{o(a)=n}=f(e)=e_1</span>, so <span class="mx">m\mid n</span>.</div>
+  <b><span class="mx">n\mid m</span></b><div><span class="mx">f(e)=e_1=f(a)^m=f(a^m)</span>, and since <span class="mx">f</span> is one-one, <span class="mx">a^m=e</span>. Thus <span class="mx">n\mid m</span>.</div>
+  <b>Conclude</b><div><span class="mx">m=n</span>, as needed. <span class="qed">∎</span></div></div>
+  <p class="trn">Sonsuz mertebe de korunur <span class="pill">Kitaptan ek</span>: <span class="mx">o(a)=\infty</span> iken <span class="mx">f(a)^m=e_1</span> olsaydı birebirlikten <span class="mx">a^m=e</span> çıkardı.</p></div>
+  <div class="box proof"><span class="lab">Proof of (4)</span> It follows from (3): <span class="mx">f</span> matches every element of <span class="mx">G</span> with an element of <span class="mx">G_1</span> of the same order (and <span class="mx">f^{-1}</span> does the same backwards). <span class="qed">∎</span></div>
+  <div class="box proof"><span class="lab">Proof of (5)</span>
+  <div class="steps"><b>(⇒)</b><div><span class="mx">G=\langle a\rangle</span>. Claim: <span class="mx">G_1=\langle f(a)\rangle</span>.</div>
+  <b>①</b><div><span class="mx">f(a)\in G_1\Rightarrow\langle f(a)\rangle\subseteq G_1</span>.</div>
+  <b>②</b><div>Let <span class="mx">g\in G_1</span>. <span class="mx">f</span> onto: <span class="mx">g=f(b)</span>, <span class="mx">b\in G=\langle a\rangle</span>, so <span class="mx">b=a^k</span>, <span class="mx">k\in\Z</span>. Then <span class="mx">g=f(a^k)=f(a)^k\in\langle f(a)\rangle</span>.</div>
+  <b>So</b><div><span class="mx">G_1=\langle f(a)\rangle</span> is cyclic.</div>
+  <b>(⇐)</b><div><span class="pill">Ders: alıştırma</span> Apply (⇒) to the isomorphism <span class="mx">f^{-1}:G_1\to G</span> from (1). <span class="qed">∎</span></div></div>
+  <p class="trn">(⇒) kısmında sadece örtenlik kullanıldı: <b>devirli bir grubun her homomorfik görüntüsü devirlidir</b>, üreteç de <span class="mx">f(a)</span>.</p></div>
+
+  <div class="box idea"><span class="lab">Idea — how to show two groups are NOT isomorphic</span>
+  <p>Find a property that an isomorphism would carry over, which one group has and the other doesn't.</p>
+  <table class="t"><tr><th>groups</th><th>different property</th></tr>
+  <tr><td><span class="mx">\Z_4</span> vs <span class="mx">V_4</span></td><td><span class="mx">\Z_4</span> has an element of order 4, <span class="mx">V_4</span> doesn't (cyclic vs not)</td></tr>
+  <tr><td><span class="mx">\Z_6</span> vs <span class="mx">S_3</span></td><td>commutative vs not</td></tr>
+  <tr><td><span class="mx">(\R^*,\cdot)</span> vs <span class="mx">(\R,+)</span></td><td><span class="mx">o(-1)=2</span>, but <span class="mx">\R</span> is torsion free</td></tr>
+  <tr><td><span class="mx">\Z</span> vs <span class="mx">\Q</span></td><td><span class="mx">\Z</span> cyclic, <span class="mx">\Q</span> not</td></tr>
+  <tr><td><span class="mx">\Z_5</span> vs <span class="mx">\Z_6</span></td><td>different orders, no bijection at all</td></tr></table>
+  <p class="trn">İzomorf olduğunu göstermek için bir fonksiyon kurmak gerekir. İzomorf <b>olmadığını</b> göstermek için korunan bir özelliğin bozulduğunu göstermek yeterli: mertebe, değişmelilik, devirlilik, belli mertebeli eleman sayısı, torsiyon.</p></div>
+
+  <div class="box prac"><span class="lab">Practice — isomorphisms</span>
+  <div class="pq"><span class="no">I1.</span>Is <span class="mx">\Z_4\simeq\Z_2\times\Z_2</span>? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner">In <span class="mx">\Z_2\times\Z_2</span> every element satisfies <span class="mx">x+x=0</span>, so all non-identity elements have order 2. In <span class="mx">\Z_4</span>, <span class="mx">o(\overline1)=4</span>. Orders are preserved, (3). <span class="ans">No</span>
+  <p class="trn">İkisi de 4 elemanlı ve değişmeli, ama eleman mertebeleri farklı.</p></div></details></div>
+  <div class="pq"><span class="no">I2.</span>Show that <span class="mx">(\Q,+)\not\simeq(\Z,+)</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Plan</b><div><span class="mx">\Z=\langle1\rangle</span> is cyclic. By (5) it is enough to show <span class="mx">\Q</span> is not cyclic.</div>
+  <b>Suppose</b><div><span class="mx">\Q=\langle r\rangle</span>, <span class="mx">r\ne0</span>. Then every rational is <span class="mx">kr</span>, <span class="mx">k\in\Z</span>.</div>
+  <b>Contradiction</b><div><span class="mx">\tfrac r2=kr\Rightarrow k=\tfrac12\notin\Z</span>.</div></div>
+  <span class="ans"><span class="mx">\Q</span> is not cyclic, so <span class="mx">\Q\not\simeq\Z</span></span>
+  <p class="trn">Toplamsal grupta <span class="mx">\langle r\rangle=\{kr\mid k\in\Z\}</span>, yani “kuvvet” burada katı demek.</p></div></details></div>
+  <div class="pq"><span class="no">I3.</span>Show that <span class="mx">(\R^*,\cdot)\not\simeq(\R,+)</span>, although <span class="mx">(\R^+,\cdot)\simeq(\R,+)</span>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>In <span class="mx">\R^*</span></b><div><span class="mx">(-1)^2=1</span>, so <span class="mx">o(-1)=2</span>.</div>
+  <b>In <span class="mx">\R</span></b><div><span class="mx">nx=0</span> with <span class="mx">n\ge1</span> forces <span class="mx">x=0</span>: every non-identity element has infinite order.</div>
+  <b>Conclude</b><div>An isomorphism would send <span class="mx">-1</span> to an element of order 2 in <span class="mx">\R</span>, by (3). There is none.</div>
+  <b><span class="mx">\R^+</span></b><div><span class="mx">\ln:\R^+\to\R</span> is the inverse of the isomorphism <span class="mx">e^x</span> from Example 3, and is an isomorphism by (1).</div></div>
+  <p class="trn"><span class="mx">\R^+</span>'da <span class="mx">-1</span> yok, sorun çıkaran eleman ortadan kalkınca izomorfizma kurulabiliyor.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.9.5 -->
+  <h4 class="sec" id="n-hom-cay">1.9.5 Cyclic groups up to isomorphism; Cayley's theorem <span class="gun">25 Kasım</span><span class="gun">1 Aralık</span></h4>
+  <div class="box idea"><span class="lab">Idea — isomorphic groups are the same group</span>
+  <p>Isomorphic groups are “the same group with renamed elements”. Two big consequences: (i) a cyclic group is determined by its order alone, (ii) <b>every</b> group, however abstract, can be renamed as a group of permutations.</p>
+  <p class="trn">İzomorf gruplar, elemanlarının adı değişmiş aynı gruptur. Bu bölümde iki sonuç var: devirli bir grubu yalnızca mertebesi belirler, ve her grup bir permütasyon grubu olarak yazılabilir (Cayley).</p></div>
+
+  <div class="box thm"><span class="lab">Theorem (lecture, 25 Kasım)</span> A cyclic group of order <span class="mx">n</span> is isomorphic to <span class="mx">\Z_n</span>. An infinite cyclic group is isomorphic to <span class="mx">\Z</span>.</div>
+  <div class="box proof"><span class="lab">Proof</span> Let <span class="mx">G=\langle a\rangle</span>, <span class="mx">|G|=n</span>. Define <span class="mx">f:G\to\Z_n</span>, <span class="mx">f(a^k)=\overline k</span>.
+  <div class="steps"><b>Key chain</b><div>For <span class="mx">k\ge l</span>: <span class="mx">a^k=a^l\iff a^{k-l}=e\iff n\mid k-l\iff\overline k=\overline l\iff f(a^k)=f(a^l)</span></div>
+  <b>Well-defined</b><div>the “<span class="mx">\Rightarrow</span>” direction of the chain</div>
+  <b>One-one</b><div>the “<span class="mx">\Leftarrow</span>” direction of the chain</div>
+  <b>Onto</b><div>every <span class="mx">\overline k\in\Z_n</span> is <span class="mx">f(a^k)</span></div>
+  <b>Hom.</b><div><span class="mx">g_1=a^k</span>, <span class="mx">g_2=a^l</span>: <span class="mx">f(g_1g_2)=f(a^{k+l})=\overline{k+l}=\overline k+\overline l=f(g_1)+f(g_2)</span></div></div>
+  Hence <span class="mx">f</span> is an isomorphism and <span class="mx">G\simeq\Z_n</span>.
+  <p><b>Infinite case</b> <span class="pill">Ders: alıştırma</span>. <span class="mx">G=\langle a\rangle</span> infinite, <span class="mx">f:G\to\Z</span>, <span class="mx">f(a^k)=k</span>. Since <span class="mx">o(a)=\infty</span>, <span class="mx">a^k=a^l\iff a^{k-l}=e\iff k=l</span>: this gives well-defined and one-one at once. Onto: <span class="mx">k=f(a^k)</span>. Hom.: <span class="mx">f(a^ka^l)=k+l=f(a^k)+f(a^l)</span>. <span class="qed">∎</span></p>
+  <p class="trn">Burada iyi tanımlılık gerçekten gerekli: aynı eleman <span class="mx">a^k=a^{k+n}</span> diye birden çok şekilde yazılabiliyor. Zincirin bir yönü iyi tanımlılığı, öbür yönü birebirliği veriyor.</p></div>
+  <div class="box thm"><span class="lab">Corollary (lecture)</span> Any two cyclic groups of the same order are isomorphic.</div>
+  <p class="trn">Örnek: <span class="mx">\langle(1\,2\,3)\rangle=A_3\simeq\Z_3</span>, <span class="mx">\{1,i,-1,-i\}\simeq\Z_4</span>, <span class="mx">U(\Z_5)=\{\overline1,\overline2,\overline3,\overline4\}=\langle\overline2\rangle\simeq\Z_4</span>. Asal mertebeli her grup devirli (1.5) olduğundan <span class="mx">p</span> elemanlı tek grup <span class="mx">\Z_p</span>'dir. Küçük grupların tam listesi: <a href="#n-small">1.11</a>.</p>
+
+  <div class="box thm"><span class="lab">Theorem (Cayley, lecture 25 Kasım, full proof 1 Aralık)</span> Every group <span class="mx">G</span> is isomorphic to a permutation group.</div>
+  <div class="box proof"><span class="lab">Proof</span>
+  <p><b>Step 1 — left multiplication is a permutation.</b> For <span class="mx">a\in G</span> define <span class="mx">\varphi_a:G\to G</span>, <span class="mx">\varphi_a(g)=ag</span> (25 Kasım: <span class="mx">f_a</span>).</p>
+  <div class="steps"><b>Well-defined, one-one</b><div><span class="mx">g_1=g_2\iff ag_1=ag_2\iff\varphi_a(g_1)=\varphi_a(g_2)</span> (cancel <span class="mx">a</span>)</div>
+  <b>Onto</b><div>Given <span class="mx">g</span>, solve <span class="mx">ax=g</span>: <span class="mx">x=a^{-1}g\in G</span>, and indeed <span class="mx">\varphi_a(a^{-1}g)=a(a^{-1}g)=g</span>.</div></div>
+  <p>So every <span class="mx">\varphi_a</span> is a permutation of the set <span class="mx">G</span>, i.e. an element of <span class="mx">S(G)</span>.</p>
+  <p><b>Step 2 — <span class="mx">F(G)=\{\varphi_a\mid a\in G\}</span> is a group under <span class="mx">\circ</span>.</b></p>
+  <div class="steps"><b>Identity</b><div><span class="mx">\varphi_e(g)=eg=g</span>, so <span class="mx">\varphi_e=\mathrm{id}</span>.</div>
+  <b>Closed</b><div><span class="mx">(\varphi_a\circ\varphi_b)(g)=\varphi_a(bg)=a(bg)=(ab)g=\varphi_{ab}(g)</span>, so <span class="mx">\varphi_a\circ\varphi_b=\varphi_{ab}\in F(G)</span>.</div>
+  <b>Inverses</b><div><span class="mx">\varphi_e=\varphi_{aa^{-1}}=\varphi_a\circ\varphi_{a^{-1}}</span> (and the other order), so <span class="mx">(\varphi_a)^{-1}=\varphi_{a^{-1}}\in F(G)</span>.</div></div>
+  <p>Hence <span class="mx">F(G)\le S(G)</span>, a permutation group.</p>
+  <p><b>Step 3 — <span class="mx">G\simeq F(G)</span>.</b> Let <span class="mx">\phi:G\to F(G)</span>, <span class="mx">\phi(a)=\varphi_a</span>.</p>
+  <div class="steps"><b>Well-def., one-one</b><div><span class="mx">a=b\iff ag=bg\ \forall g\in G\iff\varphi_a=\varphi_b\iff\phi(a)=\phi(b)</span> (for “<span class="mx">\Leftarrow</span>” take <span class="mx">g=e</span>)</div>
+  <b>Hom.</b><div><span class="mx">\phi(ab)=\varphi_{ab}=\varphi_a\circ\varphi_b=\phi(a)\circ\phi(b)</span></div>
+  <b>Onto</b><div>every <span class="mx">\varphi_a=\phi(a)</span></div></div>
+  Therefore <span class="mx">G\simeq F(G)</span>. <span class="qed">∎</span>
+  <p class="trn"><span class="mx">\varphi_a</span>, grubun elemanlarını soldan <span class="mx">a</span> ile çarparak karıştırır. Çarpım tablosunun her satırı her elemanı tam bir kez içerdiği için bu karıştırma bir permütasyondur. Sonuç: <span class="mx">n</span> elemanlı her grup <span class="mx">S_n</span>'in bir alt grubuna izomorftur.</p></div>
+  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık) — <span class="mx">G=\Z_3</span></span>
+  <p><span class="mx">\varphi_{\overline a}(\overline x)=\overline a+\overline x</span> (additive group, so “multiply” means add):</p>
+  <table class="t"><tr><th></th><th><span class="mx">\overline0</span></th><th><span class="mx">\overline1</span></th><th><span class="mx">\overline2</span></th><th>as a permutation</th></tr>
+  <tr><th><span class="mx">\varphi_{\overline0}</span></th><td><span class="mx">\overline0</span></td><td><span class="mx">\overline1</span></td><td><span class="mx">\overline2</span></td><td>identity</td></tr>
+  <tr><th><span class="mx">\varphi_{\overline1}</span></th><td><span class="mx">\overline1</span></td><td><span class="mx">\overline2</span></td><td><span class="mx">\overline0</span></td><td><span class="mx">(\overline0\,\overline1\,\overline2)</span></td></tr>
+  <tr><th><span class="mx">\varphi_{\overline2}</span></th><td><span class="mx">\overline2</span></td><td><span class="mx">\overline0</span></td><td><span class="mx">\overline1</span></td><td><span class="mx">(\overline0\,\overline2\,\overline1)</span></td></tr></table>
+  <p>Check of Step 2: <span class="mx">(\varphi_{\overline1}\circ\varphi_{\overline2})(\overline x)=\varphi_{\overline1}(\overline2+\overline x)=\overline1+\overline2+\overline x=\varphi_{\overline1+\overline2}(\overline x)=\varphi_{\overline0}(\overline x)</span>. So <span class="mx">\Z_3\simeq F(\Z_3)=\{\varphi_{\overline0},\varphi_{\overline1},\varphi_{\overline2}\}\simeq A_3\le S_3</span>.</p>
+  <p class="trn">Toplamsal grupta <span class="mx">\varphi_a</span> bir “kaydırma”: <span class="mx">\overline1</span> eklemek <span class="mx">\overline0\to\overline1\to\overline2\to\overline0</span> döngüsünü verir.</p></div>
+  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık) — <span class="mx">\Z_2\times\Z_2</span></span> Number the elements <span class="mx">(0,0),(1,0),(0,1),(1,1)</span> as <span class="mx">1,2,3,4</span>. Adding <span class="mx">(1,0)</span> swaps <span class="mx">1\leftrightarrow2</span> and <span class="mx">3\leftrightarrow4</span>, and so on:
+  <span class="mx d">\Z_2\times\Z_2\simeq\{(1),\,(1\,2)(3\,4),\,(1\,3)(2\,4),\,(1\,4)(2\,3)\}=V_4\le S_4.</span>
+  <p class="trn">Klein 4-grubunun <span class="mx">S_4</span> içindeki bilinen hâli, Cayley teoreminin ürettiği permütasyonların ta kendisi.</p></div>
+
+  <div class="box prac"><span class="lab">Practice — cyclic groups and Cayley</span>
+  <div class="pq"><span class="no">Y1.</span>The subgroup <span class="mx">\langle\overline3\rangle</span> of <span class="mx">\Z_{12}</span> and the subgroup <span class="mx">\langle(1\,2\,3\,4)\rangle</span> of <span class="mx">S_4</span>: are they isomorphic? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">\langle\overline3\rangle=\{\overline0,\overline3,\overline6,\overline9\}</span> is cyclic of order 4; <span class="mx">(1\,2\,3\,4)</span> has order 4, so its subgroup is cyclic of order 4. Both are <span class="mx">\simeq\Z_4</span>. <span class="ans">Yes</span>
+  <p class="trn">Devirli iki grubu karşılaştırırken sadece mertebelerine bak.</p></div></details></div>
+  <div class="pq"><span class="no">Y2.</span>Write the Cayley permutations <span class="mx">\varphi_{\overline a}</span> of <span class="mx">\Z_4</span> (as permutations of <span class="mx">\{\overline0,\overline1,\overline2,\overline3\}</span>). Which subgroup of <span class="mx">S_4</span> do you get (with <span class="mx">\overline k\leftrightarrow k+1</span>)? <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">\varphi_{\overline1}</span></b><div><span class="mx">\overline0\to\overline1\to\overline2\to\overline3\to\overline0</span>: <span class="mx">(1\,2\,3\,4)</span></div>
+  <b><span class="mx">\varphi_{\overline2}</span></b><div><span class="mx">\overline0\leftrightarrow\overline2</span>, <span class="mx">\overline1\leftrightarrow\overline3</span>: <span class="mx">(1\,3)(2\,4)</span></div>
+  <b><span class="mx">\varphi_{\overline3}</span></b><div><span class="mx">(1\,4\,3\,2)</span>, and <span class="mx">\varphi_{\overline0}=(1)</span></div></div>
+  <span class="ans"><span class="mx">\langle(1\,2\,3\,4)\rangle\le S_4</span></span>
+  <p class="trn"><span class="mx">\varphi_{\overline2}=\varphi_{\overline1}\circ\varphi_{\overline1}</span>, beklendiği gibi <span class="mx">(1\,2\,3\,4)^2=(1\,3)(2\,4)</span>.</p></div></details></div>
+  <div class="pq"><span class="no">Y3.</span>Show that an infinite cyclic group has exactly two generators. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Transfer</b><div><span class="mx">G\simeq\Z</span> by the theorem, and an isomorphism sends generators to generators (proof of (5) in 1.9.4). So count generators of <span class="mx">\Z</span>.</div>
+  <b>In <span class="mx">\Z</span></b><div><span class="mx">\langle m\rangle=m\Z</span>, which equals <span class="mx">\Z</span> iff <span class="mx">1\in m\Z</span> iff <span class="mx">m=\pm1</span>.</div>
+  <b>Back in <span class="mx">G=\langle a\rangle</span></b><div>the generators are <span class="mx">a</span> and <span class="mx">a^{-1}</span>.</div></div>
+  <span class="ans">exactly <span class="mx">a</span> and <span class="mx">a^{-1}</span></span>
+  <p class="trn">İzomorfizma yapısal her şeyi taşıdığı için soruyu en kolay modelde (<span class="mx">\Z</span>) çözüp geri getirdik.</p></div></details></div>
+  </div>
+
+  <div class="box tr"><span class="lab">Türkçe özet — 1.9</span>
+  <ul><li><b>Homomorfizma:</b> <span class="mx">f(ab)=f(a)f(b)</span>. Mono = birebir, epi = örten, izo = ikisi; <span class="mx">G\simeq G_1</span>.</li>
+  <li><b>Özellikler:</b> <span class="mx">f(e)=e_1</span>, <span class="mx">f(a^{-1})=f(a)^{-1}</span>, <span class="mx">f(a^k)=f(a)^k</span>; alt grubun görüntüsü ve ters görüntüsü alt grup; <span class="mx">G</span> değişmeli ⇒ <span class="mx">f(G)</span> değişmeli; <span class="mx">o(f(a))\mid o(a)</span>.</li>
+  <li><b>Çekirdek:</b> <span class="mx">\operatorname{Ker}f=\{a\mid f(a)=e_1\}\trianglelefteq G</span>; <span class="mx">f</span> birebir <span class="mx">\iff\operatorname{Ker}f=\{e\}</span>. Doğal homomorfizma <span class="mx">\pi(a)=aH</span>, <span class="mx">\operatorname{Ker}\pi=H</span>.</li>
+  <li><b>İzomorfizma korur:</b> değişmelilik, eleman mertebeleri, torsiyon, devirlilik; <span class="mx">f^{-1}</span> de izomorfizma.</li>
+  <li><b>Devirli gruplar:</b> <span class="mx">n</span> elemanlı devirli ⇒ <span class="mx">\simeq\Z_n</span>, sonsuz devirli ⇒ <span class="mx">\simeq\Z</span>.</li>
+  <li><b>Cayley:</b> <span class="mx">\varphi_a(g)=ag</span> ile her grup bir permütasyon grubuna izomorf: <span class="mx">G\simeq F(G)\le S(G)</span>.</li></ul></div>
+</section>
+<section class="sheet" id="n-isothm">
+  <div class="tab">1 · Ders Notları</div>
+  <h3 class="ch">1.10 Isomorphism Theorems and Automorphisms</h3>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">25 Kasım, 1 Aralık ve 2 Aralık dersleri · tahtadaki başlık: “5.2 Isomorphism and Correspondence Theorems” · her bölümden sonra çözümlü alıştırmalar</p>
+
+  <div class="box idea"><span class="lab">Idea — a homomorphism = “collapse the kernel”, then rename</span>
+  <p>Take <span class="mx">f:\Z\to\Z_3</span>, <span class="mx">a\mapsto\overline a</span>. It sends the whole coset <span class="mx">3\Z</span> to <span class="mx">\overline0</span>, the whole coset <span class="mx">1+3\Z</span> to <span class="mx">\overline1</span>, and <span class="mx">2+3\Z</span> to <span class="mx">\overline2</span>. So <span class="mx">f</span> does two things:</p>
+  <div class="steps"><b>1. Collapse</b><div>it glues each coset of <span class="mx">\operatorname{Ker}f=3\Z</span> into a single point: <span class="mx">\Z\to\Z/3\Z</span></div>
+  <b>2. Rename</b><div>it gives the glued points new names, one-one: <span class="mx">\Z/3\Z\to\Z_3</span>, <span class="mx">a+3\Z\mapsto\overline a</span></div></div>
+  <p>The <b>first isomorphism theorem</b> says this is true for every homomorphism: the image is the quotient by the kernel, renamed.</p>
+  <p class="trn">Her homomorfizma iki adımdır: önce çekirdeğin kosetlerini birer noktaya ezer (bölüm grubu), sonra bu noktalara birebir yeni isim verir. Bu yüzden <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>.</p></div>
+
+  <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span>
+  <ul><li><b>25 Kasım · 1 Aralık:</b> birinci izomorfizma teoremi (homomorfizmanın temel teoremi), ispatı ve örnekleri; <span class="mx">\Z/n\Z\simeq\Z_n</span>.</li>
+  <li><b>1 Aralık:</b> ikinci izomorfizma teoremi <span class="mx">H/(H\cap K)\simeq HK/K</span>, ispatı ve <span class="mx">4\Z,6\Z</span> örneği.</li>
+  <li><b>2 Aralık:</b> otomorfizmalar <span class="mx">\operatorname{Aut}(G)</span>, iç otomorfizmalar <span class="mx">\operatorname{Inn}(G)</span>, normalleyen ve merkezleyen; uygulama: <span class="mx">N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)</span> ve <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</li></ul></div>
+
+  <!-- ============================================================ 1.10.1 -->
+  <h4 class="sec" id="n-isothm-1">1.10.1 The first isomorphism theorem <span class="gun">25 Kasım</span><span class="gun">1 Aralık</span></h4>
+  <div class="box thm"><span class="lab">Theorem (First isomorphism theorem / Fundamental theorem of homomorphisms)</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism. Then <span class="mx">f(G)\le G_1</span> and
+  <span class="mx d">G/\operatorname{Ker}f\ \simeq\ f(G).</span>
+  In particular, if <span class="mx">f</span> is onto, then <span class="mx">f(G)=G_1</span> and <span class="mx">G/\operatorname{Ker}f\simeq G_1</span>.</div>
+  <p class="trn">Bölüm grubu <span class="mx">G/\operatorname{Ker}f</span> anlamlı, çünkü çekirdek normal (1.9.3). <span class="mx">f(G)\le G_1</span> ise 1.9.2'deki (3)'ten geliyor. <span class="mx">f</span> örten demek tam olarak <span class="mx">f(G)=G_1</span> demek.</p>
+  <div class="box proof"><span class="lab">Proof (lecture)</span> Write <span class="mx">K=\operatorname{Ker}f</span>, so <span class="mx">G/K=\{gK\mid g\in G\}</span>. Define
+  <span class="mx d">\varphi:G/K\to f(G),\qquad \varphi(aK)=f(a).</span>
+  <div class="steps"><b>Key chain</b><div><span class="mx">aK=bK\iff b^{-1}a\in K\iff f(b^{-1}a)=e_1\iff f(b)^{-1}f(a)=e_1\iff f(a)=f(b)\iff\varphi(aK)=\varphi(bK)</span></div>
+  <b>Well-defined</b><div>“<span class="mx">\Rightarrow</span>” of the chain: equal cosets give equal values, whichever representative we pick.</div>
+  <b>One-one</b><div>“<span class="mx">\Leftarrow</span>” of the chain.</div>
+  <b>Hom.</b><div><span class="mx">\varphi\big((aK)(bK)\big)=\varphi\big((ab)K\big)=f(ab)=f(a)f(b)=\varphi(aK)\varphi(bK)</span>, using <span class="mx">aK\cdot bK=abK</span>.</div>
+  <b>Onto</b><div>Every element of <span class="mx">f(G)</span> is <span class="mx">f(a)=\varphi(aK)</span> for some <span class="mx">a\in G</span>.</div></div>
+  Therefore <span class="mx">\varphi</span> is an isomorphism and <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>. <span class="qed">∎</span>
+  <p class="trn">Tanım kosetin temsilcisini kullanıyor (<span class="mx">aK\mapsto f(a)</span>), bu yüzden iyi tanımlılık şart: <span class="mx">aK=bK</span> iken <span class="mx">f(a)=f(b)</span> olmalı. Güzel olan şu ki aynı denklik zinciri ters yönde okununca birebirliği de veriyor. 1.9.5'teki devirli grup ispatıyla aynı numara.</p></div>
+  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık) — <span class="mx">\Z/3\Z\simeq\Z_3</span>, and <span class="mx">\Z/n\Z\simeq\Z_n</span></span>
+  <div class="steps"><b>The map</b><div><span class="mx">f:\Z\to\Z_3</span>, <span class="mx">f(a)=\overline a\ (\mathrm{mod}\ 3)</span>, a homomorphism (Example 4 of 1.9.3 with 3).</div>
+  <b>Kernel</b><div><span class="mx">\{a\in\Z\mid\overline a=\overline0\}=\{3k\mid k\in\Z\}=3\Z</span></div>
+  <b>Image</b><div><span class="mx">f</span> is onto, so <span class="mx">f(\Z)=\Z_3</span>.</div>
+  <b>F.I.T.</b><div><span class="mx">\Z/3\Z\simeq\Z_3</span>: <span class="mx">\{3\Z,\ 1+3\Z,\ 2+3\Z\}\to\{\overline0,\overline1,\overline2\}</span>.</div></div>
+  The same with <span class="mx">n</span> in place of 3: <span class="mx">\Z/n\Z\simeq\Z_n</span>.
+  <p class="trn">Tahtadaki resim: <span class="mx">\Z</span>'yi <span class="mx">3k</span>, <span class="mx">3k+1</span>, <span class="mx">3k+2</span> diye üç torbaya ayır; <span class="mx">f</span> her torbayı tek bir noktaya gönderir. Torbaların grubu <span class="mx">\Z/3\Z</span>, noktaların grubu <span class="mx">\Z_3</span>.</p></div>
+  <div class="box ex"><span class="lab">More examples</span> <span class="pill">Kitaptan ek</span> Each line: a homomorphism you already know (1.9), its kernel, its image, and what F.I.T. gives.
+  <table class="t"><tr><th>homomorphism</th><th>kernel</th><th>image</th><th>F.I.T.</th></tr>
+  <tr><td><span class="mx">|\cdot|:\R^*\to\R^*</span></td><td><span class="mx">\{1,-1\}</span></td><td><span class="mx">\R^+</span></td><td><span class="mx">\R^*/\{\pm1\}\simeq\R^+</span></td></tr>
+  <tr><td><span class="mx">\operatorname{sgn}:S_n\to\{\pm1\}</span></td><td><span class="mx">A_n</span></td><td><span class="mx">\{\pm1\}</span></td><td><span class="mx">S_n/A_n\simeq\Z_2</span></td></tr>
+  <tr><td><span class="mx">(a,b)\mapsto b:\Z\times\Z\to\Z</span></td><td><span class="mx">\Z\times\{0\}</span></td><td><span class="mx">\Z</span></td><td><span class="mx">(\Z\times\Z)/(\Z\times\{0\})\simeq\Z</span></td></tr>
+  <tr><td><span class="mx">\pi:G\to G/H</span></td><td><span class="mx">H</span></td><td><span class="mx">G/H</span></td><td>nothing new</td></tr>
+  <tr><td>identity <span class="mx">G\to G</span></td><td><span class="mx">\{e\}</span></td><td><span class="mx">G</span></td><td><span class="mx">G/\{e\}\simeq G</span></td></tr>
+  <tr><td>trivial <span class="mx">G\to G_1</span></td><td><span class="mx">G</span></td><td><span class="mx">\{e_1\}</span></td><td><span class="mx">G/G\simeq\{e\}</span></td></tr></table>
+  <p class="trn">Bölüm grubunu “tanımak” için yöntem: <span class="mx">G</span>'den tanıdık bir gruba, çekirdeği tam olarak <span class="mx">N</span> olan <b>örten</b> bir homomorfizma bul. O zaman <span class="mx">G/N</span> o tanıdık gruptur.</p></div>
+  <div class="box thm"><span class="lab">Corollary</span> <span class="pill">Kitaptan ek</span> If <span class="mx">G</span> is finite and <span class="mx">f:G\to G_1</span> a homomorphism, then <span class="mx">|G|=|\operatorname{Ker}f|\cdot|f(G)|</span>. In particular <span class="mx">|f(G)|</span> divides <span class="mx">|G|</span>.</div>
+  <p class="trn">Neden: <span class="mx">|f(G)|=|G/\operatorname{Ker}f|=|G|/|\operatorname{Ker}f|</span> (Lagrange). 1.9'daki K2 alıştırmasında gördüğümüz <span class="mx">3\cdot4=12</span> eşitliği bu.</p>
+
+  <div class="box prac"><span class="lab">Practice — first isomorphism theorem</span>
+  <div class="pq"><span class="no">F1.</span>Use the exponential map to identify the quotient: what is <span class="mx">\R/\{0\}</span>? And using <span class="mx">f:\Z_{12}\to\Z_{12}</span>, <span class="mx">\overline x\mapsto\overline{3x}</span> (kernel <span class="mx">\langle\overline4\rangle</span>), what is <span class="mx">\Z_{12}/\langle\overline4\rangle</span>? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>First</b><div><span class="mx">e^x:\R\to\R^+</span> is onto with kernel <span class="mx">\{0\}</span>, so <span class="mx">\R/\{0\}\simeq\R^+</span> (of course <span class="mx">\R/\{0\}\simeq\R</span> too).</div>
+  <b>Second</b><div>image <span class="mx">\langle\overline3\rangle=\{\overline0,\overline3,\overline6,\overline9\}</span>, cyclic of order 4.</div></div>
+  <span class="ans"><span class="mx">\Z_{12}/\langle\overline4\rangle\simeq\langle\overline3\rangle\simeq\Z_4</span></span>
+  <p class="trn">Görüntü <span class="mx">\Z_{12}</span>'nin tamamı değil; teorem <span class="mx">f(G)</span> ile konuşuyor, <span class="mx">G_1</span> ile değil.</p></div></details></div>
+  <div class="pq"><span class="no">F2.</span>Show that <span class="mx">(\Z\times\Z)/\langle(1,1)\rangle\simeq\Z</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Guess a map</b><div><span class="mx">f(a,b)=a-b</span>. It kills <span class="mx">(1,1)</span>.</div>
+  <b>Hom.</b><div><span class="mx">f\big((a,b)+(c,d)\big)=(a+c)-(b+d)=f(a,b)+f(c,d)</span></div>
+  <b>Onto</b><div><span class="mx">n=f(n,0)</span></div>
+  <b>Kernel</b><div><span class="mx">a-b=0\iff(a,b)=(a,a)=a(1,1)</span>, so <span class="mx">\operatorname{Ker}f=\langle(1,1)\rangle</span>.</div></div>
+  <span class="ans">by F.I.T., <span class="mx">(\Z\times\Z)/\langle(1,1)\rangle\simeq\Z</span></span>
+  <p class="trn">Asıl iş, bölmek istediğin alt grubu tam olarak öldüren bir homomorfizma tahmin etmek. Burada “koordinat farkı” <span class="mx">(1,1)</span>'in katlarını sıfıra gönderiyor.</p></div></details></div>
+  <div class="pq"><span class="no">F3.</span>Let <span class="mx">|G|=15</span> and <span class="mx">f:G\to\Z_{10}</span> a homomorphism. Show that <span class="mx">|f(G)|\in\{1,5\}</span>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>F.I.T.</b><div><span class="mx">|f(G)|=|G|/|\operatorname{Ker}f|</span> divides 15.</div>
+  <b>Lagrange in <span class="mx">\Z_{10}</span></b><div><span class="mx">f(G)\le\Z_{10}</span>, so <span class="mx">|f(G)|</span> divides 10.</div>
+  <b>Both</b><div><span class="mx">|f(G)|\mid\gcd(15,10)=5</span>.</div></div>
+  <span class="ans"><span class="mx">|f(G)|=1</span> or <span class="mx">5</span></span>
+  <p class="trn">Görüntünün mertebesi iki taraftan sıkışır: hem kaynağın mertebesini (F.I.T.), hem hedefin mertebesini (Lagrange) bölmeli.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.10.2 -->
+  <h4 class="sec" id="n-isothm-2">1.10.2 The second isomorphism theorem <span class="gun">1 Aralık</span></h4>
+  <div class="box thm"><span class="lab">Theorem (Second isomorphism theorem, lecture)</span> Let <span class="mx">H,K\le G</span> with <span class="mx">K\trianglelefteq G</span>. Then
+  <span class="mx d">H/(H\cap K)\ \simeq\ HK/K.</span></div>
+  <div class="box note"><span class="lab">Why everything makes sense</span> <span class="pill">Kitaptan ek</span>
+  <ul><li><span class="mx">HK=\{hk\mid h\in H,k\in K\}</span> is a subgroup of <span class="mx">G</span> because <span class="mx">K</span> is normal (<span class="mx">HK=KH</span>).</li>
+  <li><span class="mx">K\le HK</span> and <span class="mx">K\trianglelefteq G</span>, so <span class="mx">K\trianglelefteq HK</span>: the quotient <span class="mx">HK/K</span> exists.</li>
+  <li><span class="mx">H\cap K\trianglelefteq H</span>: it will be the kernel of a homomorphism in the proof.</li></ul></div>
+  <div class="box proof"><span class="lab">Proof (lecture)</span> Let <span class="mx">f:H\to HK/K</span>, <span class="mx">f(h)=hK</span>.
+  <div class="steps"><b>Well-defined</b><div><span class="mx">h_1=h_2\Rightarrow h_2^{-1}h_1=e\in K\Rightarrow h_1K=h_2K\Rightarrow f(h_1)=f(h_2)</span></div>
+  <b>Hom.</b><div><span class="mx">f(h_1h_2)=(h_1h_2)K=(h_1K)(h_2K)=f(h_1)f(h_2)</span></div>
+  <b>Onto</b><div>An element of <span class="mx">HK/K</span> is <span class="mx">hkK=hK</span> (since <span class="mx">k\in K</span>), and <span class="mx">hK=f(h)</span>.</div>
+  <b>Kernel</b><div><span class="mx">\operatorname{Ker}f=\{h\in H\mid f(h)=K\}=\{h\in H\mid hK=K\}=\{h\in H\mid h\in K\}=H\cap K</span></div>
+  <b>F.I.T.</b><div><span class="mx">H/\operatorname{Ker}f\simeq HK/K</span>, i.e. <span class="mx">H/(H\cap K)\simeq HK/K</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Desen hep aynı: doğru homomorfizmayı kur, örten olduğunu göster, çekirdeğini bul, birinci izomorfizma teoremini uygula. Örtenlikteki küçük hile: <span class="mx">k\in K</span> olduğundan <span class="mx">hkK=hK</span>, yani <span class="mx">HK/K</span>'nin her elemanının temsilcisini <span class="mx">H</span>'den seçebiliriz.</p></div>
+  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık)</span> In <span class="mx">(\Z,+)</span> take <span class="mx">H=4\Z</span>, <span class="mx">K=6\Z</span> (every subgroup is normal; “<span class="mx">HK</span>” is written <span class="mx">H+K</span>).
+  <div class="steps"><b><span class="mx">H\cap K</span></b><div>multiples of both 4 and 6 = multiples of <span class="mx">\operatorname{lcm}(4,6)=12</span>: <span class="mx">12\Z</span></div>
+  <b><span class="mx">H+K</span></b><div><span class="mx">\{4x+6y\}</span> = multiples of <span class="mx">\gcd(4,6)=2</span>: <span class="mx">2\Z</span></div>
+  <b>Theorem</b><div><span class="mx">4\Z/12\Z\ \simeq\ 2\Z/6\Z</span></div></div>
+  <p class="trn">Kontrol: iki taraf da 3 elemanlı. <span class="mx">4\Z/12\Z=\{12\Z,\,4+12\Z,\,8+12\Z\}</span>, <span class="mx">2\Z/6\Z=\{6\Z,\,2+6\Z,\,4+6\Z\}</span>; ikisi de <span class="mx">\Z_3</span>'e izomorf. <span class="mx">4x+6y</span> ifadesinin tam olarak 2'nin katlarını vermesi Bézout eşitliğinden.</p></div>
+  <div class="box thm"><span class="lab">Counting corollary</span> <span class="pill">Kitaptan ek</span> For finite <span class="mx">H,K</span> as in the theorem: <span class="mx">|HK|=\dfrac{|H|\,|K|}{|H\cap K|}</span>.</div>
+  <p class="trn">İki tarafın mertebesini eşitle: <span class="mx">|H|/|H\cap K|=|HK|/|K|</span>.</p>
+
+  <div class="box prac"><span class="lab">Practice — second isomorphism theorem</span>
+  <div class="pq"><span class="no">S1.</span>In <span class="mx">\Z</span>, take <span class="mx">H=6\Z</span>, <span class="mx">K=10\Z</span>. Find <span class="mx">H\cap K</span>, <span class="mx">H+K</span> and the isomorphism the theorem gives. <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">H\cap K=30\Z</span> (lcm), <span class="mx">H+K=2\Z</span> (gcd). <span class="ans"><span class="mx">6\Z/30\Z\simeq2\Z/10\Z</span></span>, both of order 5, so both <span class="mx">\simeq\Z_5</span>.
+  <p class="trn">Genel kural: <span class="mx">m\Z\cap n\Z=\operatorname{lcm}(m,n)\Z</span>, <span class="mx">m\Z+n\Z=\gcd(m,n)\Z</span>.</p></div></details></div>
+  <div class="pq"><span class="no">S2.</span>In <span class="mx">S_4</span>, take <span class="mx">H=S_3=\{\sigma\in S_4\mid\sigma(4)=4\}</span> and <span class="mx">K=V_4\trianglelefteq S_4</span>. Show <span class="mx">H\cap K=\{e\}</span> and deduce <span class="mx">HK=S_4</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Intersection</b><div>Every non-identity element of <span class="mx">V_4</span> moves 4, so none lies in <span class="mx">H</span>: <span class="mx">H\cap K=\{e\}</span>.</div>
+  <b>Count</b><div><span class="mx">|HK|=|H||K|/|H\cap K|=6\cdot4/1=24=|S_4|</span>.</div>
+  <b>Theorem</b><div><span class="mx">S_3\simeq S_3/\{e\}\simeq S_4/V_4</span>.</div></div>
+  <span class="ans"><span class="mx">HK=S_4</span> and <span class="mx">S_4/V_4\simeq S_3</span></span>
+  <p class="trn">İkinci izomorfizma teoremi zor bir bölüm grubunu (<span class="mx">S_4/V_4</span>) tanıdık bir gruba (<span class="mx">S_3</span>) çevirdi.</p></div></details></div>
+  <div class="pq"><span class="no">S3.</span>Let <span class="mx">K\trianglelefteq G</span> with <span class="mx">[G:K]=p</span> prime, and <span class="mx">H\le G</span> with <span class="mx">H\not\subseteq K</span>. Prove <span class="mx">HK=G</span> and <span class="mx">[H:H\cap K]=p</span>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Between</b><div><span class="mx">K\le HK\le G</span>, so <span class="mx">HK/K\le G/K</span>, a group of prime order <span class="mx">p</span>.</div>
+  <b>Lagrange</b><div><span class="mx">|HK/K|\in\{1,p\}</span>. It is not 1, since some <span class="mx">h\in H\setminus K</span> gives <span class="mx">hK\ne K</span>.</div>
+  <b>So</b><div><span class="mx">|HK/K|=p=|G/K|</span>, hence <span class="mx">HK=G</span>.</div>
+  <b>Theorem</b><div><span class="mx">H/(H\cap K)\simeq HK/K=G/K</span>, so <span class="mx">[H:H\cap K]=p</span>.</div></div>
+  <p class="trn">Örnek: <span class="mx">G=S_n</span>, <span class="mx">K=A_n</span> (<span class="mx">p=2</span>). Tek permütasyon içeren her <span class="mx">H</span> alt grubunun tam yarısı çift permütasyondur.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.10.3 -->
+  <h4 class="sec" id="n-isothm-aut">1.10.3 Automorphisms, normalizer, centralizer <span class="gun">2 Aralık</span></h4>
+  <div class="box idea"><span class="lab">Idea — the symmetries of a group</span>
+  <p>An isomorphism from a group to <b>itself</b> is a way of renaming the elements so that the multiplication table stays the same: a symmetry of the group. The most natural ones come from conjugation <span class="mx">b\mapsto aba^{-1}</span>.</p>
+  <p class="trn">Otomorfizma, grubun kendi üzerindeki simetrisi: elemanları karıştırıp çarpım tablosunu bozmayan eşleme. En doğal örnekleri eşlenik alma, yani <span class="mx">b\mapsto aba^{-1}</span>.</p></div>
+  <div class="box def"><span class="lab">Definition (lecture)</span> Let <span class="mx">G</span> be a group. An isomorphism from <span class="mx">G</span> onto <span class="mx">G</span> is called an <span class="hl">automorphism</span>. The set of all automorphisms of <span class="mx">G</span> is denoted <span class="mx">\operatorname{Aut}(G)</span>. Note: <span class="mx">(\operatorname{Aut}(G),\circ)</span> is a group.</div>
+  <p class="trn">Neden grup <span class="pill">Kitaptan ek</span>: iki izomorfizmanın bileşkesi izomorfizma, birim fonksiyon bir otomorfizma, ve bir izomorfizmanın tersi de izomorfizma (1.9.4, (1)). Bileşke zaten birleşmeli.</p>
+  <div class="box def"><span class="lab">Definition (lecture)</span> For <span class="mx">a\in G</span> define
+  <span class="mx d">\theta_a:G\to G,\qquad\theta_a(b)=aba^{-1}.</span>
+  The maps <span class="mx">\theta_a</span> (<span class="mx">a\in G</span>) are called the <span class="hl">inner automorphisms</span> of <span class="mx">G</span>; their set is <span class="mx">\operatorname{Inn}(G)</span>.</div>
+  <div class="box proof"><span class="lab">Why <span class="mx">\theta_a</span> is an automorphism</span> <span class="pill">Kitaptan ek</span>
+  <div class="steps"><b>Hom.</b><div><span class="mx">\theta_a(bc)=abca^{-1}=(aba^{-1})(aca^{-1})=\theta_a(b)\theta_a(c)</span> (insert <span class="mx">a^{-1}a=e</span>)</div>
+  <b>Bijective</b><div><span class="mx">\theta_{a^{-1}}(\theta_a(b))=a^{-1}(aba^{-1})a=b</span>, and the same in the other order: <span class="mx">\theta_{a^{-1}}</span> is the inverse map.</div></div></div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">\theta_a,\theta_b\in\operatorname{Inn}(G)</span>. Then
+  <ol><li><span class="mx">\theta_a\circ\theta_b=\theta_{ab}</span>,</li>
+  <li><span class="mx">(\theta_a)^{-1}=\theta_{a^{-1}}</span>,</li>
+  <li>for all <span class="mx">\alpha\in\operatorname{Aut}(G)</span>: <span class="mx">\alpha\circ\theta_a\circ\alpha^{-1}=\theta_{\alpha(a)}</span>.</li></ol>
+  Consequently <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span> (exercise).</div>
+  <div class="box proof"><span class="lab">Proof</span> <span class="pill">Ders: alıştırma</span>
+  <div class="steps"><b>(1)</b><div><span class="mx">(\theta_a\circ\theta_b)(x)=a(bxb^{-1})a^{-1}=(ab)x(ab)^{-1}=\theta_{ab}(x)</span></div>
+  <b>(2)</b><div>By (1), <span class="mx">\theta_a\circ\theta_{a^{-1}}=\theta_e=\mathrm{id}=\theta_{a^{-1}}\circ\theta_a</span>.</div>
+  <b>(3)</b><div><span class="mx">(\alpha\theta_a\alpha^{-1})(x)=\alpha\big(a\,\alpha^{-1}(x)\,a^{-1}\big)=\alpha(a)\,x\,\alpha(a)^{-1}=\theta_{\alpha(a)}(x)</span>, using that <span class="mx">\alpha</span> is a homomorphism and <span class="mx">\alpha(a^{-1})=\alpha(a)^{-1}</span>.</div>
+  <b>Inn ⊴ Aut</b><div>(1), (2) and <span class="mx">\theta_e=\mathrm{id}</span> show <span class="mx">\operatorname{Inn}(G)\le\operatorname{Aut}(G)</span>; (3) says every conjugate of an inner automorphism is again inner. <span class="qed">∎</span></div></div>
+  <p class="trn">(1) aslında <span class="mx">a\mapsto\theta_a</span>, <span class="mx">G\to\operatorname{Inn}(G)</span> fonksiyonunun örten bir homomorfizma olduğunu söylüyor. Birazdan çekirdeğini bulup birinci izomorfizma teoremini uygulayacağız.</p></div>
+
+  <div class="box def"><span class="lab">Definition (lecture)</span> Let <span class="mx">H\le G</span>.
+  <ul><li><span class="mx">N(H)=\{a\in G\mid aHa^{-1}=H\}</span> is the <span class="hl">normalizer</span> of <span class="mx">H</span> in <span class="mx">G</span>.</li>
+  <li><span class="mx">C(H)=\{a\in G\mid aha^{-1}=h\ \ \forall h\in H\}</span> is the <span class="hl">centralizer</span> of <span class="mx">H</span> in <span class="mx">G</span>.</li></ul>
+  Note: <span class="mx">C(H)\trianglelefteq N(H)</span>.</div>
+  <p class="trn">Normalleyen: <span class="mx">H</span>'yi <b>küme olarak</b> sabit bırakan elemanlar (elemanlar yer değiştirebilir). Merkezleyen: <span class="mx">H</span>'nin <b>her elemanını</b> tek tek sabit bırakan, yani her elemanıyla değişen elemanlar. Bu yüzden <span class="mx">C(H)\subseteq N(H)</span>. Özel durumlar: <span class="mx">H\trianglelefteq G\iff N(H)=G</span>, ve <span class="mx">C(G)=Z(G)</span> (merkez).</p>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">H\le G</span>. Then <span class="mx">N(H)/C(H)</span> is isomorphic to a subgroup of <span class="mx">\operatorname{Aut}(H)</span>.</div>
+  <div class="box proof"><span class="lab">Proof (sketch on the board, details filled in)</span> Define <span class="mx">\varphi:N(H)\to\operatorname{Aut}(H)</span>, <span class="mx">\varphi(a)=\theta_a|_H</span> (conjugation by <span class="mx">a</span>, restricted to <span class="mx">H</span>).
+  <div class="steps"><b>Well-defined</b><div>For <span class="mx">a\in N(H)</span>, <span class="mx">aHa^{-1}=H</span>, so <span class="mx">\theta_a|_H</span> maps <span class="mx">H</span> onto <span class="mx">H</span>; it is a one-one homomorphism (restriction of <span class="mx">\theta_a</span>), so <span class="mx">\theta_a|_H\in\operatorname{Aut}(H)</span>.</div>
+  <b>Hom.</b><div><span class="mx">\varphi(ab)=\theta_{ab}|_H=\theta_a|_H\circ\theta_b|_H=\varphi(a)\circ\varphi(b)</span>, by (1).</div>
+  <b>Kernel</b><div><span class="mx">\operatorname{Ker}\varphi=\{a\in N(H)\mid\theta_a|_H=\mathrm{id}\}=\{a\in N(H)\mid aba^{-1}=b\ \ \forall b\in H\}=C(H)</span></div>
+  <b>F.I.T.</b><div><span class="mx">N(H)/C(H)\simeq\varphi(N(H))\le\operatorname{Aut}(H)</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Not: <span class="mx">C(H)\subseteq N(H)</span> olduğu için çekirdekteki koşul <span class="mx">a\in N(H)</span> otomatik sağlanıyor. <span class="mx">C(H)\trianglelefteq N(H)</span> da buradan bedavaya çıkıyor: çekirdek her zaman normaldir.</p></div>
+  <div class="box thm"><span class="lab">Corollary (lecture)</span> For every group <span class="mx">G</span>: <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</div>
+  <div class="box proof"><span class="lab">Proof</span> Take <span class="mx">H=G</span> in the theorem. Then <span class="mx">N(G)=G</span>, <span class="mx">C(G)=Z(G)</span>, and the image <span class="mx">\varphi(G)=\{\theta_a\mid a\in G\}=\operatorname{Inn}(G)</span>. <span class="qed">∎</span>
+  <p class="trn">Yorum: iki eleman <span class="mx">a,b</span> aynı iç otomorfizmayı verir <span class="mx">\iff</span> <span class="mx">b^{-1}a\in Z(G)</span>. Merkezdeki elemanla eşlenik almak hiçbir şeyi değiştirmez.</p></div>
+  <div class="box ex"><span class="lab">Examples</span> <span class="pill">Kitaptan ek</span>
+  <ul><li><span class="mx">G</span> commutative: <span class="mx">\theta_a(b)=aba^{-1}=b</span>, so <span class="mx">\operatorname{Inn}(G)=\{\mathrm{id}\}</span>, matching <span class="mx">G/Z(G)=G/G</span>.</li>
+  <li><span class="mx">Z(S_3)=\{e\}</span>, so <span class="mx">\operatorname{Inn}(S_3)\simeq S_3</span>: the 6 elements give 6 different conjugations.</li>
+  <li><span class="mx">\operatorname{Aut}(\Z)=\{\mathrm{id},\,x\mapsto-x\}\simeq\Z_2</span>: an automorphism must send the generator <span class="mx">1</span> to a generator, <span class="mx">\pm1</span>. Here <span class="mx">\operatorname{Inn}(\Z)</span> is trivial, but <span class="mx">\operatorname{Aut}(\Z)</span> is not: not every automorphism is inner.</li></ul></div>
+
+  <div class="box prac"><span class="lab">Practice — automorphisms</span>
+  <div class="pq"><span class="no">A1.</span>Find <span class="mx">\operatorname{Aut}(\Z_5)</span>. How many elements does it have? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Determined by <span class="mx">\overline1</span></b><div>A homomorphism of the cyclic group <span class="mx">\Z_5</span> is <span class="mx">\overline k\mapsto k\cdot\alpha(\overline1)</span>.</div>
+  <b>Generators</b><div>An automorphism sends the generator <span class="mx">\overline1</span> to a generator: <span class="mx">\overline1,\overline2,\overline3,\overline4</span> (order 5).</div>
+  <b>Each works</b><div><span class="mx">\overline x\mapsto\overline{mx}</span> (<span class="mx">m=1,2,3,4</span>) is a homomorphism, one-one since its kernel is <span class="mx">\{\overline0\}</span>, hence onto (finite set).</div></div>
+  <span class="ans">4 automorphisms: <span class="mx">\overline x\mapsto\overline{mx}</span>, <span class="mx">m\in\{1,2,3,4\}</span></span>
+  <p class="trn">Genel olarak <span class="mx">|\operatorname{Aut}(\Z_n)|</span>, <span class="mx">\Z_n</span>'in üreteç sayısıdır: <span class="mx">n</span> ile aralarında asal sayıların sayısı.</p></div></details></div>
+  <div class="pq"><span class="no">A2.</span>In <span class="mx">S_3</span>, let <span class="mx">H=A_3=\langle(1\,2\,3)\rangle</span>. Find <span class="mx">N(H)</span> and <span class="mx">C(H)</span>, and check the theorem. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">N(H)</span></b><div><span class="mx">A_3\trianglelefteq S_3</span> (index 2), so <span class="mx">N(H)=S_3</span>.</div>
+  <b><span class="mx">C(H)</span></b><div><span class="mx">A_3</span> is commutative, so <span class="mx">A_3\subseteq C(H)</span>. A transposition does not commute with <span class="mx">(1\,2\,3)</span>: <span class="mx">(1\,2)(1\,2\,3)(1\,2)^{-1}=(1\,3\,2)</span>. So <span class="mx">C(H)=A_3</span>.</div>
+  <b>Theorem</b><div><span class="mx">N(H)/C(H)=S_3/A_3\simeq\Z_2</span> embeds in <span class="mx">\operatorname{Aut}(A_3)\simeq\operatorname{Aut}(\Z_3)=\{\mathrm{id},x\mapsto-x\}\simeq\Z_2</span>.</div></div>
+  <span class="ans"><span class="mx">N(H)=S_3</span>, <span class="mx">C(H)=A_3</span></span>
+  <p class="trn">Burada gömme aslında örten: transpozisyonla eşlenik almak <span class="mx">A_3</span>'ün tek aşikâr olmayan otomorfizmasını (<span class="mx">b\mapsto b^2</span>) veriyor.</p></div></details></div>
+  <div class="pq"><span class="no">A3.</span>Prove: if <span class="mx">\operatorname{Inn}(G)</span> is cyclic, then <span class="mx">G</span> is commutative (so <span class="mx">\operatorname{Inn}(G)</span> is trivial). <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Corollary</b><div><span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>, so <span class="mx">G/Z(G)</span> is cyclic (1.9.4, (5)).</div>
+  <b>Recall (1.7)</b><div>If <span class="mx">G/Z(G)</span> is cyclic, then <span class="mx">G</span> is commutative.</div>
+  <b>Then</b><div><span class="mx">Z(G)=G</span> and <span class="mx">\operatorname{Inn}(G)\simeq G/G</span> is trivial.</div></div>
+  <p class="trn">1.7'deki “<span class="mx">G/Z(G)</span> devirli ⇒ <span class="mx">G</span> değişmeli” teoreminin otomorfizma diliyle söylenişi. 1.11'de 2p mertebeli grupları incelerken aynı teoremi kullanacağız.</p></div></details></div>
+  </div>
+
+  <div class="box tr"><span class="lab">Türkçe özet — 1.10</span>
+  <ul><li><b>Birinci izomorfizma teoremi:</b> <span class="mx">f:G\to G_1</span> homomorfizma ⇒ <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>; <span class="mx">f</span> örtense <span class="mx">G/\operatorname{Ker}f\simeq G_1</span>. İspat: <span class="mx">\varphi(aK)=f(a)</span>, iyi tanımlılık ve birebirlik aynı zincirden.</li>
+  <li>Örnekler: <span class="mx">\Z/n\Z\simeq\Z_n</span>, <span class="mx">\R^*/\{\pm1\}\simeq\R^+</span>, <span class="mx">S_n/A_n\simeq\Z_2</span>. Sonlu grupta <span class="mx">|G|=|\operatorname{Ker}f|\,|f(G)|</span>.</li>
+  <li><b>İkinci izomorfizma teoremi:</b> <span class="mx">H\le G</span>, <span class="mx">K\trianglelefteq G</span> ⇒ <span class="mx">H/(H\cap K)\simeq HK/K</span>. Örnek: <span class="mx">4\Z/12\Z\simeq2\Z/6\Z</span>.</li>
+  <li><b>Otomorfizma:</b> <span class="mx">G\to G</span> izomorfizma; <span class="mx">\operatorname{Aut}(G)</span> bir grup. İç otomorfizma <span class="mx">\theta_a(b)=aba^{-1}</span>; <span class="mx">\theta_a\theta_b=\theta_{ab}</span>, <span class="mx">\theta_a^{-1}=\theta_{a^{-1}}</span>, <span class="mx">\alpha\theta_a\alpha^{-1}=\theta_{\alpha(a)}</span>, <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span>.</li>
+  <li><span class="mx">N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)</span> ve <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</li></ul></div>
+</section>
+<section class="sheet" id="n-small">
+  <div class="tab">1 · Ders Notları · son hafta ★</div>
+  <h3 class="ch">1.11 Groups of Small Order</h3>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">25 Kasım, 1 Aralık ve 2 Aralık dersleri · her bölümden sonra çözümlü alıştırmalar</p>
+
+  <div class="box idea"><span class="lab">Idea — up to isomorphism, there are few groups</span>
+  <p>There are infinitely many sets with 4 elements, so the question “what are all groups of order 4?” is hopeless. The right question is “how many groups of order 4 are there <b>up to isomorphism</b>?”, i.e. how many different multiplication tables, ignoring the names of the elements. Answer: 2.</p>
+  <p>The tools are always the same: Lagrange (orders of elements divide <span class="mx">|G|</span>), “cyclic ⇒ <span class="mx">\Z_n</span>” (1.9.5), and a few relations between generators.</p>
+  <p class="trn">“İzomorfizma farkıyla” saymak: adları farklı ama tablosu aynı grupları bir kez sayıyoruz. Bu konuda 8'e kadar bütün grupları belirliyoruz ve <span class="mx">2p</span> mertebeli grupların yapısına bakıyoruz.</p></div>
+
+  <div class="box ex"><span class="lab">Table (lecture, 1 Aralık) — groups of order ≤ 8</span>
+  <table class="t"><tr><th>order</th><th>groups (up to <span class="mx">\simeq</span>)</th><th>why</th></tr>
+  <tr><td>1</td><td><span class="mx">\{e\}</span></td><td></td></tr>
+  <tr><td>2, 3, 5, 7</td><td><span class="mx">\Z_2,\ \Z_3,\ \Z_5,\ \Z_7</span></td><td>prime order ⇒ cyclic (1.5) ⇒ <span class="mx">\Z_p</span> (1.9.5)</td></tr>
+  <tr><td>4</td><td><span class="mx">\Z_4</span> or Klein-4 <span class="mx">V_4</span></td><td>1.11.1</td></tr>
+  <tr><td>6</td><td><span class="mx">\Z_6</span> or <span class="mx">S_3</span></td><td>1.11.1</td></tr>
+  <tr><td>8</td><td>“?” on the board. Non-commutative ones: <span class="mx">D_8</span>, <span class="mx">Q_8</span></td><td>1.11.2</td></tr></table>
+  <p class="trn">8 mertebeli gruplar tahtada “?” olarak kaldı; 2 Aralık'ta değişmeli olmayan iki tanesi (<span class="mx">D_8</span>, <span class="mx">Q_8</span>) tanımlandı. Tam liste <span class="pill">Kitaptan ek</span>: üç değişmeli grup <span class="mx">\Z_8,\ \Z_4\times\Z_2,\ \Z_2\times\Z_2\times\Z_2</span> ve iki değişmeli olmayan <span class="mx">D_8,\ Q_8</span>, toplam 5 (ispatı bu derste yok).</p></div>
+
+  <!-- ============================================================ 1.11.1 -->
+  <h4 class="sec" id="n-small-46">1.11.1 Groups of order 4 and 6 <span class="gun">25 Kasım</span><span class="gun">1 Aralık</span></h4>
+  <div class="box thm"><span class="lab">Theorem (lecture, 25 Kasım)</span> There are only two groups of order 4 (up to isomorphism): <span class="mx">\Z_4</span> and the Klein 4-group <span class="mx">V_4</span>.</div>
+  <div class="box proof"><span class="lab">Proof</span>
+  <div class="steps"><b>Cyclic</b><div>If <span class="mx">G</span> is cyclic of order 4, then <span class="mx">G\simeq\Z_4</span> (1.9.5).</div>
+  <b>Not cyclic</b><div>Then no element has order 4. By Lagrange orders divide 4, so every non-identity element has order 2: <span class="mx">G=\{e,a,b,c\}</span>, <span class="mx">o(a)=o(b)=o(c)=2</span>.</div>
+  <b>Why <span class="mx">ab=c</span>?</b><div><span class="mx">ab\ne e</span> (else <span class="mx">b=a^{-1}=a</span>), <span class="mx">ab\ne a</span> (else <span class="mx">b=e</span>), <span class="mx">ab\ne b</span> (else <span class="mx">a=e</span>). Only <span class="mx">c</span> is left. Similarly <span class="mx">bc=a</span>, <span class="mx">ac=b</span>.</div>
+  <b>Conclude</b><div>The whole table is forced: <span class="mx">G</span> is the Klein 4-group. <span class="qed">∎</span></div></div>
+  <table class="t"><tr><th>·</th><th>e</th><th>a</th><th>b</th><th>c</th></tr><tr><th>e</th><td>e</td><td>a</td><td>b</td><td>c</td></tr><tr><th>a</th><td>a</td><td>e</td><td>c</td><td>b</td></tr><tr><th>b</th><td>b</td><td>c</td><td>e</td><td>a</td></tr><tr><th>c</th><td>c</td><td>b</td><td>a</td><td>e</td></tr></table>
+  <p class="trn">Tahtadaki “why?” sorusunun cevabı: <span class="mx">ab</span> dört elemandan biri olmak zorunda; <span class="mx">e</span>, <span class="mx">a</span>, <span class="mx">b</span> olamayacağı için <span class="mx">c</span>. Tablo tamamen belirlendiği için devirli olmayan her 4 elemanlı grup aynı tabloya sahip: <span class="mx">V_4\simeq\Z_2\times\Z_2</span>.</p></div>
+
+  <div class="box thm"><span class="lab">Theorem (lecture, 25 Kasım; again 1 Aralık)</span> There are only two groups of order 6 (up to isomorphism): <span class="mx">\Z_6</span> and <span class="mx">S_3</span>.</div>
+  <div class="box proof"><span class="lab">Proof</span> Let <span class="mx">|G|=6</span>. Orders of elements divide 6.
+  <div class="steps"><b>An element of order 2</b><div>Pair each <span class="mx">x</span> with <span class="mx">x^{-1}</span>. Elements with <span class="mx">x\ne x^{-1}</span> come in pairs, so they use up an even number of elements. <span class="mx">|G|=6</span> is even, so the elements with <span class="mx">x=x^{-1}</span> are also even in number; <span class="mx">e</span> is one of them, so there is at least one more: <span class="mx">\exists a\ne e</span>, <span class="mx">a^2=e</span>, <span class="mx">o(a)=2</span>.</div>
+  <b>Not all of order 2</b><div>If <span class="mx">x^2=e</span> for all <span class="mx">x</span>, then <span class="mx">G</span> is commutative and <span class="mx">\{e,a,b,ab\}</span> is a subgroup of order 4; but <span class="mx">4\nmid6</span> (Lagrange). So some <span class="mx">b</span> has <span class="mx">o(b)=3</span> or <span class="mx">6</span>.</div>
+  <b>Abelian case (1 Aralık)</b><div>If <span class="mx">o(b)=6</span>, <span class="mx">G=\langle b\rangle\simeq\Z_6</span>. If <span class="mx">o(b)=3</span>: <span class="mx">ab=ba</span> and <span class="mx">\gcd(2,3)=1</span> give <span class="mx">o(ab)=\operatorname{lcm}(2,3)=6</span>, so again <span class="mx">G=\langle ab\rangle\simeq\Z_6</span>.</div>
+  <b>Non-abelian case</b><div>No element of order 6 (else cyclic, hence abelian), so <span class="mx">o(b)=3</span>. <span class="mx">H=\langle b\rangle=\{e,b,b^2\}</span>, <span class="mx">[G:H]=6/3=2</span>, so <span class="mx">H\trianglelefteq G</span> and <span class="mx">G=H\cup aH=\{e,b,b^2,a,ab,ab^2\}</span>.</div>
+  <b>Three cases</b><div>Normality: <span class="mx">aba^{-1}\in H</span>, so ① <span class="mx">aba^{-1}=e</span>, ② <span class="mx">aba^{-1}=b</span>, or ③ <span class="mx">aba^{-1}=b^2</span>.</div>
+  <b>①</b><div><span class="mx">ab=a\Rightarrow b=e</span>: contradiction.</div>
+  <b>②</b><div><span class="mx">ab=ba\Rightarrow o(ab)=\operatorname{lcm}(o(a),o(b))=6</span>: <span class="mx">G</span> cyclic, hence abelian, contradiction.</div>
+  <b>③</b><div><span class="mx">aba^{-1}=b^2</span>, i.e. <span class="mx">ab=b^2a</span>. Then <span class="mx">G=\langle a,b : o(a)=2,\ o(b)=3,\ ab=b^2a\rangle</span>: these rules fix the whole table, and <span class="mx">S_3</span> obeys the same rules. Thus <span class="mx">G\simeq S_3</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Tahtadaki “why?”lar: (i) çift mertebeli grupta 2 mertebeli eleman vardır, çünkü <span class="mx">x\ne x^{-1}</span> olan elemanlar ikişer ikişer eşleşir. (ii) Her eleman için <span class="mx">x^2=e</span> ise <span class="mx">ab=(ab)^{-1}=b^{-1}a^{-1}=ba</span>, grup değişmeli ve <span class="mx">\{e,a,b,ab\}</span> kapalı bir alt grup; 4, 6'yı bölmediği için imkânsız. 25 Kasım'daki ispat doğrudan “devirli değilse” diye başlıyordu, 1 Aralık'ta değişmeli / değişmeli olmayan diye ikiye ayrıldı; içerik aynı.</p></div>
+  <div class="box ex"><span class="lab">Check in <span class="mx">S_3</span> (lecture, 25 Kasım · 1 Aralık)</span>
+  <p>Orders in <span class="mx">S_3</span>: <span class="mx">o((1))=1</span>; <span class="mx">o((1\,2))=o((1\,3))=o((2\,3))=2</span>; <span class="mx">o((1\,2\,3))=o((1\,3\,2))=3</span>. For every transposition <span class="mx">a</span> and 3-cycle <span class="mx">b</span>:</p>
+  <span class="mx d">(1\,2)(1\,2\,3)(1\,2)^{-1}=(1\,3)(1\,2\,3)(1\,3)^{-1}=(2\,3)(1\,2\,3)(2\,3)^{-1}=(1\,3\,2)=(1\,2\,3)^2,</span>
+  <span class="mx d">(1\,2)(1\,3\,2)(1\,2)^{-1}=(1\,3)(1\,3\,2)(1\,3)^{-1}=(2\,3)(1\,3\,2)(2\,3)^{-1}=(1\,2\,3)=(1\,3\,2)^2.</span>
+  <p>With <span class="mx">a=(1\,2)</span>, <span class="mx">b=(1\,2\,3)</span> (1 Aralık):</p><span class="mx d">S_3=\{(1),\ \underbrace{(1\,2)}_{a},\ \underbrace{(1\,3)}_{ab^2},\ \underbrace{(2\,3)}_{ab},\ \underbrace{(1\,2\,3)}_{b},\ \underbrace{(1\,3\,2)}_{b^2}\}=\langle a,b : o(a)=2,\ o(b)=3,\ ab=b^2a\rangle</span>
+  <p class="trn">Permütasyon çarpımı sağdan sola. Bir 2-devirle eşlenik almak 3-devrin yönünü ters çevirir. Kontrol: <span class="mx">ab=(1\,2)(1\,2\,3)=(2\,3)</span> (önce <span class="mx">b</span>, sonra <span class="mx">a</span>).</p></div>
+
+  <div class="box prac"><span class="lab">Practice — orders 4 and 6</span>
+  <div class="pq"><span class="no">Q1.</span>Which known group is <span class="mx">U(\Z_{10})=\{\overline1,\overline3,\overline7,\overline9\}</span> (multiplication mod 10) isomorphic to? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">\overline3^2=\overline9</span>, <span class="mx">\overline3^3=\overline{27}=\overline7</span>, <span class="mx">\overline3^4=\overline{21}=\overline1</span>: <span class="mx">o(\overline3)=4</span>, so the group is cyclic of order 4. <span class="ans"><span class="mx">\Z_4</span></span>
+  <p class="trn">4 elemanlı bir grupta 4 mertebeli bir eleman bulmak yeter; bulamasaydık cevap <span class="mx">V_4</span> olurdu.</p></div></details></div>
+  <div class="pq"><span class="no">Q2.</span>Which known group is <span class="mx">U(\Z_8)=\{\overline1,\overline3,\overline5,\overline7\}</span> isomorphic to? <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">\overline3^2=\overline9=\overline1</span>, <span class="mx">\overline5^2=\overline{25}=\overline1</span>, <span class="mx">\overline7^2=\overline{49}=\overline1</span>. No element of order 4, so the group is not cyclic. By the order-4 theorem it is the Klein group. <span class="ans"><span class="mx">V_4</span></span>
+  <p class="trn">Q1 ile karşılaştır: ikisi de 4 elemanlı birimler grubu ama biri devirli, biri değil. Ayırt eden şey eleman mertebeleri.</p></div></details></div>
+  <div class="pq"><span class="no">Q3.</span>Let <span class="mx">G</span> be a non-commutative group of order 6. How many elements of order 2 and of order 3 does it have? <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Identify</b><div>Non-commutative, so by the theorem <span class="mx">G\simeq S_3</span>.</div>
+  <b>Count in <span class="mx">S_3</span></b><div>3 transpositions (order 2), 2 three-cycles (order 3).</div>
+  <b>Transfer</b><div>An isomorphism preserves orders (1.9.4), so the counts are the same in <span class="mx">G</span>.</div></div>
+  <span class="ans">3 elements of order 2, 2 elements of order 3</span>
+  <p class="trn">Sınıflandırmanın gücü: soyut bir grubu tanıdık bir gruba çevirip orada sayıyoruz, izomorfizma da sonucu geri taşıyor.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.11.2 -->
+  <h4 class="sec" id="n-small-8">1.11.2 Order 8: the dihedral group <span class="mx">D_8</span> and the quaternion group <span class="mx">Q_8</span> <span class="gun">2 Aralık</span></h4>
+  <div class="box idea"><span class="lab">Idea — the symmetries of a square</span>
+  <p>Label the corners of a square <span class="mx">1,2,3,4</span> (clockwise from top-left). Let <span class="mx">a</span> = rotation by <span class="mx">90^\circ</span> and <span class="mx">b</span> = the flip about the diagonal through corners 1 and 3.</p>
+  <div class="steps"><b><span class="mx">a</span></b><div>four rotations bring the square back: <span class="mx">o(a)=4</span>. As a permutation of corners: <span class="mx">a=(1\,2\,3\,4)</span>.</div>
+  <b><span class="mx">b</span></b><div>flipping twice brings it back: <span class="mx">o(b)=2</span>. It fixes 1 and 3 and swaps 2, 4: <span class="mx">b=(2\,4)</span>.</div>
+  <b>The rule</b><div>“rotate, then flip” = “flip, then rotate three times”: <span class="mx">ba=a^3b</span> (the board drew both sides square by square).</div></div>
+  <p class="trn">Karenin 8 simetrisi var: 4 dönme (<span class="mx">e,a,a^2,a^3</span>) ve 4 yansıma (<span class="mx">b,ab,a^2b,a^3b</span>). Dönme ile yansıma değişmez; yansımadan sonra dönmenin yönü tersine çevrilir: <span class="mx">ba=a^{-1}b=a^3b</span>.</p></div>
+  <div class="box def"><span class="lab">Definition (lecture)</span> A group <span class="mx">G</span> is called the <span class="hl">dihedral group of order 8</span> if <span class="mx">G=\langle a,b\rangle</span> with
+  <span class="mx d">o(a)=4,\qquad o(b)=2,\qquad ba=a^3b.</span>
+  It is denoted <span class="mx">D_8</span> (some books write <span class="mx">D_4</span>).</div>
+  <div class="box ex"><span class="lab">Examples (lecture)</span>
+  <ul><li><b>Matrices:</b> <span class="mx">A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>, <span class="mx">B=\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}</span>. Check: <span class="mx">A^2=-I</span>, so <span class="mx">o(A)=4</span>; <span class="mx">B^2=I</span>; <span class="mx">BA=\begin{bmatrix}-1&amp;0\\0&amp;1\end{bmatrix}=A^3B</span>. So <span class="mx">\langle A,B\rangle\simeq D_8</span>.</li>
+  <li><b>Permutations:</b> <span class="mx">a=(1\,2\,3\,4)</span>, <span class="mx">b=(2\,4)\in S_4</span>. <span class="mx">o(a)=4</span>, <span class="mx">o(b)=2</span>, and <span class="mx">ba=(1\,4)(2\,3)=a^3b</span>. So <span class="mx">\langle a,b\rangle\le S_4</span> is a dihedral group of order 8.</li></ul>
+  <p class="trn">Permütasyonda sağdan sola: <span class="mx">ba</span> için önce <span class="mx">a</span>. <span class="mx">1\to2\to4</span>, <span class="mx">4\to1\to1</span>, <span class="mx">2\to3\to3</span>, <span class="mx">3\to4\to2</span>: <span class="mx">(1\,4)(2\,3)</span>. <span class="mx">a^3b=(1\,4\,3\,2)(2\,4)</span> de aynı sonucu verir.</p></div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">G=\langle a,b\rangle</span> be a dihedral group of order 8. Then
+  <ol><li><span class="mx">G=\{a^ib^j\mid0\le i\lt4,\ 0\le j\lt2\}=\{e,a,a^2,a^3,b,ab,a^2b,a^3b\}</span>,</li>
+  <li><span class="mx">G</span> has exactly 8 elements,</li>
+  <li><span class="mx">G</span> is a non-commutative group of order 8.</li></ol></div>
+  <div class="box proof"><span class="lab">Proof</span> <span class="pill">Ders: alıştırma</span>
+  <div class="steps"><b>(1) Move <span class="mx">b</span> to the right</b><div>The rule <span class="mx">ba=a^3b</span> lets us push every <span class="mx">b</span> past every <span class="mx">a</span> (each time <span class="mx">a</span> becomes <span class="mx">a^3</span>). So every product of <span class="mx">a</span>'s and <span class="mx">b</span>'s equals some <span class="mx">a^ib^j</span>; reduce <span class="mx">i</span> mod 4 and <span class="mx">j</span> mod 2.</div>
+  <b>(2) <span class="mx">b\notin\langle a\rangle</span></b><div>If <span class="mx">b=a^k</span>, then <span class="mx">b</span> commutes with <span class="mx">a</span>: <span class="mx">ab=ba=a^3b\Rightarrow a=a^3\Rightarrow a^2=e</span>, contradicting <span class="mx">o(a)=4</span>.</div>
+  <b>(2) Count</b><div>So <span class="mx">\langle a\rangle=\{e,a,a^2,a^3\}</span> and the coset <span class="mx">\langle a\rangle b=\{b,ab,a^2b,a^3b\}</span> are disjoint: exactly 8 elements.</div>
+  <b>(3)</b><div>If <span class="mx">ab=ba</span>, then <span class="mx">ab=a^3b\Rightarrow a^2=e</span>, contradiction. <span class="qed">∎</span></div></div>
+  <p class="trn">Kural kısaca: <span class="mx">b\,a^i=a^{-i}\,b</span>. Bununla her kelimeyi “önce <span class="mx">a</span>'lar, sonra <span class="mx">b</span>” biçimine getiriyoruz.</p></div>
+
+  <div class="box def"><span class="lab">Definition (lecture)</span> <span class="mx">G=\langle a,b\rangle</span> is called the <span class="hl">quaternion group</span> if
+  <span class="mx d">o(a)=4,\qquad a^2=b^2,\qquad ba=a^3b.</span>
+  It is denoted <span class="mx">Q_8</span>.</div>
+  <div class="box ex"><span class="lab">Example (lecture)</span> <span class="mx">A=\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}</span>, <span class="mx">B=\begin{bmatrix}0&amp;i\\i&amp;0\end{bmatrix}</span> (<span class="mx">i^2=-1</span>). Check: <span class="mx">A^2=-I=B^2</span>, <span class="mx">o(A)=4</span>, <span class="mx">BA=\begin{bmatrix}-i&amp;0\\0&amp;i\end{bmatrix}=A^3B</span>. So <span class="mx">\langle A,B\rangle</span> is the quaternion group.
+  <p class="trn">Fark sadece <span class="mx">B</span>'de: <span class="mx">D_8</span>'de <span class="mx">B^2=I</span>, burada <span class="mx">B^2=-I=A^2</span>. Bu küçük fark grubu tamamen değiştiriyor.</p></div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">G=\langle a,b\rangle</span> be the quaternion group. Then
+  <ol><li><span class="mx">G=\{a^ib^j\mid0\le i\lt4,\ 0\le j\lt2\}=\{e,a,a^2,a^3,b,ab,a^2b,a^3b\}</span>,</li>
+  <li><span class="mx">G</span> has exactly 8 elements,</li>
+  <li><span class="mx">G</span> is non-commutative of order 8.</li></ol></div>
+  <div class="box proof"><span class="lab">Proof</span> <span class="pill">Ders: alıştırma</span> Same as for <span class="mx">D_8</span>, with one change: <span class="mx">b^2=a^2\in\langle a\rangle</span>, so powers <span class="mx">b^j</span> with <span class="mx">j\ge2</span> are absorbed into the <span class="mx">a</span>-part and <span class="mx">j\in\{0,1\}</span> is enough. <span class="mx">b\notin\langle a\rangle</span> and non-commutativity follow exactly as before from <span class="mx">ba=a^3b</span> and <span class="mx">a^2\ne e</span>. <span class="qed">∎</span></div>
+
+  <div class="box thm"><span class="lab">Exercise (lecture): <span class="mx">Q_8\not\simeq D_8</span> — find the order of each element</span>
+  <table class="t"><tr><th>element</th><th><span class="mx">e</span></th><th><span class="mx">a,\ a^3</span></th><th><span class="mx">a^2</span></th><th><span class="mx">b,\ ab,\ a^2b,\ a^3b</span></th></tr>
+  <tr><th>order in <span class="mx">D_8</span></th><td>1</td><td>4</td><td>2</td><td><b>2</b></td></tr>
+  <tr><th>order in <span class="mx">Q_8</span></th><td>1</td><td>4</td><td>2</td><td><b>4</b></td></tr></table>
+  <div class="steps"><b>Key computation</b><div>Since <span class="mx">ba^i=a^{-i}b</span>: <span class="mx">(a^ib)^2=a^i(ba^i)b=a^ia^{-i}b^2=b^2</span>.</div>
+  <b>In <span class="mx">D_8</span></b><div><span class="mx">(a^ib)^2=b^2=e</span>: all four have order 2. So <span class="mx">D_8</span> has 5 elements of order 2 and 2 of order 4.</div>
+  <b>In <span class="mx">Q_8</span></b><div><span class="mx">(a^ib)^2=b^2=a^2\ne e</span>, and <span class="mx">(a^ib)^4=a^4=e</span>: all four have order 4. So <span class="mx">Q_8</span> has 1 element of order 2 and 6 of order 4.</div>
+  <b>Conclude</b><div>An isomorphism preserves orders (1.9.4), so <span class="mx">Q_8\not\simeq D_8</span>.</div></div>
+  <p class="trn">İki grup da 8 elemanlı, değişmeli değil ve aynı biçimde yazılıyor <span class="mx">\{a^ib^j\}</span>. Ayıran şey yansımaların (<span class="mx">a^ib</span>) mertebesi: <span class="mx">D_8</span>'de 2, <span class="mx">Q_8</span>'de 4. <span class="mx">Q_8</span>'de 2 mertebeli tek eleman var: <span class="mx">a^2</span> (yani <span class="mx">-1</span>).</p></div>
+
+  <div class="box prac"><span class="lab">Practice — order 8</span>
+  <div class="pq"><span class="no">D1.</span>In <span class="mx">D_8</span>, write <span class="mx">ba^2</span> and <span class="mx">(ab)(a^2b)</span> in the form <span class="mx">a^ib^j</span>. <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">ba^2</span></b><div><span class="mx">=(ba)a=a^3ba=a^3a^3b=a^6b=a^2b</span></div>
+  <b><span class="mx">(ab)(a^2b)</span></b><div><span class="mx">=a(ba^2)b=a\,a^2b\,b=a^3b^2=a^3</span></div></div>
+  <span class="ans"><span class="mx">ba^2=a^2b</span>, <span class="mx">(ab)(a^2b)=a^3</span></span>
+  <p class="trn"><span class="mx">ba^i=a^{-i}b</span> kuralı: <span class="mx">i=2</span> için <span class="mx">a^{-2}=a^2</span>, yani <span class="mx">a^2</span> ile <span class="mx">b</span> değişiyor.</p></div></details></div>
+  <div class="pq"><span class="no">D2.</span>Find the center <span class="mx">Z(D_8)</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">a^2</span></b><div>commutes with <span class="mx">a</span>, and with <span class="mx">b</span> by D1; so with everything: <span class="mx">a^2\in Z</span>.</div>
+  <b><span class="mx">a,a^3</span></b><div><span class="mx">ba=a^3b\ne ab</span>, and <span class="mx">ba^3=ab\ne a^3b</span>: not central.</div>
+  <b><span class="mx">a^ib</span></b><div><span class="mx">a(a^ib)=a^{i+1}b</span> but <span class="mx">(a^ib)a=a^{i+3}b</span>; equal only if <span class="mx">a^2=e</span>. Not central.</div></div>
+  <span class="ans"><span class="mx">Z(D_8)=\{e,a^2\}</span></span>
+  <p class="trn">Karede: <span class="mx">180^\circ</span> dönme her simetriyle değişir, diğerleri değişmez. Not: <span class="mx">D_8/Z(D_8)</span> 4 elemanlı ve devirli değil (yoksa <span class="mx">D_8</span> değişmeli olurdu), yani <span class="mx">V_4</span>.</p></div></details></div>
+  <div class="pq"><span class="no">D3.</span>Show that every subgroup of <span class="mx">Q_8</span> is normal, although <span class="mx">Q_8</span> is not commutative. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Orders 1, 8</b><div><span class="mx">\{e\}</span> and <span class="mx">Q_8</span> are normal.</div>
+  <b>Order 2</b><div>A subgroup of order 2 is <span class="mx">\{e,x\}</span> with <span class="mx">o(x)=2</span>. The only such <span class="mx">x</span> is <span class="mx">a^2</span>. And <span class="mx">\langle a^2\rangle</span> is normal: <span class="mx">ga^2g^{-1}</span> has order 2, so it equals <span class="mx">a^2</span>.</div>
+  <b>Order 4</b><div>index <span class="mx">8/4=2</span>, so normal (1.6).</div></div>
+  <span class="ans">all subgroups are normal</span>
+  <p class="trn">Bu, “bütün alt grupları normal ⇒ değişmeli” iddiasının yanlış olduğunu gösteren klasik karşı örnek. <span class="mx">D_8</span>'de ise <span class="mx">\langle b\rangle</span> normal değil: <span class="mx">aba^{-1}=a^2b\notin\langle b\rangle</span>.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.11.3 -->
+  <h4 class="sec" id="n-small-2p">1.11.3 Groups of order <span class="mx">2p</span> <span class="gun">2 Aralık</span></h4>
+  <div class="box note"><span class="lab">Recall (lecture, 2 Aralık)</span> If <span class="mx">o(a)=n</span>, then <span class="mx">a^m=e\iff n\mid m</span>. (⇐: <span class="mx">m=nq\Rightarrow a^m=(a^n)^q=e^q=e</span>.) Also from 1.7: if <span class="mx">G/Z(G)</span> is cyclic, then <span class="mx">G</span> is abelian.</div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">|G|=2p</span>, <span class="mx">p</span> prime. Then
+  <ol><li><span class="mx">G</span> is either abelian or <span class="mx">Z(G)=\{e\}</span>;</li>
+  <li>if <span class="mx">G</span> is non-abelian, it has a normal subgroup of order <span class="mx">p</span>.</li></ol></div>
+  <div class="box proof"><span class="lab">Proof of (1)</span> By Lagrange, <span class="mx">|Z(G)|\in\{1,2,p,2p\}</span>.
+  <div class="steps"><b><span class="mx">|Z(G)|=1</span></b><div><span class="mx">Z(G)=\{e\}</span>.</div>
+  <b><span class="mx">|Z(G)|=2p</span></b><div><span class="mx">Z(G)=G</span>, so <span class="mx">G</span> is abelian.</div>
+  <b><span class="mx">|Z(G)|=p</span></b><div><span class="mx">|G/Z(G)|=2</span>, prime, so <span class="mx">G/Z(G)</span> is cyclic, so <span class="mx">G</span> is abelian.</div>
+  <b><span class="mx">|Z(G)|=2</span></b><div><span class="mx">|G/Z(G)|=p</span>, prime, so cyclic, so <span class="mx">G</span> is abelian. <span class="qed">∎</span></div></div>
+  <p class="trn">Son iki durumda aslında çelişki var (değişmeliyse <span class="mx">Z(G)=G</span> olmalı, mertebe <span class="mx">2p</span> çıkar); yani merkez ya tüm grup ya da sadece <span class="mx">\{e\}</span>. Arada bir şey olamaz.</p></div>
+  <div class="box proof"><span class="lab">Proof of (2)</span> Let <span class="mx">G</span> be non-abelian and <span class="mx">e\ne a\in G</span>. Then <span class="mx">o(a)\in\{2,p,2p\}</span>.
+  <div class="steps"><b>No order <span class="mx">2p</span></b><div><span class="mx">o(a)=2p\Rightarrow G=\langle a\rangle</span> is cyclic, hence abelian: contradiction.</div>
+  <b>Not all order 2</b><div>Suppose <span class="mx">o(a)=2</span> for all <span class="mx">a\ne e</span>. For <span class="mx">a,b\in G</span>: <span class="mx">e=(ab)^2=abab</span>, so <span class="mx">ab=a(abab)b=a^2\,ba\,b^2=ba</span>. Then <span class="mx">G</span> is abelian: contradiction.</div>
+  <b>So</b><div>there is <span class="mx">a</span> with <span class="mx">o(a)=p</span>. Let <span class="mx">H=\langle a\rangle</span>: <span class="mx">|H|=p</span>, <span class="mx">[G:H]=2p/p=2</span>.</div>
+  <b>Normal</b><div>Index 2 ⇒ <span class="mx">H\trianglelefteq G</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Aynı fikir 6 mertebeli grupların ispatında vardı (<span class="mx">p=3</span>): 3 mertebeli eleman bul, ürettiği alt grubun indeksi 2, demek ki normal. <span class="mx">S_3</span> için: <span class="mx">Z(S_3)=\{e\}</span> ve <span class="mx">A_3\trianglelefteq S_3</span>.</p></div>
+
+  <div class="box prac"><span class="lab">Practice — order 2p</span>
+  <div class="pq"><span class="no">R1.</span>Let <span class="mx">G</span> be a non-abelian group of order 14. What is <span class="mx">|Z(G)|</span>? Does <span class="mx">G</span> have a normal subgroup of order 7? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">14=2\cdot7</span>, <span class="mx">p=7</span>. By (1), <span class="mx">Z(G)=\{e\}</span>; by (2), yes. <span class="ans"><span class="mx">|Z(G)|=1</span>; yes</span>
+  <p class="trn">Örnek: 7-genin simetri grubu <span class="mx">D_{14}</span>.</p></div></details></div>
+  <div class="pq"><span class="no">R2.</span>Does the theorem apply to <span class="mx">D_8</span>? What does it say for <span class="mx">|G|=4</span>? <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">D_8</span></b><div><span class="mx">8=2\cdot4</span>, and 4 is not prime: the theorem does not apply. Indeed <span class="mx">Z(D_8)=\{e,a^2\}</span> (D2), which is neither <span class="mx">\{e\}</span> nor <span class="mx">D_8</span>.</div>
+  <b><span class="mx">|G|=4=2\cdot2</span></b><div>A non-abelian group of order 4 would have <span class="mx">Z(G)=\{e\}</span>; but every group of order 4 is <span class="mx">\Z_4</span> or <span class="mx">V_4</span>, both abelian. Consistent.</div></div>
+  <p class="trn">Teoremin <span class="mx">p</span> asal koşulu gerçekten gerekli: <span class="mx">D_8</span> karşı örnek.</p></div></details></div>
+  <div class="pq"><span class="no">R3.</span>Let <span class="mx">G</span> be non-abelian of order <span class="mx">2p</span>, <span class="mx">p</span> an odd prime. Show that the subgroup of order <span class="mx">p</span> is <b>unique</b>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Set-up</b><div><span class="mx">H\trianglelefteq G</span>, <span class="mx">|H|=p</span> (part (2)). Suppose <span class="mx">K\le G</span>, <span class="mx">|K|=p</span>, <span class="mx">K\ne H</span>.</div>
+  <b>Intersection</b><div><span class="mx">H\cap K</span> is a proper subgroup of <span class="mx">H</span>, so its order divides <span class="mx">p</span> and is less than <span class="mx">p</span>: <span class="mx">H\cap K=\{e\}</span>.</div>
+  <b>Count (1.10.2)</b><div><span class="mx">H</span> normal ⇒ <span class="mx">HK\le G</span> and <span class="mx">|HK|=|H||K|/|H\cap K|=p^2</span>.</div>
+  <b>Contradiction</b><div><span class="mx">p^2\gt2p</span> for <span class="mx">p\ge3</span>, but <span class="mx">HK\subseteq G</span>.</div></div>
+  <span class="ans">the order-<span class="mx">p</span> subgroup is unique</span>
+  <p class="trn">Sonuç: değişmeli olmayan <span class="mx">2p</span> mertebeli grupta <span class="mx">p</span> mertebeli bütün elemanlar (<span class="mx">p-1</span> tane) aynı alt grupta, geri kalan <span class="mx">p</span> eleman 2 mertebeli. <span class="mx">S_3</span>'te: 2 tane 3-devir, 3 tane transpozisyon.</p></div></details></div>
+  </div>
+
+  <div class="box tr"><span class="lab">Türkçe özet — 1.11</span>
+  <ul><li>Asal mertebe ⇒ <span class="mx">\Z_p</span>. 4 elemanlı: <span class="mx">\Z_4</span> ya da <span class="mx">V_4</span>. 6 elemanlı: <span class="mx">\Z_6</span> ya da <span class="mx">S_3=\langle a,b: o(a)=2,\ o(b)=3,\ ab=b^2a\rangle</span>.</li>
+  <li>Çift mertebeli grupta 2 mertebeli eleman vardır. Her eleman için <span class="mx">x^2=e</span> ise grup değişmelidir.</li>
+  <li><span class="mx">D_8=\langle a,b: o(a)=4,\ o(b)=2,\ ba=a^3b\rangle</span> (karenin simetrileri); <span class="mx">Q_8=\langle a,b: o(a)=4,\ a^2=b^2,\ ba=a^3b\rangle</span>. İkisi de <span class="mx">\{a^ib^j\}</span>, 8 elemanlı, değişmeli değil.</li>
+  <li><span class="mx">(a^ib)^2=b^2</span>: <span class="mx">D_8</span>'de 5 tane 2 mertebeli eleman, <span class="mx">Q_8</span>'de sadece 1 ⇒ <span class="mx">Q_8\not\simeq D_8</span>.</li>
+  <li><span class="mx">|G|=2p</span>: ya değişmeli ya <span class="mx">Z(G)=\{e\}</span>; değişmeli değilse <span class="mx">p</span> mertebeli normal alt grubu var.</li></ul></div>
 </section>
 <section class="sheet" id="ispatlar">
   <div class="tab">3 · Tüm İspatlar</div>
@@ -1163,7 +1888,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
     <li>“Y” şıkkında karşı örnek vermemek.</li></ul></div>
   </div>
 </section>
-<script>window.MBDN={"k":"MAT2091","b":"notlar","R":{"kapak":"notlar","ozet":"notlar","n-groups":"notlar","n-perm":"notlar","n-sub":"notlar","n-cyclic":"notlar","n-coset":"notlar","n-normal":"notlar","n-quot":"notlar","n-simple":"notlar","t-groups":"testler","t-perm":"testler","t-sub":"testler","t-cyclic":"testler","t-coset":"testler","t-normal":"testler","t-quot":"testler","t-simple":"testler","uygulama":"testler","ispatlar":"notlar","P1":"notlar","P2":"notlar","P3":"notlar","P4":"notlar","P5":"notlar","P6":"notlar","P7":"notlar","P8":"notlar","P9":"notlar","P10":"notlar","P11":"notlar","P12":"notlar","P13":"notlar","P14":"notlar","P15":"notlar","P16":"notlar","P17":"notlar","P18":"notlar","P19":"notlar","P20":"notlar","P21":"notlar","P22":"notlar","P23":"notlar","P24":"notlar","P25":"notlar","P26":"notlar","P27":"notlar","P28":"notlar","P29":"notlar","P30":"notlar","P31":"notlar","P32":"notlar","P33":"notlar","P34":"notlar","P35":"notlar","P36":"notlar","P37":"notlar","P38":"notlar","P39":"notlar","P40":"notlar","P41":"notlar","P42":"notlar","P43":"notlar","P44":"notlar","P45":"notlar","P46":"notlar","P47":"notlar","P48":"notlar","P49":"notlar","P50":"notlar","P51":"notlar","P52":"notlar","P53":"notlar","P54":"notlar","P55":"notlar","P56":"notlar","P57":"notlar","P58":"notlar","P59":"notlar","P60":"notlar","P61":"notlar","P62":"notlar","P63":"notlar","P64":"notlar","P65":"notlar","P66":"notlar","P67":"notlar","P68":"notlar","P69":"notlar","dy":"testler","bilinmesi":"notlar","zor":"testler","ps1":"testler","ps2":"testler","ps3":"testler","ps-ek":"testler","vize-analiz":"vizeler","vize-1":"vizeler","vize-2":"vizeler","vize-3":"vizeler","vize-4":"vizeler"},"S":{"ozet":"1v","n-groups":"1v","n-perm":"1v","n-sub":"1v","n-cyclic":"1v","n-coset":"1v","n-normal":"1v","n-quot":"1v","n-simple":"1v","t-groups":"1v","t-perm":"1v","t-sub":"1v","t-cyclic":"1v","t-coset":"1v","t-normal":"1v","t-quot":"1v","t-simple":"1v","uygulama":"1v","ispatlar":"1v","dy":"1v","bilinmesi":"1v","zor":"1v","ps1":"1v","ps2":"1v","ps3":"1v","ps-ek":"1v","vize-analiz":"1v","vize-1":"1v","vize-2":"1v","vize-3":"1v","vize-4":"1v"},"T":{"n-groups":[["t-groups",""]],"n-perm":[["t-perm",""]],"n-sub":[["t-sub",""]],"n-cyclic":[["t-cyclic",""]],"n-coset":[["t-coset",""]],"n-normal":[["t-normal",""]],"n-quot":[["t-quot",""]],"n-simple":[["t-simple",""]]}};</script>
+<script>window.MBDN={"k":"MAT2091","b":"notlar","R":{"kapak":"notlar","ozet":"notlar","n-groups":"notlar","n-perm":"notlar","n-sub":"notlar","n-cyclic":"notlar","n-coset":"notlar","n-normal":"notlar","n-quot":"notlar","n-simple":"notlar","n-hom":"notlar","n-isothm":"notlar","n-small":"notlar","t-groups":"testler","t-perm":"testler","t-sub":"testler","t-cyclic":"testler","t-coset":"testler","t-normal":"testler","t-quot":"testler","t-simple":"testler","t-hom":"testler","t-isothm":"testler","t-small":"testler","uygulama":"testler","ispatlar":"notlar","P1":"notlar","P2":"notlar","P3":"notlar","P4":"notlar","P5":"notlar","P6":"notlar","P7":"notlar","P8":"notlar","P9":"notlar","P10":"notlar","P11":"notlar","P12":"notlar","P13":"notlar","P14":"notlar","P15":"notlar","P16":"notlar","P17":"notlar","P18":"notlar","P19":"notlar","P20":"notlar","P21":"notlar","P22":"notlar","P23":"notlar","P24":"notlar","P25":"notlar","P26":"notlar","P27":"notlar","P28":"notlar","P29":"notlar","P30":"notlar","P31":"notlar","P32":"notlar","P33":"notlar","P34":"notlar","P35":"notlar","P36":"notlar","P37":"notlar","P38":"notlar","P39":"notlar","P40":"notlar","P41":"notlar","P42":"notlar","P43":"notlar","P44":"notlar","P45":"notlar","P46":"notlar","P47":"notlar","P48":"notlar","P49":"notlar","P50":"notlar","P51":"notlar","P52":"notlar","P53":"notlar","P54":"notlar","P55":"notlar","P56":"notlar","P57":"notlar","P58":"notlar","P59":"notlar","P60":"notlar","P61":"notlar","P62":"notlar","P63":"notlar","P64":"notlar","P65":"notlar","P66":"notlar","P67":"notlar","P68":"notlar","P69":"notlar","dy":"testler","bilinmesi":"notlar","zor":"testler","ps1":"testler","ps2":"testler","ps3":"testler","ps-ek":"testler","vize-analiz":"vizeler","vize-1":"vizeler","vize-2":"vizeler","vize-3":"vizeler","vize-4":"vizeler"},"S":{"ozet":"1v","n-groups":"1v","n-perm":"1v","n-sub":"1v","n-cyclic":"1v","n-coset":"1v","n-normal":"1v","n-quot":"1v","n-simple":"1v","n-hom":"2v","n-isothm":"2v","n-small":"2v","t-groups":"1v","t-perm":"1v","t-sub":"1v","t-cyclic":"1v","t-coset":"1v","t-normal":"1v","t-quot":"1v","t-simple":"1v","t-hom":"2v","t-isothm":"2v","t-small":"2v","uygulama":"1v","ispatlar":"1v","dy":"1v","bilinmesi":"1v","zor":"1v","ps1":"1v","ps2":"1v","ps3":"1v","ps-ek":"1v","vize-analiz":"1v","vize-1":"1v","vize-2":"1v","vize-3":"1v","vize-4":"1v"},"T":{"n-groups":[["t-groups",""]],"n-perm":[["t-perm",""]],"n-sub":[["t-sub",""]],"n-cyclic":[["t-cyclic",""]],"n-coset":[["t-coset",""]],"n-normal":[["t-normal",""]],"n-quot":[["t-quot",""]],"n-simple":[["t-simple",""]],"n-hom":[["t-hom",""]],"n-isothm":[["t-isothm",""]],"n-small":[["t-small",""]]}};</script>
 <script src="../defter-ek.js?v=af873aae"></script>
 
 

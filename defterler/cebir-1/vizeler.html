@@ -150,6 +150,21 @@ details.key > .inner{padding:4px 18px 16px}
 .pill{display:inline-block;font-size:12px;font-weight:800;background:#efe9fb;color:var(--violet);border-radius:20px;padding:0 9px;margin-left:4px}
 .star{color:#e0a100;font-weight:800}
 mjx-container[display="true"]{margin:8px 0 !important}
+.idea{border-left:5px solid #e07b1a;background:#fff3e3}
+.idea>.lab{color:#c4650b}
+.prac{background:#ecf8f0;border:1.5px solid #bfe5cb}
+.prac>.lab{color:var(--green);font-size:15px}
+.pq{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.pq>.no{color:var(--green);font-weight:800;margin-right:4px}
+.lv{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;border-radius:99px;padding:0 9px;margin-left:6px;border:1.5px solid currentColor;vertical-align:1px}
+.lv.e{color:#2f9a55}.lv.m{color:#b86e00}.lv.h{color:#d24a43}
+.trn{background:#fff7c2;border-radius:4px 12px 4px 12px;padding:6px 12px;margin:8px 0;font-size:15.5px;box-shadow:1px 2px 0 #ecd970}
+.trn::before{content:"TR";display:inline-block;background:#e3b700;color:#fff;font-weight:800;font-size:11px;padding:0 6px;border-radius:5px;margin-right:7px;vertical-align:1px}
+.steps{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;align-items:baseline}
+.steps>b{color:var(--muted);font-size:14px;white-space:nowrap}
+.steps>div{min-width:0;overflow-x:auto}
+span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px;padding:1px 10px;font-size:inherit}
+.gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:6px;font-family:Nunito,sans-serif}
 @media (max-width:980px){
   #side{transform:translateX(-100%);transition:transform .25s;width:270px}
   #side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
@@ -157,6 +172,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
   .sheet{padding:34px 18px 34px}
   #menuBtn{display:block;position:fixed;top:12px;left:12px;z-index:6;background:var(--side);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-family:'Nunito';font-weight:800;font-size:15px}
   .two,.cheat{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:2px}.steps>div{margin-bottom:6px}
   h2.title{font-size:42px}
   body{font-size:16.5px}
 }
@@ -169,7 +185,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
 <button id="menuBtn" type="button">☰ İçindekiler</button>
 <nav id="side">
   <h1>Cebir 1<br>Notları</h1>
-  <div class="sub">MAT2091 · 29 Eylül – 11 Kasım notları</div>
+  <div class="sub">MAT2091 · 29 Eylül – 2 Aralık notları</div>
   <a href="#kapak">Kapak &amp; içindekiler</a>
   <div class="grp">0 · Özet</div>
   <a href="#ozet">Gruplar · Permütasyonlar · Alt gruplar · Devirli gruplar</a>
@@ -190,6 +206,12 @@ mjx-container[display="true"]{margin:8px 0 !important}
   <a class="lvl2 tt" href="#t-quot">↳ Tekrar testi</a>
   <a class="lvl2" href="#n-simple">1.8 Basit gruplar &amp; <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></a>
   <a class="lvl2 tt" href="#t-simple">↳ Tekrar testi</a>
+  <a class="lvl2" href="#n-hom">1.9 Homomorfizmalar &amp; izomorfizmalar</a>
+  <a class="lvl2 tt" href="#t-hom">↳ Tekrar testi</a>
+  <a class="lvl2" href="#n-isothm">1.10 İzomorfizma teoremleri &amp; otomorfizmalar</a>
+  <a class="lvl2 tt" href="#t-isothm">↳ Tekrar testi</a>
+  <a class="lvl2" href="#n-small">1.11 Küçük mertebeli gruplar (D₈, Q₈, 2p)</a>
+  <a class="lvl2 tt" href="#t-small">↳ Tekrar testi</a>
   <div class="grp">2 · Pratik</div>
   <a href="#uygulama">Uygulama / hesap soruları</a>
   <a href="#ispatlar">Tüm ispatlar</a>
@@ -503,7 +525,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
   So <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span></span></span></span> contains all 3-cycles, which generate <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> ⇒ <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>. ■</div>
   </div></details>
 </section>
-<script>window.MBDN={"k":"MAT2091","b":"vizeler","R":{"kapak":"notlar","ozet":"notlar","n-groups":"notlar","n-perm":"notlar","n-sub":"notlar","n-cyclic":"notlar","n-coset":"notlar","n-normal":"notlar","n-quot":"notlar","n-simple":"notlar","t-groups":"testler","t-perm":"testler","t-sub":"testler","t-cyclic":"testler","t-coset":"testler","t-normal":"testler","t-quot":"testler","t-simple":"testler","uygulama":"testler","ispatlar":"notlar","P1":"notlar","P2":"notlar","P3":"notlar","P4":"notlar","P5":"notlar","P6":"notlar","P7":"notlar","P8":"notlar","P9":"notlar","P10":"notlar","P11":"notlar","P12":"notlar","P13":"notlar","P14":"notlar","P15":"notlar","P16":"notlar","P17":"notlar","P18":"notlar","P19":"notlar","P20":"notlar","P21":"notlar","P22":"notlar","P23":"notlar","P24":"notlar","P25":"notlar","P26":"notlar","P27":"notlar","P28":"notlar","P29":"notlar","P30":"notlar","P31":"notlar","P32":"notlar","P33":"notlar","P34":"notlar","P35":"notlar","P36":"notlar","P37":"notlar","P38":"notlar","P39":"notlar","P40":"notlar","P41":"notlar","P42":"notlar","P43":"notlar","P44":"notlar","P45":"notlar","P46":"notlar","P47":"notlar","P48":"notlar","P49":"notlar","P50":"notlar","P51":"notlar","P52":"notlar","P53":"notlar","P54":"notlar","P55":"notlar","P56":"notlar","P57":"notlar","P58":"notlar","P59":"notlar","P60":"notlar","P61":"notlar","P62":"notlar","P63":"notlar","P64":"notlar","P65":"notlar","P66":"notlar","P67":"notlar","P68":"notlar","P69":"notlar","dy":"testler","bilinmesi":"notlar","zor":"testler","ps1":"testler","ps2":"testler","ps3":"testler","ps-ek":"testler","vize-analiz":"vizeler","vize-1":"vizeler","vize-2":"vizeler","vize-3":"vizeler","vize-4":"vizeler"},"S":{"ozet":"1v","n-groups":"1v","n-perm":"1v","n-sub":"1v","n-cyclic":"1v","n-coset":"1v","n-normal":"1v","n-quot":"1v","n-simple":"1v","t-groups":"1v","t-perm":"1v","t-sub":"1v","t-cyclic":"1v","t-coset":"1v","t-normal":"1v","t-quot":"1v","t-simple":"1v","uygulama":"1v","ispatlar":"1v","dy":"1v","bilinmesi":"1v","zor":"1v","ps1":"1v","ps2":"1v","ps3":"1v","ps-ek":"1v","vize-analiz":"1v","vize-1":"1v","vize-2":"1v","vize-3":"1v","vize-4":"1v"}};</script>
+<script>window.MBDN={"k":"MAT2091","b":"vizeler","R":{"kapak":"notlar","ozet":"notlar","n-groups":"notlar","n-perm":"notlar","n-sub":"notlar","n-cyclic":"notlar","n-coset":"notlar","n-normal":"notlar","n-quot":"notlar","n-simple":"notlar","n-hom":"notlar","n-isothm":"notlar","n-small":"notlar","t-groups":"testler","t-perm":"testler","t-sub":"testler","t-cyclic":"testler","t-coset":"testler","t-normal":"testler","t-quot":"testler","t-simple":"testler","t-hom":"testler","t-isothm":"testler","t-small":"testler","uygulama":"testler","ispatlar":"notlar","P1":"notlar","P2":"notlar","P3":"notlar","P4":"notlar","P5":"notlar","P6":"notlar","P7":"notlar","P8":"notlar","P9":"notlar","P10":"notlar","P11":"notlar","P12":"notlar","P13":"notlar","P14":"notlar","P15":"notlar","P16":"notlar","P17":"notlar","P18":"notlar","P19":"notlar","P20":"notlar","P21":"notlar","P22":"notlar","P23":"notlar","P24":"notlar","P25":"notlar","P26":"notlar","P27":"notlar","P28":"notlar","P29":"notlar","P30":"notlar","P31":"notlar","P32":"notlar","P33":"notlar","P34":"notlar","P35":"notlar","P36":"notlar","P37":"notlar","P38":"notlar","P39":"notlar","P40":"notlar","P41":"notlar","P42":"notlar","P43":"notlar","P44":"notlar","P45":"notlar","P46":"notlar","P47":"notlar","P48":"notlar","P49":"notlar","P50":"notlar","P51":"notlar","P52":"notlar","P53":"notlar","P54":"notlar","P55":"notlar","P56":"notlar","P57":"notlar","P58":"notlar","P59":"notlar","P60":"notlar","P61":"notlar","P62":"notlar","P63":"notlar","P64":"notlar","P65":"notlar","P66":"notlar","P67":"notlar","P68":"notlar","P69":"notlar","dy":"testler","bilinmesi":"notlar","zor":"testler","ps1":"testler","ps2":"testler","ps3":"testler","ps-ek":"testler","vize-analiz":"vizeler","vize-1":"vizeler","vize-2":"vizeler","vize-3":"vizeler","vize-4":"vizeler"},"S":{"ozet":"1v","n-groups":"1v","n-perm":"1v","n-sub":"1v","n-cyclic":"1v","n-coset":"1v","n-normal":"1v","n-quot":"1v","n-simple":"1v","n-hom":"2v","n-isothm":"2v","n-small":"2v","t-groups":"1v","t-perm":"1v","t-sub":"1v","t-cyclic":"1v","t-coset":"1v","t-normal":"1v","t-quot":"1v","t-simple":"1v","t-hom":"2v","t-isothm":"2v","t-small":"2v","uygulama":"1v","ispatlar":"1v","dy":"1v","bilinmesi":"1v","zor":"1v","ps1":"1v","ps2":"1v","ps3":"1v","ps-ek":"1v","vize-analiz":"1v","vize-1":"1v","vize-2":"1v","vize-3":"1v","vize-4":"1v"}};</script>
 <script src="../defter-ek.js?v=af873aae"></script>
 
 
