@@ -33,8 +33,10 @@ ders.json alanları
         eklendi: "YYYY-AA-GG"  sayfanın siteye eklendiği gün ("Bu hafta" sayfası bunu kullanır).
                  Git'te henüz kayıtlı olmayan yeni bir sayfada yoksa araç bugünün tarihini yazar.
         hafta : dönemin kaçıncı haftasının konusu (ör. 9). Testler haftayı konu sayfasından alır.
-        islendi: "YYYY-AA-GG"  konunun derste işlendiği gün. "Bu hafta" sayfası konuları bu güne göre
-                 sıralar; yoksa eklendi tarihini kullanır.
+        islendi: "YYYY-AA-GG" ya da ["YYYY-AA-GG", ...]  konunun derste işlendiği gün(ler). Bir konu
+                 birden çok derse yayıldıysa her günü yaz; "Bu hafta" sayfası konuyu her gününün altında
+                 gösterir (yoksa eklendi tarihini kullanır). Sayfadaki <span class="gun">30 Kasım</span>
+                 etiketleri bu listeyle uyuşmalı; araç her günde hangi bölümlerin işlendiğini bunlardan çıkarır.
 
 sorular.json alanları
 ---------------------
@@ -88,6 +90,41 @@ def sayfa_basligi(parca):
         return ""
     ic = re.sub(r'<span class="lvl[^"]*">.*?</span>|<small>.*?</small>', "", m.group(1), flags=re.S)
     return duz_metin(ic).replace("\u200b", "")  # işlenmiş KaTeX'ten kalan sıfır genişlikli boşluk
+
+
+AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim",
+         "Kasım", "Aralık"]
+
+
+def islendi_listesi(p):
+    e = p.get("islendi")
+    return sorted(set(e if isinstance(e, list) else [e])) if e else []
+
+
+def gun_bolumleri(d, sid, parca, gunler):
+    """Sayfadaki <span class="gun">…</span> etiketlerinden {gün: [bölüm no, …]} çıkarır ve
+    etiketlerin ders.json'daki islendi listesiyle uyuşup uyuşmadığını denetler."""
+    if not gunler:
+        return {}
+    yillar = sorted({int(g[:4]) for g in gunler})
+    gb, bolum = {}, ""
+    for m in re.finditer(r'<h[2-5][^>]*>\s*(\d+(?:\.\d+)+)|<span class="gun">(.*?)</span>', parca, re.S):
+        if m.group(1):
+            bolum = m.group(1)
+            continue
+        for gun, ay in re.findall(r"(\d{1,2}) (" + "|".join(AYLAR) + ")", m.group(2)):
+            adaylar = [datetime.date(y, AYLAR.index(ay) + 1, int(gun)) for y in
+                       (yillar[0] - 1, yillar[0], yillar[-1], yillar[-1] + 1)]
+            t = min(adaylar, key=lambda a: min(abs((a - datetime.date.fromisoformat(g)).days) for g in gunler)).isoformat()
+            liste = gb.setdefault(t, [])
+            if bolum and bolum not in liste:
+                liste.append(bolum)
+    if gb:
+        for t in sorted(set(gb) - set(gunler)):
+            uyar(f"{d['kod']}: '{sid}' sayfasında {t} günü etiketli ama ders.json islendi listesinde yok")
+        for t in sorted(set(gunler) - set(gb)):
+            uyar(f"{d['kod']}: '{sid}' islendi listesinde {t} var ama sayfada o güne ait gün etiketi yok")
+    return gb
 
 
 def zorluk(parca):
@@ -151,11 +188,11 @@ def hazirla(d, dizin):
     for p in d["sayfalar"]:
         for alan in ("eklendi", "islendi"):
             e = p.get(alan)
-            if e is not None:
+            for t in ([] if e is None else e if alan == "islendi" and isinstance(e, list) else [e]):
                 try:
-                    datetime.date.fromisoformat(e)
+                    datetime.date.fromisoformat(t)
                 except (TypeError, ValueError):
-                    uyar(f"{d['kod']}: '{p['id']}' için {alan} tarihi geçersiz: {e} (YYYY-AA-GG olmalı)")
+                    uyar(f"{d['kod']}: '{p['id']}' için {alan} tarihi geçersiz: {t} (YYYY-AA-GG olmalı)")
         h = p.get("hafta")
         if h is not None and not (isinstance(h, int) and 1 <= h <= 20):
             uyar(f"{d['kod']}: '{p['id']}' için hafta geçersiz: {h} (1–20 arası bir sayı olmalı)")
@@ -272,7 +309,10 @@ def hazirla(d, dizin):
         if kayit_of[i].get("hafta"):
             o["h"] = kayit_of[i]["hafta"]
         if kayit_of[i].get("islendi"):
-            o["i"] = kayit_of[i]["islendi"]
+            o["i"] = islendi_listesi(kayit_of[i])
+            gb = gun_bolumleri(d, i, bilgiler[i]["parca"], o["i"])
+            if gb:
+                o["gb"] = gb
         return o
 
     testler = []
