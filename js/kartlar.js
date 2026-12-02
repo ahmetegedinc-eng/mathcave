@@ -227,6 +227,10 @@ $A=C$ ise $\alpha=\frac\pi4$. $F$ değişmez; kontrol: $A'+C'=A+C$, $4A'C'=4AC-B
 Genel koniğin türü $\Delta$ ve $\Delta'$ ile nasıl belirlenir?
 $\Delta=4AC-B^2$: $\gt0$ elips, $=0$ parabol, $\lt0$ hiperbol sınıfı. $$\Delta'=\begin{vmatrix}2A&B&D\\B&2C&E\\D&E&2F\end{vmatrix}$$
 $\Delta'=0$ → bozulmuş konik (nokta, paralel ya da kesişen iki doğru). Elips sınıfında ($A\gt0$) $\Delta'\lt0$ gerçek, $\Delta'\gt0$ sanal elips.`,
+  K`MAT2141 k12 Formül ag-ozdeger
+Genel koniği özdeğer yöntemiyle merkezil biçime getirmek?
+$z^TAz+Bz+a_{33}=0$, $A=\begin{bmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{bmatrix}$ ($a_{12}$: $xy$ katsayısının yarısı). Birim özvektörler $P=[P_1\ P_2]$, $\det P=1$: $$z=Pz'\ \Rightarrow\ \lambda_1x'^2+\lambda_2y'^2+BPz'+a_{33}=0$$
+Sonra kareye tamamla. $\lambda_1\lambda_2=\frac\Delta4$: aynı işaret elips, zıt işaret hiperbol, $0$ parabol sınıfı.`,
 
   // ---------------------------------------------------------------- Cebir 1
   K`MAT2091 n-cyclic Teorem cb-mertebe
