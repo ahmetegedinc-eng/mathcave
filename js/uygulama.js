@@ -1813,6 +1813,7 @@
   const tarihOku = (s) => { const [y, a, g] = String(s).split("-").map(Number); return new Date(y, a - 1, g).getTime(); };
   // Haftalar pazartesi başlar. Her sayfa, konusunun derste işlendiği güne (yoksa eklendiği güne) göre bir haftaya düşer.
   const haftaBasi = (t) => { const d = gunBasi(t); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); };
+  const islenenGunler = (x) => [].concat(x.i || x.e || []);
   function haftaninEklenenleri() {
     const tumu = [];
     let yeni = 0;
@@ -1822,10 +1823,11 @@
         if (x.e && tarihOku(x.e) >= bugun - 6 * GUN && tarihOku(x.e) <= bugun) yeni++;
         // Testler konularının gününü alır; konusu tarihsiz olan testler (ör. Cebir'in eski konularının
         // tekrar testleri) gün akışına girmez.
+        // Bir konu birden çok derste işlendiyse (islendi listesi) her günü için ayrı satır olur.
         const konu = b === "testler" && x.u && d.dizin.notlar.find((n) => n.id === x.u);
-        const gun = konu ? konu.i || konu.e : x.i || x.e;
-        if (!gun || (konu && !x.e && !x.i)) continue;
-        tumu.push({ d, b, x, t: tarihOku(gun) });
+        const gunler = islenenGunler(konu || x);
+        if (!gunler.length || (konu && !x.e && !x.i)) continue;
+        for (const gun of gunler) tumu.push({ d, b, x, t: tarihOku(gun) });
       }
     }
     let bu = haftaBasi(bugun), guncel = true;
@@ -1847,13 +1849,15 @@
       const k = kayit[d.kod] || {};
       const gruplar = new Map();
       const grup = (anahtar) => {
-        if (!gruplar.has(anahtar)) gruplar.set(anahtar, { not: null, testler: [], vizeler: [], hafta: 0 });
+        if (!gruplar.has(anahtar)) gruplar.set(anahtar, { not: null, testler: [], vizeler: [], hafta: 0, gunler: new Set() });
         return gruplar.get(anahtar);
       };
       for (const o of secilen.filter((o) => o.d === d)) {
-        if (o.b === "notlar") grup(o.x.id);
-        else if (o.b === "testler") grup(o.x.u || (o.x.h ? "hafta-" + o.x.h : "diger"));
-        else grup(o.x.h ? "hafta-" + o.x.h : "diger").vizeler.push(o.x);
+        const g = o.b === "notlar" ? grup(o.x.id)
+          : o.b === "testler" ? grup(o.x.u || (o.x.h ? "hafta-" + o.x.h : "diger"))
+          : grup(o.x.h ? "hafta-" + o.x.h : "diger");
+        if (o.b === "vizeler" && !g.vizeler.includes(o.x)) g.vizeler.push(o.x);
+        g.gunler.add(o.t);
       }
       for (const [anahtar, g] of gruplar) {
         g.not = d.dizin.notlar.find((x) => x.id === anahtar) || null;
@@ -1867,13 +1871,18 @@
       return { d, k, gruplar: sirali };
     });
 
-    // Gün akışı: her konu, derste işlendiği güne (yoksa eklendiği güne) göre tek satır.
-    const ilkTarih = (g) => {
-      const x = g.not || g.testler[0] || g.vizeler[0];
-      return tarihOku((g.not && g.not.i) || (x && x.e) || "");
-    };
+    // Gün akışı: her konu, derste işlendiği her gün için bir satır (yoksa eklendiği gün).
+    // "hafta" konunun son işlendiği güne aittir; daha önceki günlerin haftası ondan geriye sayılır.
+    const gunAnahtari = (t) => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
     const satirlar = [];
-    for (const x of dersler) for (const g of x.gruplar) satirlar.push({ ...x, g, t: ilkTarih(g) });
+    for (const x of dersler) for (const g of x.gruplar) {
+      const son = Math.max(...(g.not ? islenenGunler(g.not).map(tarihOku) : [...g.gunler]));
+      for (const t of g.gunler) {
+        const hafta = g.hafta ? g.hafta - Math.round((haftaBasi(son) - haftaBasi(t)) / (7 * GUN)) : 0;
+        const bolumler = (g.not && g.not.gb && g.not.gb[gunAnahtari(t)]) || [];
+        satirlar.push({ ...x, g, t, hafta, bolumler });
+      }
+    }
     satirlar.sort((a, b) => a.t - b.t);
     const gunlereAyir = (rs) => {
       const gunler = new Map();
@@ -1884,7 +1893,7 @@
       return gunler;
     };
     const kisaDers = (d) => d.ad.replace(/^Matematik /, "");
-    const satir = ({ d, k, g }) => {
+    const satir = ({ d, k, g, bolumler }) => {
       const ad = g.not ? g.not.ad : g.testler.length ? "Testler" : "Örnek vizeler";
       const hedef = g.not ? dersYolu(d, "notlar", g.not.id) : g.testler.length ? dersYolu(d, "testler", g.testler[0].id) : dersYolu(d, "vizeler", g.vizeler[0].id);
       const bitti = g.not && k[g.not.id] && k[g.not.id].c;
@@ -1898,14 +1907,15 @@
         : g.not ? `<span class="bh-az">test yakında</span>` : "";
       return `<li class="bh-satir">
         <span class="bh-nokta${bitti ? " bitti" : ""}" aria-hidden="true"></span>
-        <a class="bh-konu-bag" href="${hedef}"><span class="bh-ders-ad">${kacis(kisaDers(d))}</span>${kacis(ad)}</a>
+        <a class="bh-konu-bag" href="${hedef}"><span class="bh-ders-ad">${kacis(kisaDers(d))}</span>${kacis(ad)}${bolumler.length
+          ? `<span class="bh-bolumler">${bolumler.length > 1 ? "bölümler" : "bölüm"} ${kacis(bolumler.join(", "))}</span>` : ""}</a>
         ${testler}
       </li>`;
     };
     const kisaTarih = (t) => tarihMetni(new Date(t), { day: "numeric", month: "long" });
     const haftaBolumu = (bas, ad) => {
       const rs = satirlar.filter((r) => r.t >= bas && r.t < bas + 7 * GUN);
-      const no = Math.max(0, ...rs.map((r) => r.g.hafta || 0));
+      const no = Math.max(0, ...rs.map((r) => r.hafta || 0));
       return `<section class="kap bh-hafta">
         <h2 class="bh-hafta-ad">${ad}${no ? ` <span class="bh-hafta-no">${no}. hafta</span>` : ""}</h2>
         <p class="bh-hafta-alt">${kisaTarih(bas)} – ${kisaTarih(bas + 6 * GUN)}</p>

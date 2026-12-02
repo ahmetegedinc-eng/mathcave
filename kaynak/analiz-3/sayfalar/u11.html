@@ -1,10 +1,10 @@
 <section class="sheet" id="u11">
 <div class="tab">Unit 11 · Konu Anlatımı</div>
-<h2 class="title">11. Systems of Implicit Functions<small>İki denklem, iki bilinmeyen fonksiyon · varlık şartı D(F,G)/D(u,v) ≠ 0 · Jacobian formülleri ve Cramer yolu · 25 Kasım dersi · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<h2 class="title">11. Systems of Implicit Functions<small>İki denklem, iki bilinmeyen fonksiyon · varlık şartı D(F,G)/D(u,v) ≠ 0 · Jacobian formülleri ve Cramer yolu · 27 Kasım dersi · her bölümden sonra çözümlü alıştırmalar</small></h2>
 <div class="box tr"><span class="lab">Türkçe açıklama — Bu ünitede ne yapıyoruz?</span><p>9. ünitede tek bir denklem <span class="mx">F(x,y,z)=0</span> ile tanımlanan kapalı fonksiyon <span class="mx">z=z(x,y)</span>'nin türevlerini <span class="mx">z_x=-\frac{F_x}{F_z}</span>, <span class="mx">z_y=-\frac{F_y}{F_z}</span> formülleriyle bulmuştuk. Şimdi <strong>iki denklem</strong> var ve bu iki denklem <strong>iki bilinmeyen fonksiyonu</strong> birlikte tanımlıyor.</p>
 <p><strong>Sayma kuralı:</strong> Değişken sayısı − denklem sayısı = bağımsız değişken sayısı. <span class="mx">F(u,v,x,y)=0,\ G(u,v,x,y)=0</span>'da 4 değişken ve 2 denklem var, dolayısıyla 2 değişken serbest (<span class="mx">x,y</span>), 2 değişken onlara bağlı (<span class="mx">u,v</span>). Denklemleri <span class="mx">u,v</span> için açıkça çözmek çoğu zaman imkânsızdır (ör. <span class="mx">\ln(u^2+v^2)</span> ve <span class="mx">\arctan\frac vu</span> içeren bir sistem), ama <strong>türevlerini</strong> çözmeden bulabiliriz. Bu ünitenin bütün fikri bu.</p>
 <p>Yöntem hep aynı: denklemleri bağımsız değişkene göre türet → türevler için <strong>doğrusal</strong> bir sistem çıkar → Cramer kuralıyla çöz. Sonuçlar 10. ünitedeki Jacobian'lar cinsinden yazılınca hazır formüller elde edilir.</p></div>
-<h3 class="ch" id="u11-thm">11.1 When does a system define functions? <span class="gun">25 Kasım</span></h3>
+<h3 class="ch" id="u11-thm">11.1 When does a system define functions? <span class="gun">27 Kasım</span></h3>
 <div class="box idea"><span class="lab">Idea — count equations, count unknowns</span>
 <p>One equation <span class="mx">F(x,y,z)=0</span> lets us solve for one variable: <span class="mx">z=z(x,y)</span>. Two equations let us solve for <b>two</b> variables. With numbers:</p>
 <div class="steps"><b>System</b><div><span class="mx">u+v=x,\quad u-v=y</span></div><b>Solve</b><div><span class="mx">u=\tfrac{x+y}2,\ v=\tfrac{x-y}2</span>: two functions of <span class="mx">x,y</span></div><b>Why it worked</b><div>the coefficient determinant <span class="mx">\begin{vmatrix}1&amp;1\\1&amp;-1\end{vmatrix}=-2\neq0</span></div></div>
@@ -34,7 +34,7 @@
 <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">F=u^2-v^2-x,\ G=2uv-y</span>: <span class="mx">\frac{D(F,G)}{D(u,v)}=\begin{vmatrix}2u&amp;-2v\\2v&amp;2u\end{vmatrix}=4(u^2+v^2)</span>. Zero only for <span class="ans"><span class="mx">u=v=0</span></span>, i.e. at <span class="mx">(x,y)=(0,0)</span>.
 <p class="trn">Bu dönüşüm <span class="mx">(u+iv)^2</span>: orijinde "katlanma" var, başka her yerde yerel olarak tersi alınabiliyor.</p></div></details></div>
 </div>
-<h3 class="ch" id="u11-formula">11.2 Derivative formulas and examples <span class="gun">25 Kasım</span></h3>
+<h3 class="ch" id="u11-formula">11.2 Derivative formulas and examples <span class="gun">27 Kasım</span></h3>
 <div class="box thm"><span class="lab">Theorem — Partial derivatives of u = u(x,y), v = v(x,y)</span><p>If the system <span class="mx">F(u,v,x,y)=0,\ G(u,v,x,y)=0</span> defines <span class="mx">u=u(x,y)</span>, <span class="mx">v=v(x,y)</span>, then</p>
 <div class="mathblock"><span class="mx d">\boxed{\ \frac{\partial u}{\partial x}=-\frac{\dfrac{D(F,G)}{D(x,v)}}{\dfrac{D(F,G)}{D(u,v)}},\qquad\frac{\partial u}{\partial y}=-\frac{\dfrac{D(F,G)}{D(y,v)}}{\dfrac{D(F,G)}{D(u,v)}},\qquad\frac{\partial v}{\partial x}=-\frac{\dfrac{D(F,G)}{D(u,x)}}{\dfrac{D(F,G)}{D(u,v)}},\qquad\frac{\partial v}{\partial y}=-\frac{\dfrac{D(F,G)}{D(u,y)}}{\dfrac{D(F,G)}{D(u,v)}}\ }</span></div></div>
 <div class="box proof"><span class="lab">Proof — differentiate the system and use Cramer's rule</span><p><strong>I) With respect to <span class="mx">x</span>.</strong> Since <span class="mx">u=u(x,y),\ v=v(x,y)</span>, the chain rule gives</p>

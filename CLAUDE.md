@@ -15,8 +15,10 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   - `eklendi`: `"YYYY-AA-GG"`; git'te olmayan yeni sayfalara araç bugünün tarihini kendisi yazar.
     Sitedeki **Bu hafta** sayfası (`#/bu-hafta`) bu takvim haftasını (pazartesi–pazar) ve geçen haftayı ayrı ayrı gösterir;
     sayfalar konunun `islendi` gününe (yoksa `eklendi`) göre haftaya düşer. Menüdeki nokta son 7 günde eklenenleri sayar.
-  - `islendi`: `"YYYY-AA-GG"`, konunun derste işlendiği gün (konu sayfasına yazılır). "Bu hafta" sayfası
-    konuları bu güne göre gün gün sıralar; yoksa `eklendi` kullanılır. Kullanıcı notları gönderirken
+  - `islendi`: `"YYYY-AA-GG"` ya da birden çok ders için liste `["2026-11-30", "2026-12-01"]`: konunun derste
+    işlendiği gün(ler) (konu sayfasına yazılır). "Bu hafta" sayfası konuyu **işlendiği her günün altında** gösterir
+    ve o gün işlenen bölümleri sayfadaki `<span class="gun">` etiketlerinden yazar; yoksa `eklendi` kullanılır.
+    Liste ile sayfadaki gün etiketleri uyuşmazsa araç uyarır. `hafta` konunun son işlendiği günün haftasıdır. Kullanıcı notları gönderirken
     tarihi söyler (ör. "23 Kasım defteri, 27 Kasım tahta"); bilinmiyorsa sor.
   - `formul`: formül kâğıdı sekmesinde gösterilecek sayfa id'leri
   - `birim`: test id'sinden konu id'sini bulan [desen, yerine] (ör. `t3a` → `u3`)
@@ -76,7 +78,7 @@ python3 araclar/defter-hazirla.py
    Konu sayfasının sonundaki test bağlantıları ("Genel tekrar testine git" / "Konunun testleri") `birim`den otomatik gelir.
    Konusunda `islendi`/`eklendi` olmayan testler "Bu hafta"da görünmez.
    Bir konu birden çok derse yayıldıysa (ör. dönme iki derste işlendi) ayrı konu sayfası açma: aynı konu sayfasında topla,
-   her `h3` başlığına dersin gününü `<span class="gun">30 Kasım</span>` ile yaz; `islendi` konunun son işlendiği gün olsun.
+   her `h3` başlığına dersin gününü `<span class="gun">30 Kasım</span>` ile yaz; `islendi` konunun işlendiği bütün günlerin listesi olsun.
    Konu sayfası biçimi: ana metin İngilizce, her adımın altında Türkçe (`.box.tr` ya da `p.trn`); fikir kutusu `.box.idea`;
    her bölümden sonra `.box.prac` içinde `.pq` soruları (`.lv e|m|h` rozeti, `details.qs` çözüm). `.q` sınıfını kullanma (hata defteri).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
