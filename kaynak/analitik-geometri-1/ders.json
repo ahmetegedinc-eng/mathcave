@@ -362,6 +362,38 @@
       "gizli": false
     },
     {
+      "id": "qz1",
+      "bolum": "vizeler",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "qz2",
+      "bolum": "vizeler",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "qz3",
+      "bolum": "vizeler",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "qz4",
+      "bolum": "vizeler",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "eklendi": "2026-12-02"
+    },
+    {
       "id": "vizeler",
       "bolum": "vizeler",
       "sinav": "1v",
