@@ -70,6 +70,33 @@
       "gizli": false
     },
     {
+      "id": "n-hom",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "islendi": "2026-12-01",
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "n-isothm",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "islendi": "2026-12-02",
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "n-small",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "islendi": "2026-12-02",
+      "eklendi": "2026-12-02"
+    },
+    {
       "id": "t-groups",
       "bolum": "testler",
       "sinav": "1v",
@@ -124,6 +151,27 @@
       "sinav": "1v",
       "gizli": false,
       "eklendi": "2026-11-29"
+    },
+    {
+      "id": "t-hom",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "t-isothm",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-02"
+    },
+    {
+      "id": "t-small",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-02"
     },
     {
       "id": "uygulama",

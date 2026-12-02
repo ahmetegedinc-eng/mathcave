@@ -150,6 +150,21 @@ details.key > .inner{padding:4px 18px 16px}
 .pill{display:inline-block;font-size:12px;font-weight:800;background:#efe9fb;color:var(--violet);border-radius:20px;padding:0 9px;margin-left:4px}
 .star{color:#e0a100;font-weight:800}
 mjx-container[display="true"]{margin:8px 0 !important}
+.idea{border-left:5px solid #e07b1a;background:#fff3e3}
+.idea>.lab{color:#c4650b}
+.prac{background:#ecf8f0;border:1.5px solid #bfe5cb}
+.prac>.lab{color:var(--green);font-size:15px}
+.pq{background:#fff;border-radius:10px;padding:10px 14px;margin:10px 0;overflow-x:auto}
+.pq>.no{color:var(--green);font-weight:800;margin-right:4px}
+.lv{display:inline-block;font-size:12px;font-weight:800;line-height:1.5;border-radius:99px;padding:0 9px;margin-left:6px;border:1.5px solid currentColor;vertical-align:1px}
+.lv.e{color:#2f9a55}.lv.m{color:#b86e00}.lv.h{color:#d24a43}
+.trn{background:#fff7c2;border-radius:4px 12px 4px 12px;padding:6px 12px;margin:8px 0;font-size:15.5px;box-shadow:1px 2px 0 #ecd970}
+.trn::before{content:"TR";display:inline-block;background:#e3b700;color:#fff;font-weight:800;font-size:11px;padding:0 6px;border-radius:5px;margin-right:7px;vertical-align:1px}
+.steps{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;align-items:baseline}
+.steps>b{color:var(--muted);font-size:14px;white-space:nowrap}
+.steps>div{min-width:0;overflow-x:auto}
+span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px;padding:1px 10px;font-size:inherit}
+.gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:6px;font-family:Nunito,sans-serif}
 @media (max-width:980px){
   #side{transform:translateX(-100%);transition:transform .25s;width:270px}
   #side.open{transform:none;box-shadow:0 0 40px rgba(0,0,0,.4)}
@@ -157,6 +172,7 @@ mjx-container[display="true"]{margin:8px 0 !important}
   .sheet{padding:34px 18px 34px}
   #menuBtn{display:block;position:fixed;top:12px;left:12px;z-index:6;background:var(--side);color:#fff;border:none;border-radius:10px;padding:8px 14px;font-family:'Nunito';font-weight:800;font-size:15px}
   .two,.cheat{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:2px}.steps>div{margin-bottom:6px}
   h2.title{font-size:42px}
   body{font-size:16.5px}
 }

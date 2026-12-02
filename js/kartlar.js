@@ -288,5 +288,21 @@ $p$ asal ve $p\nmid a$ ise $$a^{p-1}\equiv1\pmod p$$`,
 $N\trianglelefteq G$, $H\le G$ ise $NH$ ve $N\cap H$?
 $$NH\le G,\qquad N\cap H\trianglelefteq H$$
 $H,K\trianglelefteq G$ ve $H\cap K=\{e\}$ ⇒ $hk=kh$.`,
+  K`MAT2091 n-hom Teorem cb-hom
+Homomorfizmanın temel özellikleri ve birebirlik testi?
+$f(e)=e_1$, $f(a^{-1})=f(a)^{-1}$, $o(f(a))\mid o(a)$; $\operatorname{Ker}f\trianglelefteq G$ ve $$f\text{ birebir}\iff\operatorname{Ker}f=\{e\}$$
+Alt grubun görüntüsü ve ters görüntüsü yine alt grup.`,
+  K`MAT2091 n-hom Teorem cb-izomorf
+İzomorfizma neleri korur? İki grubun izomorf olmadığını nasıl gösterirsin?
+Mertebe, değişmelilik, eleman mertebeleri ($o(f(a))=o(a)$), torsiyon, devirlilik. Korunan bir özellik bozuluyorsa izomorf değiller.
+Devirli: $n$ elemanlı ise $\simeq\Z_n$, sonsuz ise $\simeq\Z$. Cayley: her grup bir permütasyon grubuna izomorf.`,
+  K`MAT2091 n-isothm Teorem cb-izoteorem
+Birinci ve ikinci izomorfizma teoremleri?
+$$G/\operatorname{Ker}f\simeq f(G),\qquad H/(H\cap K)\simeq HK/K\ \ (K\trianglelefteq G)$$
+Örnek: $\Z/n\Z\simeq\Z_n$, $S_n/A_n\simeq\Z_2$, $G/Z(G)\simeq\operatorname{Inn}(G)$.`,
+  K`MAT2091 n-small Teorem cb-kucuk
+4, 6 ve 8 mertebeli değişmeli olmayan gruplar?
+4: $\Z_4$, $V_4$. 6: $\Z_6$, $S_3$. 8 (değişmeli değil): $D_8$ ($o(b)=2$) ve $Q_8$ ($b^2=a^2$), ikisinde de $ba=a^3b$.
+$D_8$'de 5, $Q_8$'de 1 tane 2 mertebeli eleman ⇒ $D_8\not\simeq Q_8$.`,
   ];
 })();
