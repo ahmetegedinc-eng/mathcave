@@ -390,6 +390,127 @@ details.key>.inner{padding:2px 16px 14px}
 <div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>(a) Bring $y^2-4y-8x+28=0$ to standard form by a translation; give the vertex, focus and directrix. (b) Show that $x^2-2xy+y^2+2x+3y=0$ has no centre. (c) Explain why for a conic with $\Delta=0$ a translation alone cannot remove both linear terms, while for $\Delta\neq0$ the shortcut $F'=\tfrac12(Dh+Ek)+F$ holds.</p></div>
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p>(a) [9p] $(y-2)^2=8x-28+4=8(x-3)$; with $x'=x-3,\ y'=y-2$: $y'^2=8x'$, $4c=8$, $c=2$. Vertex $(3,2)$, focus $(5,2)$, directrix $x=1$.<br>(b) [6p] $\Delta=4\cdot1\cdot1-(-2)^2=0$. $f_x=2x-2y+2=0$, $f_y=-2x+2y+3=0$; adding gives $5=0$ — inconsistent, so no centre.<br>(c) [10p] For $\Delta=0$ the system $f_x=f_y=0$ has a singular coefficient matrix, so in general (as in (b)) it has no solution: a parabola has no centre. For $\Delta\neq0$ at the centre $2Ah+Bk=-D$, $Bh+2Ck=-E$; multiply by $h$ and $k$ and add: $2Ah^2+2Bhk+2Ck^2=-(Dh+Ek)$, so $F'=f(h,k)=-\tfrac12(Dh+Ek)+Dh+Ek+F=\tfrac12(Dh+Ek)+F$. $\blacksquare$</p></div></details>
 </div>
+<div class="mbdn-soru" data-id="qz1-1" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>Show that $4x^2-9y^2+16x+18y-29=0$ is a hyperbola. Find its centre, vertices, foci, eccentricity, asymptotes and directrices.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Merkezil olmayan bir hiperbol denkleminden kareye tamamlayarak merkezi, eksenleri ve bütün elemanları (odak, dışmerkezlik, asimptot, doğrultman) bulmak.</p><p>[8p] $4(x^2+4x)-9(y^2-2y)=29\ \Rightarrow\ 4(x+2)^2-16-9(y-1)^2+9=29\ \Rightarrow\ 4(x+2)^2-9(y-1)^2=36$, so
+$$\frac{(x+2)^2}{9}-\frac{(y-1)^2}{4}=1 .$$
+<br>[5p] Centre $(-2,1)$, $a=3$, $b=2$, focal axis $y=1$; vertices $(1,1)$ and $(-5,1)$.
+<br>[5p] $c^2=a^2+b^2=13$: foci <span class="ans">$(-2\pm\sqrt{13},\,1)$</span>, $\ e=\frac ca=\frac{\sqrt{13}}3\gt1$ ✓.
+<br>[4p] Asymptotes $y-1=\pm\frac23(x+2)$.
+<br>[3p] Directrices $x=-2\pm\frac ae=-2\pm\frac9{\sqrt{13}}$.</p><p class="trn"><b>İpucu:</b> Hiperbolde $c^2=a^2+b^2$ (elipste $c^2=a^2-b^2$). Her şeyi önce merkez $(0,0)$ varmış gibi bulup sonra merkeze kaydırmak hatayı azaltır.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz1-2" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div><p>For $x^2-xy+y^2-x-y-2=0$: (a) decide its class with $\Delta$; (b) translate the origin to the centre and write the new equation; (c) rotate the axes to get the central form.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Ötelemeyle doğrusal terimleri yok etmek: merkezi $f_x=f_y=0$ sisteminden bulmak, yeni sabit terimi hesaplamak; $A=C$ iken dönme açısını görmek.</p><p>[4p] (a) $\Delta=4AC-B^2=4-1=3\gt0$: class of ellipse (a unique centre exists).
+<br>[8p] (b) $f_x=2x-y-1=0,\ f_y=-x+2y-1=0\ \Rightarrow\ (h,k)=(1,1)$. $\ F'=\frac12(Dh+Ek)+F=\frac12(-1-1)-2=-3$:
+$$x'^2-x'y'+y'^2-3=0 .$$
+<br>[10p] (c) $A=C$ ⇒ $\alpha=\frac\pi4$: $x'=\frac{u-v}{\sqrt2},\ y'=\frac{u+v}{\sqrt2}$; $\ x'^2+y'^2=u^2+v^2$, $\ x'y'=\frac{u^2-v^2}2$:
+$$\frac{u^2}{2}+\frac{3v^2}{2}=3\ \Rightarrow\ \frac{u^2}{6}+\frac{v^2}{2}=1 .$$
+<br>[3p] Check: $A'+C'=\frac12+\frac32=2=A+C$ ✓, $\ \Delta'=-18\lt0$: <span class="ans">real ellipse</span>, semi-axes $\sqrt6$ and $\sqrt2$, centre $(1,1)$.</p><p class="trn"><b>İpucu:</b> Ötelemede $A,B,C$ değişmez; yalnızca $D,E,F$ değişir. $F'$ için $\frac12(Dh+Ek)+F$ kısa yolu, $f(h,k)$ hesaplamaktan hızlıdır.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz1-3" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div><p>Find the rotation angle that removes the $xy$ term of $7x^2-6\sqrt3\,xy+13y^2-16=0$, write the new equation and name the conic.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Karışık terimi yok eden dönme açısını $\tan2\alpha=\frac{B}{A-C}$ ile bulmak, dönme formüllerini uygulamak ve sonucu değişmezlerle kontrol etmek.</p><p>[7p] $\tan2\alpha=\frac{B}{A-C}=\frac{-6\sqrt3}{7-13}=\sqrt3\ \Rightarrow\ 2\alpha=\frac\pi3,\ \alpha=\frac\pi6$; $\ \cos\alpha=\frac{\sqrt3}2,\ \sin\alpha=\frac12$.
+<br>[4p] $x=\frac{\sqrt3x'-y'}{2},\ y=\frac{x'+\sqrt3y'}{2}$.
+<br>[10p] Substituting: $4x'^2+16y'^2-16=0\ \Rightarrow$ <span class="ans">$\frac{x'^2}{4}+y'^2=1$</span>, an ellipse ($a=2$, $b=1$).
+<br>[4p] Check with invariants: $A'+C'=20=7+13$ ✓, $\ 4A'C'=256=4\cdot7\cdot13-108=4AC-B^2$ ✓; $F$ unchanged.</p><p class="trn"><b>İpucu:</b> Değişmezlerle kontrol ($A'+C'=A+C$, $4A'C'-B'^2=4AC-B^2$) uzun yerine koyma hesabındaki işaret hatalarını hemen yakalar.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz1-4" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div><p>Classify with $\Delta$ and $\Delta'$: (a) $x^2+4xy+4y^2+2x-1=0$ (b) $2x^2+xy+y^2-x+3=0$ (c) $x^2-y^2+2y-1=0$. In (c), find the lines.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> $\Delta$ ve $\Delta'$ ile genel ikinci derece denklemi sınıflandırmak; bozulmuş ve sanal durumları tanımak.</p><p>(a) [7p] $\Delta=16-16=0$; $\ \Delta'=\begin{vmatrix}2&4&2\\4&8&0\\2&0&-2\end{vmatrix}=2(-16)-4(-8)+2(-16)=-32\neq0$: <span class="ans">parabola</span>.
+<br>(b) [8p] $\Delta=8-1=7\gt0$; $\ \Delta'=\begin{vmatrix}4&1&-1\\1&2&0\\-1&0&6\end{vmatrix}=48-6-2=40\gt0$ with $A=2\gt0$: <span class="ans">imaginary ellipse</span> (no real point).
+<br>(c) [10p] $\Delta=-4\lt0$; $\ \Delta'=\begin{vmatrix}2&0&0\\0&-2&2\\0&2&-2\end{vmatrix}=2(4-4)=0$: two intersecting lines. $x^2-(y-1)^2=0$ ⇒ <span class="ans">$y=x+1$ and $y=1-x$</span>, meeting at $(0,1)$.</p><p class="trn"><b>İpucu:</b> Köşegende $2A,\ 2C,\ 2F$; köşegen dışında $B,\ D,\ E$. Elips sınıfında $\Delta'$ işaretini okumadan önce $A\gt0$ olduğundan emin ol.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz2-1" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>An ellipse has foci $F_1(1,2)$, $F_2(1,-4)$ and eccentricity $e=\frac35$. Find its equation, its vertices and its directrices.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Verilen odaklar ve dışmerkezlikten elipsin denklemini kurmak; merkezi kaydırılmış koniklerde $a,b,c,e$ ilişkisini kullanmak.</p><p>[6p] Centre = midpoint $(1,-1)$; $2c=|F_1F_2|=6\Rightarrow c=3$; focal axis is the vertical line $x=1$.
+<br>[6p] $e=\frac ca\Rightarrow a=5$, $\ b^2=a^2-c^2=16$.
+<br>[7p] <span class="ans">$\frac{(x-1)^2}{16}+\frac{(y+1)^2}{25}=1$</span>, i.e. $25x^2+16y^2-50x+32y-359=0$.
+<br>[3p] Vertices $(1,4),(1,-6)$ on the major axis, $(5,-1),(-3,-1)$ on the minor axis.
+<br>[3p] Directrices $y=-1\pm\frac ae=-1\pm\frac{25}3$, i.e. $y=\frac{22}3$ and $y=-\frac{28}3$.</p><p class="trn"><b>İpucu:</b> Odaklar düşey bir doğru üzerindeyse büyük eksen $y$ yönündedir: $a^2$ artık $(y-k)^2$'nin altına yazılır. Doğrultmanlar odaklarla aynı tarafta, merkezden $\frac ae\gt a$ uzaklıkta.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz2-2" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div><p>Find the conic with focus $F(1,1)$, directrix $l:\ x+y=0$ and $e=1$. Verify its type with $\Delta$ and $\Delta'$, and give its axis and vertex.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Odak–doğrultman–dışmerkezlik tanımından koniğin denklemini yazmak (eğik doğrultman → $xy$ terimi) ve sonucu $\Delta$, $\Delta'$ ile doğrulamak.</p><p>[10p] $|PF|=e\cdot d(P,l)$: $\ (x-1)^2+(y-1)^2=\frac{(x+y)^2}{2}$. Multiply by 2 and simplify:
+$$x^2-2xy+y^2-4x-4y+4=0 .$$
+<br>[8p] $\Delta=4-4=0$; $\ \Delta'=\begin{vmatrix}2&-2&-4\\-2&2&-4\\-4&-4&8\end{vmatrix}=0-64-64=-128\neq0$: <span class="ans">a parabola</span> ✓ ($e=1$).
+<br>[7p] The axis is the perpendicular from $F$ to $l$: <span class="ans">$y=x$</span>. It meets $l$ at $(0,0)$, and the vertex is the midpoint of $F$ and this foot: <span class="ans">$V\left(\frac12,\frac12\right)$</span> (check: $f(\frac12,\frac12)=\frac14-\frac12+\frac14-2+4-2=0$ ✓).</p><p class="trn"><b>İpucu:</b> Doğrultman eksenlere paralel değilse $(x+y)^2$ açılınca $xy$ terimi doğar: konik dönmüş olur. Tepe noktası, odak ile doğrultmanın tam ortasındadır.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz2-3" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div><p>Using eigenvalues and eigenvectors, find the central form of $5x^2-4xy+8y^2+4\sqrt5\,x-16\sqrt5\,y+4=0$. Where is its centre in the $xy$-system?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Özdeğer yöntemiyle (matris biçimi, birim özvektörler, $\det P=1$) dönme yapıp kareye tamamlayarak merkezil biçime ulaşmak.</p><p>[4p] $A=\begin{bmatrix}5&-2\\-2&8\end{bmatrix}$, $B=\begin{bmatrix}4\sqrt5&-16\sqrt5\end{bmatrix}$, $a_{33}=4$.
+<br>[6p] $(5-\lambda)(8-\lambda)-4=\lambda^2-13\lambda+36=0\Rightarrow\lambda_1=4,\ \lambda_2=9$; $\ P_1=\frac1{\sqrt5}(2,1)$, $P_2=\frac1{\sqrt5}(-1,2)$; $\ P=\frac1{\sqrt5}\begin{bmatrix}2&-1\\1&2\end{bmatrix}$, $\det P=1$ ✓.
+<br>[6p] $BP=\begin{bmatrix}8-16&-4-32\end{bmatrix}=\begin{bmatrix}-8&-36\end{bmatrix}$: $\ 4x'^2+9y'^2-8x'-36y'+4=0$.
+<br>[6p] $4(x'-1)^2+9(y'-2)^2=4+36-4=36\ \Rightarrow$ <span class="ans">$\frac{x''^2}{9}+\frac{y''^2}{4}=1$</span> with $x'=x''+1,\ y'=y''+2$.
+<br>[3p] Centre: $P\begin{bmatrix}1\\2\end{bmatrix}=\frac1{\sqrt5}\begin{bmatrix}0\\5\end{bmatrix}=(0,\sqrt5)$.</p><p class="trn"><b>İpucu:</b> Doğrusal terimlerde $\sqrt5$ olması bir ipucu: $BP$ çarpımında $\frac1{\sqrt5}$ ile sadeleşip tam sayılar veriyor. $\det P=-1$ çıkarsa sütunların yerini değiştir.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz2-4" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div><p>Discuss $x^2-2xy+y^2+kx+2y=0$ for all $k\in\R$. For the exceptional value of $k$, find the lines and their distance.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Parametreye bağlı bir koniği $\Delta$, $\Delta'$ ile tartışmak; bozulma değerini bulup koniği o değerde çarpanlarına ayırmak.</p><p>[5p] $\Delta=4-4=0$ for every $k$: always the class of parabola.
+<br>[10p] $\Delta'=\begin{vmatrix}2&-2&k\\-2&2&2\\k&2&0\end{vmatrix}=2(-4)+2(-2k)+k(-4-2k)=-2(k+2)^2$.
+<br>[4p] $k\neq-2$: $\Delta'\neq0$ ⇒ <span class="ans">parabola</span>.
+<br>[6p] $k=-2$: $(x-y)^2-2(x-y)=(x-y)(x-y-2)=0$ ⇒ <span class="ans">two parallel lines</span> $x-y=0$ and $x-y=2$, at distance $\frac{|2-0|}{\sqrt2}=\sqrt2$.</p><p class="trn"><b>İpucu:</b> $\Delta'$ bir tam kare çıktığında yalnızca tek bir kritik değer vardır. Kareli kısım $(x-y)^2$ olduğu için $k=-2$'de denklemi $x-y$ cinsinden yazmak yeter.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz3-1" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>Let $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ with $a\gt b\gt0$, $c^2=a^2-b^2$, $e=\frac ca$, $F(c,0)$ and $l:\ x=\frac ae$. Prove that every point $P(x,y)$ of the ellipse satisfies $|PF|=a-ex=e\cdot d(P,l)$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Elipsin odak–doğrultman özelliğini ($|PF|=e\cdot d(P,l)$) ispatlamak; $c^2=a^2-b^2$ ve $e=\frac ca$ tanımlarını ispatta kullanmak.</p><p>[10p] On the ellipse $y^2=b^2-\frac{b^2}{a^2}x^2$, so
+$$|PF|^2=(x-c)^2+y^2=x^2-2cx+c^2+b^2-\frac{b^2}{a^2}x^2=\frac{c^2}{a^2}x^2-2cx+a^2=(a-ex)^2 .$$
+<br>[7p] Since $|x|\le a$ and $e\lt1$: $ex\le ea=c\lt a$, so $a-ex\gt0$ and $|PF|=a-ex$ (taking the positive root is justified).
+<br>[8p] $d(P,l)=\frac ae-x\gt0$ (the ellipse lies to the left of $l$), hence $e\cdot d(P,l)=a-ex=|PF|$ ∎.</p><p class="trn"><b>İpucu:</b> Puanın önemli kısmı kök alırken işaret gerekçesinde: $a-ex\gt0$ olduğunu göstermeden $|PF|=a-ex$ yazmak eksik sayılır.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz3-2" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div><p>Reduce $3x^2+2xy+3y^2-14x-10y+11=0$ to central form by translation and rotation. Find the foci in the $xy$-system.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Klasik yöntemle (önce öteleme, sonra dönme) merkezil biçimi bulmak ve odakları geri $xy$-sistemine taşımak.</p><p>[6p] $\Delta=36-4=32\gt0$. $f_x=6x+2y-14=0,\ f_y=2x+6y-10=0\Rightarrow(h,k)=(2,1)$; $F'=\frac12(-28-10)+11=-8$: $\ 3X^2+2XY+3Y^2=8$.
+<br>[8p] $A=C$ ⇒ $\alpha=\frac\pi4$: $X=\frac{u-v}{\sqrt2},\ Y=\frac{u+v}{\sqrt2}$ gives $4u^2+2v^2=8$, i.e. <span class="ans">$\frac{u^2}{2}+\frac{v^2}{4}=1$</span>.
+<br>[4p] Major axis along $v$: $a=2$, $b=\sqrt2$, $c=\sqrt2$, $e=\frac{\sqrt2}2$.
+<br>[7p] The $v$-direction in $xy$ is $(-\sin\alpha,\cos\alpha)=\frac1{\sqrt2}(-1,1)$, so foci $=(2,1)\pm\sqrt2\cdot\frac1{\sqrt2}(-1,1)$: <span class="ans">$(1,2)$ and $(3,0)$</span>.</p><p class="trn"><b>İpucu:</b> Odakları geri taşırken önce dönmeyi (yön vektörü), sonra ötelemeyi (merkez) uygula. Kontrol: elipsin bir noktasından iki odağa uzaklıklar toplamı $2a=4$ olmalı.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz3-3" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div><p>Find the central form of $2x^2-4xy-y^2+6y-9=0$: first translate to the centre, then use eigenvalues and eigenvectors for the rotation. Compute the eccentricity.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Ötelemeden sonra kareli kısmı özdeğer yöntemiyle köşegenleştirmek; hiperbolün yarı eksenlerini ve dışmerkezliğini okumak.</p><p>[6p] $f_x=4x-4y=0,\ f_y=-4x-2y+6=0\Rightarrow(h,k)=(1,1)$; $F'=\frac12(0+6)-9=-6$: $\ 2X^2-4XY-Y^2=6$.
+<br>[8p] $A=\begin{bmatrix}2&-2\\-2&-1\end{bmatrix}$: $\lambda^2-\lambda-6=0\Rightarrow\lambda_1=3,\ \lambda_2=-2$; $\ P_1=\frac1{\sqrt5}(2,-1)$, $P_2=\frac1{\sqrt5}(1,2)$, $\det P=\frac{4+1}5=1$ ✓.
+<br>[7p] $3x'^2-2y'^2=6\ \Rightarrow$ <span class="ans">$\frac{x'^2}{2}-\frac{y'^2}{3}=1$</span>, a hyperbola with focal axis along $P_1$.
+<br>[4p] $c^2=2+3=5$, $\ e=\frac{\sqrt5}{\sqrt2}=\sqrt{\tfrac52}$.</p><p class="trn"><b>İpucu:</b> Zıt işaretli özdeğerler hiperbol demek ($\lambda_1\lambda_2=\frac\Delta4=-6$). Hangi değişkenin önünde pozitif katsayı varsa hiperbol o eksen boyunca açılır.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz3-4" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div><p>(a) Explain why $A+C$ and $4AC-B^2$ do not change under a rotation of the axes. (b) Using only (a), find the central form of $x^2+4xy+y^2=3$ (no angle computation).</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Dönmede $A+C$ ve $4AC-B^2$ değişmezlerini gerekçelendirmek ve bunlarla açı hesaplamadan merkezil biçimi bulmak.</p><p>(a) [12p] The quadratic part is $z^TMz$ with $M=\begin{bmatrix}A&B/2\\B/2&C\end{bmatrix}$. A rotation $z=Rz'$ ($R^T=R^{-1}$) turns it into $z'^T(R^TMR)z'$, and $R^TMR=R^{-1}MR$ is similar to $M$: same trace $A+C$ and same determinant $AC-\frac{B^2}4=\frac{4AC-B^2}4$.
+<br>(b) [10p] After the rotation $B'=0$, so $A'$, $C'$ are the eigenvalues: $A'+C'=2$, $A'C'=\frac{4-16}4=-3$ ⇒ $\{A',C'\}=\{3,-1\}$. The origin is the centre ($D=E=0$) and $F$ does not change:
+$$3x'^2-y'^2=3\ \Rightarrow\ x'^2-\frac{y'^2}{3}=1 .$$
+<br>[3p] <span class="ans">A hyperbola</span> with $a=1$, $b=\sqrt3$.</p><p class="trn"><b>İpucu:</b> Benzer matrislerin izi ve determinantı aynıdır: sınavda "neden?" sorusunun cevabı bu tek cümle. Sonra $A',C'$, $t^2-(A+C)t+\frac\Delta4=0$ denkleminin kökleri.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz4-1" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>Find the conic with focus $O(0,0)$, directrix $x+y=1$ and $e=2$. Classify it, reduce it to central form, and verify that the eccentricity of the result is $2$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Eğik doğrultmanlı bir koniğin denklemini kurmak, sınıflandırmak, merkezil biçime getirmek ve dışmerkezliği geri hesaplayarak tutarlılığı kanıtlamak.</p><p>[7p] $x^2+y^2=4\cdot\frac{(x+y-1)^2}{2}\ \Rightarrow\ x^2+4xy+y^2-4x-4y+2=0$.
+<br>[5p] $\Delta=4-16=-12\lt0$; $\ \Delta'=\begin{vmatrix}2&4&-4\\4&2&-4\\-4&-4&4\end{vmatrix}=-16-0+32=16\neq0$: hyperbola.
+<br>[8p] Centre: $2x+4y-4=0,\ 4x+2y-4=0\Rightarrow\left(\frac23,\frac23\right)$; $F'=\frac12\left(-\frac83-\frac83\right)+2=-\frac23$. Rotation $\frac\pi4$: $X^2+4XY+Y^2\to3u^2-v^2$, so $3u^2-v^2=\frac23$:
+$$\frac{u^2}{2/9}-\frac{v^2}{2/3}=1 .$$
+<br>[5p] $a^2=\frac29$, $b^2=\frac23$, $c^2=\frac89$: $\ e=\frac ca=\sqrt{\frac{8/9}{2/9}}=$ <span class="ans">$2$</span> ✓.</p><p class="trn"><b>İpucu:</b> $e\gt1$ olduğu için hiperbol beklenir; sonucu hem $\Delta$ ile hem de dışmerkezliği yeniden hesaplayarak iki yoldan doğrulamak tam puanın anahtarı.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz4-2" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div><p>Discuss $x^2+4xy+ky^2+2x+4y+1=0$ for all $k\in\R$ and describe the locus in each case.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> $\Delta'$'nin parametreden bağımsız sıfır olduğu (her zaman bozulmuş) bir aileyi tanımak ve her durumda geometrik şekli tam belirlemek.</p><p>[6p] $\Delta=4k-16$; $\ \Delta'=\begin{vmatrix}2&4&2\\4&2k&4\\2&4&2\end{vmatrix}=0$ for every $k$ (rows 1 and 3 are equal): always degenerate.
+<br>[5p] Centre ($k\neq4$): $2x+4y+2=0,\ 4x+2ky+4=0\Rightarrow(2k-8)y=0\Rightarrow(-1,0)$, and $F'=\frac12(-2+0)+1=0$.
+<br>[5p] $k\gt4$ ($\Delta\gt0$): $X^2+4XY+kY^2=0$ only for $X=Y=0$: <span class="ans">the single point $(-1,0)$</span>.
+<br>[5p] $k\lt4$ ($\Delta\lt0$): $X=\left(-2\pm\sqrt{4-k}\right)Y$: <span class="ans">two lines through $(-1,0)$</span>, $x+1=(-2\pm\sqrt{4-k})\,y$ (e.g. $k=3$: $(x+y+1)(x+3y+1)=0$).
+<br>[4p] $k=4$: $(x+2y+1)^2=0$: <span class="ans">a double line</span> $x+2y+1=0$.</p><p class="trn"><b>İpucu:</b> İki satırı eşit olan determinant sıfırdır; bunu görmek uzun hesabı kurtarır. Sonra soru "hangi bozulmuş konik?" sorusuna dönüşür.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz4-3" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div><p>Discuss $kx^2+2xy+ky^2-1=0$ for all $k\in\R$. Pay attention to the sign of $A$ in the ellipse class and to the cases $k=\pm1$.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Elips sınıfında $\Delta'$ işaretinin $A$'nın işaretine bağlı olduğunu anlamak; gerçek / sanal elips ve gerçek / sanal paralel doğru durumlarını ayırt etmek.</p><p>[6p] $\Delta=4k^2-4$, $\ \Delta'=\begin{vmatrix}2k&2&0\\2&2k&0\\0&0&-2\end{vmatrix}=-8(k^2-1)$.
+<br>[5p] $k\gt1$: $\Delta\gt0$, $A=k\gt0$, $\Delta'\lt0$: <span class="ans">real ellipse</span>.
+<br>[6p] $k\lt-1$: $\Delta\gt0$ but $A\lt0$. Multiply by $-1$ (then $\Delta'$ changes sign, $3\times3$ determinant): $A\gt0$, $\Delta'\gt0$: <span class="ans">imaginary ellipse</span>. Indeed $kx^2+2xy+ky^2\le0$ there, so it cannot equal $1$.
+<br>[3p] $|k|\lt1$: $\Delta\lt0$, $\Delta'\neq0$: <span class="ans">hyperbola</span>.
+<br>[5p] $k=1$: $(x+y)^2=1$: two parallel lines $x+y=\pm1$. $\ k=-1$: $-(x-y)^2=1$: no real point (imaginary parallel lines).</p><p class="trn"><b>İpucu:</b> Tablodaki "$\Delta'\lt0$ gerçek elips" kuralı $A\gt0$ içindir. Denklemi $-1$ ile çarpınca $3\times3$ determinant $(-1)^3$ ile çarpılır.</p></div></details>
+</div>
+<div class="mbdn-soru" data-id="qz4-4" data-puan="25">
+<div class="vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div><p>Reduce $x^2+2xy+y^2-2x+6y+1=0$ to standard form with eigenvalues. Find its vertex, focus, axis and directrix in the $xy$-system.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><p><b>Kazanım:</b> Özdeğer yöntemiyle bir parabolü standart biçime getirmek ve tepe, odak, doğrultman, ekseni $xy$-sisteminde bulup odak–doğrultman tanımıyla doğrulamak.</p><p>[5p] $A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$: $\lambda_1=0$, $P_1=\frac1{\sqrt2}(1,-1)$; $\lambda_2=2$, $P_2=\frac1{\sqrt2}(1,1)$; $\det P=1$ ✓.
+<br>[6p] $BP=\begin{bmatrix}\frac{-2-6}{\sqrt2}&\frac{-2+6}{\sqrt2}\end{bmatrix}=\begin{bmatrix}-4\sqrt2&2\sqrt2\end{bmatrix}$: $\ 2y'^2+2\sqrt2\,y'-4\sqrt2\,x'+1=0\ \Rightarrow\ \left(y'+\frac{\sqrt2}2\right)^2=2\sqrt2\,x'$.
+<br>[4p] <span class="ans">$y''^2=2\sqrt2\,x''$</span> with $x''=x'$, $y''=y'+\frac{\sqrt2}2$; $4c=2\sqrt2\Rightarrow c=\frac{\sqrt2}2$.
+<br>[6p] Back to $xy$ ($z=Pz'$): vertex $(0,-\frac{\sqrt2}2)'\to$ <span class="ans">$\left(-\frac12,-\frac12\right)$</span>; focus $(\frac{\sqrt2}2,-\frac{\sqrt2}2)'\to$ <span class="ans">$(0,-1)$</span>; axis $y'=-\frac{\sqrt2}2$: <span class="ans">$x+y=-1$</span>; directrix $x'=-\frac{\sqrt2}2$: <span class="ans">$x-y+1=0$</span>.
+<br>[4p] Check: $x^2+(y+1)^2=\frac{(x-y+1)^2}{2}$ expands exactly to the given equation ✓.</p><p class="trn"><b>İpucu:</b> $x'=P_1\cdot z=\frac{x-y}{\sqrt2}$ ve $y'=P_2\cdot z=\frac{x+y}{\sqrt2}$: doğruları geri taşımanın en kısa yolu bu. Son kontrol, tanımın kendisi: $|PF|=d(P,l)$.</p></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2141","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=af873aae"></script>
