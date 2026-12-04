@@ -1,0 +1,11 @@
+# GitHub Pages ayarı. Site derlenmez: dosyalar olduğu gibi yayınlanır (ön bilgisi olmayan
+# HTML/JS/CSS dosyalarına Jekyll dokunmaz). Bu dosya yalnızca siteye ait olmayan iç dosyaları
+# yayından çıkarmak için var; adresleri herkese açılmasın.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - DESIGN-IS-*
+  - DESIGN-IS-2026-11-27
+  - araclar
+  - kaynak
+  - Mathcave
