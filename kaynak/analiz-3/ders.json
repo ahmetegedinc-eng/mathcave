@@ -1,6 +1,7 @@
 {
   "kod": "MAT2041",
   "klasor": "analiz-3",
+  "ders_gunleri": ["çarşamba", "cuma"],
   "formul": [
     "cheat"
   ],

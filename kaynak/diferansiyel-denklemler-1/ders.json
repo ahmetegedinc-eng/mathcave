@@ -1,6 +1,7 @@
 {
   "kod": "MAT2171",
   "klasor": "diferansiyel-denklemler-1",
+  "ders_gunleri": ["pazartesi", "cuma"],
   "formul": [
     "cheat"
   ],

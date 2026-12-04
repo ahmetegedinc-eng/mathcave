@@ -1,6 +1,7 @@
 {
   "kod": "MAT2141",
   "klasor": "analitik-geometri-1",
+  "ders_gunleri": ["pazartesi", "salı"],
   "formul": [
     "bilmen"
   ],

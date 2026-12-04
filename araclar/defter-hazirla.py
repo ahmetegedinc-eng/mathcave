@@ -189,8 +189,20 @@ def hazirla(d, dizin):
     tarih_damgala(d, kaynak)
 
     # ---- ders.json denetimi ----
+    GUN_ADLARI = ["pazartesi", "salı", "çarşamba", "perşembe", "cuma", "cumartesi", "pazar"]
+    ders_gunleri = d.get("ders_gunleri") or []
+    for g in ders_gunleri:
+        if g not in GUN_ADLARI:
+            uyar(f"{d['kod']}: ders_gunleri içinde geçersiz gün: {g}")
     gorulen_id = set()
     for p in d["sayfalar"]:
+        for t in islendi_listesi(p) if ders_gunleri else []:
+            try:
+                g = GUN_ADLARI[datetime.date.fromisoformat(t).weekday()]
+            except (TypeError, ValueError):
+                continue
+            if g not in ders_gunleri:
+                uyar(f"{d['kod']}: '{p['id']}' {t} ({g}) günü işlendi diyor ama ders programında o gün bu ders yok ({', '.join(ders_gunleri)})")
         for alan in ("eklendi", "islendi"):
             e = p.get(alan)
             for t in ([] if e is None else e if alan == "islendi" and isinstance(e, list) else [e]):
