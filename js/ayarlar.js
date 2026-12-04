@@ -17,6 +17,13 @@ const AYARLAR = {
     kategoriId: "",
   },
 
+  // Hata bildirimi (#/bildir) — Web3Forms (ücretsiz, ayda 250 bildirim). https://web3forms.com
+  // adresinde e-postanı yazınca gelen "Access Key"i buraya yaz; bildirimler o e-postaya gelir.
+  // Bu anahtar gizli değildir (e-postanı göstermez). Boş kaldığı sürece form gönderilemez.
+  bildirim: {
+    web3formsKey: "",
+  },
+
   // Hesap sistemi (Supabase — ücretsiz). Kurulum: README.md → "Hesap sistemi".
   // Boş kaldığı sürece "Giriş" düğmesi görünmez ve ilerleme yalnızca tarayıcıda saklanır.
   // anonKey gizli bir anahtar DEĞİLDİR (Supabase'in "anon public" / "publishable" anahtarı);

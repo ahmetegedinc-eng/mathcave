@@ -396,6 +396,9 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .alan { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; border: 0; padding: 0; min-width: 0; }
 .alan > span, .alan legend { font-size: 13px; font-weight: 600; color: var(--soluk); padding: 0; margin-bottom: 6px; }
 .alan small { font-weight: 400; color: var(--cok-soluk); }
+.bildir-formu { max-width: 720px; }
+.bildir-formu textarea { resize: vertical; min-height: 120px; }
+.alt-bilgi a { color: var(--vurgu); }
 .alan-satir { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .secim-listesi { display: flex; flex-direction: column; gap: 2px; max-height: 240px; overflow: auto; border: 1px solid var(--cizgi); border-radius: 10px; padding: 6px; background: #020805; }
 .secim-satir { display: flex; gap: 8px; flex-wrap: wrap; }
