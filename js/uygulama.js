@@ -544,6 +544,7 @@
               <summary class="buton ikincil kucuk">PDF indir</summary>
               <form class="pdf-panel" id="pdf-form"></form>
             </details>
+            <button class="buton ikincil kucuk" id="hata-bildir" type="button" title="Bu sayfadaki bir hatayı bildir">Hata bildir</button>
             <a class="ikon-buton" id="yeni-sekme" target="_blank" rel="noopener" title="Yeni sekmede aç" aria-label="Yeni sekmede aç">↗</a>
             <button class="ikon-buton" id="tam-ekran" title="Tam ekran" aria-label="Tam ekran">⤢</button>
           </div>
@@ -560,6 +561,19 @@
 
     const cerceve = $("#defter");
     let mevcut = { bolum: null, id: null };
+    // Hata bildir: defterde o an ekranda olan sayfayı bulup bildirim formuna taşı.
+    $("#hata-bildir").addEventListener("click", () => {
+      let sid = mevcut.id;
+      try {
+        const sayfalar = [...cerceve.contentDocument.querySelectorAll(".sheet")].filter((x) => x.offsetParent !== null);
+        const ust = sayfalar.filter((x) => x.getBoundingClientRect().top <= 120);
+        const g = ust[ust.length - 1] || sayfalar[0];
+        if (g && g.id) sid = g.id;
+      } catch (e) {}
+      const p = new URLSearchParams({ ders: d.slug, b: mevcut.bolum || "notlar" });
+      if (sid) p.set("s", sid);
+      location.hash = `#/bildir?${p}`;
+    });
 
     const ozetCiz = () => {
       const o = Depo.dersOzeti(d.kod);
@@ -2072,6 +2086,89 @@
     return {};
   }
 
+  // ---------------- hata bildirimi ----------------
+  // Form Web3Forms'a gider, oradan site sahibine e-posta olarak ulaşır (AYARLAR.bildirim).
+  function bildir(_, q) {
+    document.title = `Hata bildir — ${AYARLAR.siteAdi}`;
+    const anahtar = ((AYARLAR.bildirim || {}).web3formsKey || "").trim();
+    const d0 = q.get("ders") ? dersBul(q.get("ders")) : null;
+    const b0 = BOLUM_AD[q.get("b")] ? q.get("b") : null;
+    const sayfaAdi = (d, b, sid) => {
+      const x = d && d.hazir && b && sid ? (d.dizin[b] || []).find((y) => y.id === sid) : null;
+      return x ? x.ad : "";
+    };
+    const s0 = sayfaAdi(d0, b0, q.get("s"));
+    const TURLER = ["Notta yanlışlık", "Testte yanlış cevap / çözüm", "Formül bozuk görünüyor", "Sitede çalışmayan bir şey", "Öneri"];
+    const h = Hesap.durum();
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <h1>Hata bildir</h1>
+        <p class="alt">Notlarda, testlerde ya da sitede bir yanlışlık gördüysen yaz; doğrudan site sahibine ulaşır. Hangi sayfa ve hangi soru olduğunu yazarsan çok daha hızlı düzeltilir.</p>
+      </section>
+      <section class="kap">
+        <form class="panel bildir-formu" id="bildir-formu" novalidate>
+          <div class="alan-satir">
+            <label class="alan"><span>Ders</span>
+              <select class="secim" id="b-ders">
+                <option value="">Genel / site</option>
+                ${HAZIR.map((d) => `<option value="${d.slug}" ${d === d0 ? "selected" : ""}>${kacis(d.ad)}</option>`).join("")}
+              </select></label>
+            <label class="alan"><span>Ne tür bir sorun?</span>
+              <select class="secim" id="b-tur">${TURLER.map((t) => `<option>${t}</option>`).join("")}</select></label>
+          </div>
+          <label class="alan"><span>Sayfa / bölüm / soru <small>(ör. 12.4, Örnek 3 ya da Test B 5. soru)</small></span>
+            <input class="secim" id="b-yer" maxlength="200" value="${kacis([b0 ? BOLUM_AD[b0] : "", s0].filter(Boolean).join(" · "))}"></label>
+          <label class="alan"><span>Açıklama</span>
+            <textarea class="secim" id="b-mesaj" rows="6" maxlength="4000" required placeholder="Ne yanlış, doğrusu ne olmalı?"></textarea></label>
+          <label class="alan"><span>Sana dönüş yapılsın istersen e-posta <small>(isteğe bağlı)</small></span>
+            <input class="secim" id="b-eposta" type="email" maxlength="120" autocomplete="email" value="${kacis(h.kullanici ? h.kullanici.email || "" : "")}"></label>
+          <input type="checkbox" id="b-bot" tabindex="-1" autocomplete="off" hidden>
+          <button class="buton" type="submit" ${anahtar ? "" : "disabled"}>Gönder</button>
+          <p class="form-hata" role="alert">${anahtar ? "" : "Bildirim formu henüz kurulmadı."}</p><p class="form-bilgi" role="status"></p>
+        </form>
+      </section>`;
+    const form = $("#bildir-formu");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const hataYaz = (m) => { $(".form-hata", form).textContent = m; };
+      const mesaj = $("#b-mesaj").value.trim();
+      const eposta = $("#b-eposta").value.trim();
+      if (mesaj.length < 5) return hataYaz("Kısaca ne olduğunu yaz.");
+      if (eposta && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(eposta)) return hataYaz("E-posta adresi geçerli görünmüyor.");
+      if ($("#b-bot").checked) return;
+      const son = +(sessionStorage.getItem("mbdn.bildirimZamani") || 0);
+      if (Date.now() - son < 30000) return hataYaz("Biraz bekleyip tekrar gönder.");
+      const d = dersBul($("#b-ders").value);
+      const buton = $("button[type=submit]", form);
+      buton.disabled = true; buton.textContent = "Gönderiliyor…"; hataYaz("");
+      const veri = {
+        access_key: anahtar,
+        subject: `MathCave hata bildirimi — ${d ? d.ad : "Genel"} — ${$("#b-tur").value}`,
+        from_name: "MathCave",
+        Ders: d ? `${d.ad} (${d.kod})` : "Genel / site",
+        Tür: $("#b-tur").value,
+        Yer: $("#b-yer").value.trim() || "—",
+        Açıklama: mesaj,
+        Bağlantı: d0 && d === d0 && b0 ? location.origin + location.pathname + dersYolu(d0, b0, q.get("s") || undefined) : "—",
+        Gönderen: h.kullanici ? h.kullanici.takmaAd || "hesaplı kullanıcı" : "anonim",
+        Cihaz: navigator.userAgent.slice(0, 160),
+      };
+      if (eposta) veri.email = eposta;
+      try {
+        const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(veri) });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || !j.success) throw new Error(j.message || r.status);
+        sessionStorage.setItem("mbdn.bildirimZamani", String(Date.now()));
+        form.innerHTML = `<h2>Teşekkürler!</h2><p class="alt">Bildirimin ulaştı. Düzeltildiğinde sitede görünecek.</p>
+          <p>${d0 && b0 ? `<a class="buton" href="${dersYolu(d0, b0, q.get("s") || undefined)}">Sayfaya dön</a>` : `<a class="buton" href="#/">Ana sayfaya dön</a>`}</p>`;
+      } catch (err) {
+        buton.disabled = false; buton.textContent = "Gönder";
+        hataYaz("Gönderilemedi, internet bağlantını kontrol edip tekrar dene.");
+      }
+    });
+    return {};
+  }
+
   function bulunamadi() {
     document.title = `Sayfa bulunamadı — ${AYARLAR.siteAdi}`;
     app.innerHTML = `<section class="kap"><div class="bos-kutu"><div class="bos-simge" aria-hidden="true">?</div><h2>Bu sayfa bulunamadı</h2><p>Adres yanlış olabilir.</p><a class="buton" href="#/">Ana sayfaya dön</a></div></section>`;
@@ -2093,6 +2190,7 @@
     ["takvim", /^\/takvim\/?$/, takvim],
     ["hesap", /^\/hesap\/?$/, hesapSayfasi],
     ["bu-hafta", /^\/bu-hafta\/?$/, buHafta],
+    ["bildir", /^\/bildir\/?$/, bildir],
     ["hatalar", /^\/pratik\/hatalar\/?$/, hataDefteri],
     ["kartlar", /^\/pratik\/kartlar\/?$/, kartlarSayfasi],
   ];
