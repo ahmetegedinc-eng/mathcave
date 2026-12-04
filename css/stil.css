@@ -481,6 +481,17 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .takvim-formu { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 12px; align-items: end; }
 .takvim-formu .alan { margin: 0; }
 .takvim-formu .buton { height: 40px; }
+.takvim-konular { grid-column: 1 / -1; }
+.takvim-konular summary, .sinav-konular summary { cursor: pointer; color: var(--soluk); font-size: 14px; }
+.takvim-konular summary b, .sinav-konular summary b { color: var(--yazi); font-weight: 600; }
+.sinav-konular { margin-top: 12px; }
+.konu-secici { margin-top: 10px; }
+.konu-secici-ust { display: flex; gap: 14px; margin-bottom: 8px; }
+.metin-buton { background: none; border: 0; padding: 0; color: var(--vurgu); font: inherit; font-size: 13px; cursor: pointer; }
+.metin-buton:hover { text-decoration: underline; }
+.konu-secici-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 14px; }
+.konu-sec { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; cursor: pointer; }
+.konu-sec input { accent-color: var(--vurgu); flex-shrink: 0; }
 .sinav { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--yaricap); padding: 16px 18px; margin-bottom: 12px; }
 .sinav.gecti { opacity: .6; }
 .sinav-ust { display: flex; align-items: center; gap: 16px; }

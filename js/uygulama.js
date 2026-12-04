@@ -290,15 +290,20 @@
     const bitti = (id, test) => { const x = k[id] || {}; return test ? x.c || x.n : x.c; };
     const sira = [];
     const kullanildi = new Set();
+    // s.konular varsa yalnızca o konular (ve testleri) plana girer; özet sayfaları, bağsız testler ve vizeler çıkar.
+    const secili = Array.isArray(s.konular) ? new Set(s.konular) : null;
     for (const n of d.dizin.notlar) {
+      if (secili && !secili.has(n.id)) continue;
       if (!bitti(n.id)) sira.push({ b: "notlar", ...n });
       for (const t of d.dizin.testler.filter((t) => t.u === n.id)) {
         kullanildi.add(t.id);
         if (!bitti(t.id, true)) sira.push({ b: "testler", ...t });
       }
     }
-    for (const t of d.dizin.testler) if (!kullanildi.has(t.id) && !bitti(t.id, true)) sira.push({ b: "testler", ...t });
-    for (const v of d.dizin.vizeler) if (!bitti(v.id)) sira.push({ b: "vizeler", ...v });
+    if (!secili) {
+      for (const t of d.dizin.testler) if (!kullanildi.has(t.id) && !bitti(t.id, true)) sira.push({ b: "testler", ...t });
+      for (const v of d.dizin.vizeler) if (!bitti(v.id)) sira.push({ b: "vizeler", ...v });
+    }
     const bugun = gunBasi(Date.now());
     const gun = Math.round((gunBasi(s.zaman) - bugun) / 864e5);
     const gunSayisi = Math.max(1, gun);
@@ -307,7 +312,28 @@
     for (let i = 0; i < gunSayisi && i * pay < sira.length; i++) {
       gunler.push({ tarih: new Date(bugun.getTime() + i * 864e5), ogeler: sira.slice(i * pay, (i + 1) * pay) });
     }
-    return { d, gun, kalan: sira.length, gunler };
+    return { d, gun, kalan: sira.length, gunler, secili: !!secili };
+  }
+  // Sınavda seçilebilecek konular: testi olan konu sayfaları.
+  function sinavKonulari(d) {
+    if (!d || !d.hazir) return [];
+    const testli = new Set(d.dizin.testler.map((t) => t.u).filter(Boolean));
+    return d.dizin.notlar.filter((n) => testli.has(n.id));
+  }
+  function konuSecici(d, secili) {
+    const konular = sinavKonulari(d);
+    if (!konular.length) return "";
+    const hepsi = !Array.isArray(secili);
+    return `<div class="konu-secici">
+        <div class="konu-secici-ust"><button type="button" class="metin-buton" data-konu-hepsi="1">Tümü</button><button type="button" class="metin-buton" data-konu-hepsi="0">Hiçbiri</button></div>
+        <div class="konu-secici-liste">${konular.map((n) => `<label class="konu-sec"><input type="checkbox" value="${kacis(n.id)}" ${hepsi || secili.includes(n.id) ? "checked" : ""}><span>${kacis(n.ad)}</span></label>`).join("")}</div>
+      </div>`;
+  }
+  // Kutulardan konu listesi: hepsi seçiliyse null (tüm ders), değilse seçili id'ler.
+  function seciliKonular(kap) {
+    const kutular = [...kap.querySelectorAll(".konu-sec input")];
+    const secili = kutular.filter((k) => k.checked).map((k) => k.value);
+    return secili.length === kutular.length ? null : secili;
   }
 
   function yorumlar(terim) {
@@ -1030,6 +1056,7 @@
           <label class="alan"><span>Tarih</span><input class="secim" type="date" id="s-tarih" required min="${bugunMetni}"></label>
           <label class="alan"><span>Saat <small>(isteğe bağlı)</small></span><input class="secim" type="time" id="s-saat"></label>
           <button class="buton" type="submit">Ekle</button>
+          <details class="takvim-konular" id="s-konular" hidden><summary>Konular: <b>hepsi</b></summary><div></div></details>
         </form>
       </section>
       <section class="kap" id="sinav-listesi"></section>`;
@@ -1062,11 +1089,29 @@
               <button class="ikon-buton" data-sil="${s.id}" title="Sil" aria-label="Sınavı sil">×</button>
             </div>
           </div>
+          ${!gecti && sinavKonulari(d).length ? `<details class="sinav-konular" data-konular="${s.id}"><summary>Konular: <b>${konuOzeti(d, s.konular)}</b> · değiştir</summary>${konuSecici(d, s.konular)}</details>` : ""}
           ${plan ? planHtml(plan, acik) : !gecti && d && !d.hazir ? `<p class="alt">Bu dersin notları eklendiğinde burada çalışma planı görünecek.</p>` : ""}
         </article>`;
     };
+    const konuOzeti = (d, secili) => {
+      if (!Array.isArray(secili)) return "hepsi";
+      const ad = new Map(sinavKonulari(d).map((n) => [n.id, n.ad]));
+      const adlar = secili.filter((id) => ad.has(id)).map((id) => ad.get(id).replace(/\s+[—–-].*$/, ""));
+      if (!adlar.length) return "hiçbiri";
+      return kacis(adlar.length <= 3 ? adlar.join(", ") : `${adlar.length} konu`);
+    };
+    const formKonulari = () => {
+      const d = DERSLER.find((x) => (x.kod || x.ad) === $("#s-ders").value);
+      const kutu = $("#s-konular");
+      const html = konuSecici(d, null);
+      kutu.hidden = !html;
+      kutu.open = false;
+      kutu.querySelector("div").innerHTML = html;
+      kutu.querySelector("summary b").textContent = "hepsi";
+    };
+    const formOzeti = () => { $("#s-konular summary b").innerHTML = konuOzeti(DERSLER.find((x) => (x.kod || x.ad) === $("#s-ders").value), seciliKonular($("#s-konular"))); };
     const planHtml = (plan, acik) => {
-      if (!plan.kalan) return `<p class="plan-tamam">Bu dersteki bütün bölümleri çalışmışsın. Sınavdan önce <a href="#/formuller/${plan.d.slug}">formül kâğıdına</a> göz at.</p>`;
+      if (!plan.kalan) return `<p class="plan-tamam">${plan.secili ? "Seçtiğin konuların hepsini" : "Bu dersteki bütün bölümleri"} çalışmışsın. Sınavdan önce <a href="#/formuller/${plan.d.slug}">formül kâğıdına</a> göz at.</p>`;
       const gunAdi = (t, i) => (i === 0 ? "Bugün" : i === 1 ? "Yarın" : tarihMetni(t, { weekday: "long", day: "numeric", month: "short" }));
       return `
         <details class="plan" ${acik ? "open" : ""}>
@@ -1084,12 +1129,43 @@
     $("#sinav-formu").addEventListener("submit", (e) => {
       e.preventDefault();
       const liste = Depo.oku("mbdn.takvim", []);
-      liste.push({ id: Math.random().toString(36).slice(2, 10), k: $("#s-ders").value, tur: $("#s-tur").value, tarih: $("#s-tarih").value, saat: $("#s-saat").value || "" });
+      const yeni = { id: Math.random().toString(36).slice(2, 10), k: $("#s-ders").value, tur: $("#s-tur").value, tarih: $("#s-tarih").value, saat: $("#s-saat").value || "" };
+      const konular = $("#s-konular").hidden ? null : seciliKonular($("#s-konular"));
+      if (konular) yeni.konular = konular;
+      liste.push(yeni);
       Depo.yaz("mbdn.takvim", liste);
       $("#s-tarih").value = "";
       $("#s-saat").value = "";
+      formKonulari();
       ciz();
     });
+    $("#s-ders").addEventListener("change", formKonulari);
+    // "Tümü / Hiçbiri" ve kutu değişiklikleri: formda özeti güncelle, kartta sınava kaydet.
+    const konuDegisti = (kap) => {
+      if (kap.id === "s-konular") return formOzeti();
+      const id = kap.dataset.konular;
+      const konular = seciliKonular(kap);
+      Depo.yaz("mbdn.takvim", Depo.oku("mbdn.takvim", []).map((x) => {
+        if (x.id !== id) return x;
+        const { konular: _, ...r } = x;
+        return konular ? { ...r, konular } : r;
+      }));
+      ciz();
+      const yeniKap = document.querySelector(`[data-konular="${id}"]`);
+      if (yeniKap) yeniKap.open = true;
+    };
+    for (const alan of [$("#sinav-formu"), $("#sinav-listesi")]) {
+      alan.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-konu-hepsi]");
+        if (!b) return;
+        const kap = b.closest("#s-konular, [data-konular]");
+        kap.querySelectorAll(".konu-sec input").forEach((k) => { k.checked = b.dataset.konuHepsi === "1"; });
+        konuDegisti(kap);
+      });
+      alan.addEventListener("change", (e) => {
+        if (e.target.closest(".konu-sec")) konuDegisti(e.target.closest("#s-konular, [data-konular]"));
+      });
+    }
     $("#sinav-listesi").addEventListener("click", (e) => {
       const sil = e.target.closest("[data-sil]");
       const ics = e.target.closest("[data-ics]");
@@ -1102,8 +1178,9 @@
         if (s) icsIndir(s);
       }
     });
+    formKonulari();
     ciz();
-    const zaman = setInterval(ciz, 60000);
+    const zaman = setInterval(() => { if (!document.querySelector(".sinav-konular[open]")) ciz(); }, 60000);
     return { yokEt: () => clearInterval(zaman) };
   }
 
