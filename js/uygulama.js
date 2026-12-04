@@ -544,7 +544,7 @@
               <summary class="buton ikincil kucuk">PDF indir</summary>
               <form class="pdf-panel" id="pdf-form"></form>
             </details>
-            <button class="buton ikincil kucuk" id="hata-bildir" type="button" title="Bu sayfadaki bir hatayı bildir">Hata bildir</button>
+            ${bildirimAcik() ? `<button class="buton ikincil kucuk" id="hata-bildir" type="button" title="Bu sayfadaki bir hatayı bildir">Hata bildir</button>` : ""}
             <a class="ikon-buton" id="yeni-sekme" target="_blank" rel="noopener" title="Yeni sekmede aç" aria-label="Yeni sekmede aç">↗</a>
             <button class="ikon-buton" id="tam-ekran" title="Tam ekran" aria-label="Tam ekran">⤢</button>
           </div>
@@ -562,7 +562,7 @@
     const cerceve = $("#defter");
     let mevcut = { bolum: null, id: null };
     // Hata bildir: defterde o an ekranda olan sayfayı bulup bildirim formuna taşı.
-    $("#hata-bildir").addEventListener("click", () => {
+    if ($("#hata-bildir")) $("#hata-bildir").addEventListener("click", () => {
       let sid = mevcut.id;
       try {
         const sayfalar = [...cerceve.contentDocument.querySelectorAll(".sheet")].filter((x) => x.offsetParent !== null);
@@ -2088,6 +2088,9 @@
 
   // ---------------- hata bildirimi ----------------
   // Form Web3Forms'a gider, oradan site sahibine e-posta olarak ulaşır (AYARLAR.bildirim).
+  function bildirimAcik() { return !!((AYARLAR.bildirim || {}).web3formsKey || "").trim(); }
+  // Anahtar yokken alt bilgideki "bana yaz" düz metin kalır; varsa forma bağlanır.
+  if (bildirimAcik() && $("#bildir-bag")) $("#bildir-bag").outerHTML = `<a href="#/bildir">bildir</a>`;
   function bildir(_, q) {
     document.title = `Hata bildir — ${AYARLAR.siteAdi}`;
     const anahtar = ((AYARLAR.bildirim || {}).web3formsKey || "").trim();
