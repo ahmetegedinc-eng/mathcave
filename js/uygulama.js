@@ -1572,6 +1572,7 @@
           ${alan("h-eposta", "E-posta", "email", "email")}
           ${mod === "unuttum" ? "" : alan("h-sifre", mod === "kayit" ? "Şifre <small>(en az 6 karakter)</small>" : "Şifre", "password", mod === "kayit" ? "new-password" : "current-password", 'minlength="6"')}
           <button class="buton" type="submit" ${bekliyor ? "disabled" : ""}>${bekliyor ? "Bekle…" : { giris: "Giriş yap", kayit: "Hesap oluştur", unuttum: "Bağlantı gönder" }[mod]}</button>
+          ${mod === "kayit" ? `<p class="hesap-aciklama">E-postan yalnızca giriş ve şifre sıfırlama için kullanılır; reklam ya da bülten gönderilmez, kimseyle paylaşılmaz. Hesabında yalnızca sitedeki ilerlemen saklanır ve onu senden başkası göremez.</p>` : ""}
           <p class="form-hata" role="alert">${kacis(hata || h.hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p>
           <div class="kucuk-baglar">${mod === "giris" ? `<button type="button" class="bag-buton" data-mod="unuttum">Şifremi unuttum</button>` : mod === "unuttum" ? `<button type="button" class="bag-buton" data-mod="giris">← Girişe dön</button>` : ""}</div>
         </form>`;
