@@ -19,7 +19,7 @@ const AYARLAR = {
 
   // Hata bildirimi (#/bildir) — Web3Forms (ücretsiz, ayda 250 bildirim). https://web3forms.com
   // adresinde e-postanı yazınca gelen "Access Key"i buraya yaz; bildirimler o e-postaya gelir.
-  // Bu anahtar gizli değildir (e-postanı göstermez). Boş kaldığı sürece form gönderilemez.
+  // Bu anahtar gizli değildir (e-postanı göstermez). Boş kaldığı sürece "Hata bildir" düğmesi ve bağlantısı gizlenir (alt bilgide "bana yaz" yazar).
   bildirim: {
     web3formsKey: "",
   },
