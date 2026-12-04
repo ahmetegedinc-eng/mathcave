@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">x=x(u,v),\ y=y(u,v)</span> with <span class="mx">J=\dfrac{D(x,y)}{D(u,v)}\neq0</span>, so that locally <span class="mx">u=u(x,y),\ v=v(x,y)</span>.</p>
+<p><strong>(a)</strong> Prove that <span class="mx">u_x=\dfrac{y_v}J,\ u_y=-\dfrac{x_v}J,\ v_x=-\dfrac{y_u}J,\ v_y=\dfrac{x_u}J</span>.</p>
+<p><strong>(b)</strong> Apply this to polar coordinates <span class="mx">x=\rho\cos\theta,\ y=\rho\sin\theta</span> to find <span class="mx">\rho_x,\rho_y,\theta_x,\theta_y</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u11-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> Differentiate the identities <span class="mx">x=x(u(x,y),v(x,y))</span>, <span class="mx">y=y(u(x,y),v(x,y))</span> with respect to <span class="mx">x</span>: <span class="mx">1=x_uu_x+x_vv_x,\ 0=y_uu_x+y_vv_x</span>. Cramer: <span class="mx">u_x=\dfrac1J\begin{vmatrix}1&amp;x_v\\0&amp;y_v\end{vmatrix}=\dfrac{y_v}J,\ \ v_x=\dfrac1J\begin{vmatrix}x_u&amp;1\\y_u&amp;0\end{vmatrix}=-\dfrac{y_u}J</span>. <strong>(6p)</strong></p>
+<p>With respect to <span class="mx">y</span>: <span class="mx">0=x_uu_y+x_vv_y,\ 1=y_uu_y+y_vv_y</span>, so <span class="mx">u_y=\dfrac1J\begin{vmatrix}0&amp;x_v\\1&amp;y_v\end{vmatrix}=-\dfrac{x_v}J,\ \ v_y=\dfrac1J\begin{vmatrix}x_u&amp;0\\y_u&amp;1\end{vmatrix}=\dfrac{x_u}J</span>. <strong>(6p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">J=\rho</span>. <span class="mx">\rho_x=\dfrac{y_\theta}\rho=\cos\theta,\ \rho_y=-\dfrac{x_\theta}\rho=\sin\theta,\ \theta_x=-\dfrac{y_\rho}\rho=-\dfrac{\sin\theta}\rho,\ \theta_y=\dfrac{x_\rho}\rho=\dfrac{\cos\theta}\rho</span>. (Check: <span class="mx">\rho=\sqrt{x^2+y^2}\Rightarrow\rho_x=x/\rho=\cos\theta</span> ✓) <strong>(8p)</strong></p></div>
+</div>

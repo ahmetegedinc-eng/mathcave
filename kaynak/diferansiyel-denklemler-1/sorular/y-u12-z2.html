@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler · third order · IVP</span></div>
+<p>Solve the initial value problem <span class="mx">x^3y'''+3x^2y''+xy'=1</span>, <span class="mx">\ y(1)=0,\ y'(1)=1,\ y''(1)=0</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u12-z2-s"><span class="sn">Çözüm</span>
+<p>With <span class="mx">x=e^t</span>, <span class="mx">D=\tfrac d{dt}</span>: <span class="mx">xy'=Dy,\ x^2y''=D(D-1)y,\ x^3y'''=D(D-1)(D-2)y</span>. [5p]</p>
+<p><span class="mx">D(D-1)(D-2)+3D(D-1)+D=D\big[D^2-3D+2+3D-3+1\big]=D^3</span>, so the equation is <span class="mx">\dddot y=1</span>. [6p]</p>
+<p><span class="mx">y=c_1+c_2t+c_3t^2+\dfrac{t^3}6=c_1+c_2\ln x+c_3\ln^2x+\dfrac{\ln^3x}6</span>. [5p]</p>
+<p>Initial conditions at <span class="mx">x=1</span> (<span class="mx">t=0</span>): <span class="mx">y=c_1=0</span>; <span class="mx">y'=\dot y/x\Rightarrow c_2=1</span>; <span class="mx">y''=(\ddot y-\dot y)/x^2\Rightarrow 2c_3-c_2=0,\ c_3=\tfrac12</span>. [7p]</p>
+<p><span class="ansbox"><span class="mx">y=\ln x+\dfrac12\ln^2x+\dfrac16\ln^3x</span></span> [2p]</p></div>
+</div>

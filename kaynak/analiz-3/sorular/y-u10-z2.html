@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p><strong>(a)</strong> Let <span class="mx">u=f(x,y),\ v=g(x,y)</span> be differentiable and satisfy <span class="mx">F(u,v)=0</span> identically, where <span class="mx">F</span> is differentiable and <span class="mx">F_u^2+F_v^2\neq0</span>. Prove that <span class="mx">\dfrac{D(u,v)}{D(x,y)}=0</span>.</p>
+<p><strong>(b)</strong> Show that <span class="mx">u=\dfrac{x-y}{x+y}</span> and <span class="mx">v=\dfrac{xy}{(x+y)^2}</span> <span class="mx">(x+y\neq0)</span> are functionally dependent and find the relation.</p>
+<p><strong>(c)</strong> Check the result of (a) by computing the Jacobian of this pair directly.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u10-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Differentiate <span class="mx">F(f(x,y),g(x,y))=0</span>: <span class="mx">F_u\,u_x+F_v\,v_x=0,\ \ F_u\,u_y+F_v\,v_y=0</span>. This is a homogeneous linear system for <span class="mx">(F_u,F_v)</span> with a nonzero solution, so its determinant vanishes: <span class="mx">u_xv_y-u_yv_x=\dfrac{D(u,v)}{D(x,y)}=0</span>. <strong>(10p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">1-u^2=\dfrac{(x+y)^2-(x-y)^2}{(x+y)^2}=\dfrac{4xy}{(x+y)^2}=4v</span>, so <span class="mx">u^2+4v-1=0</span>. <strong>(8p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">u_x=\dfrac{2y}{(x+y)^2},\ u_y=\dfrac{-2x}{(x+y)^2},\ v_x=\dfrac{y(y-x)}{(x+y)^3},\ v_y=\dfrac{x(x-y)}{(x+y)^3}</span>; <span class="mx">u_xv_y-u_yv_x=\dfrac{2xy(x-y)+2xy(y-x)}{(x+y)^5}=0</span> ✓ <strong>(7p)</strong></p></div>
+</div>

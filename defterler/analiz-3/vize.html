@@ -930,6 +930,126 @@ Directly: <span class="mx">u=(x+y+z)^2-(x^2+y^2+z^2)=2(xy+yz+zx)</span>, so <spa
 <div class="mathblock"><span class="mx d">z_{\rho\rho}+\frac{z_\rho}\rho+\frac{z_{\theta\theta}}{\rho^2}=z_{xx}(\cos^2\theta+\sin^2\theta)+z_{yy}(\sin^2\theta+\cos^2\theta)=z_{xx}+z_{yy}.</span></div>
 <p>So <span class="mx">z_{xx}+z_{yy}=0\iff z_{\rho\rho}+\dfrac1\rho z_\rho+\dfrac1{\rho^2}z_{\theta\theta}=0</span>. <span class="mx">\blacksquare</span> <strong>(6p)</strong></p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u10-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>For cylindrical coordinates <span class="mx">x=\rho\cos\theta,\ y=\rho\sin\theta,\ z=z</span>:</p>
+<p><strong>(a)</strong> compute <span class="mx">\dfrac{D(x,y,z)}{D(\rho,\theta,z)}</span>;</p>
+<p><strong>(b)</strong> without inverting, find <span class="mx">\dfrac{D(\rho,\theta,z)}{D(x,y,z)}</span> at the point <span class="mx">(x,y,z)=(3,4,1)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><strong>(a)</strong> <span class="mx">\dfrac{D(x,y,z)}{D(\rho,\theta,z)}=\begin{vmatrix}\cos\theta&amp;-\rho\sin\theta&amp;0\\\sin\theta&amp;\rho\cos\theta&amp;0\\0&amp;0&amp;1\end{vmatrix}=\rho\cos^2\theta+\rho\sin^2\theta=\rho</span>. <strong>(10p)</strong></p>
+<p><strong>(b)</strong> By <span class="mx">J\cdot K=1</span>: <span class="mx">\dfrac{D(\rho,\theta,z)}{D(x,y,z)}=\dfrac1\rho</span>. At <span class="mx">(3,4,1)</span>, <span class="mx">\rho=\sqrt{9+16}=5</span>, so the value is <span class="mx">\dfrac15</span>. <strong>(5p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-k3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><strong>(a)</strong> State the chain rule for Jacobians: if <span class="mx">u,v</span> are functions of <span class="mx">s,t</span> and <span class="mx">s,t</span> are functions of <span class="mx">x,y</span>, how is <span class="mx">\dfrac{D(u,v)}{D(x,y)}</span> computed?</p>
+<p><strong>(b)</strong> Verify the rule for <span class="mx">u=s+t,\ v=st</span>, <span class="mx">s=x^2,\ t=y^2</span> by computing both sides.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-k3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><strong>(a)</strong> <span class="mx">\dfrac{D(u,v)}{D(x,y)}=\dfrac{D(u,v)}{D(s,t)}\cdot\dfrac{D(s,t)}{D(x,y)}</span> (the Jacobian matrix of the composition is the product of the matrices, and the determinant of a product is the product of the determinants). <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\dfrac{D(u,v)}{D(s,t)}=\begin{vmatrix}1&amp;1\\t&amp;s\end{vmatrix}=s-t=x^2-y^2</span>, <span class="mx">\ \dfrac{D(s,t)}{D(x,y)}=\begin{vmatrix}2x&amp;0\\0&amp;2y\end{vmatrix}=4xy</span>; product <span class="mx">4xy(x^2-y^2)</span>. <strong>(5p)</strong></p>
+<p>Directly: <span class="mx">u=x^2+y^2,\ v=x^2y^2</span>, <span class="mx">\begin{vmatrix}2x&amp;2y\\2xy^2&amp;2x^2y\end{vmatrix}=4x^3y-4xy^3=4xy(x^2-y^2)</span> ✓ <strong>(5p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">u=x+y+z,\ v=x^2+y^2+z^2,\ w=xy+yz+zx</span>.</p>
+<p><strong>(a)</strong> Show that <span class="mx">\dfrac{D(u,v,w)}{D(x,y,z)}=0</span> everywhere.</p>
+<p><strong>(b)</strong> Find the relation <span class="mx">F(u,v,w)=0</span> between the three functions.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> </p><div class="mathblock"><span class="mx d">\frac{D(u,v,w)}{D(x,y,z)}=\begin{vmatrix}1&amp;1&amp;1\\2x&amp;2y&amp;2z\\y+z&amp;z+x&amp;x+y\end{vmatrix}.</span></div><p> <strong>(5p)</strong></p>
+<p>Since <span class="mx">y+z=u-x</span>, <span class="mx">z+x=u-y</span>, <span class="mx">x+y=u-z</span>, the third row equals <span class="mx">u\cdot(\text{row }1)-\tfrac12(\text{row }2)</span>. The rows are linearly dependent, so the determinant is <span class="mx">0</span>. <strong>(8p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">u^2=x^2+y^2+z^2+2(xy+yz+zx)=v+2w</span>, so <span class="mx">u^2-v-2w=0</span>. <strong>(7p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p><strong>(a)</strong> Let <span class="mx">u=f(x,y),\ v=g(x,y)</span> be differentiable and satisfy <span class="mx">F(u,v)=0</span> identically, where <span class="mx">F</span> is differentiable and <span class="mx">F_u^2+F_v^2\neq0</span>. Prove that <span class="mx">\dfrac{D(u,v)}{D(x,y)}=0</span>.</p>
+<p><strong>(b)</strong> Show that <span class="mx">u=\dfrac{x-y}{x+y}</span> and <span class="mx">v=\dfrac{xy}{(x+y)^2}</span> <span class="mx">(x+y\neq0)</span> are functionally dependent and find the relation.</p>
+<p><strong>(c)</strong> Check the result of (a) by computing the Jacobian of this pair directly.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> Differentiate <span class="mx">F(f(x,y),g(x,y))=0</span>: <span class="mx">F_u\,u_x+F_v\,v_x=0,\ \ F_u\,u_y+F_v\,v_y=0</span>. This is a homogeneous linear system for <span class="mx">(F_u,F_v)</span> with a nonzero solution, so its determinant vanishes: <span class="mx">u_xv_y-u_yv_x=\dfrac{D(u,v)}{D(x,y)}=0</span>. <strong>(10p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">1-u^2=\dfrac{(x+y)^2-(x-y)^2}{(x+y)^2}=\dfrac{4xy}{(x+y)^2}=4v</span>, so <span class="mx">u^2+4v-1=0</span>. <strong>(8p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">u_x=\dfrac{2y}{(x+y)^2},\ u_y=\dfrac{-2x}{(x+y)^2},\ v_x=\dfrac{y(y-x)}{(x+y)^3},\ v_y=\dfrac{x(x-y)}{(x+y)^3}</span>; <span class="mx">u_xv_y-u_yv_x=\dfrac{2xy(x-y)+2xy(y-x)}{(x+y)^5}=0</span> ✓ <strong>(7p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>The system <span class="mx">u^2+v^2=x,\ \ u-v=y</span> defines <span class="mx">u=u(x,y),\ v=v(x,y)</span> near points with <span class="mx">u+v\neq0</span>. Find <span class="mx">u_x,\ u_y,\ v_x,\ v_y</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>Differentiate with respect to <span class="mx">x</span>: <span class="mx">2u\,u_x+2v\,v_x=1,\ \ u_x-v_x=0</span>, so <span class="mx">u_x=v_x=\dfrac1{2(u+v)}</span>. <strong>(7p)</strong></p>
+<p>With respect to <span class="mx">y</span>: <span class="mx">2u\,u_y+2v\,v_y=0,\ \ u_y-v_y=1</span>. Put <span class="mx">v_y=u_y-1</span>: <span class="mx">2(u+v)u_y=2v</span>, so <span class="mx">u_y=\dfrac v{u+v},\ \ v_y=-\dfrac u{u+v}</span>. <strong>(6p)</strong></p>
+<p>The condition <span class="mx">\dfrac{D(F,G)}{D(u,v)}=\begin{vmatrix}2u&amp;2v\\1&amp;-1\end{vmatrix}=-2(u+v)\neq0</span> is exactly <span class="mx">u+v\neq0</span>. <strong>(2p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">x=x(u,v),\ y=y(u,v)</span> with <span class="mx">J=\dfrac{D(x,y)}{D(u,v)}\neq0</span>, so that locally <span class="mx">u=u(x,y),\ v=v(x,y)</span>.</p>
+<p><strong>(a)</strong> Prove that <span class="mx">u_x=\dfrac{y_v}J,\ u_y=-\dfrac{x_v}J,\ v_x=-\dfrac{y_u}J,\ v_y=\dfrac{x_u}J</span>.</p>
+<p><strong>(b)</strong> Apply this to polar coordinates <span class="mx">x=\rho\cos\theta,\ y=\rho\sin\theta</span> to find <span class="mx">\rho_x,\rho_y,\theta_x,\theta_y</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> Differentiate the identities <span class="mx">x=x(u(x,y),v(x,y))</span>, <span class="mx">y=y(u(x,y),v(x,y))</span> with respect to <span class="mx">x</span>: <span class="mx">1=x_uu_x+x_vv_x,\ 0=y_uu_x+y_vv_x</span>. Cramer: <span class="mx">u_x=\dfrac1J\begin{vmatrix}1&amp;x_v\\0&amp;y_v\end{vmatrix}=\dfrac{y_v}J,\ \ v_x=\dfrac1J\begin{vmatrix}x_u&amp;1\\y_u&amp;0\end{vmatrix}=-\dfrac{y_u}J</span>. <strong>(6p)</strong></p>
+<p>With respect to <span class="mx">y</span>: <span class="mx">0=x_uu_y+x_vv_y,\ 1=y_uu_y+y_vv_y</span>, so <span class="mx">u_y=\dfrac1J\begin{vmatrix}0&amp;x_v\\1&amp;y_v\end{vmatrix}=-\dfrac{x_v}J,\ \ v_y=\dfrac1J\begin{vmatrix}x_u&amp;0\\y_u&amp;1\end{vmatrix}=\dfrac{x_u}J</span>. <strong>(6p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">J=\rho</span>. <span class="mx">\rho_x=\dfrac{y_\theta}\rho=\cos\theta,\ \rho_y=-\dfrac{x_\theta}\rho=\sin\theta,\ \theta_x=-\dfrac{y_\rho}\rho=-\dfrac{\sin\theta}\rho,\ \theta_y=\dfrac{x_\rho}\rho=\dfrac{\cos\theta}\rho</span>. (Check: <span class="mx">\rho=\sqrt{x^2+y^2}\Rightarrow\rho_x=x/\rho=\cos\theta</span> ✓) <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o4" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>The system <span class="mx">u+v=x+y,\ \ xu+yv=1</span> defines <span class="mx">u=u(x,y),\ v=v(x,y)</span>.</p>
+<p><strong>(a)</strong> Where is this guaranteed by the implicit function theorem?</p>
+<p><strong>(b)</strong> Find <span class="mx">u_x,\ v_x,\ u_y,\ v_y</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o4-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> <span class="mx">F=u+v-x-y,\ G=xu+yv-1</span>: <span class="mx">\dfrac{D(F,G)}{D(u,v)}=\begin{vmatrix}1&amp;1\\x&amp;y\end{vmatrix}=y-x</span>, so near points with <span class="mx">x\neq y</span>. <strong>(4p)</strong></p>
+<p><strong>(b)</strong> In <span class="mx">x</span>: <span class="mx">u_x+v_x=1,\ \ u+xu_x+yv_x=0</span>. With <span class="mx">v_x=1-u_x</span>: <span class="mx">(x-y)u_x=-(u+y)</span>, so <span class="mx">u_x=-\dfrac{u+y}{x-y},\ \ v_x=\dfrac{x+u}{x-y}</span>. <strong>(8p)</strong></p>
+<p>In <span class="mx">y</span>: <span class="mx">u_y+v_y=1,\ \ xu_y+v+yv_y=0</span>, so <span class="mx">u_y=-\dfrac{v+y}{x-y},\ \ v_y=\dfrac{x+v}{x-y}</span>. <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>The equations <span class="mx">x+y+z=0,\ \ x^2+y^2+z^2=1</span> describe a curve in space.</p>
+<p><strong>(a)</strong> Show that near <span class="mx">P\left(\tfrac1{\sqrt2},-\tfrac1{\sqrt2},0\right)</span> they define <span class="mx">x=x(z),\ y=y(z)</span>.</p>
+<p><strong>(b)</strong> Find <span class="mx">\dfrac{dx}{dz},\ \dfrac{dy}{dz}</span> in general and at <span class="mx">P</span>.</p>
+<p><strong>(c)</strong> At which points of the curve does the theorem fail? Explain geometrically.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">\dfrac{D(F,G)}{D(x,y)}=\begin{vmatrix}1&amp;1\\2x&amp;2y\end{vmatrix}=2(y-x)</span>; at <span class="mx">P</span> it is <span class="mx">-2\sqrt2\neq0</span>. <strong>(6p)</strong></p>
+<p><strong>(b)</strong> Differentiate in <span class="mx">z</span>: <span class="mx">x'+y'=-1,\ \ xx'+yy'=-z</span>. Hence <span class="mx">\dfrac{dx}{dz}=\dfrac{y-z}{x-y},\ \ \dfrac{dy}{dz}=\dfrac{z-x}{x-y}</span>. <strong>(9p)</strong> At <span class="mx">P</span>: <span class="mx">\dfrac{dx}{dz}=\dfrac{-1/\sqrt2}{\sqrt2}=-\dfrac12,\ \dfrac{dy}{dz}=-\dfrac12</span> (check: sum <span class="mx">=-1</span> ✓). <strong>(4p)</strong></p>
+<p><strong>(c)</strong> It fails where <span class="mx">x=y</span>: then <span class="mx">z=-2x</span>, <span class="mx">6x^2=1</span>, i.e. at <span class="mx">\pm\left(\tfrac1{\sqrt6},\tfrac1{\sqrt6},-\tfrac2{\sqrt6}\right)</span>. The curve is the circle cut from the sphere by the plane; at these two points <span class="mx">z</span> reaches its minimum and maximum <span class="mx">\mp\tfrac2{\sqrt6}</span>, the tangent is horizontal, and near them each value of <span class="mx">z</span> belongs to two points, so <span class="mx">x,y</span> cannot be functions of <span class="mx">z</span>. <strong>(6p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Transform the equation <span class="mx">x\dfrac{\partial z}{\partial x}+y\dfrac{\partial z}{\partial y}=0</span> <span class="mx">(x\neq0)</span> by <span class="mx">u=x,\ v=\dfrac yx</span>, and find its general solution.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">z_x=z_u+z_v\cdot\left(-\dfrac y{x^2}\right),\ \ z_y=z_v\cdot\dfrac1x</span>. <strong>(6p)</strong></p>
+<p><span class="mx">xz_x+yz_y=xz_u-\dfrac yxz_v+\dfrac yxz_v=xz_u</span>, so the equation becomes <span class="mx">z_u=0</span>. <strong>(5p)</strong></p>
+<p>Hence <span class="mx">z=\varphi(v)=\varphi\!\left(\dfrac yx\right)</span> with <span class="mx">\varphi</span> arbitrary differentiable (homogeneous functions of degree 0). <strong>(4p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-k3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><strong>(a)</strong> In a change of variables <span class="mx">u=u(x,y),\ v=v(x,y)</span> for an equation in <span class="mx">z(x,y)</span>, how are <span class="mx">z_x,z_y</span> expressed, and what condition must the new variables satisfy? Why?</p>
+<p><strong>(b)</strong> For <span class="mx">u=x+y,\ v=x-y</span> express <span class="mx">z_x,\ z_y,\ z_{xx},\ z_{yy},\ z_{xy}</span> through derivatives in <span class="mx">u,v</span>.</p>
+<p><strong>(c)</strong> What does <span class="mx">z_{xx}-z_{yy}</span> become?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-k3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><strong>(a)</strong> <span class="mx">z_x=z_uu_x+z_vv_x,\ \ z_y=z_uu_y+z_vv_y</span>. We need <span class="mx">\dfrac{D(u,v)}{D(x,y)}\neq0</span>: then the map is locally invertible, <span class="mx">x,y</span> can be written back through <span class="mx">u,v</span>, and the new equation is equivalent to the old one. <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">z_x=z_u+z_v,\ z_y=z_u-z_v,\ z_{xx}=z_{uu}+2z_{uv}+z_{vv},\ z_{yy}=z_{uu}-2z_{uv}+z_{vv},\ z_{xy}=z_{uu}-z_{vv}</span>. <strong>(7p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">z_{xx}-z_{yy}=4z_{uv}</span>. <strong>(3p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Consider <span class="mx">\dfrac{\partial^2z}{\partial y^2}=a^2\dfrac{\partial^2z}{\partial x^2}</span> <span class="mx">(a&gt;0)</span>.</p>
+<p><strong>(a)</strong> Transform it by <span class="mx">u=x+ay,\ v=x-ay</span>.</p>
+<p><strong>(b)</strong> Write the general solution.</p>
+<p><strong>(c)</strong> Find the solution with <span class="mx">z(x,0)=x^2,\ z_y(x,0)=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> <span class="mx">z_x=z_u+z_v,\ z_{xx}=z_{uu}+2z_{uv}+z_{vv}</span>; <span class="mx">z_y=a(z_u-z_v),\ z_{yy}=a^2(z_{uu}-2z_{uv}+z_{vv})</span>. So <span class="mx">z_{yy}-a^2z_{xx}=-4a^2z_{uv}=0</span>, i.e. <span class="mx">z_{uv}=0</span>. <strong>(8p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">z=\varphi(x+ay)+\psi(x-ay)</span>. <strong>(4p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">\varphi(x)+\psi(x)=x^2</span>, <span class="mx">a\varphi'(x)-a\psi'(x)=0\Rightarrow\varphi-\psi=C</span>. So <span class="mx">\varphi=\tfrac{x^2+C}2,\ \psi=\tfrac{x^2-C}2</span> and <span class="mx">z=\tfrac12\big[(x+ay)^2+(x-ay)^2\big]=x^2+a^2y^2</span>. (Check: <span class="mx">z_{yy}=2a^2=a^2z_{xx}</span> ✓) <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">u=x^2-y^2,\ v=2xy</span> and <span class="mx">z(x,y)=w(u,v)</span>.</p>
+<p><strong>(a)</strong> Show that <span class="mx">\dfrac{\partial^2z}{\partial x^2}+\dfrac{\partial^2z}{\partial y^2}=4(x^2+y^2)\left(\dfrac{\partial^2w}{\partial u^2}+\dfrac{\partial^2w}{\partial v^2}\right)</span>.</p>
+<p><strong>(b)</strong> Deduce: if <span class="mx">w</span> is harmonic in <span class="mx">(u,v)</span>, then <span class="mx">z=w(x^2-y^2,2xy)</span> is harmonic in <span class="mx">(x,y)</span>.</p>
+<p><strong>(c)</strong> Use <span class="mx">w=uv</span> to produce a harmonic polynomial in <span class="mx">x,y</span> and check it directly.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">z_x=2xw_u+2yw_v,\ \ z_y=-2yw_u+2xw_v</span>. <strong>(5p)</strong></p>
+<p><span class="mx">z_{xx}=2w_u+2x(2xw_{uu}+2yw_{uv})+2y(2xw_{vu}+2yw_{vv})=2w_u+4x^2w_{uu}+8xyw_{uv}+4y^2w_{vv}</span>,</p>
+<p><span class="mx">z_{yy}=-2w_u-2y(-2yw_{uu}+2xw_{uv})+2x(-2yw_{vu}+2xw_{vv})=-2w_u+4y^2w_{uu}-8xyw_{uv}+4x^2w_{vv}</span>. <strong>(10p)</strong></p>
+<p>Adding: <span class="mx">z_{xx}+z_{yy}=4(x^2+y^2)(w_{uu}+w_{vv})</span>. <strong>(4p)</strong></p>
+<p><strong>(b)</strong> If <span class="mx">w_{uu}+w_{vv}=0</span> the right side is <span class="mx">0</span>, so <span class="mx">z_{xx}+z_{yy}=0</span>. <strong>(3p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">w=uv</span> is harmonic (<span class="mx">w_{uu}=w_{vv}=0</span>), so <span class="mx">z=(x^2-y^2)2xy=2x^3y-2xy^3</span> is harmonic: <span class="mx">z_{xx}=12xy,\ z_{yy}=-12xy</span>, sum <span class="mx">0</span> ✓ <strong>(3p)</strong></p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2041","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=2e650602"></script>

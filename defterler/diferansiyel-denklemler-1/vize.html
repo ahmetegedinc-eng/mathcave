@@ -673,6 +673,98 @@ table.dec td{text-align:left}
 <p><span class="mx">y^{-3/4}dy=2\,dx</span> ⇒ <span class="mx">4y^{1/4}=2x+c</span>; <span class="mx">y(0)=1</span> ⇒ <span class="mx">c=4</span> ⇒ <span class="ansbox"><span class="mx">y=\dfrac{(x+2)^4}{16}</span></span>. Check: <span class="mx">y''=\tfrac34(x+2)^2=3\sqrt y</span> ✓ [7p]</p>
 <p><strong>b)</strong> <span class="mx">y'=t</span>: <span class="mx">t'=1+t^2</span> ⇒ <span class="mx">\arctan t=x+c_1</span>, <span class="mx">t=\tan(x+c_1)</span> ⇒ <span class="ansbox"><span class="mx">y=-\ln|\cos(x+c_1)|+c_2</span></span> [8p]</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u11-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Variation of parameters · tan 2x</span></div>
+<p>Solve <span class="mx">y''+4y=\tan2x</span> <span class="mx">\ (|x|&lt;\pi/4)</span> by variation of parameters.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-k2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">y_1=\cos2x,\ y_2=\sin2x,\ W=2</span>. [3p]</p>
+<p><span class="mx">u_1'=-\dfrac{\sin2x\tan2x}2=-\dfrac12(\sec2x-\cos2x)\Rightarrow u_1=-\dfrac14\ln(\sec2x+\tan2x)+\dfrac14\sin2x</span>. [4p]</p>
+<p><span class="mx">u_2'=\dfrac{\cos2x\tan2x}2=\dfrac12\sin2x\Rightarrow u_2=-\dfrac14\cos2x</span>. [3p]</p>
+<p><span class="mx">y_p=u_1\cos2x+u_2\sin2x=-\dfrac14\cos2x\ln(\sec2x+\tan2x)</span> (the <span class="mx">\pm\tfrac14\sin2x\cos2x</span> terms cancel). [3p]</p>
+<p><span class="ansbox"><span class="mx">y=c_1\cos2x+c_2\sin2x-\dfrac14\cos2x\,\ln(\sec2x+\tan2x)</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Variation of parameters · Euler equation</span></div>
+<p>Solve <span class="mx">x^2y''+xy'-4y=x^2</span> <span class="mx">\ (x&gt;0)</span> by variation of parameters, then check the particular solution with <span class="mx">x=e^t</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o3-s"><span class="sn">Çözüm</span>
+<p>Homogeneous (Euler): <span class="mx">m^2-4=0</span>, <span class="mx">y_1=x^2,\ y_2=x^{-2}</span>. [4p]</p>
+<p>Normal form: <span class="mx">y''+\dfrac1xy'-\dfrac4{x^2}y=1</span>, so <span class="mx">f=1</span> (not <span class="mx">x^2</span>!). [3p]</p>
+<p><span class="mx">W=x^2(-2x^{-3})-2x\cdot x^{-2}=-\dfrac4x</span>. [3p]</p>
+<p><span class="mx">u_1'=-\dfrac{y_2f}W=\dfrac1{4x}\Rightarrow u_1=\dfrac14\ln x</span>, <span class="mx">\ u_2'=\dfrac{y_1f}W=-\dfrac{x^3}4\Rightarrow u_2=-\dfrac{x^4}{16}</span>. [5p]</p>
+<p><span class="mx">y_p=\dfrac14x^2\ln x-\dfrac{x^2}{16}</span>; drop <span class="mx">-\tfrac{x^2}{16}</span> (it solves the homogeneous equation): <span class="ansbox"><span class="mx">y=c_1x^2+\dfrac{c_2}{x^2}+\dfrac14x^2\ln x</span></span> [2p]</p>
+<p>Check: in <span class="mx">t</span>, <span class="mx">\ddot y-4y=e^{2t}</span>; resonance gives <span class="mx">y_p=Ate^{2t}</span>, <span class="mx">4A=1</span>, <span class="mx">y_p=\tfrac14te^{2t}=\tfrac14x^2\ln x</span> ✓ [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Cauchy–Euler · real and complex roots</span></div>
+<p>Solve (<span class="mx">x&gt;0</span>): <strong>a)</strong> <span class="mx">x^2y''+2xy'-6y=0</span>; <strong>b)</strong> <span class="mx">x^2y''+3xy'+5y=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-k2-s"><span class="sn">Çözüm</span>
+<p>Try <span class="mx">y=x^m</span>. <strong>a)</strong> <span class="mx">m(m-1)+2m-6=m^2+m-6=(m+3)(m-2)=0</span>: <span class="ansbox"><span class="mx">y=c_1x^2+c_2x^{-3}</span></span> [7p]</p>
+<p><strong>b)</strong> <span class="mx">m(m-1)+3m+5=m^2+2m+5=0</span>, <span class="mx">m=-1\pm2i</span>: <span class="ansbox"><span class="mx">y=\dfrac1x\big(c_1\cos(2\ln x)+c_2\sin(2\ln x)\big)</span></span> [8p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler · x = eᵗ and UC</span></div>
+<p>Solve <span class="mx">x^2y''-3xy'+3y=x^2\ln x</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o3-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x=e^t</span>: <span class="mx">D(D-1)-3D+3=D^2-4D+3</span>, so <span class="mx">\ddot y-4\dot y+3y=te^{2t}</span>. [5p]</p>
+<p>Roots <span class="mx">1,3</span>: <span class="mx">y_h=c_1e^t+c_2e^{3t}=c_1x+c_2x^3</span>. [4p]</p>
+<p><span class="mx">2</span> is not a root, so try <span class="mx">y_p=(At+B)e^{2t}</span>: <span class="mx">\dot y_p=(2At+A+2B)e^{2t},\ \ddot y_p=(4At+4A+4B)e^{2t}</span>; substituting gives <span class="mx">e^{2t}(-At-B)=te^{2t}</span>, so <span class="mx">A=-1,\ B=0</span>. [8p]</p>
+<p><span class="mx">y_p=-te^{2t}=-x^2\ln x</span>: <span class="ansbox"><span class="mx">y=c_1x+c_2x^3-x^2\ln x</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o4" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · roots, x &lt; 0, (ax+b)-type</span></div>
+<p><strong>a)</strong> Why is <span class="mx">x&gt;0</span> assumed for <span class="mx">ax^2y''+bxy'+cy=0</span>, and how are solutions written for <span class="mx">x&lt;0</span>?</p>
+<p><strong>b)</strong> Show that <span class="mx">y=x^m</span> leads to <span class="mx">am(m-1)+bm+c=0</span>, and explain why a double root <span class="mx">m</span> gives the second solution <span class="mx">x^m\ln x</span>.</p>
+<p><strong>c)</strong> Solve <span class="mx">(2x+1)^2y''-2(2x+1)y'-12y=0</span> <span class="mx">\ (x&gt;-\tfrac12)</span> with <span class="mx">s=2x+1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o4-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">x^m</span> and <span class="mx">\ln x</span> (i.e. <span class="mx">x=e^t</span>) need <span class="mx">x&gt;0</span>. For <span class="mx">x&lt;0</span> put <span class="mx">x=-e^t</span>; the same characteristic equation appears and the solutions are <span class="mx">|x|^m</span>, <span class="mx">|x|^m\ln|x|</span>, <span class="mx">|x|^\alpha\cos(\beta\ln|x|)</span>, … [5p]</p>
+<p><strong>b)</strong> <span class="mx">y'=mx^{m-1},\ y''=m(m-1)x^{m-2}</span>, so the equation becomes <span class="mx">x^m\big[am(m-1)+bm+c\big]=0</span>. [4p] With <span class="mx">x=e^t</span> the equation has constant coefficients with the same characteristic polynomial; a double root gives <span class="mx">e^{mt},\ te^{mt}</span>, i.e. <span class="mx">x^m,\ x^m\ln x</span>. [4p]</p>
+<p><strong>c)</strong> <span class="mx">\dfrac{dy}{dx}=2\dfrac{dy}{ds},\ \dfrac{d^2y}{dx^2}=4\dfrac{d^2y}{ds^2}</span>: <span class="mx">4s^2y_{ss}-4sy_s-12y=0</span>, i.e. <span class="mx">s^2y_{ss}-sy_s-3y=0</span>; <span class="mx">m^2-2m-3=(m-3)(m+1)=0</span>. <span class="ansbox"><span class="mx">y=c_1(2x+1)^3+\dfrac{c_2}{2x+1}</span></span> [7p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler · third order · IVP</span></div>
+<p>Solve the initial value problem <span class="mx">x^3y'''+3x^2y''+xy'=1</span>, <span class="mx">\ y(1)=0,\ y'(1)=1,\ y''(1)=0</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-z2-s"><span class="sn">Çözüm</span>
+<p>With <span class="mx">x=e^t</span>, <span class="mx">D=\tfrac d{dt}</span>: <span class="mx">xy'=Dy,\ x^2y''=D(D-1)y,\ x^3y'''=D(D-1)(D-2)y</span>. [5p]</p>
+<p><span class="mx">D(D-1)(D-2)+3D(D-1)+D=D\big[D^2-3D+2+3D-3+1\big]=D^3</span>, so the equation is <span class="mx">\dddot y=1</span>. [6p]</p>
+<p><span class="mx">y=c_1+c_2t+c_3t^2+\dfrac{t^3}6=c_1+c_2\ln x+c_3\ln^2x+\dfrac{\ln^3x}6</span>. [5p]</p>
+<p>Initial conditions at <span class="mx">x=1</span> (<span class="mx">t=0</span>): <span class="mx">y=c_1=0</span>; <span class="mx">y'=\dot y/x\Rightarrow c_2=1</span>; <span class="mx">y''=(\ddot y-\dot y)/x^2\Rightarrow 2c_3-c_2=0,\ c_3=\tfrac12</span>. [7p]</p>
+<p><span class="ansbox"><span class="mx">y=\ln x+\dfrac12\ln^2x+\dfrac16\ln^3x</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Reduction of order · y missing</span></div>
+<p><strong>a)</strong> Solve <span class="mx">y''-\dfrac{y'}x=x</span> <span class="mx">\ (x&gt;0)</span>. <strong>b)</strong> Solve <span class="mx">y''=2y',\ y(0)=1,\ y'(0)=2</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-k2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">y'=p(x)</span>: <span class="mx">p'-\dfrac px=x</span>, i.e. <span class="mx">\left(\dfrac px\right)'=1</span>, so <span class="mx">p=x^2+c_1x</span> and <span class="ansbox"><span class="mx">y=\dfrac{x^3}3+\dfrac{c_1x^2}2+c_2</span></span> [8p]</p>
+<p><strong>b)</strong> <span class="mx">p'=2p\Rightarrow p=Ce^{2x}</span>, <span class="mx">p(0)=2\Rightarrow C=2</span>; <span class="mx">y=e^{2x}+K</span>, <span class="mx">y(0)=1\Rightarrow K=0</span>: <span class="ansbox"><span class="mx">y=e^{2x}</span></span> [7p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Reduction of order · x missing · IVP</span></div>
+<p>Find the general solution of <span class="mx">yy''=(y')^2</span> (including constant solutions), then solve it with <span class="mx">y(0)=1,\ y'(0)=2</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o3-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x</span> is missing: <span class="mx">y'=p(y),\ y''=p\dfrac{dp}{dy}</span>, so <span class="mx">yp\dfrac{dp}{dy}=p^2</span>. [4p]</p>
+<p><span class="mx">p=0</span> gives the constant solutions <span class="mx">y=c</span>. [3p] Otherwise <span class="mx">\dfrac{dp}p=\dfrac{dy}y</span>, <span class="mx">p=c_1y</span>. [5p]</p>
+<p><span class="mx">y'=c_1y\Rightarrow y=c_2e^{c_1x}</span> (contains the constants for <span class="mx">c_1=0</span>). [4p]</p>
+<p><span class="mx">y(0)=c_2=1,\ y'(0)=c_1=2</span>: <span class="ansbox"><span class="mx">y=e^{2x}</span></span> [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o4" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Reduction of order · catenary</span></div>
+<p>Solve <span class="mx">y''=\sqrt{1+(y')^2}</span>, <span class="mx">\ y(0)=1,\ y'(0)=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o4-s"><span class="sn">Çözüm</span>
+<p>Both <span class="mx">x</span> and <span class="mx">y</span> are missing; take <span class="mx">y'=t(x)</span>: <span class="mx">t'=\sqrt{1+t^2}</span>. [4p]</p>
+<p><span class="mx">\dfrac{dt}{\sqrt{1+t^2}}=dx\Rightarrow\operatorname{arsinh}t=x+c_1</span>. [6p] <span class="mx">t(0)=0\Rightarrow c_1=0</span>, so <span class="mx">y'=\sinh x</span>. [4p]</p>
+<p><span class="mx">y=\cosh x+c_2</span>, <span class="mx">y(0)=1\Rightarrow c_2=0</span>: <span class="ansbox"><span class="mx">y=\cosh x</span></span> (the catenary). [6p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Reduction of order · nonlinear</span></div>
+<p><strong>a)</strong> Solve <span class="mx">y''=2y^3,\ y(0)=1,\ y'(0)=1</span> and give the largest interval on which the solution exists.</p>
+<p><strong>b)</strong> Find the general solution of <span class="mx">y'''=(y'')^2</span>. Do not forget lost solutions.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-z2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">y'=p(y)</span>: <span class="mx">p\dfrac{dp}{dy}=2y^3\Rightarrow\dfrac{p^2}2=\dfrac{y^4}2+C</span>. [4p] At <span class="mx">y=1</span>, <span class="mx">p=1</span>: <span class="mx">C=0</span>, <span class="mx">p^2=y^4</span>, and <span class="mx">p=y^2</span> because <span class="mx">p(0)=1&gt;0</span>. [4p]</p>
+<p><span class="mx">\dfrac{dy}{y^2}=dx\Rightarrow-\dfrac1y=x+K</span>, <span class="mx">y(0)=1\Rightarrow K=-1</span>: <span class="ansbox"><span class="mx">y=\dfrac1{1-x},\ \ x&lt;1</span></span> (it blows up at <span class="mx">x=1</span>). [6p]</p>
+<p><strong>b)</strong> <span class="mx">w=y''</span>: <span class="mx">w'=w^2</span>. Either <span class="mx">w=0</span>, or <span class="mx">-\dfrac1w=x+c_1</span>, <span class="mx">y''=-\dfrac1{x+c_1}</span>. [4p]</p>
+<p><span class="mx">y'=-\ln|x+c_1|+c_2</span>, <span class="mx">y=-(x+c_1)\ln|x+c_1|+(x+c_1)+c_2x+c_3</span>, i.e. <span class="ansbox"><span class="mx">y=-(x+c_1)\ln|x+c_1|+C_2x+C_3</span></span> [5p]</p>
+<p>Lost solution (<span class="mx">w=0</span>): <span class="ansbox"><span class="mx">y=c_2x+c_3</span></span> [2p]</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2171","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=2e650602"></script>
