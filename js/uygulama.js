@@ -1208,6 +1208,7 @@
     const ayar = Depo.oku("mbdn.vize", {}) || {};
     const ilkDers = dersBul(slug || q.get("ders") || ayar.ders) || dersler[0];
     const d0 = dersler.includes(ilkDers) ? ilkDers : dersler[0];
+    let istenenKonu = q.get("konu");
 
     app.innerHTML = `
       <section class="kap sayfa-ust">
@@ -1290,7 +1291,11 @@
     };
     const konulariCiz = () => {
       const d = ders(), h = d.dizin.havuz;
-      const onceki = ayar.ders === d.slug && Array.isArray(ayar.konular) ? new Set(ayar.konular) : null;
+      // ?konu=… (konu sayfasının sonundaki bağlantı) ilk çizimde yalnızca o konuyu seçer.
+      const istenen = istenenKonu && d === d0 && h.konular.some((k) => k.id === istenenKonu) ? istenenKonu : null;
+      istenenKonu = null;
+      const onceki = istenen ? new Set([istenen])
+        : ayar.ders === d.slug && Array.isArray(ayar.konular) ? new Set(ayar.konular) : null;
       $("#vz-konular").innerHTML = h.konular.map((k) => {
         const n = h.sorular.filter((x) => x.u.includes(k.id)).length;
         return `<label class="onay"><input type="checkbox" value="${kacis(k.id)}" ${!onceki || onceki.has(k.id) ? "checked" : ""}><span>${kacis(k.ad)} <small class="soluk">· ${n} soru</small></span></label>`;
@@ -1603,6 +1608,7 @@
         <article class="panel bh-ders">
           <div class="bh-ders-ust"><span class="kod-cip">${kacis(d.kod)}</span><h2>${kacis(d.ad)}</h2><span class="soluk kucuk-metin">${adet} soru</span></div>
           <div class="buton-satir hata-dugmeler">${dugme("testler", "Test hatalarını tekrar çöz")}${dugme("vizeler", "Vize hatalarını tekrar çöz")}</div>
+          ${quizKurucu(d, grup("testler"))}
           ${sayfalar.map((s) => `
             <div class="hata-test">
               <a class="hata-test-ad" href="${dersYolu(d, s.b, s.t.id)}">${kacis(s.t.ad)}</a>
@@ -1613,15 +1619,51 @@
         <div class="bos-kutu"><div class="bos-simge" aria-hidden="true">✓</div><h2>Hata defterin boş</h2>
           <p>Testleri çözdükçe yanlış yaptığın sorular burada toplanacak.</p><a class="buton" href="#/pratik">Pratiğe dön</a></div>`;
     };
+    // Tekrar quiz'i: test hatalarından (isteğe bağlı tek konudan) karışık birkaç soru.
+    // Öncelik: daha çok yanlış yapılan, sonra daha uzun süredir bakılmayan soru.
+    const konuAdi = (d, u) => (u && (d.dizin.notlar.find((n) => n.id === u) || {}).ad) || "Diğer testler";
+    function quizKurucu(d, testSayfalari) {
+      const toplam = testSayfalari.reduce((n, s) => n + s.sorular.length, 0);
+      if (toplam < 2) return "";
+      const konular = new Map();
+      for (const s of testSayfalari) konular.set(s.t.u || "", (konular.get(s.t.u || "") || 0) + s.sorular.length);
+      const adetler = [5, 10, 15].filter((n, i) => i === 0 || n <= toplam + 4);
+      return `
+          <form class="hata-quiz" data-quiz="${d.slug}">
+            <span class="hata-quiz-ad">Tekrar quiz'i</span>
+            ${konular.size > 1 ? `<select class="secim kucuk" name="konu" aria-label="Konu">
+              <option value="*">Bütün konular (${toplam})</option>
+              ${[...konular].map(([u, n]) => `<option value="${kacis(u)}">${kacis(konuAdi(d, u))} (${n})</option>`).join("")}
+            </select>` : ""}
+            <select class="secim kucuk" name="adet" aria-label="Soru sayısı">${adetler.map((n) => `<option value="${n}" ${n === 10 ? "selected" : ""}>${n} soru</option>`).join("")}</select>
+            <button class="buton kucuk ikincil" type="submit">Oluştur</button>
+          </form>`;
+    }
+    const quizOlustur = (d, konu, adet) => {
+      const g = hataListesi().find((x) => x.d === d);
+      if (!g) return;
+      const sorular = g.sayfalar.filter((s) => s.b === "testler" && (konu === "*" || (s.t.u || "") === konu))
+        .flatMap((s) => s.sorular)
+        .sort((a, b) => (b.n || 1) - (a.n || 1) || a.z - b.z)
+        .slice(0, adet);
+      if (!sorular.length) return;
+      const ids = [...new Set(sorular.map((x) => x.s))];
+      const etiket = "Tekrar quiz'i";
+      ac(d, "testler", `?sec=${ids.join(",")}&hata=1&hq=${sorular.map((x) => x.k).join(",")}&etiket=${encodeURIComponent(etiket)}`,
+        `${etiket} · ${d.ad} · ${sorular.length} soru${konu !== "*" ? " · " + konuAdi(d, konu) : ""}`);
+    };
     const izle = (d, b) => {
       const g = hataListesi().find((x) => x.d === d);
       const ids = g ? g.sayfalar.filter((s) => s.b === b).map((s) => s.t.id) : [];
       if (!ids.length) return;
       const etiket = "Hata defteri";
-      const src = defterYolu(d, b, `?sec=${ids.join(",")}&hata=1&etiket=${encodeURIComponent(etiket)}`);
+      ac(d, b, `?sec=${ids.join(",")}&hata=1&etiket=${encodeURIComponent(etiket)}`, `${etiket} · ${d.ad} · ${b === "testler" ? "testler" : "vizeler"}`);
+    };
+    const ac = (d, b, sorgu, baslik) => {
+      const src = defterYolu(d, b, sorgu);
       $("#izleyici-alan").hidden = false;
       $("#izleyici-cerceve").hidden = false;
-      $("#izleyici-baslik").textContent = `${etiket} · ${d.ad} · ${b === "testler" ? "testler" : "vizeler"}`;
+      $("#izleyici-baslik").textContent = baslik;
       $("#izleyici").src = src;
       $("#izleyici-yeni").href = src;
       $("#izleyici").style.height = Math.max(520, window.innerHeight - 90) + "px";
@@ -1639,11 +1681,18 @@
       }
     };
     const depoDinle = (e) => { if (!e.key || e.key === "mbdn.hatalar") ciz(); };
+    const quizGonder = (e) => {
+      const f = e.target.closest("[data-quiz]");
+      if (!f) return;
+      e.preventDefault();
+      quizOlustur(dersBul(f.dataset.quiz), f.elements.konu ? f.elements.konu.value : "*", +f.elements.adet.value);
+    };
     app.addEventListener("click", tikla);
+    app.addEventListener("submit", quizGonder);
     window.addEventListener("storage", depoDinle);
     window.addEventListener("mbdn:senkron", ciz);
     ciz();
-    return { yokEt: () => { app.removeEventListener("click", tikla); window.removeEventListener("storage", depoDinle); window.removeEventListener("mbdn:senkron", ciz); } };
+    return { yokEt: () => { app.removeEventListener("click", tikla); app.removeEventListener("submit", quizGonder); window.removeEventListener("storage", depoDinle); window.removeEventListener("mbdn:senkron", ciz); } };
   }
 
   // ---------------- tekrar kartları (formül ve teoremler, aralıklı tekrar) ----------------
@@ -1907,8 +1956,12 @@
         : g.not ? `<span class="bh-az">test yakında</span>` : "";
       return `<li class="bh-satir">
         <span class="bh-nokta${bitti ? " bitti" : ""}" aria-hidden="true"></span>
-        <a class="bh-konu-bag" href="${hedef}"><span class="bh-ders-ad">${kacis(kisaDers(d))}</span>${kacis(ad)}${bolumler.length
-          ? `<span class="bh-bolumler">${bolumler.length > 1 ? "bölümler" : "bölüm"} ${kacis(bolumler.join(", "))}</span>` : ""}</a>
+        <span class="bh-konu"><a class="bh-konu-bag" href="${hedef}"><span class="bh-ders-ad">${kacis(kisaDers(d))}</span>${kacis(ad)}</a>${bolumler.length
+          ? `<span class="bh-bolumler">${bolumler.length > 1 ? "bölümler" : "bölüm"} ${bolumler.map((b) => {
+              // Bölüm numarası doğrudan defterdeki başlığa gider (araç her bölüme başlık id'si yazar).
+              const bid = g.not.bi && g.not.bi[b];
+              return bid ? `<a href="${dersYolu(d, "notlar", bid)}">${kacis(b)}</a>` : kacis(b);
+            }).join(", ")}</span>` : ""}</span>
         ${testler}
       </li>`;
     };

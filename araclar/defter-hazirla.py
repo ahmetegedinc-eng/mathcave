@@ -102,17 +102,21 @@ def islendi_listesi(p):
 
 
 def gun_bolumleri(d, sid, parca, gunler):
-    """Sayfadaki <span class="gun">…</span> etiketlerinden {gün: [bölüm no, …]} çıkarır ve
+    """Sayfadaki <span class="gun">…</span> etiketlerinden {gün: [bölüm no, …]} ile {bölüm no: başlık id} çıkarır ve
     etiketlerin ders.json'daki islendi listesiyle uyuşup uyuşmadığını denetler."""
     if not gunler:
-        return {}
+        return {}, {}
     yillar = sorted({int(g[:4]) for g in gunler})
-    gb, bolum = {}, ""
-    for m in re.finditer(r'<h[2-5][^>]*>\s*(\d+(?:\.\d+)+)|<span class="gun">(.*?)</span>', parca, re.S):
-        if m.group(1):
-            bolum = m.group(1)
+    gb, bi, bolum = {}, {}, ""
+    for m in re.finditer(r'<h[2-5]([^>]*)>\s*(\d+(?:\.\d+)+)|<span class="gun">(.*?)</span>', parca, re.S):
+        if m.group(2):
+            bolum = m.group(2)
+            # Bölümün bağlantı hedefi: başlığın id'si, yoksa ondan sonraki ilk id (ör. Cebir h3 → ilk h4).
+            hid = re.search(r'\bid="([^"]+)"', m.group(1)) or re.compile(r'\bid="([^"]+)"').search(parca, m.end())
+            if hid:
+                bi[bolum] = hid.group(1)
             continue
-        for gun, ay in re.findall(r"(\d{1,2}) (" + "|".join(AYLAR) + ")", m.group(2)):
+        for gun, ay in re.findall(r"(\d{1,2}) (" + "|".join(AYLAR) + ")", m.group(3)):
             adaylar = [datetime.date(y, AYLAR.index(ay) + 1, int(gun)) for y in
                        (yillar[0] - 1, yillar[0], yillar[-1], yillar[-1] + 1)]
             t = min(adaylar, key=lambda a: min(abs((a - datetime.date.fromisoformat(g)).days) for g in gunler)).isoformat()
@@ -124,7 +128,8 @@ def gun_bolumleri(d, sid, parca, gunler):
             uyar(f"{d['kod']}: '{sid}' sayfasında {t} günü etiketli ama ders.json islendi listesinde yok")
         for t in sorted(set(gunler) - set(gb)):
             uyar(f"{d['kod']}: '{sid}' islendi listesinde {t} var ama sayfada o güne ait gün etiketi yok")
-    return gb
+    bi = {b: bi[b] for b in sorted({b for l in gb.values() for b in l}) if b in bi}
+    return gb, bi
 
 
 def zorluk(parca):
@@ -268,10 +273,22 @@ def hazirla(d, dizin):
         u = re.sub(birim[0], birim[1], i) if birim and re.fullmatch(birim[0], i) else ""
         if bolum_of.get(u) == "notlar":
             konu_testleri.setdefault(u, []).append([i, zorluk(bilgiler[i]["parca"]) or ""])
+    # Konu sonu "deneme vizesi" bağlantısı: soru havuzunda en az 3 sorusu olan konular.
+    vize_konulari = []
+    havuz_yolu = os.path.join(KOK, "kaynak", d["klasor"], "sorular.json")
+    if os.path.isfile(havuz_yolu):
+        sayac = {}
+        for q in json.loads(oku(havuz_yolu)).get("sorular", []):
+            if not q.get("gizli"):
+                for k in q.get("konular", []):
+                    sayac[k] = sayac.get(k, 0) + 1
+        vize_konulari = sorted(k for k, n in sayac.items() if n >= 3 and bolum_of.get(k) == "notlar")
     for bolum, ids in gruplar.items():
         ayar = dict(k=d["kod"], b=bolum, R=yer, S=sinav_haritasi)
         if bolum == "notlar" and konu_testleri:
             ayar["T"] = konu_testleri
+        if bolum == "notlar" and vize_konulari:
+            ayar["V"] = vize_konulari
         if bolum == "tumu":
             ayar["B"] = {i: bolum_of[i] for i in ids}
         ek = ("\n<script>window.MBDN=" + json.dumps(ayar, ensure_ascii=False, separators=(",", ":")) +
@@ -310,9 +327,11 @@ def hazirla(d, dizin):
             o["h"] = kayit_of[i]["hafta"]
         if kayit_of[i].get("islendi"):
             o["i"] = islendi_listesi(kayit_of[i])
-            gb = gun_bolumleri(d, i, bilgiler[i]["parca"], o["i"])
+            gb, bi = gun_bolumleri(d, i, bilgiler[i]["parca"], o["i"])
             if gb:
                 o["gb"] = gb
+            if bi:
+                o["bi"] = bi
         return o
 
     testler = []
