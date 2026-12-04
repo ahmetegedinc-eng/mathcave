@@ -75,6 +75,18 @@ Pay: paydadaki Jacobian'da türevi aranan değişkenin yerine türev alınan de�
 Değişken dönüşümünde ($z=z(u,v)$, $u,v$ $x,y$'nin fonksiyonu) $z_x$ ve $\dfrac{\partial}{\partial x}z_u$?
 $$z_x=z_uu_x+z_vv_x,\qquad\frac{\partial}{\partial x}(z_u)=z_{uu}u_x+z_{uv}v_x$$
 $z_u$ sabit değildir! Katsayı değişkene bağlıysa çarpım kuralını unutma. Sonda katsayıları $u,v$ cinsinden yaz.`,
+  K`MAT2041 u13 Formül a3-taylor
+İki değişkenli Taylor formülü: $f(a+h,b+k)=\ ?$ (ikinci mertebeye kadar ve kalan terim)
+$$f+(hf_x+kf_y)+\frac1{2!}(h^2f_{xx}+2hkf_{xy}+k^2f_{yy})+\dots+R_n$$ $$R_n=\frac1{(n+1)!}\Big(h\partial_x+k\partial_y\Big)^{n+1}f(a+\theta h,b+\theta k)$$
+Türevler $(a,b)$'de; katsayılar binom (Pascal). İspat: $F(t)=f(a+ht,b+kt)$, Maclaurin, $t=1$.`,
+  K`MAT2041 u14 Teorem a3-ekstremum
+Kritik noktada ($f_x=f_y=0$) ikinci türev testi? ($A=f_{xx},B=f_{xy},C=f_{yy}$)
+$\Delta=B^2-AC$: $\Delta<0,\ A>0$ → minimum; $\Delta<0,\ A<0$ → maksimum; $\Delta>0$ → eyer noktası; $\Delta=0$ → test sonuç vermez.
+Kitaplardaki $D=AC-B^2=-\Delta$; işaretler ters. $\Delta=0$ ise $f(a+h,b+k)-f(a,b)$'nin işaretine bak.`,
+  K`MAT2041 u14 Teorem a3-ekstremum-3
+Üç değişkenli fonksiyonda kritik noktanın minimum/maksimum olduğu nasıl anlaşılır?
+Hessian'ın baş minörleri $D_1=f_{xx},\ D_2,\ D_3$: $(+,+,+)$ → minimum; $(-,+,-)$ → maksimum.
+Önce $f_x=f_y=f_z=0$ sistemini çöz.`,
 
   // ---------------------------------------------------------------- Diferansiyel Denklemler 1
   K`MAT2171 u2 Teorem dd-picard

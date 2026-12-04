@@ -1,0 +1,11 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">f(x,y)</span> have continuous partial derivatives of all orders on <span class="mx">\mathbb R^2</span>, and suppose every partial derivative of order <span class="mx">3</span> is identically zero. Using Taylor's formula, prove that <span class="mx">f</span> is a polynomial of degree at most <span class="mx">2</span> and write it.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u13-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p>Taylor at <span class="mx">(0,0)</span> with <span class="mx">n=2</span>, <span class="mx">h=x,\ k=y</span>: <strong>(8p)</strong></p>
+<div class="mathblock"><span class="mx d">f(x,y)=f(0,0)+xf_x+yf_y+\tfrac12(x^2f_{xx}+2xyf_{xy}+y^2f_{yy})+R_2</span></div>
+<p><span class="mx">R_2=\tfrac16(x\partial_x+y\partial_y)^3f(\theta x,\theta y)</span> contains only third-order partial derivatives, which are zero everywhere, so <span class="mx">R_2=0</span>. <strong>(10p)</strong></p>
+<p>Hence <span class="mx">f</span> equals its second-order Taylor polynomial, with constant coefficients <span class="mx">f(0,0),f_x(0,0),\dots,f_{yy}(0,0)</span>: a polynomial of degree at most <span class="mx">2</span>. <strong>(7p)</strong></p></div>
+</div>

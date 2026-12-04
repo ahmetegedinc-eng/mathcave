@@ -1,7 +1,10 @@
 {
   "kod": "MAT2041",
   "klasor": "analiz-3",
-  "ders_gunleri": ["çarşamba", "cuma"],
+  "ders_gunleri": [
+    "çarşamba",
+    "cuma"
+  ],
   "formul": [
     "cheat"
   ],
@@ -297,9 +300,12 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 9,
+      "hafta": 10,
       "eklendi": "2026-11-28",
-      "islendi": "2026-11-27"
+      "islendi": [
+        "2026-11-27",
+        "2026-12-02"
+      ]
     },
     {
       "id": "t12a",
@@ -321,6 +327,69 @@
       "sinav": "2v",
       "gizli": false,
       "eklendi": "2026-11-28"
+    },
+    {
+      "id": "u13",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "islendi": [
+        "2026-12-02",
+        "2026-12-04"
+      ],
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t13a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t13b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t13c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u14",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 10,
+      "islendi": "2026-12-04",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t14a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t14b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t14c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-05"
     },
     {
       "id": "past",

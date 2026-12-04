@@ -47,6 +47,14 @@
   {
    "id": "u12",
    "ad": "12. Change of Variables"
+  },
+  {
+   "id": "u13",
+   "ad": "13. Taylor and Maclaurin Formula for Two Variables"
+  },
+  {
+   "id": "u14",
+   "ad": "14. Extreme Values of Functions of Several Variables"
   }
  ],
  "sorular": [
@@ -821,6 +829,156 @@
    "tur": "uygulama",
    "konular": [
     "u12"
+   ]
+  },
+  {
+   "id": "y-u13-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u13-z2",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u13"
+   ]
+  },
+  {
+   "id": "y-u14-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-z2",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "y-u14-z3",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
    ]
   }
  ]
