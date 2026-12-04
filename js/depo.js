@@ -2,7 +2,7 @@
  * Tarayıcıda saklanan veriler (yalnızca bu cihazda, bu tarayıcıda).
  *   mbdn.ilerleme : { KOD: { sayfaId: { g: görüldü, c: çalışıldı, d: doğru, n: soru, s: skor zamanı } } }
  *   mbdn.son      : { k, b, id, t }   kaldığın yer
- *   mbdn.takvim   : [ { id, k, tur, tarih, saat } ]
+ *   mbdn.takvim   : [ { id, k, tur, tarih, saat, konular? } ]  konular: plana girecek konu id'leri (yoksa tümü)
  *   mbdn.grafik   : grafik çizicinin son durumu
  *   mbdn.sinav    : { KOD: "1v" | "2v" | "final" }  ders sayfasında seçili sınav (yoksa tümü)
  *   mbdn.vize     : vize oluşturucunun son ayarları
