@@ -901,7 +901,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 <section class="sheet" id="n-hom">
   <div class="tab">1 · Ders Notları</div>
   <h3 class="ch">1.9 Homomorphisms and Isomorphisms</h3>
-  <p style="color:var(--muted);font-weight:700;margin-top:0">23 Kasım dersi (1.9.1–1.9.4), 25 Kasım ve 1 Aralık dersleri (1.9.5) · her bölümden sonra çözümlü alıştırmalar</p>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">24 Kasım dersi (1.9.1–1.9.4), 25 Kasım ve 1 Aralık dersleri (1.9.5) · her bölümden sonra çözümlü alıştırmalar</p>
 
   <div class="box idea"><span class="lab">Idea — a map that respects the operation</span>
   <p>Look at <span class="mx">e^x</span>. It turns addition into multiplication: <span class="mx">e^{a+b}=e^a\cdot e^b</span>. So the group <span class="mx">(\R,+)</span> and the group <span class="mx">(\R^+,\cdot)</span> “compute in the same way”: add two numbers in <span class="mx">\R</span>, or multiply their images in <span class="mx">\R^+</span>, you land at the same place.</p>
@@ -911,12 +911,12 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   <p class="trn">Homomorfizma, işlemi “taşıyan” fonksiyondur: önce <span class="mx">G</span>'de çarpıp sonra göndermek ile önce gönderip sonra <span class="mx">G_1</span>'de çarpmak aynı sonucu verir. Bijektif (birebir ve örten) ise iki grup “aynı grubun iki farklı yazılışı” olur: buna izomorfizma diyeceğiz.</p></div>
 
   <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span>
-  <ul><li><b>23 Kasım:</b> homomorfizmanın tanımı ve örnekleri; mono-, epi- ve izomorfizma; homomorfizmanın 6 temel özelliği; çekirdek (kernel), “birebir ⇔ çekirdek aşikâr” testi, doğal homomorfizma; izomorfizmanın koruduğu özellikler.</li>
+  <ul><li><b>24 Kasım:</b> homomorfizmanın tanımı ve örnekleri; mono-, epi- ve izomorfizma; homomorfizmanın 6 temel özelliği; çekirdek (kernel), “birebir ⇔ çekirdek aşikâr” testi, doğal homomorfizma; izomorfizmanın koruduğu özellikler.</li>
   <li><b>25 Kasım · 1 Aralık:</b> devirli gruplar <span class="mx">\Z_n</span> ya da <span class="mx">\Z</span>'dir; Cayley teoremi (her grup bir permütasyon grubudur). Aynı derslerdeki 4 ve 6 elemanlı grupların sınıflandırması <a href="#n-small">1.11</a>'de, izomorfizma teoremleri <a href="#n-isothm">1.10</a>'da.</li>
   <li>Sıra Malik, Mordeson &amp; Sen'in <i>Fundamentals of Abstract Algebra</i> kitabındaki gibi. Tahtada “Exercise” denen ispatlar burada çözüldü (<span class="pill">Ders: alıştırma</span>).</li></ul></div>
 
   <!-- ============================================================ 1.9.1 -->
-  <h4 class="sec" id="n-hom-def">1.9.1 Definition, examples and kinds of homomorphisms <span class="gun">23 Kasım</span></h4>
+  <h4 class="sec" id="n-hom-def">1.9.1 Definition, examples and kinds of homomorphisms <span class="gun">24 Kasım</span></h4>
   <div class="box def"><span class="lab">Definition</span> Let <span class="mx">(G,*)</span> and <span class="mx">(G_1,*_1)</span> be groups. A function <span class="mx">f:G\to G_1</span> is called a <span class="hl">(group) homomorphism</span> if
   <span class="mx d">f(a*b)=f(a)*_1f(b)\qquad\text{for all } a,b\in G.</span></div>
   <p class="trn">Soldaki çarpım <span class="mx">G</span>'nin işlemi (<span class="mx">*</span>), sağdaki çarpım <span class="mx">G_1</span>'in işlemi (<span class="mx">*_1</span>). İki işlem farklı olabilir: toplama ↔ çarpma gibi. Karışıklık yoksa ikisini de yan yana yazarız: <span class="mx">f(ab)=f(a)f(b)</span>.</p>
@@ -926,18 +926,18 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   <b>3. Compute both sides</b><div><span class="mx">f(a*b)</span> and <span class="mx">f(a)*_1f(b)</span> separately, then show they are equal.</div></div>
   <p class="trn">İyi tanımlılık (well-defined) sadece elemanların birden çok yazılışı olduğunda gerekir. Örneğin <span class="mx">\Z_6</span>'da <span class="mx">\overline{1}=\overline{7}</span>, bu yüzden <span class="mx">f(\overline 1)</span> ile <span class="mx">f(\overline 7)</span> aynı çıkmalı.</p></div>
 
-  <div class="box ex"><span class="lab">Example 1 (lecture, 23 Kasım) — the trivial homomorphism</span> For any groups <span class="mx">G,G_1</span> define <span class="mx">f:G\to G_1</span>, <span class="mx">f(a)=e_1</span> for all <span class="mx">a</span>.
+  <div class="box ex"><span class="lab">Example 1 (lecture, 24 Kasım) — the trivial homomorphism</span> For any groups <span class="mx">G,G_1</span> define <span class="mx">f:G\to G_1</span>, <span class="mx">f(a)=e_1</span> for all <span class="mx">a</span>.
   <div class="steps"><b>Left side</b><div><span class="mx">f(a*b)=e_1</span></div>
   <b>Right side</b><div><span class="mx">f(a)*_1f(b)=e_1*_1e_1=e_1</span> ✓</div></div>
   It is called the <span class="hl">trivial homomorphism</span>. So between any two groups there is at least one homomorphism.
   <p class="trn">Her şeyi birime gönderen fonksiyon her zaman homomorfizmadır. “İki grup arasında homomorfizma var mı?” sorusunun cevabı bu yüzden her zaman evet. Asıl soru, aşikâr olmayan homomorfizma var mı?</p></div>
 
-  <div class="box ex"><span class="lab">Example 2 (lecture, 23 Kasım) — absolute value</span> <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. For <span class="mx">a,b\in\R^*</span>:
+  <div class="box ex"><span class="lab">Example 2 (lecture, 24 Kasım) — absolute value</span> <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. For <span class="mx">a,b\in\R^*</span>:
   <span class="mx d">f(a\cdot b)=|ab|=|a|\,|b|=f(a)\cdot f(b).</span>
   So <span class="mx">f</span> is a homomorphism.
   <p class="trn">Burada iki taraf da çarpma grubu. Tek kullandığımız şey <span class="mx">|ab|=|a||b|</span> kuralı.</p></div>
 
-  <div class="box ex"><span class="lab">Example 3 (lecture, 23 Kasım) — the exponential</span> <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=e^a</span>. For <span class="mx">a,b\in\R</span>:
+  <div class="box ex"><span class="lab">Example 3 (lecture, 24 Kasım) — the exponential</span> <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=e^a</span>. For <span class="mx">a,b\in\R</span>:
   <span class="mx d">f(a+b)=e^{a+b}=e^a\cdot e^b=f(a)\cdot f(b).</span>
   <p class="trn">Soldaki işlem <b>toplama</b>, sağdaki <b>çarpma</b>. Homomorfizma tanımına <span class="mx">f(a+b)=f(a)\cdot f(b)</span> diye yerleştirmek gerekiyor, <span class="mx">f(a)+f(b)</span> diye değil.</p></div>
 
@@ -947,7 +947,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   <li><span class="mx">e^x</span> as a map <span class="mx">(\R,+)\to(\R,+)</span> is <b>not</b> a homomorphism: <span class="mx">e^{a+b}\ne e^a+e^b</span>. The operations are part of the data.</li></ul>
   <p class="trn">Bir fonksiyonun homomorfizma olması hangi işlemlerle baktığına bağlı. Aynı <span class="mx">e^x</span> bir yerde homomorfizma, başka yerde değil. İpucu: ileride göreceğiz ki homomorfizma birimi birime gönderir. <span class="mx">g(0)=1\ne0</span> bunu bozduğu için hemen elenir.</p></div>
 
-  <div class="box def"><span class="lab">Definition (lecture, 23 Kasım) — kinds of homomorphisms</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism.
+  <div class="box def"><span class="lab">Definition (lecture, 24 Kasım) — kinds of homomorphisms</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism.
   <ol><li><span class="mx">f</span> is a <span class="hl">monomorphism</span> if <span class="mx">f</span> is one-one.</li>
   <li><span class="mx">f</span> is an <span class="hl">epimorphism</span> if <span class="mx">f</span> is onto.</li>
   <li>If there is an epimorphism from <span class="mx">G</span> onto <span class="mx">G_1</span>, then <span class="mx">G_1</span> is called a <span class="hl">homomorphic image</span> of <span class="mx">G</span>.</li>
@@ -986,7 +986,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   </div>
 
   <!-- ============================================================ 1.9.2 -->
-  <h4 class="sec" id="n-hom-prop">1.9.2 Basic properties of homomorphisms <span class="gun">23 Kasım</span></h4>
+  <h4 class="sec" id="n-hom-prop">1.9.2 Basic properties of homomorphisms <span class="gun">24 Kasım</span></h4>
   <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">f</span> be a homomorphism of a group <span class="mx">G</span> into a group <span class="mx">G_1</span>. Then
   <ol><li><span class="mx">f(e)=e_1</span>, where <span class="mx">e,e_1</span> are the identities of <span class="mx">G,G_1</span>.</li>
   <li><span class="mx">f(a)^{-1}=f(a^{-1})</span> for all <span class="mx">a\in G</span>.</li>
@@ -1051,7 +1051,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   </div>
 
   <!-- ============================================================ 1.9.3 -->
-  <h4 class="sec" id="n-hom-ker">1.9.3 The kernel <span class="gun">23 Kasım</span></h4>
+  <h4 class="sec" id="n-hom-ker">1.9.3 The kernel <span class="gun">24 Kasım</span></h4>
   <div class="box def"><span class="lab">Definition (lecture)</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism. The <span class="hl">kernel</span> of <span class="mx">f</span> is
   <span class="mx d">\operatorname{Ker}f=\{a\in G\mid f(a)=e_1\}.</span></div>
   <p class="trn">Çekirdek, birime giden elemanlar. <span class="mx">f</span>'nin “gözden kaybettiği” bilgiyi ölçer: çekirdek büyüdükçe <span class="mx">f</span> daha çok elemanı birbirine yapıştırır.</p>
@@ -1062,7 +1062,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   <b>Conclude</b><div><span class="mx">gag^{-1}\in\operatorname{Ker}f</span> for all <span class="mx">g</span>, so <span class="mx">\operatorname{Ker}f\trianglelefteq G</span>. <span class="qed">∎</span></div></div>
   <p class="trn">Normal alt grup testi (1.6): her <span class="mx">g</span> için <span class="mx">gNg^{-1}\subseteq N</span>. Birimin eşleniği yine birim olduğu için çekirdek eşlenik altında kapalı.</p></div>
 
-  <div class="box ex"><span class="lab">Example 4 (lecture, 23 Kasım)</span> <span class="mx">f:\Z\to\Z_6</span>, <span class="mx">a\mapsto\overline a</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
+  <div class="box ex"><span class="lab">Example 4 (lecture, 24 Kasım)</span> <span class="mx">f:\Z\to\Z_6</span>, <span class="mx">a\mapsto\overline a</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
   <div class="steps"><b>Well-defined</b><div><span class="mx">a=b\Rightarrow\overline a=\overline b\Rightarrow f(a)=f(b)</span></div>
   <b>Homomorphism</b><div><span class="mx">f(a+b)=\overline{a+b}=\overline a+\overline b=f(a)+f(b)</span></div>
   <b>Kernel</b><div><span class="mx">\operatorname{Ker}f=\{a\in\Z\mid\overline a=\overline0\}=\{a\in\Z\mid a=6k,\ \exists k\in\Z\}=6\Z</span></div></div>
@@ -1076,7 +1076,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   <b>Use the kernel</b><div><span class="mx">ab^{-1}\in\operatorname{Ker}f=\{e\}</span>, hence <span class="mx">ab^{-1}=e</span> and <span class="mx">a=b</span>. <span class="qed">∎</span></div></div>
   <p class="trn">Pratik anlamı: birebirliği kontrol etmek için her <span class="mx">a,b</span> çiftine bakmak yerine tek bir denklemi çöz, <span class="mx">f(a)=e_1</span>. Sadece <span class="mx">a=e</span> çıkıyorsa <span class="mx">f</span> birebir.</p></div>
 
-  <div class="box ex"><span class="lab">Example 5 (lecture, 23 Kasım)</span> <span class="mx">f:\Z\times\Z\to\Z</span>, <span class="mx">(a,b)\mapsto b</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
+  <div class="box ex"><span class="lab">Example 5 (lecture, 24 Kasım)</span> <span class="mx">f:\Z\times\Z\to\Z</span>, <span class="mx">(a,b)\mapsto b</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
   <div class="steps"><b>Well-defined</b><div><span class="mx">(a,b)=(c,d)\Rightarrow b=d</span> <span class="pill">Ders: alıştırma</span></div>
   <b>Homomorphism</b><div><span class="mx">f\big((a,b)+(c,d)\big)=f\big((a+c,b+d)\big)=b+d=f((a,b))+f((c,d))</span></div>
   <b>Kernel</b><div><span class="mx">\{(a,b)\in\Z\times\Z\mid b=0\}=\Z\times\{0\}=\{(a,0)\mid a\in\Z\}</span></div></div>
@@ -1111,7 +1111,7 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   </div>
 
   <!-- ============================================================ 1.9.4 -->
-  <h4 class="sec" id="n-hom-iso">1.9.4 What an isomorphism preserves <span class="gun">23 Kasım</span></h4>
+  <h4 class="sec" id="n-hom-iso">1.9.4 What an isomorphism preserves <span class="gun">24 Kasım</span></h4>
   <div class="box def"><span class="lab">Recall</span> A group is <span class="hl">torsion</span> if every element has finite order. If every non-identity element has infinite order, the group is <span class="hl">torsion free</span>.</div>
   <p class="trn">Örnek: her sonlu grup torsiyondur. <span class="mx">(\Z,+)</span> ve <span class="mx">(\R,+)</span> torsiyonsuzdur. <span class="mx">(\R^*,\cdot)</span> ikisi de değil: <span class="mx">o(-1)=2</span> ama <span class="mx">o(2)=\infty</span>.</p>
   <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">f:G\to G_1</span> be an isomorphism. Then

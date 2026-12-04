@@ -22,6 +22,9 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
     tarihi söyler (ör. "23 Kasım defteri, 27 Kasım tahta"); bilinmiyorsa sor.
   - `formul`: formül kâğıdı sekmesinde gösterilecek sayfa id'leri
   - `birim`: test id'sinden konu id'sini bulan [desen, yerine] (ör. `t3a` → `u3`)
+- `ders.json` üst alanı `ders_gunleri` (ör. `["salı", "çarşamba"]`): haftalık ders programı. `islendi` tarihi bu günlerden
+  birine düşmezse araç uyarır. Program (2026 Güz): Dif. Denk. pzt+cuma, Analitik Geometri pzt+salı, Cebir salı+çarşamba,
+  Analiz 3 çarşamba+cuma. Siteye eklenen dersler yalnızca bu 4 ders; programdaki diğer dersler (Sosyal Sorumluluk, Atatürk İlkeleri) önemsiz.
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
 - `menu.html` — kenar menüsü (`<nav id="side">`). Yeni sayfa eklenince buraya bağlantı eklenmeli.
 - `ust.html` / `alt.html` — defterin başı (stiller) ve sonu (betikler). Genelde dokunulmaz.
