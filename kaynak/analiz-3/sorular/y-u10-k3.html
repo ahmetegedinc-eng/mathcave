@@ -1,0 +1,11 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><strong>(a)</strong> State the chain rule for Jacobians: if <span class="mx">u,v</span> are functions of <span class="mx">s,t</span> and <span class="mx">s,t</span> are functions of <span class="mx">x,y</span>, how is <span class="mx">\dfrac{D(u,v)}{D(x,y)}</span> computed?</p>
+<p><strong>(b)</strong> Verify the rule for <span class="mx">u=s+t,\ v=st</span>, <span class="mx">s=x^2,\ t=y^2</span> by computing both sides.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u10-k3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><strong>(a)</strong> <span class="mx">\dfrac{D(u,v)}{D(x,y)}=\dfrac{D(u,v)}{D(s,t)}\cdot\dfrac{D(s,t)}{D(x,y)}</span> (the Jacobian matrix of the composition is the product of the matrices, and the determinant of a product is the product of the determinants). <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\dfrac{D(u,v)}{D(s,t)}=\begin{vmatrix}1&amp;1\\t&amp;s\end{vmatrix}=s-t=x^2-y^2</span>, <span class="mx">\ \dfrac{D(s,t)}{D(x,y)}=\begin{vmatrix}2x&amp;0\\0&amp;2y\end{vmatrix}=4xy</span>; product <span class="mx">4xy(x^2-y^2)</span>. <strong>(5p)</strong></p>
+<p>Directly: <span class="mx">u=x^2+y^2,\ v=x^2y^2</span>, <span class="mx">\begin{vmatrix}2x&amp;2y\\2xy^2&amp;2x^2y\end{vmatrix}=4x^3y-4xy^3=4xy(x^2-y^2)</span> ✓ <strong>(5p)</strong></p></div>
+</div>

@@ -1,0 +1,16 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">u=x^2-y^2,\ v=2xy</span> and <span class="mx">z(x,y)=w(u,v)</span>.</p>
+<p><strong>(a)</strong> Show that <span class="mx">\dfrac{\partial^2z}{\partial x^2}+\dfrac{\partial^2z}{\partial y^2}=4(x^2+y^2)\left(\dfrac{\partial^2w}{\partial u^2}+\dfrac{\partial^2w}{\partial v^2}\right)</span>.</p>
+<p><strong>(b)</strong> Deduce: if <span class="mx">w</span> is harmonic in <span class="mx">(u,v)</span>, then <span class="mx">z=w(x^2-y^2,2xy)</span> is harmonic in <span class="mx">(x,y)</span>.</p>
+<p><strong>(c)</strong> Use <span class="mx">w=uv</span> to produce a harmonic polynomial in <span class="mx">x,y</span> and check it directly.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u12-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">z_x=2xw_u+2yw_v,\ \ z_y=-2yw_u+2xw_v</span>. <strong>(5p)</strong></p>
+<p><span class="mx">z_{xx}=2w_u+2x(2xw_{uu}+2yw_{uv})+2y(2xw_{vu}+2yw_{vv})=2w_u+4x^2w_{uu}+8xyw_{uv}+4y^2w_{vv}</span>,</p>
+<p><span class="mx">z_{yy}=-2w_u-2y(-2yw_{uu}+2xw_{uv})+2x(-2yw_{vu}+2xw_{vv})=-2w_u+4y^2w_{uu}-8xyw_{uv}+4x^2w_{vv}</span>. <strong>(10p)</strong></p>
+<p>Adding: <span class="mx">z_{xx}+z_{yy}=4(x^2+y^2)(w_{uu}+w_{vv})</span>. <strong>(4p)</strong></p>
+<p><strong>(b)</strong> If <span class="mx">w_{uu}+w_{vv}=0</span> the right side is <span class="mx">0</span>, so <span class="mx">z_{xx}+z_{yy}=0</span>. <strong>(3p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">w=uv</span> is harmonic (<span class="mx">w_{uu}=w_{vv}=0</span>), so <span class="mx">z=(x^2-y^2)2xy=2x^3y-2xy^3</span> is harmonic: <span class="mx">z_{xx}=12xy,\ z_{yy}=-12xy</span>, sum <span class="mx">0</span> ✓ <strong>(3p)</strong></p></div>
+</div>
