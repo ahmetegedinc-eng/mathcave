@@ -536,11 +536,18 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .bh-satir:last-child { border-bottom: 1px solid var(--cizgi); }
 .bh-nokta { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--vurgu); flex-shrink: 0; }
 .bh-nokta.bitti { background: var(--vurgu); }
-.bh-konu-bag { flex: 1; min-width: 0; color: var(--yazi); text-decoration: none; }
+.bh-konu { flex: 1; min-width: 0; }
+.bh-konu-bag { color: var(--yazi); text-decoration: none; }
 .bh-konu-bag:hover { color: var(--vurgu); }
 .bh-ders-ad { color: var(--soluk); margin-right: 8px; }
 .bh-ders-ad::after { content: "·"; margin-left: 8px; }
 .bh-bolumler { display: block; font-size: 12px; color: var(--soluk); margin-top: 2px; }
+.hata-quiz { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; padding: 10px 12px; border: 1px dashed var(--cizgi); border-radius: 12px; }
+.hata-quiz-ad { font-weight: 700; margin-right: 4px; }
+.hata-quiz .secim { width: auto; max-width: 100%; }
+.hata-quiz select[name=konu] { flex: 1 1 180px; min-width: 0; }
+.bh-bolumler a { color: inherit; text-decoration: underline; text-decoration-color: var(--cizgi); text-underline-offset: 2px; }
+.bh-bolumler a:hover { color: var(--vurgu); text-decoration-color: currentColor; }
 .bh-testler { display: flex; gap: 6px; flex-shrink: 0; }
 .bh-test { width: 28px; height: 26px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; border-radius: 6px; border: 1px solid var(--cizgi-guclu); color: var(--konu); text-decoration: none; }
 .bh-test.kolay, .bh-ornek.kolay { color: var(--vurgu); }

@@ -76,6 +76,7 @@ python3 araclar/defter-hazirla.py
    Cebir defterinde çoktan seçmeli sorular Analitik Geometri biçimindedir (`.q.mcq`, `button.opt data-ok`, `details.qs`; betiği `alt.html`'de).
    `eklendi`yi elle yazma, araç yazar (commit'ten önce aracı çalıştır).
    Konu sayfasının sonundaki test bağlantıları ("Genel tekrar testine git" / "Konunun testleri") `birim`den otomatik gelir.
+   Havuzda en az 3 sorusu olan konuların sonunda "Bu konudan deneme vizesi oluştur" bağlantısı da otomatik çıkar (`#/vize?ders=…&konu=…`).
    Konusunda `islendi`/`eklendi` olmayan testler "Bu hafta"da görünmez.
    Bir konu birden çok derse yayıldıysa (ör. dönme iki derste işlendi) ayrı konu sayfası açma: aynı konu sayfasında topla,
    her `h3` başlığına dersin gününü `<span class="gun">30 Kasım</span>` ile yaz; `islendi` konunun işlendiği bütün günlerin listesi olsun.

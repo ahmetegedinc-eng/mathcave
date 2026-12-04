@@ -3,6 +3,7 @@
  * Defterin kendi betiklerinden ÖNCE çalışır.
  *
  *  - ?sec=t1a,t3b   : yalnızca seçilen sayfaları gösterir (günün testi, karma deneme)
+ *  - ?sec=…&hata=1&hq=t1a:3,t3b:0 : tekrar quiz'i — yalnızca seçilen hata defteri soruları
  *  - ?sinav=2v      : yalnızca o sınavın sayfalarını (ve "genel" sayfaları) gösterir
  *  - vize.html?soru=a,b&baslik=…&sure=90 : vize oluşturucunun seçtiği soruları gösterir
  *  - ?yazdir=1      : PDF/yazdırma görünümü (menü gizli, bütün formüller işlenir, yazdırma açılır);
@@ -95,7 +96,9 @@
     ".mbdn-bitir{align-items:center;gap:10px;flex-wrap:wrap}" +
     ".mbdn-testler{margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/1 system-ui,sans-serif;color:#555}" +
     ".mbdn-testler a{padding:10px 16px;border-radius:999px;background:#1f9d55;color:#fff!important;text-decoration:none!important}" +
-    ".mbdn-testler a:hover{background:#17733f}";
+    ".mbdn-testler a:hover{background:#17733f}" +
+    ".mbdn-testler a.mbdn-vize-bag{background:transparent;color:#1f9d55!important;box-shadow:inset 0 0 0 2px #1f9d55}" +
+    ".mbdn-testler a.mbdn-vize-bag:hover{background:#1f9d55;color:#fff!important}";
   doc.head.appendChild(stil);
   if (params.get("etiket")) doc.title = params.get("etiket") + " — " + doc.title;
 
@@ -136,9 +139,9 @@
     });
     ciz();
     // Konu sonu: bu konunun testlerine bağlantı (araç MBDN.T ile verir; tek test = genel tekrar testi).
-    var tl = C.b === "notlar" && C.T && C.T[s.id];
+    var tl = C.b === "notlar" && C.T && C.T[s.id], tk = null;
     if (tl && tl.length) {
-      var tk = doc.createElement("div");
+      tk = doc.createElement("div");
       tk.className = "mbdn-testler";
       if (tl.length > 1) tk.appendChild(doc.createTextNode("Konunun testleri:"));
       tl.forEach(function (t, i) {
@@ -148,6 +151,16 @@
         tk.appendChild(a);
       });
       kutu.appendChild(tk);
+    }
+    // Konunun soru havuzu varsa: vize oluşturucuyu yalnızca bu konu seçili olarak açan bağlantı.
+    if (C.b === "notlar" && C.V && C.V.indexOf(s.id) >= 0) {
+      if (!tk) { tk = doc.createElement("div"); tk.className = "mbdn-testler"; kutu.appendChild(tk); }
+      var v = doc.createElement("a");
+      v.className = "mbdn-vize-bag";
+      v.href = "../../#/vize?ders=" + encodeURIComponent(C.k.toLowerCase()) + "&konu=" + encodeURIComponent(s.id);
+      v.target = "_top";
+      v.textContent = "Bu konudan deneme vizesi oluştur";
+      tk.appendChild(v);
     }
     kutu.appendChild(btn);
     s.appendChild(kutu);
@@ -233,6 +246,15 @@
   //  - ?sec=…&hata=1: yalnızca hata defterindeki sorular gösterilir (sitedeki "Tekrar çöz")
   if (C.b !== "testler" && C.b !== "vizeler") return;
   var HATA = "mbdn.hatalar", hataModu = params.get("hata") === "1";
+  var hq = null;
+  if (hataModu && params.get("hq")) {
+    hq = {};
+    params.get("hq").split(",").forEach(function (k) { if (k) hq[k] = 1; });
+  }
+  // Tekrar quiz'inin açıklaması yalnızca seçili sorusu olan ilk sayfada görünür.
+  function ilkQuizSayfasi() {
+    return sayfalar.filter(function (s) { return Object.keys(hq).some(function (k) { return k.split(":")[0] === s.id; }); })[0];
+  }
   function hatalar() { try { return (JSON.parse(localStorage.getItem(HATA)) || {})[C.k] || {}; } catch (e) { return {}; } }
   function hataGuncelle(fn) {
     try {
@@ -309,11 +331,16 @@
     window.addEventListener("storage", function (e) { if (e.key === HATA) ciz(); });
 
     if (hataModu) {
-      var h = hatalar(), kalan = 0;
+      // ?hq=sayfa:sıra,…: tekrar quiz'i — hata defterinden seçilen sorular (yoksa sayfadaki bütün hatalar)
+      var h = hq || hatalar(), kalan = 0;
       sorular.forEach(function (q, i) { if (h[anahtar(i)]) kalan++; else q.classList.add("mbdn-hata-gizli"); });
+      if (hq && !kalan) { s.classList.add("mbdn-hata-gizli"); return; }
+      if (hq && s !== ilkQuizSayfasi()) return;
       var bas = doc.createElement("div");
       bas.className = "mbdn-hata-bas";
-      bas.textContent = kalan
+      bas.textContent = hq
+        ? "Tekrar quiz'i: hata defterinden " + Object.keys(hq).length + " soru. Doğru çözdüğün soru defterden çıkar."
+        : kalan
         ? "Hata defterindeki " + kalan + " soru gösteriliyor. Doğru çözdüğün soru defterden çıkar."
         : "Bu testte hata defterinde soru kalmadı.";
       var baslik = s.querySelector("h2, h3");
