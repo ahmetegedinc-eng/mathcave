@@ -1050,6 +1050,135 @@ Directly: <span class="mx">u=(x+y+z)^2-(x^2+y^2+z^2)=2(xy+yz+zx)</span>, so <spa
 <p><strong>(b)</strong> If <span class="mx">w_{uu}+w_{vv}=0</span> the right side is <span class="mx">0</span>, so <span class="mx">z_{xx}+z_{yy}=0</span>. <strong>(3p)</strong></p>
 <p><strong>(c)</strong> <span class="mx">w=uv</span> is harmonic (<span class="mx">w_{uu}=w_{vv}=0</span>), so <span class="mx">z=(x^2-y^2)2xy=2x^3y-2xy^3</span> is harmonic: <span class="mx">z_{xx}=12xy,\ z_{yy}=-12xy</span>, sum <span class="mx">0</span> ✓ <strong>(3p)</strong></p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u13-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Write the Maclaurin formula of <span class="mx">f(x,y)=e^x\sin y</span> up to third order (without the remainder).</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-k1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>At the origin: <span class="mx">f=0,\ f_x=e^x\sin y=0,\ f_y=e^x\cos y=1</span>. <strong>(4p)</strong></p>
+<p><span class="mx">f_{xx}=0,\ f_{xy}=1,\ f_{yy}=-e^x\sin y=0</span> → second-order term <span class="mx">\tfrac12(2xy)=xy</span>. <strong>(5p)</strong></p>
+<p><span class="mx">f_{xxx}=0,\ f_{xxy}=1,\ f_{xyy}=0,\ f_{yyy}=-1</span> → <span class="mx">\tfrac16(3x^2y-y^3)</span>. <strong>(6p)</strong></p>
+<div class="mathblock"><span class="mx d">e^x\sin y\approx y+xy+\frac{x^2y}{2}-\frac{y^3}{6}</span></div></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>State Taylor's theorem for a function <span class="mx">f(x,y)</span> at the point <span class="mx">(a,b)</span>, including the remainder term. Write the formula explicitly for <span class="mx">n=2</span> (terms up to second order and <span class="mx">R_2</span> in operator form).</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>If <span class="mx">f</span> has continuous partial derivatives up to order <span class="mx">n+1</span> near <span class="mx">(a,b)</span>: <strong>(7p)</strong></p>
+<div class="mathblock"><span class="mx d">f(a+h,b+k)=\sum_{m=0}^{n}\frac1{m!}\Big(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\Big)^mf(a,b)+R_n,\quad R_n=\frac{1}{(n+1)!}\Big(h\frac{\partial}{\partial x}+k\frac{\partial}{\partial y}\Big)^{n+1}f(a+\theta h,b+\theta k),\ 0&lt;\theta&lt;1.</span></div>
+<p>For <span class="mx">n=2</span>: <strong>(8p)</strong></p>
+<div class="mathblock"><span class="mx d">f(a+h,b+k)=f+(hf_x+kf_y)+\tfrac12(h^2f_{xx}+2hkf_{xy}+k^2f_{yy})+\tfrac16\Big(h\partial_x+k\partial_y\Big)^3f(a+\theta h,b+\theta k)</span></div>
+<p>(first terms evaluated at <span class="mx">(a,b)</span>).</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Prove Taylor's formula for two variables up to second order: using <span class="mx">F(t)=f(a+ht,b+kt)</span>, show that</p><div class="mathblock"><span class="mx d">f(a+h,b+k)=f(a,b)+hf_x(a,b)+kf_y(a,b)+\tfrac12\big(h^2f_{xx}+2hkf_{xy}+k^2f_{yy}\big)\big|_{(a+\theta h,\,b+\theta k)}.</span></div></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">F(0)=f(a,b),\ F(1)=f(a+h,b+k)</span>; with <span class="mx">x=a+ht,\ y=b+kt</span> we have <span class="mx">\dot x=h,\ \dot y=k</span>. <strong>(4p)</strong></p>
+<p>Chain rule: <span class="mx">F^\prime(t)=hf_x+kf_y</span>. <strong>(5p)</strong></p>
+<p>Again: <span class="mx">F^{\prime\prime}(t)=h(hf_{xx}+kf_{xy})+k(hf_{yx}+kf_{yy})=h^2f_{xx}+2hkf_{xy}+k^2f_{yy}</span> (Schwarz). <strong>(5p)</strong></p>
+<p>One-variable Maclaurin with Lagrange remainder: <span class="mx">F(1)=F(0)+F^\prime(0)+\tfrac12F^{\prime\prime}(\theta)</span>, <span class="mx">0&lt;\theta&lt;1</span>. Substituting gives the claim. <strong>(6p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><strong>(a)</strong> Write the second-order Taylor polynomial of <span class="mx">f(x,y)=x^y</span> at <span class="mx">(1,3)</span>.</p><p><strong>(b)</strong> Use it to approximate <span class="mx">(1{,}02)^{3{,}01}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> At <span class="mx">(1,3)</span>: <span class="mx">f=1,\ f_x=yx^{y-1}=3,\ f_y=x^y\ln x=0</span>, <span class="mx">f_{xx}=y(y-1)x^{y-2}=6,\ f_{xy}=x^{y-1}(1+y\ln x)=1,\ f_{yy}=x^y\ln^2x=0</span>. <strong>(10p)</strong></p>
+<div class="mathblock"><span class="mx d">x^y\approx1+3(x-1)+3(x-1)^2+(x-1)(y-3)</span></div>
+<p><strong>(b)</strong> <span class="mx">h=0{,}02,\ k=0{,}01</span>: <span class="mx">1+0{,}06+0{,}0012+0{,}0002=1{,}0614</span>. <strong>(10p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Expand <span class="mx">f(x,y)=\cos x\cos y</span> at <span class="mx">(0,0)</span> up to third order. Explain why the third-order term vanishes.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">f(0,0)=1</span>; <span class="mx">f_x=-\sin x\cos y,\ f_y=-\cos x\sin y</span> are <span class="mx">0</span>. <strong>(5p)</strong></p>
+<p><span class="mx">f_{xx}=-1,\ f_{xy}=\sin x\sin y=0,\ f_{yy}=-1</span> at the origin. <strong>(6p)</strong></p>
+<p>Third derivatives <span class="mx">\sin x\cos y,\ \cos x\sin y,\ \sin x\cos y,\ \cos x\sin y</span> each contain a sine, so all are <span class="mx">0</span> at the origin. <strong>(5p)</strong></p>
+<div class="mathblock"><span class="mx d">\cos x\cos y=1-\frac{x^2}{2}-\frac{y^2}{2}+R_3</span></div> <strong>(4p)</strong></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>The equation <span class="mx">z^3+2z=x+y</span> defines <span class="mx">z=z(x,y)</span> near the origin with <span class="mx">z(0,0)=0</span>. Find the Maclaurin expansion of <span class="mx">z</span> up to third order.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><span class="mx">F_z=3z^2+2=2\neq0</span>, so <span class="mx">z</span> exists. <strong>(3p)</strong></p>
+<p>Implicit differentiation: <span class="mx">z_x=z_y=g(z)=\frac1{3z^2+2}</span>; at the origin <span class="mx">z_x=z_y=\tfrac12</span>. <strong>(6p)</strong></p>
+<p><span class="mx">g^\prime(z)=-\frac{6z}{(3z^2+2)^2}</span>: <span class="mx">z_{xx}=g^\prime(z)z_x</span> etc. are all <span class="mx">0</span> at the origin. <strong>(6p)</strong></p>
+<p><span class="mx">z_{xxx}=g^{\prime\prime}(z)z_x^2+g^\prime(z)z_{xx}</span>, <span class="mx">g^{\prime\prime}(0)=-\tfrac32</span>: every third derivative is <span class="mx">-\tfrac32\cdot\tfrac14=-\tfrac38</span>. <strong>(6p)</strong></p>
+<div class="mathblock"><span class="mx d">z\approx\frac{x+y}{2}+\frac16\Big(-\frac38\Big)(x+y)^3=\frac{x+y}{2}-\frac{(x+y)^3}{16}</span></div> <strong>(4p)</strong></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u13-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">f(x,y)</span> have continuous partial derivatives of all orders on <span class="mx">\mathbb R^2</span>, and suppose every partial derivative of order <span class="mx">3</span> is identically zero. Using Taylor's formula, prove that <span class="mx">f</span> is a polynomial of degree at most <span class="mx">2</span> and write it.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u13-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p>Taylor at <span class="mx">(0,0)</span> with <span class="mx">n=2</span>, <span class="mx">h=x,\ k=y</span>: <strong>(8p)</strong></p>
+<div class="mathblock"><span class="mx d">f(x,y)=f(0,0)+xf_x+yf_y+\tfrac12(x^2f_{xx}+2xyf_{xy}+y^2f_{yy})+R_2</span></div>
+<p><span class="mx">R_2=\tfrac16(x\partial_x+y\partial_y)^3f(\theta x,\theta y)</span> contains only third-order partial derivatives, which are zero everywhere, so <span class="mx">R_2=0</span>. <strong>(10p)</strong></p>
+<p>Hence <span class="mx">f</span> equals its second-order Taylor polynomial, with constant coefficients <span class="mx">f(0,0),f_x(0,0),\dots,f_{yy}(0,0)</span>: a polynomial of degree at most <span class="mx">2</span>. <strong>(7p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Find and classify the extreme values of <span class="mx">f(x,y)=x^2+y^2-2x-2y+1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-k1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">f_x=2x-2=0,\ f_y=2y-2=0</span> → <span class="mx">(1,1)</span>. <strong>(5p)</strong></p>
+<p><span class="mx">A=2,\ B=0,\ C=2,\ \Delta=B^2-AC=-4&lt;0,\ A&gt;0</span> → local minimum. <strong>(6p)</strong></p>
+<p><span class="mx">f(1,1)=-1</span>. (Indeed <span class="mx">f=(x-1)^2+(y-1)^2-1</span>, so it is the absolute minimum.) <strong>(4p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><strong>(a)</strong> Define a local maximum of <span class="mx">f(x,y)</span> at <span class="mx">(a,b)</span>, a critical point and a singular point.</p><p><strong>(b)</strong> Show by an example that <span class="mx">f_x=f_y=0</span> is not sufficient for an extremum.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><strong>(a)</strong> Local max: there are <span class="mx">h,k&gt;0</span> with <span class="mx">f(x,y)\le f(a,b)</span> whenever <span class="mx">|x-a|&lt;h,\ |y-b|&lt;k</span>. Critical point: <span class="mx">f_x=f_y=0</span>. Singular point: <span class="mx">f_x</span> or <span class="mx">f_y</span> does not exist. <strong>(9p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">f=x^2-y^2</span>: <span class="mx">f_x=f_y=0</span> at <span class="mx">(0,0)</span>, but <span class="mx">f(h,0)=h^2&gt;0</span> and <span class="mx">f(0,k)=-k^2&lt;0</span>: no extremum (saddle). <strong>(6p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Find all critical points of <span class="mx">f(x,y)=3x^2y+y^3-6xy+6</span> and classify them.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-o1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">f_x=6y(x-1)=0,\ f_y=3x^2+3y^2-6x=0</span>. <span class="mx">y=0</span>: <span class="mx">(0,0),(2,0)</span>; <span class="mx">x=1</span>: <span class="mx">(1,\pm1)</span>. <strong>(8p)</strong></p>
+<p><span class="mx">A=6y,\ B=6x-6,\ C=6y</span>, <span class="mx">\Delta=36(x-1)^2-36y^2</span>. <strong>(4p)</strong></p>
+<p><span class="mx">(0,0),(2,0)</span>: <span class="mx">\Delta=36&gt;0</span> saddle points. <span class="mx">(1,1)</span>: <span class="mx">\Delta=-36,\ A=6&gt;0</span>, minimum <span class="mx">f=4</span>. <span class="mx">(1,-1)</span>: <span class="mx">\Delta=-36,\ A=-6&lt;0</span>, maximum <span class="mx">f=8</span>. <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Prove: if <span class="mx">f(x,y)</span> has a local maximum at an interior point <span class="mx">(a,b)</span> and <span class="mx">f_x(a,b)</span>, <span class="mx">f_y(a,b)</span> exist, then <span class="mx">f_x(a,b)=f_y(a,b)=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-o2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>For small <span class="mx">h</span>: <span class="mx">f(a+h,b)-f(a,b)\le0</span>. <strong>(4p)</strong></p>
+<p><span class="mx">h&gt;0</span>: the difference quotient is <span class="mx">\le0</span>, so <span class="mx">f_x(a,b)=\lim_{h\to0^+}\le0</span>. <span class="mx">h&lt;0</span>: the quotient is <span class="mx">\ge0</span>, so <span class="mx">\lim_{h\to0^-}\ge0</span>. <strong>(8p)</strong></p>
+<p>Since <span class="mx">f_x(a,b)</span> exists, both one-sided limits are equal: <span class="mx">f_x(a,b)=0</span>. The same with <span class="mx">f(a,b+k)-f(a,b)</span> gives <span class="mx">f_y(a,b)=0</span>. <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Find the extremum of <span class="mx">f(x,y,z)=x^2+y^2+z^2-xy+x-2z</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">f_x=2x-y+1=0,\ f_y=2y-x=0,\ f_z=2z-2=0</span> → <span class="mx">\big(-\tfrac23,-\tfrac13,1\big)</span>. <strong>(8p)</strong></p>
+<p>Hessian <span class="mx">\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;0\\0&amp;0&amp;2\end{pmatrix}</span>: <span class="mx">D_1=2,\ D_2=3,\ D_3=6</span>, all positive → minimum. <strong>(8p)</strong></p>
+<p><span class="mx">f=-\tfrac43</span>. <strong>(4p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Find the extreme values of <span class="mx">f(x,y)=xy+\dfrac{a^3}{x}+\dfrac{b^3}{y}+3</span> <span class="mx">(a,b\neq0)</span> and decide, depending on <span class="mx">a,b</span>, whether they are maxima or minima.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><span class="mx">f_x=y-\tfrac{a^3}{x^2}=0,\ f_y=x-\tfrac{b^3}{y^2}=0</span> ⇒ <span class="mx">x^3=\tfrac{a^6}{b^3}</span>: <span class="mx">x=\tfrac{a^2}b,\ y=\tfrac{b^2}a</span>. <strong>(8p)</strong></p>
+<p><span class="mx">A=\tfrac{2a^3}{x^3}=\tfrac{2b^3}{a^3},\ B=1,\ C=\tfrac{2b^3}{y^3}=\tfrac{2a^3}{b^3}</span>, <span class="mx">\Delta=1-4=-3&lt;0</span>: extremum. <strong>(8p)</strong></p>
+<p><span class="mx">ab&gt;0</span>: <span class="mx">A&gt;0</span>, minimum; <span class="mx">ab&lt;0</span>: maximum. <strong>(5p)</strong> Value <span class="mx">f=ab+ab+ab+3=3ab+3</span>. <strong>(4p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">(a,b)</span> be a critical point of <span class="mx">f</span> with continuous second derivatives, <span class="mx">A=f_{xx},\ B=f_{xy},\ C=f_{yy}</span> at <span class="mx">(a,b)</span> and <span class="mx">\Delta=B^2-AC</span>. Using Taylor's formula, prove: <span class="mx">\Delta&lt;0,\ A&gt;0</span> ⇒ local minimum; <span class="mx">\Delta&gt;0</span> ⇒ no extremum.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p>Taylor (<span class="mx">n=1</span>), <span class="mx">f_x=f_y=0</span>: <span class="mx">f(a+h,b+k)-f(a,b)=\tfrac12(h^2f_{xx}+2hkf_{xy}+k^2f_{yy})|_{(a+\theta h,b+\theta k)}</span>; by continuity its sign is that of <span class="mx">Q=Ah^2+2Bhk+Ck^2</span> for small <span class="mx">h,k</span>. <strong>(8p)</strong></p>
+<p><span class="mx">k\neq0,\ t=h/k</span>: <span class="mx">Q=k^2(At^2+2Bt+C)</span>, discriminant <span class="mx">4(B^2-AC)=4\Delta</span>. <strong>(6p)</strong></p>
+<p><span class="mx">\Delta&lt;0</span>: no real root, the quadratic has the sign of <span class="mx">A&gt;0</span>; so <span class="mx">Q&gt;0</span> and <span class="mx">f(a+h,b+k)&gt;f(a,b)</span>: minimum. <strong>(6p)</strong></p>
+<p><span class="mx">\Delta&gt;0</span>: two real roots, the quadratic takes both signs, so near <span class="mx">(a,b)</span> there are points with <span class="mx">f</span> larger and smaller than <span class="mx">f(a,b)</span>: no extremum. <strong>(5p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-z3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>The equation <span class="mx">z^2-2zx+2x^2+y^2-2=0</span> defines <span class="mx">z</span> as a function of <span class="mx">x,y</span>. Find the maximum and minimum values of <span class="mx">z</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-z3-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><span class="mx">z=x\pm\sqrt{2-x^2-y^2}</span>. <strong>(5p)</strong></p>
+<p>Upper branch: <span class="mx">z_y=-\tfrac{y}{\sqrt{\cdot}}=0\Rightarrow y=0</span>, <span class="mx">z_x=1-\tfrac{x}{\sqrt{2-x^2}}=0\Rightarrow x=1</span>; <span class="mx">z=2</span>. <strong>(7p)</strong></p>
+<p><span class="mx">z_{xx}=-\tfrac{2-y^2}{(2-x^2-y^2)^{3/2}}=-2,\ z_{xy}=0,\ z_{yy}=-1</span>, <span class="mx">\Delta=-2&lt;0,\ A&lt;0</span>: maximum <span class="mx">z=2</span> at <span class="mx">(1,0)</span>. <strong>(7p)</strong></p>
+<p>Lower branch: <span class="mx">(-1,0)</span>, <span class="mx">z=-2</span>, <span class="mx">A=2,\ C=1</span>: minimum <span class="mx">z=-2</span>. <strong>(6p)</strong></p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2041","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=2e650602"></script>
