@@ -1,0 +1,219 @@
+{
+  "kod": "MAT1142",
+  "klasor": "analiz-2",
+  "ders_gunleri": ["çarşamba", "cuma"],
+  "formul": [
+    "cheat"
+  ],
+  "birim": [
+    "t(\\d+)[a-z]",
+    "u\\1"
+  ],
+  "sayfalar": [
+    {
+      "id": "home",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u1",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 1,
+      "islendi": "2026-02-25",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c1",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 1,
+      "islendi": "2026-02-25",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t1a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t1b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t1c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u2",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 1,
+      "islendi": "2026-02-27",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c2",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 1,
+      "islendi": "2026-02-27",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t2a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t2b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t2c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u3",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 1,
+      "islendi": "2026-02-27",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c3",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 1,
+      "islendi": "2026-02-27",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t3a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t3b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t3c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u4",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 2,
+      "islendi": [
+        "2026-03-04",
+        "2026-03-06"
+      ],
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c4",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 2,
+      "islendi": "2026-03-06",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t4a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t4b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t4c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u5",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 2,
+      "islendi": "2026-03-06",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c5",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 2,
+      "islendi": "2026-03-06",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t5a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t5b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t5c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    }
+  ]
+}

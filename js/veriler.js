@@ -32,7 +32,7 @@ const DERSLER = [
     icerik: "Java programlama diline giriş, veri ve ifadeler, sınıfları ve nesneleri kullanmak, koşullu komutlar, döngüler, diziler." },
 
   // ---- 1. sınıf · Bahar ----
-  { kod: "MAT1142", ad: "Matematik Analiz 2", sinif: 1, donem: "Bahar", akts: 6, klasor: "", bologna: 1920,
+  { kod: "MAT1142", ad: "Matematik Analiz 2", sinif: 1, donem: "Bahar", akts: 6, klasor: "analiz-2", bologna: 1920,
     konular: ["Riemann integrali", "Kalkülüsün temel teoremi", "İntegrasyon teknikleri", "Genelleştirilmiş integral", "Seriler", "Düzgün yakınsaklık", "Kuvvet serileri", "Kutupsal koordinatlar"],
     icerik: "Riemann integrali, integre edilebilir fonksiyonlar, Riemann integralinin özellikleri; Kalkülüsün Temel Teoremi; integrasyon teknikleri; improper integral; belirli integralin uygulamaları; sonsuz diziler, yakınsaklık, yakınsaklık testleri, mutlak ve şartlı yakınsaklık; fonksiyon dizi ve serileri, noktasal yakınsaklık, düzgün yakınsaklık, düzgün yakınsaklığın özellikleri; serilerin noktasal ve düzgün yakınsaklığı; kuvvet serileri; Taylor serileri; parametrik denklemler ve kutupsal koordinatlar." },
   { kod: "MAT1152", ad: "Lineer Cebir 2", sinif: 1, donem: "Bahar", akts: 5, klasor: "", bologna: 1830,
