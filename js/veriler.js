@@ -24,7 +24,7 @@ const DERSLER = [
   { kod: "MAT1151", ad: "Lineer Cebir 1", sinif: 1, donem: "Güz", akts: 5, klasor: "", bologna: 1828,
     konular: ["Vektör uzayları", "Alt uzaylar", "İç çarpım", "Baz ve boyut", "Gram–Schmidt", "Matrisler", "Eşelon form"],
     icerik: "Grup, halka, halka için elementer özellikler; cisim, vektörler ve vektör uzayı, vektör uzayı aksiyomlarından çıkan sonuçlar; alt vektör uzayı, iç çarpım fonksiyonu, iç çarpım uzayı, Öklid uzayının metrik özellikleri; Pisagor teoremi, Cauchy-Schwarz eşitsizliği, ortonormal vektör sistemleri, Bessel eşitsizliği; lineer bağımsızlık, baz ve boyut; boyut teoremi, baza tamamlama teoremi, Gram-Schmidt metodu, alt uzayların boyutları; direkt toplam uzayı: ortogonal kompleman (tümleyen); matrisler ve matrislerde cebirsel işlemler, matris uzayları ve matris uzaylarında baz-boyut, matris çarpımı, bir matrisin tersi ve transpozu; özel matrisler; bir matrisin eşelon formu ve elementer operasyonlar; elementer işlemlerin uygulamaları; bir matrisin izi ve özellikleri; vektör uzaylarında koordinatlar ve geçiş matrisi." },
-  { kod: "MAT1161", ad: "Soyut Matematik", sinif: 1, donem: "Güz", akts: 3, klasor: "", bologna: 1005,
+  { kod: "MAT1161", ad: "Soyut Matematik", sinif: 1, donem: "Güz", akts: 3, klasor: "soyut-matematik", bologna: 1005,
     konular: ["Mantık", "Kümeler", "İspat yöntemleri", "Bağıntılar", "Fonksiyonlar", "Kardinalite"],
     icerik: "Kümeler, mantık; doğrudan ispat; dolaylı ispat; olmayana ergi; koşulsuz önermelerin ispatlanması; kümeleri içeren ispatlar; aksini ispat; bağıntı; fonksiyon; kardinalite." },
   { kod: "MAT1171", ad: "Bilgisayar Programlamaya Giriş", sinif: 1, donem: "Güz", akts: 5, klasor: "", bologna: 1039,

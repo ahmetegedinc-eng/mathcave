@@ -1,0 +1,74 @@
+{
+  "kod": "MAT1161",
+  "klasor": "soyut-matematik",
+  "formul": [],
+  "birim": [
+    "t(\\d+)",
+    "k\\1"
+  ],
+  "sayfalar": [
+    {
+      "id": "home",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k1",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t1",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k2",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t2",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k3",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t3",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k4",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t4",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    }
+  ]
+}
