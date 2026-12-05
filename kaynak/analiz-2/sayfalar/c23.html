@@ -1,0 +1,27 @@
+<section class="sheet" id="c23"><div class="tab tv">Çözümlü Sorular</div><h2 class="title">23. Taylor ve Maclaurin Serileri — Çözümlü Sorular<small>katsayılar · kalan · temel açılımlar · uygulamalar</small></h2>
+<div class="box tr"><span class="lab">Bu sayfa nasıl çalışılır?</span><p>Bir açılım istendiğinde önce tablodaki seriden türetmeyi dene; Lagrange kalanını yaklaşık hesapların hatasını sınırlamak için kullan.</p></div>
+<h3 class="ch" id="c23-ser">Seri açılımları</h3><div class="box prac"><span class="lab">Sorular — Seri açılımları</span>
+<div class="pq"><span class="no">S1.</span><span class="mx">x^2e^x</span>'in Maclaurin serisi <span class="lv e">Kolay</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Çarp</b><div><span class="mx">\displaystyle \sum\frac{x^{k+2}}{k!}</span></div><b>Aralık</b><div><span class="mx">\R</span></div></div></div></details></div>
+<div class="pq"><span class="no">S2.</span><span class="mx">\cos(2x)</span> serisinde <span class="mx">x^4</span>'ün katsayısı <span class="lv e">Kolay</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Yerine koy</b><div><span class="mx">\frac{(2x)^4}{4!}=\frac{16}{24}x^4</span></div><b>Sonuç</b><div><span class="mx">\frac23</span></div></div></div></details></div>
+<div class="pq"><span class="no">S3.</span><span class="mx">\sin^2x</span>'in Maclaurin serisi <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Özdeşlik</b><div><span class="mx">\sin^2x=\frac{1-\cos2x}2</span></div><b>Sonuç</b><div><span class="mx">\sum_{k=1}^\infty\frac{(-1)^{k+1}2^{2k-1}}{(2k)!}x^{2k}=x^2-\frac{x^4}3+\dots</span></div></div></div></details></div>
+<div class="pq"><span class="no">S4.</span><span class="mx">\ln x</span>'in <span class="mx">x=2</span> civarındaki Taylor serisi <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Yaz</b><div><span class="mx">\ln x=\ln2+\ln\big(1+\frac{x-2}2\big)</span></div><b>Sonuç</b><div><span class="mx">\ln2+\sum_{k=1}^\infty\frac{(-1)^{k-1}}{k2^k}(x-2)^k</span>, <span class="mx">0&lt;x\le4</span></div></div></div></details></div>
+<div class="pq"><span class="no">S5.</span><span class="mx">f(x)=x^3e^{x^2}</span> için <span class="mx">f^{(9)}(0)</span> <span class="lv h">Zor</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Seri</b><div><span class="mx">\displaystyle x^3\sum\frac{x^{2k}}{k!}=\sum\frac{x^{2k+3}}{k!}</span></div><b>Katsayı</b><div><span class="mx">2k+3=9</span> ⇒ <span class="mx">k=3</span>: <span class="mx">\frac1{3!}</span></div><b>Sonuç</b><div><span class="mx">f^{(9)}(0)=\frac{9!}{3!}=60480</span></div></div></div></details></div>
+</div>
+<h3 class="ch" id="c23-uyg">Kalan ve uygulamalar</h3><div class="box prac"><span class="lab">Sorular — Kalan ve uygulamalar</span>
+<div class="pq"><span class="no">S6.</span><span class="mx">\lim_{x\to0}\frac{1-\cos x}{x^2}</span> <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Seri</b><div><span class="mx">1-\cos x=\frac{x^2}2-\frac{x^4}{24}+\dots</span></div><b>Sonuç</b><div><span class="mx">\frac12</span></div></div></div></details></div>
+<div class="pq"><span class="no">S7.</span><span class="mx">\lim_{x\to0}\frac{\ln(1+x)-x}{x^2}</span> <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Seri</b><div><span class="mx">-\frac{x^2}2+\frac{x^3}3-\dots</span></div><b>Sonuç</b><div><span class="mx">-\frac12</span></div></div></div></details></div>
+<div class="pq"><span class="no">S8.</span><span class="mx">\cos(0{,}2)</span> değerini <span class="mx">T_2</span> ile hesaplayıp hatayı sınırlayın. <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Polinom</b><div><span class="mx">T_2=1-\frac{x^2}2</span>; <span class="mx">T_2(0{,}2)=0{,}98</span></div><b>Hata</b><div><span class="mx">T_2=T_3</span> olduğundan <span class="mx">|R_3|\le\frac{0{,}2^4}{24}\approx6{,}7\cdot10^{-5}</span></div></div></div></details></div>
+<div class="pq"><span class="no">S9.</span><span class="mx">\sum_{k=0}^\infty\frac{(-1)^k\pi^{2k}}{4^k(2k)!}</span> toplamı <span class="lv h">Zor</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Tanı</b><div><span class="mx">\displaystyle \cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}</span>, <span class="mx">x^{2k}=\frac{\pi^{2k}}{4^k}</span> ⇒ <span class="mx">x=\frac\pi2</span></div><b>Sonuç</b><div><span class="mx">\cos\frac\pi2=0</span></div></div></div></details></div>
+<div class="pq"><span class="no">S10.</span><span class="mx">\sum_{k=1}^\infty\frac{k}{k!}</span> ve <span class="mx">\sum_{k=0}^\infty\frac{2^k}{(k+1)!}</span> toplamları <span class="lv h">Zor</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Birinci</b><div><span class="mx">\frac k{k!}=\frac1{(k-1)!}</span> ⇒ <span class="mx">\sum_{j\ge0}\frac1{j!}=e</span></div><b>İkinci</b><div><span class="mx">\displaystyle \frac12\sum\frac{2^{k+1}}{(k+1)!}=\frac12(e^2-1)</span></div></div></div></details></div>
+</div>
+<p class="trn">Bu sayfadaki sorular: 10. Konu anlatımına dön: <a href="#u23">23. konu</a>.</p></section>
