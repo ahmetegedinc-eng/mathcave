@@ -63,6 +63,22 @@
   {
    "id": "u16",
    "ad": "Yay Uzunluğu ve Dönel Yüzey Alanı"
+  },
+  {
+   "id": "u17",
+   "ad": "Seriler: Teleskopik ve Geometrik"
+  },
+  {
+   "id": "u18",
+   "ad": "İntegral Testi ve Karşılaştırma Testleri"
+  },
+  {
+   "id": "u19",
+   "ad": "Oran ve Kök Testleri"
+  },
+  {
+   "id": "u20",
+   "ad": "Alterne Seriler, Mutlak ve Şartlı Yakınsaklık"
   }
  ],
  "sorular": [
@@ -1344,6 +1360,326 @@
    "tur": "teorik",
    "konular": [
     "u16"
+   ]
+  },
+  {
+   "id": "y-u17-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u18-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u19-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u20-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u20"
+   ]
+  },
+  {
+   "id": "y-u20-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u20"
    ]
   }
  ]

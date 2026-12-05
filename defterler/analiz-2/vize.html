@@ -909,6 +909,198 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
 <p><span class="mx">V=\pi\int_1^\infty x^{-2}dx=\pi</span>. (6p)</p><p><span class="mx">S=2\pi\int_1^\infty\frac1x\sqrt{1+x^{-4}}dx</span>. (4p)</p><p><span class="mx">\sqrt{1+x^{-4}}\ge1</span> ⇒ integrand <span class="mx">\ge\frac1x</span>; <span class="mx">\int_1^\infty\frac{dx}x=\infty</span>, karşılaştırma testiyle <span class="mx">S=\infty</span>. (10p)</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u17-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\sum_{k=0}^\infty\frac1{k^2+3k+2}</span> serisinin kısmi toplamını bularak toplamını hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">\frac1{(k+1)(k+2)}=\frac1{k+1}-\frac1{k+2}</span>. (4p)</p><p><span class="mx">S_n=1-\frac1{n+2}</span>, <span class="mx">\displaystyle \lim S_n=1</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle \sum a_k</span> yakınsak ise <span class="mx">\displaystyle \lim a_k=0</span> olduğunu ispatlayınız. Tersinin doğru olmadığını bir örnekle gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">S_n\to S</span> ⇒ <span class="mx">a_{n+1}=S_{n+1}-S_n\to S-S=0</span>. (5p)</p><p><span class="mx">\sum_{k\ge2}\ln\frac{k-1}k</span>: terim <span class="mx">\to0</span> ama <span class="mx">S_n=-\ln n\to-\infty</span> (ya da harmonik seri). (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{k=1}^\infty\frac{2^{k-1}+3^k}{4^k}</span> serisinin toplamını bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\frac{2^{k-1}}{4^k}=\frac14\big(\frac12\big)^{k-1}</span>, <span class="mx">\frac{3^k}{4^k}=\frac34\big(\frac34\big)^{k-1}</span>. (5p)</p><p>İki yakınsak geometrik seri: <span class="mx">\frac{1/4}{1/2}+\frac{3/4}{1/4}=\frac12+3=\frac72</span>. (10p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">c\in\R</span>, <span class="mx">c\ne-\frac12</span> olmak üzere <span class="mx">c</span>'nin hangi değerleri için <span class="mx">\sum_{n=2}^\infty\frac1{(1+2c)^n}=1</span> olur?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>Yakınsaklık: <span class="mx">\big|\frac1{1+2c}\big|&lt;1</span> ⇔ <span class="mx">c&lt;-1</span> ya da <span class="mx">c&gt;0</span>. (5p)</p><p>Toplam <span class="mx">\frac{(1+2c)^{-2}}{1-(1+2c)^{-1}}=\frac1{2c(1+2c)}</span>. (5p)</p><p><span class="mx">4c^2+2c-1=0</span> ⇒ <span class="mx">c=\frac{-1\pm\sqrt5}4</span>; yalnız <span class="mx">c=\frac{\sqrt5-1}4</span> şartı sağlar. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{k=0}^\infty ar^k</span> (<span class="mx">a\ne0</span>) geometrik serisinin <span class="mx">|r|&lt;1</span> iken <span class="mx">\frac a{1-r}</span> toplamına yakınsadığını, <span class="mx">|r|\ge1</span> iken ıraksadığını ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">S_n-rS_n=a(1-r^{n+1})</span> ⇒ <span class="mx">S_n=a\frac{1-r^{n+1}}{1-r}</span> (<span class="mx">r\ne1</span>). (5p)</p><p><span class="mx">|r|&lt;1</span>: <span class="mx">r^{n+1}\to0</span>, <span class="mx">S_n\to\frac a{1-r}</span>. (4p)</p><p><span class="mx">r=1</span>: <span class="mx">S_n=a(n+1)</span>; <span class="mx">r=-1</span>: <span class="mx">S_n</span> salınır; <span class="mx">|r|&gt;1</span>: <span class="mx">|ar^n|\to\infty</span>, terim <span class="mx">\not\to0</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\sum_{n=1}^\infty n\int_1^2e^{-nx}\,dx</span> serisinin toplamını bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">n\int_1^2e^{-nx}dx=\big[-e^{-nx}\big]_1^2=e^{-n}-e^{-2n}</span>. (6p)</p><p><span class="mx">\sum_{n\ge1}e^{-n}=\frac{e^{-1}}{1-e^{-1}}=\frac1{e-1}</span>, <span class="mx">\sum_{n\ge1}e^{-2n}=\frac1{e^2-1}</span> (ikisi de yakınsak geometrik). (8p)</p><p>Toplam <span class="mx">\frac{e+1-1}{e^2-1}=\frac e{e^2-1}</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\sum_{n=0}^\infty\int_n^{n+1}\frac{dx}{1+e^x}</span> serisinin toplamını bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">u=1+e^x</span>: <span class="mx">\displaystyle \int\frac{dx}{1+e^x}=\int\Big(\frac1{u-1}-\frac1u\Big)du=x-\ln(1+e^x)+C</span>. (7p)</p><p><span class="mx">S_N=\int_0^{N+1}\frac{dx}{1+e^x}=N+1-\ln(1+e^{N+1})+\ln2=\ln\frac{e^{N+1}}{1+e^{N+1}}+\ln2</span>. (8p)</p><p><span class="mx">\displaystyle \lim S_N=\ln1+\ln2=\ln2</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\{a_k\}</span> yakınsak bir dizi ise <span class="mx">\displaystyle \sum_{k=1}^\infty(a_{k-1}-a_k)=a_0-\lim a_k</span> olduğunu gösteriniz. Bunu kullanarak <span class="mx">\sum_{k=1}^\infty\frac1{k(k+1)(k+2)}</span> toplamını bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\displaystyle S_n=\sum_{k=1}^n(a_{k-1}-a_k)=a_0-a_n\to a_0-\lim a_k</span>. (8p)</p><p><span class="mx">\frac1{k(k+1)(k+2)}=\frac12\Big[\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\Big]</span>; <span class="mx">a_k=\frac1{2(k+1)(k+2)}</span>, <span class="mx">a_0=\frac14</span>, <span class="mx">a_k\to0</span>. (8p)</p><p>Toplam <span class="mx">\frac14</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\sum_{n=1}^\infty\frac{n+2}{n^2+2n+3}</span> serisinin karakterini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">n^2+2n+3&lt;(n+2)^2</span> ⇒ <span class="mx">a_n&gt;\frac1{n+2}</span>. (5p)</p><p><span class="mx">\displaystyle \sum\frac1{n+2}</span> ıraksak (harmonik); mukayese testi: seri ıraksak. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Terimleri negatif olmayan bir serinin yakınsak olması için gerek ve yeter şartın kısmi toplamlar dizisinin sınırlı olması olduğunu ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">a_n\ge0</span> ⇒ <span class="mx">S_{n+1}\ge S_n</span>, <span class="mx">\{S_n\}</span> artan. (3p)</p><p>(<span class="mx">\Rightarrow</span>) Yakınsak dizi sınırlıdır. (3p)</p><p>(<span class="mx">\Leftarrow</span>) Artan ve üstten sınırlı dizi monoton yakınsaklık teoremine göre yakınsar. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{k=1}^\infty\frac1{k(1+\ln^2k)}</span> serisinin karakterini integral testiyle belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">f(x)=\frac1{x(1+\ln^2x)}</span> sürekli, pozitif; <span class="mx">f'(x)=-\frac{1+2\ln x+\ln^2x}{x^2(1+\ln^2x)^2}&lt;0</span>, azalan. (6p)</p><p><span class="mx">t=\ln x</span>: <span class="mx">\int_1^\infty\frac{dx}{x(1+\ln^2x)}=\int_0^\infty\frac{dt}{1+t^2}=\frac\pi2</span>. (6p)</p><p>İntegral yakınsak ⇒ seri yakınsak. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{k=2}^\infty\frac{k\ln k}{\sqrt{k^5+1}}</span> serisinin karakterini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">b_k=\frac1{k^{4/3}}</span> (<span class="mx">\displaystyle \sum b_k</span> yakınsak, <span class="mx">p=\frac43</span>). (4p)</p><p><span class="mx">\frac{a_k}{b_k}=\frac{k^{7/3}\ln k}{\sqrt{k^5+1}}=\frac{\ln k}{k^{1/6}}\cdot\frac{k^{5/2}}{\sqrt{k^5+1}}\to0\cdot1=0</span>. (8p)</p><p><span class="mx">L=0</span>, <span class="mx">\displaystyle \sum b_k</span> yakınsak ⇒ seri yakınsak. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">p&gt;0</span> için <span class="mx">\sum_{k=1}^\infty\frac1{k^p}</span> serisinin <span class="mx">p&gt;1</span> iken yakınsak, <span class="mx">p\le1</span> iken ıraksak olduğunu integral testiyle ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">f(x)=x^{-p}</span> pozitif, sürekli, <span class="mx">f'=-px^{-p-1}&lt;0</span>: integral testi uygulanır. (5p)</p><p><span class="mx">p\ne1</span>: <span class="mx">\int_1^b x^{-p}dx=\frac{1-b^{1-p}}{p-1}</span>; <span class="mx">p&gt;1</span> ise <span class="mx">\to\frac1{p-1}</span>, <span class="mx">p&lt;1</span> ise <span class="mx">\to\infty</span>. (7p)</p><p><span class="mx">p=1</span>: <span class="mx">\int_1^b\frac{dx}x=\ln b\to\infty</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\sum_{n=2}^\infty\frac{ne^{-n}}{(n-1)^2}</span> serisinin karakterini integral testiyle belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">f(x)=\frac{xe^{-x}}{(x-1)^2}&gt;0</span> (<span class="mx">x\ge2</span>), sürekli; <span class="mx">f'(x)=-\frac{(1+x^2)e^{-x}}{(x-1)^3}&lt;0</span>. (6p)</p><p><span class="mx">\frac d{dx}\Big(\frac{e^{-x}}{1-x}\Big)=\frac{-e^{-x}(1-x)+e^{-x}}{(1-x)^2}=\frac{xe^{-x}}{(x-1)^2}</span>. (8p)</p><p><span class="mx">\int_2^\infty f=\lim_{a\to\infty}\Big[\frac{e^{-a}}{1-a}-\frac{e^{-2}}{-1}\Big]=\frac1{e^2}</span>; seri yakınsak. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>(a) <span class="mx">\sum_{n=1}^\infty\frac1{n^{1+1/n}}</span>, (b) <span class="mx">\sum_{n=2}^\infty\frac1{n(\ln n)^2}</span> serilerinin karakterlerini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">b_n=\frac1n</span>: <span class="mx">\frac{a_n}{b_n}=n^{-1/n}=e^{-\frac{\ln n}n}\to e^0=1</span>; <span class="mx">\displaystyle \sum\frac1n</span> ıraksak ⇒ ıraksak. (10p)</p><p>(b) <span class="mx">f(x)=\frac1{x\ln^2x}</span> pozitif, azalan; <span class="mx">u=\ln x</span>: <span class="mx">\int_2^\infty\frac{dx}{x\ln^2x}=\int_{\ln2}^\infty\frac{du}{u^2}=\frac1{\ln2}</span> ⇒ yakınsak. (10p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Limit-mukayese testini ifade ediniz ve <span class="mx">0&lt;L&lt;\infty</span> durumunu ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>İfade: <span class="mx">a_n,b_n&gt;0</span>, <span class="mx">\frac{a_n}{b_n}\to L</span>. <span class="mx">0&lt;L&lt;\infty</span> ise aynı karakter; <span class="mx">L=0</span> ve <span class="mx">\displaystyle \sum b_n</span> yakınsaksa <span class="mx">\displaystyle \sum a_n</span> yakınsak; <span class="mx">L=\infty</span> ve <span class="mx">\displaystyle \sum b_n</span> ıraksaksa <span class="mx">\displaystyle \sum a_n</span> ıraksak. (6p)</p><p><span class="mx">\varepsilon=\frac L2</span>: yeterince büyük <span class="mx">n</span> için <span class="mx">\frac L2b_n&lt;a_n&lt;\frac{3L}2b_n</span>. (6p)</p><p><span class="mx">\displaystyle \sum b_n</span> yakınsak ⇒ <span class="mx">\displaystyle \sum\frac{3L}2b_n</span> yakınsak ⇒ mukayese ile <span class="mx">\displaystyle \sum a_n</span> yakınsak; <span class="mx">\displaystyle \sum b_n</span> ıraksak ⇒ <span class="mx">\displaystyle \sum\frac L2b_n</span> ıraksak ⇒ <span class="mx">\displaystyle \sum a_n</span> ıraksak. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\sum_{k=1}^\infty\frac{k^2}{(2k-1)!}</span> serisinin karakterini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p>Oran: <span class="mx">\frac{a_{k+1}}{a_k}=\frac{(k+1)^2}{k^2}\cdot\frac{(2k-1)!}{(2k+1)!}=\Big(\frac{k+1}k\Big)^2\frac1{(2k+1)2k}</span>. (6p)</p><p>Limit <span class="mx">0&lt;1</span> ⇒ yakınsak. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Oran testini ifade ediniz. <span class="mx">r=1</span> durumunda testin sonuç vermediğini iki örnekle gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">a_k&gt;0</span>, <span class="mx">\frac{a_{k+1}}{a_k}\to r</span>: <span class="mx">r&lt;1</span> yakınsak, <span class="mx">r&gt;1</span> ıraksak, <span class="mx">r=1</span> sonuç yok. (4p)</p><p><span class="mx">\displaystyle \sum\frac1n</span>: oran <span class="mx">\frac n{n+1}\to1</span>, ıraksak. <span class="mx">\displaystyle \sum\frac1{n^2}</span>: oran <span class="mx">\to1</span>, yakınsak. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">a_1=2</span> ve <span class="mx">n\ge2</span> için <span class="mx">a_n=\frac{2n+1}{5n-4}a_{n-1}</span> ile tanımlanan <span class="mx">\sum_{n=1}^\infty a_n</span> serisinin karakterini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>Tümevarımla <span class="mx">a_n&gt;0</span>. (3p)</p><p><span class="mx">\frac{a_n}{a_{n-1}}=\frac{2n+1}{5n-4}\to\frac25</span>. (8p)</p><p><span class="mx">\frac25&lt;1</span> ⇒ oran testinden yakınsak. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{n=0}^\infty\frac{n^2+e^n}{3^n}</span> serisinin karakterini kök testiyle belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\sqrt[n]{a_n}=\frac13\big(e^n(1+n^2e^{-n})\big)^{1/n}=\frac e3(1+n^2e^{-n})^{1/n}</span>. (6p)</p><p><span class="mx">\displaystyle \lim\frac{n^2}{e^n}=\lim\frac{2n}{e^n}=\lim\frac2{e^n}=0</span> ⇒ <span class="mx">(1+n^2e^{-n})^{1/n}\to1</span>. (6p)</p><p><span class="mx">\rho=\frac e3&lt;1</span> ⇒ yakınsak. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Kök testini ifade edip <span class="mx">\rho&lt;1</span> ve <span class="mx">\rho&gt;1</span> durumlarını ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>İfade: <span class="mx">a_k\ge0</span>, <span class="mx">\sqrt[k]{a_k}\to\rho</span>; <span class="mx">\rho&lt;1</span> yakınsak, <span class="mx">\rho&gt;1</span> ıraksak, <span class="mx">\rho=1</span> sonuç yok. (5p)</p><p><span class="mx">\rho&lt;\lambda&lt;1</span>: büyük <span class="mx">n</span> için <span class="mx">a_n&lt;\lambda^n</span>, <span class="mx">\displaystyle \sum\lambda^n</span> yakınsak, mukayese. (6p)</p><p><span class="mx">\rho&gt;1</span>: büyük <span class="mx">n</span> için <span class="mx">\sqrt[n]{a_n}&gt;1</span> ⇒ <span class="mx">a_n&gt;1</span>, <span class="mx">a_n\not\to0</span> ⇒ ıraksak. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\sum_{k=1}^\infty\big[1-k\sin(e^{-k})\big]^k</span> serisi için kök testi ne söyler? Serinin karakterini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\sqrt[k]{a_k}=1-\frac{\sin(e^{-k})}{e^{-k}}\cdot\frac k{e^k}\to1-1\cdot0=1</span>: kök testi sonuç vermez. (7p)</p><p><span class="mx">u_k=k\sin(e^{-k})\to0</span>: <span class="mx">a_k=\big[(1-u_k)^{-1/u_k}\big]^{-ku_k}</span>, <span class="mx">(1-u_k)^{-1/u_k}\to e</span>. (6p)</p><p><span class="mx">ku_k=k^2\sin(e^{-k})=\frac{\sin e^{-k}}{e^{-k}}\cdot\frac{k^2}{e^k}\to0</span> ⇒ <span class="mx">a_k\to e^0=1\ne0</span> ⇒ ıraksak. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>(a) <span class="mx">\sum_{n=1}^\infty\frac{n!}{n^n}</span>, (b) <span class="mx">\sum_{n=1}^\infty\frac{3^nn!}{n^n}</span> serilerinin karakterlerini belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">\frac{a_{n+1}}{a_n}=\frac{(n+1)n^n}{(n+1)^{n+1}}=\big(\frac n{n+1}\big)^n\to\frac1e&lt;1</span> ⇒ yakınsak. (10p)</p><p>(b) Oran <span class="mx">\frac3{(1+\frac1n)^n}\to\frac3e&gt;1</span> ⇒ ıraksak. (10p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\sum_{k=1}^\infty\frac{k!\,e^k}{k^k}</span> serisinin karakterini belirleyiniz. (İpucu: <span class="mx">(1+\frac1k)^k&lt;e</span>.)</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\frac{a_{k+1}}{a_k}=\frac{(k+1)e\,k^k}{(k+1)^{k+1}}=\frac e{(1+\frac1k)^k}\to1</span>: oran testi sonuç vermez. (8p)</p><p><span class="mx">(1+\frac1k)^k&lt;e</span> ⇒ <span class="mx">\frac{a_{k+1}}{a_k}&gt;1</span> ⇒ <span class="mx">\{a_k\}</span> artan, <span class="mx">a_k\ge a_1=e</span>. (8p)</p><p><span class="mx">a_k\not\to0</span> ⇒ ıraksak. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\sum_{k=1}^\infty\frac{\cos(\pi k)}{\sqrt k}</span> serisinin yakınsak olduğunu gösteriniz. Mutlak yakınsak mıdır?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">\cos(\pi k)=(-1)^k</span>; <span class="mx">a_k=\frac1{\sqrt k}</span> pozitif, azalan, <span class="mx">\to0</span> ⇒ Leibniz: yakınsak. (6p)</p><p><span class="mx">\displaystyle \sum\frac1{\sqrt k}</span> (<span class="mx">p=\frac12</span>) ıraksak ⇒ mutlak değil, şartlı yakınsak. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Mutlak yakınsak her serinin yakınsak olduğunu ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">-|a_k|\le a_k\le|a_k|</span> ⇒ <span class="mx">0\le a_k+|a_k|\le2|a_k|</span>. (4p)</p><p><span class="mx">\sum2|a_k|</span> yakınsak ⇒ mukayese: <span class="mx">\displaystyle \sum(a_k+|a_k|)</span> yakınsak. (3p)</p><p><span class="mx">\displaystyle \sum a_k=\sum(a_k+|a_k|)-\sum|a_k|</span>, iki yakınsak serinin farkı. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{k=2}^\infty\frac{(-1)^k}{\ln k}</span> serisinin şartlı yakınsak olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\frac1{\ln k}&gt;\frac1k</span> (<span class="mx">\ln k&lt;k</span>); <span class="mx">\displaystyle \sum\frac1k</span> ıraksak ⇒ <span class="mx">\displaystyle \sum\frac1{\ln k}</span> ıraksak, mutlak yakınsak değil. (6p)</p><p><span class="mx">f(x)=\frac1{\ln x}</span>, <span class="mx">f'(x)=-\frac1{x\ln^2x}&lt;0</span>: azalan; <span class="mx">\frac1{\ln k}\to0</span>. (6p)</p><p>Leibniz ⇒ yakınsak; sonuç: şartlı yakınsak. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\sum_{n=1}^\infty\frac{(-1)^nn}{n^2+1}</span> serisinin mutlak mı, şartlı mı yakınsak olduğunu, yoksa ıraksak mı olduğunu belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">|a_n|=\frac n{n^2+1}</span>; <span class="mx">b_n=\frac1n</span> ile <span class="mx">L=1</span>, ıraksak ⇒ mutlak değil. (5p)</p><p><span class="mx">f(x)=\frac x{x^2+1}</span>, <span class="mx">f'=\frac{1-x^2}{(x^2+1)^2}\le0</span> (<span class="mx">x\ge1</span>), <span class="mx">\to0</span>. (7p)</p><p>Şartlı yakınsak. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Mutlak yakınsaklık ve şartlı yakınsaklığı tanımlayınız. Şartlı yakınsak bir serinin terimlerinin sırası değiştirilince toplamın değişebileceğini bir örnekle açıklayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\displaystyle \sum|a_k|</span> yakınsak ⇒ mutlak yakınsak; <span class="mx">\displaystyle \sum a_k</span> yakınsak, <span class="mx">\displaystyle \sum|a_k|</span> ıraksak ⇒ şartlı yakınsak. (5p)</p><p><span class="mx">1-\frac12+\frac13-\dots=\ln2</span> (şartlı). Bir pozitif iki negatif düzenleme: <span class="mx">\big(1-\frac12\big)-\frac14+\big(\frac13-\frac16\big)-\frac18+\dots=\frac12\big(1-\frac12+\frac13-\dots\big)=\frac12\ln2</span>. (10p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Aşağıdaki serilerin mutlak yakınsak, şartlı yakınsak ya da ıraksak olduğunu belirleyiniz: (a) <span class="mx">\sum_{n=2}^\infty\frac{(-1)^n\ln n}n</span>, (b) <span class="mx">\sum_{n=1}^\infty\frac{(-3)^n}{n^2}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">\frac{\ln n}n&gt;\frac1n</span> (<span class="mx">n\ge3</span>) ⇒ mutlak değil. <span class="mx">f'(x)=\frac{1-\ln x}{x^2}&lt;0</span> (<span class="mx">x&gt;e</span>), <span class="mx">\frac{\ln n}n\to0</span> ⇒ Leibniz: şartlı yakınsak. (12p)</p><p>(b) <span class="mx">\frac{|a_{n+1}|}{|a_n|}=3\frac{n^2}{(n+1)^2}\to3&gt;1</span> ⇒ <span class="mx">|a_n|\to\infty</span>, ıraksak. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^3}</span> serisinin toplamını hata <span class="mx">0{,}01</span>'den küçük olacak şekilde hesaplamak için kaç terim yeter? Bu yaklaşık değeri bulunuz. Neden bu tahmin geçerlidir?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>Leibniz şartları sağlanır (<span class="mx">\frac1{n^3}</span> azalan, <span class="mx">\to0</span>) ⇒ <span class="mx">|S-S_n|\le a_{n+1}</span>. (6p)</p><p><span class="mx">\frac1{(n+1)^3}&lt;\frac1{100}</span> ⇒ <span class="mx">n+1\ge5</span> ⇒ <span class="mx">n=4</span>. (6p)</p><p><span class="mx">S_4=1-\frac18+\frac1{27}-\frac1{64}\approx0{,}8965</span>. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u20-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Alterne seri testini ifade ediniz. <span class="mx">a_k</span> azalan ve <span class="mx">a_k\to0</span> iken <span class="mx">\displaystyle \sum(-1)^{k-1}a_k</span> serisinin çift ve tek indisli kısmi toplamlarını inceleyerek yakınsak olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u20-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>İfade: <span class="mx">a_k&gt;0</span> azalan, <span class="mx">a_k\to0</span> ⇒ yakınsak. (4p)</p><p><span class="mx">S_{2n+2}=S_{2n}+(a_{2n+1}-a_{2n+2})\ge S_{2n}</span>: artan; <span class="mx">S_{2n}=a_1-(a_2-a_3)-\dots-a_{2n}\le a_1</span>: sınırlı ⇒ <span class="mx">S_{2n}\to S</span>. (10p)</p><p><span class="mx">S_{2n+1}=S_{2n}+a_{2n+1}\to S+0</span> ⇒ <span class="mx">S_n\to S</span>. (6p)</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT1142","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=2e650602"></script>
