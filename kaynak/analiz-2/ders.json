@@ -214,6 +214,207 @@
       "sinav": "genel",
       "gizli": false,
       "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u6",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 3,
+      "islendi": "2026-03-11",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c6",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 3,
+      "islendi": "2026-03-11",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t6a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t6b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t6c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u7",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 3,
+      "islendi": [
+        "2026-03-11",
+        "2026-03-13"
+      ],
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c7",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 3,
+      "islendi": "2026-03-13",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t7a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t7b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t7c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u8",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 3,
+      "islendi": "2026-03-13",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c8",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 3,
+      "islendi": "2026-03-13",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t8a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t8b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t8c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u9",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 4,
+      "islendi": "2026-03-18",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c9",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 4,
+      "islendi": "2026-03-18",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t9a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t9b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t9c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u10",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 5,
+      "islendi": [
+        "2026-03-25",
+        "2026-03-27"
+      ],
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c10",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 5,
+      "islendi": "2026-03-27",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t10a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t10b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t10c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
     }
   ]
 }
