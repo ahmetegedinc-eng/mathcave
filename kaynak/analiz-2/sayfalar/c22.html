@@ -1,0 +1,25 @@
+<section class="sheet" id="c22"><div class="tab tv">Çözümlü Sorular</div><h2 class="title">22. Kuvvet Serileri ve Fonksiyonlar — Çözümlü Sorular<small>yerine koyma · türev · integral · toplam</small></h2>
+<div class="box tr"><span class="lab">Bu sayfa nasıl çalışılır?</span><p>Önce fonksiyonu <span class="mx">\frac1{1-u}</span>'ya benzet; türev mi integral mi gerektiğine karar ver; aralığı ve uçları en son kontrol et.</p></div>
+<h3 class="ch" id="c22-acil">Açılımlar</h3><div class="box prac"><span class="lab">Sorular — Açılımlar</span>
+<div class="pq"><span class="no">S1.</span><span class="mx">\frac{1}{2-x}</span> <span class="lv e">Kolay</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Biçim</b><div><span class="mx">\frac12\cdot\frac1{1-\frac x2}</span></div><b>Sonuç</b><div><span class="mx">\displaystyle \sum\frac{x^k}{2^{k+1}}</span>, <span class="mx">|x|&lt;2</span></div></div></div></details></div>
+<div class="pq"><span class="no">S2.</span><span class="mx">\frac{x^3}{(1-x)^2}</span> <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Türev</b><div><span class="mx">\frac1{(1-x)^2}=\sum_{k\ge1}kx^{k-1}</span></div><b>Sonuç</b><div><span class="mx">\sum_{k=1}^\infty kx^{k+2}</span>, <span class="mx">|x|&lt;1</span></div></div></div></details></div>
+<div class="pq"><span class="no">S3.</span><span class="mx">\ln(3+x)</span> fonksiyonunun <span class="mx">x=0</span> civarında açılımı <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Yaz</b><div><span class="mx">\ln3+\ln\big(1+\frac x3\big)</span></div><b>Seri</b><div><span class="mx">\ln3+\sum_{k=1}^\infty\frac{(-1)^{k-1}}{k}\frac{x^k}{3^k}</span></div><b>Aralık</b><div><span class="mx">-3&lt;x\le3</span></div></div></div></details></div>
+<div class="pq"><span class="no">S4.</span><span class="mx">\arctan(2x)</span> fonksiyonunun açılımı ve yakınsaklık aralığı <span class="lv h">Zor</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Yerine koy</b><div><span class="mx">\displaystyle \sum\frac{(-1)^k(2x)^{2k+1}}{2k+1}</span></div><b>Aralık</b><div><span class="mx">|2x|\le1</span> ⇔ <span class="mx">-\frac12\le x\le\frac12</span></div></div></div></details></div>
+<div class="pq"><span class="no">S5.</span><span class="mx">f(x)=\ln(1+x^2)</span> için <span class="mx">f^{(10)}(0)</span> <span class="lv h">Zor</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Seri</b><div><span class="mx">\ln(1+x^2)=\sum_{k=1}^\infty\frac{(-1)^{k-1}}kx^{2k}</span></div><b>Katsayı</b><div><span class="mx">x^{10}</span>: <span class="mx">k=5</span>, <span class="mx">\frac15</span></div><b>Taylor</b><div><span class="mx">\frac{f^{(10)}(0)}{10!}=\frac15</span> (Konu 23)</div><b>Sonuç</b><div><span class="mx">f^{(10)}(0)=\frac{10!}5=725760</span></div></div></div></details></div>
+</div>
+<h3 class="ch" id="c22-top">Toplamlar</h3><div class="box prac"><span class="lab">Sorular — Toplamlar</span>
+<div class="pq"><span class="no">S6.</span><span class="mx">\sum_{k=1}^\infty\frac k{4^k}</span> <span class="lv e">Kolay</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Formül</b><div><span class="mx">\frac x{(1-x)^2}</span>, <span class="mx">x=\frac14</span></div><b>Sonuç</b><div><span class="mx">\frac{1/4}{9/16}=\frac49</span></div></div></div></details></div>
+<div class="pq"><span class="no">S7.</span><span class="mx">\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k\,2^k}</span> <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Seri</b><div><span class="mx">\ln(1+x)</span>, <span class="mx">x=\frac12</span></div><b>Sonuç</b><div><span class="mx">\ln\frac32</span></div></div></div></details></div>
+<div class="pq"><span class="no">S8.</span><span class="mx">\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}</span> <span class="lv m">Orta</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Abel</b><div><span class="mx">\arctan1</span></div><b>Sonuç</b><div><span class="mx">\frac\pi4</span></div></div></div></details></div>
+<div class="pq"><span class="no">S9.</span><span class="mx">\sum_{k=1}^\infty\frac{1}{k(k+1)2^k}</span> <span class="lv h">Zor</span>
+<details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Ayır</b><div><span class="mx">\frac1{k(k+1)}=\frac1k-\frac1{k+1}</span></div><b>Seriler</b><div><span class="mx">\displaystyle \sum\frac{x^k}k=-\ln(1-x)</span>; <span class="mx">\displaystyle \sum\frac{x^k}{k+1}=\frac1x\big(-\ln(1-x)\big)-1</span></div><b><span class="mx">x=\frac12</span></b><div><span class="mx">\ln2-\big(2\ln2-1\big)</span></div><b>Sonuç</b><div><span class="mx">1-\ln2</span></div></div></div></details></div>
+</div>
+<p class="trn">Bu sayfadaki sorular: 9. Konu anlatımına dön: <a href="#u22">22. konu</a>.</p></section>
