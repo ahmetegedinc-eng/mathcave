@@ -1,7 +1,10 @@
 {
   "kod": "MAT1142",
   "klasor": "analiz-2",
-  "ders_gunleri": ["çarşamba", "cuma"],
+  "ders_gunleri": [
+    "çarşamba",
+    "cuma"
+  ],
   "formul": [
     "cheat"
   ],
@@ -411,6 +414,84 @@
     },
     {
       "id": "t10c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u11",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 6,
+      "islendi": "2026-04-01",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c11",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 6,
+      "islendi": "2026-04-01",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t11a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t11b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t11c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u12",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 6,
+      "islendi": "2026-04-03",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c12",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "hafta": 6,
+      "islendi": "2026-04-03",
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t12a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t12b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t12c",
       "bolum": "testler",
       "sinav": "genel",
       "gizli": false,

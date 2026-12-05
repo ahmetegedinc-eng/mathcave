@@ -621,6 +621,102 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
 <p><span class="mx">a=\lim_{x\to\infty}\frac{f(x)}x=2-1=1</span>. (5p)</p><p><span class="mx">\displaystyle b=\lim_{x\to\infty}\big(x-\sqrt{x^2+2x}\big)=\lim\frac{-2x}{x+\sqrt{x^2+2x}}=-1</span>. (6p)</p><p><span class="mx">u=\arctan x</span>: <span class="mx">\int_{-1}^1\frac{\arctan x}{x^2+1}dx=\frac12(\arctan x)^2\Big|_{-1}^1=0</span> (integrand tek). (9p)</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u11-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^\infty\frac{dx}{x(x+1)}</span> improper integralinin yakınsak olup olmadığını inceleyiniz; yakınsaksa değerini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">\int_1^b\big(\frac1x-\frac1{x+1}\big)dx=\ln\frac b{b+1}-\ln\frac12</span>. (5p)</p><p><span class="mx">b\to\infty</span>: <span class="mx">\ln\frac b{b+1}\to0</span> ⇒ yakınsak, değeri <span class="mx">\ln2</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^\infty\frac{dx}{x^p}</span> integralinin <span class="mx">p&gt;1</span> için yakınsak, <span class="mx">p\le1</span> için ıraksak olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">p\ne1</span>: <span class="mx">\int_1^bx^{-p}dx=\frac{b^{1-p}-1}{1-p}</span>. (3p) <span class="mx">p&gt;1</span> ⇒ <span class="mx">b^{1-p}\to0</span>, değer <span class="mx">\frac1{p-1}</span>. (3p) <span class="mx">p&lt;1</span> ⇒ <span class="mx">b^{1-p}\to\infty</span>. (2p) <span class="mx">p=1</span>: <span class="mx">\ln b\to\infty</span>. (2p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^\infty\frac{dx}{x^2\sqrt{2x^2-1}}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">I=\lim_{b\to\infty}\int_1^b</span>. <span class="mx">x=\frac1t</span>: <span class="mx">dx=-\frac{dt}{t^2}</span>, <span class="mx">\sqrt{2x^2-1}=\frac{\sqrt{2-t^2}}t</span>. (6p)</p><p><span class="mx">\int_{1/b}^1\frac{t\,dt}{\sqrt{2-t^2}}=\Big[-\sqrt{2-t^2}\Big]_{1/b}^1=-1+\sqrt{2-1/b^2}</span>. (6p)</p><p><span class="mx">b\to\infty</span>: <span class="mx">\sqrt2-1</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^\infty\frac{\ln x}{1+x^4}\,dx</span> integralinin karakterini belirleyiniz ve değeri için bir üst sınır veriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x\ge1</span>: <span class="mx">\ln x\ge0</span>, <span class="mx">\ln x&lt;x</span>, <span class="mx">x^4&lt;1+x^4</span> ⇒ <span class="mx">0\le\frac{\ln x}{1+x^4}&lt;\frac1{x^3}</span>. (7p)</p><p><span class="mx">\int_1^\infty x^{-3}dx=\frac12</span> yakınsak. (4p)</p><p>Karşılaştırma ⇒ yakınsak ve <span class="mx">0\le I\le\frac12</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Karşılaştırma teoremini ifade ediniz. <span class="mx">f\ge0</span> olmak üzere "her <span class="mx">b</span> için <span class="mx">\int_a^bf\le M</span> ise <span class="mx">\int_a^\infty f</span> yakınsaktır" teoremini kullanarak ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>İfade: <span class="mx">0\le f\le g</span> (<span class="mx">x\ge a</span>); <span class="mx">\int_a^\infty g</span> yakınsak ⇒ <span class="mx">\int_a^\infty f</span> yakınsak; <span class="mx">\int_a^\infty f</span> ıraksak ⇒ <span class="mx">\int_a^\infty g</span> ıraksak. (5p)</p><p>İspat: <span class="mx">\int_a^bf\le\int_a^bg\le\int_a^\infty g=M</span> (çünkü <span class="mx">g\ge0</span>). (5p) <span class="mx">f\ge0</span> ve kısmi integraller sınırlı ⇒ yakınsak. İkinci kısım birincinin karşıt tersidir. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int_{-\infty}^{\infty}\frac{dx}{(1+x^2)^2}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>İntegrand çift ⇒ <span class="mx">I=2J</span>, <span class="mx">J=\int_0^\infty\frac{dx}{(1+x^2)^2}</span> (iki uç da yakınsak: <span class="mx">\le\frac1{x^4}</span>). (5p)</p><p><span class="mx">x=\tan\theta</span>: <span class="mx">J=\int_0^{\pi/2}\cos^2\theta\,d\theta=\frac\pi4</span> (ya da <span class="mx">u=\frac1x</span> ile <span class="mx">J=\frac\pi2-J</span>). (12p)</p><p><span class="mx">I=\frac\pi2</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Aşağıdaki integrallerin karakterini gerekçeleriyle belirleyiniz: (a) <span class="mx">\displaystyle\int_1^\infty\frac{x\sin x}{1+x^3}dx</span> &nbsp; (b) <span class="mx">\displaystyle\int_1^\infty\frac{1+\sin^2x}{\sqrt x}dx</span> &nbsp; (c) <span class="mx">\displaystyle\int_1^\infty e^{-x^2}dx</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">\big|\frac{x\sin x}{1+x^3}\big|\le\frac1{x^2}</span> ⇒ mutlak yakınsak ⇒ yakınsak. (7p)</p><p>(b) <span class="mx">\ge\frac1{\sqrt x}</span>, <span class="mx">p=\frac12</span> ⇒ ıraksak. (6p)</p><p>(c) <span class="mx">x\ge1</span> ⇒ <span class="mx">e^{-x^2}\le e^{-x}</span>, <span class="mx">\int_1^\infty e^{-x}=\frac1e</span> ⇒ yakınsak. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u11-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^\infty\frac{\sin x}x\,dx</span> integralinin yakınsak olduğunu, ancak mutlak yakınsak olmadığını gösteriniz. (İpucu: <span class="mx">|\sin x|\ge\sin^2x=\frac{1-\cos2x}2</span>.)</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u11-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>Kısmi: <span class="mx">\int_1^b\frac{\sin x}x=\cos1-\frac{\cos b}b-\int_1^b\frac{\cos x}{x^2}</span>; <span class="mx">\frac{\cos b}b\to0</span>, <span class="mx">\int_1^\infty\frac{\cos x}{x^2}</span> mutlak yakınsak ⇒ yakınsak. (10p)</p><p><span class="mx">\frac{|\sin x|}x\ge\frac1{2x}-\frac{\cos2x}{2x}</span>; <span class="mx">\int_1^\infty\frac{\cos2x}{2x}</span> (aynı yolla) yakınsak, <span class="mx">\int_1^\infty\frac{dx}{2x}</span> ıraksak ⇒ <span class="mx">\int_1^\infty\frac{|\sin x|}x</span> ıraksak. (10p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int_0^3\frac{dx}{(x-1)^{2/3}}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">x=1\in(0,3)</span> iç noktada sonsuz süreksiz ⇒ <span class="mx">\int_0^1+\int_1^3</span>, iki limit. (4p)</p><p><span class="mx">3(x-1)^{1/3}</span>: <span class="mx">\int_0^1=3</span>, <span class="mx">\int_1^3=3\sqrt[3]2</span>. (4p) Toplam <span class="mx">3(1+\sqrt[3]2)</span>. (2p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int_{-1}^1\frac{dx}{x}</span> integralinin improper integral olarak ıraksak olduğunu, ancak Cauchy esas değerinin <span class="mx">0</span> olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">\int_0^1\frac{dx}x=\lim_{k\to0^+}(-\ln k)=\infty</span> ⇒ ıraksak. (4p)</p><p>CPV: <span class="mx">\lim_{\varepsilon\to0^+}\big(\ln\varepsilon-\ln1+\ln1-\ln\varepsilon\big)=0</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^2\frac{x\,dx}{\sqrt{2x-x^2}}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x=2</span>'de improper: <span class="mx">\lim_{b\to2^-}\int_1^b</span>. (3p)</p><p><span class="mx">x=-\frac12\cdot2(1-x)+1</span>, <span class="mx">2x-x^2=1-(x-1)^2</span> ⇒ ters türev <span class="mx">-\sqrt{2x-x^2}+\arcsin(x-1)</span>. (8p)</p><p><span class="mx">\big(0+\frac\pi2\big)-(-1+0)=\frac\pi2+1</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_1^4\sqrt{\frac{5-x}{4-x}}\,dx</span> integralinin yakınsak olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x=4</span>'te sonsuz süreksiz. <span class="mx">1\le x&lt;4</span> ⇒ <span class="mx">1&lt;\sqrt{5-x}\le2</span> ⇒ <span class="mx">0&lt;\sqrt{\frac{5-x}{4-x}}\le\frac2{\sqrt{4-x}}</span>. (7p)</p><p><span class="mx">\displaystyle 2\lim_{b\to4^-}\int_1^b\frac{dx}{\sqrt{4-x}}=-4\lim\big[\sqrt{4-x}\big]_1^b=4\sqrt3</span>. (5p) Karşılaştırma ⇒ yakınsak. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_0^1\frac{dx}{x^p}</span> integralinin <span class="mx">p&lt;1</span> için yakınsak, <span class="mx">p\ge1</span> için ıraksak olduğunu gösteriniz. Bu sonucu <span class="mx">\int_1^\infty\frac{dx}{x^p}</span> ile karşılaştırınız; <span class="mx">\int_0^\infty\frac{dx}{x^p}</span> hakkında ne söylenebilir?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">p\ne1</span>: <span class="mx">\int_t^1x^{-p}dx=\frac{1-t^{1-p}}{1-p}</span>; <span class="mx">p&lt;1</span> ⇒ <span class="mx">t^{1-p}\to0</span>, değer <span class="mx">\frac1{1-p}</span>; <span class="mx">p&gt;1</span> ⇒ <span class="mx">\to\infty</span>. <span class="mx">p=1</span>: <span class="mx">-\ln t\to\infty</span>. (8p)</p><p><span class="mx">\int_1^\infty</span> için <span class="mx">p&gt;1</span> gerekir: ters yön. (3p) <span class="mx">\int_0^\infty=\int_0^1+\int_1^\infty</span> hiçbir <span class="mx">p</span> için yakınsamaz. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int_0^\infty\frac{dx}{\sqrt x\,(1+x)}</span> integralinin neden iki ayrı nedenden improper olduğunu açıklayınız ve değerini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">x=0</span>'da sonsuz süreksiz, üst sınır <span class="mx">\infty</span> ⇒ <span class="mx">\int_0^1+\int_1^\infty</span>. (5p)</p><p><span class="mx">u=\sqrt x</span>, <span class="mx">dx=2u\,du</span>: <span class="mx">\displaystyle \int\frac{2du}{1+u^2}=2\arctan\sqrt x</span>. (8p)</p><p><span class="mx">\int_0^1=\frac\pi2</span>, <span class="mx">\int_1^\infty=\pi-\frac\pi2=\frac\pi2</span> ⇒ toplam <span class="mx">\pi</span>. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Bir öğrenci <span class="mx">\displaystyle\int_0^2\frac{dx}{(x-1)^2}=\Big[-\frac1{x-1}\Big]_0^2=-2</span> yazıyor. Hatayı açıklayınız, integralin karakterini belirleyiniz ve <span class="mx">\displaystyle\int_0^3\frac{dx}{x-1}</span> integralinin Cauchy esas değerini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">x=1\in(0,2)</span>'de sonsuz süreksiz, temel teorem uygulanamaz; pozitif integrandın integrali negatif olamaz. (6p)</p><p><span class="mx">\int_1^2\frac{dx}{(x-1)^2}=\lim_{k\to1^+}\big(\frac1{k-1}-1\big)=\infty</span> ⇒ ıraksak. (6p)</p><p>CPV: <span class="mx">\big[\ln|x-1|\big]_0^{1-\varepsilon}+\big[\ln|x-1|\big]_{1+\varepsilon}^3=\ln\varepsilon+\ln2-\ln\varepsilon=\ln2</span>. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u12-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Aşağıdakilerin karakterini gerekçeleriyle belirleyiniz: (a) <span class="mx">\displaystyle\int_0^1\frac{\sin x}{x^{3/2}}dx</span> &nbsp; (b) <span class="mx">\displaystyle\int_0^1\frac{\cos x}{x}dx</span> &nbsp; (c) <span class="mx">\displaystyle\int_0^1\frac{dx}{\sqrt x\,\ln(1+\sqrt x)}</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u12-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">0\le\sin x\le x</span> ⇒ <span class="mx">\le x^{-1/2}</span>, <span class="mx">p=\frac12&lt;1</span> ⇒ yakınsak. (6p)</p><p>(b) <span class="mx">\cos x\ge\cos1&gt;0</span> ⇒ <span class="mx">\ge\frac{\cos1}x</span> ⇒ ıraksak. (6p)</p><p>(c) <span class="mx">\ln(1+t)\le t</span> (<span class="mx">t\ge0</span>) ⇒ <span class="mx">\frac1{\sqrt x\ln(1+\sqrt x)}\ge\frac1x</span> ⇒ ıraksak. (8p)</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT1142","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=2e650602"></script>

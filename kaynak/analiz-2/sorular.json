@@ -39,6 +39,14 @@
   {
    "id": "u10",
    "ad": "Özel Dönüşümler"
+  },
+  {
+   "id": "u11",
+   "ad": "İmproper İntegraller: Sınırsız Aralıklar"
+  },
+  {
+   "id": "u12",
+   "ad": "İmproper İntegraller: Sınırsız İntegrandlar"
   }
  ],
  "sorular": [
@@ -840,6 +848,166 @@
    "tur": "uygulama",
    "konular": [
     "u10"
+   ]
+  },
+  {
+   "id": "y-u11-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u11-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u11"
+   ]
+  },
+  {
+   "id": "y-u12-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u12"
+   ]
+  },
+  {
+   "id": "y-u12-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u12"
    ]
   }
  ]
