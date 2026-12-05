@@ -199,86 +199,6 @@
    ]
   },
   {
-   "id": "y-u7-k1",
-   "kaynak": "yeni",
-   "puan": 10,
-   "zorluk": "Kolay",
-   "tur": "uygulama",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-k2",
-   "kaynak": "yeni",
-   "puan": 10,
-   "zorluk": "Kolay",
-   "tur": "teorik",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-o1",
-   "kaynak": "yeni",
-   "puan": 15,
-   "zorluk": "Orta",
-   "tur": "uygulama",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-o2",
-   "kaynak": "yeni",
-   "puan": 15,
-   "zorluk": "Orta",
-   "tur": "uygulama",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-o3",
-   "kaynak": "yeni",
-   "puan": 15,
-   "zorluk": "Orta",
-   "tur": "teorik",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-z1",
-   "kaynak": "yeni",
-   "puan": 20,
-   "zorluk": "Zor",
-   "tur": "uygulama",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-z2",
-   "kaynak": "yeni",
-   "puan": 20,
-   "zorluk": "Zor",
-   "tur": "uygulama",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
-   "id": "y-u7-z3",
-   "kaynak": "yeni",
-   "puan": 20,
-   "zorluk": "Zor",
-   "tur": "teorik",
-   "konular": [
-    "u7"
-   ]
-  },
-  {
    "id": "y-u2-k1",
    "kaynak": "yeni",
    "puan": 10,
@@ -676,6 +596,86 @@
    "tur": "teorik",
    "konular": [
     "u6"
+   ]
+  },
+  {
+   "id": "y-u7-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u7"
+   ]
+  },
+  {
+   "id": "y-u7-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u7"
    ]
   },
   {
