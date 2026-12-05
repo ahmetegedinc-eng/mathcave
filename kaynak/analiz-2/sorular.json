@@ -91,6 +91,14 @@
   {
    "id": "u23",
    "ad": "Taylor ve Maclaurin Serileri"
+  },
+  {
+   "id": "u24",
+   "ad": "Fonksiyon Dizileri"
+  },
+  {
+   "id": "u25",
+   "ad": "Fonksiyon Serileri"
   }
  ],
  "sorular": [
@@ -1932,6 +1940,166 @@
    "tur": "uygulama",
    "konular": [
     "u23"
+   ]
+  },
+  {
+   "id": "y-u24-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u24-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u24"
+   ]
+  },
+  {
+   "id": "y-u25-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u25"
+   ]
+  },
+  {
+   "id": "y-u25-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u25"
    ]
   }
  ]

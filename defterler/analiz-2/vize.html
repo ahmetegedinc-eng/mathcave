@@ -1245,6 +1245,102 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u23-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
 <p><span class="mx">e^1=T_n(1)+R_n(1)</span>, <span class="mx">R_n(1)=\frac{e^\lambda}{(n+1)!}</span>, <span class="mx">0&lt;\lambda&lt;1</span>. (6p)</p><p><span class="mx">|R_n(1)|&lt;\frac3{(n+1)!}&lt;10^{-4}</span> ⇔ <span class="mx">(n+1)!&gt;30000</span>. (8p)</p><p><span class="mx">7!=5040</span>, <span class="mx">8!=40320</span> ⇒ <span class="mx">n+1=8</span>, <span class="mx">n=7</span>. (6p)</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u24-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">f_n(x)=x^n</span>, <span class="mx">f_n:[0,1]\to\R</span> fonksiyon dizisinin limit fonksiyonunu bulunuz ve limit fonksiyonunun <span class="mx">x=1</span>'deki sürekliliğini araştırınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">x=0</span>: <span class="mx">0</span>; <span class="mx">0&lt;x&lt;1</span>: <span class="mx">x^n\to0</span>; <span class="mx">x=1</span>: <span class="mx">1</span>. (5p)</p><p><span class="mx">f(x)=0</span> (<span class="mx">0\le x&lt;1</span>), <span class="mx">f(1)=1</span>; <span class="mx">\lim_{x\to1^-}f=0\ne f(1)</span> ⇒ <span class="mx">x=1</span>'de sürekli değil, türevi de yok. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Bir fonksiyon dizisinin noktasal ve düzgün yakınsaklığını tanımlayınız. Düzgün yakınsamanın noktasal yakınsamayı gerektirdiğini ama tersinin doğru olmadığını bir örnekle gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p>Noktasal: her <span class="mx">x\in D</span>, <span class="mx">\varepsilon&gt;0</span> için <span class="mx">N(\varepsilon,x)</span> vardır, <span class="mx">n\ge N</span> ⇒ <span class="mx">|f_n(x)-f(x)|&lt;\varepsilon</span>. Düzgün: <span class="mx">N</span> yalnız <span class="mx">\varepsilon</span>'a bağlı. (5p)</p><p>Düzgün ⇒ noktasal (aynı <span class="mx">N</span> her <span class="mx">x</span> için işler). Ters: <span class="mx">x^n</span>, <span class="mx">[0,1)</span>: limit <span class="mx">0</span> ama <span class="mx">\sup x^n=1</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">f_k(x)=\frac{\sin(kx)}{\sqrt k}</span>, <span class="mx">f_k:[0,1]\to\R</span> dizisinin limit fonksiyonunu bulunuz ve yakınsamanın düzgün olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\big|\frac{\sin kx}{\sqrt k}\big|\le\frac1{\sqrt k}\to0</span> ⇒ <span class="mx">f\equiv0</span>. (5p)</p><p><span class="mx">|f_k(x)-0|\le\frac1{\sqrt k}&lt;\varepsilon</span> için <span class="mx">k&gt;\frac1{\varepsilon^2}</span>. (5p)</p><p><span class="mx">N&gt;\frac1{\varepsilon^2}</span> yalnız <span class="mx">\varepsilon</span>'a bağlı ⇒ düzgün. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">f_n(x)=n\,e^{-nx}</span>, <span class="mx">f_n:[0,1]\to\R</span> için <span class="mx">\displaystyle \lim\limits_{n\to\infty}\int_0^1f_n(x)\,dx</span> ve <span class="mx">\displaystyle \int_0^1\lim\limits_{n\to\infty}f_n(x)\,dx</span> değerlerini hesaplayınız. Sonucu yorumlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\int_0^1ne^{-nx}dx=1-e^{-n}\to1</span>. (6p)</p><p><span class="mx">x&gt;0</span>: <span class="mx">\frac n{e^{nx}}\to0</span> (L'Hospital) ⇒ <span class="mx">\displaystyle \int_0^1\lim f_n=0</span>. (6p)</p><p><span class="mx">1\ne0</span>: limit ile integral yer değiştiremez; yakınsama düzgün değildir. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\{f_n\}</span> sürekli fonksiyonlar <span class="mx">[a,b]</span> üzerinde <span class="mx">f</span>'ye düzgün yakınsıyorsa <span class="mx">\displaystyle \lim\limits_{n\to\infty}\int_a^bf_n=\int_a^bf</span> olduğunu gösteriniz (<span class="mx">f</span>'nin sürekli olduğunu kabul edebilirsiniz).</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\varepsilon&gt;0</span>; düzgünlükten <span class="mx">N</span>: <span class="mx">n\ge N</span> ⇒ her <span class="mx">x</span> için <span class="mx">|f_n(x)-f(x)|&lt;\frac\varepsilon{b-a}</span>. (6p)</p><p><span class="mx">\Big|\int_a^bf_n-\int_a^bf\Big|\le\int_a^b|f_n-f|dx&lt;(b-a)\frac\varepsilon{b-a}=\varepsilon</span>. (7p)</p><p>Dolayısıyla limit eşittir. (2p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">f_n(x)=\frac{x}{1+nx}</span>, <span class="mx">f_n:[0,1]\to\R</span> dizisinin limit fonksiyonunu bulunuz, yakınsamanın düzgün olduğunu gösteriniz ve integral teoremini gerçekleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">f_n(0)=0</span>, <span class="mx">f_n(1)=\frac1{1+n}\to0</span>, <span class="mx">0&lt;x&lt;1</span>: <span class="mx">\to0</span> ⇒ <span class="mx">f\equiv0</span>. (5p)</p><p><span class="mx">\frac x{1+nx}\le\frac1n</span> ⇒ <span class="mx">N&gt;\frac1\varepsilon</span>, düzgün. (5p)</p><p><span class="mx">\int_0^1\frac x{1+nx}dx=\frac1n-\frac{\ln(1+n)}{n^2}</span>. (6p)</p><p>Limit <span class="mx">0=\int_0^1f</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">f_n(x)=nx(1-x)^n</span>, <span class="mx">[0,1]</span> ve <span class="mx">g_n(x)=x^n(1-x)</span>, <span class="mx">[0,1]</span> dizilerinin limitlerini bulunuz ve hangisinin düzgün yakınsadığını belirleyiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>İkisi de noktasal olarak <span class="mx">0</span>'a gider. (4p)</p><p><span class="mx">f_n(\frac1n)=\big(1-\frac1n\big)^n\to\frac1e</span> ⇒ <span class="mx">\sup f_n\not\to0</span>: düzgün değil. (8p)</p><p><span class="mx">g_n'=x^{n-1}(n-(n+1)x)</span>, maks <span class="mx">x=\frac n{n+1}</span>: <span class="mx">\sup g_n=\big(\frac n{n+1}\big)^n\frac1{n+1}\le\frac1{n+1}\to0</span>: düzgün. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u24-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">f_n(x)=\frac{x^n}n</span>, <span class="mx">[0,1]</span> dizisi için <span class="mx">f_n\to0</span> yakınsamasının düzgün olduğunu, ancak <span class="mx">\displaystyle \lim f_n'(1)\ne f'(1)</span> olduğunu gösteriniz. Bu durum türev teoremi ile neden çelişmez?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u24-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\big|\frac{x^n}n\big|\le\frac1n</span> ⇒ düzgün, <span class="mx">f\equiv0</span>. (6p)</p><p><span class="mx">f_n'(x)=x^{n-1}</span>, <span class="mx">f_n'(1)=1\to1\ne0=f'(1)</span>. (6p)</p><p>Türev teoremi <span class="mx">\{f_n'\}</span>'nin düzgün yakınsamasını ister; <span class="mx">x^{n-1}</span>'in limiti <span class="mx">x=1</span>'de süreksiz olduğundan bu yakınsama düzgün değildir; teorem uygulanmaz. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle \sum\limits_{k=1}^\infty\frac{k\cos(kx)}{1+k^3}</span> serisinin her <span class="mx">x</span> için düzgün yakınsak olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">\Big|\frac{k\cos kx}{1+k^3}\Big|\le\frac k{1+k^3}&lt;\frac1{k^2}=M_k</span>. (5p)</p><p><span class="mx">\displaystyle \sum\frac1{k^2}</span> yakınsak <span class="mx">p</span>-serisi (<span class="mx">p=2</span>) ⇒ M-testi: <span class="mx">\R</span>'de mutlak ve düzgün. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Weierstrass M-testini ifade ediniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">f_k:D\to\R</span> ve <span class="mx">\displaystyle \sum M_k</span> terimleri negatif olmayan yakınsak bir sayı serisi olsun. (4p)</p><p>Her <span class="mx">k</span> ve her <span class="mx">x\in D</span> için <span class="mx">|f_k(x)|\le M_k</span> ise <span class="mx">\displaystyle \sum f_k</span>, <span class="mx">D</span>'de mutlak ve düzgün yakınsar. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">f_k(x)=\frac{(-1)^{k-1}}{k^2}x^k</span> olmak üzere <span class="mx">\displaystyle \sum f_k</span> serisinin <span class="mx">[-1,1]</span>'de mutlak ve düzgün yakınsadığını ispatlayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x\in[-1,1]</span> ⇒ <span class="mx">|f_k(x)|=\frac{|x|^k}{k^2}\le\frac1{k^2}=M_k</span>. (7p)</p><p><span class="mx">\displaystyle \sum\frac1{k^2}</span> yakınsak ⇒ M-testi ile mutlak ve düzgün. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle \sum\limits_{k=1}^\infty\frac{x^2}{(1+x^2)^k}</span> serisinin toplam fonksiyonunu bulunuz. Yakınsama <span class="mx">\R</span>'de düzgün müdür?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x=0</span>: toplam <span class="mx">0</span>. (3p)</p><p><span class="mx">x\ne0</span>: geometrik, <span class="mx">q=\frac1{1+x^2}</span>: <span class="mx">x^2\cdot\frac{q}{1-q}=1</span>. (6p)</p><p>Terimler sürekli, toplam <span class="mx">x=0</span>'da süreksiz ⇒ yakınsama düzgün değil (Bilgi 1). (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Sürekli fonksiyonların düzgün yakınsak bir serisinin terim terim integre edilebileceğini, yani <span class="mx">\displaystyle \int_a^b\sum f_k=\sum\int_a^bf_k</span> olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">S_n=\sum_{k\le n}f_k</span> sürekli ve <span class="mx">S_n\to f</span> düzgün; <span class="mx">f</span> süreklidir. (4p)</p><p><span class="mx">\Big|\int_a^bf-\sum_{k=1}^n\int_a^bf_k\Big|=\Big|\int_a^b(f-S_n)\Big|\le(b-a)\sup|f-S_n|\to0</span>. (8p)</p><p>Dolayısıyla <span class="mx">\sum_{k=1}^\infty\int_a^bf_k=\int_a^bf</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">f_k(x)=(1+x)x^{k-1}</span>, <span class="mx">f_k:[-1,0]\to\R</span> olmak üzere <span class="mx">\displaystyle \sum f_k</span> serisinin toplamını bulunuz ve yakınsamanın düzgün olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">S_n(-1)=0</span>, <span class="mx">S_n(0)=1</span>; <span class="mx">-1&lt;x&lt;0</span>: <span class="mx">S_n=(1+x)\frac{1-x^n}{1-x}</span>. (6p)</p><p><span class="mx">f(x)=\frac{1+x}{1-x}</span> (<span class="mx">[-1,0]</span>'ın tamamında). (4p)</p><p><span class="mx">|f-S_n|=\frac{(1+x)|x|^n}{1-x}\le(1-t)t^n</span>, <span class="mx">t=-x</span>; maks <span class="mx">\frac{n^n}{(n+1)^{n+1}}\le\frac1{n+1}\to0</span> ⇒ düzgün. (10p)</p><p><i>Not: terimler işaret değiştirdiğinden Dini teoremi doğrudan kullanılamaz.</i></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Her <span class="mx">n</span> için <span class="mx">\displaystyle S_n(x)=\sum\limits_{k=1}^nx^2(1+x)^{1-k}</span>, <span class="mx">x\in[0,1]</span> olsun. (a) Serinin toplamını bulunuz ve yakınsamanın düzgün olduğunu gösteriniz. (b) <span class="mx">\displaystyle \int_0^1\Big(\sum\limits_{k=1}^\infty\frac{x^2}{(1+x)^{k-1}}\Big)dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">S_n(0)=0</span>; <span class="mx">0&lt;x\le1</span>: <span class="mx">\frac1{1+x}&lt;1</span>, <span class="mx">S_n\to x^2\cdot\frac{1+x}x=x(1+x)</span>; toplam her <span class="mx">x\in[0,1]</span> için <span class="mx">x(1+x)</span>. (8p)</p><p>Terimler <span class="mx">\ge0</span>, sürekli; <span class="mx">[0,1]</span> kapalı-sınırlı; toplam sürekli ⇒ Dini: düzgün. (6p)</p><p>(b) Terim terim integrasyon: <span class="mx">\int_0^1x(1+x)dx=\frac56</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u25-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Weierstrass M-testini ispatlayınız. (Cauchy ölçütü ya da kalanın sınırlanması kullanılabilir.)</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u25-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>Her <span class="mx">x</span> için <span class="mx">\displaystyle \sum|f_k(x)|\le\sum M_k&lt;\infty</span> ⇒ mutlak (dolayısıyla noktasal) yakınsar; toplam <span class="mx">f</span>. (6p)</p><p><span class="mx">|f(x)-S_n(x)|=\Big|\sum_{k&gt;n}f_k(x)\Big|\le\sum_{k&gt;n}M_k</span>. (7p)</p><p>Sağ taraf <span class="mx">x</span>'ten bağımsız ve yakınsak serinin kuyruğu olarak <span class="mx">0</span>'a gider ⇒ <span class="mx">\sup_D|f-S_n|\to0</span>: düzgün. (7p)</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT1142","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=2e650602"></script>

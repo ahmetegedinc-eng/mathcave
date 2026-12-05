@@ -3,7 +3,7 @@
 <h2 class="title">19. Oran (d'Alembert) ve Kök (Cauchy) Testleri<small><span class="mx">\displaystyle \lim\frac{a_{k+1}}{a_k}</span> · <span class="mx">\displaystyle \lim\sqrt[k]{a_k}</span> · <span class="mx">\displaystyle \lim\sqrt[n]n=1</span> · faktöriyel ve <span class="mx">n</span>. kuvvet içeren seriler · testin sonuç vermediği durumlar</small></h2>
 <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span><p>Mukayese testlerinde karşılaştıracak bir seri bulmamız gerekiyordu. Oran ve kök testleri bunu kendiliğinden yapar: serinin terimlerini bir <b>geometrik seriyle</b> karşılaştırırlar. Ardışık terimlerin oranı (ya da <span class="mx">k</span>. kök) <span class="mx">1</span>'den küçük bir sayıya gidiyorsa seri, oranı o sayı olan geometrik seri gibi davranır ve yakınsar.</p><p>Oran testi faktöriyeller ve <span class="mx">c^n</span> gibi üstel ifadeler için, kök testi ise <span class="mx">(\ldots)^n</span> biçimindeki terimler için en kullanışlısıdır. İkisi de limit <span class="mx">1</span> çıktığında <b>sonuç vermez</b>: bütün <span class="mx">p</span>-serileri için limit <span class="mx">1</span>'dir.</p></div>
 
-<h3 class="ch" id="u19-oran">19.1 Oran (d'Alembert) testi <span class="gun">8 Mayıs</span></h3>
+<h3 class="ch" id="u19-oran">19.1 Oran (d'Alembert) testi</h3>
 <div class="box def"><span class="lab">Oran testi (ders)</span><p><span class="mx">\displaystyle \sum a_k</span> pozitif terimli bir seri ve <span class="mx">\lim_{k\to\infty}\frac{a_{k+1}}{a_k}=r</span> olsun (<span class="mx">r=\infty</span> olabilir).
 - <span class="mx">r&lt;1</span> ise <span class="mx">\displaystyle \sum a_k</span> <b>yakınsak</b>,
 - <span class="mx">r&gt;1</span> ise <span class="mx">\displaystyle \sum a_k</span> <b>ıraksak</b>,
@@ -30,7 +30,7 @@
 <details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Oran</b><div><span class="mx">\frac{a_{k+1}}{a_k}=\frac{e}{(1+\frac1k)^k}\to1</span>: test sonuç vermez</div><b>Daha ince</b><div><span class="mx">(1+\frac1k)^k&lt;e</span> ⇒ oran <span class="mx">&gt;1</span> ⇒ <span class="mx">a_{k+1}&gt;a_k</span>, terimler artıyor</div><b>Sonuç</b><div><span class="mx">a_k\ge a_1=e</span>, terim <span class="mx">\not\to0</span> ⇒ ıraksak</div></div></div></details></div>
 </div>
 
-<h3 class="ch" id="u19-kok">19.2 Kök (Cauchy) testi <span class="gun">8 Mayıs</span></h3>
+<h3 class="ch" id="u19-kok">19.2 Kök (Cauchy) testi</h3>
 <div class="box def"><span class="lab">Kök testi (ders)</span><p><span class="mx">\displaystyle \sum a_k</span> terimleri negatif olmayan bir seri ve <span class="mx">\lim_{k\to\infty}\sqrt[k]{a_k}=\rho</span> olsun.
 - <span class="mx">\rho&lt;1</span> ise <span class="mx">\displaystyle \sum a_k</span> <b>yakınsak</b>,
 - <span class="mx">\rho&gt;1</span> ise <span class="mx">\displaystyle \sum a_k</span> <b>ıraksak</b>,
@@ -57,7 +57,7 @@
 <details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Oran</b><div><span class="mx">\frac{n^2}{(n+1)^2}\to1</span>, <span class="mx">\frac n{n+1}\to1</span></div><b>Kök</b><div><span class="mx">\frac1{(\sqrt[n]n)^2}\to1</span>, <span class="mx">\frac1{\sqrt[n]n}\to1</span></div><b>Sonuç</b><div>Hepsi <span class="mx">1</span>: biri yakınsak, biri ıraksak; limit <span class="mx">1</span> hiçbir şey söylemez</div></div></div></details></div>
 </div>
 
-<h3 class="ch" id="u19-secim">19.3 Hangi test? Özet strateji <span class="gun">8 Mayıs</span></h3>
+<h3 class="ch" id="u19-secim">19.3 Hangi test? Özet strateji</h3>
 <div class="box recipe"><span class="lab">Bir serinin karakterini belirleme sırası</span><ul><li><b>n. terim testi:</b> <span class="mx">a_k\not\to0</span> ise bitti, ıraksak.</li><li><b>Tanıdık seri mi?</b> Geometrik (<span class="mx">|r|&lt;1</span>), <span class="mx">p</span>-serisi (<span class="mx">p&gt;1</span>), teleskopik.</li><li><b>Faktöriyel, <span class="mx">c^n</span></b> varsa: <b>oran testi</b>.</li><li><b><span class="mx">(\ldots)^n</span></b> biçimindeyse: <b>kök testi</b>.</li><li><b>Rasyonel / köklü ifade</b> ise: baskın terimlerle <b>limit-mukayese</b>.</li><li><b><span class="mx">f(k)</span> kolay integre ediliyorsa</b> (<span class="mx">\frac1{k\ln k}</span>, <span class="mx">ke^{-k^2}</span>): <b>integral testi</b>.</li><li>Terimler işaret değiştiriyorsa: <b>alterne seri testi / mutlak yakınsaklık</b> (Konu 20).</li></ul></div>
 <div class="box prac"><span class="lab">Alıştırmalar — karışık</span>
 <div class="pq"><span class="no">C15.</span><span class="mx">\sum_{n=1}^\infty\frac{n^2+1}{n^4+n}</span> <span class="lv m">Orta</span>
