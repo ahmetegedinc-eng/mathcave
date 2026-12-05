@@ -960,6 +960,76 @@
       "sinav": "genel",
       "gizli": false,
       "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u28",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c28",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t28a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t28b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t28c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "u29",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "c29",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t29a",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t29b",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
+    },
+    {
+      "id": "t29c",
+      "bolum": "testler",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
     }
   ]
 }

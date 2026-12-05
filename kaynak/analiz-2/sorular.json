@@ -107,6 +107,14 @@
   {
    "id": "u27",
    "ad": "Parametrik Eğrilerde Kalkülüs"
+  },
+  {
+   "id": "u28",
+   "ad": "Kutupsal Koordinatlar"
+  },
+  {
+   "id": "u29",
+   "ad": "Kutupsal Eğrilerde Kalkülüs"
   }
  ],
  "sorular": [
@@ -2268,6 +2276,166 @@
    "tur": "uygulama",
    "konular": [
     "u27"
+   ]
+  },
+  {
+   "id": "y-u28-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u28-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u28"
+   ]
+  },
+  {
+   "id": "y-u29-k1",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-k2",
+   "kaynak": "yeni",
+   "puan": 10,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-o1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-o2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-o3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u29"
+   ]
+  },
+  {
+   "id": "y-u29-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u29"
    ]
   }
  ]
