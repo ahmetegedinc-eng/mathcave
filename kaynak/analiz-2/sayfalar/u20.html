@@ -3,7 +3,7 @@
 <h2 class="title">20. Alterne Seriler, Mutlak ve Şartlı Yakınsaklık<small>alterne seri testi (Leibniz) · hata tahmini · mutlak yakınsaklık · şartlı yakınsaklık · yeniden düzenleme · 2. vize hazırlık soruları</small></h2>
 <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span><p>Şimdiye kadar terimleri pozitif serilerle çalıştık. Terimleri işaret değiştiren serilerde iki yeni olay var. Birincisi, terimler birbirini kısmen götürdüğü için seri, mutlak değerlerin serisi ıraksak olsa bile yakınsayabilir: <span class="mx">1-\frac12+\frac13-\dots</span> yakınsaktır ama <span class="mx">1+\frac12+\frac13+\dots</span> ıraksaktır.</p><p>İkincisi, böyle "kıl payı" yakınsayan (<b>şartlı yakınsak</b>) serilerde terimlerin sırası önemlidir: sırayı değiştirince toplam değişebilir. Mutlak değerlerin serisi de yakınsıyorsa (<b>mutlak yakınsaklık</b>) bu tuhaflıklar olmaz. Konunun sonunda hocanın 2. vize hazırlık sorularını bir arada topluyoruz.</p></div>
 
-<h3 class="ch" id="u20-alterne">20.1 Alterne seriler <span class="gun">13 Mayıs</span></h3>
+<h3 class="ch" id="u20-alterne">20.1 Alterne seriler</h3>
 <div class="box def"><span class="lab">Alterne seri (ders)</span><p><span class="mx">\{a_n\}</span> terimleri negatif olmayan bir dizi ise <span class="mx">\sum_{k=1}^\infty(-1)^{k-1}a_k=a_1-a_2+a_3-\dots</span> biçimindeki seriye <b>alterne seri</b> denir.</p></div>
 <div class="box def"><span class="lab">Alterne seri testi — Leibniz (ders)</span><p><span class="mx">\{a_k\}</span> pozitif terimli bir dizi olsun. Aşağıdaki iki şart sağlanırsa <span class="mx">\displaystyle \sum(-1)^ka_k</span> serisi <b>yakınsaktır</b>:
 - her <span class="mx">k</span> için <span class="mx">a_k\ge a_{k+1}</span> (yani <span class="mx">a_k</span> <b>azalan</b>),
@@ -28,7 +28,7 @@ Bu, kullanışlı bir <b>hata tahmini</b> verir: <span class="mx">|S-S_n|\le a_{
 <details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Hata</b><div><span class="mx">|S-S_n|\le a_{n+1}=\frac1{(n+1)^3}</span></div><b>Şart</b><div><span class="mx">(n+1)^3&gt;100</span> ⇒ <span class="mx">n+1\ge5</span></div><b>Sonuç</b><div><span class="mx">n=4</span> terim: <span class="mx">S_4=1-\frac18+\frac1{27}-\frac1{64}\approx0{,}8965</span></div></div></div></details></div>
 </div>
 
-<h3 class="ch" id="u20-mutlak">20.2 Mutlak ve şartlı yakınsaklık <span class="gun">13 Mayıs</span></h3>
+<h3 class="ch" id="u20-mutlak">20.2 Mutlak ve şartlı yakınsaklık</h3>
 <div class="box def"><span class="lab">Mutlak yakınsaklık (ders)</span><p><span class="mx">\displaystyle \sum|a_k|</span> serisi yakınsak ise <span class="mx">\displaystyle \sum a_k</span> serisine <b>mutlak yakınsak</b> denir.</p></div>
 <div class="box def"><span class="lab">Teorem: mutlak yakınsak her seri yakınsaktır (ders)</span><p><b>İspat:</b> Her <span class="mx">k</span> için <span class="mx">-|a_k|\le a_k\le|a_k|</span>, yani <span class="mx">0\le a_k+|a_k|\le2|a_k|</span>. <span class="mx">\displaystyle \sum|a_k|</span> yakınsak ise mukayese testinden <span class="mx">\displaystyle \sum(a_k+|a_k|)</span> yakınsak. <span class="mx">\displaystyle \sum a_k=\sum\big[(a_k+|a_k|)-|a_k|\big]</span> iki yakınsak serinin farkı olduğundan yakınsaktır.</p></div>
 <div class="box def"><span class="lab">Şartlı yakınsaklık (ders)</span><p>Bir seri yakınsıyor ancak mutlak olarak yakınsamıyorsa serinin <b>şartlı yakınsak</b> olduğu söylenir. Yukarıdaki iki örnek de şartlı yakınsaktır.</p></div>
@@ -49,13 +49,13 @@ Bu, kullanışlı bir <b>hata tahmini</b> verir: <span class="mx">|S-S_n|\le a_{
 <details class="qs"><summary>Çözüm</summary><div class="inner"><div class="steps"><b>Mutlak</b><div><span class="mx">\displaystyle \sum\frac1{n^p}</span>: <span class="mx">p&gt;1</span></div><b>Şartlı</b><div><span class="mx">0&lt;p\le1</span>: Leibniz şartları sağlanır, mutlak değil</div><b>Sonuç</b><div><span class="mx">p&gt;1</span> mutlak, <span class="mx">0&lt;p\le1</span> şartlı</div></div></div></details></div>
 </div>
 
-<h3 class="ch" id="u20-duzenleme">20.3 Bir seriyi yeniden düzenleme <span class="gun">13 Mayıs</span></h3>
+<h3 class="ch" id="u20-duzenleme">20.3 Bir seriyi yeniden düzenleme</h3>
 <div class="box def"><span class="lab">Yeniden düzenleme (ders)</span><p>Sonlu bir toplamda terimlerin sırası değiştirilirse toplam değişmez. Sonsuz bir seri için bu her zaman doğru olmayabilir. <span class="mx">\displaystyle \sum a_k</span> serisinin <b>yeniden düzenlenmesi</b>, terimlerin sırasının değiştirilmesiyle elde edilen seridir.
 - <span class="mx">\displaystyle \sum a_k=S</span> <b>mutlak</b> yakınsak ise her yeniden düzenlemesi de yakınsaktır ve toplamı yine <span class="mx">S</span>'dir.
 - <b>Şartlı</b> yakınsak bir seri yeniden düzenlendiğinde farklı bir toplama yakınsayabilir (Riemann: istenen her sayıya, hatta <span class="mx">\pm\infty</span>'a).</p></div>
 <div class="box ex"><span class="lab">Örnek 4 (ders) — Alterne harmonik serinin iki düzenlemesi</span><div class="steps"><b>Seri</b><div><span class="mx">1-\frac12+\frac13-\frac14+\frac15-\dots=\ln2</span></div><b>Düzenleme 1</b><div>Bir pozitif, iki negatif: <span class="mx">1-\frac12-\frac14+\frac13-\frac16-\frac18+\dots</span></div><b>Grupla</b><div><span class="mx">\Big(\frac1{2k-1}-\frac1{4k-2}\Big)-\frac1{4k}=\frac1{4k-2}-\frac1{4k}=\frac12\Big(\frac1{2k-1}-\frac1{2k}\Big)</span> ⇒ toplam <span class="mx">\frac12\ln2</span></div><b>Düzenleme 2</b><div>İki pozitif, bir negatif: <span class="mx">1+\frac13-\frac12+\frac15+\frac17-\frac14+\dots=\frac32\ln2</span></div></div><p class="trn">Aynı terimler, farklı sıra, farklı toplam. Düzenleme 2: <span class="mx">\ln2</span> serisine <span class="mx">\frac12\ln2=0+\frac12+0-\frac14+0+\frac16+\dots</span> serisini terim terim ekleyince elde edilir.</p></div>
 
-<h3 class="ch" id="u20-vize">20.4 2. vize hazırlık soruları <span class="gun">15 Mayıs</span></h3>
+<h3 class="ch" id="u20-vize">20.4 2. vize hazırlık soruları</h3>
 <div class="box note"><span class="lab">Hocanın hazırlık listesi</span><p>Derste "2. vizeye hazırlık" başlığıyla çözülen sorular, ilgili konuların içine dağıtıldı:
 - Geometrik: <span class="mx">\sum_{n\ge2}\frac1{(1+2c)^n}=1</span> ve <span class="mx">\displaystyle \sum(\sqrt e)^{1-4n}</span> → Konu 17.
 - Teleskopik / integral: <span class="mx">\displaystyle \sum\int_n^{n+1}\frac{dx}{1+e^x}=\ln2</span> ve <span class="mx">\displaystyle \sum n\int_1^2e^{-nx}dx=\frac e{e^2-1}</span> → Konu 17.
