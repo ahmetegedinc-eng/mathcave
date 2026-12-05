@@ -320,5 +320,86 @@ $$G/\operatorname{Ker}f\simeq f(G),\qquad H/(H\cap K)\simeq HK/K\ \ (K\trianglel
 4, 6 ve 8 mertebeli değişmeli olmayan gruplar?
 4: $\Z_4$, $V_4$. 6: $\Z_6$, $S_3$. 8 (değişmeli değil): $D_8$ ($o(b)=2$) ve $Q_8$ ($b^2=a^2$), ikisinde de $ba=a^3b$.
 $D_8$'de 5, $Q_8$'de 1 tane 2 mertebeli eleman ⇒ $D_8\not\simeq Q_8$.`,
+  // ---------------------------------------------------------------- Analiz 2
+  K`MAT1142 u2 Formül a2-riemann
+Eşit aralıklı Riemann toplamı ile $\int_a^bf(x)\,dx$ nasıl yazılır?
+$$\int_a^bf(x)\,dx=\lim_{n\to\infty}\frac{b-a}n\sum_{i=1}^nf\Big(a+i\,\frac{b-a}n\Big)$$
+Limiti integrale çevirirken $\frac{b-a}n$ çarpanını ve $a+i\frac{b-a}n$ biçimini tanı.`,
+  K`MAT1142 u4 Teorem a2-temel
+Değişken sınırlı integralin türevi: $\frac d{dx}\int_{u(x)}^{v(x)}f(t)\,dt=\ ?$
+$$f(v(x))\,v'(x)-f(u(x))\,u'(x)$$
+Kalkülüsün temel teoreminin zincir kuralıyla birleşimi.`,
+  K`MAT1142 u6 Formül a2-kismi
+Kısmi integrasyon formülü ve $u$ seçimi?
+$\int u\,dv=uv-\int v\,du$; $u$ için öncelik LİATÜ: logaritma, ters trigonometrik, cebirsel, trigonometrik, üstel.
+$e^x\sin x$ gibi döngüsel integrallerde iki kez uygulayıp denklem çöz.`,
+  K`MAT1142 u8 Formül a2-trigyk
+Trigonometrik yerine koymalar: $\sqrt{a^2-x^2}$, $\sqrt{a^2+x^2}$, $\sqrt{x^2-a^2}$?
+$x=a\sin t$, $x=a\tan t$, $x=a\sec t$.
+Önce kareye tamamla; sonunda $t$'yi üçgen çizerek $x$'e geri çevir.`,
+  K`MAT1142 u9 Formül a2-kesir
+Basit kesirlere ayırmada çarpanlara karşılık gelen terimler?
+$(x-a)\to\frac A{x-a}$; $(x-a)^k\to\frac{A_1}{x-a}+\dots+\frac{A_k}{(x-a)^k}$; $(x^2+px+q)\to\frac{Bx+C}{x^2+px+q}$.
+Pay derecesi ≥ payda derecesi ise önce polinom bölmesi yap.`,
+  K`MAT1142 u11 Teorem a2-ptest
+$\int_1^\infty\frac{dx}{x^p}$ ve $\int_0^1\frac{dx}{x^p}$ ne zaman yakınsar?
+Birincisi $p>1$, ikincisi $p<1$ iken yakınsar ($p=1$ ikisinde de ıraksak).
+Karşılaştırma testlerinde referans integraller.`,
+  K`MAT1142 u14 Formül a2-hacim
+Disk/pul ve silindirik kabuk hacim formülleri?
+Pul: $V=\pi\int_a^b\big(R(x)^2-r(x)^2\big)dx$. Kabuk ($y$-ekseni etrafında): $V=2\pi\int_a^bx\,f(x)\,dx$.
+Dönme ekseni $x=c$ ise kabukta yarıçap $|x-c|$.`,
+  K`MAT1142 u16 Formül a2-yay
+Yay uzunluğu ve dönel yüzey alanı ($x$-ekseni etrafında)?
+$$L=\int_a^b\sqrt{1+y'^2}\,dx,\qquad S=2\pi\int_a^by\sqrt{1+y'^2}\,dx$$
+Kök içi çoğu zaman tam kare olacak şekilde seçilir.`,
+  K`MAT1142 u17 Teorem a2-geometrik
+Geometrik seri $\sum_{n=0}^\infty ar^n$ ne zaman yakınsar, toplamı nedir?
+$|r|<1$ iken yakınsar, toplam $\frac a{1-r}$; $|r|\ge1$ iken ıraksak.
+Genel: toplam = ilk terim / $(1-r)$.`,
+  K`MAT1142 u18 Teorem a2-pseri
+$p$-serisi ve limit karşılaştırma testi?
+$\sum\frac1{n^p}$: $p>1$ yakınsak, $p\le1$ ıraksak. $\frac{a_n}{b_n}\to L\in(0,\infty)$ ise iki seri birlikte yakınsar ya da ıraksar.
+$b_n$ olarak $a_n$'nin baskın terimlerinin oranını al.`,
+  K`MAT1142 u19 Teorem a2-oran
+Oran ve kök testleri ne söyler?
+$L=\lim\big|\frac{a_{n+1}}{a_n}\big|$ ya da $L=\lim\sqrt[n]{|a_n|}$: $L<1$ mutlak yakınsak, $L>1$ ıraksak, $L=1$ karar yok.
+Faktöriyel → oran; $n$. kuvvet → kök.`,
+  K`MAT1142 u20 Teorem a2-leibniz
+Alterne seri (Leibniz) testi ve hata tahmini?
+$b_n\ge0$ azalan ve $b_n\to0$ ise $\sum(-1)^nb_n$ yakınsar; $|S-S_n|\le b_{n+1}$.
+Yakınsak ama $\sum b_n$ ıraksaksa şartlı yakınsak (ör. alterne harmonik seri).`,
+  K`MAT1142 u21 Formül a2-yaricap
+Kuvvet serisinin yakınsaklık yarıçapı nasıl bulunur?
+$R=\lim\big|\frac{a_n}{a_{n+1}}\big|$ (ya da oran testi $|x-c|<R$). Seri $|x-c|<R$'de mutlak yakınsak, $|x-c|>R$'de ıraksak.
+Uç noktalar $x=c\pm R$ ayrıca test edilir.`,
+  K`MAT1142 u23 Formül a2-taylor
+Taylor serisinin katsayısı ve Lagrange kalanı?
+$a_k=\frac{f^{(k)}(c)}{k!}$; $R_n(x)=\frac{f^{(n+1)}(\lambda)}{(n+1)!}(x-c)^{n+1}$, $\lambda$ $c$ ile $x$ arasında.
+$R_n\to0$ ise $f$ Taylor serisine eşittir.`,
+  K`MAT1142 u23 Formül a2-acilimlar
+$e^x$, $\sin x$, $\cos x$, $\ln(1+x)$ Maclaurin serileri?
+$e^x=\sum\frac{x^k}{k!}$, $\sin x=\sum\frac{(-1)^kx^{2k+1}}{(2k+1)!}$, $\cos x=\sum\frac{(-1)^kx^{2k}}{(2k)!}$, $\ln(1+x)=\sum_{k\ge1}\frac{(-1)^{k-1}x^k}k$.
+İlk üçü her $x$ için; $\ln(1+x)$ yalnız $-1<x\le1$.`,
+  K`MAT1142 u24 Teorem a2-duzgun
+Fonksiyon dizisinin düzgün yakınsaklığı ve sonuçları?
+$f_n\to f$ düzgün ⇔ $\sup_D|f_n-f|\to0$. Düzgün limit sürekliliği korur ve $[a,b]$'de $\lim\int f_n=\int\lim f_n$.
+Sürekli $f_n$'lerin limiti süreksizse yakınsama düzgün değildir ($x^n$, $[0,1]$).`,
+  K`MAT1142 u25 Teorem a2-mtest
+Weierstrass M-testi?
+Her $x\in D$ için $|f_k(x)|\le M_k$ ve $\sum M_k$ yakınsak ise $\sum f_k$, $D$'de mutlak ve düzgün yakınsar.
+Yeter şarttır; $M_k$ bulunamaması düzgünlüğü reddetmez.`,
+  K`MAT1142 u27 Formül a2-parametrik
+Parametrik eğride eğim, ikinci türev ve yay uzunluğu?
+$\frac{dy}{dx}=\frac{g'}{f'}$, $\frac{d^2y}{dx^2}=\frac{\frac d{dt}(dy/dx)}{f'}$, $L=\int\sqrt{f'^2+g'^2}\,dt$.
+İkinci türev $\frac{g''}{f''}$ değildir.`,
+  K`MAT1142 u28 Formül a2-kutupsal
+Kutupsal ↔ kartezyen dönüşüm ve bir noktanın farklı gösterimleri?
+$x=r\cos\theta$, $y=r\sin\theta$, $r^2=x^2+y^2$, $\tan\theta=\frac yx$; $(r,\theta)=(r,\theta+2n\pi)=(-r,\theta+\pi)$.
+$\theta$'yı noktanın bölgesine göre seç.`,
+  K`MAT1142 u29 Formül a2-kutupalan
+Kutupsal alan ve yay uzunluğu?
+$$A=\frac12\int_\alpha^\beta f(\theta)^2\,d\theta,\qquad L=\int_\alpha^\beta\sqrt{f^2+f'^2}\,d\theta$$
+İki eğri arasında $\frac12\int(f^2-g^2)$; kesişimde kutbu ayrıca kontrol et.`,
   ];
 })();

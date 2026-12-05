@@ -24,7 +24,12 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   - `birim`: test id'sinden konu id'sini bulan [desen, yerine] (ör. `t3a` → `u3`)
 - `ders.json` üst alanı `ders_gunleri` (ör. `["salı", "çarşamba"]`): haftalık ders programı. `islendi` tarihi bu günlerden
   birine düşmezse araç uyarır. Program (2026 Güz): Dif. Denk. pzt+cuma, Analitik Geometri pzt+salı, Cebir salı+çarşamba,
-  Analiz 3 çarşamba+cuma. Siteye eklenen dersler yalnızca bu 4 ders; programdaki diğer dersler (Sosyal Sorumluluk, Atatürk İlkeleri) önemsiz.
+  Analiz 3 çarşamba+cuma. Programdaki diğer dersler (Sosyal Sorumluluk, Atatürk İlkeleri) önemsiz.
+- **Tamamlanmış dersler** (şimdilik Analiz 2, MAT1142, `kaynak/analiz-2/`): dönem içi takip edilmez; **tarih yazılmaz**
+  (`islendi`, `hafta`, `ders_gunleri`, `<span class="gun">` yok), bütün sayfalar `"sinav": "genel"`. Analiz 2 düzeni:
+  konu `uN`, hemen ardından çözümlü sayfa `cN`, testler `tNa/b/c` (Kolay/Orta/Zor, 10 soru, sonuncusu I-II-III öncüllü),
+  formül kâğıdı `cheat`; ana metin Türkçe; havuz soruları `y-uN-k1…z3` (%20–30 `teorik`); örnek vize yok.
+  Ders notundaki hatalar sayfada görünür bir notla düzeltilir ("Derste … yazıldı; doğrusu …").
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
 - `menu.html` — kenar menüsü (`<nav id="side">`). Yeni sayfa eklenince buraya bağlantı eklenmeli.
 - `ust.html` / `alt.html` — defterin başı (stiller) ve sonu (betikler). Genelde dokunulmaz.
