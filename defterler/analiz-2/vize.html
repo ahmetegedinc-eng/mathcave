@@ -189,6 +189,54 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u1-z3-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
 <p><span class="mx">f</span> artan ⇒ <span class="mx">f(a)\le f\le f(b)</span>, sınırlı. <strong>(4p)</strong> <span class="mx">n</span> eşit parçalı <span class="mx">P_n</span>: <span class="mx">M_k=f(x_k)</span>, <span class="mx">m_k=f(x_{k-1})</span>. <strong>(6p)</strong></p><p><span class="mx">\displaystyle U-L=\frac{b-a}n\sum\big(f(x_k)-f(x_{k-1})\big)=\frac{(b-a)(f(b)-f(a))}n</span> (teleskop). <strong>(9p)</strong></p><p><span class="mx">\varepsilon&gt;0</span> verilsin; <span class="mx">n&gt;\frac{(b-a)(f(b)-f(a))}\varepsilon</span> seçilirse <span class="mx">U-L&lt;\varepsilon</span>. (<span class="mx">f(b)=f(a)</span> ise <span class="mx">f</span> sabit, açık.) <strong>(6p)</strong></p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u7-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Hesaplayınız: (a) <span class="mx">\displaystyle\int\sin^3x\,dx</span> &nbsp; (b) <span class="mx">\displaystyle\int_0^{\pi/2}\cos^2x\,dx</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p>(a) <span class="mx">\displaystyle \int(1-\cos^2x)\sin x\,dx</span>, <span class="mx">u=\cos x</span>: <span class="mx">-\cos x+\frac{\cos^3x}3+C</span>. (5p)</p><p>(b) <span class="mx">\int_0^{\pi/2}\frac{1+\cos2x}2dx=\frac\pi4</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\sin\alpha\sin\beta</span> ve <span class="mx">\cos\alpha\cos\beta</span> için çarpım-toplam özdeşliklerini yazınız. <span class="mx">m\ne n</span> pozitif tam sayılar için <span class="mx">\displaystyle\int_{-\pi}^{\pi}\sin mx\sin nx\,dx=0</span> olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">\sin\alpha\sin\beta=\frac12[\cos(\alpha-\beta)-\cos(\alpha+\beta)]</span>, <span class="mx">\cos\alpha\cos\beta=\frac12[\cos(\alpha+\beta)+\cos(\alpha-\beta)]</span>. (4p)</p><p><span class="mx">\frac12\int_{-\pi}^{\pi}[\cos(m-n)x-\cos(m+n)x]dx=\frac12\Big[\frac{\sin(m-n)x}{m-n}-\frac{\sin(m+n)x}{m+n}\Big]_{-\pi}^{\pi}=0</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>(a) <span class="mx">\displaystyle\int\sin^4x\cos^5x\,dx</span> &nbsp; (b) <span class="mx">\displaystyle\int_0^{\pi/2}\sin^3x\cos^2x\,dx</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>(a) <span class="mx">\displaystyle \int\sin^4x(1-\sin^2x)^2\cos x\,dx</span>, <span class="mx">u=\sin x</span>: <span class="mx">\frac{\sin^5x}5-\frac{2\sin^7x}7+\frac{\sin^9x}9+C</span>. (8p)</p><p>(b) <span class="mx">u=\cos x</span>: <span class="mx">\int_0^1(u^2-u^4)du=\frac2{15}</span>. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int\sin^2x\cos^4x\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\sin^2x\cos^4x=\frac18\sin^22x(1+\cos2x)</span>. (5p)</p><p><span class="mx">\displaystyle \frac18\int\sin^22x\,dx=\frac18\big(\frac x2-\frac{\sin4x}8\big)</span>. (5p)</p><p><span class="mx">\displaystyle \frac18\int\sin^22x\cos2x\,dx=\frac{\sin^32x}{48}</span>. (5p) Sonuç: <span class="mx">\frac x{16}-\frac{\sin4x}{64}+\frac{\sin^32x}{48}+C</span>.</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">m\ge2</span> için <span class="mx">\displaystyle\int\sin^mx\,dx=-\frac1m\sin^{m-1}x\cos x+\frac{m-1}m\int\sin^{m-2}x\,dx</span> indirgeme formülünü ispatlayınız ve <span class="mx">\displaystyle\int_0^\pi\sin^4x\,dx</span> değerini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">u=\sin^{m-1}x</span>, <span class="mx">dv=\sin x\,dx</span>: <span class="mx">\displaystyle I=-\sin^{m-1}x\cos x+(m-1)\int\sin^{m-2}x(1-\sin^2x)dx=-\sin^{m-1}x\cos x+(m-1)\int\sin^{m-2}x-(m-1)I</span> ⇒ formül. (9p)</p><p><span class="mx">[0,\pi]</span>'de sınır terimleri sıfır: <span class="mx">\int_0^\pi\sin^4=\frac34\int_0^\pi\sin^2=\frac34\cdot\frac\pi2=\frac{3\pi}8</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>(a) Kısmi integrasyonla <span class="mx">\displaystyle\int\sec^3x\,dx=\frac12\big(\sec x\tan x+\ln|\sec x+\tan x|\big)+C</span> olduğunu gösteriniz. (b) <span class="mx">\displaystyle\int_0^{\pi/4}\sec^3x\,dx</span> değerini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">u=\sec x</span>, <span class="mx">dv=\sec^2x\,dx</span>: <span class="mx">\displaystyle I=\sec x\tan x-\int\sec x\tan^2x\,dx=\sec x\tan x-\int\sec x(\sec^2x-1)dx=\sec x\tan x-I+\ln|\sec x+\tan x|</span>. (12p)</p><p>(b) <span class="mx">\frac12[\sqrt2\cdot1+\ln(\sqrt2+1)]-0</span>. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Hesaplayınız: (a) <span class="mx">\displaystyle\int\tan^3x\sec^4x\,dx</span> &nbsp; (b) <span class="mx">\displaystyle\int\tan^3x\sec^3x\,dx</span> &nbsp; (c) <span class="mx">\displaystyle\int_0^{\pi/3}\tan^3x\sec x\,dx</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">q</span> çift, <span class="mx">u=\tan x</span>: <span class="mx">\frac{\tan^4x}4+\frac{\tan^6x}6+C</span>. (6p)</p><p>(b) <span class="mx">p</span> tek, <span class="mx">u=\sec x</span>: <span class="mx">\displaystyle \int(u^2-1)u^2du=\frac{\sec^5x}5-\frac{\sec^3x}3+C</span>. (7p)</p><p>(c) <span class="mx">u=\sec x</span>: <span class="mx">\int_1^2(u^2-1)du=\frac73-1=\frac43</span>. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u7-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>(a) <span class="mx">p\ge2</span> için <span class="mx">\displaystyle\int\tan^px\,dx=\frac{\tan^{p-1}x}{p-1}-\int\tan^{p-2}x\,dx</span> olduğunu gösteriniz. (b) <span class="mx">\displaystyle\int_0^{\pi/4}\tan^5x\,dx</span> değerini bulunuz. (c) <span class="mx">T_p=\int_0^{\pi/4}\tan^px\,dx</span> için <span class="mx">T_p+T_{p-2}=\frac1{p-1}</span> olduğunu çıkarınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u7-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">\tan^p=\tan^{p-2}(\sec^2-1)</span>; <span class="mx">\displaystyle \int\tan^{p-2}x\sec^2x\,dx=\frac{\tan^{p-1}x}{p-1}</span> (<span class="mx">u=\tan x</span>). (7p)</p><p>(b) <span class="mx">T_1=\frac12\ln2</span>, <span class="mx">T_3=\frac12-T_1</span>, <span class="mx">T_5=\frac14-T_3=\frac12\ln2-\frac14</span>. (8p)</p><p>(c) (a)'yı <span class="mx">[0,\frac\pi4]</span>'te uygula: <span class="mx">T_p=\frac{1}{p-1}-T_{p-2}</span>. (5p)</p></div></div></details>
+</div>
 <div class="mbdn-soru" data-id="y-u2-k1" data-puan="10">
 <div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
 <p>Sağ uç noktalarını kullanarak Riemann toplamının limitiyle <span class="mx">\displaystyle\int_0^3(x+2)\,dx</span> integralini hesaplayınız.</p></div>
@@ -380,6 +428,198 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 <p>(a) Belirli integralde değişken değiştirme teoremini ispatlayınız. (b) <span class="mx">\displaystyle\int_{-1}^{1}\frac{dx}{1+x^2}</span> integraline <span class="mx">u=\frac1x</span> dönüşümünü "uygulayan" bir öğrenci <span class="mx">I=-I</span>, yani <span class="mx">I=0</span> buluyor. Hatayı açıklayınız ve doğru değeri bulunuz.</p></div>
 <details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u5-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
 <p>(a) <span class="mx">F(x)=\int_{\varphi(a)}^xf</span> ⇒ <span class="mx">F'=f</span>. <span class="mx">G=F\circ\varphi</span> ⇒ <span class="mx">G'=f(\varphi)\varphi'</span>. <span class="mx">\int_a^bf(\varphi(t))\varphi'(t)dt=G(b)-G(a)=F(\varphi(b))-F(\varphi(a))=\int_{\varphi(a)}^{\varphi(b)}f</span>. (10p)</p><p>(b) <span class="mx">\varphi(x)=\frac1x</span>, <span class="mx">[-1,1]</span>'de <span class="mx">x=0</span>'da tanımsız/türevsiz: teoremin şartı sağlanmıyor. (6p) Doğru değer: <span class="mx">\arctan1-\arctan(-1)=\frac\pi2</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Hesaplayınız: (a) <span class="mx">\displaystyle\int x\sin x\,dx</span> &nbsp; (b) <span class="mx">\displaystyle\int_1^e\ln x\,dx</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p>(a) <span class="mx">u=x</span>, <span class="mx">dv=\sin x\,dx</span>, <span class="mx">v=-\cos x</span>: <span class="mx">-x\cos x+\sin x+C</span>. (5p)</p><p>(b) <span class="mx">u=\ln x</span>, <span class="mx">v=x</span>: <span class="mx">[x\ln x-x]_1^e=0-(-1)=1</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p>Kısmi integrasyon formülünü çarpımın türevi kuralından elde ediniz. <span class="mx">u</span> ve <span class="mx">dv</span> seçiminde dikkat edilmesi gereken üç ilkeyi yazınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">(uv)'=uv'+vu'</span> ⇒ <span class="mx">\displaystyle uv=\int uv'dx+\int vu'dx</span> ⇒ <span class="mx">\displaystyle \int u\,dv=uv-\int v\,du</span>. (5p)</p><p>(1) <span class="mx">du</span>, <span class="mx">u</span>'dan sade olmalı; (2) <span class="mx">dv</span>'den bulunan <span class="mx">v</span> karmaşıklaşmamalı; (3) <span class="mx">\displaystyle \int v\,du</span>, <span class="mx">\displaystyle \int u\,dv</span>'den sade olmalı. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_0^\pi x^2\sin x\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">u=x^2</span>, <span class="mx">v=-\cos x</span>: <span class="mx">[-x^2\cos x]_0^\pi+2\int_0^\pi x\cos x\,dx=\pi^2+2\int_0^\pi x\cos x\,dx</span>. (6p)</p><p><span class="mx">\int_0^\pi x\cos x\,dx=[x\sin x+\cos x]_0^\pi=-1-1=-2</span>. (6p)</p><p>Sonuç <span class="mx">\pi^2-4</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>(a) <span class="mx">\displaystyle\int e^x\cos x\,dx</span> integralini hesaplayınız. (b) Buradan <span class="mx">\displaystyle\int_0^{\pi/2}e^x\cos x\,dx</span> değerini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>(a) <span class="mx">\displaystyle I=e^x\sin x-\int e^x\sin x\,dx</span>; <span class="mx">\displaystyle \int e^x\sin x=-e^x\cos x+I</span>. (6p) <span class="mx">I=e^x\sin x+e^x\cos x-I</span> ⇒ <span class="mx">I=\frac12e^x(\sin x+\cos x)+C</span>. (4p)</p><p>(b) <span class="mx">\frac12[e^{\pi/2}(1+0)-(0+1)]=\frac{e^{\pi/2}-1}2</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">I_n=\displaystyle\int_0^1x^ne^x\,dx</span> (<span class="mx">n\ge1</span>) için <span class="mx">I_n=e-nI_{n-1}</span> indirgeme formülünü ispatlayınız ve <span class="mx">I_2</span>, <span class="mx">I_3</span> değerlerini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">u=x^n</span>, <span class="mx">dv=e^xdx</span>: <span class="mx">I_n=[x^ne^x]_0^1-n\int_0^1x^{n-1}e^xdx=e-nI_{n-1}</span>. (7p)</p><p><span class="mx">I_0=e-1</span>, <span class="mx">I_1=1</span>, <span class="mx">I_2=e-2</span>, <span class="mx">I_3=6-2e</span>. (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>(a) <span class="mx">\displaystyle\int x\arctan x\,dx</span> integralini bulunuz. (b) <span class="mx">\displaystyle\int_0^1x\arctan x\,dx</span> ve <span class="mx">\displaystyle\int_0^1\arctan x\,dx</span> değerlerini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">u=\arctan x</span>, <span class="mx">v=\frac{x^2}2</span>: <span class="mx">\displaystyle \frac{x^2}2\arctan x-\frac12\int\frac{x^2}{1+x^2}dx=\frac{x^2}2\arctan x-\frac12(x-\arctan x)+C</span>. (10p)</p><p>(b) <span class="mx">\frac{1}2\cdot\frac\pi4-\frac12(1-\frac\pi4)=\frac\pi4-\frac12</span>. (5p) <span class="mx">[x\arctan x-\frac12\ln(1+x^2)]_0^1=\frac\pi4-\frac12\ln2</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Hesaplayınız: (a) <span class="mx">\displaystyle\int_0^1\ln(1+x^2)\,dx</span> &nbsp; (b) <span class="mx">\displaystyle\int\sin(\ln x)\,dx</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">u=\ln(1+x^2)</span>, <span class="mx">v=x</span>: <span class="mx">\ln2-\int_0^1\frac{2x^2}{1+x^2}dx=\ln2-2+2\arctan1=\ln2-2+\frac\pi2</span>. (10p)</p><p>(b) <span class="mx">u=\sin\ln x</span>, <span class="mx">v=x</span>: <span class="mx">\displaystyle I=x\sin\ln x-\int\cos\ln x\,dx</span>; tekrar: <span class="mx">\displaystyle \int\cos\ln x=x\cos\ln x+I</span> ⇒ <span class="mx">I=\frac x2(\sin\ln x-\cos\ln x)+C</span>. (10p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u6-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">W_n=\displaystyle\int_0^{\pi/2}\sin^nx\,dx</span> olsun. (a) <span class="mx">n\ge2</span> için <span class="mx">W_n=\dfrac{n-1}{n}W_{n-2}</span> olduğunu ispatlayınız. (b) <span class="mx">W_4</span> ve <span class="mx">W_5</span>'i bulunuz. (c) <span class="mx">W_n</span> dizisinin azalan olduğunu gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u6-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>(a) <span class="mx">u=\sin^{n-1}x</span>, <span class="mx">dv=\sin x\,dx</span>: <span class="mx">\displaystyle W_n=[-\sin^{n-1}x\cos x]_0^{\pi/2}+(n-1)\int\sin^{n-2}x\cos^2x=(n-1)(W_{n-2}-W_n)</span> ⇒ <span class="mx">nW_n=(n-1)W_{n-2}</span>. (10p)</p><p>(b) <span class="mx">W_4=\frac34\cdot\frac12\cdot\frac\pi2=\frac{3\pi}{16}</span>, <span class="mx">W_5=\frac45\cdot\frac23=\frac8{15}</span>. (5p)</p><p>(c) <span class="mx">[0,\frac\pi2]</span>'de <span class="mx">0\le\sin x\le1</span> ⇒ <span class="mx">\sin^{n+1}x\le\sin^nx</span> ⇒ <span class="mx">W_{n+1}\le W_n</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int_0^2\sqrt{4-x^2}\,dx</span> integralini (a) trigonometrik yerine koymayla, (b) geometrik yorumla hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p>(a) <span class="mx">x=2\sin\theta</span>: <span class="mx">4\int_0^{\pi/2}\cos^2\theta\,d\theta=2[\theta+\frac{\sin2\theta}2]_0^{\pi/2}=\pi</span>. (7p)</p><p>(b) Yarıçapı <span class="mx">2</span> olan çeyrek daire: <span class="mx">\frac{4\pi}4=\pi</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\sqrt{a^2-u^2}</span>, <span class="mx">\sqrt{a^2+u^2}</span> ve <span class="mx">\sqrt{u^2-a^2}</span> için trigonometrik dönüşümleri, <span class="mx">\theta</span>'nın alındığı aralıkları ve kökün dönüşümden sonraki halini yazınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">u=a\sin\theta</span>, <span class="mx">\theta\in[-\frac\pi2,\frac\pi2]</span>, <span class="mx">a\cos\theta</span>. (3p) <span class="mx">u=a\tan\theta</span>, <span class="mx">\theta\in(-\frac\pi2,\frac\pi2)</span>, <span class="mx">a\sec\theta</span>. (3p) <span class="mx">u=a\sec\theta</span>, <span class="mx">\theta\in[0,\pi]\setminus\{\frac\pi2\}</span>, <span class="mx">\pm a\tan\theta</span> (<span class="mx">u&gt;a</span>: <span class="mx">+</span>, <span class="mx">u&lt;-a</span>: <span class="mx">-</span>). (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{dx}{x^2\sqrt{4-x^2}}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x=2\sin\theta</span>, <span class="mx">dx=2\cos\theta\,d\theta</span>, <span class="mx">\sqrt{4-x^2}=2\cos\theta</span>. (5p)</p><p><span class="mx">\displaystyle \int\frac{2\cos\theta}{4\sin^2\theta\cdot2\cos\theta}d\theta=\frac14\int\csc^2\theta\,d\theta=-\frac14\cot\theta</span>. (6p)</p><p>Üçgen: <span class="mx">\cot\theta=\frac{\sqrt{4-x^2}}x</span> ⇒ <span class="mx">-\frac{\sqrt{4-x^2}}{4x}+C</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Hesaplayınız: (a) <span class="mx">\displaystyle\int_0^{\sqrt3}\frac{dx}{(1+x^2)^2}</span> &nbsp; (b) <span class="mx">\displaystyle\int\frac{dx}{\sqrt{x^2+2x+5}}</span></p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>(a) <span class="mx">x=\tan\theta</span>: <span class="mx">\int_0^{\pi/3}\cos^2\theta\,d\theta=\frac\pi6+\frac{\sqrt3}8</span>. (8p)</p><p>(b) <span class="mx">(x+1)^2+4</span>, <span class="mx">x+1=2\tan\theta</span>: <span class="mx">\displaystyle \int\sec\theta\,d\theta=\ln|x+1+\sqrt{x^2+2x+5}|+C</span>. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">a,b&gt;0</span> olmak üzere <span class="mx">\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1</span> elips bölgesinin alanının <span class="mx">\pi ab</span> olduğunu integralle gösteriniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>Simetriden <span class="mx">A=4\int_0^a\frac ba\sqrt{a^2-x^2}\,dx</span>. (5p)</p><p><span class="mx">x=a\sin\theta</span>: <span class="mx">\int_0^a\sqrt{a^2-x^2}dx=a^2\int_0^{\pi/2}\cos^2\theta\,d\theta=\frac{\pi a^2}4</span>. (7p)</p><p><span class="mx">A=4\cdot\frac ba\cdot\frac{\pi a^2}4=\pi ab</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int e^x\sqrt{4+e^{2x}}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">e^x=2\tan\theta</span>, <span class="mx">e^xdx=2\sec^2\theta\,d\theta</span>, <span class="mx">\sqrt{4+e^{2x}}=2\sec\theta</span> ⇒ <span class="mx">\displaystyle 4\int\sec^3\theta\,d\theta</span>. (7p)</p><p><span class="mx">\displaystyle \int\sec^3=\frac12(\sec\theta\tan\theta+\ln|\sec\theta+\tan\theta|)</span>. (6p)</p><p><span class="mx">\sec\theta=\frac{\sqrt{4+e^{2x}}}2</span>, <span class="mx">\tan\theta=\frac{e^x}2</span>: <span class="mx">\frac{e^x\sqrt{4+e^{2x}}}2+2\ln(e^x+\sqrt{4+e^{2x}})+C</span>. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int\sqrt{9-e^{2x}}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">e^x=3\sin\theta</span>, <span class="mx">dx=\frac{\cos\theta}{\sin\theta}d\theta</span>, <span class="mx">\sqrt{9-e^{2x}}=3\cos\theta</span>. (6p)</p><p><span class="mx">\displaystyle 3\int\frac{\cos^2\theta}{\sin\theta}d\theta=3\int(\csc\theta-\sin\theta)d\theta=3\ln|\csc\theta-\cot\theta|+3\cos\theta</span>. (8p)</p><p><span class="mx">3\ln\Big|\frac{3-\sqrt{9-e^{2x}}}{e^x}\Big|+\sqrt{9-e^{2x}}+C</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u8-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int_{-4}^{-2}\frac{dx}{x^2\sqrt{x^2-4}}</span> integralini <span class="mx">x=2\sec\theta</span> dönüşümüyle hesaplayınız. <span class="mx">\theta</span> aralığını ve kökün işaretini gerekçelendiriniz; sonucu integrandın çiftliğiyle karşılaştırınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u8-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">x\in[-4,-2]</span> ⇒ <span class="mx">\sec\theta\le-1</span> ⇒ <span class="mx">\theta\in(\frac\pi2,\pi]</span>, <span class="mx">\tan\theta\le0</span> ⇒ <span class="mx">\sqrt{x^2-4}=2|\tan\theta|=-2\tan\theta</span>. (6p)</p><p><span class="mx">\frac{2\sec\theta\tan\theta}{4\sec^2\theta(-2\tan\theta)}d\theta=-\frac{\cos\theta}4d\theta</span>; sınırlar <span class="mx">\frac{2\pi}3\to\pi</span>. (6p)</p><p><span class="mx">-\frac14[\sin\theta]_{2\pi/3}^\pi=\frac{\sqrt3}8</span>. (4p) İntegrand çift ⇒ <span class="mx">\int_2^4</span> ile aynı: <span class="mx">\frac{\sqrt{x^2-4}}{4x}|_2^4=\frac{\sqrt3}8</span> ✓. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{x+5}{x^2+x-2}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">x^2+x-2=(x-1)(x+2)</span>; <span class="mx">\frac{x+5}{(x-1)(x+2)}=\frac A{x-1}+\frac B{x+2}</span>. (3p)</p><p><span class="mx">x=1</span>: <span class="mx">A=2</span>; <span class="mx">x=-2</span>: <span class="mx">B=-1</span>. (4p)</p><p><span class="mx">2\ln|x-1|-\ln|x+2|+C</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\deg P\ge\deg Q</span> olduğunda ne yapılır? <span class="mx">\dfrac{x+1}{x^2(x-1)(x^2+1)}</span> kesrinin basit kesirlere ayrışım <b>biçimini</b> (katsayıları bulmadan) yazınız ve her terimin neden öyle seçildiğini açıklayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p>Önce bölme: <span class="mx">\frac PQ=S+\frac RQ</span>, <span class="mx">\deg R&lt;\deg Q</span>. (3p)</p><p><span class="mx">\frac Ax+\frac B{x^2}+\frac C{x-1}+\frac{Dx+E}{x^2+1}</span>. (4p)</p><p><span class="mx">x^2</span> katlı lineer çarpan ⇒ iki kesir; <span class="mx">x-1</span> basit lineer ⇒ bir kesir; <span class="mx">x^2+1</span> indirgenemez ⇒ pay birinci derece. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{x^2+3x-4}{x^3-4x^2+4x}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x^3-4x^2+4x=x(x-2)^2</span> ⇒ <span class="mx">\frac Ax+\frac B{x-2}+\frac C{(x-2)^2}</span>. (4p)</p><p><span class="mx">x^2+3x-4=A(x-2)^2+Bx(x-2)+Cx</span>: <span class="mx">A=-1</span>, <span class="mx">C=3</span>, <span class="mx">B=2</span>. (6p)</p><p><span class="mx">-\ln|x|+2\ln|x-2|-\frac3{x-2}+C</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{x^2+2}{(x-1)(x^2+1)}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\frac A{x-1}+\frac{Bx+C}{x^2+1}</span>; <span class="mx">x=1</span>: <span class="mx">A=\frac32</span>. (4p)</p><p><span class="mx">x^2</span> katsayısı: <span class="mx">1=\frac32+B</span> ⇒ <span class="mx">B=-\frac12</span>; sabit: <span class="mx">2=\frac32-C</span> ⇒ <span class="mx">C=-\frac12</span>. (5p)</p><p><span class="mx">\frac32\ln|x-1|-\frac14\ln(x^2+1)-\frac12\arctan x+C</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">Q</span> polinomunun kökleri <span class="mx">a_1,\dots,a_n</span> birbirinden farklı ve <span class="mx">\deg P&lt;n=\deg Q</span> olsun. <span class="mx">\dfrac{P}{Q}=\sum_{k=1}^n\dfrac{A_k}{x-a_k}</span> ayrışımında <span class="mx">A_k=\dfrac{P(a_k)}{Q'(a_k)}</span> olduğunu gösteriniz ve bunu kullanarak <span class="mx">\displaystyle\int\frac{dx}{x^3-4x}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">Q=(x-a_k)R</span>, <span class="mx">R(a_k)\ne0</span>. Ayrışımı <span class="mx">(x-a_k)</span> ile çarpıp <span class="mx">x=a_k</span>: <span class="mx">A_k=\frac{P(a_k)}{R(a_k)}</span>. (5p)</p><p><span class="mx">Q'=R+(x-a_k)R'</span> ⇒ <span class="mx">Q'(a_k)=R(a_k)</span>. (4p)</p><p><span class="mx">Q'=3x^2-4</span>: <span class="mx">A_0=-\frac14</span>, <span class="mx">A_2=A_{-2}=\frac18</span> ⇒ <span class="mx">-\frac14\ln|x|+\frac18\ln|x^2-4|+C</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{dx}{x^3+1}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">x^3+1=(x+1)(x^2-x+1)</span>, <span class="mx">x^2-x+1</span> indirgenemez. (4p)</p><p><span class="mx">A=\frac13</span>, <span class="mx">B=-\frac13</span>, <span class="mx">C=\frac23</span>. (6p)</p><p><span class="mx">\frac{-x+2}{3(x^2-x+1)}</span>: <span class="mx">-x+2=-\frac12(2x-1)+\frac32</span> ⇒ <span class="mx">\displaystyle -\frac16\ln(x^2-x+1)+\frac12\int\frac{dx}{(x-\frac12)^2+\frac34}</span>. (5p)</p><p><span class="mx">\frac13\ln|x+1|-\frac16\ln(x^2-x+1)+\frac1{\sqrt3}\arctan\frac{2x-1}{\sqrt3}+C</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{x^3}{x^2+x-2}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\deg P&gt;\deg Q</span> ⇒ bölme: <span class="mx">x^3=(x^2+x-2)(x-1)+(3x-2)</span>. (6p)</p><p><span class="mx">\frac{3x-2}{(x-1)(x+2)}=\frac{1/3}{x-1}+\frac{8/3}{x+2}</span>. (7p)</p><p><span class="mx">\frac{x^2}2-x+\frac13\ln|x-1|+\frac83\ln|x+2|+C</span>. (7p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u9-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{dx}{x^4-1}</span> belirsiz integralini bulunuz ve <span class="mx">\displaystyle\int_2^3\frac{dx}{x^4-1}</span> değerini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u9-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\frac1{x^4-1}=\frac12\Big(\frac1{x^2-1}-\frac1{x^2+1}\Big)</span>. (6p)</p><p><span class="mx">\frac14\ln\Big|\frac{x-1}{x+1}\Big|-\frac12\arctan x+C</span>. (6p)</p><p><span class="mx">\frac14\big(\ln\frac24-\ln\frac13\big)-\frac12(\arctan3-\arctan2)=\frac14\ln\frac32-\frac12\arctan\frac17</span> (çünkü <span class="mx">\arctan3-\arctan2=\arctan\frac{3-2}{1+6}</span>). (8p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-k1" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{dx}{1+\sqrt x}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-k1-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">u^2=x</span>, <span class="mx">dx=2u\,du</span>. (3p)</p><p><span class="mx">\displaystyle \int\frac{2u}{1+u}du=2\int\big(1-\frac1{1+u}\big)du=2u-2\ln(1+u)</span>. (5p)</p><p><span class="mx">2\sqrt x-2\ln(1+\sqrt x)+C</span>. (2p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-k2" data-puan="10">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">10 puan</span></div>
+<p><span class="mx">u=\tan\frac x2</span> (<span class="mx">-\pi&lt;x&lt;\pi</span>) dönüşümünde <span class="mx">dx</span>, <span class="mx">\sin x</span> ve <span class="mx">\cos x</span>'i <span class="mx">u</span> cinsinden türetiniz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-k2-s"><span class="sn">1.</span> <span class="pts">10 puan</span>
+<p><span class="mx">x=2\arctan u</span> ⇒ <span class="mx">dx=\frac{2du}{1+u^2}</span>. (3p)</p><p>Üçgen: <span class="mx">\sin\frac x2=\frac u{\sqrt{1+u^2}}</span>, <span class="mx">\cos\frac x2=\frac1{\sqrt{1+u^2}}</span>. (3p)</p><p><span class="mx">\sin x=2\sin\frac x2\cos\frac x2=\frac{2u}{1+u^2}</span>, <span class="mx">\cos x=\cos^2\frac x2-\sin^2\frac x2=\frac{1-u^2}{1+u^2}</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-o1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int\frac{e^{3x}}{1+e^x}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-o1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">e^{3x}dx=e^{2x}\cdot e^xdx</span>; <span class="mx">u=1+e^x</span>, <span class="mx">du=e^xdx</span>, <span class="mx">e^{2x}=(u-1)^2</span>. (5p)</p><p><span class="mx">\displaystyle \int\frac{(u-1)^2}u du=\int\big(u-2+\frac1u\big)du=\frac{u^2}2-2u+\ln|u|</span>. (6p)</p><p><span class="mx">\frac{(1+e^x)^2}2-2(1+e^x)+\ln(1+e^x)+C</span>. (4p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-o2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\displaystyle\int_0^{\pi/2}\frac{dx}{2+\cos x}</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-o2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">u=\tan\frac x2</span>: <span class="mx">dx=\frac{2du}{1+u^2}</span>, <span class="mx">\cos x=\frac{1-u^2}{1+u^2}</span>; sınırlar <span class="mx">0\to1</span>. (5p)</p><p><span class="mx">2+\cos x=\frac{3+u^2}{1+u^2}</span> ⇒ <span class="mx">\int_0^1\frac{2du}{3+u^2}</span>. (5p)</p><p><span class="mx">\frac2{\sqrt3}\arctan\frac u{\sqrt3}\Big|_0^1=\frac2{\sqrt3}\cdot\frac\pi6=\frac\pi{3\sqrt3}</span>. (5p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-o3" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p><span class="mx">\text{arsinh}\,x=\ln\big(x+\sqrt{x^2+1}\big)</span> olduğunu gösteriniz. Ardından <span class="mx">x=\sinh u</span> dönüşümüyle <span class="mx">\displaystyle\int\frac{dx}{\sqrt{x^2+1}}</span> integralini bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-o3-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">x=\sinh u=\frac{e^u-e^{-u}}2</span> ⇒ <span class="mx">e^{2u}-2xe^u-1=0</span> ⇒ <span class="mx">e^u=x\pm\sqrt{x^2+1}</span>; <span class="mx">e^u&gt;0</span> ⇒ <span class="mx">+</span>. (7p)</p><p><span class="mx">dx=\cosh u\,du</span>, <span class="mx">\sqrt{x^2+1}=\cosh u</span> (<span class="mx">\cosh^2-\sinh^2=1</span>, <span class="mx">\cosh&gt;0</span>) ⇒ <span class="mx">\displaystyle \int du=u</span>. (5p)</p><p><span class="mx">\ln\big(x+\sqrt{x^2+1}\big)+C</span>. (3p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-z1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">f:[1,\infty)\to\mathbb R</span> sürekli ve her <span class="mx">x\in(0,\frac\pi2)</span> için <span class="mx">\displaystyle\int_0^{\tan x}f\big(\sqrt{1+t^2}\big)dt+\int_0^xf(\sec t)\,dt=\sin x</span> ise <span class="mx">f(x)</span>'i bulunuz.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-z1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>Türev (Konu 4): <span class="mx">f(\sqrt{1+\tan^2x})\sec^2x+f(\sec x)=\cos x</span>. (7p)</p><p><span class="mx">x\in(0,\frac\pi2)</span> ⇒ <span class="mx">\sqrt{1+\tan^2x}=\sec x</span> ⇒ <span class="mx">f(\sec x)(1+\sec^2x)=\cos x=\frac1{\sec x}</span>. (7p)</p><p><span class="mx">s=\sec x\in(1,\infty)</span>: <span class="mx">f(s)=\frac1{s(1+s^2)}</span>; süreklilikle <span class="mx">s=1</span>'de de geçerli. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-z2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">\displaystyle\int\sqrt{1-e^x}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-z2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">u^2=1-e^x</span>: <span class="mx">2u\,du=-e^xdx</span> ⇒ <span class="mx">dx=\frac{2u\,du}{u^2-1}</span>. (6p)</p><p><span class="mx">\displaystyle \int\frac{2u^2}{u^2-1}du=2\int\big(1+\frac1{u^2-1}\big)du=2u+\ln\Big|\frac{u-1}{u+1}\Big|</span>. (8p)</p><p><span class="mx">2\sqrt{1-e^x}+\ln\Big|\frac{\sqrt{1-e^x}-1}{\sqrt{1-e^x}+1}\Big|+C</span>. (6p)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u10-z3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><span class="mx">f(x)=2x-\sqrt{x^2+2x}</span> eğrisinin <span class="mx">x\to\infty</span> için eğik asimptotu <span class="mx">y=ax+b</span> olsun. <span class="mx">\displaystyle\int_b^a\frac{\arctan x}{x^2+1}\,dx</span> integralini hesaplayınız.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u10-z3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">a=\lim_{x\to\infty}\frac{f(x)}x=2-1=1</span>. (5p)</p><p><span class="mx">\displaystyle b=\lim_{x\to\infty}\big(x-\sqrt{x^2+2x}\big)=\lim\frac{-2x}{x+\sqrt{x^2+2x}}=-1</span>. (6p)</p><p><span class="mx">u=\arctan x</span>: <span class="mx">\int_{-1}^1\frac{\arctan x}{x^2+1}dx=\frac12(\arctan x)^2\Big|_{-1}^1=0</span> (integrand tek). (9p)</p></div></div></details>
 </div>
 </section>
 <script>window.MBDN={"k":"MAT1142","b":"vize","R":{},"S":{}};</script>
