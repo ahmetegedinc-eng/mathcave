@@ -1030,6 +1030,13 @@
       "sinav": "genel",
       "gizli": false,
       "eklendi": "2026-12-05"
+    },
+    {
+      "id": "cheat",
+      "bolum": "notlar",
+      "sinav": "genel",
+      "gizli": false,
+      "eklendi": "2026-12-05"
     }
   ]
 }
