@@ -558,3 +558,66 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", uygula);
   else uygula();
 })();
+
+/*
+ * Telefonda yana kayma olmasın: geniş formül ve tablolar sayfayı genişletmek yerine kendi içinde kaydırılır.
+ *  - tablolar kendi kutusunda yatay kaydırılır
+ *  - .steps (Adım | açıklama) dar ekranda alt alta dizilir, uzun adım adları kırılır
+ *  - satır içi formül (.mx ya da $…$) bulunduğu satırdan genişse ayrı satıra alınır ve kendi içinde kaydırılır
+ */
+(function () {
+  "use strict";
+  var doc = document;
+  var st = doc.createElement("style");
+  st.textContent =
+    // Henüz işlenmemiş formülün ham metni (KaTeX ekrana yaklaşınca işler) satırı taşırmasın.
+    ".mx:not(:has(.katex)){word-break:break-all}" +
+    ".mx-genis{display:block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;margin:.35em 0;padding-bottom:2px;text-align:left}" +
+    // Her ekranda: iki sütunlu özet kutuları ve uzun adım adları sayfayı genişletmesin.
+    ".cheat>*{min-width:0}.cheat table{display:block;max-width:100%;overflow-x:auto}" +
+    ".steps>b{max-width:22em;white-space:normal!important}" +
+    // Uzun, boşluksuz metin (ör. henüz işlenmemiş $…$ formülü) satırı taşırmasın; normal kelimeler etkilenmez.
+    "section.sheet{overflow-wrap:anywhere}" +
+    "@media (max-width:760px){" +
+      "main table,section.sheet table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}" +
+      ".steps{grid-template-columns:minmax(0,1fr)!important}" +
+      ".cheat{grid-template-columns:minmax(0,1fr)!important}.cheat>*{min-width:0}" +
+      ".steps>*{min-width:0}.steps>b{white-space:normal!important}" +
+      "img,svg,figure,video,canvas{max-width:100%}" +
+    "}" +
+    "@media print{.mx-genis{overflow:visible}}";
+  doc.head.appendChild(st);
+
+  // Formül zaten kendi içinde kayan bir kutudaysa (tablo, .mathblock, .steps, .pq …) sayfayı taşırmaz.
+  function kapsaniyor(e) {
+    for (var p = e.parentElement; p && p !== doc.body; p = p.parentElement) {
+      if (p.tagName === "TABLE" || p.tagName === "TD" || p.tagName === "TH") return true;
+      var o = getComputedStyle(p).overflowX;
+      if (o !== "visible" && o !== "clip") return true;
+    }
+    return false;
+  }
+  var bekleyen = null;
+  function denetle() {
+    bekleyen = null;
+    var adaylar = doc.querySelectorAll(".mx:not(.d):not(.mx-genis), .katex:not(.mx .katex):not(.katex-display .katex):not(.mx-genis)");
+    var genis = [];
+    for (var i = 0; i < adaylar.length; i++) {
+      var e = adaylar[i];
+      if (!e.querySelector || (e.classList.contains("mx") && !e.querySelector(".katex"))) continue;  // henüz işlenmemiş
+      var r = e.getBoundingClientRect();
+      if (!r.width) continue;
+      // Yalnızca kutusunun ya da sayfa kâğıdının sağ kenarını gerçekten aşanlar.
+      var sayfa = e.closest(".box, section.sheet") || doc.body;
+      var sr = sayfa.getBoundingClientRect(), scs = getComputedStyle(sayfa);
+      var sag = Math.min(doc.documentElement.clientWidth, sr.right - parseFloat(scs.paddingRight || 0));
+      if (r.right > sag + 1 && !kapsaniyor(e)) genis.push(e);
+    }
+    for (var j = 0; j < genis.length; j++) genis[j].classList.add("mx-genis");
+  }
+  function planla() { if (!bekleyen) bekleyen = setTimeout(denetle, 150); }
+  // KaTeX formülleri sonradan (kaydırdıkça) işlediği için değişiklikleri izle.
+  new MutationObserver(planla).observe(doc.documentElement, { childList: true, subtree: true });
+  window.addEventListener("resize", planla);
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", planla); else planla();
+})();
