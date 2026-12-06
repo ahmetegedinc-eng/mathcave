@@ -1,4 +1,4 @@
-<section class="sheet" id="u14"><div class="tab ">Unit 14 · Konu Anlatımı</div><h2 class="title">14. Power Series Solutions About an Ordinary Point<small>analitik fonksiyon · sıradan ve tekil nokta · iki bağımsız seri çözüm teoremi · indis kaydırma ve indirgeme bağıntısı · 30 Kasım dersi · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<section class="sheet" id="u14"><div class="tab ">Unit 14 · Konu Anlatımı</div><h2 class="title">14. Power Series Solutions About an Ordinary Point<small>analitik fonksiyon · sıradan ve tekil nokta · iki bağımsız seri çözüm teoremi · indis kaydırma ve indirgeme bağıntısı · başlangıç değer problemi · değişken değiştirme · 30 Kasım ve 4 Aralık dersleri · her bölümden sonra çözümlü alıştırmalar</small></h2>
 <p>Up to now every second-order linear equation we solved had <strong>constant</strong> coefficients (Units 9–11) or was a Cauchy–Euler equation (Unit 12). An equation such as <span class="mx">y''-xy=0</span> is neither: its solutions are not built from <span class="mx">e^{mx}</span>, <span class="mx">\sin</span>, <span class="mx">\cos</span> or <span class="mx">x^m</span>. In this unit we look for the solution as a <strong>power series</strong> and compute its coefficients one by one.</p>
 <div class="box idea"><span class="lab">Idea — let the equation compute the Taylor coefficients</span>
 <p>Write the unknown solution as <span class="mx">y=c_0+c_1x+c_2x^2+\cdots</span>. Put it into the equation. The result is a power series that must be <strong>identically zero</strong>, so every coefficient must be zero. This gives equations among <span class="mx">c_0,c_1,c_2,\dots</span>; usually a rule that computes each <span class="mx">c_n</span> from earlier ones (a <strong>recurrence relation</strong>). <span class="mx">c_0=y(0)</span> and <span class="mx">c_1=y'(0)</span> stay free: they are the two arbitrary constants of a second-order equation.</p></div>
@@ -225,6 +225,149 @@
 <span class="ans"><span class="mx">y=1+\dfrac{(x-1)^3}{6}+\dfrac{(x-1)^6}{180}+\dfrac{(x-1)^9}{12960}+\cdots</span></span>
 <p class="trn"><span class="mx">x_0=1</span> verildiğinde başlangıç değerleri yine <span class="mx">c_0=y(1)</span>, <span class="mx">c_1=y'(1)</span> olur. <span class="mx">t=x-1</span> koyunca denklem tanıdık Airy denklemine dönüştü, bağıntıyı yeniden türetmeye gerek kalmadı.</p></div></details></div>
 </div>
+<h3 class="ch" id="u14-full">14.4 A full example step by step: separating the extra terms <span class="gun">4 Aralık</span></h3>
+<p>In 14.3 the recurrence came out quickly. When the sums start at different indices, we must write the first few terms separately. This lecture shows the procedure on one example in full detail.</p>
+<div class="box recipe"><span class="lab">Recall — the index shift rule</span>
+<div class="mathblock"><span class="mx d">\sum_{n=a}^{b}c_n\,x^{n}=\sum_{n=a+c}^{b+c}c_{n-c}\,x^{n-c}</span></div>
+<p>Replacing <span class="mx">n</span> by <span class="mx">n-c</span> inside the sum is compensated by adding <span class="mx">c</span> to both limits. Example: in <span class="mx">\sum_{n=0}^{\infty}c_nx^{n+2}</span> put <span class="mx">n=m-2</span>. Then <span class="mx">n=0\Rightarrow m=2</span> and <span class="mx">n=\infty\Rightarrow m=\infty</span>:</p>
+<div class="mathblock"><span class="mx d">\sum_{n=0}^{\infty}c_nx^{n+2}=\sum_{m=2}^{\infty}c_{m-2}\,x^{m}</span></div>
+<p>Since <span class="mx">m</span> is only a dummy name, we may write <span class="mx">n</span> again: <span class="mx">\sum_{n=2}^{\infty}c_{n-2}x^n</span>.</p></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — kaydırma kuralı</span>
+<p>Toplam indisinin adı önemsizdir (“kukla değişken”). <span class="mx">n</span>'yi <span class="mx">m-2</span> ile değiştirirsen her yerde değiştirirsin: katsayıda <span class="mx">c_{m-2}</span>, üste <span class="mx">x^{m}</span>, sınırlarda <span class="mx">n=0\to m=2</span>. Sonra <span class="mx">m</span> yerine yine <span class="mx">n</span> yazabilirsin. Kısaca: <strong>üsten ne çıkarırsan sınırlara o kadar ekle.</strong></p></div>
+
+<div class="box ex"><span class="lab">Example 8 — <span class="mx">\dfrac{d^2y}{dx^2}+x\dfrac{dy}{dx}+(x^2+2)y=0</span> about <span class="mx">x_0=0</span></span>
+<p><strong>Ordinary point?</strong> <span class="mx">a_0(x)=1</span> never vanishes, so every point is ordinary and the series converges for all <span class="mx">x</span>.</p>
+<p><strong>Step 1 — assume the series.</strong> The power series solution about <span class="mx">x_0=a</span> has the form <span class="mx">\sum c_n(x-a)^n</span>; about <span class="mx">x_0=0</span> it is</p>
+<div class="mathblock"><span class="mx d">y=\sum_{n=0}^{\infty}c_nx^n,\qquad y'=\sum_{n=1}^{\infty}c_n\,n\,x^{n-1},\qquad y''=\sum_{n=2}^{\infty}c_n\,n(n-1)\,x^{n-2}</span></div>
+<p>where <span class="mx">c_0,c_1,c_2,\dots</span> are the coefficients of the power series.</p>
+<p><strong>Step 2 — substitute.</strong></p>
+<div class="mathblock"><span class="mx d">\sum_{n=2}^{\infty}c_nn(n-1)x^{n-2}+x\sum_{n=1}^{\infty}c_nnx^{n-1}+(x^2+2)\sum_{n=0}^{\infty}c_nx^n=0</span></div>
+<p>Multiply the coefficients into the sums (<span class="mx">x\cdot x^{n-1}=x^n</span>, <span class="mx">x^2\cdot x^n=x^{n+2}</span>):</p>
+<div class="mathblock"><span class="mx d">\sum_{n=2}^{\infty}c_nn(n-1)x^{n-2}+\sum_{n=1}^{\infty}c_nnx^{n}+\sum_{n=0}^{\infty}c_nx^{n+2}+2\sum_{n=0}^{\infty}c_nx^{n}=0</span></div>
+<p><strong>Step 3 — make every power <span class="mx">x^n</span>.</strong> First sum: <span class="mx">n\to n+2</span>; third sum: <span class="mx">n\to n-2</span>.</p>
+<div class="mathblock"><span class="mx d">\sum_{n=0}^{\infty}c_{n+2}(n+2)(n+1)x^{n}+\sum_{n=1}^{\infty}c_nnx^{n}+\sum_{n=2}^{\infty}c_{n-2}x^{n}+2\sum_{n=0}^{\infty}c_nx^{n}=0</span></div>
+<p><strong>Step 4 — same starting index.</strong> The sums start at <span class="mx">0,1,2,0</span>. The largest start is <span class="mx">n=2</span>, so the <span class="mx">n=0</span> and <span class="mx">n=1</span> terms are written separately (“extra” terms):</p>
+<div class="mathblock"><span class="mx d">\underbrace{c_2\cdot2\cdot1}_{n=0}+\underbrace{c_3\cdot3\cdot2\,x}_{n=1}+\underbrace{c_1\cdot1\cdot x}_{n=1}+\underbrace{2c_0}_{n=0}+\underbrace{2c_1x}_{n=1}+\sum_{n=2}^{\infty}\Big[c_{n+2}(n+2)(n+1)+c_nn+c_{n-2}+2c_n\Big]x^n=0</span></div>
+<p>Group by powers: <span class="mx">(2c_2+2c_0)+(6c_3+3c_1)x+\sum_{n\ge2}[\cdots]x^n=0</span>. The right side is <span class="mx">0+0\cdot x+0\cdot x^2+\cdots</span>, so every bracket is zero.</p>
+<p><strong>Step 5 — read off the equations.</strong></p>
+<div class="steps"><b><span class="mx">x^0</span></b><div><span class="mx">2c_2+2c_0=0\ \Rightarrow\ c_2=-c_0</span></div>
+<b><span class="mx">x^1</span></b><div><span class="mx">6c_3+3c_1=0\ \Rightarrow\ c_3=-\tfrac12c_1</span></div>
+<b><span class="mx">x^n,\ n\ge2</span></b><div><span class="mx">c_{n+2}(n+2)(n+1)+(n+2)c_n+c_{n-2}=0</span></div></div>
+<div class="mathblock"><span class="mx d">c_{n+2}=-\frac{(n+2)c_n+c_{n-2}}{(n+2)(n+1)},\qquad n=2,3,4,\dots</span></div>
+<p><strong>Step 6 — compute the coefficients.</strong></p>
+<div class="steps"><b><span class="mx">n=2</span></b><div><span class="mx">c_4=-\dfrac{4c_2+c_0}{4\cdot3}=-\dfrac{-4c_0+c_0}{12}=\dfrac{3c_0}{12}=\dfrac{c_0}{4}</span></div>
+<b><span class="mx">n=3</span></b><div><span class="mx">c_5=-\dfrac{5c_3+c_1}{5\cdot4}=-\dfrac{-\frac52c_1+c_1}{20}=\dfrac{\frac32c_1}{20}=\dfrac{3c_1}{40}</span></div>
+<b><span class="mx">n=4</span></b><div><span class="mx">c_6=-\dfrac{6c_4+c_2}{6\cdot5}=-\dfrac{\frac32c_0-c_0}{30}=-\dfrac{c_0}{60}</span></div>
+<b><span class="mx">n=5</span></b><div><span class="mx">c_7=-\dfrac{7c_5+c_3}{7\cdot6}=-\dfrac{\frac{21}{40}c_1-\frac12c_1}{42}=-\dfrac{c_1}{1680}</span></div></div>
+<p><strong>Step 7 — write the solution and split it.</strong></p>
+<div class="mathblock"><span class="mx d">y=c_0+c_1x\underbrace{-c_0}_{c_2}x^2\underbrace{-\tfrac12c_1}_{c_3}x^3+\underbrace{\tfrac{c_0}{4}}_{c_4}x^4+\underbrace{\tfrac{3c_1}{40}}_{c_5}x^5+\cdots</span></div>
+<span class="ansbox"><span class="mx">y=c_0\Big(1-x^2+\dfrac{x^4}{4}-\dfrac{x^6}{60}+\cdots\Big)+c_1\Big(x-\dfrac{x^3}{2}+\dfrac{3x^5}{40}-\dfrac{x^7}{1680}+\cdots\Big)</span>, valid for all <span class="mx">x</span>.</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 8'de ne yaptık?</span><ul>
+<li><strong>Neden “fazladan” terimler?</strong> Toplamlar <span class="mx">n=0</span>, <span class="mx">1</span>, <span class="mx">2</span>, <span class="mx">0</span>'dan başlıyor. Hepsini tek bir <span class="mx">\sum</span> altında toplamak için ortak başlangıç gerekir; en büyüğü <span class="mx">n=2</span>. Bu yüzden <span class="mx">n=2</span>'den önce başlayan toplamların <span class="mx">n=0</span> ve <span class="mx">n=1</span> terimlerini dışarı yazdık. Hangi toplamdan kaç terim çıkacağını yazmadan önce işaretle (tahtadaki gibi: ilk toplamdan <span class="mx">n=0,1</span>; ikinciden <span class="mx">n=1</span>; sonuncudan <span class="mx">n=0,1</span>).</li>
+<li><strong>Neden her köşeli parantez sıfır?</strong> Sağ taraf <span class="mx">0=0+0x+0x^2+\cdots</span>. İki kuvvet serisi eşitse karşılıklı katsayılar eşittir; bu yüzden sabit terim, <span class="mx">x</span>'in katsayısı ve genel terimin katsayısı ayrı ayrı <span class="mx">0</span>.</li>
+<li><strong>Üç terimli bağıntı:</strong> <span class="mx">c_{n+2}</span> hem <span class="mx">c_n</span>'e hem <span class="mx">c_{n-2}</span>'ye bağlı. Ama indisler hep 2'şer farklı olduğu için çiftler yalnızca <span class="mx">c_0</span>'dan, tekler yalnızca <span class="mx">c_1</span>'den çıkar. Çözümü bu yüzden kolayca <span class="mx">c_0(\dots)+c_1(\dots)</span> diye ayırabildik.</li>
+<li><strong>Kesirli hesap:</strong> <span class="mx">c_5</span>'te önce payı sadeleştir: <span class="mx">5\cdot(-\frac12c_1)+c_1=-\frac32c_1</span>; eksiyle çarpınca <span class="mx">+\frac32c_1</span>, <span class="mx">20</span>'ye bölünce <span class="mx">\frac{3c_1}{40}</span>.</li>
+</ul></div>
+</div>
+<div class="box prac"><span class="lab">Practice — full solutions</span>
+<div class="pq"><span class="no">C1.</span>Re-index so the power is <span class="mx">x^n</span>: (a) <span class="mx">\sum_{n=0}^\infty c_nx^{n+3}</span> (b) <span class="mx">\sum_{n=3}^\infty n(n-1)c_nx^{n-3}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>(a)</b><div><span class="mx">n\to n-3</span>, limits <span class="mx">+3</span>: <span class="mx">\sum_{n=3}^\infty c_{n-3}x^n</span></div>
+<b>(b)</b><div><span class="mx">n\to n+3</span>, limits <span class="mx">-3</span>: <span class="mx">\sum_{n=0}^\infty (n+3)(n+2)c_{n+3}x^n</span></div></div>
+<p class="trn">Kural: üste <span class="mx">+3</span> varsa sınırlara <span class="mx">+3</span> eklenir ve katsayılardaki her <span class="mx">n</span>, <span class="mx">n-3</span> olur. Üste <span class="mx">-3</span> varsa tersi.</p></div></details></div>
+<div class="pq"><span class="no">C2.</span>Using Example 8, write the first six terms of the solution with <span class="mx">y(0)=1,\ y'(0)=-1</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">c_0=1</span>, <span class="mx">c_1=-1</span>; put them into the general solution.
+<span class="ans"><span class="mx">y=1-x-x^2+\dfrac{x^3}{2}+\dfrac{x^4}{4}-\dfrac{3x^5}{40}+\cdots</span></span>
+<p class="trn">Başlangıç değerleri yalnızca <span class="mx">c_0</span> ve <span class="mx">c_1</span>'i belirler; geri kalan her şey bağıntıdan gelir. Bağıntıyı yeniden çözmeye gerek yok.</p></div></details></div>
+<div class="pq"><span class="no">C3.</span>Find the recurrence relation and the first two nonzero terms of each solution of <span class="mx">y''+x^2y'+2xy=0</span> about <span class="mx">0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Substitute</b><div><span class="mx">\sum_{n=0}^\infty(n+2)(n+1)c_{n+2}x^n+\sum_{n=2}^\infty(n-1)c_{n-1}x^n+2\sum_{n=1}^\infty c_{n-1}x^n=0</span></div>
+<b>Extra terms</b><div><span class="mx">n=0</span>: <span class="mx">2c_2=0</span>. <span class="mx">n=1</span>: <span class="mx">6c_3+2c_0=0\Rightarrow c_3=-\frac{c_0}{3}</span></div>
+<b><span class="mx">n\ge2</span></b><div><span class="mx">(n+2)(n+1)c_{n+2}+(n+1)c_{n-1}=0\Rightarrow c_{n+2}=-\dfrac{c_{n-1}}{n+2}</span> (also true for <span class="mx">n=1</span>)</div>
+<b>Terms</b><div><span class="mx">c_4=-\frac{c_1}{4},\ c_5=0,\ c_6=-\frac{c_3}{6}=\frac{c_0}{18},\ c_7=-\frac{c_4}{7}=\frac{c_1}{28}</span></div></div>
+<span class="ans"><span class="mx">y=c_0\Big(1-\dfrac{x^3}{3}+\dfrac{x^6}{18}-\cdots\Big)+c_1\Big(x-\dfrac{x^4}{4}+\dfrac{x^7}{28}-\cdots\Big)</span></span>
+<p class="trn">İkinci ve üçüncü toplam <span class="mx">c_{n-1}</span> içeriyor; bunları birleştirmeden önce başlangıçları eşitle. <span class="mx">(n-1)+2=n+1</span> çarpanı paydadaki <span class="mx">(n+1)</span> ile sadeleşiyor.</p></div></details></div>
+<div class="pq"><span class="no">C4.</span>Show that <span class="mx">(x^2+1)y''-4xy'+6y=0</span> has two polynomial solutions and find the general solution. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Coefficient of <span class="mx">x^n</span></b><div><span class="mx">(n+2)(n+1)c_{n+2}+\big[n(n-1)-4n+6\big]c_n=0</span></div>
+<b>Factor</b><div><span class="mx">n^2-5n+6=(n-2)(n-3)\Rightarrow c_{n+2}=-\dfrac{(n-2)(n-3)}{(n+2)(n+1)}c_n</span></div>
+<b>Even</b><div><span class="mx">c_2=-3c_0</span>, <span class="mx">c_4=0\cdot c_2=0</span> ⇒ stops</div>
+<b>Odd</b><div><span class="mx">c_3=-\frac{(-1)(-2)}{6}c_1=-\frac{c_1}{3}</span>, <span class="mx">c_5=0\cdot c_3=0</span> ⇒ stops</div></div>
+<span class="ans"><span class="mx">y=c_0(1-3x^2)+c_1\Big(x-\dfrac{x^3}{3}\Big)</span></span>, valid for all <span class="mx">x</span>.
+<p class="trn">Pay <span class="mx">n=2</span>'de ve <span class="mx">n=3</span>'te sıfır oluyor; iki zincir de kesiliyor ve iki çözüm de polinom çıkıyor. Kontrol: <span class="mx">y=1-3x^2</span>: <span class="mx">(x^2+1)(-6)-4x(-6x)+6(1-3x^2)=0</span> ✓. Polinom çözüm her yerde geçerlidir.</p></div></details></div>
+</div>
+
+<h3 class="ch" id="u14-ivp">14.5 Initial value problems and the change of variable <span class="gun">4 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 9 — <span class="mx">(x^2-1)y''+3xy'+xy=0,\quad y(0)=4,\ y'(0)=6</span></span>
+<p><strong>Ordinary point?</strong> <span class="mx">a_0=x^2-1=0\iff x=\pm1</span>, so <span class="mx">x_0=0</span> is ordinary and the series is valid at least for <span class="mx">|x|\lt1</span>.</p>
+<p>Let <span class="mx">y=\sum_{n=0}^\infty c_nx^n</span> be the power series solution. Substituting gives</p>
+<div class="mathblock"><span class="mx d">(x^2-1)\sum_{n=2}^{\infty}c_nn(n-1)x^{n-2}+3x\sum_{n=1}^{\infty}c_nnx^{n-1}+x\sum_{n=0}^{\infty}c_nx^n=0</span></div>
+<div class="mathblock"><span class="mx d">\sum_{n=2}^{\infty}c_nn(n-1)x^{n}-\sum_{n=2}^{\infty}c_nn(n-1)x^{n-2}+3\sum_{n=1}^{\infty}c_nnx^{n}+\sum_{n=0}^{\infty}c_nx^{n+1}=0</span></div>
+<p>Shift the second (<span class="mx">n\to n+2</span>) and the fourth (<span class="mx">n\to n-1</span>):</p>
+<div class="mathblock"><span class="mx d">\sum_{n=2}^{\infty}c_nn(n-1)x^{n}-\sum_{n=0}^{\infty}c_{n+2}(n+2)(n+1)x^{n}+3\sum_{n=1}^{\infty}c_nnx^{n}+\sum_{n=1}^{\infty}c_{n-1}x^{n}=0</span></div>
+<p>Write the <span class="mx">n=0</span> and <span class="mx">n=1</span> terms separately:</p>
+<div class="mathblock"><span class="mx d">-2c_2-6c_3x+3c_1x+c_0x+\sum_{n=2}^{\infty}\Big[c_nn(n-1)-c_{n+2}(n+2)(n+1)+3c_nn+c_{n-1}\Big]x^n=0</span></div>
+<div class="steps"><b><span class="mx">x^0</span></b><div><span class="mx">-2c_2=0\Rightarrow c_2=0</span></div>
+<b><span class="mx">x^1</span></b><div><span class="mx">-6c_3+3c_1+c_0=0\Rightarrow c_3=\dfrac{c_0+3c_1}{6}</span></div>
+<b><span class="mx">n\ge2</span></b><div><span class="mx">n(n-1)+3n=n(n+2)</span>, so <span class="mx">c_{n+2}=\dfrac{n(n+2)c_n+c_{n-1}}{(n+2)(n+1)}</span></div></div>
+<p>Initial conditions: <span class="mx">c_0=y(0)=4</span>, <span class="mx">c_1=y'(0)=6</span>.</p>
+<div class="steps"><b><span class="mx">c_3</span></b><div><span class="mx">\dfrac{4+18}{6}=\dfrac{11}{3}</span></div>
+<b><span class="mx">c_4</span> <span class="mx">(n=2)</span></b><div><span class="mx">\dfrac{8c_2+c_1}{12}=\dfrac{6}{12}=\dfrac12</span></div>
+<b><span class="mx">c_5</span> <span class="mx">(n=3)</span></b><div><span class="mx">\dfrac{15c_3+c_2}{20}=\dfrac{55}{20}=\dfrac{11}{4}</span></div>
+<b><span class="mx">c_6</span> <span class="mx">(n=4)</span></b><div><span class="mx">\dfrac{24c_4+c_3}{30}=\dfrac{12+\frac{11}{3}}{30}=\dfrac{47}{90}</span></div></div>
+<span class="ansbox"><span class="mx">y=4+6x+\dfrac{11}{3}x^3+\dfrac12x^4+\dfrac{11}{4}x^5+\dfrac{47}{90}x^6+\cdots</span>, valid for <span class="mx">-1\lt x\lt1</span>.</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 9 (derste evde bitirilmek üzere bırakılan kısım)</span><ul>
+<li><strong><span class="mx">(x^2-1)</span>'i dağıtmak</strong> iki toplam verir: <span class="mx">x^2y''</span> (üs <span class="mx">n</span>, kaydırma yok) ve <span class="mx">-y''</span> (üs <span class="mx">n-2</span>, kaydır). Eksi işaretini ikinci toplamın önünde tutmayı unutma.</li>
+<li><strong>Katsayıları topla:</strong> genel terimde <span class="mx">c_n</span>'nin katsayısı <span class="mx">n(n-1)+3n=n^2+2n=n(n+2)</span>. Bağıntıda <span class="mx">c_{n+2}</span>'yi yalnız bırakırken eksi işaretinden dolayı sağ taraf pozitif çıkıyor.</li>
+<li><strong>Burada tek/çift ayrımı yok:</strong> <span class="mx">c_{n+2}</span> hem <span class="mx">c_n</span>'e hem <span class="mx">c_{n-1}</span>'e bağlı (indis farkı 2 ve 3). Bu yüzden katsayıları sırayla, sayısal olarak hesapladık. Başlangıç değerleri verildiğinde sınavda genellikle “ilk birkaç terim” istenir.</li>
+<li><strong>Genel çözüm</strong> (başlangıç değeri olmadan): <span class="mx">y=c_0\big(1+\frac{x^3}{6}+\frac{x^5}{8}+\cdots\big)+c_1\big(x+\frac{x^3}{2}+\frac{x^4}{12}+\frac{3x^5}{8}+\cdots\big)</span>. <span class="mx">c_0=4,\ c_1=6</span> koyunca yukarıdaki sonuç çıkar.</li>
+</ul></div>
+</div>
+<div class="box note"><span class="lab">Remark — if the ordinary point is not zero</span>
+<p>If the initial conditions are given at some <span class="mx">x_0\neq0</span>, we look for a solution <span class="mx">\sum c_n(x-x_0)^n</span>. Instead of working with powers of <span class="mx">x-x_0</span>, we apply a simple <strong>change of variable</strong> <span class="mx">t=x-x_0</span>, which moves the point to <span class="mx">t=0</span>. Since <span class="mx">dt=dx</span>, <span class="mx">\dfrac{dy}{dx}=\dfrac{dy}{dt}</span> and <span class="mx">\dfrac{d^2y}{dx^2}=\dfrac{d^2y}{dt^2}</span>: only the coefficients change.</p></div>
+<div class="box ex"><span class="lab">Example 10 — <span class="mx">(x^2-1)y''+3xy'+xy=0,\quad y(2)=4,\ y'(2)=6</span></span>
+<p>The initial conditions are at <span class="mx">x_0=2</span> (an ordinary point: <span class="mx">2\neq\pm1</span>), so we assume <span class="mx">y=\sum c_n(x-2)^n</span>.</p>
+<div class="steps"><b>Change of variable</b><div><span class="mx">x-2=t</span>, <span class="mx">x=t+2</span>; <span class="mx">x=2\iff t=0</span>.</div>
+<b>New equation</b><div><span class="mx">\big((t+2)^2-1\big)\dfrac{d^2y}{dt^2}+3(t+2)\dfrac{dy}{dt}+(t+2)y=0,\quad y(0)=4,\ y'(0)=6</span></div>
+<b>Expand</b><div><span class="mx">(t^2+4t+3)y''+(3t+6)y'+(t+2)y=0</span></div></div>
+<p>Assume <span class="mx">y(t)=\sum_{n=0}^\infty c_nt^n</span> and apply the same steps. Each product, re-indexed to <span class="mx">t^n</span>:</p>
+<div class="mathblock"><span class="mx d">t^2y''\to n(n-1)c_n,\quad 4ty''\to4(n+1)n\,c_{n+1},\quad 3y''\to3(n+2)(n+1)c_{n+2}</span></div>
+<div class="mathblock"><span class="mx d">3ty'\to3n\,c_n,\quad 6y'\to6(n+1)c_{n+1},\quad ty\to c_{n-1},\quad 2y\to2c_n</span></div>
+<p>Coefficient of <span class="mx">t^n</span> (with <span class="mx">c_{-1}=0</span>):</p>
+<div class="mathblock"><span class="mx d">3(n+2)(n+1)c_{n+2}+2(n+1)(2n+3)c_{n+1}+(n^2+2n+2)c_n+c_{n-1}=0</span></div>
+<div class="steps"><b><span class="mx">n=0</span></b><div><span class="mx">6c_2+6c_1+2c_0=0\Rightarrow c_2=-\dfrac{36+8}{6}=-\dfrac{22}{3}</span></div>
+<b><span class="mx">n=1</span></b><div><span class="mx">18c_3+20c_2+5c_1+c_0=0\Rightarrow c_3=-\dfrac{-\frac{440}{3}+34}{18}=\dfrac{169}{27}</span></div>
+<b><span class="mx">n=2</span></b><div><span class="mx">36c_4+42c_3+10c_2+c_1=0\Rightarrow c_4=-\dfrac{440}{81}</span></div></div>
+<p>Finally substitute back <span class="mx">t=x-2</span>.</p>
+<span class="ansbox"><span class="mx">y=4+6(x-2)-\dfrac{22}{3}(x-2)^2+\dfrac{169}{27}(x-2)^3-\dfrac{440}{81}(x-2)^4+\cdots</span>, valid at least for <span class="mx">|x-2|\lt1</span>, i.e. <span class="mx">1\lt x\lt3</span>.</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — değişken değiştirme</span><ul>
+<li><strong>Neden?</strong> <span class="mx">(x-2)^n</span> kuvvetleriyle doğrudan çalışmak mümkün ama katsayılardaki <span class="mx">x</span>'leri <span class="mx">(x-2)+2</span> diye yazmak gerekir; karışıklık çıkar. <span class="mx">t=x-2</span> koyunca problem bildiğimiz “<span class="mx">0</span> etrafında” probleme döner.</li>
+<li><strong>Türevler değişmez</strong>, çünkü <span class="mx">\frac{dt}{dx}=1</span>. Sadece katsayılarda <span class="mx">x</span> yerine <span class="mx">t+2</span> yazılır, başlangıç koşulları <span class="mx">t=0</span>'a taşınır: <span class="mx">y(2)=4\to y(0)=4</span>.</li>
+<li><strong>Bağıntı dört terimli</strong> çıktı (<span class="mx">c_{n+2},c_{n+1},c_n,c_{n-1}</span>), bu yüzden katsayıları tek tek hesapladık. <span class="mx">n=1</span>: <span class="mx">20c_2=-\frac{440}{3}</span>, <span class="mx">5c_1+c_0=34=\frac{102}{3}</span>, toplam <span class="mx">-\frac{338}{3}</span>; <span class="mx">c_3=\frac{338}{54}=\frac{169}{27}</span>.</li>
+<li><strong>Geçerlilik:</strong> tekil noktalar <span class="mx">x=\pm1</span>; <span class="mx">x_0=2</span>'ye en yakını <span class="mx">1</span>, uzaklık <span class="mx">1</span>. Sonucu <span class="mx">x</span> cinsinden yazmayı unutma.</li>
+</ul></div>
+</div>
+<div class="box prac"><span class="lab">Practice — initial value problems</span>
+<div class="pq"><span class="no">D1.</span>Rewrite <span class="mx">xy''+(x+1)y'-y=0,\ y(3)=1,\ y'(3)=0</span> as a problem at <span class="mx">t=0</span>. (Do not solve.) <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">t=x-3</span>, <span class="mx">x=t+3</span>. <span class="ans"><span class="mx">(t+3)y''+(t+4)y'-y=0,\ y(0)=1,\ y'(0)=0</span></span>
+<p class="trn">Yalnızca katsayılardaki <span class="mx">x</span>'ler değişir; türevler aynı kalır, başlangıç noktası <span class="mx">t=0</span> olur. <span class="mx">x_0=3</span> sıradan nokta (<span class="mx">a_0=x</span> yalnızca <span class="mx">0</span>'da sıfır).</p></div></details></div>
+<div class="pq"><span class="no">D2.</span>Find <span class="mx">c_2,c_3,c_4</span> for <span class="mx">y''+xy'+(x^2+2)y=0,\ y(0)=2,\ y'(0)=0</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">Example 8 with <span class="mx">c_0=2,\ c_1=0</span>: <span class="mx">c_2=-c_0</span>, <span class="mx">c_3=-\frac12c_1</span>, <span class="mx">c_4=\frac{c_0}4</span>. <span class="ans"><span class="mx">c_2=-2,\ c_3=0,\ c_4=\tfrac12</span></span>
+<p class="trn"><span class="mx">c_1=0</span> olduğu için bütün tek katsayılar sıfır; çözüm çift fonksiyon.</p></div></details></div>
+<div class="pq"><span class="no">D3.</span>Solve <span class="mx">y''-xy=0,\ y(1)=1,\ y'(1)=0</span>: find the first five nonzero terms. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Change</b><div><span class="mx">t=x-1</span>: <span class="mx">y''-(t+1)y=0</span>, <span class="mx">c_0=1,\ c_1=0</span></div>
+<b>Recurrence</b><div><span class="mx">(n+2)(n+1)c_{n+2}=c_n+c_{n-1}</span> (<span class="mx">c_{-1}=0</span>)</div>
+<b>Terms</b><div><span class="mx">c_2=\frac12,\ c_3=\frac{c_1+c_0}{6}=\frac16,\ c_4=\frac{c_2+c_1}{12}=\frac1{24},\ c_5=\frac{c_3+c_2}{20}=\frac1{30}</span></div></div>
+<span class="ans"><span class="mx">y=1+\dfrac{(x-1)^2}{2}+\dfrac{(x-1)^3}{6}+\dfrac{(x-1)^4}{24}+\dfrac{(x-1)^5}{30}+\cdots</span></span>, all <span class="mx">x</span>.
+<p class="trn">Dikkat: <span class="mx">x=t+1</span> olduğundan <span class="mx">xy=ty+y</span>; iki ayrı toplam verir (<span class="mx">c_{n-1}</span> ve <span class="mx">c_n</span>). Örnek 4'teki Airy bağıntısıyla karıştırma.</p></div></details></div>
+<div class="pq"><span class="no">D4.</span>For Example 9's equation <span class="mx">(x^2-1)y''+3xy'+xy=0</span>, find the solution with <span class="mx">y(0)=0,\ y'(0)=1</span> up to <span class="mx">x^5</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">c_0=0,\ c_1=1</span>: <span class="mx">c_2=0</span>, <span class="mx">c_3=\frac{0+3}{6}=\frac12</span>, <span class="mx">c_4=\frac{8\cdot0+1}{12}=\frac1{12}</span>, <span class="mx">c_5=\frac{15\cdot\frac12+0}{20}=\frac38</span>.
+<span class="ans"><span class="mx">y=x+\dfrac{x^3}{2}+\dfrac{x^4}{12}+\dfrac{3x^5}{8}+\cdots</span></span>, <span class="mx">|x|\lt1</span>.
+<p class="trn">Bu, genel çözümdeki <span class="mx">c_1</span>'li seridir. Bağıntı aynı, yalnızca başlangıç değerleri farklı.</p></div></details></div>
+<div class="pq"><span class="no">D5.</span>Solve <span class="mx">y''+(x-1)y'+y=0,\ y(1)=0,\ y'(1)=1</span> and identify the series. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Change</b><div><span class="mx">t=x-1</span>: <span class="mx">y''+ty'+y=0</span> (Example 6's equation), <span class="mx">c_0=0,\ c_1=1</span></div>
+<b>Recurrence</b><div><span class="mx">c_{n+2}=-\dfrac{c_n}{n+2}</span>; even terms <span class="mx">0</span></div>
+<b>Odd</b><div><span class="mx">c_3=-\frac13,\ c_5=\frac1{15},\ c_7=-\frac1{105}</span></div></div>
+<span class="ans"><span class="mx">y=(x-1)-\dfrac{(x-1)^3}{3}+\dfrac{(x-1)^5}{15}-\cdots=\sum_{m=0}^\infty\dfrac{(-1)^m(x-1)^{2m+1}}{1\cdot3\cdot5\cdots(2m+1)}</span></span>, all <span class="mx">x</span>.
+<p class="trn">Değişken değişince denklem tanıdık bir denkleme dönüştü; bağıntıyı yeniden türetmeye gerek kalmadı. Örnek 6'da <span class="mx">c_1=0</span> almıştık, burada <span class="mx">c_0=0</span>: bu sefer tek indisli zincir kalıyor.</p></div></details></div>
+</div>
 <div class="box tr"><span class="lab">Türkçe özet — 14. konuda bilmen gerekenler</span><ol>
 <li><strong>Normal biçim:</strong> <span class="mx">y''+P(x)y'+Q(x)y=0</span>, <span class="mx">P=\frac{a_1}{a_0}</span>, <span class="mx">Q=\frac{a_2}{a_0}</span>.</li>
 <li><strong>Analitik:</strong> Taylor serisi var ve bir aralıkta fonksiyona yakınsıyor. Polinomlar, <span class="mx">e^x</span>, <span class="mx">\sin x</span>, <span class="mx">\cos x</span> her yerde analitik; <span class="mx">\sqrt x</span>, <span class="mx">0</span>'da değil; rasyonel fonksiyon paydanın kökleri dışında analitik.</li>
@@ -232,5 +375,7 @@
 <li><strong>Teorem:</strong> sıradan noktada iki bağımsız seri çözüm vardır, <span class="mx">|x-x_0|\lt R</span>'de yakınsar; <span class="mx">R</span> en az en yakın (karmaşık dahil) tekil noktaya uzaklıktır.</li>
 <li><strong>Yöntem:</strong> <span class="mx">y=\sum c_nx^n</span> koy → indis kaydır (hepsi <span class="mx">x^k</span>) → başlangıçları eşitle → katsayıları sıfırla → <span class="mx">c_{k+2}=\dots</span> bağıntısı → <span class="mx">y=c_0y_1+c_1y_2</span>.</li>
 <li><strong>Başlangıç değerleri:</strong> <span class="mx">c_0=y(x_0)</span>, <span class="mx">c_1=y'(x_0)</span>. <span class="mx">x_0\neq0</span> ise <span class="mx">t=x-x_0</span>.</li>
+<li><strong>Başlangıçları farklı toplamlar:</strong> en büyük başlangıç indisini bul, ondan önceki terimleri (<span class="mx">n=0,1,\dots</span>) dışarı yaz; sabit terim, <span class="mx">x</span>'in katsayısı ve genel köşeli parantez ayrı ayrı <span class="mx">0</span>.</li>
+<li><strong>Değişken değiştirme:</strong> <span class="mx">t=x-x_0</span>, <span class="mx">x=t+x_0</span>; türevler aynı, yalnızca katsayılar ve başlangıç noktası değişir. Sonunda <span class="mx">t=x-x_0</span> geri koy.</li>
 </ol></div>
 </section>
