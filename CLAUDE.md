@@ -94,6 +94,9 @@ python3 araclar/defter-hazirla.py
    Konusunda `islendi`/`eklendi` olmayan testler "Bu hafta"da görünmez.
    Bir konu birden çok derse yayıldıysa (ör. dönme iki derste işlendi) ayrı konu sayfası açma: aynı konu sayfasında topla,
    her `h3` başlığına dersin gününü `<span class="gun">30 Kasım</span>` ile yaz; `islendi` konunun işlendiği bütün günlerin listesi olsun.
+   **Ders tarihi yalnızca bu etiketlerle verilir:** düz metne, alt başlığa (`<small>`) ya da kutu başlıklarına tarih yazılmaz
+   ("30 Kasım dersi", "(lecture, 24 Kasım)", "2 Aralık'ta…" yok; gerekirse "önceki derste" de). `defter-ek.js` gün etiketlerini
+   yalnızca bu hafta ve geçen hafta için gösterir, eskileri gizler. Çıkmış sınavların tarihleri (sınavın kimliği) kalabilir.
    Konu sayfası biçimi: ana metin İngilizce, her adımın altında Türkçe (`.box.tr` ya da `p.trn`); fikir kutusu `.box.idea`;
    her bölümden sonra `.box.prac` içinde `.pq` soruları (`.lv e|m|h` rozeti, `details.qs` çözüm). `.q` sınıfını kullanma (hata defteri).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).

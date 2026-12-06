@@ -528,3 +528,33 @@
     if (params.get("baslik")) doc.title = params.get("baslik");
   }
 })();
+
+/*
+ * Gün etiketleri (<span class="gun">30 Kasım</span>) yalnızca güncel dersler için görünür:
+ * bu hafta ve geçen hafta (pazartesi başlar; sitedeki "Bu hafta" sayfasıyla aynı aralık).
+ * Daha eski etiketler gizlenir; kaynakta durur, çünkü defter-hazirla.py o günün bölümlerini onlardan okur.
+ */
+(function () {
+  "use strict";
+  var AY = { "ocak": 0, "şubat": 1, "mart": 2, "nisan": 3, "mayıs": 4, "haziran": 5, "temmuz": 6,
+    "ağustos": 7, "eylül": 8, "ekim": 9, "kasım": 10, "aralık": 11 };
+  function uygula() {
+    var bugun = new Date(); bugun.setHours(0, 0, 0, 0);
+    var pzt = new Date(bugun); pzt.setDate(pzt.getDate() - ((pzt.getDay() + 6) % 7));
+    var bas = new Date(pzt); bas.setDate(bas.getDate() - 7);
+    var son = new Date(pzt); son.setDate(son.getDate() + 7);
+    var etiketler = document.querySelectorAll(".gun");
+    for (var i = 0; i < etiketler.length; i++) {
+      var e = etiketler[i];
+      var m = /(\d{1,2})\s+([^\s·,]+)/.exec(e.textContent);
+      var ay = m ? AY[m[2].toLocaleLowerCase("tr")] : undefined;
+      if (ay === undefined) continue;
+      var t = new Date(bugun.getFullYear(), ay, +m[1]);
+      // Yıl yazılmadığı için: bugünden çok sonraya düşen tarih geçen yıla aittir (ör. ocakta "30 Kasım").
+      if (t - bugun > 60 * 864e5) t.setFullYear(t.getFullYear() - 1);
+      if (t < bas || t >= son) e.style.display = "none";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", uygula);
+  else uygula();
+})();

@@ -1,7 +1,7 @@
 <section class="sheet" id="n-isothm">
   <div class="tab">1 · Ders Notları</div>
   <h3 class="ch">1.10 Isomorphism Theorems and Automorphisms</h3>
-  <p style="color:var(--muted);font-weight:700;margin-top:0">25 Kasım, 1 Aralık ve 2 Aralık dersleri · tahtadaki başlık: “5.2 Isomorphism and Correspondence Theorems” · her bölümden sonra çözümlü alıştırmalar</p>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">Tahtadaki başlık: “5.2 Isomorphism and Correspondence Theorems” · her bölümden sonra çözümlü alıştırmalar</p>
 
   <div class="box idea"><span class="lab">Idea — a homomorphism = “collapse the kernel”, then rename</span>
   <p>Take <span class="mx">f:\Z\to\Z_3</span>, <span class="mx">a\mapsto\overline a</span>. It sends the whole coset <span class="mx">3\Z</span> to <span class="mx">\overline0</span>, the whole coset <span class="mx">1+3\Z</span> to <span class="mx">\overline1</span>, and <span class="mx">2+3\Z</span> to <span class="mx">\overline2</span>. So <span class="mx">f</span> does two things:</p>
@@ -11,9 +11,9 @@
   <p class="trn">Her homomorfizma iki adımdır: önce çekirdeğin kosetlerini birer noktaya ezer (bölüm grubu), sonra bu noktalara birebir yeni isim verir. Bu yüzden <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>.</p></div>
 
   <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span>
-  <ul><li><b>25 Kasım · 1 Aralık:</b> birinci izomorfizma teoremi (homomorfizmanın temel teoremi), ispatı ve örnekleri; <span class="mx">\Z/n\Z\simeq\Z_n</span>.</li>
-  <li><b>1 Aralık:</b> ikinci izomorfizma teoremi <span class="mx">H/(H\cap K)\simeq HK/K</span>, ispatı ve <span class="mx">4\Z,6\Z</span> örneği.</li>
-  <li><b>2 Aralık:</b> otomorfizmalar <span class="mx">\operatorname{Aut}(G)</span>, iç otomorfizmalar <span class="mx">\operatorname{Inn}(G)</span>, normalleyen ve merkezleyen; uygulama: <span class="mx">N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)</span> ve <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</li></ul></div>
+  <ul><li>Birinci izomorfizma teoremi (homomorfizmanın temel teoremi), ispatı ve örnekleri; <span class="mx">\Z/n\Z\simeq\Z_n</span>.</li>
+  <li>İkinci izomorfizma teoremi <span class="mx">H/(H\cap K)\simeq HK/K</span>, ispatı ve <span class="mx">4\Z,6\Z</span> örneği.</li>
+  <li>Otomorfizmalar <span class="mx">\operatorname{Aut}(G)</span>, iç otomorfizmalar <span class="mx">\operatorname{Inn}(G)</span>, normalleyen ve merkezleyen; uygulama: <span class="mx">N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)</span> ve <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</li></ul></div>
 
   <!-- ============================================================ 1.10.1 -->
   <h4 class="sec" id="n-isothm-1">1.10.1 The first isomorphism theorem <span class="gun">25 Kasım</span><span class="gun">1 Aralık</span></h4>
@@ -30,7 +30,7 @@
   <b>Onto</b><div>Every element of <span class="mx">f(G)</span> is <span class="mx">f(a)=\varphi(aK)</span> for some <span class="mx">a\in G</span>.</div></div>
   Therefore <span class="mx">\varphi</span> is an isomorphism and <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>. <span class="qed">∎</span>
   <p class="trn">Tanım kosetin temsilcisini kullanıyor (<span class="mx">aK\mapsto f(a)</span>), bu yüzden iyi tanımlılık şart: <span class="mx">aK=bK</span> iken <span class="mx">f(a)=f(b)</span> olmalı. Güzel olan şu ki aynı denklik zinciri ters yönde okununca birebirliği de veriyor. 1.9.5'teki devirli grup ispatıyla aynı numara.</p></div>
-  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık) — <span class="mx">\Z/3\Z\simeq\Z_3</span>, and <span class="mx">\Z/n\Z\simeq\Z_n</span></span>
+  <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">\Z/3\Z\simeq\Z_3</span>, and <span class="mx">\Z/n\Z\simeq\Z_n</span></span>
   <div class="steps"><b>The map</b><div><span class="mx">f:\Z\to\Z_3</span>, <span class="mx">f(a)=\overline a\ (\mathrm{mod}\ 3)</span>, a homomorphism (Example 4 of 1.9.3 with 3).</div>
   <b>Kernel</b><div><span class="mx">\{a\in\Z\mid\overline a=\overline0\}=\{3k\mid k\in\Z\}=3\Z</span></div>
   <b>Image</b><div><span class="mx">f</span> is onto, so <span class="mx">f(\Z)=\Z_3</span>.</div>
@@ -85,7 +85,7 @@
   <b>Kernel</b><div><span class="mx">\operatorname{Ker}f=\{h\in H\mid f(h)=K\}=\{h\in H\mid hK=K\}=\{h\in H\mid h\in K\}=H\cap K</span></div>
   <b>F.I.T.</b><div><span class="mx">H/\operatorname{Ker}f\simeq HK/K</span>, i.e. <span class="mx">H/(H\cap K)\simeq HK/K</span>. <span class="qed">∎</span></div></div>
   <p class="trn">Desen hep aynı: doğru homomorfizmayı kur, örten olduğunu göster, çekirdeğini bul, birinci izomorfizma teoremini uygula. Örtenlikteki küçük hile: <span class="mx">k\in K</span> olduğundan <span class="mx">hkK=hK</span>, yani <span class="mx">HK/K</span>'nin her elemanının temsilcisini <span class="mx">H</span>'den seçebiliriz.</p></div>
-  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık)</span> In <span class="mx">(\Z,+)</span> take <span class="mx">H=4\Z</span>, <span class="mx">K=6\Z</span> (every subgroup is normal; “<span class="mx">HK</span>” is written <span class="mx">H+K</span>).
+  <div class="box ex"><span class="lab">Example (lecture)</span> In <span class="mx">(\Z,+)</span> take <span class="mx">H=4\Z</span>, <span class="mx">K=6\Z</span> (every subgroup is normal; “<span class="mx">HK</span>” is written <span class="mx">H+K</span>).
   <div class="steps"><b><span class="mx">H\cap K</span></b><div>multiples of both 4 and 6 = multiples of <span class="mx">\operatorname{lcm}(4,6)=12</span>: <span class="mx">12\Z</span></div>
   <b><span class="mx">H+K</span></b><div><span class="mx">\{4x+6y\}</span> = multiples of <span class="mx">\gcd(4,6)=2</span>: <span class="mx">2\Z</span></div>
   <b>Theorem</b><div><span class="mx">4\Z/12\Z\ \simeq\ 2\Z/6\Z</span></div></div>

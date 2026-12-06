@@ -1,7 +1,7 @@
 <section class="sheet" id="n-hom">
   <div class="tab">1 · Ders Notları</div>
   <h3 class="ch">1.9 Homomorphisms and Isomorphisms</h3>
-  <p style="color:var(--muted);font-weight:700;margin-top:0">24 Kasım dersi (1.9.1–1.9.4), 25 Kasım ve 1 Aralık dersleri (1.9.5) · her bölümden sonra çözümlü alıştırmalar</p>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">Her bölümden sonra çözümlü alıştırmalar</p>
 
   <div class="box idea"><span class="lab">Idea — a map that respects the operation</span>
   <p>Look at <span class="mx">e^x</span>. It turns addition into multiplication: <span class="mx">e^{a+b}=e^a\cdot e^b</span>. So the group <span class="mx">(\R,+)</span> and the group <span class="mx">(\R^+,\cdot)</span> “compute in the same way”: add two numbers in <span class="mx">\R</span>, or multiply their images in <span class="mx">\R^+</span>, you land at the same place.</p>
@@ -11,8 +11,8 @@
   <p class="trn">Homomorfizma, işlemi “taşıyan” fonksiyondur: önce <span class="mx">G</span>'de çarpıp sonra göndermek ile önce gönderip sonra <span class="mx">G_1</span>'de çarpmak aynı sonucu verir. Bijektif (birebir ve örten) ise iki grup “aynı grubun iki farklı yazılışı” olur: buna izomorfizma diyeceğiz.</p></div>
 
   <div class="box tr"><span class="lab">Bu konuda ne yapıyoruz?</span>
-  <ul><li><b>24 Kasım:</b> homomorfizmanın tanımı ve örnekleri; mono-, epi- ve izomorfizma; homomorfizmanın 6 temel özelliği; çekirdek (kernel), “birebir ⇔ çekirdek aşikâr” testi, doğal homomorfizma; izomorfizmanın koruduğu özellikler.</li>
-  <li><b>25 Kasım · 1 Aralık:</b> devirli gruplar <span class="mx">\Z_n</span> ya da <span class="mx">\Z</span>'dir; Cayley teoremi (her grup bir permütasyon grubudur). Aynı derslerdeki 4 ve 6 elemanlı grupların sınıflandırması <a href="#n-small">1.11</a>'de, izomorfizma teoremleri <a href="#n-isothm">1.10</a>'da.</li>
+  <ul><li><b>1.9.1–1.9.4:</b> homomorfizmanın tanımı ve örnekleri; mono-, epi- ve izomorfizma; homomorfizmanın 6 temel özelliği; çekirdek (kernel), “birebir ⇔ çekirdek aşikâr” testi, doğal homomorfizma; izomorfizmanın koruduğu özellikler.</li>
+  <li><b>1.9.5:</b> devirli gruplar <span class="mx">\Z_n</span> ya da <span class="mx">\Z</span>'dir; Cayley teoremi (her grup bir permütasyon grubudur). Aynı derslerdeki 4 ve 6 elemanlı grupların sınıflandırması <a href="#n-small">1.11</a>'de, izomorfizma teoremleri <a href="#n-isothm">1.10</a>'da.</li>
   <li>Sıra Malik, Mordeson &amp; Sen'in <i>Fundamentals of Abstract Algebra</i> kitabındaki gibi. Tahtada “Exercise” denen ispatlar burada çözüldü (<span class="pill">Ders: alıştırma</span>).</li></ul></div>
 
   <!-- ============================================================ 1.9.1 -->
@@ -26,18 +26,18 @@
   <b>3. Compute both sides</b><div><span class="mx">f(a*b)</span> and <span class="mx">f(a)*_1f(b)</span> separately, then show they are equal.</div></div>
   <p class="trn">İyi tanımlılık (well-defined) sadece elemanların birden çok yazılışı olduğunda gerekir. Örneğin <span class="mx">\Z_6</span>'da <span class="mx">\overline{1}=\overline{7}</span>, bu yüzden <span class="mx">f(\overline 1)</span> ile <span class="mx">f(\overline 7)</span> aynı çıkmalı.</p></div>
 
-  <div class="box ex"><span class="lab">Example 1 (lecture, 24 Kasım) — the trivial homomorphism</span> For any groups <span class="mx">G,G_1</span> define <span class="mx">f:G\to G_1</span>, <span class="mx">f(a)=e_1</span> for all <span class="mx">a</span>.
+  <div class="box ex"><span class="lab">Example 1 (lecture) — the trivial homomorphism</span> For any groups <span class="mx">G,G_1</span> define <span class="mx">f:G\to G_1</span>, <span class="mx">f(a)=e_1</span> for all <span class="mx">a</span>.
   <div class="steps"><b>Left side</b><div><span class="mx">f(a*b)=e_1</span></div>
   <b>Right side</b><div><span class="mx">f(a)*_1f(b)=e_1*_1e_1=e_1</span> ✓</div></div>
   It is called the <span class="hl">trivial homomorphism</span>. So between any two groups there is at least one homomorphism.
   <p class="trn">Her şeyi birime gönderen fonksiyon her zaman homomorfizmadır. “İki grup arasında homomorfizma var mı?” sorusunun cevabı bu yüzden her zaman evet. Asıl soru, aşikâr olmayan homomorfizma var mı?</p></div>
 
-  <div class="box ex"><span class="lab">Example 2 (lecture, 24 Kasım) — absolute value</span> <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. For <span class="mx">a,b\in\R^*</span>:
+  <div class="box ex"><span class="lab">Example 2 (lecture) — absolute value</span> <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. For <span class="mx">a,b\in\R^*</span>:
   <span class="mx d">f(a\cdot b)=|ab|=|a|\,|b|=f(a)\cdot f(b).</span>
   So <span class="mx">f</span> is a homomorphism.
   <p class="trn">Burada iki taraf da çarpma grubu. Tek kullandığımız şey <span class="mx">|ab|=|a||b|</span> kuralı.</p></div>
 
-  <div class="box ex"><span class="lab">Example 3 (lecture, 24 Kasım) — the exponential</span> <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=e^a</span>. For <span class="mx">a,b\in\R</span>:
+  <div class="box ex"><span class="lab">Example 3 (lecture) — the exponential</span> <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=e^a</span>. For <span class="mx">a,b\in\R</span>:
   <span class="mx d">f(a+b)=e^{a+b}=e^a\cdot e^b=f(a)\cdot f(b).</span>
   <p class="trn">Soldaki işlem <b>toplama</b>, sağdaki <b>çarpma</b>. Homomorfizma tanımına <span class="mx">f(a+b)=f(a)\cdot f(b)</span> diye yerleştirmek gerekiyor, <span class="mx">f(a)+f(b)</span> diye değil.</p></div>
 
@@ -47,7 +47,7 @@
   <li><span class="mx">e^x</span> as a map <span class="mx">(\R,+)\to(\R,+)</span> is <b>not</b> a homomorphism: <span class="mx">e^{a+b}\ne e^a+e^b</span>. The operations are part of the data.</li></ul>
   <p class="trn">Bir fonksiyonun homomorfizma olması hangi işlemlerle baktığına bağlı. Aynı <span class="mx">e^x</span> bir yerde homomorfizma, başka yerde değil. İpucu: ileride göreceğiz ki homomorfizma birimi birime gönderir. <span class="mx">g(0)=1\ne0</span> bunu bozduğu için hemen elenir.</p></div>
 
-  <div class="box def"><span class="lab">Definition (lecture, 24 Kasım) — kinds of homomorphisms</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism.
+  <div class="box def"><span class="lab">Definition (lecture) — kinds of homomorphisms</span> Let <span class="mx">f:G\to G_1</span> be a homomorphism.
   <ol><li><span class="mx">f</span> is a <span class="hl">monomorphism</span> if <span class="mx">f</span> is one-one.</li>
   <li><span class="mx">f</span> is an <span class="hl">epimorphism</span> if <span class="mx">f</span> is onto.</li>
   <li>If there is an epimorphism from <span class="mx">G</span> onto <span class="mx">G_1</span>, then <span class="mx">G_1</span> is called a <span class="hl">homomorphic image</span> of <span class="mx">G</span>.</li>
@@ -162,7 +162,7 @@
   <b>Conclude</b><div><span class="mx">gag^{-1}\in\operatorname{Ker}f</span> for all <span class="mx">g</span>, so <span class="mx">\operatorname{Ker}f\trianglelefteq G</span>. <span class="qed">∎</span></div></div>
   <p class="trn">Normal alt grup testi (1.6): her <span class="mx">g</span> için <span class="mx">gNg^{-1}\subseteq N</span>. Birimin eşleniği yine birim olduğu için çekirdek eşlenik altında kapalı.</p></div>
 
-  <div class="box ex"><span class="lab">Example 4 (lecture, 24 Kasım)</span> <span class="mx">f:\Z\to\Z_6</span>, <span class="mx">a\mapsto\overline a</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
+  <div class="box ex"><span class="lab">Example 4 (lecture)</span> <span class="mx">f:\Z\to\Z_6</span>, <span class="mx">a\mapsto\overline a</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
   <div class="steps"><b>Well-defined</b><div><span class="mx">a=b\Rightarrow\overline a=\overline b\Rightarrow f(a)=f(b)</span></div>
   <b>Homomorphism</b><div><span class="mx">f(a+b)=\overline{a+b}=\overline a+\overline b=f(a)+f(b)</span></div>
   <b>Kernel</b><div><span class="mx">\operatorname{Ker}f=\{a\in\Z\mid\overline a=\overline0\}=\{a\in\Z\mid a=6k,\ \exists k\in\Z\}=6\Z</span></div></div>
@@ -176,7 +176,7 @@
   <b>Use the kernel</b><div><span class="mx">ab^{-1}\in\operatorname{Ker}f=\{e\}</span>, hence <span class="mx">ab^{-1}=e</span> and <span class="mx">a=b</span>. <span class="qed">∎</span></div></div>
   <p class="trn">Pratik anlamı: birebirliği kontrol etmek için her <span class="mx">a,b</span> çiftine bakmak yerine tek bir denklemi çöz, <span class="mx">f(a)=e_1</span>. Sadece <span class="mx">a=e</span> çıkıyorsa <span class="mx">f</span> birebir.</p></div>
 
-  <div class="box ex"><span class="lab">Example 5 (lecture, 24 Kasım)</span> <span class="mx">f:\Z\times\Z\to\Z</span>, <span class="mx">(a,b)\mapsto b</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
+  <div class="box ex"><span class="lab">Example 5 (lecture)</span> <span class="mx">f:\Z\times\Z\to\Z</span>, <span class="mx">(a,b)\mapsto b</span>. Show <span class="mx">f</span> is a homomorphism and find <span class="mx">\operatorname{Ker}f</span>.
   <div class="steps"><b>Well-defined</b><div><span class="mx">(a,b)=(c,d)\Rightarrow b=d</span> <span class="pill">Ders: alıştırma</span></div>
   <b>Homomorphism</b><div><span class="mx">f\big((a,b)+(c,d)\big)=f\big((a+c,b+d)\big)=b+d=f((a,b))+f((c,d))</span></div>
   <b>Kernel</b><div><span class="mx">\{(a,b)\in\Z\times\Z\mid b=0\}=\Z\times\{0\}=\{(a,0)\mid a\in\Z\}</span></div></div>
@@ -275,7 +275,7 @@
   <p>Isomorphic groups are “the same group with renamed elements”. Two big consequences: (i) a cyclic group is determined by its order alone, (ii) <b>every</b> group, however abstract, can be renamed as a group of permutations.</p>
   <p class="trn">İzomorf gruplar, elemanlarının adı değişmiş aynı gruptur. Bu bölümde iki sonuç var: devirli bir grubu yalnızca mertebesi belirler, ve her grup bir permütasyon grubu olarak yazılabilir (Cayley).</p></div>
 
-  <div class="box thm"><span class="lab">Theorem (lecture, 25 Kasım)</span> A cyclic group of order <span class="mx">n</span> is isomorphic to <span class="mx">\Z_n</span>. An infinite cyclic group is isomorphic to <span class="mx">\Z</span>.</div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> A cyclic group of order <span class="mx">n</span> is isomorphic to <span class="mx">\Z_n</span>. An infinite cyclic group is isomorphic to <span class="mx">\Z</span>.</div>
   <div class="box proof"><span class="lab">Proof</span> Let <span class="mx">G=\langle a\rangle</span>, <span class="mx">|G|=n</span>. Define <span class="mx">f:G\to\Z_n</span>, <span class="mx">f(a^k)=\overline k</span>.
   <div class="steps"><b>Key chain</b><div>For <span class="mx">k\ge l</span>: <span class="mx">a^k=a^l\iff a^{k-l}=e\iff n\mid k-l\iff\overline k=\overline l\iff f(a^k)=f(a^l)</span></div>
   <b>Well-defined</b><div>the “<span class="mx">\Rightarrow</span>” direction of the chain</div>
@@ -288,9 +288,9 @@
   <div class="box thm"><span class="lab">Corollary (lecture)</span> Any two cyclic groups of the same order are isomorphic.</div>
   <p class="trn">Örnek: <span class="mx">\langle(1\,2\,3)\rangle=A_3\simeq\Z_3</span>, <span class="mx">\{1,i,-1,-i\}\simeq\Z_4</span>, <span class="mx">U(\Z_5)=\{\overline1,\overline2,\overline3,\overline4\}=\langle\overline2\rangle\simeq\Z_4</span>. Asal mertebeli her grup devirli (1.5) olduğundan <span class="mx">p</span> elemanlı tek grup <span class="mx">\Z_p</span>'dir. Küçük grupların tam listesi: <a href="#n-small">1.11</a>.</p>
 
-  <div class="box thm"><span class="lab">Theorem (Cayley, lecture 25 Kasım, full proof 1 Aralık)</span> Every group <span class="mx">G</span> is isomorphic to a permutation group.</div>
+  <div class="box thm"><span class="lab">Theorem (Cayley, lecture)</span> Every group <span class="mx">G</span> is isomorphic to a permutation group.</div>
   <div class="box proof"><span class="lab">Proof</span>
-  <p><b>Step 1 — left multiplication is a permutation.</b> For <span class="mx">a\in G</span> define <span class="mx">\varphi_a:G\to G</span>, <span class="mx">\varphi_a(g)=ag</span> (25 Kasım: <span class="mx">f_a</span>).</p>
+  <p><b>Step 1 — left multiplication is a permutation.</b> For <span class="mx">a\in G</span> define <span class="mx">\varphi_a:G\to G</span>, <span class="mx">\varphi_a(g)=ag</span> (derste: <span class="mx">f_a</span>).</p>
   <div class="steps"><b>Well-defined, one-one</b><div><span class="mx">g_1=g_2\iff ag_1=ag_2\iff\varphi_a(g_1)=\varphi_a(g_2)</span> (cancel <span class="mx">a</span>)</div>
   <b>Onto</b><div>Given <span class="mx">g</span>, solve <span class="mx">ax=g</span>: <span class="mx">x=a^{-1}g\in G</span>, and indeed <span class="mx">\varphi_a(a^{-1}g)=a(a^{-1}g)=g</span>.</div></div>
   <p>So every <span class="mx">\varphi_a</span> is a permutation of the set <span class="mx">G</span>, i.e. an element of <span class="mx">S(G)</span>.</p>
@@ -305,7 +305,7 @@
   <b>Onto</b><div>every <span class="mx">\varphi_a=\phi(a)</span></div></div>
   Therefore <span class="mx">G\simeq F(G)</span>. <span class="qed">∎</span>
   <p class="trn"><span class="mx">\varphi_a</span>, grubun elemanlarını soldan <span class="mx">a</span> ile çarparak karıştırır. Çarpım tablosunun her satırı her elemanı tam bir kez içerdiği için bu karıştırma bir permütasyondur. Sonuç: <span class="mx">n</span> elemanlı her grup <span class="mx">S_n</span>'in bir alt grubuna izomorftur.</p></div>
-  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık) — <span class="mx">G=\Z_3</span></span>
+  <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">G=\Z_3</span></span>
   <p><span class="mx">\varphi_{\overline a}(\overline x)=\overline a+\overline x</span> (additive group, so “multiply” means add):</p>
   <table class="t"><tr><th></th><th><span class="mx">\overline0</span></th><th><span class="mx">\overline1</span></th><th><span class="mx">\overline2</span></th><th>as a permutation</th></tr>
   <tr><th><span class="mx">\varphi_{\overline0}</span></th><td><span class="mx">\overline0</span></td><td><span class="mx">\overline1</span></td><td><span class="mx">\overline2</span></td><td>identity</td></tr>
@@ -313,7 +313,7 @@
   <tr><th><span class="mx">\varphi_{\overline2}</span></th><td><span class="mx">\overline2</span></td><td><span class="mx">\overline0</span></td><td><span class="mx">\overline1</span></td><td><span class="mx">(\overline0\,\overline2\,\overline1)</span></td></tr></table>
   <p>Check of Step 2: <span class="mx">(\varphi_{\overline1}\circ\varphi_{\overline2})(\overline x)=\varphi_{\overline1}(\overline2+\overline x)=\overline1+\overline2+\overline x=\varphi_{\overline1+\overline2}(\overline x)=\varphi_{\overline0}(\overline x)</span>. So <span class="mx">\Z_3\simeq F(\Z_3)=\{\varphi_{\overline0},\varphi_{\overline1},\varphi_{\overline2}\}\simeq A_3\le S_3</span>.</p>
   <p class="trn">Toplamsal grupta <span class="mx">\varphi_a</span> bir “kaydırma”: <span class="mx">\overline1</span> eklemek <span class="mx">\overline0\to\overline1\to\overline2\to\overline0</span> döngüsünü verir.</p></div>
-  <div class="box ex"><span class="lab">Example (lecture, 1 Aralık) — <span class="mx">\Z_2\times\Z_2</span></span> Number the elements <span class="mx">(0,0),(1,0),(0,1),(1,1)</span> as <span class="mx">1,2,3,4</span>. Adding <span class="mx">(1,0)</span> swaps <span class="mx">1\leftrightarrow2</span> and <span class="mx">3\leftrightarrow4</span>, and so on:
+  <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">\Z_2\times\Z_2</span></span> Number the elements <span class="mx">(0,0),(1,0),(0,1),(1,1)</span> as <span class="mx">1,2,3,4</span>. Adding <span class="mx">(1,0)</span> swaps <span class="mx">1\leftrightarrow2</span> and <span class="mx">3\leftrightarrow4</span>, and so on:
   <span class="mx d">\Z_2\times\Z_2\simeq\{(1),\,(1\,2)(3\,4),\,(1\,3)(2\,4),\,(1\,4)(2\,3)\}=V_4\le S_4.</span>
   <p class="trn">Klein 4-grubunun <span class="mx">S_4</span> içindeki bilinen hâli, Cayley teoreminin ürettiği permütasyonların ta kendisi.</p></div>
 

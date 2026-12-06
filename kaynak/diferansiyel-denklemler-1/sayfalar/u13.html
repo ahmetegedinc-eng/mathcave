@@ -1,4 +1,4 @@
-<section class="sheet" id="u13"><div class="tab ">Unit 13 · Konu Anlatımı</div><h2 class="title">13. Reducing the Order — Missing Variables<small>y yoksa y′ = t(x) · x yoksa y′ = p(y), y″ = p dp/dy · mertebe bir düşer, birinci mertebe yöntemleri · 27 Kasım dersi · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<section class="sheet" id="u13"><div class="tab ">Unit 13 · Konu Anlatımı</div><h2 class="title">13. Reducing the Order — Missing Variables<small>y yoksa y′ = t(x) · x yoksa y′ = p(y), y″ = p dp/dy · mertebe bir düşer, birinci mertebe yöntemleri · her bölümden sonra çözümlü alıştırmalar</small></h2>
 <p>The equations in this unit are usually <strong>nonlinear</strong>, so the theory of Units 9–12 does not apply. When one of the variables does not appear in the equation, a substitution lowers the order by one, and we are back to first-order methods (separable, linear, Bernoulli, homogeneous…).</p>
 <div class="box idea"><span class="lab">Idea — a missing letter is a gift</span>
 <p>Look at <span class="mx">y''=y'</span>. There is no <span class="mx">y</span> in it, only its derivatives. Call the slope <span class="mx">t=y'</span>: the equation says <span class="mx">t'=t</span>, a first-order equation, so <span class="mx">t=c_1e^x</span>. One more integral: <span class="mx">y=c_1e^x+c_2</span>. A second-order problem became two first-order problems.</p>
@@ -16,7 +16,7 @@
 <div class="mathblock"><span class="mx d">f\big(x,\,t,\,t',\,\dots,\,t^{(n-1)}\big)=0 .</span></div>
 <p>After finding <span class="mx">t(x)</span>, integrate once: <span class="mx">y=\int t\,dx+c</span>.</p>
 </div>
-<div class="box ex"><span class="lab">Example 1 (lecture, 27 Kasım) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
 <p>Let <span class="mx">y'=t\Rightarrow y''=t'</span>. We can write</p>
 <div class="mathblock"><span class="mx d">xt'-t-t^2=0\quad\Longrightarrow\quad x\frac{dt}{dx}=t+t^2\quad\Longrightarrow\quad\frac{dt}{t(1+t)}=\frac{dx}{x}\quad(\text{separable}).</span></div>
 <div class="mathblock"><span class="mx d">\int\left(\frac1t-\frac1{t+1}\right)dt=\int\frac{dx}x\ \Rightarrow\ \ln t-\ln(t+1)=\ln x+\ln c_1\ \Rightarrow\ \frac{t}{t+1}=c_1x .</span></div>
@@ -75,7 +75,7 @@
 <p><span class="mx">y''</span>'yi <span class="mx">p</span> cinsinden yazmak için zincir kuralı: <span class="mx">y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=\frac{dp}{dy}\cdot p</span>. Ortaya çıkan denklemde yalnızca <span class="mx">y</span>, <span class="mx">p</span> ve <span class="mx">\frac{dp}{dy}</span> var: birinci mertebe. (Fizikte bu, enerjinin korunumu hesabına karşılık gelir: <span class="mx">y''=F(y)</span> denkleminde <span class="mx">p\,dp=F(y)\,dy</span> integrali "kinetik enerji = potansiyel enerji farkı" verir.)</p></div>
 <p>So <span class="mx">y''=p\dfrac{dp}{dy}</span> and the equation becomes first order in <span class="mx">p(y)</span>. After finding <span class="mx">p</span>, solve <span class="mx">\dfrac{dy}{dx}=p(y)</span> (separable).</p>
 </div>
-<div class="box ex"><span class="lab">Example 4 (lecture, 27 Kasım) — solve <span class="mx">yy''-(y')^2=0</span></span>
+<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span></span>
 <p>Let <span class="mx">y'=p\Rightarrow y''=p\dfrac{dp}{dy}</span>. We have</p>
 <div class="mathblock"><span class="mx d">yp\frac{dp}{dy}-p^2=0\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln p=\ln y+\ln c_1\ \Rightarrow\ p=c_1y .</span></div>
 <p>So <span class="mx">y'=c_1y</span>, <span class="mx">\dfrac{dy}{dx}=c_1y</span>, <span class="mx">\dfrac{dy}y=c_1\,dx</span>, <span class="mx">\ln y=c_1x+\tilde c_2</span>, <span class="mx">y=e^{c_1x+\tilde c_2}</span>. With <span class="mx">e^{\tilde c_2}=c_2</span>:</p>
