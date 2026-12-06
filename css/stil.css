@@ -708,7 +708,6 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 #dersler .donem-satir { display: grid; grid-template-columns: repeat(var(--toplam), minmax(0, 1fr)); gap: 16px; }
 #dersler .donem-satir > .donem-grup { grid-column: span var(--adet); margin: 0; display: flex; flex-direction: column; }
 #dersler .donem-satir > .donem-grup > .izgara { flex: 1; }
-#dersler .donem-satir .etiket:nth-child(n+5) { display: none; } /* dar kartlarda en çok 4 konu etiketi */
 #dersler .donem-satir .izgara { grid-template-columns: repeat(var(--adet), minmax(0, 1fr)); }
 @media (max-width: 1100px) {
   #dersler .donem-satir { display: block; }
