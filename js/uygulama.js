@@ -363,7 +363,24 @@
   // ===================================================================
 
   // ---------------- ana sayfa ----------------
-  let sinifFiltresi = "hazir";
+  // "Bu dönem": takvimdeki şimdiki döneme (Güz: Ağustos–Ocak, Bahar: Şubat–Temmuz) ait notlu dersler, sınıf sırasıyla.
+  const simdikiDonem = () => { const ay = new Date().getMonth(); return ay >= 1 && ay <= 6 ? "Bahar" : "Güz"; };
+  const buDonemDersler = () => HAZIR.filter((d) => d.donem === simdikiDonem()).sort((a, b) => a.sinif - b.sinif);
+  const digerDersler = () => HAZIR.filter((d) => d.donem !== simdikiDonem()).sort((a, b) => a.sinif - b.sinif);
+  // Küçük ders kartı: tamamlanan dersler ve bütün müfredat listesi
+  const miniKart = (d) => d.hazir
+    ? `<a class="mini-ders" href="${dersYolu(d)}"><span class="kapak-kod">${kacis(d.kod)}</span><b>${kacis(d.ad)}</b><span>${d.dizin.notlar.length} not · ${d.dizin.testler.length} test${d.dizin.havuz ? ` · ${d.dizin.havuz.sorular.length} vize sorusu` : ""}</span></a>`
+    : `<a class="mini-ders yakinda" href="${dersYolu(d)}"><span class="kapak-kod">${kacis(d.kod || "—")}</span><b>${kacis(d.ad)}</b><span>Yakında</span></a>`;
+  function mufredatHTML() {
+    const gruplar = {};
+    for (const d of DERSLER) ((gruplar[d.sinif] ||= {})[d.donem] ||= []).push(d);
+    return Object.keys(gruplar).sort().map((s) => `
+        <div class="sinif-grup"><h3 class="sinif-baslik">${s}. Sınıf</h3>
+        ${DONEMLER.filter((dn) => gruplar[s][dn]).map((dn) => `<div class="donem-grup"><div class="donem-baslik">${dn === "Seçmeli" ? "Mesleki seçmeliler" : dn + " dönemi"}</div>
+          <div class="mini-izgara">${gruplar[s][dn].sort((a, b) => b.hazir - a.hazir).map(miniKart).join("")}</div></div>`).join("")}
+        </div>`).join("");
+  }
+
   function anaSayfa() {
     document.title = `${AYARLAR.siteAdi} — Matematik Bölümü Ders Notları`;
     const son = Depo.oku("mbdn.son", null);
@@ -406,6 +423,8 @@
         <span class="bugun-ok">Çöz →</span></a>`);
     }
 
+    const buDonem = buDonemDersler(), diger = digerDersler();
+    const sinifGruplari = [...new Set(buDonem.map((d) => d.sinif))];
     app.innerHTML = `
       <section class="giris kap">
         <h1>${kacis(AYARLAR.siteAdi)}</h1>
@@ -423,13 +442,20 @@
       <section class="kap bugun" aria-label="Bugün">${kartlar.join("")}</section>
 
       <section class="kap" id="dersler">
-        <div class="bolum-ust">
-          <h2 class="bolum-baslik">Dersler</h2>
-          <div class="filtreler" role="tablist" aria-label="Sınıf">
-            ${["hazir", "hepsi", "1", "2", "3", "4"].map((s) => `<button class="filtre" role="tab" data-sinif="${s}" aria-selected="${sinifFiltresi === s}">${s === "hazir" ? "Notu olanlar" : s === "hepsi" ? "Tümü" : s + ". sınıf"}</button>`).join("")}
-          </div>
+        <div class="bolum-ust"><h2 class="bolum-baslik">Bu dönem</h2><span class="donem-etiket">${simdikiDonem()} dönemi</span></div>
+        <div class="donem-satir" style="--toplam:${buDonem.length}">
+        ${sinifGruplari.map((s) => { const l = buDonem.filter((d) => d.sinif === s); return `
+          <div class="donem-grup" style="--adet:${l.length}">
+            <div class="donem-baslik">${s}. sınıf · ${simdikiDonem()}</div>
+            <div class="izgara">${l.map(dersKarti).join("")}</div>
+          </div>`; }).join("")}
         </div>
-        <div id="ders-gruplari"></div>
+      </section>
+
+      <section class="kap">
+        ${diger.length ? `<div class="bolum-ust"><h2 class="bolum-baslik">Tamamlanan dersler</h2></div>
+        <div class="mini-izgara">${diger.map(miniKart).join("")}</div>` : ""}
+        <details class="tum-mufredat"><summary>Bütün müfredat · ${DERSLER.length} ders</summary>${mufredatHTML()}</details>
       </section>
 
       <section class="kap">
@@ -439,41 +465,9 @@
         </div>
       </section>`;
 
-    const dersleriCiz = () => {
-      const gruplar = {};
-      for (const d of DERSLER) {
-        if (sinifFiltresi === "hazir" ? !d.hazir : sinifFiltresi !== "hepsi" && String(d.sinif) !== sinifFiltresi) continue;
-        (gruplar[d.sinif] ||= {});
-        (gruplar[d.sinif][d.donem] ||= []).push(d);
-      }
-      $("#ders-gruplari").innerHTML = Object.keys(gruplar).sort().map((s) => `
-        <div class="sinif-grup">
-          <h3 class="sinif-baslik">${s}. Sınıf</h3>
-          ${DONEMLER.filter((dn) => gruplar[s][dn]).map((dn) => {
-            const liste = gruplar[s][dn].sort((a, b) => b.hazir - a.hazir);
-            const izgara = `<div class="izgara">${liste.map(dersKarti).join("")}</div>`;
-            if (dn !== "Seçmeli") return `
-            <div class="donem-grup">
-              <div class="donem-baslik">${dn} dönemi</div>
-              ${izgara}
-            </div>`;
-            return `
-            <details class="donem-grup secmeli-grup" ${liste.some((d) => d.hazir) ? "open" : ""}>
-              <summary class="donem-baslik">Mesleki seçmeliler <span class="sayi">${liste.length}</span></summary>
-              ${izgara}
-            </details>`;
-          }).join("")}
-        </div>`).join("");
-    };
-    dersleriCiz();
-    $(".filtreler", app).addEventListener("click", (e) => {
-      const b = e.target.closest("[data-sinif]");
-      if (!b) return;
-      sinifFiltresi = b.dataset.sinif;
-      $$(".filtre", app).forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-      dersleriCiz();
-    });
-
+    return anaAramaBagla();
+  }
+  function anaAramaBagla() {
     const girdi = $("#ana-ara"), sonucKap = $("#ana-sonuc");
     girdi.addEventListener("input", () => sonuclariCiz(sonucKap, ara(girdi.value), girdi.value));
     girdi.addEventListener("keydown", (e) => {
