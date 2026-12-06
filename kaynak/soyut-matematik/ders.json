@@ -275,6 +275,83 @@
       "sinav": "final",
       "gizli": false,
       "eklendi": "2026-12-06"
+    },
+    {
+      "id": "v2021",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "v2024",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "f2022",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "f2023",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "f2025",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "ov1",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "ov2",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "ov3",
+      "bolum": "vizeler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "of1",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "of2",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "of3",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
     }
   ]
 }
