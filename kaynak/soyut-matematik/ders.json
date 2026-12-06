@@ -1,7 +1,10 @@
 {
   "kod": "MAT1161",
   "klasor": "soyut-matematik",
-  "formul": [],
+  "formul": [
+    "onemli-vize",
+    "onemli-final"
+  ],
   "birim": [
     "t(\\d+)",
     "k\\1"
@@ -234,6 +237,41 @@
     {
       "id": "t16",
       "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "isinma",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "dy-vize",
+      "bolum": "testler",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "dy-final",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "onemli-vize",
+      "bolum": "notlar",
+      "sinav": "1v",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "onemli-final",
+      "bolum": "notlar",
       "sinav": "final",
       "gizli": false,
       "eklendi": "2026-12-06"
