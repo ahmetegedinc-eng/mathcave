@@ -251,7 +251,6 @@
         <h3><a href="${dersYolu(d)}">${kacis(d.ad)} Notları</a></h3>
         <p class="kart-bilgi">${kacis(bilgi)}</p>
         ${ozet && ozet.oran > 0 ? `<div class="kart-ilerleme">${ilerlemeCubugu(ozet.oran, "İlerleme")}<span>${yuzde(ozet.oran)}</span></div>` : ""}
-        <div class="etiketler">${d.konular.slice(0, d.hazir ? 8 : 4).map((k) => `<span class="etiket">${kacis(k)}</span>`).join("")}</div>
         ${d.hazir ? `<div class="kart-alt bolum-butonlari">
           ${BOLUMLER.slice(0, 2).map((b, i) => `<a class="buton ${i ? "ikincil" : ""}" href="${dersYolu(d, b.a)}">${b.ad}</a>`).join("")}
           ${dz.havuz ? `<a class="buton ikincil" href="#/vize?ders=${d.slug}">Vize oluştur</a>` : ""}
