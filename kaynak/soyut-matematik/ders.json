@@ -139,6 +139,104 @@
       "sinav": "1v",
       "gizli": false,
       "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k10",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t10",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k11",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t11",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k12",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t12",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k13",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t13",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k14",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t14",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k15",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t15",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "k16",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
+    },
+    {
+      "id": "t16",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-06"
     }
   ]
 }
