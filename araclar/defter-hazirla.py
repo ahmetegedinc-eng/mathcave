@@ -363,6 +363,9 @@ def hazirla(d, dizin):
         formul=[ozet(i) for i in gruplar["formul"]],
         konular=konular,
     )
+    # Ders programı olmayan (tamamlanmış / tarihsiz) dersler "Bu hafta" sayfasına girmez.
+    if not d.get("ders_gunleri"):
+        dizin[d["kod"]]["tarihsiz"] = True
     havuz = soru_havuzu(d, ust, arka, sinav_of)
     if havuz:
         dizin[d["kod"]]["havuz"] = havuz

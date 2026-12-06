@@ -1958,7 +1958,8 @@
     const tumu = [];
     let yeni = 0;
     const bugun = gunBasi(Date.now()).getTime();
-    for (const d of HAZIR) for (const b of ["notlar", "testler", "vizeler"]) {
+    // Tarihsiz dersler (ders programı olmayan, ör. tamamlanmış Analiz 2) burada sayılmaz.
+    for (const d of HAZIR.filter((d) => !d.dizin.tarihsiz)) for (const b of ["notlar", "testler", "vizeler"]) {
       for (const x of d.dizin[b]) {
         if (x.e && tarihOku(x.e) >= bugun - 6 * GUN && tarihOku(x.e) <= bugun) yeni++;
         // Testler konularının gününü alır; konusu tarihsiz olan testler (ör. Cebir'in eski konularının
