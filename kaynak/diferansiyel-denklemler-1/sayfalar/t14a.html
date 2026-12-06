@@ -1,0 +1,22 @@
+<section class="sheet test" id="t14a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 14A · Power Series Solutions <span class="lvl m">Orta</span></h2>
+<div class="q " id="t14a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t14a-s1">çözüme git ↓</a></div><p>Find all singular points of <span class="mx">(x^2-9)y''+2xy'+(x+3)y=0</span> and state the guaranteed interval of convergence of a power series solution about <span class="mx">x_0=1</span>.</p></div>
+<div class="q " id="t14a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t14a-s2">çözüme git ↓</a></div><p>Find the recurrence relation for <span class="mx">y''-2xy'+4y=0</span> about <span class="mx">0</span>.</p></div>
+<div class="q " id="t14a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t14a-s3">çözüme git ↓</a></div><p>Using Question 2, find a polynomial solution of <span class="mx">y''-2xy'+4y=0</span>.</p></div>
+<div class="q " id="t14a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t14a-s4">çözüme git ↓</a></div><p>Solve <span class="mx">y''-y=0</span> by power series about <span class="mx">0</span> and identify the two series.</p></div>
+<div class="q " id="t14a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t14a-s5">çözüme git ↓</a></div><p>Find the first three nonzero terms of the solution of <span class="mx">y''+xy=0,\ y(0)=1,\ y'(0)=0</span>.</p></div>
+<div class="q " id="t14a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t14a-s6">çözüme git ↓</a></div><p>Find the recurrence relation for <span class="mx">(1+x^2)y''+2xy'-2y=0</span> about <span class="mx">0</span> and show that one solution is a polynomial.</p></div>
+<details class="key"><summary>Çözümler — Test 14A · Power Series Solutions</summary><div class="inner">
+<div class="sol" id="t14a-s1"><a class="goto" href="#t14a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">a_0=x^2-9=0\iff x=\pm3</span>. Distance from <span class="mx">1</span> to the nearest singular point <span class="mx">3</span> is <span class="mx">2</span>.</p>
+<span class="ansbox">Singular: <span class="mx">x=\pm3</span>; <span class="mx">R\ge2</span>, i.e. <span class="mx">-1\lt x\lt3</span></span></div>
+<div class="sol" id="t14a-s2"><a class="goto" href="#t14a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">\sum_k\big[(k+2)(k+1)c_{k+2}-2kc_k+4c_k\big]x^k=0</span>.</p>
+<span class="ansbox"><span class="mx">c_{k+2}=\dfrac{2(k-2)}{(k+2)(k+1)}\,c_k</span></span></div>
+<div class="sol" id="t14a-s3"><a class="goto" href="#t14a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p>Take <span class="mx">c_1=0</span>, <span class="mx">c_0=1</span>: <span class="mx">c_2=\frac{2(-2)}{2}=-2</span>, <span class="mx">c_4=\frac{2\cdot0}{12}c_2=0</span>, so all higher even coefficients vanish. Check: <span class="mx">y''=-4</span>, <span class="mx">-4-2x(-4x)+4(1-2x^2)=0</span> ✓.</p>
+<span class="ansbox"><span class="mx">y=1-2x^2</span></span></div>
+<div class="sol" id="t14a-s4"><a class="goto" href="#t14a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">c_{k+2}=\dfrac{c_k}{(k+2)(k+1)}</span>, so <span class="mx">c_{2m}=\frac{c_0}{(2m)!}</span>, <span class="mx">c_{2m+1}=\frac{c_1}{(2m+1)!}</span>.</p>
+<span class="ansbox"><span class="mx">y=c_0\cosh x+c_1\sinh x</span></span></div>
+<div class="sol" id="t14a-s5"><a class="goto" href="#t14a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">c_2=0</span>, <span class="mx">c_{k+2}=-\dfrac{c_{k-1}}{(k+2)(k+1)}</span>: <span class="mx">c_3=-\frac16</span>, <span class="mx">c_6=-\frac{c_3}{30}=\frac1{180}</span>.</p>
+<span class="ansbox"><span class="mx">y=1-\dfrac{x^3}{6}+\dfrac{x^6}{180}-\cdots</span></span></div>
+<div class="sol" id="t14a-s6"><a class="goto" href="#t14a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p>Coefficient of <span class="mx">x^k</span>: <span class="mx">(k+2)(k+1)c_{k+2}+\big(k(k-1)+2k-2\big)c_k=0</span>, and <span class="mx">k^2+k-2=(k+2)(k-1)</span>. With <span class="mx">k=1</span>: <span class="mx">c_3=0</span>, so the odd chain stops.</p>
+<span class="ansbox"><span class="mx">c_{k+2}=-\dfrac{k-1}{k+1}c_k</span>; <span class="mx">y=x</span> is a solution</span></div>
+</div></details></section>

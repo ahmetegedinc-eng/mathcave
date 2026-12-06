@@ -155,6 +155,14 @@ Reel farklı: $x^{m_1},x^{m_2}$ · çift kök: $x^m,\ x^m\ln x$ · $\alpha\pm\be
 Mertebe düşürme: $y$ yoksa / $x$ yoksa hangi dönüşüm?
 $y$ yok: $y'=t(x)$, $y''=t'$. $x$ yok: $y'=p(y)$, $$y''=p\frac{dp}{dy}$$
 Bölerken kaybolan çözümleri ($t=0$, $p=0$ …) kontrol et.`,
+  K`MAT2171 u14 Teorem dd-sirdan
+Sıradan nokta nedir; orada kuvvet serisi çözümü hakkında teorem ne der?
+$y''+Py'+Qy=0$ normal biçiminde $P$ ve $Q$, $x_0$'da analitikse $x_0$ sıradan noktadır. O zaman iki doğrusal bağımsız çözüm $\sum c_n(x-x_0)^n$ vardır ve $|x-x_0|\lt R$'de yakınsar.
+$R$ en az en yakın (karmaşık dahil) tekil noktaya uzaklıktır.`,
+  K`MAT2171 u14 Formül dd-seri
+Kuvvet serisi yönteminde $y''$ indis kaydırması?
+$$y''=\sum_{n=2}^\infty n(n-1)c_nx^{n-2}=\sum_{k=0}^\infty (k+2)(k+1)c_{k+2}x^k$$
+Her toplamı $x^k$'ye getir, katsayıları sıfırla, $c_{k+2}$'yi çöz; $c_0=y(0)$, $c_1=y'(0)$ serbest.`,
   K`MAT2171 u10 Formül dd-integraller
 $\int\sec x\,dx$, $\int\tan x\,dx$, $\int\cot x\,dx$?
 $$\int\sec x\,dx=\ln|\sec x+\tan x|,\quad\int\tan x\,dx=-\ln|\cos x|,\quad\int\cot x\,dx=\ln|\sin x|$$`,
