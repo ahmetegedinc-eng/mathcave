@@ -30,6 +30,12 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   konu `uN`, hemen ardından çözümlü sayfa `cN`, testler `tNa/b/c` (Kolay/Orta/Zor, 10 soru, sonuncusu I-II-III öncüllü),
   formül kâğıdı `cheat`; ana metin Türkçe; havuz soruları `y-uN-k1…z3` (%20–30 `teorik`); örnek vize yok.
   Kaynak nottaki hatalar sessizce düzeltilir: doğrusu doğrudan yazılır, "derste yanlış yazıldı" gibi bir not **konmaz**.
+- **Soyut Matematik** (MAT1161, `kaynak/soyut-matematik/`) da tarihsizdir, ama 1 vize + final düzenindedir: konu 1–9 `"1v"`,
+  10–16 `"final"`. Düzen: konu `kN` (N=1–16), hemen ardından konu tekrar testi `tN` (15 soru; `birim` `tN` → `kN`);
+  konu sayfalarında `.box.thm` teorem kartları (★ önem, "Akılda tut", ispat iskeleti, tam ispat) ve `.box.prac` alıştırmalar.
+  Sınav hazırlık: `isinma`, `dy-vize`, `dy-final` (D/Y + ispat, testler), `onemli-vize` / `onemli-final` (önemli teorem ve
+  ispatlar; formül kâğıdı sekmesi). Çözümlü geçmiş sınavlar `vYYYY` / `fYYYY` (yıl = sınavın yapıldığı takvim yılı: vize Kasım, final Ocak; kişi adı yazılmaz),
+  örnek sınavlar `ov1–3`, `of1–3` (her biri 4 soru, 100 puan). Ana metin Türkçe; havuz soruları `y-kN-k1…z2` (Kolay 10, Orta 15, Zor 20 puan).
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
 - `menu.html` — kenar menüsü (`<nav id="side">`). Yeni sayfa eklenince buraya bağlantı eklenmeli.
 - `ust.html` / `alt.html` — defterin başı (stiller) ve sonu (betikler). Genelde dokunulmaz.
