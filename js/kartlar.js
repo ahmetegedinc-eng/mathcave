@@ -401,5 +401,82 @@ $\theta$'yı noktanın bölgesine göre seç.`,
 Kutupsal alan ve yay uzunluğu?
 $$A=\frac12\int_\alpha^\beta f(\theta)^2\,d\theta,\qquad L=\int_\alpha^\beta\sqrt{f^2+f'^2}\,d\theta$$
 İki eğri arasında $\frac12\int(f^2-g^2)$; kesişimde kutbu ayrıca kontrol et.`,
+  // ---------------------------------------------------------------- Soyut Matematik
+  K`MAT1161 k1 Formül sm-kuvvet
+$|A|=n$ ise $|\mathcal P(A)|$ ve $|A\times B|$?
+$|\mathcal P(A)|=2^n$, $|A\times B|=|A|\cdot|B|$.
+$\emptyset\subseteq A$ her zaman; $\emptyset\in A$ ise ayrıca bakılır.`,
+  K`MAT1161 k2 Teorem sm-kosullu
+$P\Rightarrow Q$'ya denk olan, olmayan önermeler?
+Denk: karşıt ters $\sim Q\Rightarrow\sim P$ ve $\sim P\vee Q$. Denk değil: karşıt $Q\Rightarrow P$. Olumsuzu: $P\wedge\sim Q$.
+Koşullu önerme yalnızca “D ⇒ Y” iken yanlıştır.`,
+  K`MAT1161 k2 Teorem sm-nicel
+Niceleyicili bir önerme nasıl olumsuzlanır?
+$\sim(\forall x\,P(x))\equiv\exists x\,\sim P(x)$, $\sim(\exists x\,P(x))\equiv\forall x\,\sim P(x)$; sıra korunur, her niceleyici döner.
+$\forall x\exists y$ ile $\exists y\forall x$ farklıdır.`,
+  K`MAT1161 k3 Formül sm-sayma
+Permütasyon, kombinasyon ve tekrarlı diziliş?
+$P(n,k)=\frac{n!}{(n-k)!}$, $\binom nk=\frac{n!}{k!(n-k)!}$, tekrarlı harfler: $\frac{n!}{n_1!\,n_2!\cdots}$; $|A\cup B|=|A|+|B|-|A\cap B|$.
+Sıra önemliyse permütasyon, değilse kombinasyon.`,
+  K`MAT1161 k4 Teorem sm-dogrudan
+Doğrudan ispatın iskeleti?
+$P$'yi varsay → tanımla aç ($n=2a+1$, $a\in\mathbb Z$) → cebir → sonucu tanımla kapat ($n^2=2b+1$, $b\in\mathbb Z$).
+Her yeni harfin nereden geldiğini yaz.`,
+  K`MAT1161 k5 Teorem sm-dolayli
+Dolaylı ispat ne zaman ve nasıl?
+$P\Rightarrow Q$ yerine $\sim Q\Rightarrow\sim P$ ispatlanır. Hipotez “$n^2$ çift” gibi açılması zor bir şeyse kullan.
+“veya”nın olumsuzu “ve” olur.`,
+  K`MAT1161 k6 Teorem sm-sqrt2
+$\sqrt2$'nin irrasyonelliğinin ispatı?
+$\sqrt2=\frac ab$ sadeleşmiş ⇒ $a^2=2b^2$ ⇒ $a$ çift, $a=2c$ ⇒ $b^2=2c^2$ ⇒ $b$ çift ⇒ çelişki.
+“Sadeleşmiş” varsayımı ispatın kilididir.`,
+  K`MAT1161 k6 Teorem sm-asal
+Sonsuz çoklukta asal olduğunun ispatı?
+Sonlu olsun: $p_1,\dots,p_k$. $N=p_1\cdots p_k+1$'i bölen bir $p_i$, $N-p_1\cdots p_k=1$'i de böler — çelişki.
+$N$'nin kendisi asal olmak zorunda değil.`,
+  K`MAT1161 k7 Teorem sm-tek
+“Tek türlü vardır” nasıl ispatlanır?
+**Varlık:** örneği ver ve sağladığını göster. **Teklik:** iki çözüm $x,x'$ al, $x=x'$ çıkar.
+$\iff$ ispatında iki yön ayrı ayrı yazılır.`,
+  K`MAT1161 k8 Teorem sm-kume
+Küme eşitliği nasıl ispatlanır?
+$A\subseteq B$ ve $B\subseteq A$: “$x\in A$ olsun … o hâlde $x\in B$” ve tersi.
+$\times$ içeren kümelerde eleman $(x,y)$ diye alınır.`,
+  K`MAT1161 k9 Teorem sm-curutme
+Bir önermeyi çürütmek için ne yazılır?
+Somut bir karşı örnek ve iki tarafın hesabı. $\forall$ önermesi için tek örnek yeter; $P\Rightarrow Q$ için $P$ doğru, $Q$ yanlış olan örnek.
+“Genelde doğru değil” puan getirmez.`,
+  K`MAT1161 k10 Teorem sm-tumevarim
+Tümevarımın iki adımı?
+**Taban:** $n=n_0$ için doğrula. **Adım:** $n=k$ için doğru varsay (hipotez), $n=k+1$ için göster — hipotezi mutlaka kullan.
+Güçlü tümevarımda $n_0\le m\le k$ hepsi varsayılır; gerekirse birden çok taban.`,
+  K`MAT1161 k11 Teorem sm-denklik
+Denklik bağıntısı ispatında hangi üç özellik?
+**Yansıma** $aRa$, **simetri** $aRb\Rightarrow bRa$, **geçişme** $aRb,\ bRc\Rightarrow aRc$. Sınıflar $A$'nın bir parçalanışıdır.
+Geçişmede iki denklemi toplamak/birleştirmek çoğu zaman işe yarar.`,
+  K`MAT1161 k12 Teorem sm-hasse
+Kısmi sıralama ve Hasse sorusunda istenenler?
+Yansıma, **ters simetri**, geçişme. Hasse: yalnızca örtme çiftleri, küçük altta. Minimal/maksimal, en küçük/en büyük; $\sup$ = en küçük üst sınır, $\inf$ = en büyük alt sınır.
+Maksimal ≠ en büyük; üst sınır kümenin dışından da olabilir.`,
+  K`MAT1161 k13 Teorem sm-esleme
+Bir $f$'nin eşleme olduğu nasıl gösterilir?
+**Birebir:** $f(x)=f(y)\Rightarrow x=y$. **Örten:** $y$ ver, $x$'i bul, $x$'in tanım kümesinde olduğunu ve $f(x)=y$'yi kontrol et.
+Önce değerlerin değer kümesine düştüğünü (iyi tanımlılık) kontrol et.`,
+  K`MAT1161 k14 Teorem sm-bileske
+Bileşke ile birebir/örten ilişkisi?
+$f,g$ birebir ⇒ $g\circ f$ birebir; örten ⇒ örten. $g\circ f$ birebir ⇒ $f$ birebir; $g\circ f$ örten ⇒ $g$ örten.
+Ters yönler genelde yanlış: karşı örnekle göster.`,
+  K`MAT1161 k14 Teorem sm-goruntu
+Görüntü ve ön görüntü kuralları?
+$f^{-1}$ birleşim, kesişim ve farkla uyumludur. $f(X\cup Y)=f(X)\cup f(Y)$ ama $f(X\cap Y)\subseteq f(X)\cap f(Y)$; $X\subseteq f^{-1}(f(X))$.
+Eşitlik için birebirlik gerekir.`,
+  K`MAT1161 k15 Teorem sm-sayilabilir
+Sayılabilir olan kümeler ve standart eşlemeler?
+$\mathbb Z$: $0,1,-1,2,-2,\dots$; $\mathbb N\times\mathbb N$: $(m,n)\mapsto2^{m-1}(2n-1)$; $\mathbb Q$ sayılabilir; sayılabilir kümelerin birleşimi sayılabilir.
+Aralıklar: $(a,b)\to(c,d)$ doğrusal, $(-1,1)\to\mathbb R$: $\frac x{1-|x|}$.`,
+  K`MAT1161 k16 Teorem sm-cantor
+Cantor teoremi ve ispatı?
+$|A|\lt|\mathcal P(A)|$: $f:A\to\mathcal P(A)$ örten olsun, $D=\{x: x\notin f(x)\}=f(d)$ ⇒ $d\in D\iff d\notin D$.
+$\mathbb R$ sayılamaz (köşegen); CSB: iki yönde birebir ⇒ eşit kardinalite.`,
   ];
 })();
