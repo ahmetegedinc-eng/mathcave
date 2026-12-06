@@ -112,6 +112,11 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 
 **"Şu sayfadaki hatayı düzelt / soruyu değiştir"** → yalnızca ilgili `sayfalar/<id>.html` dosyasını düzenle.
 
+## Dil
+
+- Hoca adı hiçbir yerde yazılmaz. "Hoca sever / hocanın sorduğu / hoca bunlardan soruyor" gibi ifadeler yerine nötr sınav dili
+  kullanılır: "sınavda sık sorulan", "sınavda sorulabilir", "sınav soru tarzı", "dersteki gösterim", "derste çözülen sorular".
+
 ## Matematik yazımı
 
 - Analiz 3, Diferansiyel Denklemler 1: KaTeX tarayıcıda çalışır.

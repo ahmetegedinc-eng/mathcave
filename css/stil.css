@@ -185,6 +185,8 @@ h1 { font-family: var(--baslik-font); font-weight: 700; font-size: clamp(30px, 5
 .giris { padding-top: 64px; padding-bottom: 8px; }
 .giris h1 { margin-bottom: 4px; }
 .giris-alt { color: var(--soluk); margin: 0 0 20px; }
+.giris-uyari { color: var(--soluk); font-size: 13.5px; line-height: 1.5; margin: 14px 0 0; max-width: 640px; }
+.giris-uyari b { color: inherit; }
 .arama-alan { position: relative; max-width: 640px; }
 .arama-kutu {
   display: flex; align-items: center; gap: 10px;

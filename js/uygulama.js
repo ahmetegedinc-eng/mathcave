@@ -417,6 +417,7 @@
           </div>
           <div id="ana-sonuc" class="sonuclar acilir" hidden></div>
         </div>
+        <p class="giris-uyari"><b>Not:</b> Bu site öğrenci notlarından oluşur; resmî ders kaynağı değildir ve hata içerebilir. Sınav kapsamı ve kuralları için dersteki duyuruları esas al. Hata görürsen haber ver.</p>
       </section>
 
       <section class="kap bugun" aria-label="Bugün">${kartlar.join("")}</section>

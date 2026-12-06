@@ -47,7 +47,7 @@
 <li><span class="mx">u_x</span>: <span class="mx">(u,v)\to(x,v)</span>, &nbsp; <span class="mx">u_y</span>: <span class="mx">(u,v)\to(y,v)</span>,</li>
 <li><span class="mx">v_x</span>: <span class="mx">(u,v)\to(u,x)</span>, &nbsp; <span class="mx">v_y</span>: <span class="mx">(u,v)\to(u,y)</span>.</li>
 </ul>
-<p>Başına da <strong>eksi</strong> koy — tek denklemdeki <span class="mx">z_x=-F_x/F_z</span> ile aynı mantık. Hoca iki yolu da istiyor: (1) sistemi türetip Cramer ile çözmek, (2) bu Jacobian formüllerini kullanmak. Sonuçlar aynı çıkmalı; biri diğerinin kontrolü.</p></div>
+<p>Başına da <strong>eksi</strong> koy — tek denklemdeki <span class="mx">z_x=-F_x/F_z</span> ile aynı mantık. Sınavda iki yol da istenebilir: (1) sistemi türetip Cramer ile çözmek, (2) bu Jacobian formüllerini kullanmak. Sonuçlar aynı çıkmalı; biri diğerinin kontrolü.</p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Cramer kuralı hatırlatma</span><p><span class="mx">\begin{cases}a_1X+b_1Y=r_1\\a_2X+b_2Y=r_2\end{cases}</span> sisteminde <span class="mx">\Delta=\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}\neq0</span> ise</p>
 <div class="mathblock"><span class="mx d">X=\frac{\begin{vmatrix}r_1&b_1\\r_2&b_2\end{vmatrix}}{\Delta},\qquad Y=\frac{\begin{vmatrix}a_1&r_1\\a_2&r_2\end{vmatrix}}{\Delta}.</span></div>
 <p>Yani aradığın bilinmeyenin <strong>sütununu</strong> sağ taraftaki sayılarla değiştirirsin. Bizim problemlerde bilinmeyenler <span class="mx">X=u_x,\ Y=v_x</span> (ya da <span class="mx">u_y,v_y</span>); katsayılar <span class="mx">F_u,F_v,G_u,G_v</span>; sağ taraf <span class="mx">-F_x,-G_x</span>.</p></div>
