@@ -73,7 +73,7 @@
 
   <script src="js/ayarlar.js?v=2c18b01d"></script>
   <script src="js/veriler.js?v=98f3a7c4"></script>
-  <script src="js/dizin.js?v=ec23dfa3"></script>
+  <script src="js/dizin.js?v=b191d7c9"></script>
   <script src="js/sozluk.js?v=3d941991"></script>
   <script src="js/kartlar.js?v=d43df1fe"></script>
   <script src="js/depo.js?v=f6c6bab2"></script>
@@ -81,5 +81,14 @@
   <script src="js/ifade.js?v=919c61d5"></script>
   <script src="js/grafik.js?v=c72c92ee"></script>
   <script src="js/uygulama.js?v=9721971f"></script>
+  <script>
+  (function () { // Cloudflare Web Analytics: çerezsiz ziyaretçi sayacı, yalnızca yayındaki sitede
+    if (!/(^|\.)mathcave\.org$/.test(location.hostname)) return;
+    var s = document.createElement("script");
+    s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", '{"token": "ca8fa4cd660a40b3b3a7742e7ab6566b"}');
+    document.head.appendChild(s);
+  })();
+  </script>
 </body>
 </html>

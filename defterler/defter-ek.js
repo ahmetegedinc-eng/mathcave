@@ -13,6 +13,14 @@
  *  - başka bölümdeki sayfalara giden bağlantıları o bölümün dosyasına yönlendirir
  *  - ilerlemeyi kaydeder: görülen sayfalar, "çalıştım" işaretleri, test skorları, kaldığın yer
  */
+
+(function () { // Cloudflare Web Analytics: çerezsiz ziyaretçi sayacı, yalnızca yayındaki sitede
+  if (!/(^|\.)mathcave\.org$/.test(location.hostname)) return;
+  var s = document.createElement("script");
+  s.defer = true; s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  s.setAttribute("data-cf-beacon", '{"token": "ca8fa4cd660a40b3b3a7742e7ab6566b"}');
+  document.head.appendChild(s);
+})();
 (function () {
   "use strict";
   var C = window.MBDN || {};
