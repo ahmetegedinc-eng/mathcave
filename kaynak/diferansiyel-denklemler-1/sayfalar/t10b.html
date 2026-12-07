@@ -7,26 +7,50 @@
 <div class="q " id="t10b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t10b-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y''+y=2\sin x,\ y(0)=0,\ y'(0)=0</span>.</p></div>
 <div class="q " id="t10b-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t10b-s6">çözüme git ↓</a></div><p>For <span class="mx">y^{(4)}-y''=x^2+e^x+\sin x</span>: (a) write the form of <span class="mx">y_p</span> (with undetermined coefficients) and explain each modification; (b) find the coefficients.</p></div>
 <details class="key"><summary>Çözümler — Test 10B · UC Method</summary><div class="inner">
-<div class="sol" id="t10b-s1"><a class="goto" href="#t10b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">m=1\pm i</span>: <span class="mx">y_c=e^x(c_1\cos x+c_2\sin x)</span>. The UC set <span class="mx">\{e^x\sin x,e^x\cos x\}</span> coincides with <span class="mx">y_c</span> ⇒ multiply by <span class="mx">x</span>:</p>
-<div class="mathblock"><span class="mx d">y_p=xe^x(A\cos x+B\sin x).</span></div>
-<p>Shortcut: write <span class="mx">y_p=e^xw</span>. Then <span class="mx">y_p'=e^x(w'+w)</span>, <span class="mx">y_p''=e^x(w''+2w'+w)</span> and</p>
+<div class="sol" id="t10b-s1"><a class="goto" href="#t10b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m^2-2m+2=0\Rightarrow m=\frac{2\pm\sqrt{4-8}}{2}=1\pm i</span>: <span class="mx">y_c=e^x(c_1\cos x+c_2\sin x)</span>.</div>
+<b>2. Guess</b><div>UC set <span class="mx">\{e^x\sin x,e^x\cos x\}</span> coincides with the functions of <span class="mx">y_c</span> ⇒ multiply by <span class="mx">x</span>:
+<div class="mathblock"><span class="mx d">y_p=xe^x(A\cos x+B\sin x)=e^xw,\qquad w=x(A\cos x+B\sin x).</span></div></div>
+<b>3. Shortcut</b><div><span class="mx">y_p'=e^x(w'+w)</span>, <span class="mx">y_p''=e^x(w''+2w'+w)</span>, so
 <div class="mathblock"><span class="mx d">y_p''-2y_p'+2y_p=e^x\big(w''+2w'+w-2w'-2w+2w\big)=e^x(w''+w).</span></div>
-<p>So we need <span class="mx">w''+w=\sin x</span> with <span class="mx">w=x(A\cos x+B\sin x)</span>: as in Test 10A Q5, <span class="mx">w''+w=-2A\sin x+2B\cos x\Rightarrow A=-\frac12</span>, <span class="mx">B=0</span>.</p>
+We need <span class="mx">w''+w=\sin x</span>.</div>
+<b>4. <span class="mx">w''</span></b><div><span class="mx">w'=(A\cos x+B\sin x)+x(-A\sin x+B\cos x)</span>,<br><span class="mx">w''=2(-A\sin x+B\cos x)-x(A\cos x+B\sin x)</span>.</div>
+<b>5. Substitute</b><div><span class="mx">w''+w=-2A\sin x+2B\cos x=\sin x\Rightarrow A=-\frac12,\ B=0</span>.</div></div>
 <span class="ansbox"><span class="mx">y_p=-\dfrac x2e^x\cos x</span></span></div>
-<div class="sol" id="t10b-s2"><a class="goto" href="#t10b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">m^2(m-1)</span>: <span class="mx">y_c=c_1+c_2x+c_3e^x</span>. <span class="mx">\{x^2,x,1\}</span>: <span class="mx">1</span> and <span class="mx">x</span> are in <span class="mx">y_c</span> ⇒ multiply by <span class="mx">x^2</span>: <span class="mx">y_p=Ax^4+Bx^3+Cx^2</span>. <span class="mx">y_p''=12Ax^2+6Bx+2C</span>, <span class="mx">y_p'''=24Ax+6B</span>:</p>
-<div class="mathblock"><span class="mx d">-12Ax^2+(24A-6B)x+(6B-2C)=12x^2\ \Rightarrow\ A=-1,\ B=-4,\ C=-12 .</span></div>
+<div class="sol" id="t10b-s2"><a class="goto" href="#t10b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m^3-m^2=m^2(m-1)=0</span>: <span class="mx">m=0</span> (double), <span class="mx">m=1</span>. <span class="mx">y_c=c_1+c_2x+c_3e^x</span>.</div>
+<b>2. Guess</b><div><span class="mx">\{x^2,x,1\}</span>: <span class="mx">1</span> and <span class="mx">x</span> are in <span class="mx">y_c</span>. Times <span class="mx">x</span>: <span class="mx">\{x^3,x^2,x\}</span>, <span class="mx">x</span> still there. Times <span class="mx">x^2</span>: <span class="mx">\{x^4,x^3,x^2\}</span>. <span class="mx">y_p=Ax^4+Bx^3+Cx^2</span>.</div>
+<b>3. Derivatives</b><div><span class="mx">y_p'=4Ax^3+3Bx^2+2Cx</span>, <span class="mx">y_p''=12Ax^2+6Bx+2C</span>, <span class="mx">y_p'''=24Ax+6B</span>.</div>
+<b>4. Substitute</b><div><span class="mx">y_p'''-y_p''=24Ax+6B-12Ax^2-6Bx-2C=-12Ax^2+(24A-6B)x+(6B-2C)</span>.</div>
+<b>5. Compare</b><div>with <span class="mx">12x^2</span>: <span class="mx">-12A=12\Rightarrow A=-1</span>; <span class="mx">24A-6B=0\Rightarrow B=4A=-4</span>; <span class="mx">6B-2C=0\Rightarrow C=3B=-12</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1+c_2x+c_3e^x-x^4-4x^3-12x^2</span></span></div>
-<div class="sol" id="t10b-s3"><a class="goto" href="#t10b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">y_c=c_1\cos2x+c_2\sin2x</span>.</p>
-<ul><li><span class="mx">\{\cos2x,\sin2x\}</span> overlaps ⇒ <span class="mx">v_1=x(A\cos2x+B\sin2x)</span>. <span class="mx">v_1''+4v_1=-4A\sin2x+4B\cos2x=4\cos2x\Rightarrow A=0,B=1</span>.</li><li><span class="mx">\{x,1\}</span>: <span class="mx">v_2=Cx+D</span>: <span class="mx">4Cx+4D=8x\Rightarrow C=2,D=0</span>.</li></ul>
+<div class="sol" id="t10b-s3"><a class="goto" href="#t10b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m=\pm2i</span>: <span class="mx">y_c=c_1\cos2x+c_2\sin2x</span>.</div>
+<b>2. Part 1</b><div><span class="mx">\{\cos2x,\sin2x\}\subset y_c</span> ⇒ <span class="mx">v_1=x(A\cos2x+B\sin2x)</span>.
+<br><span class="mx">v_1'=(A+2Bx)\cos2x+(B-2Ax)\sin2x</span>,
+<br><span class="mx">v_1''=(4B-4Ax)\cos2x+(-4A-4Bx)\sin2x</span>.
+<br><span class="mx">v_1''+4v_1=4B\cos2x-4A\sin2x=4\cos2x\Rightarrow B=1,\ A=0</span>: <span class="mx">v_1=x\sin2x</span>.</div>
+<b>3. Part 2</b><div><span class="mx">\{x,1\}</span>, no overlap: <span class="mx">v_2=Cx+D</span>, <span class="mx">v_2''=0</span>: <span class="mx">4Cx+4D=8x\Rightarrow C=2,\ D=0</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1\cos2x+c_2\sin2x+x\sin2x+2x</span></span></div>
-<div class="sol" id="t10b-s4"><a class="goto" href="#t10b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">(m-2)^2</span>: <span class="mx">y_c=(c_1+c_2x)e^{2x}</span>. UC set <span class="mx">\{xe^{2x},e^{2x}\}</span> ⇒ multiply by <span class="mx">x^2</span>: <span class="mx">y_p=(Ax^3+Bx^2)e^{2x}</span>. With <span class="mx">y_p=e^{2x}w</span>: <span class="mx">y_p''-4y_p'+4y_p=e^{2x}w''</span> (check: <span class="mx">(D-2)^2</span> acting on <span class="mx">e^{2x}w</span> gives <span class="mx">e^{2x}D^2w</span>). So <span class="mx">w''=6x</span> with <span class="mx">w=Ax^3+Bx^2</span>: <span class="mx">6Ax+2B=6x\Rightarrow A=1,B=0</span>.</p>
+<div class="sol" id="t10b-s4"><a class="goto" href="#t10b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m^2-4m+4=(m-2)^2</span>: <span class="mx">y_c=(c_1+c_2x)e^{2x}</span>.</div>
+<b>2. Guess</b><div>UC set <span class="mx">\{xe^{2x},e^{2x}\}</span>: both in <span class="mx">y_c</span>; times <span class="mx">x</span> still contains <span class="mx">xe^{2x}</span>; times <span class="mx">x^2</span>: <span class="mx">y_p=(Ax^3+Bx^2)e^{2x}</span>.</div>
+<b>3. Shortcut</b><div>Write <span class="mx">y_p=e^{2x}w</span>: <span class="mx">y_p'=e^{2x}(w'+2w)</span>, <span class="mx">y_p''=e^{2x}(w''+4w'+4w)</span>.
+<div class="mathblock"><span class="mx d">y_p''-4y_p'+4y_p=e^{2x}\big(w''+4w'+4w-4w'-8w+4w\big)=e^{2x}w''.</span></div></div>
+<b>4. Solve</b><div><span class="mx">w=Ax^3+Bx^2</span>, <span class="mx">w''=6Ax+2B=6x\Rightarrow A=1,\ B=0</span>.</div></div>
 <span class="ansbox"><span class="mx">y_p=x^3e^{2x}</span></span></div>
-<div class="sol" id="t10b-s5"><a class="goto" href="#t10b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y_c=c_1\cos x+c_2\sin x</span>; overlap ⇒ <span class="mx">y_p=x(A\cos x+B\sin x)</span>, <span class="mx">y_p''+y_p=-2A\sin x+2B\cos x=2\sin x\Rightarrow A=-1,B=0</span>: <span class="mx">y_p=-x\cos x</span>. <span class="mx">y=c_1\cos x+c_2\sin x-x\cos x</span>, <span class="mx">y'=-c_1\sin x+c_2\cos x-\cos x+x\sin x</span>. <span class="mx">y(0)=c_1=0</span>; <span class="mx">y'(0)=c_2-1=0\Rightarrow c_2=1</span>.</p>
+<div class="sol" id="t10b-s5"><a class="goto" href="#t10b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">y_c=c_1\cos x+c_2\sin x</span>.</div>
+<b>2. Guess</b><div>Overlap ⇒ <span class="mx">y_p=x(A\cos x+B\sin x)</span>. As in Test 10A Q5: <span class="mx">y_p''+y_p=-2A\sin x+2B\cos x</span>.</div>
+<b>3. Compare</b><div><span class="mx">-2A\sin x+2B\cos x=2\sin x\Rightarrow A=-1,\ B=0</span>: <span class="mx">y_p=-x\cos x</span>.</div>
+<b>4. General</b><div><span class="mx">y=c_1\cos x+c_2\sin x-x\cos x</span>,<br><span class="mx">y'=-c_1\sin x+c_2\cos x-\cos x+x\sin x</span>.</div>
+<b>5. Conditions</b><div><span class="mx">y(0)=c_1=0</span>; <span class="mx">y'(0)=c_2-1=0\Rightarrow c_2=1</span>.</div></div>
 <span class="ansbox"><span class="mx">y=\sin x-x\cos x</span></span> (resonance: the amplitude grows like <span class="mx">x</span>).</div>
-<div class="sol" id="t10b-s6"><a class="goto" href="#t10b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">m^2(m^2-1)=0</span>: roots <span class="mx">0,0,1,-1</span>; <span class="mx">y_c=c_1+c_2x+c_3e^x+c_4e^{-x}</span>.</p>
+<div class="sol" id="t10b-s6"><a class="goto" href="#t10b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">m^4-m^2=m^2(m^2-1)=m^2(m-1)(m+1)=0</span>: roots <span class="mx">0,0,1,-1</span>; <span class="mx">y_c=c_1+c_2x+c_3e^x+c_4e^{-x}</span>.</p>
 <p><strong>(a)</strong></p>
-<ul><li><span class="mx">x^2</span>: <span class="mx">\{x^2,x,1\}</span> — <span class="mx">1,x</span> in <span class="mx">y_c</span> ⇒ times <span class="mx">x^2</span>: <span class="mx">\{x^4,x^3,x^2\}</span>.</li><li><span class="mx">e^x</span>: <span class="mx">\{e^x\}</span> in <span class="mx">y_c</span> ⇒ times <span class="mx">x</span>: <span class="mx">\{xe^x\}</span>.</li><li><span class="mx">\sin x</span>: <span class="mx">\{\sin x,\cos x\}</span> — <span class="mx">\pm i</span> are not roots, no change.</li></ul>
+<ul><li><span class="mx">x^2</span>: <span class="mx">\{x^2,x,1\}</span>; <span class="mx">1,x\in y_c</span> (double root <span class="mx">0</span>) ⇒ times <span class="mx">x^2</span>: <span class="mx">\{x^4,x^3,x^2\}</span>.</li><li><span class="mx">e^x</span>: <span class="mx">\{e^x\}\subset y_c</span> (simple root <span class="mx">1</span>) ⇒ times <span class="mx">x</span>: <span class="mx">\{xe^x\}</span>.</li><li><span class="mx">\sin x</span>: <span class="mx">\{\sin x,\cos x\}</span>; <span class="mx">\pm i</span> are not roots, no change.</li></ul>
 <div class="mathblock"><span class="mx d">y_p=Ax^4+Bx^3+Cx^2+Dxe^x+E\sin x+F\cos x .</span></div>
-<p><strong>(b)</strong> Polynomial part: <span class="mx">24A-(12Ax^2+6Bx+2C)=x^2\Rightarrow A=-\frac1{12},\ B=0,\ C=12A=-1</span>. <span class="mx">xe^x</span>: <span class="mx">(xe^x)^{(4)}-(xe^x)''=(x+4)e^x-(x+2)e^x=2e^x\Rightarrow D=\frac12</span>. Trig: <span class="mx">(\sin x)^{(4)}-(\sin x)''=2\sin x</span>, same for <span class="mx">\cos</span> ⇒ <span class="mx">2E=1,\ 2F=0</span>.</p>
+<p><strong>(b)</strong> Each part separately (<span class="mx">L[y]=y^{(4)}-y''</span>).</p>
+<div class="steps"><b>Polynomial</b><div><span class="mx">p=Ax^4+Bx^3+Cx^2</span>: <span class="mx">p''=12Ax^2+6Bx+2C</span>, <span class="mx">p'''=24Ax+6B</span>, <span class="mx">p^{(4)}=24A</span>.
+<br><span class="mx">L[p]=24A-12Ax^2-6Bx-2C=x^2</span>: <span class="mx">-12A=1\Rightarrow A=-\frac1{12}</span>; <span class="mx">-6B=0\Rightarrow B=0</span>; <span class="mx">24A-2C=0\Rightarrow C=12A=-1</span>.</div>
+<b><span class="mx">xe^x</span></b><div><span class="mx">(xe^x)'=(x+1)e^x</span>, <span class="mx">(xe^x)''=(x+2)e^x</span>, <span class="mx">(xe^x)'''=(x+3)e^x</span>, <span class="mx">(xe^x)^{(4)}=(x+4)e^x</span>.
+<br><span class="mx">L[Dxe^x]=D\big[(x+4)-(x+2)\big]e^x=2De^x=e^x\Rightarrow D=\frac12</span>.</div>
+<b>Trig</b><div><span class="mx">(\sin x)''=-\sin x</span>, <span class="mx">(\sin x)^{(4)}=\sin x</span>, so <span class="mx">L[\sin x]=\sin x+\sin x=2\sin x</span>; likewise <span class="mx">L[\cos x]=2\cos x</span>.
+<br><span class="mx">2E\sin x+2F\cos x=\sin x\Rightarrow E=\frac12,\ F=0</span>.</div></div>
 <span class="ansbox"><span class="mx">y_p=-\dfrac{x^4}{12}-x^2+\dfrac12xe^x+\dfrac12\sin x</span></span></div>
 </div></details></section>

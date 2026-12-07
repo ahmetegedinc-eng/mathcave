@@ -7,10 +7,40 @@
 <div class="q " id="t12a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t12a-s5">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">x^2y''-2y=x^2</span>.</p></div>
 <div class="q " id="t12a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t12a-s6">çözüme git ↓</a></div><p>Solve the initial value problem <span class="mx">x^2y''-4xy'+6y=x,\ y(1)=0,\ y'(1)=0</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 12A · Cauchy–Euler Equation</summary><div class="inner">
-<div class="sol" id="t12a-s1"><a class="goto" href="#t12a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">m(m-1)-m-3=m^2-2m-3=(m-3)(m+1)</span>.</p><span class="ansbox"><span class="mx">y=c_1x^3+\dfrac{c_2}{x}</span></span></div>
-<div class="sol" id="t12a-s2"><a class="goto" href="#t12a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">m(m-1)+3m+1=m^2+2m+1=(m+1)^2</span>: double root, <span class="mx">y=(c_1+c_2t)e^{-t}</span>.</p><span class="ansbox"><span class="mx">y=\dfrac{c_1+c_2\ln x}{x}</span></span></div>
-<div class="sol" id="t12a-s3"><a class="goto" href="#t12a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">m(m-1)+m+9=m^2+9</span>, <span class="mx">m=\pm3i</span>.</p><span class="ansbox"><span class="mx">y=c_1\cos(3\ln x)+c_2\sin(3\ln x)</span></span></div>
-<div class="sol" id="t12a-s4"><a class="goto" href="#t12a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p>By (3): <span class="mx">a_0=1,\ a_1=5,\ a_2=3</span>: <span class="mx">y_{tt}+(5-1)y_t+3y=0</span>, i.e. <span class="mx">y_{tt}+4y_t+3y=0</span>. <span class="mx">m=-1,-3</span>: <span class="mx">y=c_1e^{-t}+c_2e^{-3t}</span>.</p><span class="ansbox"><span class="mx">y=\dfrac{c_1}{x}+\dfrac{c_2}{x^3}</span></span></div>
-<div class="sol" id="t12a-s5"><a class="goto" href="#t12a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p>In <span class="mx">t</span>: <span class="mx">y_{tt}-y_t-2y=e^{2t}</span>. <span class="mx">m^2-m-2=(m-2)(m+1)</span>: <span class="mx">y_c=c_1e^{2t}+c_2e^{-t}</span>. <span class="mx">e^{2t}</span> overlaps ⇒ <span class="mx">y_p=Ate^{2t}</span>: <span class="mx">A\big[(4t+4)-(2t+1)-2t\big]e^{2t}=3Ae^{2t}=e^{2t}</span>, <span class="mx">A=\frac13</span>.</p><span class="ansbox"><span class="mx">y=c_1x^2+\dfrac{c_2}{x}+\dfrac13x^2\ln x</span></span></div>
-<div class="sol" id="t12a-s6"><a class="goto" href="#t12a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">m(m-1)-4m+6=(m-2)(m-3)</span>: <span class="mx">y_c=c_1x^2+c_2x^3</span>. In <span class="mx">t</span>: <span class="mx">y_{tt}-5y_t+6y=e^t</span>, <span class="mx">y_p=Ae^t</span>: <span class="mx">(1-5+6)A=1\Rightarrow A=\frac12</span>, so <span class="mx">y_p=\frac x2</span>.</p><p><span class="mx">y(1)=c_1+c_2+\frac12=0</span>, <span class="mx">y'(1)=2c_1+3c_2+\frac12=0</span> ⇒ <span class="mx">c_2=\frac12,\ c_1=-1</span>.</p><span class="ansbox"><span class="mx">y=-x^2+\dfrac12x^3+\dfrac12x</span></span></div>
+<div class="sol" id="t12a-s1"><a class="goto" href="#t12a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>0. Substitution</b><div><span class="mx">x=e^t</span> (<span class="mx">t=\ln x</span>): <span class="mx">xy'=y_t</span>, <span class="mx">x^2y''=y_{tt}-y_t</span>; trying <span class="mx">y=x^m</span> gives <span class="mx">xy'=mx^m</span>, <span class="mx">x^2y''=m(m-1)x^m</span>.</div>
+<b>1. Indicial equation</b><div><span class="mx">y=x^m</span>: <span class="mx">\big[m(m-1)-m-3\big]x^m=0\Rightarrow m^2-2m-3=0</span>.</div>
+<b>2. Roots</b><div><span class="mx">(m-3)(m+1)=0\Rightarrow m_1=3,\ m_2=-1</span> (real, distinct).</div>
+<b>3. Solutions</b><div><span class="mx">y_1=x^3,\ y_2=x^{-1}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1x^3+\dfrac{c_2}{x}</span></span></div>
+<div class="sol" id="t12a-s2"><a class="goto" href="#t12a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>0. Substitution</b><div><span class="mx">x=e^t</span> (<span class="mx">t=\ln x</span>): <span class="mx">xy'=y_t</span>, <span class="mx">x^2y''=y_{tt}-y_t</span>; trying <span class="mx">y=x^m</span> gives <span class="mx">xy'=mx^m</span>, <span class="mx">x^2y''=m(m-1)x^m</span>.</div>
+<b>1. Indicial equation</b><div><span class="mx">m(m-1)+3m+1=m^2-m+3m+1=m^2+2m+1=(m+1)^2=0</span>.</div>
+<b>2. Double root</b><div><span class="mx">m=-1</span>. In <span class="mx">t</span>: <span class="mx">y_{tt}+2y_t+y=0</span>, <span class="mx">y=(c_1+c_2t)e^{-t}</span>.</div>
+<b>3. Back to <span class="mx">x</span></b><div><span class="mx">e^{-t}=x^{-1}</span>, <span class="mx">t=\ln x</span>: <span class="mx">y=(c_1+c_2\ln x)x^{-1}</span>.</div></div>
+<p class="trn">Çift kökte ikinci çözüm <span class="mx">x^m\ln x</span>'tir (sabit katsayılıdaki <span class="mx">te^{mt}</span>'nin karşılığı).</p>
+<span class="ansbox"><span class="mx">y=\dfrac{c_1+c_2\ln x}{x}</span></span></div>
+<div class="sol" id="t12a-s3"><a class="goto" href="#t12a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>0. Substitution</b><div><span class="mx">x=e^t</span> (<span class="mx">t=\ln x</span>): <span class="mx">xy'=y_t</span>, <span class="mx">x^2y''=y_{tt}-y_t</span>; trying <span class="mx">y=x^m</span> gives <span class="mx">xy'=mx^m</span>, <span class="mx">x^2y''=m(m-1)x^m</span>.</div>
+<b>1. Indicial equation</b><div><span class="mx">m(m-1)+m+9=m^2-m+m+9=m^2+9=0\Rightarrow m=\pm3i</span> (<span class="mx">\alpha=0,\ \beta=3</span>).</div>
+<b>2. In <span class="mx">t</span></b><div><span class="mx">y_{tt}+9y=0</span>: <span class="mx">y=c_1\cos3t+c_2\sin3t</span>.</div>
+<b>3. Back to <span class="mx">x</span></b><div><span class="mx">t=\ln x</span>, and <span class="mx">e^{\alpha t}=x^0=1</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1\cos(3\ln x)+c_2\sin(3\ln x)</span></span></div>
+<div class="sol" id="t12a-s4"><a class="goto" href="#t12a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Substitute</b><div><span class="mx">x^2y''=y_{tt}-y_t</span>, <span class="mx">xy'=y_t</span>: <span class="mx">(y_{tt}-y_t)+5y_t+3y=0\Rightarrow y_{tt}+4y_t+3y=0</span>.</div>
+<b>2. Characteristic equation</b><div><span class="mx">m^2+4m+3=(m+1)(m+3)=0\Rightarrow m=-1,\ -3</span>.</div>
+<b>3. In <span class="mx">t</span></b><div><span class="mx">y=c_1e^{-t}+c_2e^{-3t}</span>.</div>
+<b>4. Back to <span class="mx">x</span></b><div><span class="mx">e^{-t}=(e^t)^{-1}=x^{-1}</span>, <span class="mx">e^{-3t}=x^{-3}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac{c_1}{x}+\dfrac{c_2}{x^3}</span></span></div>
+<div class="sol" id="t12a-s5"><a class="goto" href="#t12a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Substitute</b><div><span class="mx">x^2y''=y_{tt}-y_t</span>, and <span class="mx">x^2=e^{2t}</span>: <span class="mx">y_{tt}-y_t-2y=e^{2t}</span>.</div>
+<b>2. <span class="mx">y_c</span></b><div><span class="mx">m^2-m-2=(m-2)(m+1)=0</span>: <span class="mx">y_c=c_1e^{2t}+c_2e^{-t}</span>.</div>
+<b>3. Guess</b><div><span class="mx">e^{2t}</span> is in <span class="mx">y_c</span> (simple root 2) ⇒ <span class="mx">y_p=Ate^{2t}</span>.</div>
+<b>4. Derivatives</b><div><span class="mx">y_p'=A(2t+1)e^{2t}</span>, <span class="mx">y_p''=A\big[2+2(2t+1)\big]e^{2t}=A(4t+4)e^{2t}</span>.</div>
+<b>5. Substitute</b><div><span class="mx">A\big[(4t+4)-(2t+1)-2t\big]e^{2t}=A\cdot3\,e^{2t}</span> (the <span class="mx">t</span>-terms cancel). <span class="mx">3A=1\Rightarrow A=\frac13</span>.</div>
+<b>6. Back to <span class="mx">x</span></b><div><span class="mx">e^{2t}=x^2</span>, <span class="mx">te^{2t}=x^2\ln x</span>, <span class="mx">e^{-t}=x^{-1}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1x^2+\dfrac{c_2}{x}+\dfrac13x^2\ln x</span></span></div>
+<div class="sol" id="t12a-s6"><a class="goto" href="#t12a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m(m-1)-4m+6=m^2-5m+6=(m-2)(m-3)</span>: <span class="mx">y_c=c_1x^2+c_2x^3</span>.</div>
+<b>2. In <span class="mx">t</span></b><div><span class="mx">(y_{tt}-y_t)-4y_t+6y=e^t\Rightarrow y_{tt}-5y_t+6y=e^t</span>.</div>
+<b>3. <span class="mx">y_p</span></b><div><span class="mx">1</span> is not a root ⇒ <span class="mx">y_p=Ae^t</span>: <span class="mx">(1-5+6)Ae^t=2Ae^t=e^t\Rightarrow A=\frac12</span>, so <span class="mx">y_p=\frac12e^t=\frac x2</span>.</div>
+<b>4. General</b><div><span class="mx">y=c_1x^2+c_2x^3+\frac x2</span>, <span class="mx">y'=2c_1x+3c_2x^2+\frac12</span>.</div>
+<b>5. <span class="mx">y(1)=0</span></b><div><span class="mx">c_1+c_2+\frac12=0\Rightarrow c_1+c_2=-\frac12</span>.</div>
+<b>6. <span class="mx">y'(1)=0</span></b><div><span class="mx">2c_1+3c_2+\frac12=0\Rightarrow 2c_1+3c_2=-\frac12</span>.</div>
+<b>7. Solve</b><div>Second minus twice the first: <span class="mx">c_2=-\frac12+1=\frac12</span>; then <span class="mx">c_1=-\frac12-\frac12=-1</span>.</div></div>
+<span class="ansbox"><span class="mx">y=-x^2+\dfrac12x^3+\dfrac12x</span></span></div>
 </div></details></section>

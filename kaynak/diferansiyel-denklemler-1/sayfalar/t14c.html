@@ -7,16 +7,18 @@
 <div class="q " id="t14c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t14c-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y'=y</span> by a power series about <span class="mx">0</span>.</p></div>
 <div class="q " id="t14c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t14c-s6">çözüme git ↓</a></div><p>Given the recurrence <span class="mx">c_{k+2}=-\dfrac{c_k}{(k+2)(k+1)}</span> and <span class="mx">c_0=1,\ c_1=0</span>, compute <span class="mx">c_2</span> and <span class="mx">c_4</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 14C · Power Series Solutions</summary><div class="inner">
-<div class="sol" id="t14c-s1"><a class="goto" href="#t14c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">a_0=x^2=0\iff x=0</span>.</p>
+<div class="sol" id="t14c-s1"><a class="goto" href="#t14c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p>Normal form <span class="mx">y''+\dfrac1{x^2}y'+\dfrac1{x^2}y=0</span>: <span class="mx">P=Q=\frac1{x^2}</span> blow up only where <span class="mx">x^2=0</span>, i.e. <span class="mx">x=0</span>.</p>
 <span class="ansbox">Only <span class="mx">x=0</span></span></div>
-<div class="sol" id="t14c-s2"><a class="goto" href="#t14c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">P=\cos x</span> and <span class="mx">Q=e^x</span> are analytic everywhere.</p>
+<div class="sol" id="t14c-s2"><a class="goto" href="#t14c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>The leading coefficient is already <span class="mx">1</span>, so <span class="mx">P=\cos x=\sum\frac{(-1)^nx^{2n}}{(2n)!}</span> and <span class="mx">Q=e^x=\sum\frac{x^n}{n!}</span>. Both are given by power series convergent for all <span class="mx">x</span> ⇒ analytic everywhere.</p>
 <span class="ansbox">Yes; every point is ordinary</span></div>
-<div class="sol" id="t14c-s3"><a class="goto" href="#t14c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">k=n-1</span>, <span class="mx">n=k+1</span>; <span class="mx">n=2</span> gives <span class="mx">k=1</span>.</p>
+<div class="sol" id="t14c-s3"><a class="goto" href="#t14c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p>Set <span class="mx">k=n-1</span>, so <span class="mx">n=k+1</span>: <span class="mx">n(n-1)=(k+1)k</span>, <span class="mx">c_n=c_{k+1}</span>, <span class="mx">x^{n-1}=x^k</span>. The lower limit <span class="mx">n=2</span> becomes <span class="mx">k=1</span>.</p>
 <span class="ansbox"><span class="mx">\sum_{k=1}^\infty (k+1)k\,c_{k+1}x^k</span></span></div>
-<div class="sol" id="t14c-s4"><a class="goto" href="#t14c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">c_0=y(0)</span>, <span class="mx">c_1=y'(0)</span>.</p>
+<div class="sol" id="t14c-s4"><a class="goto" href="#t14c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">y(0)=c_0+c_1\cdot0+c_2\cdot0+\dots=c_0</span>; <span class="mx">y'=c_1+2c_2x+\dots</span>, so <span class="mx">y'(0)=c_1</span>.</p>
 <span class="ansbox"><span class="mx">c_0=3,\ c_1=-1</span></span></div>
-<div class="sol" id="t14c-s5"><a class="goto" href="#t14c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">(k+1)c_{k+1}=c_k\Rightarrow c_k=\frac{c_0}{k!}</span>.</p>
+<div class="sol" id="t14c-s5"><a class="goto" href="#t14c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Substitute</b><div><span class="mx">y'=\sum_{n\ge1}nc_nx^{n-1}=\sum_{k\ge0}(k+1)c_{k+1}x^k</span>; <span class="mx">y=\sum_{k\ge0}c_kx^k</span>.</div>
+<b>2. Recurrence</b><div><span class="mx">(k+1)c_{k+1}=c_k\Rightarrow c_{k+1}=\dfrac{c_k}{k+1}</span>.</div>
+<b>3. Compute</b><div><span class="mx">c_1=c_0</span>, <span class="mx">c_2=\frac{c_0}{2}</span>, <span class="mx">c_3=\frac{c_0}{3\cdot2}</span>, …, <span class="mx">c_k=\dfrac{c_0}{k!}</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_0\sum\frac{x^k}{k!}=c_0e^x</span></span></div>
-<div class="sol" id="t14c-s6"><a class="goto" href="#t14c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">c_2=-\frac{1}{2}</span>, <span class="mx">c_4=-\frac{c_2}{12}=\frac1{24}</span>.</p>
+<div class="sol" id="t14c-s6"><a class="goto" href="#t14c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">k=0</span>: <span class="mx">c_2=-\dfrac{c_0}{2\cdot1}=-\dfrac12</span>. <span class="mx">k=2</span>: <span class="mx">c_4=-\dfrac{c_2}{4\cdot3}=-\dfrac{-1/2}{12}=\dfrac1{24}</span>. (This is the series of <span class="mx">\cos x</span>.)</p>
 <span class="ansbox"><span class="mx">c_2=-\tfrac12,\ c_4=\tfrac1{24}</span></span></div>
 </div></details></section>

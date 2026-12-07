@@ -1,29 +1,60 @@
-<section class="sheet" id="u10"><div class="tab ">Unit 10 · Konu Anlatımı</div><h2 class="title">10. Nonhomogeneous Equations — UC Method<small>Belirsiz katsayılar yöntemi, UC fonksiyonu, UC kümesi, düzeltme (x ile çarpma), süperpozisyon</small></h2>
+<section class="sheet" id="u10"><div class="tab ">Unit 10 · Konu Anlatımı</div><h2 class="title">10. Nonhomogeneous Equations — UC Method<small>genel çözümün yapısı · belirsiz katsayılar yöntemi · UC fonksiyonu ve UC kümesi · düzeltme (x ile çarpma) · süperpozisyon · başlangıç değer problemi · her adımı açık çözümlü örnekler ve alıştırmalar</small></h2>
+<p>In Unit 9 we solved <strong>homogeneous</strong> linear equations with constant coefficients (right-hand side <span class="mx">0</span>). Now the right-hand side is a given function <span class="mx">F(x)\neq0</span>. We need one extra function, a <strong>particular solution</strong>, and the main tool for finding it is the <strong>method of undetermined coefficients</strong> (UC method).</p>
+<div class="box idea"><span class="lab">Idea — guess the family, compute the numbers</span>
+<p>Derivatives of <span class="mx">e^{ax}</span>, <span class="mx">\sin bx</span>, <span class="mx">\cos bx</span>, polynomials and their products stay in the same family. So if <span class="mx">F(x)</span> is built from these functions, a particular solution is built from them too. We write a guess with unknown coefficients <span class="mx">A,B,C,\dots</span>, substitute it into the equation and compare coefficients.</p></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Denklem <span class="mx">ay''+by'+cy=F(x)</span> biçiminde ve sağ taraf artık sıfır değil. Çözüm iki parçadan oluşur:</p>
+<ul><li><span class="mx">y_c</span>: sağ tarafı <span class="mx">0</span> yapınca elde edilen homojen denklemin genel çözümü (9. konudaki karakteristik denklem yöntemi).</li>
+<li><span class="mx">y_p</span>: asıl denklemi sağlayan <strong>herhangi bir</strong> çözüm (özel çözüm).</li></ul>
+<p>Genel çözüm <span class="mx">y=y_c+y_p</span>. Bu konunun bütün işi <span class="mx">y_p</span>'yi bulmak. UC yönteminde <span class="mx">y_p</span>'nin <strong>biçimini</strong> sağ taraftan okuruz; bilinmeyen yalnızca katsayılardır. Türevleri alıp denkleme koyar, iki taraftaki aynı fonksiyonların katsayılarını eşitleriz.</p></div>
 
 <h3 class="ch" id="u10-thm">Structure of the general solution</h3>
-<p>We study</p>
-<div class="mathblock"><span class="mx d">a_0\frac{d^ny}{dx^n}+a_1\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}\frac{dy}{dx}+a_ny=F(x).\qquad(1)</span></div>
+<p>We study the <span class="mx">n</span>th-order linear equation with constant coefficients</p>
+<div class="mathblock"><span class="mx d">a_0\frac{d^ny}{dx^n}+a_1\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}\frac{dy}{dx}+a_ny=F(x)\qquad(1)</span></div>
+<p>and the corresponding homogeneous equation</p>
+<div class="mathblock"><span class="mx d">a_0\frac{d^ny}{dx^n}+a_1\frac{d^{n-1}y}{dx^{n-1}}+\dots+a_{n-1}\frac{dy}{dx}+a_ny=0.\qquad(2)</span></div>
 <div class="box thm"><span class="lab">Theorem</span>
-<ol><li>Let <span class="mx">v</span> be <strong>any</strong> solution of the nonhomogeneous equation (1).</li><li>Let <span class="mx">u</span> be any solution of the corresponding homogeneous equation <span class="mx">a_0y^{(n)}+\dots+a_ny=0</span> (2).</li></ol>
+<ol><li>Let <span class="mx">v</span> be <strong>any</strong> solution of the nonhomogeneous equation (1).</li><li>Let <span class="mx">u</span> be any solution of the homogeneous equation (2).</li></ol>
 <p><strong>Conclusion:</strong> <span class="mx">u+v</span> is also a solution of (1). In particular the general solution of (1) is</p>
 <div class="mathblock"><span class="mx d">y=u(x)+v(x)=y_c+y_p,</span></div>
-<p><span class="mx">u=y_c</span> = <strong>complementary solution</strong> (G.S. of (2), Unit 9), <span class="mx">v=y_p</span> = <strong>particular solution</strong>.</p>
+<p><span class="mx">u=y_c</span> = <strong>complementary solution</strong> (general solution of (2), Unit 9), <span class="mx">v=y_p</span> = <strong>particular solution</strong>.</p>
 </div>
-<p>Two methods give <span class="mx">y_p</span>: the <strong>method of undetermined coefficients (UC method)</strong> and <strong>variation of parameters</strong>. We study the UC method first, then variation of parameters (second order).</p>
+<div class="box proof"><span class="lab">Why? (proof in one line)</span>
+<p>Write <span class="mx">L[y]=a_0y^{(n)}+\dots+a_ny</span>. Derivatives are linear, so <span class="mx">L[u+v]=L[u]+L[v]</span>. We know <span class="mx">L[u]=0</span> and <span class="mx">L[v]=F</span>, hence</p>
+<div class="mathblock"><span class="mx d">L[u+v]=L[u]+L[v]=0+F(x)=F(x).</span></div></div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span>
+<p><span class="mx">L[y]</span>, denklemin sol tarafının kısa yazılışı. Türev doğrusal olduğu için <span class="mx">L</span> de doğrusaldır: toplamın görüntüsü görüntülerin toplamıdır. Homojen çözüm <span class="mx">L</span>'de <span class="mx">0</span> verir, özel çözüm <span class="mx">F</span> verir; toplamları yine <span class="mx">F</span> verir. Bu yüzden <span class="mx">y_c</span>'deki keyfî sabitler (<span class="mx">c_1,c_2,\dots</span>) korunur, <span class="mx">y_p</span>'de ise keyfî sabit olmaz.</p>
+<p>Not: <span class="mx">y_p</span> tek değildir. <span class="mx">y_p</span>'ye <span class="mx">y_c</span>'den herhangi bir terim eklersen yine özel çözüm olur. Bu yüzden iki farklı yoldan farklı görünen <span class="mx">y_p</span> bulmak hata değildir; genel çözümler aynı çıkar.</p></div>
+<p>Two methods give <span class="mx">y_p</span>: the <strong>method of undetermined coefficients (UC method)</strong>, studied here, and <strong>variation of parameters</strong> (<a href="#u11">Topic 11</a>).</p>
+
 <h3 class="ch" id="u10-idea">The idea — an introductory example (lecture)</h3>
 <div class="box ex"><span class="lab">Example 1 — <span class="mx">y''-2y'-3y=2e^{4x}</span></span>
-<p>Guess <span class="mx">v=Ae^{4x}</span>: <span class="mx">v'=4Ae^{4x}</span>, <span class="mx">v''=16Ae^{4x}</span>.</p>
-<div class="mathblock"><span class="mx d">(16A-8A-3A)e^{4x}=2e^{4x}\ \Rightarrow\ 5A=2\ \Rightarrow\ A=\frac25,\qquad v=\frac25e^{4x}.</span></div>
+<div class="steps"><b>Adım 1</b><div><strong>Guess.</strong> The right-hand side is <span class="mx">2e^{4x}</span>. Derivatives of <span class="mx">e^{4x}</span> are multiples of <span class="mx">e^{4x}</span>, so try <span class="mx">v=Ae^{4x}</span>.</div>
+<b>Adım 2</b><div><strong>Derivatives.</strong>
+<div class="mathblock"><span class="mx d">v=Ae^{4x},\qquad v'=4Ae^{4x},\qquad v''=16Ae^{4x}.</span></div></div>
+<b>Adım 3</b><div><strong>Substitute</strong> into <span class="mx">v''-2v'-3v</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}v''-2v'-3v&=16Ae^{4x}-2\cdot4Ae^{4x}-3\cdot Ae^{4x}\\&=(16A-8A-3A)e^{4x}=5Ae^{4x}.\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Compare</strong> with the right-hand side: <span class="mx">5Ae^{4x}=2e^{4x}</span> for all <span class="mx">x</span>, so <span class="mx">5A=2</span>, <span class="mx">A=\frac25</span>.</div></div>
+<span class="ansbox"><span class="mx">v=\dfrac25e^{4x}</span></span>
+<p class="trn">Kontrol: <span class="mx">v''-2v'-3v=\frac25(16-8-3)e^{4x}=\frac25\cdot5e^{4x}=2e^{4x}</span> ✓</p>
 </div>
 <div class="box ex"><span class="lab">Example 2 — the almost identical <span class="mx">y''-2y'-3y=2e^{3x}</span></span>
-<p>Guess <span class="mx">v=Ae^{3x}</span>: <span class="mx">(9A-6A-3A)e^{3x}=2e^{3x}\Rightarrow0=2e^{3x}</span> — impossible!</p>
-<p>Reason: <span class="mx">m^2-2m-3=(m-3)(m+1)</span>, so <span class="mx">e^{3x}</span> <strong>is a solution of the homogeneous equation</strong> (it is in <span class="mx">y_c=c_1e^{3x}+c_2e^{-x}</span>). It gives <span class="mx">0</span> when substituted. <strong>Modify</strong> the guess: <span class="mx">v=Axe^{3x}</span>:</p>
-<div class="mathblock"><span class="mx d">v'=(A+3Ax)e^{3x},\quad v''=(6A+9Ax)e^{3x}\ \Rightarrow\ (6A+9Ax-2A-6Ax-3Ax)e^{3x}=4Ae^{3x}=2e^{3x}.</span></div>
-<p><span class="mx">A=\frac12</span>, <span class="ansbox"><span class="mx">v=\frac12xe^{3x}</span></span></p>
+<div class="steps"><b>Adım 1</b><div><strong>Same guess</strong> <span class="mx">v=Ae^{3x}</span>: <span class="mx">v'=3Ae^{3x}</span>, <span class="mx">v''=9Ae^{3x}</span>, so
+<div class="mathblock"><span class="mx d">v''-2v'-3v=(9A-6A-3A)e^{3x}=0\cdot e^{3x}=0 .</span></div>
+We would need <span class="mx">0=2e^{3x}</span>: <strong>impossible</strong> for every <span class="mx">A</span>.</div>
+<b>Adım 2</b><div><strong>Reason.</strong> The characteristic equation is <span class="mx">m^2-2m-3=(m-3)(m+1)=0</span>, <span class="mx">m=3,\,-1</span>, so
+<div class="mathblock"><span class="mx d">y_c=c_1e^{3x}+c_2e^{-x}.</span></div>
+<span class="mx">e^{3x}</span> <strong>solves the homogeneous equation</strong>; substituting it always gives <span class="mx">0</span>.</div>
+<b>Adım 3</b><div><strong>Modify</strong> the guess: multiply by <span class="mx">x</span>, <span class="mx">v=Axe^{3x}</span>. Product rule:
+<div class="mathblock"><span class="mx d">\begin{aligned}v'&=A\big(1\cdot e^{3x}+x\cdot3e^{3x}\big)=(A+3Ax)e^{3x},\\ v''&=3Ae^{3x}+(A+3Ax)\cdot3e^{3x}=(6A+9Ax)e^{3x}.\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Substitute</strong> and collect:
+<div class="mathblock"><span class="mx d">\begin{aligned}v''-2v'-3v&=\big[(6A+9Ax)-2(A+3Ax)-3Ax\big]e^{3x}\\&=\big[(6A-2A)+(9A-6A-3A)x\big]e^{3x}=4Ae^{3x}.\end{aligned}</span></div>
+The <span class="mx">x</span>-terms cancel (that is exactly what the factor <span class="mx">x</span> was for). <span class="mx">4A=2</span>, <span class="mx">A=\frac12</span>.</div></div>
+<span class="ansbox"><span class="mx">v=\dfrac12xe^{3x},\qquad y=c_1e^{3x}+c_2e^{-x}+\dfrac12xe^{3x}</span></span>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
-<p>UC yönteminin fikri: sağ taraf <span class="mx">F(x)</span> "türev alınca kendine benzeyen" bir fonksiyonsa (üstel, sin/cos, polinom ve bunların çarpımları), özel çözüm de <strong>aynı ailedendir</strong>; sadece katsayıları bilinmiyor. Tahmini yaz, yerine koy, katsayıları eşitle. Tek tuzak: tahmindeki bir terim <strong>homojen denklemin çözümü</strong> ise yerine koyunca sıfır verir. O zaman tahmini <span class="mx">x</span> ile (gerekirse <span class="mx">x^2</span>, <span class="mx">x^3</span>, …) çarparız. Bu yüzden <strong>önce her zaman <span class="mx">y_c</span>'yi bul</strong>.</p>
-</div>
+<p>UC yönteminin fikri: sağ taraf <span class="mx">F(x)</span> "türev alınca kendine benzeyen" bir fonksiyonsa (üstel, sin/cos, polinom ve bunların çarpımları), özel çözüm de <strong>aynı ailedendir</strong>; sadece katsayıları bilinmiyor. Tahmini yaz, türevlerini al, yerine koy, katsayıları eşitle.</p>
+<p>Tek tuzak Örnek 2'deki durum: tahmindeki bir terim <strong>homojen denklemin çözümü</strong> ise yerine koyunca <span class="mx">0</span> verir ve hiçbir <span class="mx">A</span> işe yaramaz. O zaman tahmini <span class="mx">x</span> ile (gerekirse <span class="mx">x^2</span>, <span class="mx">x^3</span>, …) çarparız. Bunu fark edebilmek için <strong>önce her zaman <span class="mx">y_c</span>'yi bul</strong>.</p></div>
 
 <h3 class="ch" id="u10-def">UC functions and UC sets</h3>
 <div class="box def"><span class="lab">Definition — UC function</span>
@@ -33,9 +64,15 @@
 <div class="box def"><span class="lab">Definition — UC set</span>
 <p>Let <span class="mx">f</span> be a UC function. The set consisting of <span class="mx">f</span> itself and all linearly independent UC functions of which the successive derivatives of <span class="mx">f</span> are constant multiples or linear combinations, is called the <strong>UC set</strong> of <span class="mx">f</span>.</p>
 </div>
+<div class="box tr"><span class="lab">Türkçe açıklama — UC kümesi ne demek?</span>
+<p><span class="mx">f</span>'nin türevlerini art arda al. Ortaya çıkan her türev, birkaç "temel" fonksiyonun doğrusal birleşimidir. Bu temel fonksiyonların (ve <span class="mx">f</span>'nin kendisinin) kümesi UC kümesidir. Tahminimiz bu kümenin elemanlarının bilinmeyen katsayılı toplamı olacak; çünkü <span class="mx">y_p</span>'yi denkleme koyunca bu fonksiyonların hepsi ortaya çıkabilir.</p>
+<p>Ör. <span class="mx">x^2</span>'nin türevleri <span class="mx">2x</span>, <span class="mx">2</span>, <span class="mx">0</span>: temel fonksiyonlar <span class="mx">x^2,\ x,\ 1</span>. <span class="mx">\sin 3x</span>'in türevleri <span class="mx">3\cos3x</span>, <span class="mx">-9\sin3x</span>, …: temel fonksiyonlar <span class="mx">\sin3x,\ \cos3x</span>.</p></div>
 <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">f(x)=x^3</span></span>
-<p><span class="mx">f'=3x^2</span>, <span class="mx">f''=6x</span>, <span class="mx">f'''=6</span>, <span class="mx">f^{(4)}=0</span>. UC set: <span class="ansbox"><span class="mx">\{x^3,x^2,x,1\}</span></span></p>
+<p><span class="mx">f'=3x^2</span>, <span class="mx">f''=6x</span>, <span class="mx">f'''=6</span>, <span class="mx">f^{(4)}=0</span>. The functions appearing (up to constants) are <span class="mx">x^3,x^2,x,1</span>. UC set: <span class="ansbox"><span class="mx">\{x^3,x^2,x,1\}</span></span></p>
 </div>
+<div class="box ex"><span class="lab">Example — <span class="mx">f(x)=x^2e^{x}</span></span>
+<div class="mathblock"><span class="mx d">\begin{aligned}f'&=2xe^x+x^2e^x=(x^2+2x)e^x,\\ f''&=(2x+2)e^x+(x^2+2x)e^x=(x^2+4x+2)e^x,\\ f'''&=(2x+4)e^x+(x^2+4x+2)e^x=(x^2+6x+6)e^x .\end{aligned}</span></div>
+<p>Every derivative is a combination of <span class="mx">x^2e^x,\ xe^x,\ e^x</span>. UC set: <span class="ansbox"><span class="mx">\{x^2e^x,\ xe^x,\ e^x\}</span></span></p></div>
 <table><thead><tr><th>UC function <span class="mx">f</span></th><th>UC set of <span class="mx">f</span></th></tr></thead><tbody>
 <tr><td><span class="mx">x^n</span></td><td><span class="mx">\{x^n,x^{n-1},\dots,x,1\}</span></td></tr>
 <tr><td><span class="mx">e^{ax}</span></td><td><span class="mx">\{e^{ax}\}</span></td></tr>
@@ -45,49 +82,223 @@
 <tr><td><span class="mx">e^{ax}\sin(bx+c)</span> or <span class="mx">e^{ax}\cos(bx+c)</span></td><td><span class="mx">\{e^{ax}\sin(bx+c),\ e^{ax}\cos(bx+c)\}</span></td></tr>
 <tr><td><span class="mx">x^ne^{ax}\sin(bx+c)</span> or <span class="mx">\cos</span></td><td><span class="mx">\{x^ke^{ax}\sin,\ x^ke^{ax}\cos:\ k=0,\dots,n\}</span></td></tr>
 </tbody></table>
+<div class="box tr"><span class="lab">Türkçe açıklama — tabloyu nasıl hatırlarsın?</span>
+<ul><li><span class="mx">x^n</span> varsa: <strong>bütün</strong> küçük kuvvetler de gelir (sabit dahil).</li>
+<li><span class="mx">\sin</span> varsa <span class="mx">\cos</span> da gelir, <span class="mx">\cos</span> varsa <span class="mx">\sin</span> da (aynı <span class="mx">b</span> ile).</li>
+<li><span class="mx">e^{ax}</span> çarpan olarak durur, türev alınca kaybolmaz: kümedeki her elemanda aynen kalır.</li></ul></div>
+
 <h3 class="ch" id="u10-proc">The UC method step by step</h3>
 <div class="box recipe"><span class="lab">Procedure (Ross)</span>
 <ol><li>Find <span class="mx">y_c</span> (roots of the characteristic equation).</li><li>Write <span class="mx">F(x)</span> as a sum of UC functions <span class="mx">u_1+\dots+u_m</span> and form the UC set <span class="mx">S_i</span> of each term.</li><li>If one set is contained in another, drop the smaller one. If two sets are identical, keep one.</li><li><strong>Modification:</strong> if a set <span class="mx">S_i</span> contains a member that is a solution of the homogeneous equation (i.e. appears in <span class="mx">y_c</span>), multiply <strong>every member</strong> of <span class="mx">S_i</span> by the <strong>lowest</strong> power <span class="mx">x^k</span> for which the revised set contains no such member. (If the root is <span class="mx">k</span>-fold, usually <span class="mx">x^k</span>.)</li><li><span class="mx">y_p</span> = a linear combination of all members of the remaining (revised) sets with unknown coefficients <span class="mx">A,B,C,\dots</span></li><li>Substitute <span class="mx">y_p</span> into (1), equate coefficients of like terms, solve for <span class="mx">A,B,C,\dots</span></li><li><span class="mx">y=y_c+y_p</span>.</li></ol>
 </div>
 <div class="box note"><span class="lab">Superposition principle</span>
-<p>If <span class="mx">F=F_1+F_2</span> and <span class="mx">v_1</span>, <span class="mx">v_2</span> solve <span class="mx">L[y]=F_1</span> and <span class="mx">L[y]=F_2</span>, then <span class="mx">v_1+v_2</span> solves <span class="mx">L[y]=F_1+F_2</span>. So you may compute each part separately (and the modification is decided <strong>separately for each set</strong>).</p>
+<p>If <span class="mx">F=F_1+F_2</span> and <span class="mx">v_1</span>, <span class="mx">v_2</span> solve <span class="mx">L[y]=F_1</span> and <span class="mx">L[y]=F_2</span>, then <span class="mx">v_1+v_2</span> solves <span class="mx">L[y]=F_1+F_2</span>, because <span class="mx">L[v_1+v_2]=L[v_1]+L[v_2]=F_1+F_2</span>. So you may compute each part separately (and the modification is decided <strong>separately for each set</strong>).</p>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama — kontrol listesi</span>
-<ul><li><strong>Önce <span class="mx">y_c</span></strong>, sonra tahmin. (<span class="mx">y_c</span>'yi bulmadan tahmin yazmak sınavda en çok puan kaybettiren hata.)</li><li><span class="mx">\sin</span> varsa tahmine <strong>mutlaka <span class="mx">\cos</span> da</strong> gir (ve tersi). <span class="mx">x^2</span> varsa <span class="mx">x</span> ve sabit de girer.</li><li>Çakışma kuralı: kümedeki <strong>herhangi bir</strong> eleman <span class="mx">y_c</span>'de varsa <strong>kümenin tamamını</strong> <span class="mx">x</span> ile çarp; hâlâ çakışma varsa <span class="mx">x^2</span> ile… (Katlı kökte bir kerede <span class="mx">x^k</span>.)</li><li>Çakışma kümeye göre karar verilir: bir kümeyi <span class="mx">x</span> ile çarpman diğerlerini etkilemez.</li><li>Sağ taraf toplam ise (süperpozisyon) her parçayı ayrı ayrı çöz, sonra topla — hesap çok daha temiz kalır.</li></ul>
+<ul><li><strong>Önce <span class="mx">y_c</span></strong>, sonra tahmin. (<span class="mx">y_c</span>'yi bulmadan tahmin yazmak sınavda en çok puan kaybettiren hata.)</li><li><span class="mx">\sin</span> varsa tahmine <strong>mutlaka <span class="mx">\cos</span> da</strong> gir (ve tersi). <span class="mx">x^2</span> varsa <span class="mx">x</span> ve sabit de girer.</li><li>Çakışma kuralı: kümedeki <strong>herhangi bir</strong> eleman <span class="mx">y_c</span>'de varsa <strong>kümenin tamamını</strong> <span class="mx">x</span> ile çarp; hâlâ çakışma varsa <span class="mx">x^2</span> ile… (Katlı kökte bir kerede <span class="mx">x^k</span>.)</li><li>Çakışma kümeye göre karar verilir: bir kümeyi <span class="mx">x</span> ile çarpman diğerlerini etkilemez.</li><li>Sağ taraf toplam ise (süperpozisyon) her parçayı ayrı ayrı çöz, sonra topla; hesap çok daha temiz kalır.</li><li>Yerine koyduktan sonra <strong>en yüksek kuvvetler sadeleşmelidir</strong> (çarpma yaptıysan). Sadeleşmiyorsa türevde hata vardır; geri dön ve kontrol et.</li></ul>
 </div>
+<div class="box recipe"><span class="lab">Time-saver — derivatives of <span class="mx">y=u(x)e^{ax}</span></span>
+<p>When the guess is (polynomial)<span class="mx">\cdot e^{ax}</span>, write it as <span class="mx">y=u\,e^{ax}</span>. By the product rule</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}y'&=(u'+au)e^{ax},\\ y''&=(u''+2au'+a^2u)e^{ax},\\ y'''&=(u'''+3au''+3a^2u'+a^3u)e^{ax}.\end{aligned}</span></div>
+<p>Substituting these, the factor <span class="mx">e^{ax}</span> cancels and only an equation for the polynomial <span class="mx">u</span> remains.</p>
+<p class="trn">Bu formüller binom açılımı gibidir (katsayılar 1-2-1, 1-3-3-1). Polinom çarpı üstel tahminlerde her terimi ayrı ayrı türevlemek yerine bunları kullanmak hem hızlı hem de hatasızdır. Aşağıdaki örneklerde iki yolu da gösteriyoruz.</p></div>
 
 <div class="box ex"><span class="lab">Example 3 (lecture/notebook) — <span class="mx">y''-3y'+2y=x^2e^x</span></span>
-<p><strong><span class="mx">y_c</span>:</strong> <span class="mx">m^2-3m+2=0\Rightarrow m=1,2</span>: <span class="mx">y_c=c_1e^x+c_2e^{2x}</span>.</p>
-<p><strong>UC set:</strong> <span class="mx">\{x^2e^x,xe^x,e^x\}</span>. The member <span class="mx">e^x</span> is in <span class="mx">y_c</span> (<span class="mx">m=1</span> is a simple root) ⇒ multiply by <span class="mx">x</span>: <span class="mx">\{x^3e^x,x^2e^x,xe^x\}</span> (no more overlap).</p>
-<div class="mathblock"><span class="mx d">y_p=(Ax^3+Bx^2+Cx)e^x .</span></div>
-<p><span class="mx">y_p'=\big[Ax^3+(3A+B)x^2+(2B+C)x+C\big]e^x</span>, <span class="mx">\;y_p''=\big[Ax^3+(6A+B)x^2+(6A+4B+C)x+(2B+2C)\big]e^x</span>.</p>
-<p>Substituting and dividing by <span class="mx">e^x</span> (the <span class="mx">x^3</span> terms cancel):</p>
-<div class="mathblock"><span class="mx d">-3Ax^2+(6A-2B)x+(2B-C)=x^2 .</span></div>
-<p><span class="mx">x^2</span>: <span class="mx">-3A=1\Rightarrow A=-\frac13</span>; <span class="mx">\;x</span>: <span class="mx">6A-2B=0\Rightarrow B=-1</span>; <span class="mx">\;x^0</span>: <span class="mx">2B-C=0\Rightarrow C=-2</span>.</p>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span>.</strong> <span class="mx">m^2-3m+2=(m-1)(m-2)=0\Rightarrow m=1,\ 2</span>:
+<div class="mathblock"><span class="mx d">y_c=c_1e^x+c_2e^{2x}.</span></div></div>
+<b>Adım 2</b><div><strong>UC set</strong> of <span class="mx">x^2e^x</span>: <span class="mx">\{x^2e^x,\ xe^x,\ e^x\}</span>. The member <span class="mx">e^x</span> is in <span class="mx">y_c</span> (<span class="mx">m=1</span> is a simple root). Multiply the whole set by <span class="mx">x</span>: <span class="mx">\{x^3e^x,\ x^2e^x,\ xe^x\}</span>. None of these is in <span class="mx">y_c</span>, so we stop.
+<div class="mathblock"><span class="mx d">y_p=(Ax^3+Bx^2+Cx)e^x .</span></div></div>
+<b>Adım 3</b><div><strong>Derivatives</strong> (product rule, then collect powers of <span class="mx">x</span>):
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p'&=(3Ax^2+2Bx+C)e^x+(Ax^3+Bx^2+Cx)e^x\\&=\big[Ax^3+(3A+B)x^2+(2B+C)x+C\big]e^x,\\[4pt] y_p''&=\big[3Ax^2+2(3A+B)x+(2B+C)\big]e^x+\big[Ax^3+(3A+B)x^2+(2B+C)x+C\big]e^x\\&=\big[Ax^3+(6A+B)x^2+(6A+4B+C)x+(2B+2C)\big]e^x.\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Substitute</strong> into <span class="mx">y''-3y'+2y</span>, divide by <span class="mx">e^x</span>, and add the coefficients power by power:
+<table><thead><tr><th></th><th><span class="mx">x^3</span></th><th><span class="mx">x^2</span></th><th><span class="mx">x</span></th><th><span class="mx">1</span></th></tr></thead><tbody>
+<tr><td><span class="mx">y''</span></td><td><span class="mx">A</span></td><td><span class="mx">6A+B</span></td><td><span class="mx">6A+4B+C</span></td><td><span class="mx">2B+2C</span></td></tr>
+<tr><td><span class="mx">-3y'</span></td><td><span class="mx">-3A</span></td><td><span class="mx">-9A-3B</span></td><td><span class="mx">-6B-3C</span></td><td><span class="mx">-3C</span></td></tr>
+<tr><td><span class="mx">+2y</span></td><td><span class="mx">2A</span></td><td><span class="mx">2B</span></td><td><span class="mx">2C</span></td><td><span class="mx">0</span></td></tr>
+<tr><td><strong>sum</strong></td><td><span class="mx">0</span></td><td><span class="mx">-3A</span></td><td><span class="mx">6A-2B</span></td><td><span class="mx">2B-C</span></td></tr>
+</tbody></table>
+<div class="mathblock"><span class="mx d">-3Ax^2+(6A-2B)x+(2B-C)=x^2 .</span></div></div>
+<b>Adım 5</b><div><strong>Equate coefficients</strong> (right side: <span class="mx">1\cdot x^2+0\cdot x+0</span>):
+<div class="mathblock"><span class="mx d">\begin{aligned}x^2:&\quad -3A=1 &&\Rightarrow A=-\tfrac13,\\ x:&\quad 6A-2B=0 &&\Rightarrow B=3A=-1,\\ 1:&\quad 2B-C=0 &&\Rightarrow C=2B=-2.\end{aligned}</span></div></div></div>
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}-\left(\dfrac{x^3}{3}+x^2+2x\right)e^x</span></span>
-</div>
-<div class="box note"><span class="lab">Where the notebook stopped</span>
-<p>The lecture stopped at "the UC set is <span class="mx">\{x^2e^x,xe^x,e^x\}</span> … check <span class="mx">u(x)</span>!!! → <span class="mx">Ce^x</span> and <span class="mx">u(x)</span> are linearly dependent". The continuation is exactly the modification above.</p>
+<p class="trn"><strong>Kısa yol ile:</strong> <span class="mx">y_p=ue^x</span>, <span class="mx">a=1</span>: <span class="mx">y''-3y'+2y=\big[(u''+2u'+u)-3(u'+u)+2u\big]e^x=(u''-u')e^x</span>. Yani <span class="mx">u''-u'=x^2</span>. <span class="mx">u=Ax^3+Bx^2+Cx</span> için <span class="mx">u'=3Ax^2+2Bx+C</span>, <span class="mx">u''=6Ax+2B</span>: <span class="mx">-3Ax^2+(6A-2B)x+(2B-C)=x^2</span>. Aynı denklem, çok daha az işlem.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 4 (notebook) — double root: <span class="mx">y''-2y'+y=x^2e^x</span></span>
-<p><span class="mx">(m-1)^2=0</span>: <span class="mx">y_c=c_1e^x+c_2xe^x</span>. UC set <span class="mx">\{x^2e^x,xe^x,e^x\}</span>: multiplying by <span class="mx">x</span> gives <span class="mx">\{x^3e^x,x^2e^x,xe^x\}</span> — <span class="mx">xe^x</span> still overlaps. Multiply by <span class="mx">x^2</span>: <span class="mx">\{x^4e^x,x^3e^x,x^2e^x\}</span>.</p>
-<p><span class="mx">y_p=(Ax^4+Bx^3+Cx^2)e^x</span>. After substitution the <span class="mx">x^4</span> and <span class="mx">x^3</span> terms cancel and</p>
-<div class="mathblock"><span class="mx d">\big(12Ax^2+6Bx+2C\big)e^x=x^2e^x\ \Rightarrow\ A=\tfrac1{12},\ B=C=0 .</span></div>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span>.</strong> <span class="mx">m^2-2m+1=(m-1)^2=0</span>, <span class="mx">m=1</span> double:
+<div class="mathblock"><span class="mx d">y_c=c_1e^x+c_2xe^x.</span></div></div>
+<b>Adım 2</b><div><strong>UC set and modification.</strong> <span class="mx">\{x^2e^x,xe^x,e^x\}</span> contains <span class="mx">e^x</span> and <span class="mx">xe^x</span>.
+<ul><li>Times <span class="mx">x</span>: <span class="mx">\{x^3e^x,x^2e^x,xe^x\}</span>; <span class="mx">xe^x</span> still in <span class="mx">y_c</span>.</li>
+<li>Times <span class="mx">x^2</span>: <span class="mx">\{x^4e^x,x^3e^x,x^2e^x\}</span>; no overlap.</li></ul>
+<div class="mathblock"><span class="mx d">y_p=(Ax^4+Bx^3+Cx^2)e^x .</span></div></div>
+<b>Adım 3</b><div><strong>Derivatives</strong>:
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p'&=(4Ax^3+3Bx^2+2Cx)e^x+(Ax^4+Bx^3+Cx^2)e^x\\&=\big[Ax^4+(4A+B)x^3+(3B+C)x^2+2Cx\big]e^x,\\[4pt] y_p''&=\big[4Ax^3+3(4A+B)x^2+2(3B+C)x+2C\big]e^x+\big[Ax^4+(4A+B)x^3+(3B+C)x^2+2Cx\big]e^x\\&=\big[Ax^4+(8A+B)x^3+(12A+6B+C)x^2+(6B+4C)x+2C\big]e^x.\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Substitute</strong> and add power by power (after dividing by <span class="mx">e^x</span>):
+<table><thead><tr><th></th><th><span class="mx">x^4</span></th><th><span class="mx">x^3</span></th><th><span class="mx">x^2</span></th><th><span class="mx">x</span></th><th><span class="mx">1</span></th></tr></thead><tbody>
+<tr><td><span class="mx">y''</span></td><td><span class="mx">A</span></td><td><span class="mx">8A+B</span></td><td><span class="mx">12A+6B+C</span></td><td><span class="mx">6B+4C</span></td><td><span class="mx">2C</span></td></tr>
+<tr><td><span class="mx">-2y'</span></td><td><span class="mx">-2A</span></td><td><span class="mx">-8A-2B</span></td><td><span class="mx">-6B-2C</span></td><td><span class="mx">-4C</span></td><td><span class="mx">0</span></td></tr>
+<tr><td><span class="mx">+y</span></td><td><span class="mx">A</span></td><td><span class="mx">B</span></td><td><span class="mx">C</span></td><td><span class="mx">0</span></td><td><span class="mx">0</span></td></tr>
+<tr><td><strong>sum</strong></td><td><span class="mx">0</span></td><td><span class="mx">0</span></td><td><span class="mx">12A</span></td><td><span class="mx">6B</span></td><td><span class="mx">2C</span></td></tr>
+</tbody></table>
+<div class="mathblock"><span class="mx d">12Ax^2+6Bx+2C=x^2 .</span></div></div>
+<b>Adım 5</b><div><span class="mx">x^2</span>: <span class="mx">12A=1\Rightarrow A=\frac1{12}</span>; <span class="mx">x</span>: <span class="mx">6B=0\Rightarrow B=0</span>; <span class="mx">1</span>: <span class="mx">2C=0\Rightarrow C=0</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2xe^x+\dfrac{1}{12}x^4e^x</span></span>
+<p class="trn"><strong>Kısa yol ile:</strong> <span class="mx">y=ue^x</span> için <span class="mx">y''-2y'+y=\big[(u''+2u'+u)-2(u'+u)+u\big]e^x=u''e^x</span>. Denklem <span class="mx">u''=x^2</span> olur; iki kez integral: <span class="mx">u=\frac{x^4}{12}</span> (integral sabitleri <span class="mx">y_c</span>'ye gider). Çift kökte bu yol özellikle hızlıdır.</p>
 </div>
+
 <div class="box ex"><span class="lab">Example 5 (notebook) — superposition: <span class="mx">y''-2y'-3y=2e^x-10\sin x</span></span>
-<p><span class="mx">y_c=c_1e^{3x}+c_2e^{-x}</span>. Sets: <span class="mx">\{e^x\}</span> and <span class="mx">\{\sin x,\cos x\}</span>, no overlap.</p>
-<p><span class="mx">v_1=Ae^x</span>: <span class="mx">(A-2A-3A)e^x=2e^x\Rightarrow A=-\frac12</span>.</p>
-<p><span class="mx">v_2=B\sin x+C\cos x</span>: <span class="mx">v_2''-2v_2'-3v_2=(-4B+2C)\sin x+(-2B-4C)\cos x=-10\sin x</span> <span class="mx">\Rightarrow-4B+2C=-10,\ -2B-4C=0\Rightarrow B=2,\ C=-1</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">y_c=c_1e^{3x}+c_2e^{-x}</span> (Example 2).</div>
+<b>Adım 2</b><div><strong>Sets:</strong> <span class="mx">\{e^x\}</span> and <span class="mx">\{\sin x,\cos x\}</span>. Neither contains <span class="mx">e^{3x}</span> or <span class="mx">e^{-x}</span>: no modification. Solve the two parts separately.</div>
+<b>Adım 3</b><div><strong>Part 1:</strong> <span class="mx">v_1=Ae^x</span>, <span class="mx">v_1'=v_1''=Ae^x</span>:
+<div class="mathblock"><span class="mx d">v_1''-2v_1'-3v_1=(A-2A-3A)e^x=-4Ae^x=2e^x\ \Rightarrow\ A=-\tfrac12 .</span></div></div>
+<b>Adım 4</b><div><strong>Part 2:</strong> <span class="mx">v_2=B\sin x+C\cos x</span>:
+<div class="mathblock"><span class="mx d">v_2'=B\cos x-C\sin x,\qquad v_2''=-B\sin x-C\cos x .</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}v_2''-2v_2'-3v_2&=(-B\sin x-C\cos x)-2(B\cos x-C\sin x)-3(B\sin x+C\cos x)\\&=(-B+2C-3B)\sin x+(-C-2B-3C)\cos x\\&=(-4B+2C)\sin x+(-2B-4C)\cos x .\end{aligned}</span></div>
+Compare with <span class="mx">-10\sin x+0\cos x</span>:
+<div class="mathblock"><span class="mx d">\begin{cases}-4B+2C=-10\\-2B-4C=0\end{cases}</span></div>
+From the second equation <span class="mx">B=-2C</span>. Into the first: <span class="mx">8C+2C=-10</span>, <span class="mx">C=-1</span>, <span class="mx">B=2</span>.</div>
+<b>Adım 5</b><div><span class="mx">y_p=v_1+v_2=-\frac12e^x+2\sin x-\cos x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2e^{-x}-\dfrac12e^x+2\sin x-\cos x</span></span>
+<p class="trn">Sağ tarafta yalnız <span class="mx">\sin x</span> olsa bile tahmine <span class="mx">\cos x</span> konur: <span class="mx">y'</span> terimi <span class="mx">\sin</span>'i <span class="mx">\cos</span>'a çevirir, <span class="mx">\cos</span> katsayısını sıfırlamak için <span class="mx">C</span>'ye ihtiyacımız var.</p>
 </div>
+
 <div class="box ex"><span class="lab">Example 6 (notebook) — 4th order: <span class="mx">y^{(4)}+2y'''-3y''=x+3e^{2x}</span></span>
-<p><span class="mx">m^2(m^2+2m-3)=m^2(m-1)(m+3)</span>: <span class="mx">y_c=c_1+c_2x+c_3e^x+c_4e^{-3x}</span>.</p>
-<ul><li><span class="mx">\{x,1\}</span>: both <span class="mx">1</span> and <span class="mx">x</span> are in <span class="mx">y_c</span> (<span class="mx">m=0</span> double) ⇒ multiply by <span class="mx">x^2</span>: <span class="mx">\{x^3,x^2\}</span>, <span class="mx">v_1=Ax^3+Bx^2</span>.</li><li><span class="mx">\{e^{2x}\}</span>: no overlap, <span class="mx">v_2=Ce^{2x}</span>.</li></ul>
-<p><span class="mx">v_1</span>: <span class="mx">2(6A)-3(6Ax+2B)=x\Rightarrow-18A=1,\ 12A-6B=0\Rightarrow A=-\frac1{18},\ B=-\frac19</span>. <span class="mx">v_2</span>: <span class="mx">(16+16-12)Ce^{2x}=3e^{2x}\Rightarrow C=\frac3{20}</span>.</p>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span>.</strong> <span class="mx">m^4+2m^3-3m^2=m^2(m^2+2m-3)=m^2(m-1)(m+3)=0</span>: <span class="mx">m=0</span> (double), <span class="mx">m=1</span>, <span class="mx">m=-3</span>.
+<div class="mathblock"><span class="mx d">y_c=c_1+c_2x+c_3e^x+c_4e^{-3x}.</span></div></div>
+<b>Adım 2</b><div><strong>Sets.</strong>
+<ul><li><span class="mx">\{x,1\}</span>: both <span class="mx">1</span> and <span class="mx">x</span> are in <span class="mx">y_c</span>. Times <span class="mx">x</span>: <span class="mx">\{x^2,x\}</span>, <span class="mx">x</span> still in <span class="mx">y_c</span>. Times <span class="mx">x^2</span>: <span class="mx">\{x^3,x^2\}</span>, no overlap. <span class="mx">v_1=Ax^3+Bx^2</span>.</li><li><span class="mx">\{e^{2x}\}</span>: no overlap, <span class="mx">v_2=Ce^{2x}</span>.</li></ul></div>
+<b>Adım 3</b><div><strong>Part 1.</strong> <span class="mx">v_1'=3Ax^2+2Bx</span>, <span class="mx">v_1''=6Ax+2B</span>, <span class="mx">v_1'''=6A</span>, <span class="mx">v_1^{(4)}=0</span>:
+<div class="mathblock"><span class="mx d">0+2(6A)-3(6Ax+2B)=-18Ax+(12A-6B)=x .</span></div>
+<span class="mx">x</span>: <span class="mx">-18A=1\Rightarrow A=-\frac1{18}</span>; <span class="mx">1</span>: <span class="mx">12A-6B=0\Rightarrow B=2A=-\frac19</span>.</div>
+<b>Adım 4</b><div><strong>Part 2.</strong> <span class="mx">v_2''=4Ce^{2x}</span>, <span class="mx">v_2'''=8Ce^{2x}</span>, <span class="mx">v_2^{(4)}=16Ce^{2x}</span>:
+<div class="mathblock"><span class="mx d">(16C+2\cdot8C-3\cdot4C)e^{2x}=20Ce^{2x}=3e^{2x}\ \Rightarrow\ C=\tfrac3{20}.</span></div></div></div>
 <span class="ansbox"><span class="mx">y=c_1+c_2x+c_3e^x+c_4e^{-3x}-\dfrac{x^3}{18}-\dfrac{x^2}{9}+\dfrac{3}{20}e^{2x}</span></span>
+<p class="trn"><span class="mx">m=0</span> kökü <span class="mx">y_c</span>'ye <span class="mx">1</span> (ve çift kök olduğu için <span class="mx">x</span>) verir. Polinom sağ tarafta bu yüzden çakışma çok sık olur: denklemde <span class="mx">y</span> terimi yoksa (<span class="mx">m=0</span> kök), polinom tahminini <span class="mx">x</span> ile çarpmayı unutma.</p>
 </div>
+
+<div class="box ex"><span class="lab">Example 7 — polynomial right side: <span class="mx">y''-y'-2y=4x^2</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2-m-2=(m-2)(m+1)=0</span>: <span class="mx">y_c=c_1e^{2x}+c_2e^{-x}</span>.</div>
+<b>Adım 2</b><div>UC set <span class="mx">\{x^2,x,1\}</span>; <span class="mx">m=0</span> is not a root, so no overlap: <span class="mx">y_p=Ax^2+Bx+C</span>.</div>
+<b>Adım 3</b><div><span class="mx">y_p'=2Ax+B</span>, <span class="mx">y_p''=2A</span>.
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p''-y_p'-2y_p&=2A-(2Ax+B)-2(Ax^2+Bx+C)\\&=-2Ax^2+(-2A-2B)x+(2A-B-2C).\end{aligned}</span></div></div>
+<b>Adım 4</b><div>Compare with <span class="mx">4x^2+0x+0</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}x^2:&\quad -2A=4&&\Rightarrow A=-2,\\ x:&\quad -2A-2B=0&&\Rightarrow B=-A=2,\\ 1:&\quad 2A-B-2C=0&&\Rightarrow -4-2-2C=0\Rightarrow C=-3.\end{aligned}</span></div></div></div>
+<span class="ansbox"><span class="mx">y=c_1e^{2x}+c_2e^{-x}-2x^2+2x-3</span></span>
+<p class="trn">Katsayıları <strong>en yüksek kuvvetten başlayarak</strong> çöz: her denklem bir öncekinde bulunanı kullanır (üçgen sistem).</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 8 — resonance with sine: <span class="mx">y''+4y=8\sin2x</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2+4=0\Rightarrow m=\pm2i</span>: <span class="mx">y_c=c_1\cos2x+c_2\sin2x</span>.</div>
+<b>Adım 2</b><div>UC set <span class="mx">\{\sin2x,\cos2x\}</span>: <strong>both</strong> are in <span class="mx">y_c</span>. Times <span class="mx">x</span>: <span class="mx">\{x\sin2x,\ x\cos2x\}</span>, no overlap.
+<div class="mathblock"><span class="mx d">y_p=Ax\cos2x+Bx\sin2x .</span></div></div>
+<b>Adım 3</b><div><strong>Derivatives</strong> (product rule on each term):
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p'&=A\cos2x-2Ax\sin2x+B\sin2x+2Bx\cos2x\\&=(A+2Bx)\cos2x+(B-2Ax)\sin2x,\\[4pt] y_p''&=2B\cos2x-2(A+2Bx)\sin2x-2A\sin2x+2(B-2Ax)\cos2x\\&=(4B-4Ax)\cos2x+(-4A-4Bx)\sin2x.\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Substitute:</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p''+4y_p&=(4B-4Ax)\cos2x+(-4A-4Bx)\sin2x+4Ax\cos2x+4Bx\sin2x\\&=4B\cos2x-4A\sin2x .\end{aligned}</span></div>
+The <span class="mx">x\cos</span> and <span class="mx">x\sin</span> terms cancel. Compare with <span class="mx">8\sin2x</span>: <span class="mx">-4A=8\Rightarrow A=-2</span>, <span class="mx">4B=0\Rightarrow B=0</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1\cos2x+c_2\sin2x-2x\cos2x</span></span>
+<p class="trn">Rezonans: sağ taraftaki frekans (<span class="mx">2</span>) homojen çözümün frekansıyla aynı. Özel çözüm <span class="mx">x</span> ile büyüyen bir salınım olur. Sınavda <span class="mx">y''+\omega^2y=\sin\omega x</span> ya da <span class="mx">\cos\omega x</span> görünce hemen <span class="mx">x</span> ile çarp.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 9 — exponential times cosine: <span class="mx">y''-y=5e^x\cos x</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2-1=0\Rightarrow m=\pm1</span>: <span class="mx">y_c=c_1e^x+c_2e^{-x}</span>.</div>
+<b>Adım 2</b><div>UC set <span class="mx">\{e^x\cos x,\ e^x\sin x\}</span>. These would need roots <span class="mx">1\pm i</span>; our roots are <span class="mx">\pm1</span>, so no overlap.
+<div class="mathblock"><span class="mx d">y_p=e^x(A\cos x+B\sin x).</span></div></div>
+<b>Adım 3</b><div><strong>Derivatives:</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p'&=e^x(A\cos x+B\sin x)+e^x(-A\sin x+B\cos x)=e^x\big[(A+B)\cos x+(B-A)\sin x\big],\\ y_p''&=e^x\big[(A+B)\cos x+(B-A)\sin x\big]+e^x\big[-(A+B)\sin x+(B-A)\cos x\big]\\&=e^x\big[2B\cos x-2A\sin x\big].\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Substitute:</strong>
+<div class="mathblock"><span class="mx d">y_p''-y_p=e^x\big[(2B-A)\cos x+(-2A-B)\sin x\big]=5e^x\cos x .</span></div>
+<div class="mathblock"><span class="mx d">\begin{cases}2B-A=5\\-2A-B=0\end{cases}\ \Rightarrow\ B=-2A,\quad -4A-A=5,\quad A=-1,\ B=2.</span></div></div></div>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{-x}+e^x(2\sin x-\cos x)</span></span>
+</div>
+
+<div class="box ex"><span class="lab">Example 10 — initial value problem: <span class="mx">y''-2y'-8y=4e^{2x}-21e^{-3x}</span>, <span class="mx">y(0)=1,\ y'(0)=5</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2-2m-8=(m-4)(m+2)=0</span>: <span class="mx">y_c=c_1e^{4x}+c_2e^{-2x}</span>.</div>
+<b>Adım 2</b><div>Sets <span class="mx">\{e^{2x}\}</span>, <span class="mx">\{e^{-3x}\}</span>: no overlap (<span class="mx">2</span> and <span class="mx">-3</span> are not roots).</div>
+<b>Adım 3</b><div><span class="mx">v_1=Ae^{2x}</span>: <span class="mx">(4A-2\cdot2A-8A)e^{2x}=-8Ae^{2x}=4e^{2x}\Rightarrow A=-\frac12</span>.<br>
+<span class="mx">v_2=Be^{-3x}</span>: <span class="mx">(9B-2\cdot(-3B)-8B)e^{-3x}=7Be^{-3x}=-21e^{-3x}\Rightarrow B=-3</span>.
+<div class="mathblock"><span class="mx d">y=c_1e^{4x}+c_2e^{-2x}-\tfrac12e^{2x}-3e^{-3x}.</span></div></div>
+<b>Adım 4</b><div><strong>Initial conditions</strong> (apply them to the <strong>general</strong> solution, not to <span class="mx">y_c</span>!):
+<div class="mathblock"><span class="mx d">y'=4c_1e^{4x}-2c_2e^{-2x}-e^{2x}+9e^{-3x}.</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}y(0)&=c_1+c_2-\tfrac12-3=1&&\Rightarrow c_1+c_2=\tfrac92,\\ y'(0)&=4c_1-2c_2-1+9=5&&\Rightarrow 4c_1-2c_2=-3.\end{aligned}</span></div>
+From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span class="mx">4c_1-9+2c_1=-3</span>, <span class="mx">6c_1=6</span>, <span class="mx">c_1=1</span>, <span class="mx">c_2=\frac72</span>.</div></div>
+<span class="ansbox"><span class="mx">y=e^{4x}+\dfrac72e^{-2x}-\dfrac12e^{2x}-3e^{-3x}</span></span>
+<p class="trn">En sık yapılan hata: başlangıç koşullarını yalnız <span class="mx">y_c</span>'ye uygulamak. Sabitler <strong>en sonda</strong>, <span class="mx">y=y_c+y_p</span> bulunduktan sonra hesaplanır.</p>
+</div>
+
+<div class="box ex"><span class="lab">Example 11 — write only the form of <span class="mx">y_p</span>: <span class="mx">y^{(4)}+y''=3x^2+4\sin x-2\cos x</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^4+m^2=m^2(m^2+1)=0</span>: <span class="mx">m=0</span> (double), <span class="mx">m=\pm i</span>. <span class="mx">y_c=c_1+c_2x+c_3\cos x+c_4\sin x</span>.</div>
+<b>Adım 2</b><div>Sets: <span class="mx">S_1=\{x^2,x,1\}</span>, <span class="mx">S_2=\{\sin x,\cos x\}</span> (from <span class="mx">\sin x</span>), <span class="mx">S_3=\{\cos x,\sin x\}</span> (from <span class="mx">\cos x</span>). <span class="mx">S_2=S_3</span>: keep one.</div>
+<b>Adım 3</b><div><span class="mx">S_1</span>: <span class="mx">1</span> and <span class="mx">x</span> in <span class="mx">y_c</span>; times <span class="mx">x</span> gives <span class="mx">\{x^3,x^2,x\}</span> (still <span class="mx">x</span>); times <span class="mx">x^2</span> gives <span class="mx">\{x^4,x^3,x^2\}</span>. <span class="mx">S_2</span>: both in <span class="mx">y_c</span>; times <span class="mx">x</span> gives <span class="mx">\{x\sin x,x\cos x\}</span>.</div></div>
+<span class="ansbox"><span class="mx">y_p=Ax^4+Bx^3+Cx^2+Dx\sin x+Ex\cos x</span></span>
+<p class="trn">Sınavda "yalnız <span class="mx">y_p</span>'nin biçimini yazınız, katsayıları bulmayınız" türünde sorular sık sorulur. Puanın tamamı doğru küme + doğru çarpma kuvvetinden gelir. (Hesaplanırsa: <span class="mx">A=\frac14,\ B=0,\ C=-3,\ D=1,\ E=2</span>.)</p>
+</div>
+
+<div class="box prac"><span class="lab">Practice — UC method (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Write the UC set of <span class="mx">f(x)=xe^{-x}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">f'=e^{-x}-xe^{-x}</span>, <span class="mx">f''=-e^{-x}-e^{-x}+xe^{-x}=(x-2)e^{-x}</span>. Every derivative is a combination of <span class="mx">xe^{-x}</span> and <span class="mx">e^{-x}</span>. <span class="ans"><span class="mx">\{xe^{-x},\ e^{-x}\}</span></span>
+<p class="trn">Tablodaki <span class="mx">x^ne^{ax}</span> satırı, <span class="mx">n=1</span>, <span class="mx">a=-1</span>.</p></div></details></div>
+<div class="pq"><span class="no">A2.</span>Find the general solution of <span class="mx">y''+3y'+2y=6</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^2+3m+2=(m+1)(m+2)=0</span>: <span class="mx">y_c=c_1e^{-x}+c_2e^{-2x}</span>.</p>
+<p>Right side is the constant <span class="mx">6</span>, UC set <span class="mx">\{1\}</span>; <span class="mx">m=0</span> is not a root, so <span class="mx">y_p=A</span>. Then <span class="mx">y_p'=y_p''=0</span>:</p>
+<div class="mathblock"><span class="mx d">0+3\cdot0+2A=6\ \Rightarrow\ A=3 .</span></div>
+<span class="ans"><span class="mx">y=c_1e^{-x}+c_2e^{-2x}+3</span></span>
+<p class="trn">Sabit sağ tarafta tahmin bir sabittir; türevleri sıfırdır, yalnız <span class="mx">y</span>'nin katsayısı kalır.</p></div></details></div>
+<div class="pq"><span class="no">A3.</span>Find a particular solution of <span class="mx">y''+y=3e^{2x}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">y_c=c_1\cos x+c_2\sin x</span> (<span class="mx">m=\pm i</span>); <span class="mx">e^{2x}</span> is not in <span class="mx">y_c</span>.</p>
+<p><span class="mx">y_p=Ae^{2x}</span>, <span class="mx">y_p''=4Ae^{2x}</span>: <span class="mx">4Ae^{2x}+Ae^{2x}=5Ae^{2x}=3e^{2x}</span>, so <span class="mx">A=\frac35</span>.</p>
+<span class="ans"><span class="mx">y_p=\dfrac35e^{2x}</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>Find the general solution of <span class="mx">y''-4y=8e^{2x}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^2-4=0</span>, <span class="mx">m=\pm2</span>: <span class="mx">y_c=c_1e^{2x}+c_2e^{-2x}</span>. The set <span class="mx">\{e^{2x}\}</span> overlaps <span class="mx">y_c</span> (simple root <span class="mx">m=2</span>), so <span class="mx">y_p=Axe^{2x}</span>.</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p'&=Ae^{2x}+2Axe^{2x}=(A+2Ax)e^{2x},\\ y_p''&=2Ae^{2x}+(A+2Ax)2e^{2x}=(4A+4Ax)e^{2x}.\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">y_p''-4y_p=(4A+4Ax-4Ax)e^{2x}=4Ae^{2x}=8e^{2x}\ \Rightarrow\ A=2 .</span></div>
+<span class="ans"><span class="mx">y=c_1e^{2x}+c_2e^{-2x}+2xe^{2x}</span></span>
+<p class="trn">Kontrol: <span class="mx">x</span>'li terimler sadeleşti (<span class="mx">4Ax-4Ax</span>). Çarpma doğru yapıldıysa bu her zaman olur.</p></div></details></div>
+<div class="pq"><span class="no">A5.</span>Find a particular solution of <span class="mx">y''+2y'+2y=10\sin x</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^2+2m+2=0\Rightarrow m=-1\pm i</span>: <span class="mx">y_c=e^{-x}(c_1\cos x+c_2\sin x)</span>. <span class="mx">\sin x,\cos x</span> (roots <span class="mx">\pm i</span>) are not in <span class="mx">y_c</span>.</p>
+<p><span class="mx">y_p=A\sin x+B\cos x</span>, <span class="mx">y_p'=A\cos x-B\sin x</span>, <span class="mx">y_p''=-A\sin x-B\cos x</span>.</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p''+2y_p'+2y_p&=(-A\sin x-B\cos x)+(2A\cos x-2B\sin x)+(2A\sin x+2B\cos x)\\&=(A-2B)\sin x+(2A+B)\cos x .\end{aligned}</span></div>
+<p><span class="mx">A-2B=10</span>, <span class="mx">2A+B=0</span>. From the second <span class="mx">B=-2A</span>; then <span class="mx">A+4A=10</span>, <span class="mx">A=2</span>, <span class="mx">B=-4</span>.</p>
+<span class="ans"><span class="mx">y_p=2\sin x-4\cos x</span></span></div></details></div>
+<div class="pq"><span class="no">A6.</span>Find the general solution of <span class="mx">y''-3y'=9x^2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^2-3m=m(m-3)=0</span>: <span class="mx">y_c=c_1+c_2e^{3x}</span>. The set <span class="mx">\{x^2,x,1\}</span> contains <span class="mx">1</span>, which is in <span class="mx">y_c</span>. Times <span class="mx">x</span>: <span class="mx">\{x^3,x^2,x\}</span>, no overlap.</p>
+<p><span class="mx">y_p=Ax^3+Bx^2+Cx</span>, <span class="mx">y_p'=3Ax^2+2Bx+C</span>, <span class="mx">y_p''=6Ax+2B</span>.</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p''-3y_p'&=6Ax+2B-9Ax^2-6Bx-3C\\&=-9Ax^2+(6A-6B)x+(2B-3C)=9x^2 .\end{aligned}</span></div>
+<p><span class="mx">x^2</span>: <span class="mx">-9A=9\Rightarrow A=-1</span>; <span class="mx">x</span>: <span class="mx">6A-6B=0\Rightarrow B=-1</span>; <span class="mx">1</span>: <span class="mx">2B-3C=0\Rightarrow C=-\frac23</span>.</p>
+<span class="ans"><span class="mx">y=c_1+c_2e^{3x}-x^3-x^2-\dfrac23x</span></span>
+<p class="trn">Denklemde <span class="mx">y</span>'nin kendisi yok, yani <span class="mx">m=0</span> kök: polinom tahmini <span class="mx">x</span> ile çarpılır. Çarpmasaydık <span class="mx">C</span> sabiti denkleme hiç girmezdi.</p></div></details></div>
+<div class="pq"><span class="no">A7.</span>Solve the IVP <span class="mx">y''+y=4\sin x</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">y_c=c_1\cos x+c_2\sin x</span>. <span class="mx">\{\sin x,\cos x\}\subset y_c</span>, so <span class="mx">y_p=Ax\cos x+Bx\sin x</span>.</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p'&=(A+Bx)\cos x+(B-Ax)\sin x,\\ y_p''&=B\cos x-(A+Bx)\sin x-A\sin x+(B-Ax)\cos x\\&=(2B-Ax)\cos x+(-2A-Bx)\sin x .\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">y_p''+y_p=2B\cos x-2A\sin x=4\sin x\ \Rightarrow\ A=-2,\ B=0 .</span></div>
+<p><span class="mx">y=c_1\cos x+c_2\sin x-2x\cos x</span>, and</p>
+<div class="mathblock"><span class="mx d">y'=-c_1\sin x+c_2\cos x-2\cos x+2x\sin x .</span></div>
+<p><span class="mx">y(0)=c_1=1</span>; <span class="mx">y'(0)=c_2-2=0\Rightarrow c_2=2</span>.</p>
+<span class="ans"><span class="mx">y=\cos x+2\sin x-2x\cos x</span></span></div></details></div>
+<div class="pq"><span class="no">A8.</span>Find a particular solution of <span class="mx">y''-2y'+y=6xe^x</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">(m-1)^2=0</span>: <span class="mx">y_c=c_1e^x+c_2xe^x</span>. The set <span class="mx">\{xe^x,e^x\}</span> overlaps; <span class="mx">x\cdot</span> still overlaps (<span class="mx">xe^x</span>), so multiply by <span class="mx">x^2</span>: <span class="mx">y_p=(Ax^3+Bx^2)e^x</span>.</p>
+<p>Write <span class="mx">y_p=ue^x</span> with <span class="mx">u=Ax^3+Bx^2</span>. Using the time-saver formulas with <span class="mx">a=1</span>:</p>
+<div class="mathblock"><span class="mx d">y''-2y'+y=\big[(u''+2u'+u)-2(u'+u)+u\big]e^x=u''e^x .</span></div>
+<p><span class="mx">u''=6Ax+2B=6x\Rightarrow A=1,\ B=0</span>.</p>
+<span class="ans"><span class="mx">y_p=x^3e^x</span></span></div></details></div>
+<div class="pq"><span class="no">A9.</span>Find a particular solution of <span class="mx">y'''-2y''+y'=xe^x+5</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^3-2m^2+m=m(m-1)^2=0</span>: <span class="mx">y_c=c_1+c_2e^x+c_3xe^x</span>.</p>
+<p><span class="mx">\{xe^x,e^x\}</span>: double root <span class="mx">1</span>, multiply by <span class="mx">x^2</span>: <span class="mx">\{x^3e^x,x^2e^x\}</span>. <span class="mx">\{1\}</span>: <span class="mx">1\in y_c</span>, multiply by <span class="mx">x</span>: <span class="mx">\{x\}</span>. So <span class="mx">y_p=(Ax^3+Bx^2)e^x+Cx</span>.</p>
+<p><strong>Part <span class="mx">Cx</span>:</strong> <span class="mx">y'=C</span>, <span class="mx">y''=y'''=0</span>, so <span class="mx">0-0+C=5</span>, <span class="mx">C=5</span>.</p>
+<p><strong>Part <span class="mx">ue^x</span></strong>, <span class="mx">u=Ax^3+Bx^2</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}&y'''-2y''+y'\\&=\big[(u'''+3u''+3u'+u)-2(u''+2u'+u)+(u'+u)\big]e^x\\&=\big[u'''+u''\big]e^x .\end{aligned}</span></div>
+<p><span class="mx">u''=6Ax+2B</span>, <span class="mx">u'''=6A</span>: <span class="mx">6Ax+(6A+2B)=x</span>. So <span class="mx">6A=1\Rightarrow A=\frac16</span>, <span class="mx">6A+2B=0\Rightarrow B=-\frac12</span>.</p>
+<span class="ans"><span class="mx">y_p=\left(\dfrac{x^3}{6}-\dfrac{x^2}{2}\right)e^x+5x</span></span>
+<p class="trn">Süperpozisyon: iki parça ayrı ayrı. Sabit parçada çakışma <span class="mx">m=0</span> kökünden, üstel parçada çift kök <span class="mx">m=1</span>'den geliyor; her küme kendi çarpanını alır.</p></div></details></div>
+</div>
+
+<div class="box tr"><span class="lab">Türkçe özet</span>
+<ol><li><span class="mx">y=y_c+y_p</span>. Önce <span class="mx">y_c</span>, sonra <span class="mx">y_p</span>, en sonda (varsa) başlangıç koşulları.</li>
+<li>Tahmin = sağ taraftaki her terimin UC kümesinin elemanlarının bilinmeyen katsayılı toplamı.</li>
+<li>Kümedeki bir eleman <span class="mx">y_c</span>'de varsa bütün kümeyi <span class="mx">x</span> (gerekirse <span class="mx">x^2,\dots</span>) ile çarp.</li>
+<li>Türevleri tek tek al, yerine koy, aynı fonksiyonların katsayılarını tabloyla topla, eşitle.</li>
+<li>Polinom çarpı <span class="mx">e^{ax}</span> tahminlerinde <span class="mx">y=ue^{ax}</span> kısa yolu işlemi çok azaltır.</li>
+<li>Sağ taraf UC fonksiyonu değilse (<span class="mx">\sec x</span>, <span class="mx">\tan x</span>, <span class="mx">\ln x</span>, <span class="mx">e^x/x</span>, …) UC çalışmaz: <a href="#u11">parametrelerin değişimi</a>.</li></ol></div>
 <div class="box note"><span class="lab">Variation of parameters</span>
 <p>UC works only when <span class="mx">F(x)</span> is a UC function and the coefficients are constant. For right sides like <span class="mx">\sec x</span>, <span class="mx">\tan x</span>, <span class="mx">\ln x</span>, <span class="mx">e^x/x</span>, and for variable coefficients, use <strong>variation of parameters</strong>: <a href="#u11">Topic 11</a> (second order and order <span class="mx">n</span>, with solved practice).</p></div>
 </section>

@@ -84,11 +84,16 @@
 <li><strong>Karmaşık kök:</strong> <span class="mx">t</span>'de çözümler <span class="mx">e^{\alpha t}\cos\beta t,\ e^{\alpha t}\sin\beta t</span>; <span class="mx">e^{\alpha t}=x^\alpha</span> ve <span class="mx">\beta t=\beta\ln x</span>. Dikkat: <span class="mx">\cos(\beta x)</span> <strong>değil</strong>, <span class="mx">\cos(\beta\ln x)</span>.</li>
 </ul></div>
 <div class="box ex"><span class="lab">Example 2 — complex roots: <span class="mx">x^2y''+xy'+4y=0</span></span>
-<p><span class="mx">x^2y''\to m(m-1)</span>, <span class="mx">xy'\to m</span>, <span class="mx">4y\to4</span>: <span class="mx">m(m-1)+m+4=m^2+4=0\Rightarrow m=\pm2i</span> (<span class="mx">\alpha=0,\ \beta=2</span>). In <span class="mx">t</span>: <span class="mx">y=c_1\cos2t+c_2\sin2t</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">x^2y''\to m(m-1)</span>, <span class="mx">xy'\to m</span>, <span class="mx">4y\to4</span>:
+<div class="mathblock"><span class="mx d">m(m-1)+m+4=m^2-m+m+4=m^2+4=0\ \Rightarrow\ m^2=-4,\ m=\pm2i .</span></div></div>
+<b>Adım 2</b><div>Complex roots <span class="mx">\alpha\pm\beta i</span> with <span class="mx">\alpha=0,\ \beta=2</span>. In <span class="mx">t</span> (constant coefficients): <span class="mx">y=e^{0\cdot t}(c_1\cos2t+c_2\sin2t)=c_1\cos2t+c_2\sin2t</span>.</div>
+<b>Adım 3</b><div>Back to <span class="mx">x</span> with <span class="mx">t=\ln x</span>: <span class="mx">\cos2t=\cos(2\ln x)</span>, <span class="mx">\sin2t=\sin(2\ln x)</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1\cos(2\ln x)+c_2\sin(2\ln x)</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 3 — double root: <span class="mx">x^2y''-3xy'+4y=0</span></span>
-<p><span class="mx">m(m-1)-3m+4=m^2-4m+4=(m-2)^2</span>. In <span class="mx">t</span>: <span class="mx">y=(c_1+c_2t)e^{2t}</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m(m-1)-3m+4=m^2-m-3m+4=m^2-4m+4=(m-2)^2=0</span>: double root <span class="mx">m=2</span>.</div>
+<b>Adım 2</b><div>In <span class="mx">t</span> a double root gives <span class="mx">e^{2t}</span> and <span class="mx">te^{2t}</span>: <span class="mx">y=(c_1+c_2t)e^{2t}</span>.</div>
+<b>Adım 3</b><div><span class="mx">e^{2t}=(e^t)^2=x^2</span>, <span class="mx">t=\ln x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=(c_1+c_2\ln x)\,x^2</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 4 — third order: <span class="mx">x^3y'''+xy'-y=0</span></span>
@@ -98,21 +103,24 @@
 </div>
 <div class="box prac"><span class="lab">Practice — Homogeneous equations</span>
 <div class="pq"><span class="no">C1.</span>Solve <span class="mx">x^2y''+5xy'+4y=0</span>. <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)+5m+4=m^2+4m+4=(m+2)^2</span>: double root <span class="mx">m=-2</span>. <span class="ans"><span class="mx">y=\dfrac{c_1+c_2\ln x}{x^2}</span></span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)+5m+4=m^2-m+5m+4=m^2+4m+4=(m+2)^2=0</span>: double root <span class="mx">m=-2</span>. In <span class="mx">t</span>: <span class="mx">y=(c_1+c_2t)e^{-2t}</span>; with <span class="mx">e^{-2t}=x^{-2}</span>, <span class="mx">t=\ln x</span>: <span class="ans"><span class="mx">y=\dfrac{c_1+c_2\ln x}{x^2}</span></span>
 <p class="trn">Çift kökte ikinci çözüm <span class="mx">\ln x</span> ile çarpılır (çünkü <span class="mx">t</span>'de <span class="mx">te^{mt}</span> idi).</p></div></details></div>
 <div class="pq"><span class="no">C2.</span>Solve <span class="mx">x^2y''-xy'+5y=0</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)-m+5=m^2-2m+5=0\Rightarrow m=1\pm2i</span> (<span class="mx">\alpha=1,\ \beta=2</span>).
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)-m+5=m^2-2m+5=0</span>. Quadratic formula: <span class="mx">m=\dfrac{2\pm\sqrt{4-20}}{2}=\dfrac{2\pm\sqrt{-16}}{2}=\dfrac{2\pm4i}{2}=1\pm2i</span> (<span class="mx">\alpha=1,\ \beta=2</span>). In <span class="mx">t</span>: <span class="mx">y=e^{t}(c_1\cos2t+c_2\sin2t)</span>, and <span class="mx">e^t=x</span>.
 <span class="ans"><span class="mx">y=x\big(c_1\cos(2\ln x)+c_2\sin(2\ln x)\big)</span></span>
 <p class="trn"><span class="mx">x^\alpha</span> çarpanı reel kısımdan, <span class="mx">\ln x</span>'in önündeki <span class="mx">2</span> sanal kısımdan geliyor.</p></div></details></div>
 <div class="pq"><span class="no">C3.</span>Solve <span class="mx">x^2y''+xy'-4y=0,\ y(1)=0,\ y'(1)=4</span>. <span class="lv m">Medium</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Roots</b><div><span class="mx">m(m-1)+m-4=m^2-4=0\Rightarrow m=\pm2</span>: <span class="mx">y=c_1x^2+c_2x^{-2}</span></div>
 <b><span class="mx">y(1)=0</span></b><div><span class="mx">c_1+c_2=0</span></div>
-<b><span class="mx">y'(1)=4</span></b><div><span class="mx">2c_1-2c_2=4</span>, so <span class="mx">c_1=1,\ c_2=-1</span></div></div>
+<b><span class="mx">y'</span></b><div><span class="mx">y'=2c_1x-2c_2x^{-3}</span></div>
+<b><span class="mx">y'(1)=4</span></b><div><span class="mx">2c_1-2c_2=4\Rightarrow c_1-c_2=2</span>. With <span class="mx">c_1+c_2=0</span>: adding, <span class="mx">2c_1=2</span>, <span class="mx">c_1=1</span>, <span class="mx">c_2=-1</span></div></div>
 <span class="ans"><span class="mx">y=x^2-\dfrac1{x^2}</span></span>
 <p class="trn">Başlangıç koşulları <span class="mx">x=1</span>'de verilir çünkü orada <span class="mx">\ln x=0</span>, <span class="mx">x^m=1</span>; hesap çok kolaylaşır.</p></div></details></div>
 <div class="pq"><span class="no">C4.</span>Solve <span class="mx">x^3y'''+2x^2y''-xy'+y=0</span>. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">m(m-1)(m-2)+2m(m-1)-m+1=m^3-m^2-m+1=(m-1)^2(m+1)</span>.
-<br>(Group: <span class="mx">m^2(m-1)-(m-1)=(m-1)(m^2-1)</span>.) Roots <span class="mx">1,1,-1</span>.
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Expand</b><div><span class="mx">m(m-1)(m-2)=m^3-3m^2+2m</span>, <span class="mx">2m(m-1)=2m^2-2m</span>, so
+<div class="mathblock"><span class="mx d">m^3-3m^2+2m+2m^2-2m-m+1=m^3-m^2-m+1 .</span></div></div>
+<b>Factor</b><div>Group: <span class="mx">m^2(m-1)-(m-1)=(m-1)(m^2-1)=(m-1)(m-1)(m+1)=(m-1)^2(m+1)</span>. Roots <span class="mx">1,1,-1</span>.</div>
+<b>In <span class="mx">t</span></b><div><span class="mx">y=(c_1+c_2t)e^t+c_3e^{-t}</span>; <span class="mx">e^t=x</span>, <span class="mx">e^{-t}=\frac1x</span>, <span class="mx">t=\ln x</span>.</div></div>
 <span class="ans"><span class="mx">y=(c_1+c_2\ln x)\,x+\dfrac{c_3}{x}</span></span>
 <p class="trn">Üçüncü mertebede <span class="mx">x^3y'''\to m(m-1)(m-2)</span>. Kübik polinomu çarpanlarına ayırırken önce <span class="mx">m=1</span>'i dene; Cauchy–Euler sorularında çok sık kök çıkar.</p></div></details></div>
 </div>
@@ -123,7 +131,7 @@
 <b><span class="mx">\ln x</span></b><div><span class="mx">\to t</span>: a polynomial, use UC in <span class="mx">t</span>.</div>
 <b>anything else</b><div>(<span class="mx">e^x</span>, <span class="mx">\sec(\ln x)</span>, …) <span class="mx">\to</span> not UC in <span class="mx">t</span>: use variation of parameters directly in <span class="mx">x</span>, after dividing by <span class="mx">a_0x^2</span>.</div></div></div>
 <div class="box ex"><span class="lab">Example 5 — <span class="mx">F=\ln x</span>: <span class="mx">x^2y''+xy'-y=\ln x</span></span>
-<p>(3) with <span class="mx">a_0=1,\ a_1=1,\ a_2=-1</span>: <span class="mx">y_{tt}+0\cdot y_t-y=t</span> (sağ taraf: <span class="mx">\ln x=\ln e^t=t</span>, <span class="mx">t</span>'de bir polinom, yani UC fonksiyonu). <span class="mx">y_c=c_1e^t+c_2e^{-t}</span>; UC: <span class="mx">y_p=At+B\Rightarrow-At-B=t\Rightarrow A=-1,\ B=0</span>.</p>
+<p>(3) with <span class="mx">a_0=1,\ a_1=1,\ a_2=-1</span>: the coefficient of <span class="mx">y_t</span> is <span class="mx">a_1-a_0=0</span>, so <span class="mx">y_{tt}+0\cdot y_t-y=t</span> (sağ taraf: <span class="mx">\ln x=\ln e^t=t</span>, <span class="mx">t</span>'de bir polinom, yani UC fonksiyonu). <span class="mx">y_c=c_1e^t+c_2e^{-t}</span>; UC: <span class="mx">y_p=At+B\Rightarrow-At-B=t\Rightarrow A=-1,\ B=0</span>.</p>
 <p>(<span class="mx">y_p=At+B</span> için <span class="mx">y_p''=0</span>; denklem <span class="mx">0-(At+B)=t</span>. Katsayıları eşitle: <span class="mx">t</span>: <span class="mx">-A=1</span>, sabit: <span class="mx">-B=0</span>. Geri dönüş: <span class="mx">e^{-t}=\frac1x</span>, <span class="mx">-t=-\ln x</span>.)</p>
 <span class="ansbox"><span class="mx">y=c_1x+\dfrac{c_2}{x}-\ln x</span></span>
 </div>
@@ -148,19 +156,29 @@
 <p class="trn">Kısa yol: <span class="mx">y=Ax^2</span> dene: <span class="mx">x^2\cdot2A+x\cdot2Ax-Ax^2=3Ax^2=x^2</span>. Sağ taraf <span class="mx">x^k</span> ise <span class="mx">Ax^k</span> denemesi yeter (<span class="mx">k</span> bir kök değilse).</p></div></details></div>
 <div class="pq"><span class="no">F2.</span>Solve <span class="mx">x^2y''-3xy'+3y=\ln x</span>. <span class="lv m">Medium</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">m^2-4m+3=(m-1)(m-3)</span>: <span class="mx">c_1x+c_2x^3</span></div>
-<b>In <span class="mx">t</span></b><div><span class="mx">\ddot y-4\dot y+3y=t</span>; guess <span class="mx">At+B</span>: <span class="mx">-4A+3At+3B=t</span></div>
-<b>Compare</b><div><span class="mx">3A=1,\ -4A+3B=0\Rightarrow A=\tfrac13,\ B=\tfrac49</span></div></div>
+<b>In <span class="mx">t</span></b><div>By (3) with <span class="mx">a_0=1,\ a_1=-3,\ a_2=3</span>: <span class="mx">\ddot y+(-3-1)\dot y+3y=\ln(e^t)</span>, i.e. <span class="mx">\ddot y-4\dot y+3y=t</span>. <span class="mx">m=0</span> is not a root, so guess <span class="mx">y_p=At+B</span>, <span class="mx">\dot y_p=A</span>, <span class="mx">\ddot y_p=0</span>: <span class="mx">0-4A+3(At+B)=3At+(3B-4A)=t</span></div>
+<b>Compare</b><div><span class="mx">t</span>: <span class="mx">3A=1\Rightarrow A=\tfrac13</span>; constant: <span class="mx">3B-4A=0\Rightarrow B=\tfrac{4A}{3}=\tfrac49</span></div>
+<b>Back</b><div><span class="mx">y_p=\tfrac13t+\tfrac49=\tfrac13\ln x+\tfrac49</span></div></div>
 <span class="ans"><span class="mx">y=c_1x+c_2x^3+\tfrac13\ln x+\tfrac49</span></span>
 <p class="trn"><span class="mx">\ln x</span> sağ tarafı <span class="mx">t</span>'de bir polinom olur; deneme <span class="mx">At+B</span> (sabit terimi unutma!).</p></div></details></div>
 <div class="pq"><span class="no">F3.</span>Solve <span class="mx">x^2y''-2xy'+2y=x^3e^x</span> <span class="mx">(x\gt0)</span>. <span class="lv h">Hard</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">e^x=e^{e^t}</span> is not UC in <span class="mx">t</span>: use variation of parameters in <span class="mx">x</span>.
-<div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">y_1=x,\ y_2=x^2,\ W=x^2</span></div>
+<div class="steps"><b><span class="mx">y_c</span></b><div><span class="mx">m(m-1)-2m+2=m^2-3m+2=(m-1)(m-2)</span>: <span class="mx">y_1=x,\ y_2=x^2</span>, <span class="mx">W=x\cdot2x-1\cdot x^2=x^2</span></div>
 <b>Divide</b><div><span class="mx">g=\dfrac{x^3e^x}{x^2}=xe^x</span></div>
-<b><span class="mx">v_1'</span></b><div><span class="mx">-\dfrac{x^2\cdot xe^x}{x^2}=-xe^x\Rightarrow v_1=-(x-1)e^x</span></div>
+<b><span class="mx">v_1'</span></b><div><span class="mx">-\dfrac{x^2\cdot xe^x}{x^2}=-xe^x</span>. By parts (<span class="mx">p=x</span>, <span class="mx">dq=e^xdx</span>): <span class="mx">\int xe^xdx=xe^x-\int e^xdx=(x-1)e^x</span>, so <span class="mx">v_1=-(x-1)e^x</span></div>
 <b><span class="mx">v_2'</span></b><div><span class="mx">\dfrac{x\cdot xe^x}{x^2}=e^x\Rightarrow v_2=e^x</span></div>
-<b><span class="mx">y_p</span></b><div><span class="mx">-x(x-1)e^x+x^2e^x=xe^x</span></div></div>
+<b><span class="mx">y_p</span></b><div><span class="mx">v_1y_1+v_2y_2=-(x-1)e^x\cdot x+e^x\cdot x^2=(-x^2+x+x^2)e^x=xe^x</span></div></div>
 <span class="ans"><span class="mx">y=c_1x+c_2x^2+xe^x</span></span>
 <p class="trn">Örnek 6 ile aynı yol. Kontrol: <span class="mx">y=xe^x</span>, <span class="mx">y'=(x+1)e^x</span>, <span class="mx">y''=(x+2)e^x</span>; <span class="mx">x^2(x+2)e^x-2x(x+1)e^x+2xe^x=x^3e^x</span> ✓.</p></div></details></div>
+<div class="pq"><span class="no">F4.</span>Solve <span class="mx">x^2y''-xy'+y=x</span> <span class="mx">(x\gt0)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>In <span class="mx">t</span></b><div><span class="mx">a_0=1,\ a_1=-1,\ a_2=1</span>: <span class="mx">\ddot y+(-1-1)\dot y+y=e^t</span>, i.e. <span class="mx">\ddot y-2\dot y+y=e^t</span>.</div>
+<b><span class="mx">y_c</span></b><div><span class="mx">m^2-2m+1=(m-1)^2</span>: double root <span class="mx">1</span>, <span class="mx">y_c=(c_1+c_2t)e^t</span>.</div>
+<b>Guess</b><div><span class="mx">\{e^t\}</span> overlaps; <span class="mx">te^t</span> also in <span class="mx">y_c</span>; so <span class="mx">y_p=At^2e^t</span>.</div>
+<b>Derivatives</b><div><span class="mx">\dot y_p=A(2t+t^2)e^t</span>, <span class="mx">\ddot y_p=A(2+2t)e^t+A(2t+t^2)e^t=A(t^2+4t+2)e^t</span>.</div>
+<b>Substitute</b><div><span class="mx">A\big[(t^2+4t+2)-2(t^2+2t)+t^2\big]e^t=A\big[0\cdot t^2+0\cdot t+2\big]e^t=2Ae^t=e^t\Rightarrow A=\tfrac12</span></div>
+<b>Back</b><div><span class="mx">t=\ln x</span>, <span class="mx">e^t=x</span>: <span class="mx">y_p=\tfrac12x\ln^2x</span></div></div>
+<span class="ans"><span class="mx">y=x\big(c_1+c_2\ln x\big)+\tfrac12x\ln^2x</span></span>
+<p class="trn">Sağ taraf <span class="mx">x^k</span> ve <span class="mx">k</span> karakteristik denklemin kökü ise <span class="mx">Ax^k</span> denemesi tutmaz: <span class="mx">t</span>'de çakışma var, UC'deki gibi <span class="mx">t</span> (yani <span class="mx">\ln x</span>) ile çarpılır. Burada çift kök olduğu için <span class="mx">t^2</span>.</p></div></details></div>
 </div>
 <div class="box tr"><span class="lab">Türkçe özet — 12. konuda bilmen gerekenler</span><ul>
 <li><strong>Tanı:</strong> Her terimde <span class="mx">x</span>'in kuvveti = türevin mertebesi, katsayılar sabit.</li>

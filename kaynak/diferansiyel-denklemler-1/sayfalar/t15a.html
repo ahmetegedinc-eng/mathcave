@@ -8,18 +8,37 @@
 <div class="q " id="t15a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t15a-s6">çözüme git ↓</a></div><p>For <span class="mx">f(t)=e^{2t}\cos5t</span>, find an <span class="mx">\alpha</span> and the values of <span class="mx">s</span> for which the existence theorem guarantees <span class="mx">\mathcal L\{f\}</span>.</p></div>
 <div class="q " id="t15a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t15a-s7">çözüme git ↓</a></div><p>Suppose <span class="mx">|f(t)|\lt4e^{3t}</span> for <span class="mx">t\gt1</span>. Using the bound from the existence proof, estimate <span class="mx">\int_1^\infty e^{-st}|f(t)|\,dt</span> for <span class="mx">s=5</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 15A · The Laplace Transform</summary><div class="inner">
-<div class="sol" id="t15a-s1"><a class="goto" href="#t15a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">\displaystyle\int_2^\infty3e^{-st}dt=\lim_{b\to\infty}3\,\frac{e^{-sb}-e^{-2s}}{-s}=\frac{3e^{-2s}}{s}</span>.</p>
+<div class="sol" id="t15a-s1"><a class="goto" href="#t15a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Split the integral</b><div><span class="mx">\mathcal L\{f\}=\int_0^2e^{-st}\cdot0\,dt+\int_2^\infty3e^{-st}dt=\int_2^\infty3e^{-st}dt</span>.</div>
+<b>2. Finite piece</b><div><span class="mx">\int_2^b3e^{-st}dt=3\left[\dfrac{e^{-st}}{-s}\right]_2^b=3\,\dfrac{e^{-sb}-e^{-2s}}{-s}=\dfrac{3}{s}\left(e^{-2s}-e^{-sb}\right)</span>.</div>
+<b>3. Limit</b><div>For <span class="mx">s\gt0</span>, <span class="mx">e^{-sb}\to0</span> as <span class="mx">b\to\infty</span>: result <span class="mx">\dfrac{3e^{-2s}}{s}</span>.</div></div>
 <span class="ansbox"><span class="mx">\dfrac{3e^{-2s}}{s},\ s\gt0</span></span></div>
-<div class="sol" id="t15a-s2"><a class="goto" href="#t15a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>Term by term (the integral is linear): <span class="mx">2\cdot\frac{3!}{s^4}-5\cdot\frac1{s^2}+7\cdot\frac1s</span>.</p>
+<div class="sol" id="t15a-s2"><a class="goto" href="#t15a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Linearity</b><div><span class="mx">\mathcal L\{2t^3-5t+7\}=2\mathcal L\{t^3\}-5\mathcal L\{t\}+7\mathcal L\{1\}</span>.</div>
+<b>2. Table</b><div><span class="mx">\mathcal L\{t^n\}=\dfrac{n!}{s^{n+1}}</span>: <span class="mx">\mathcal L\{t^3\}=\dfrac{6}{s^4}</span>, <span class="mx">\mathcal L\{t\}=\dfrac1{s^2}</span>, <span class="mx">\mathcal L\{1\}=\dfrac1s</span>.</div>
+<b>3. Combine</b><div><span class="mx">2\cdot\dfrac6{s^4}-\dfrac5{s^2}+\dfrac7s</span>; each formula needs <span class="mx">s\gt0</span>.</div></div>
 <span class="ansbox"><span class="mx">\dfrac{12}{s^4}-\dfrac5{s^2}+\dfrac7s,\ s\gt0</span></span></div>
-<div class="sol" id="t15a-s3"><a class="goto" href="#t15a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">\int_0^\infty te^{-(s-a)t}dt</span> is the computation of <span class="mx">\mathcal L\{t\}</span> with <span class="mx">s</span> replaced by <span class="mx">s-a</span>; the boundary term <span class="mx">be^{-(s-a)b}\to0</span> needs <span class="mx">s-a\gt0</span>.</p>
+<div class="sol" id="t15a-s3"><a class="goto" href="#t15a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Definition</b><div><span class="mx">\mathcal L\{te^{at}\}=\int_0^\infty te^{at}e^{-st}dt=\int_0^\infty te^{-(s-a)t}dt</span>. Write <span class="mx">p=s-a</span>.</div>
+<b>2. By parts</b><div><span class="mx">u=t,\ dv=e^{-pt}dt</span> ⇒ <span class="mx">du=dt,\ v=-\frac{e^{-pt}}{p}</span>:
+<br><span class="mx">\int_0^bte^{-pt}dt=\left[-\dfrac{te^{-pt}}{p}\right]_0^b+\dfrac1p\int_0^be^{-pt}dt=-\dfrac{be^{-pb}}{p}+\dfrac{1-e^{-pb}}{p^2}</span>.</div>
+<b>3. Limit</b><div>If <span class="mx">p\gt0</span>: <span class="mx">be^{-pb}\to0</span> (exponential beats <span class="mx">b</span>) and <span class="mx">e^{-pb}\to0</span>, so the value is <span class="mx">\dfrac1{p^2}</span>. If <span class="mx">p\le0</span> the integrand does not go to 0 and the integral diverges.</div>
+<b>4. Answer</b><div><span class="mx">\dfrac{1}{(s-a)^2}</span> for <span class="mx">s\gt a</span>.</div></div>
 <span class="ansbox"><span class="mx">\dfrac1{(s-a)^2},\ s\gt a</span></span></div>
-<div class="sol" id="t15a-s4"><a class="goto" href="#t15a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">g(t)=t^3e^{-t}</span>: <span class="mx">g\'(t)=t^2e^{-t}(3-t)=0\iff t=3</span>, so <span class="mx">g\le g(3)=27e^{-3}\approx1.34</span> for <span class="mx">t\ge0</span>. Also <span class="mx">g\to0</span> as <span class="mx">t\to\infty</span>.</p>
+<div class="sol" id="t15a-s4"><a class="goto" href="#t15a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Goal</b><div>Find <span class="mx">M</span> with <span class="mx">e^{-t}t^3\lt M</span> for all <span class="mx">t\ge0</span>.</div>
+<b>2. Maximise</b><div><span class="mx">g(t)=t^3e^{-t}</span>: <span class="mx">g'(t)=3t^2e^{-t}-t^3e^{-t}=t^2e^{-t}(3-t)</span>. <span class="mx">g'\gt0</span> for <span class="mx">0\lt t\lt3</span>, <span class="mx">g'\lt0</span> for <span class="mx">t\gt3</span> ⇒ maximum at <span class="mx">t=3</span>.</div>
+<b>3. Value</b><div><span class="mx">g(3)=27e^{-3}\approx27\cdot0.0498\approx1.34</span>.</div>
+<b>4. Conclude</b><div><span class="mx">e^{-t}|t^3|\le1.34\lt2</span> for all <span class="mx">t\ge0</span>.</div></div>
 <span class="ansbox"><span class="mx">e^{-t}t^3\le27e^{-3}\lt2</span>: <span class="mx">\alpha=1,\ M=2</span></span></div>
-<div class="sol" id="t15a-s5"><a class="goto" href="#t15a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p>For any <span class="mx">\alpha</span>: <span class="mx">e^{-\alpha t}e^{t^2}=e^{t(t-\alpha)}\to\infty</span>, so <span class="mx">e^{-\alpha t}|f|</span> is not bounded for large <span class="mx">t</span>.</p>
+<div class="sol" id="t15a-s5"><a class="goto" href="#t15a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Suppose</b><div>there were <span class="mx">\alpha,M,t_0</span> with <span class="mx">e^{-\alpha t}e^{t^2}\lt M</span> for <span class="mx">t\gt t_0</span>.</div>
+<b>2. Exponent</b><div><span class="mx">e^{-\alpha t}e^{t^2}=e^{t^2-\alpha t}=e^{t(t-\alpha)}</span>. For <span class="mx">t\gt\alpha</span> the exponent <span class="mx">t(t-\alpha)</span> is positive and grows without bound.</div>
+<b>3. Contradiction</b><div>So <span class="mx">e^{t(t-\alpha)}\to\infty</span>: no constant <span class="mx">M</span> bounds it, whatever <span class="mx">\alpha</span> is.</div></div>
+<p class="trn"><span class="mx">e^{t^2}</span>, her <span class="mx">e^{\alpha t}</span>'den daha hızlı büyür; üstel mertebeden değildir.</p>
 <span class="ansbox">No <span class="mx">\alpha,M</span> satisfy <span class="mx">e^{-\alpha t}|f|\lt M</span></span></div>
-<div class="sol" id="t15a-s6"><a class="goto" href="#t15a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">f</span> is continuous and <span class="mx">e^{-2t}|f|=|\cos5t|\le1\lt2</span>.</p>
+<div class="sol" id="t15a-s6"><a class="goto" href="#t15a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Continuity</b><div><span class="mx">e^{2t}</span> and <span class="mx">\cos5t</span> are continuous ⇒ <span class="mx">f</span> is (piecewise) continuous on every <span class="mx">[0,b]</span>.</div>
+<b>2. Exponential order</b><div><span class="mx">e^{-2t}|f|=e^{-2t}e^{2t}|\cos5t|=|\cos5t|\le1\lt2</span>: <span class="mx">\alpha=2,\ M=2</span>.</div>
+<b>3. Theorem</b><div><span class="mx">\mathcal L\{f\}</span> exists for <span class="mx">s\gt\alpha=2</span>.</div></div>
 <span class="ansbox"><span class="mx">\alpha=2</span>; exists for <span class="mx">s\gt2</span></span></div>
-<div class="sol" id="t15a-s7"><a class="goto" href="#t15a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><p><span class="mx">\int_1^\infty e^{-5t}|f|dt\lt\int_1^\infty4e^{-2t}dt=\frac{M}{s-\alpha}e^{-(s-\alpha)t_0}=\frac42e^{-2}</span>.</p>
+<div class="sol" id="t15a-s7"><a class="goto" href="#t15a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>1. Data</b><div><span class="mx">M=4,\ \alpha=3,\ t_0=1,\ s=5</span>.</div>
+<b>2. Bound</b><div><span class="mx">e^{-5t}|f|\lt4e^{-5t}e^{3t}=4e^{-2t}</span>.</div>
+<b>3. Integrate</b><div><span class="mx">\int_1^\infty4e^{-2t}dt=4\left[\dfrac{e^{-2t}}{-2}\right]_1^\infty=4\cdot\dfrac{e^{-2}}{2}=2e^{-2}</span>. (General form: <span class="mx">\frac{M}{s-\alpha}e^{-(s-\alpha)t_0}</span>.)</div>
+<b>4. Number</b><div><span class="mx">2e^{-2}\approx2\cdot0.135\approx0.27</span>.</div></div>
 <span class="ansbox"><span class="mx">\lt 2e^{-2}\approx0.27</span></span></div>
 </div></details></section>

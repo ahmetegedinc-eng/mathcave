@@ -7,16 +7,29 @@
 <div class="q " id="t12c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t12c-s5">çözüme git ↓</a></div><p>Solve <span class="mx">x^2y''-2xy'+2y=6</span> <span class="mx">\ (x&gt;0)</span>.</p></div>
 <div class="q " id="t12c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t12c-s6">çözüme git ↓</a></div><p>Solve <span class="mx">x^2y''+xy'-9y=0,\ y(1)=2,\ y'(1)=0</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 12C · Cauchy–Euler Equation</summary><div class="inner">
-<div class="sol" id="t12c-s1"><a class="goto" href="#t12c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">y=x^m</span>: <span class="mx">m(m-1)-2=m^2-m-2=(m-2)(m+1)=0</span>.</p>
+<div class="sol" id="t12c-s1"><a class="goto" href="#t12c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>0. Substitution</b><div><span class="mx">x=e^t</span> (<span class="mx">t=\ln x</span>): <span class="mx">xy'=y_t</span>, <span class="mx">x^2y''=y_{tt}-y_t</span>; trying <span class="mx">y=x^m</span> gives <span class="mx">xy'=mx^m</span>, <span class="mx">x^2y''=m(m-1)x^m</span>.</div>
+<b>1. Indicial equation</b><div><span class="mx">m(m-1)-2=m^2-m-2=0</span>.</div>
+<b>2. Roots</b><div><span class="mx">(m-2)(m+1)=0\Rightarrow m=2,\ -1</span>.</div>
+<b>3. Solutions</b><div><span class="mx">x^2</span> and <span class="mx">x^{-1}</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1x^2+\dfrac{c_2}x</span></span></div>
-<div class="sol" id="t12c-s2"><a class="goto" href="#t12c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">m(m-1)+5m+4=m^2+4m+4=(m+2)^2</span>: double root <span class="mx">m=-2</span>.</p>
+<div class="sol" id="t12c-s2"><a class="goto" href="#t12c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Indicial equation</b><div><span class="mx">m(m-1)+5m+4=m^2-m+5m+4=m^2+4m+4=(m+2)^2=0</span>.</div>
+<b>2. Double root</b><div><span class="mx">m=-2</span>: <span class="mx">y_1=x^{-2}</span>, <span class="mx">y_2=x^{-2}\ln x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=x^{-2}(c_1+c_2\ln x)</span></span></div>
-<div class="sol" id="t12c-s3"><a class="goto" href="#t12c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">m(m-1)+m+1=m^2+1=0</span>, <span class="mx">m=\pm i</span>.</p>
+<div class="sol" id="t12c-s3"><a class="goto" href="#t12c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Indicial equation</b><div><span class="mx">m(m-1)+m+1=m^2+1=0\Rightarrow m=\pm i</span> (<span class="mx">\alpha=0,\ \beta=1</span>).</div>
+<b>2. Solutions</b><div><span class="mx">x^{\alpha}\cos(\beta\ln x)=\cos(\ln x)</span>, <span class="mx">x^{\alpha}\sin(\beta\ln x)=\sin(\ln x)</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1\cos(\ln x)+c_2\sin(\ln x)</span></span></div>
-<div class="sol" id="t12c-s4"><a class="goto" href="#t12c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">D(D-1)-4D+6=D^2-5D+6</span>: <span class="mx">\ddot y-5\dot y+6y=0</span>, roots <span class="mx">2,3</span>, <span class="mx">y=c_1e^{2t}+c_2e^{3t}</span>.</p>
+<div class="sol" id="t12c-s4"><a class="goto" href="#t12c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Substitute</b><div><span class="mx">x^2y''=\ddot y-\dot y</span>, <span class="mx">xy'=\dot y</span>: <span class="mx">(\ddot y-\dot y)-4\dot y+6y=\ddot y-5\dot y+6y=0</span>.</div>
+<b>2. Roots</b><div><span class="mx">m^2-5m+6=(m-2)(m-3)=0\Rightarrow m=2,3</span>: <span class="mx">y=c_1e^{2t}+c_2e^{3t}</span>.</div>
+<b>3. Back to <span class="mx">x</span></b><div><span class="mx">e^{2t}=x^2,\ e^{3t}=x^3</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1x^2+c_2x^3</span></span></div>
-<div class="sol" id="t12c-s5"><a class="goto" href="#t12c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">m^2-3m+2=0</span>: <span class="mx">y_h=c_1x+c_2x^2</span>. In <span class="mx">t</span>: <span class="mx">\ddot y-3\dot y+2y=6</span>, so <span class="mx">y_p=A,\ 2A=6,\ A=3</span>.</p>
+<div class="sol" id="t12c-s5"><a class="goto" href="#t12c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. <span class="mx">y_h</span></b><div><span class="mx">m(m-1)-2m+2=m^2-3m+2=(m-1)(m-2)</span>: <span class="mx">y_h=c_1x+c_2x^2</span>.</div>
+<b>2. In <span class="mx">t</span></b><div><span class="mx">\ddot y-3\dot y+2y=6</span>.</div>
+<b>3. <span class="mx">y_p</span></b><div><span class="mx">0</span> is not a root ⇒ <span class="mx">y_p=A</span>: <span class="mx">0-0+2A=6\Rightarrow A=3</span>.</div>
+<b>4. Check</b><div><span class="mx">y=3</span>: <span class="mx">x^2\cdot0-2x\cdot0+2\cdot3=6</span> ✓.</div></div>
 <span class="ansbox"><span class="mx">y=c_1x+c_2x^2+3</span></span></div>
-<div class="sol" id="t12c-s6"><a class="goto" href="#t12c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">m^2-9=0</span>: <span class="mx">y=c_1x^3+c_2x^{-3}</span>. <span class="mx">c_1+c_2=2,\ 3c_1-3c_2=0\Rightarrow c_1=c_2=1</span>.</p>
+<div class="sol" id="t12c-s6"><a class="goto" href="#t12c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Indicial equation</b><div><span class="mx">m(m-1)+m-9=m^2-9=0\Rightarrow m=\pm3</span>: <span class="mx">y=c_1x^3+c_2x^{-3}</span>.</div>
+<b>2. <span class="mx">y'</span></b><div><span class="mx">y'=3c_1x^2-3c_2x^{-4}</span>.</div>
+<b>3. Conditions</b><div><span class="mx">y(1)=c_1+c_2=2</span>; <span class="mx">y'(1)=3c_1-3c_2=0\Rightarrow c_1=c_2</span>.</div>
+<b>4. Solve</b><div><span class="mx">2c_1=2\Rightarrow c_1=c_2=1</span>.</div></div>
 <span class="ansbox"><span class="mx">y=x^3+x^{-3}</span></span></div>
 </div></details></section>

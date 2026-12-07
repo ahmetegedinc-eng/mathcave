@@ -47,13 +47,13 @@
 </div>
 <div class="box prac"><span class="lab">Practice — <span class="mx">y</span> missing</span>
 <div class="pq"><span class="no">A1.</span>Solve <span class="mx">xy''=2y'</span> <span class="mx">(x\gt0)</span>. <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">y'=t</span>: <span class="mx">x\dfrac{dt}{dx}=2t\Rightarrow\dfrac{dt}{t}=\dfrac{2\,dx}{x}\Rightarrow t=c_1x^2</span>. Integrate: <span class="ans"><span class="mx">y=C_1x^3+C_2</span></span> (<span class="mx">C_1=\tfrac{c_1}3</span>).
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">y'=t</span>, <span class="mx">y''=\dfrac{dt}{dx}</span>: <span class="mx">x\dfrac{dt}{dx}=2t\Rightarrow\dfrac{dt}{t}=\dfrac{2\,dx}{x}</span>. Integrate both sides: <span class="mx">\ln|t|=2\ln x+\ln|c_1|=\ln(|c_1|x^2)</span>, so <span class="mx">t=c_1x^2</span>. Then <span class="mx">y=\int c_1x^2\,dx=\dfrac{c_1}{3}x^3+C_2</span>: <span class="ans"><span class="mx">y=C_1x^3+C_2</span></span> (<span class="mx">C_1=\tfrac{c_1}3</span>).
 <p class="trn">Ayrılabilir bir denklem çıktı. Sabiti yeniden adlandırmak (<span class="mx">\frac{c_1}{3}\to C_1</span>) serbest.</p></div></details></div>
 <div class="pq"><span class="no">A2.</span>Solve <span class="mx">y''+\dfrac1xy'=x</span> <span class="mx">(x\gt0)</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">t'+\tfrac1xt=x</span>: first-order linear.</div>
-<b>Integrating factor</b><div><span class="mx">\mu=e^{\int dx/x}=x</span>: <span class="mx">(xt)'=x^2\Rightarrow xt=\tfrac{x^3}3+c_1</span></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">y</span> is missing: <span class="mx">y'=t</span>, <span class="mx">y''=t'</span>, so <span class="mx">t'+\tfrac1xt=x</span>: first-order linear with <span class="mx">P=\frac1x</span>, <span class="mx">Q=x</span>.</div>
+<b>Integrating factor</b><div><span class="mx">\mu=e^{\int dx/x}=e^{\ln x}=x</span>. Multiply: <span class="mx">xt'+t=x^2</span>, and the left side is <span class="mx">(xt)'</span>. So <span class="mx">(xt)'=x^2\Rightarrow xt=\tfrac{x^3}3+c_1</span></div>
 <b><span class="mx">t</span></b><div><span class="mx">t=\tfrac{x^2}{3}+\tfrac{c_1}{x}</span></div>
-<b><span class="mx">y</span></b><div><span class="mx">\int t\,dx=\tfrac{x^3}9+c_1\ln x+c_2</span></div></div>
+<b><span class="mx">y</span></b><div><span class="mx">\int\Big(\tfrac{x^2}{3}+\tfrac{c_1}{x}\Big)dx=\tfrac13\cdot\tfrac{x^3}{3}+c_1\ln x+c_2=\tfrac{x^3}9+c_1\ln x+c_2</span></div></div>
 <span class="ans"><span class="mx">y=\dfrac{x^3}{9}+c_1\ln x+c_2</span></span>
 <p class="trn">İndirgenmiş denklemin tipini doğru tanımak işin yarısı: burada doğrusal, integrasyon çarpanı <span class="mx">x</span>.</p></div></details></div>
 <div class="pq"><span class="no">A3.</span>Solve <span class="mx">y''=1+(y')^2</span>. <span class="lv h">Hard</span>
@@ -110,16 +110,27 @@
 <p class="trn"><span class="mx">p\,\frac{dp}{dy}=\frac12\frac{d(p^2)}{dy}</span> gözlemi <span class="mx">x</span>-yok denklemlerinde çok işe yarar: <span class="mx">p^2</span> yeni bilinmeyen olur.</p></div></details></div>
 <div class="pq"><span class="no">B2.</span>Solve <span class="mx">yy''=2(y')^2</span>. <span class="lv m">Medium</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">y\,p\dfrac{dp}{dy}=2p^2\Rightarrow\dfrac{dp}{p}=\dfrac{2\,dy}{y}</span> (<span class="mx">p\neq0</span>)</div>
-<b><span class="mx">p</span></b><div><span class="mx">p=c_1y^2</span></div>
-<b>Separate</b><div><span class="mx">\dfrac{dy}{y^2}=c_1dx\Rightarrow-\dfrac1y=c_1x+c_2</span></div></div>
+<b><span class="mx">p</span></b><div><span class="mx">\ln|p|=2\ln|y|+\ln|c_1|=\ln|c_1y^2|\Rightarrow p=c_1y^2</span></div>
+<b>Separate</b><div><span class="mx">\dfrac{dy}{dx}=c_1y^2\Rightarrow\dfrac{dy}{y^2}=c_1dx\Rightarrow\int y^{-2}dy=-\dfrac1y=c_1x+c_2</span></div>
+<b>Solve for <span class="mx">y</span></b><div><span class="mx">y=-\dfrac{1}{c_1x+c_2}=\dfrac{1}{C_1x+C_2}</span> with <span class="mx">C_1=-c_1,\ C_2=-c_2</span>.</div></div>
 <span class="ans"><span class="mx">y=\dfrac{1}{C_1x+C_2}</span></span> (and the constants <span class="mx">y=c</span> from <span class="mx">p=0</span>, which are the case <span class="mx">C_1=0</span>).
 <p class="trn"><span class="mx">p</span> ile bölünce <span class="mx">p=0</span>, yani sabit çözümler kaybolabilir; burada genel çözümün içinde kalıyorlar (<span class="mx">C_1=0</span>).</p></div></details></div>
 <div class="pq"><span class="no">B3.</span>Solve <span class="mx">y''=\dfrac1{y^3},\ y(0)=1,\ y'(0)=0</span>. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">p\dfrac{dp}{dy}=y^{-3}\Rightarrow\dfrac{p^2}{2}=-\dfrac1{2y^2}+c_1</span></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Reduce</b><div><span class="mx">x</span> is missing: <span class="mx">y''=p\dfrac{dp}{dy}</span>, so <span class="mx">p\,dp=y^{-3}dy</span>. Integrate: <span class="mx">\dfrac{p^2}{2}=\dfrac{y^{-2}}{-2}+c_1=-\dfrac1{2y^2}+c_1</span></div>
 <b>First constant now</b><div>At <span class="mx">x=0</span>: <span class="mx">y=1,\ p=0</span>, so <span class="mx">0=-\tfrac12+c_1\Rightarrow c_1=\tfrac12</span> and <span class="mx">p^2=1-\dfrac1{y^2}=\dfrac{y^2-1}{y^2}</span></div>
-<b>Separate</b><div><span class="mx">\dfrac{y\,dy}{\sqrt{y^2-1}}=\pm dx\Rightarrow\sqrt{y^2-1}=\pm x+c_2</span>; <span class="mx">y(0)=1</span> gives <span class="mx">c_2=0</span>.</div></div>
+<b>Separate</b><div><span class="mx">p=\dfrac{dy}{dx}=\pm\dfrac{\sqrt{y^2-1}}{y}\Rightarrow\dfrac{y\,dy}{\sqrt{y^2-1}}=\pm dx</span>.</div>
+<b>Integrate</b><div>With <span class="mx">w=y^2-1</span>, <span class="mx">dw=2y\,dy</span>: <span class="mx">\int\dfrac{y\,dy}{\sqrt{y^2-1}}=\dfrac12\int w^{-1/2}dw=\sqrt w=\sqrt{y^2-1}</span>. So <span class="mx">\sqrt{y^2-1}=\pm x+c_2</span>.</div>
+<b>Second constant</b><div><span class="mx">y(0)=1</span>: <span class="mx">\sqrt{0}=c_2\Rightarrow c_2=0</span>. Then <span class="mx">y^2-1=x^2</span>, <span class="mx">y^2=1+x^2</span>, and <span class="mx">y=+\sqrt{1+x^2}</span> because <span class="mx">y(0)=1\gt0</span>.</div></div>
 <span class="ans"><span class="mx">y=\sqrt{1+x^2}</span></span>
 <p class="trn">Uyarı kutusundaki tavsiye: ilk sabiti hemen bul. <span class="mx">c_1</span> bilinmeseydi kökün içinde fazladan bir sabit kalır, integral çok zorlaşırdı. Kontrol: <span class="mx">y''=(1+x^2)^{-3/2}=y^{-3}</span> ✓.</p></div></details></div>
+<div class="pq"><span class="no">B4.</span>Solve <span class="mx">y''=2yy',\ y(0)=0,\ y'(0)=1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Type</b><div><span class="mx">x</span> does not appear: <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\dfrac{dp}{dy}</span>.</div>
+<b>Reduce</b><div><span class="mx">p\dfrac{dp}{dy}=2y\,p</span>. For <span class="mx">p\neq0</span> divide by <span class="mx">p</span>: <span class="mx">\dfrac{dp}{dy}=2y\Rightarrow p=y^2+c_1</span>.</div>
+<b>First constant now</b><div>At <span class="mx">x=0</span>: <span class="mx">y=0,\ p=y'=1</span>: <span class="mx">1=0+c_1\Rightarrow c_1=1</span>, so <span class="mx">\dfrac{dy}{dx}=y^2+1</span>.</div>
+<b>Separate</b><div><span class="mx">\dfrac{dy}{1+y^2}=dx\Rightarrow\arctan y=x+c_2</span>.</div>
+<b>Second constant</b><div><span class="mx">y(0)=0</span>: <span class="mx">\arctan0=0=c_2</span>. So <span class="mx">\arctan y=x</span>.</div></div>
+<span class="ans"><span class="mx">y=\tan x\quad\left(-\tfrac\pi2\lt x\lt\tfrac\pi2\right)</span></span>
+<p class="trn">Kontrol: <span class="mx">y'=\sec^2x=1+\tan^2x</span>, <span class="mx">y''=2\sec^2x\tan x=2y\,y'</span> ✓. <span class="mx">p=0</span> (sabit çözümler) <span class="mx">y'(0)=1</span> koşulunu sağlamadığı için burada önemli değil.</p></div></details></div>
 </div>
 <div class="box tr"><span class="lab">Türkçe özet — 13. konuda bilmen gerekenler</span><ol>
 <li><strong>Denkleme bak:</strong> <span class="mx">y</span> mi yok, <span class="mx">x</span> mi yok?</li>

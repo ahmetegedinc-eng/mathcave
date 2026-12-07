@@ -7,16 +7,29 @@
 <div class="q " id="t13c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t13c-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y''=(y')^2,\ y(0)=0,\ y'(0)=1</span>.</p></div>
 <div class="q " id="t13c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t13c-s6">çözüme git ↓</a></div><p>For each equation, say which substitution lowers the order (do not solve): (a) <span class="mx">y'''+\dfrac{y''}x=0</span>; (b) <span class="mx">yy''=1</span>; (c) <span class="mx">x^2y''=(y')^2</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 13C · Missing Variables</summary><div class="inner">
-<div class="sol" id="t13c-s1"><a class="goto" href="#t13c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">y'=p</span>: <span class="mx">\dfrac{dp}p=\dfrac{2dx}x\Rightarrow p=cx^2</span>.</p>
+<div class="sol" id="t13c-s1"><a class="goto" href="#t13c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Type</b><div><span class="mx">y</span> missing ⇒ <span class="mx">y'=p(x)</span>: <span class="mx">xp'=2p</span>.</div>
+<b>2. Separate</b><div><span class="mx">\dfrac{dp}{p}=\dfrac{2\,dx}{x}\Rightarrow\ln|p|=2\ln x+c\Rightarrow p=cx^2</span>.</div>
+<b>3. Integrate</b><div><span class="mx">y=\int cx^2dx=\dfrac c3x^3+C_2</span>; rename <span class="mx">C_1=\frac c3</span>.</div></div>
 <span class="ansbox"><span class="mx">y=C_1x^3+C_2</span></span></div>
-<div class="sol" id="t13c-s2"><a class="goto" href="#t13c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">y'=p</span>: <span class="mx">p'=-p\Rightarrow p=ce^{-x}</span>, <span class="mx">y=-ce^{-x}+C_2</span>.</p>
+<div class="sol" id="t13c-s2"><a class="goto" href="#t13c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Type</b><div><span class="mx">y</span> missing ⇒ <span class="mx">y'=p</span>: <span class="mx">p'+p=0\Rightarrow\dfrac{dp}{p}=-dx</span>.</div>
+<b>2. Integrate</b><div><span class="mx">\ln|p|=-x+c\Rightarrow p=ce^{-x}</span>.</div>
+<b>3. Integrate again</b><div><span class="mx">y=\int ce^{-x}dx=-ce^{-x}+C_2</span>; rename <span class="mx">C_1=-c</span>.</div>
+<b>4. Check</b><div>Characteristic equation <span class="mx">m^2+m=0</span>, <span class="mx">m=0,-1</span>: same answer ✓.</div></div>
 <span class="ansbox"><span class="mx">y=C_1e^{-x}+C_2</span></span></div>
-<div class="sol" id="t13c-s3"><a class="goto" href="#t13c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">w=y''</span>: <span class="mx">w'=w\Rightarrow w=ce^x</span>; integrate twice.</p>
+<div class="sol" id="t13c-s3"><a class="goto" href="#t13c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Type</b><div><span class="mx">x,y,y'</span> missing ⇒ <span class="mx">w=y''</span>: <span class="mx">w'=w\Rightarrow w=ce^x</span>.</div>
+<b>2. Integrate</b><div><span class="mx">y'=ce^x+c_2</span>.</div>
+<b>3. Integrate again</b><div><span class="mx">y=ce^x+c_2x+c_3</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2x+c_3</span></span></div>
-<div class="sol" id="t13c-s4"><a class="goto" href="#t13c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">x</span> missing: <span class="mx">yp\dfrac{dp}{dy}+p^2=0</span>, so <span class="mx">p=0</span> or <span class="mx">p=\dfrac{c_1}y</span>; <span class="mx">y\,dy=c_1dx\Rightarrow y^2=2c_1x+c_2</span>. (Shortcut: the equation is <span class="mx">(yy')'=0</span>.)</p>
+<div class="sol" id="t13c-s4"><a class="goto" href="#t13c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Type</b><div><span class="mx">x</span> missing ⇒ <span class="mx">y'=p(y),\ y''=p\frac{dp}{dy}</span>: <span class="mx">yp\dfrac{dp}{dy}+p^2=0\Rightarrow p\left(y\dfrac{dp}{dy}+p\right)=0</span>.</div>
+<b>2. Cases</b><div><span class="mx">p=0</span> gives <span class="mx">y=</span>const. Otherwise <span class="mx">\dfrac{dp}{p}=-\dfrac{dy}{y}\Rightarrow\ln|p|=-\ln|y|+c\Rightarrow p=\dfrac{c_1}{y}</span>.</div>
+<b>3. Separate</b><div><span class="mx">y\,dy=c_1dx\Rightarrow\dfrac{y^2}{2}=c_1x+c_2\Rightarrow y^2=2c_1x+2c_2</span>.</div>
+<b>4. Shortcut</b><div><span class="mx">(yy')'=y'^2+yy''</span>, so the equation is <span class="mx">(yy')'=0</span>: <span class="mx">yy'=c</span>, <span class="mx">\big(\tfrac{y^2}{2}\big)'=c</span>.</div></div>
 <span class="ansbox"><span class="mx">y^2=C_1x+C_2</span></span></div>
-<div class="sol" id="t13c-s5"><a class="goto" href="#t13c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y'=t</span>: <span class="mx">t'=t^2\Rightarrow-\dfrac1t=x+c</span>, <span class="mx">t(0)=1\Rightarrow c=-1</span>, <span class="mx">t=\dfrac1{1-x}</span>; <span class="mx">y=-\ln(1-x)+K</span>, <span class="mx">y(0)=0\Rightarrow K=0</span>.</p>
+<div class="sol" id="t13c-s5"><a class="goto" href="#t13c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Type</b><div><span class="mx">y'=t</span>: <span class="mx">t'=t^2\Rightarrow\dfrac{dt}{t^2}=dx\Rightarrow-\dfrac1t=x+c</span>.</div>
+<b>2. <span class="mx">y'(0)=1</span></b><div><span class="mx">-1=0+c\Rightarrow c=-1</span>: <span class="mx">-\dfrac1t=x-1\Rightarrow t=\dfrac{1}{1-x}</span>.</div>
+<b>3. Integrate</b><div><span class="mx">\int\dfrac{dx}{1-x}=-\ln|1-x|</span>, so <span class="mx">y=-\ln|1-x|+K</span>.</div>
+<b>4. <span class="mx">y(0)=0</span></b><div><span class="mx">-\ln1+K=0\Rightarrow K=0</span>; the interval containing <span class="mx">0</span> is <span class="mx">x\lt1</span>.</div></div>
 <span class="ansbox"><span class="mx">y=-\ln(1-x),\ \ x&lt;1</span></span></div>
-<div class="sol" id="t13c-s6"><a class="goto" href="#t13c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p>(a) <span class="mx">y</span> and <span class="mx">y'</span> are missing: <span class="mx">w=y''</span> gives <span class="mx">w'+w/x=0</span>. (b) <span class="mx">x</span> is missing: <span class="mx">y'=p(y),\ y''=p\,dp/dy</span>. (c) <span class="mx">y</span> is missing: <span class="mx">y'=p(x)</span>, <span class="mx">x^2p'=p^2</span>.</p>
+<div class="sol" id="t13c-s6"><a class="goto" href="#t13c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><ul><li>(a) <span class="mx">y</span> and <span class="mx">y'</span> missing: <span class="mx">w=y''</span>, <span class="mx">w'=y'''</span> ⇒ <span class="mx">w'+\dfrac wx=0</span> (first order).</li><li>(b) <span class="mx">x</span> missing: <span class="mx">y'=p(y),\ y''=p\,\dfrac{dp}{dy}</span> ⇒ <span class="mx">yp\dfrac{dp}{dy}=1</span>.</li><li>(c) <span class="mx">y</span> missing: <span class="mx">y'=p(x),\ y''=p'</span> ⇒ <span class="mx">x^2p'=p^2</span>.</li></ul>
 <span class="ansbox"><span class="mx">\text{(a) }w=y'',\ \text{(b) }y'=p(y),\ \text{(c) }y'=p(x)</span></span></div>
 </div></details></section>
