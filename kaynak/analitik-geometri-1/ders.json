@@ -364,7 +364,7 @@
     },
     {
       "id": "qz1",
-      "bolum": "vizeler",
+      "bolum": "testler",
       "sinav": "2v",
       "gizli": false,
       "hafta": 10,
@@ -372,7 +372,7 @@
     },
     {
       "id": "qz2",
-      "bolum": "vizeler",
+      "bolum": "testler",
       "sinav": "2v",
       "gizli": false,
       "hafta": 10,
@@ -380,7 +380,7 @@
     },
     {
       "id": "qz3",
-      "bolum": "vizeler",
+      "bolum": "testler",
       "sinav": "2v",
       "gizli": false,
       "hafta": 10,
@@ -388,7 +388,7 @@
     },
     {
       "id": "qz4",
-      "bolum": "vizeler",
+      "bolum": "testler",
       "sinav": "2v",
       "gizli": false,
       "hafta": 10,
