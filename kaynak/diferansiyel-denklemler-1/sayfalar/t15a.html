@@ -1,0 +1,25 @@
+<section class="sheet test" id="t15a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 15A · The Laplace Transform <span class="lvl m">Orta</span></h2>
+<div class="q " id="t15a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t15a-s1">çözüme git ↓</a></div><p>Let <span class="mx">f(t)=0</span> for <span class="mx">0\le t\lt2</span> and <span class="mx">f(t)=3</span> for <span class="mx">t\ge2</span>. Find <span class="mx">\mathcal L\{f\}</span>.</p></div>
+<div class="q " id="t15a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t15a-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{2t^3-5t+7\}</span>.</p></div>
+<div class="q " id="t15a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t15a-s3">çözüme git ↓</a></div><p>Using the definition, find <span class="mx">\mathcal L\{te^{at}\}</span>. For which <span class="mx">s</span> does it exist?</p></div>
+<div class="q " id="t15a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t15a-s4">çözüme git ↓</a></div><p>Show that <span class="mx">f(t)=t^3</span> is of exponential order with <span class="mx">\alpha=1</span>; give a suitable <span class="mx">M</span>.</p></div>
+<div class="q " id="t15a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t15a-s5">çözüme git ↓</a></div><p>Show that <span class="mx">f(t)=e^{t^2}</span> is not of exponential order.</p></div>
+<div class="q " id="t15a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t15a-s6">çözüme git ↓</a></div><p>For <span class="mx">f(t)=e^{2t}\cos5t</span>, find an <span class="mx">\alpha</span> and the values of <span class="mx">s</span> for which the existence theorem guarantees <span class="mx">\mathcal L\{f\}</span>.</p></div>
+<div class="q " id="t15a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t15a-s7">çözüme git ↓</a></div><p>Suppose <span class="mx">|f(t)|\lt4e^{3t}</span> for <span class="mx">t\gt1</span>. Using the bound from the existence proof, estimate <span class="mx">\int_1^\infty e^{-st}|f(t)|\,dt</span> for <span class="mx">s=5</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 15A · The Laplace Transform</summary><div class="inner">
+<div class="sol" id="t15a-s1"><a class="goto" href="#t15a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">\displaystyle\int_2^\infty3e^{-st}dt=\lim_{b\to\infty}3\,\frac{e^{-sb}-e^{-2s}}{-s}=\frac{3e^{-2s}}{s}</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac{3e^{-2s}}{s},\ s\gt0</span></span></div>
+<div class="sol" id="t15a-s2"><a class="goto" href="#t15a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>Term by term (the integral is linear): <span class="mx">2\cdot\frac{3!}{s^4}-5\cdot\frac1{s^2}+7\cdot\frac1s</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac{12}{s^4}-\dfrac5{s^2}+\dfrac7s,\ s\gt0</span></span></div>
+<div class="sol" id="t15a-s3"><a class="goto" href="#t15a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">\int_0^\infty te^{-(s-a)t}dt</span> is the computation of <span class="mx">\mathcal L\{t\}</span> with <span class="mx">s</span> replaced by <span class="mx">s-a</span>; the boundary term <span class="mx">be^{-(s-a)b}\to0</span> needs <span class="mx">s-a\gt0</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac1{(s-a)^2},\ s\gt a</span></span></div>
+<div class="sol" id="t15a-s4"><a class="goto" href="#t15a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">g(t)=t^3e^{-t}</span>: <span class="mx">g\'(t)=t^2e^{-t}(3-t)=0\iff t=3</span>, so <span class="mx">g\le g(3)=27e^{-3}\approx1.34</span> for <span class="mx">t\ge0</span>. Also <span class="mx">g\to0</span> as <span class="mx">t\to\infty</span>.</p>
+<span class="ansbox"><span class="mx">e^{-t}t^3\le27e^{-3}\lt2</span>: <span class="mx">\alpha=1,\ M=2</span></span></div>
+<div class="sol" id="t15a-s5"><a class="goto" href="#t15a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p>For any <span class="mx">\alpha</span>: <span class="mx">e^{-\alpha t}e^{t^2}=e^{t(t-\alpha)}\to\infty</span>, so <span class="mx">e^{-\alpha t}|f|</span> is not bounded for large <span class="mx">t</span>.</p>
+<span class="ansbox">No <span class="mx">\alpha,M</span> satisfy <span class="mx">e^{-\alpha t}|f|\lt M</span></span></div>
+<div class="sol" id="t15a-s6"><a class="goto" href="#t15a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">f</span> is continuous and <span class="mx">e^{-2t}|f|=|\cos5t|\le1\lt2</span>.</p>
+<span class="ansbox"><span class="mx">\alpha=2</span>; exists for <span class="mx">s\gt2</span></span></div>
+<div class="sol" id="t15a-s7"><a class="goto" href="#t15a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><p><span class="mx">\int_1^\infty e^{-5t}|f|dt\lt\int_1^\infty4e^{-2t}dt=\frac{M}{s-\alpha}e^{-(s-\alpha)t_0}=\frac42e^{-2}</span>.</p>
+<span class="ansbox"><span class="mx">\lt 2e^{-2}\approx0.27</span></span></div>
+</div></details></section>

@@ -1,0 +1,22 @@
+<section class="sheet test" id="t15c"><div class="tab te">Test</div>
+<h2 class="title tt">Test 15C · The Laplace Transform <span class="lvl e">Kolay</span></h2>
+<div class="q " id="t15c-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t15c-s1">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{1\}</span> from the definition. For which <span class="mx">s</span> is it valid?</p></div>
+<div class="q " id="t15c-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t15c-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{t^2\}</span>.</p></div>
+<div class="q " id="t15c-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t15c-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{t^4\}</span>.</p></div>
+<div class="q " id="t15c-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t15c-s4">çözüme git ↓</a></div><p>Is <span class="mx">f(t)=\sin3t</span> of exponential order? Give <span class="mx">\alpha</span> and <span class="mx">M</span>.</p></div>
+<div class="q " id="t15c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t15c-s5">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{e^{-t}\}</span> from the definition.</p></div>
+<div class="q " id="t15c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t15c-s6">çözüme git ↓</a></div><p><span class="mx">f(t)=e^{4t}</span> is continuous and <span class="mx">e^{-4t}|f|=1</span>. For which <span class="mx">s</span> does the existence theorem guarantee <span class="mx">\mathcal L\{f\}</span>?</p></div>
+<details class="key"><summary>Çözümler — Test 15C · The Laplace Transform</summary><div class="inner">
+<div class="sol" id="t15c-s1"><a class="goto" href="#t15c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">\lim_{b\to\infty}\frac{e^{-sb}-1}{-s}=\frac1s</span> because <span class="mx">e^{-sb}\to0</span> for <span class="mx">s\gt0</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac1s,\ s\gt0</span></span></div>
+<div class="sol" id="t15c-s2"><a class="goto" href="#t15c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">\mathcal L\{t^n\}=\frac{n!}{s^{n+1}}</span> with <span class="mx">n=2</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac{2}{s^3},\ s\gt0</span></span></div>
+<div class="sol" id="t15c-s3"><a class="goto" href="#t15c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">\frac{4!}{s^5}</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac{24}{s^5},\ s\gt0</span></span></div>
+<div class="sol" id="t15c-s4"><a class="goto" href="#t15c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p>Bounded: <span class="mx">|\sin3t|\le1\lt2</span>, so <span class="mx">e^{-0\cdot t}|f|\lt2</span>.</p>
+<span class="ansbox">Yes: <span class="mx">\alpha=0,\ M=2</span></span></div>
+<div class="sol" id="t15c-s5"><a class="goto" href="#t15c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">\int_0^\infty e^{-(s+1)t}dt=\frac1{s+1}</span>, valid when <span class="mx">s+1\gt0</span>.</p>
+<span class="ansbox"><span class="mx">\dfrac1{s+1},\ s\gt-1</span></span></div>
+<div class="sol" id="t15c-s6"><a class="goto" href="#t15c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p>Exponential order with <span class="mx">\alpha=4</span> (<span class="mx">M=2</span>); the theorem gives <span class="mx">s\gt\alpha</span>.</p>
+<span class="ansbox"><span class="mx">s\gt4</span></span></div>
+</div></details></section>

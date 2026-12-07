@@ -163,6 +163,14 @@ $R$ en az en yakın (karmaşık dahil) tekil noktaya uzaklıktır.`,
 Kuvvet serisi yönteminde $y''$ indis kaydırması?
 $$y''=\sum_{n=2}^\infty n(n-1)c_nx^{n-2}=\sum_{k=0}^\infty (k+2)(k+1)c_{k+2}x^k$$
 Her toplamı $x^k$'ye getir, katsayıları sıfırla, $c_{k+2}$'yi çöz; $c_0=y(0)$, $c_1=y'(0)$ serbest.`,
+  K`MAT2171 u15 Formül dd-laplace
+Laplace dönüşümünün tanımı; $\mathcal L\{1\}$, $\mathcal L\{t^n\}$, $\mathcal L\{e^{at}\}$?
+$$\mathcal L\{f\}(s)=\int_0^\infty e^{-st}f(t)\,dt=\lim_{b\to\infty}\int_0^b e^{-st}f(t)\,dt$$ $\mathcal L\{1\}=\frac1s$, $\mathcal L\{t^n\}=\frac{n!}{s^{n+1}}$ ($s\gt0$), $\mathcal L\{e^{at}\}=\frac1{s-a}$ ($s\gt a$).
+Dönüşüm $s$'nin fonksiyonudur; integralin yakınsadığı $s$ değerlerini mutlaka yaz.`,
+  K`MAT2171 u15 Teorem dd-laplace-varlik
+Laplace dönüşümünün varlık teoremi ne der?
+$f$, $[0,\infty)$'da parçalı sürekli ve üstel mertebeden ise ($t\gt t_0$ için $|f(t)|\le Me^{\alpha t}$), $\mathcal L\{f\}(s)$ her $s\gt\alpha$ için vardır.
+Yeter koşuldur, gerekli değil: $t^{-1/2}$ koşulu sağlamaz ama dönüşümü vardır.`,
   K`MAT2171 u10 Formül dd-integraller
 $\int\sec x\,dx$, $\int\tan x\,dx$, $\int\cot x\,dx$?
 $$\int\sec x\,dx=\ln|\sec x+\tan x|,\quad\int\tan x\,dx=-\ln|\cos x|,\quad\int\cot x\,dx=\ln|\sin x|$$`,
