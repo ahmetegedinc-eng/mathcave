@@ -1,4 +1,4 @@
-<section class="sheet" id="bilmen"><span class="tab">Bilmen Gerekenler</span><h2 class="title">Bilmen Gerekenler — Formula &amp; Theorem Sheet<small>Vizeden önce son tekrar. Her satır bir konudan; ✱ = sınavda sık çıkan / ispatı istenebilir.</small></h2><div class="cheat"><div class="box sum"><span class="lab">1 · Affine space &amp; frames</span><ul>
+<section class="sheet" id="bilmen"><span class="tab">Bilmen Gerekenler</span><h2 class="title">Bilmen Gerekenler — Formula &amp; Theorem Sheet<small>Sınavdan önce son tekrar. Her satır bir konudan; ✱ = sınavda sık çıkan / ispatı istenebilir.</small></h2><div class="cheat"><div class="box sum"><span class="lab">1 · Affine space &amp; frames</span><ul>
 <li>A1: $\vv{PQ}+\vv{QR}=\vv{PR}$; A2: $\forall P,\alpha\ \exists!Q:\vv{PQ}=\alpha$; $\dim A=\dim V$.</li>
 <li>$\vv{PP}=0$, $\vv{QP}=-\vv{PQ}$, closed polygon sum $=0$.</li>
 <li>Frame $\{P_0,\dots,P_n\}$ ⇔ $\det[\vv{P_0P_i}]\neq0$. Coordinates: solve $\vv{P_0P}=\sum a_i\vv{P_0P_i}$.</li>
@@ -55,7 +55,22 @@
 <li>Line–plane: $\ip un\neq0$ meet ($u\parallel n$: ⊥); $\ip un=0$: in $H$ or ∥. $\sin\varphi=\frac{|\ip un|}{\nm u\nm n}$.</li>
 <li>Two planes: ratios; line $n_1\wedge n_2$; $\cos\theta=\frac{|\ip{n_1}{n_2}|}{\nm{n_1}\nm{n_2}}$.</li>
 <li>✱ Three planes: rank$A$=rank$[A|B]$=3 point, =2 line, =1 coincide; rank$A\lt$rank$[A|B]$ no point (parallels / prism).</li>
-<li>✱ Pencil: $H_1+\lambda H_2=0$.</li></ul></div></div><div class="box tr"><span class="lab">Sınav taktikleri (klasik vize)</span><ol>
+<li>✱ Pencil: $H_1+\lambda H_2=0$.</li></ul></div><div class="box sum"><span class="lab">11 · Conics</span><ul>
+<li>Circle $(x-a)^2+(y-b)^2=r^2$; $x^2+y^2+Dx+Ey+F=0$: $M=(-\frac D2,-\frac E2)$, $r=\frac12\sqrt{D^2+E^2-4F}$ ($\gt0$ circle, $=0$ point, $\lt0$ imaginary).</li>
+<li>✱ Ellipse $\nm{\vv{PF_1}}+\nm{\vv{PF_2}}=2a$: $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$, $a\gt b$: $c^2=a^2-b^2$, $F=(\mp c,0)$, $x=\mp\frac{a^2}c$, $e=\frac ca\lt1$; param. $x=a\cos t,\ y=b\sin t$.</li>
+<li>Focal radii: $\nm{\vv{PF_1}}=a+\frac cax$, $\nm{\vv{PF_2}}=a-\frac cax$.</li>
+<li>✱ Hyperbola $\big|\nm{\vv{PF_1}}-\nm{\vv{PF_2}}\big|=2a$: $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$, $c^2=a^2+b^2$, $x=\mp\frac{a^2}c$, $e=\frac ca\gt1$, asymptotes $y=\pm\frac bax$.</li>
+<li>Parabola $\nm{\vv{PF}}=\mathrm{dist}(P,d)$: $y^2=4cx$, $F=(c,0)$, $d:\ x+c=0$, $e=1$ ($x^2=4cy$: $F=(0,c)$, $y+c=0$).</li>
+<li>$y$ major: swap roles ($b\gt a$ ellipse: $c^2=b^2-a^2$, $F=(0,\mp c)$, $y=\mp\frac{b^2}c$, $e=\frac cb$).</li>
+<li>✱ One rule: $\nm{\vv{PF}}=e\cdot\mathrm{dist}(P,d)$; $e=0$ circle, $0\lt e\lt1$ ellipse, $e=1$ parabola, $e\gt1$ hyperbola.</li></ul></div><div class="box sum"><span class="lab">12 · General conics</span><ul>
+<li>$f=Ax^2+Bxy+Cy^2+Dx+Ey+F=0$. Linear terms → translation, $Bxy$ → rotation.</li>
+<li>✱ Translation $x=x'+h,\ y=y'+k$: centre from $f_x=f_y=0$, i.e. $2Ah+Bk+D=0,\ Bh+2Ck+E=0$ (unique iff $\Delta\neq0$); $A,B,C$ same, $F'=f(h,k)$.</li>
+<li>✱ Rotation $x=x'\cos\alpha-y'\sin\alpha,\ y=x'\sin\alpha+y'\cos\alpha$: $B'=0\iff\tan2\alpha=\frac{B}{A-C}$ ($A=C$: $\alpha=\frac\pi4$); $F$ unchanged, $A'+C'=A+C$.</li>
+<li>✱ $\Delta=4AC-B^2$: $\gt0$ ellipse class, $=0$ parabola class, $\lt0$ hyperbola class. $B=0,A=C$: circle; $A=-C$: equilateral hyperbola.</li>
+<li>✱ $\Delta'=\begin{vmatrix}2A&B&D\\B&2C&E\\D&E&2F\end{vmatrix}$; $\Delta'=0$ degenerate: point / parallel (coincident) lines / two intersecting lines.</li>
+<li>Ellipse class ($A\gt0$): $\Delta'\lt0$ real, $\Delta'\gt0$ imaginary. Parabola and hyperbola class: $\Delta'\neq0$ genuine conic.</li>
+<li>Matrix form $z^TAz+Bz+a_{33}=0$, $A=\begin{bmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{bmatrix}$; unit eigenvectors $P=[P_1\ P_2]$, $\det P=1$, $z=Pz'$: $\lambda_1x'^2+\lambda_2y'^2+BPz'+a_{33}=0$, then complete squares.</li>
+<li>Parameter $k$: roots of $\Delta(k)$ and $\Delta'(k)$ on one number line, read the type on each interval and at each root.</li></ul></div></div><div class="box tr"><span class="lab">Sınav taktikleri (klasik vize)</span><ol>
 <li><b>Önce şekil çiz</b> — özellikle uzaklık, izdüşüm, simetri ve ortak dikme sorularında.</li>
 <li>Formülü yaz, sonra sayıları koy: kısmi puan formüle de verilir.</li>
 <li>Kontroller: $\alpha\wedge\beta$ iki vektöre de dik mi? Bulduğun nokta doğru/düzlem denklemini sağlıyor mu? Dönme sonrası boy değişmedi mi?</li>
