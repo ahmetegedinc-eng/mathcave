@@ -12,6 +12,7 @@
  *   /vize/<ders>/hazir[/<sayfa>]         hazır örnek vizeler
  *   /ilerleme                   ilerleme
  *   /takvim                     sınav takvimi ve çalışma planı
+ *   /ayarlar                    tema, derslerim, notlarda yazı boyutu, yedek
  */
 (() => {
   "use strict";
@@ -51,6 +52,24 @@
   });
   const HAZIR = DERSLER.filter((d) => d.hazir);
   const DONEMLER = ["Güz", "Bahar", "Seçmeli"];
+
+  // ---------------- ayarlar: tema, derslerim (Ayarlar sayfası) ----------------
+  // mbdn.tema: "sistem" | "koyu" | "acik"; mbdn.derslerim: [ders kodu…]; mbdn.yazi: notlarda yazı boyutu.
+  const sistemAcik = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function temaUygula() {
+    const t = Depo.oku("mbdn.tema", "sistem");
+    const acik = t === "acik" || (t !== "koyu" && !!(sistemAcik && sistemAcik.matches));
+    document.documentElement.setAttribute("data-tema", acik ? "acik" : "koyu");
+    const m = $('meta[name="theme-color"]');
+    if (m) m.content = acik ? "#f4f7f4" : "#000000";
+  }
+  temaUygula();
+  if (sistemAcik && sistemAcik.addEventListener) sistemAcik.addEventListener("change", temaUygula);
+  window.addEventListener("storage", (e) => { if (e.key === "mbdn.tema") temaUygula(); });
+  window.addEventListener("mbdn:senkron", temaUygula);
+  /** Seçili derslerin kodları; hiç seçilmediyse null (bütün dersler). */
+  const derslerim = () => { const x = Depo.oku("mbdn.derslerim", null); return Array.isArray(x) && x.length ? x : null; };
+  const benimMi = (d) => { const b = derslerim(); return !b || b.includes(d.kod); };
   const donemMetni = (d) => (d.donem === "Seçmeli" ? "Mesleki seçmeli" : `${d.donem} dönemi`);
   const dersKonumu = (d) => `${d.sinif}. sınıf · ${d.donem === "Seçmeli" ? "Seçmeli" : d.donem}`;
   const bolognaYolu = (d) => `http://www.bologna.yildiz.edu.tr/index.php?r=course/view&id=${d.bologna}&aid=13&pid=26`;
@@ -259,7 +278,8 @@
   }
 
   function gununTesti(kayma = 0) {
-    const hepsi = HAZIR.flatMap((d) => d.dizin.testler.map((t) => ({ d, t })));
+    const benim = HAZIR.filter(benimMi);
+    const hepsi = (benim.length ? benim : HAZIR).flatMap((d) => d.dizin.testler.map((t) => ({ d, t })));
     if (!hepsi.length) return null;
     const bugun = new Date();
     const anahtar = `${bugun.getFullYear()}-${bugun.getMonth() + 1}-${bugun.getDate()}`;
@@ -362,9 +382,10 @@
   // ===================================================================
 
   // ---------------- ana sayfa ----------------
-  let sinifFiltresi = "hazir";
+  let sinifFiltresi = derslerim() ? "benim" : "hazir";
   function anaSayfa() {
     document.title = `${AYARLAR.siteAdi} — Matematik Bölümü Ders Notları`;
+    if (sinifFiltresi === "benim" && !derslerim()) sinifFiltresi = "hazir";
     const son = Depo.oku("mbdn.son", null);
     const sonDers = son && dersKod(son.k);
     // kapak sayfasının başlığı ("… Notları") bilgi taşımıyor; yalnızca bölüm adını göster
@@ -426,7 +447,7 @@
         <div class="bolum-ust">
           <h2 class="bolum-baslik">Dersler</h2>
           <div class="filtreler" role="tablist" aria-label="Sınıf">
-            ${["hazir", "hepsi", "1", "2", "3", "4"].map((s) => `<button class="filtre" role="tab" data-sinif="${s}" aria-selected="${sinifFiltresi === s}">${s === "hazir" ? "Notu olanlar" : s === "hepsi" ? "Tümü" : s + ". sınıf"}</button>`).join("")}
+            ${[...(derslerim() ? ["benim"] : []), "hazir", "hepsi", "1", "2", "3", "4"].map((s) => `<button class="filtre" role="tab" data-sinif="${s}" aria-selected="${sinifFiltresi === s}">${s === "benim" ? "Derslerim" : s === "hazir" ? "Notu olanlar" : s === "hepsi" ? "Tümü" : s + ". sınıf"}</button>`).join("")}
           </div>
         </div>
         <div id="ders-gruplari"></div>
@@ -442,7 +463,7 @@
     const dersleriCiz = () => {
       const gruplar = {};
       for (const d of DERSLER) {
-        if (sinifFiltresi === "hazir" ? !d.hazir : sinifFiltresi !== "hepsi" && String(d.sinif) !== sinifFiltresi) continue;
+        if (sinifFiltresi === "benim" ? !derslerim().includes(d.kod) : sinifFiltresi === "hazir" ? !d.hazir : sinifFiltresi !== "hepsi" && String(d.sinif) !== sinifFiltresi) continue;
         (gruplar[d.sinif] ||= {});
         (gruplar[d.sinif][d.donem] ||= []).push(d);
       }
@@ -978,38 +999,10 @@
         </section>
         <section class="kap">
           <h2 class="bolum-baslik">Verilerin</h2>
-          <div class="buton-satir">
-            <button class="buton ikincil kucuk" id="yedek-al">Yedeği indir</button>
-            <label class="buton ikincil kucuk dosya-buton">Yedeği yükle<input type="file" id="yedek-yukle" accept="application/json,.json" hidden></label>
-            <button class="buton tehlike kucuk" id="sifirla">İlerlemeyi sıfırla</button>
-          </div>
-          <p class="form-hata" id="veri-mesaj" role="status"></p>
+          ${veriDugmeleri()}
         </section>`;
 
-      $("#yedek-al").addEventListener("click", () => {
-        const veri = {};
-        for (const a of ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.grafik"]) { const v = Depo.oku(a, null); if (v !== null) veri[a] = v; }
-        indir(`matematik-notlari-yedek-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(veri, null, 1), "application/json");
-      });
-      $("#yedek-yukle").addEventListener("change", async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        try {
-          const veri = JSON.parse(await f.text());
-          const anahtarlar = Object.keys(veri).filter((k) => k.startsWith("mbdn."));
-          if (!anahtarlar.length) throw new Error();
-          if (!confirm("Yedekteki veriler bu tarayıcıdaki ilerlemenin yerine geçecek. Devam edilsin mi?")) return;
-          anahtarlar.forEach((k) => Depo.yaz(k, veri[k]));
-          ciz();
-          $("#veri-mesaj").textContent = "Yedek yüklendi.";
-        } catch (err) { $("#veri-mesaj").textContent = "Bu dosya geçerli bir yedek değil."; }
-      });
-      $("#sifirla").addEventListener("click", () => {
-        if (!confirm("Bütün ilerleme kayıtların (çalışılan bölümler, test skorları, kaldığın yer) silinecek. Bu geri alınamaz. Emin misin?")) return;
-        Depo.sil("mbdn.ilerleme");
-        Depo.sil("mbdn.son");
-        ciz();
-      });
+      veriBagla(ciz);
     };
     ciz();
     const dinle = (e) => { if (!e.key || e.key.startsWith("mbdn.")) ciz(); };
@@ -1960,7 +1953,8 @@
     let yeni = 0;
     const bugun = gunBasi(Date.now()).getTime();
     // Tarihsiz dersler (ders programı olmayan, ör. tamamlanmış Analiz 2) burada sayılmaz.
-    for (const d of HAZIR.filter((d) => !d.dizin.tarihsiz)) for (const b of ["notlar", "testler", "vizeler"]) {
+    // "Derslerim" seçildiyse yalnızca o dersler.
+    for (const d of HAZIR.filter((d) => !d.dizin.tarihsiz && benimMi(d))) for (const b of ["notlar", "testler", "vizeler"]) {
       for (const x of d.dizin[b]) {
         if (x.e && tarihOku(x.e) >= bugun - 6 * GUN && tarihOku(x.e) <= bugun) yeni++;
         // Testler konularının gününü alır; konusu tarihsiz olan testler (ör. Cebir'in eski konularının
@@ -2182,6 +2176,117 @@
   // ===================================================================
   //  yönlendirici
   // ===================================================================
+  // ---------------- veriler: yedek indir / yükle, sıfırla (İlerleme ve Ayarlar sayfaları) ----------------
+  const YEDEK_ANAHTARLARI = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik",
+    "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.kartayar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi"];
+  const veriDugmeleri = () => `
+          <div class="buton-satir">
+            <button class="buton ikincil kucuk" id="yedek-al">Yedeği indir</button>
+            <label class="buton ikincil kucuk dosya-buton">Yedeği yükle<input type="file" id="yedek-yukle" accept="application/json,.json" hidden></label>
+            <button class="buton tehlike kucuk" id="sifirla">İlerlemeyi sıfırla</button>
+          </div>
+          <p class="form-hata" id="veri-mesaj" role="status"></p>`;
+  function veriBagla(yenile) {
+    $("#yedek-al").addEventListener("click", () => {
+      const veri = {};
+      for (const a of YEDEK_ANAHTARLARI) { const v = Depo.oku(a, null); if (v !== null) veri[a] = v; }
+      indir(`matematik-notlari-yedek-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(veri, null, 1), "application/json");
+    });
+    $("#yedek-yukle").addEventListener("change", async (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      try {
+        const veri = JSON.parse(await f.text());
+        const anahtarlar = Object.keys(veri).filter((k) => YEDEK_ANAHTARLARI.includes(k));
+        if (!anahtarlar.length) throw new Error();
+        if (!confirm("Yedekteki veriler bu tarayıcıdaki ilerlemenin yerine geçecek. Devam edilsin mi?")) return;
+        anahtarlar.forEach((k) => Depo.yaz(k, veri[k]));
+        temaUygula();
+        yenile();
+        $("#veri-mesaj").textContent = "Yedek yüklendi.";
+      } catch (err) { $("#veri-mesaj").textContent = "Bu dosya geçerli bir yedek değil."; }
+    });
+    $("#sifirla").addEventListener("click", () => {
+      if (!confirm("Bütün ilerleme kayıtların (çalışılan bölümler, test skorları, kaldığın yer) silinecek. Bu geri alınamaz. Emin misin?")) return;
+      Depo.sil("mbdn.ilerleme");
+      Depo.sil("mbdn.son");
+      yenile();
+      $("#veri-mesaj").textContent = "İlerleme sıfırlandı.";
+    });
+  }
+
+  // ---------------- ayarlar ----------------
+  const YAZI_BOYUTLARI = [["kucuk", "Küçük"], ["normal", "Normal"], ["buyuk", "Büyük"], ["cok", "Çok büyük"]];
+  function ayarlarSayfasi() {
+    document.title = `Ayarlar — ${AYARLAR.siteAdi}`;
+    const ciz = () => {
+      const tema = Depo.oku("mbdn.tema", "sistem"), yazi = Depo.oku("mbdn.yazi", "normal");
+      const secili = new Set(derslerim() || []);
+      const h = Hesap.durum();
+      const onay = (d) => `<label class="onay cip"><input type="checkbox" value="${kacis(d.kod)}" ${secili.has(d.kod) ? "checked" : ""}> ${kacis(d.ad)}</label>`;
+      const digerleri = DERSLER.filter((d) => !d.hazir && d.kod);
+      const digerSinif = [...new Set(digerleri.map((d) => d.sinif))].sort();
+      app.innerHTML = `
+        <section class="kap sayfa-ust">
+          <h1>Ayarlar</h1>
+          <p class="alt">${kayitYeri()}</p>
+        </section>
+        <section class="kap ayar-bolum">
+          <h2 class="bolum-baslik">Tema</h2>
+          <div class="filtreler" role="group" aria-label="Tema">
+            ${[["sistem", "Sistem"], ["koyu", "Koyu"], ["acik", "Açık"]].map(([a, ad]) => `<button class="filtre" data-tema="${a}" aria-pressed="${tema === a}">${ad}</button>`).join("")}
+          </div>
+          <p class="alt">“Sistem” cihazının açık/koyu ayarını izler. Notlar ve testler de aynı temayı kullanır; notlardaki ay/güneş düğmesi de bu ayarı değiştirir.</p>
+        </section>
+        <section class="kap ayar-bolum">
+          <h2 class="bolum-baslik">Derslerim</h2>
+          <p class="alt">Aldığın dersleri işaretle: ana sayfada “Derslerim” sekmesi açılır, “Bu hafta” ve günün testi yalnızca bu derslerden gelir. Hiçbirini seçmezsen hepsi görünür.</p>
+          <div class="ders-secim" id="ders-secim">${HAZIR.map(onay).join("")}</div>
+          ${digerleri.length ? `
+          <details class="ayar-diger" ${digerleri.some((d) => secili.has(d.kod)) ? "open" : ""}>
+            <summary>Notu henüz olmayan dersler <span class="sayi">${digerleri.length}</span></summary>
+            ${digerSinif.map((s) => `<div class="ayar-sinif">${s}. sınıf</div><div class="ders-secim">${digerleri.filter((d) => d.sinif === s).map(onay).join("")}</div>`).join("")}
+          </details>` : ""}
+          <div class="buton-satir"><button class="buton ikincil kucuk" id="ders-temizle" ${secili.size ? "" : "disabled"}>Seçimi temizle</button></div>
+        </section>
+        <section class="kap ayar-bolum">
+          <h2 class="bolum-baslik">Notlarda yazı boyutu</h2>
+          <div class="filtreler" role="group" aria-label="Yazı boyutu">
+            ${YAZI_BOYUTLARI.map(([a, ad]) => `<button class="filtre" data-yazi="${a}" aria-pressed="${yazi === a}">${ad}</button>`).join("")}
+          </div>
+          <p class="alt">Notlar, testler ve vizelerdeki yazıyı ve formülleri büyütür ya da küçültür. Telefonda okurken işe yarar.</p>
+        </section>
+        <section class="kap ayar-bolum">
+          <h2 class="bolum-baslik">Verilerim</h2>
+          <p class="alt">${h.kurulu ? (h.kullanici ? `Hesabınla giriş yaptın (${kacis(h.kullanici.takmaAd || h.kullanici.email)}). Ayarların da hesabına kaydedilir. <a href="#/hesap">Hesabım →</a>` : `Hesap açarsan ilerlemen ve ayarların telefonla bilgisayar arasında eşitlenir. <a href="#/hesap">Giriş yap / hesap aç →</a>`) : ""}
+          Yedek dosyası; ilerlemeni, sınav takvimini, hata defterini, kartlarını ve ayarlarını içerir.</p>
+          ${veriDugmeleri()}
+        </section>`;
+
+      app.querySelectorAll("[data-tema]").forEach((b) => b.addEventListener("click", () => {
+        Depo.yaz("mbdn.tema", b.dataset.tema); temaUygula(); ciz();
+      }));
+      app.querySelectorAll("[data-yazi]").forEach((b) => b.addEventListener("click", () => {
+        Depo.yaz("mbdn.yazi", b.dataset.yazi); ciz();
+      }));
+      app.querySelectorAll(".ders-secim input").forEach((k) => k.addEventListener("change", () => {
+        const kodlar = [...app.querySelectorAll(".ders-secim input:checked")].map((x) => x.value);
+        if (kodlar.length) Depo.yaz("mbdn.derslerim", kodlar); else Depo.sil("mbdn.derslerim");
+        sinifFiltresi = kodlar.length ? "benim" : "hazir";
+        $("#ders-temizle").disabled = !kodlar.length;
+        menuNoktasi();
+      }));
+      $("#ders-temizle").addEventListener("click", () => {
+        Depo.sil("mbdn.derslerim"); sinifFiltresi = "hazir"; menuNoktasi(); ciz();
+      });
+      veriBagla(ciz);
+    };
+    ciz();
+    const dinle = (e) => { if (["mbdn.tema", "mbdn.yazi", "mbdn.derslerim"].includes(e.key)) ciz(); };
+    window.addEventListener("storage", dinle);
+    return { yokEt: () => window.removeEventListener("storage", dinle) };
+  }
+
   const ROTALAR = [
     ["ana", /^\/?$/, anaSayfa],
     ["ders", /^\/ders\/([^/]+)(?:\/([a-z]+))?(?:\/([^/]+))?\/?$/, dersSayfasi],
@@ -2193,6 +2298,7 @@
     ["ilerleme", /^\/ilerleme\/?$/, ilerleme],
     ["takvim", /^\/takvim\/?$/, takvim],
     ["hesap", /^\/hesap\/?$/, hesapSayfasi],
+    ["ayarlar", /^\/ayarlar\/?$/, ayarlarSayfasi],
     ["bu-hafta", /^\/bu-hafta\/?$/, buHafta],
     ["bildir", /^\/bildir\/?$/, bildir],
     ["hatalar", /^\/pratik\/hatalar\/?$/, hataDefteri],
@@ -2218,6 +2324,7 @@
     aktif = { ad, ...sonuc };
     window.scrollTo(0, 0);
     const kok = "#/" + (yol.split("/")[1] || "");
+    $("#ayar-dugme").classList.toggle("aktif", kok === "#/ayarlar");
     $$("#ana-menu a").forEach((a) => {
       const hedef = a.getAttribute("href");
       a.classList.toggle("aktif", hedef === kok || (hedef === "#/" && (kok === "#/" || kok === "#/ders")));
@@ -2226,7 +2333,8 @@
   window.addEventListener("hashchange", yonlendir);
   // Hesaptan yeni ilerleme gelince kayıtları gösteren sayfaları yenile (defterlere dokunma).
   window.addEventListener("mbdn:senkron", () => {
-    if (aktif && ["ana", "ilerleme", "takvim"].includes(aktif.ad)) { if (aktif.yokEt) aktif.yokEt(); aktif = null; const y = window.scrollY; yonlendir(); window.scrollTo(0, y); }
+    menuNoktasi();
+    if (aktif && ["ana", "ilerleme", "takvim", "ayarlar", "bu-hafta"].includes(aktif.ad)) { if (aktif.yokEt) aktif.yokEt(); aktif = null; const y = window.scrollY; yonlendir(); window.scrollTo(0, y); }
   });
   // Üst menüdeki hesap düğmesi
   const hesapDugmesi = (h) => {
@@ -2240,10 +2348,13 @@
   };
   hesapDugmesi(Hesap.durum());
   // Bu hafta yeni not eklendiyse menüdeki "Bu hafta" bağlantısında küçük bir nokta görünür.
-  {
+  function menuNoktasi() {
     const h = haftaninEklenenleri(), bag = $('#ana-menu a[href="#/bu-hafta"]');
-    if (bag && h.yeni) { bag.classList.add("yeni-var"); bag.title = `Son 7 günde ${h.yeni} yeni sayfa eklendi`; }
+    if (!bag) return;
+    bag.classList.toggle("yeni-var", !!h.yeni);
+    bag.title = h.yeni ? `Son 7 günde ${h.yeni} yeni sayfa eklendi` : "";
   }
+  menuNoktasi();
   Hesap.dinle(hesapDugmesi);
   $("#yil").textContent = new Date().getFullYear();
   if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) $(".arama-buton kbd").textContent = "Ctrl K";

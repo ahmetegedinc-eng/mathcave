@@ -33,7 +33,7 @@
   // ---- 0) PDF / yazdırma: ?yazdir=1[&cozum=1][&cizim=1][&ad=Başlık] -----------
   var yazdir = !!params.get("yazdir");
   if (yazdir) yazdirmaHazirla();
-  else geceKur();
+  else { geceKur(); yaziKur(); }
 
   // ---- 1) seçili sayfalar ----------------------------------------------------
   if (sec) {
@@ -358,15 +358,20 @@
   // ---- gece modu: sayfa içeriği (main) renk tonları korunarak koyulaştırılır -------------------
   // Defterlerde renkler yüzlerce yerde sabit yazıldığı için değişkenleri değiştirmek yetmez;
   // içerik ters çevrilip renk tonu geri döndürülür, resimler eski haline getirilir.
-  // Tercih: localStorage "mbdn.gece" = "1" (bütün defterler ve sekmeler için ortak).
+  // Tercih: localStorage "mbdn.tema" = "sistem" | "koyu" | "acik" (sitedeki Ayarlar → Tema ile ortak).
+  // Eski "mbdn.gece" ("1"/"0") yalnızca mbdn.tema hiç seçilmediyse okunur.
   function geceKur() {
-    var GECE = "mbdn.gece", kok = doc.documentElement;
+    var TEMA = "mbdn.tema", GECE = "mbdn.gece", kok = doc.documentElement;
     // Hiç seçim yapılmadıysa cihazın koyu/açık ayarı izlenir; düğmeye basınca seçim kaydedilir.
     var sistem = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     var acikMi = function () {
-      var k = null;
-      try { k = localStorage.getItem(GECE); } catch (e) {}
-      if (k === "1" || k === "0") return k === "1";
+      var t = null, k = null;
+      try { t = JSON.parse(localStorage.getItem(TEMA)); } catch (e) {}
+      if (t === "koyu" || t === "acik") return t === "koyu";
+      if (t !== "sistem") {
+        try { k = localStorage.getItem(GECE); } catch (e) {}
+        if (k === "1" || k === "0") return k === "1";
+      }
       return !!(sistem && sistem.matches);
     };
     var st = doc.createElement("style");
@@ -393,13 +398,31 @@
       btn.setAttribute("aria-label", btn.title);
     };
     btn.addEventListener("click", function () {
-      try { localStorage.setItem(GECE, acikMi() ? "0" : "1"); } catch (e) {}
+      try { localStorage.setItem(TEMA, JSON.stringify(acikMi() ? "acik" : "koyu")); localStorage.removeItem(GECE); } catch (e) {}
       uygula();
     });
-    window.addEventListener("storage", function (e) { if (e.key === GECE) uygula(); });
+    window.addEventListener("storage", function (e) { if (e.key === TEMA || e.key === GECE) uygula(); });
     if (sistem && sistem.addEventListener) sistem.addEventListener("change", uygula);
     uygula();
     doc.body.appendChild(btn);
+  }
+
+  // ---- yazı boyutu: sitedeki Ayarlar → "Notlarda yazı boyutu" (localStorage "mbdn.yazi") ----------
+  // Defter stilleri çoğunlukla em/rem kullandığı için kök ve gövde yazı boyutunu oranlamak yeter.
+  function yaziKur() {
+    var YAZI = "mbdn.yazi", ORAN = { kucuk: 0.9, normal: 1, buyuk: 1.12, cok: 1.25 };
+    var kok = doc.documentElement, govde = doc.body;
+    var temelKok = parseFloat(getComputedStyle(kok).fontSize) || 16;
+    var temelGovde = parseFloat(getComputedStyle(govde).fontSize) || 17;
+    var uygula = function () {
+      var v = null;
+      try { v = JSON.parse(localStorage.getItem(YAZI)); } catch (e) {}
+      var f = ORAN[v] || 1;
+      kok.style.fontSize = f === 1 ? "" : temelKok * f + "px";
+      govde.style.fontSize = f === 1 ? "" : temelGovde * f + "px";
+    };
+    window.addEventListener("storage", function (e) { if (e.key === YAZI) uygula(); });
+    uygula();
   }
 
   function yazdirmaHazirla() {

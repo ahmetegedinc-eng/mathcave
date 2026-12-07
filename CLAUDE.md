@@ -132,7 +132,10 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 - Yeni bir ders eklemek: README.md → "Yeni ders eklemek".
 - Pratik → Tekrar kartları: `js/kartlar.js` (önemli formül ve teoremler; biçim dosyanın başında). Yeni konu
   eklenince o konunun 1–3 temel formül/teoremini kart olarak eklemek iyi olur. Terim sözlüğü (`js/sozluk.js`) ayrı durur.
-- Defterlerdeki gece modu (`defter-ek.js`): kullanıcı seçmediyse cihazın koyu/açık ayarını izler.
+- Ayarlar sayfası (`#/ayarlar`, `js/uygulama.js`): tema (`mbdn.tema`: sistem/koyu/açık; site ve defterler ortak, defterdeki ay/güneş düğmesi de bunu yazar),
+  Derslerim (`mbdn.derslerim`: ana sayfa sekmesi, Bu hafta, günün testi), notlarda yazı boyutu (`mbdn.yazi`, `defter-ek.js`), yedek/sıfırlama.
+  Açık tema `css/stil.css`'teki `html[data-tema="acik"]` değişkenleriyle gelir: yeni stillerde renk sabit yazma, değişken kullan.
+  Tema seçilmediyse cihazın koyu/açık ayarı izlenir.
 - Kullanıcı yerel yönetim panelini `python3 araclar/yonet.py` ile açar (http://localhost:8000/yonetim);
   panel yalnızca ders.json'daki `bolum`, `sinav`, `gizli` alanlarını değiştirir.
 - Hesap sistemi: `js/hesap.js` (Supabase, README → "Hesap sistemi"). Eşitlenen anahtarlar

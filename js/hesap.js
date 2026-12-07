@@ -14,7 +14,7 @@
  *   mbdn.oturum  : Supabase oturumu (eşitlenmez)
  */
 const Hesap = (() => {
-  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar"];
+  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi"];
 
   // ---- birleştirme (ilk girişte: tarayıcıdaki hesapsız ilerleme + hesaptaki) ----
   const nesne = (x) => x && typeof x === "object" && !Array.isArray(x);
@@ -87,7 +87,7 @@ const Hesap = (() => {
       case "mbdn.sinav":
         return nesne(yerel) && nesne(uzak) ? { ...uzak, ...yerel } : yerel;
       default:
-        return yerel; // ayarlar (vize, grafik): bu tarayıcıda en son kullanılan
+        return yerel; // ayarlar (vize, grafik, tema, derslerim, yazı): bu tarayıcıda en son kullanılan
     }
   }
   if (typeof window === "undefined") return { birlestir }; // node testleri için

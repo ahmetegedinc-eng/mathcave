@@ -10,7 +10,10 @@
  *   mbdn.cizim    : kalem çizimleri (defterler/defter-kalem.js)
  *   mbdn.hatalar  : { KOD: { "sayfa:sıra": {...} } }  hata defteri (defterler/defter-ek.js yazar)
  *   mbdn.kartlar  : { terim: { k: kutu, t: sonraki tekrar, s: son tekrar } }  tekrar kartları
- *   mbdn.gece     : "1"/"0" defterler gece/gündüz modunda; yoksa cihazın koyu ayarı izlenir (yalnızca bu tarayıcı)
+ *   mbdn.tema     : "sistem" | "koyu" | "acik"  site ve defterlerin teması (Ayarlar); yoksa cihazın ayarı izlenir
+ *   mbdn.gece     : eski defter gece modu tercihi ("1"/"0"); mbdn.tema yoksa defterlerde hâlâ okunur
+ *   mbdn.derslerim: [ders kodu…]  Ayarlar → Derslerim (ana sayfa sekmesi, Bu hafta, günün testi)
+ *   mbdn.yazi     : "kucuk" | "normal" | "buyuk" | "cok"  defterlerde yazı boyutu
  */
 const Depo = (() => {
   const oku = (anahtar, varsayilan) => {
