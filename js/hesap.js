@@ -14,7 +14,7 @@
  *   mbdn.oturum  : Supabase oturumu (eşitlenmez)
  */
 const Hesap = (() => {
-  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi"];
+  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi", "mbdn.odak"];
 
   // ---- birleştirme (ilk girişte: tarayıcıdaki hesapsız ilerleme + hesaptaki) ----
   const nesne = (x) => x && typeof x === "object" && !Array.isArray(x);
@@ -81,6 +81,13 @@ const Hesap = (() => {
         const r = { ...uzak };
         for (const k of Object.keys(yerel)) if (!uzak[k] || (yerel[k].s || 0) >= (uzak[k].s || 0)) r[k] = yerel[k];
         return r;
+      }
+      case "mbdn.odak": {
+        // Pomodoro kayıtları: iki cihazdakiler birleşir (aynı bitiş zamanı + ders bir kez sayılır).
+        if (!Array.isArray(yerel) || !Array.isArray(uzak)) return yerel;
+        const gorulen = new Set(), r = [];
+        for (const x of [...uzak, ...yerel]) { const k = x.t + "|" + (x.k || ""); if (!gorulen.has(k)) { gorulen.add(k); r.push(x); } }
+        return r.sort((a, b) => a.t - b.t);
       }
       case "mbdn.son":
         return (yerel.t || 0) >= (uzak.t || 0) ? yerel : uzak;

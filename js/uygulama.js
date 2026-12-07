@@ -13,6 +13,7 @@
  *   /ilerleme                   ilerleme
  *   /takvim                     sınav takvimi ve çalışma planı
  *   /ayarlar                    tema, derslerim, notlarda yazı boyutu, yedek
+ *   /pomodoro                   odaklanma sayacı ve çalışma süreleri
  */
 (() => {
   "use strict";
@@ -2178,7 +2179,7 @@
   // ===================================================================
   // ---------------- veriler: yedek indir / yükle, sıfırla (İlerleme ve Ayarlar sayfaları) ----------------
   const YEDEK_ANAHTARLARI = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik",
-    "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.kartayar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi"];
+    "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.kartayar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi", "mbdn.odak", "mbdn.pomodoro"];
   const veriDugmeleri = () => `
           <div class="buton-satir">
             <button class="buton ikincil kucuk" id="yedek-al">Yedeği indir</button>
@@ -2213,6 +2214,188 @@
       yenile();
       $("#veri-mesaj").textContent = "İlerleme sıfırlandı.";
     });
+  }
+
+  // ---------------- pomodoro (#/pomodoro) ----------------
+  // mbdn.pomodoro (yalnızca bu tarayıcı): { ayar: {calisma, kisa, uzun, aralik, ses, otomatik}, evre, bitis, kalan, sayac, ders }
+  //   bitis: çalışırken bitiş zamanı (ms); duraklatılınca null ve kalan (ms) tutulur.
+  // mbdn.odak (hesapla eşitlenir): [{ t: bitiş ms, dk: dakika, k: ders kodu | null }]  tamamlanan çalışma süreleri
+  const POMO_VARSAYILAN = { calisma: 25, kisa: 5, uzun: 15, aralik: 4, ses: true, otomatik: false };
+  const EVRELER = { calisma: "Çalışma", kisa: "Kısa mola", uzun: "Uzun mola" };
+  const pomo = () => {
+    const s = Depo.oku("mbdn.pomodoro", null) || {};
+    s.ayar = { ...POMO_VARSAYILAN, ...(s.ayar || {}) };
+    if (!EVRELER[s.evre]) s.evre = "calisma";
+    s.sayac = s.sayac || 0;
+    return s;
+  };
+  const evreMs = (s, evre = s.evre) => s.ayar[evre] * 60000;
+  const kalanMs = (s) => (s.bitis ? Math.max(0, s.bitis - Date.now()) : s.kalan != null ? s.kalan : evreMs(s));
+  const sureMetni = (ms) => { const sn = Math.ceil(ms / 1000); return `${String(Math.floor(sn / 60)).padStart(2, "0")}:${String(sn % 60).padStart(2, "0")}`; };
+  let sesBaglam = null;
+  function sesCal() {
+    try {
+      sesBaglam = sesBaglam || new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.28, 0.56].forEach((g, i) => {
+        const o = sesBaglam.createOscillator(), v = sesBaglam.createGain(), t0 = sesBaglam.currentTime + g;
+        o.frequency.value = i === 2 ? 880 : 660; o.type = "sine";
+        v.gain.setValueAtTime(0.0001, t0); v.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02); v.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.24);
+        o.connect(v).connect(sesBaglam.destination); o.start(t0); o.stop(t0 + 0.26);
+      });
+    } catch (e) {}
+  }
+  /** Süre dolunca: çalışma ise kaydet, sonraki evreye geç. */
+  function pomoBitir(s, sessiz) {
+    if (s.evre === "calisma") {
+      const kayit = Depo.oku("mbdn.odak", []) || [];
+      kayit.push({ t: s.bitis || Date.now(), dk: s.ayar.calisma, k: s.ders || null });
+      Depo.yaz("mbdn.odak", kayit);
+      s.sayac++;
+      s.evre = s.sayac % s.ayar.aralik === 0 ? "uzun" : "kisa";
+    } else s.evre = "calisma";
+    s.kalan = null;
+    s.bitis = s.ayar.otomatik && !sessiz ? Date.now() + evreMs(s) : null;
+    Depo.yaz("mbdn.pomodoro", s);
+    if (sessiz) return;
+    if (s.ayar.ses) sesCal();
+    const metin = s.evre === "calisma" ? "Mola bitti, çalışmaya dön." : `Çalışma bitti. ${EVRELER[s.evre]} zamanı.`;
+    try { if (window.Notification && Notification.permission === "granted") new Notification("Pomodoro", { body: metin }); } catch (e) {}
+  }
+  let anaBaslik = null;
+  function pomoTik() {
+    const s = pomo();
+    if (s.bitis && s.bitis <= Date.now()) pomoBitir(s, document.hidden && Date.now() - s.bitis > 60000);
+    const g = $("#pomo-gosterge"), kalan = kalanMs(s), calisiyor = !!s.bitis;
+    if (g) {
+      g.hidden = !calisiyor && s.kalan == null;
+      g.textContent = sureMetni(kalan);
+      g.classList.toggle("mola", s.evre !== "calisma");
+      g.classList.toggle("durdu", !calisiyor);
+      g.title = `${EVRELER[s.evre]}${calisiyor ? "" : " (duraklatıldı)"}`;
+    }
+    const temiz = document.title.replace(/^⏱ \d\d:\d\d · /, "");
+    document.title = calisiyor ? `⏱ ${sureMetni(kalan)} · ${temiz}` : temiz;
+    if (aktif && aktif.ad === "pomodoro" && aktif.tik) aktif.tik(s);
+  }
+  {
+    const g = document.createElement("a");
+    g.id = "pomo-gosterge"; g.className = "pomo-gosterge"; g.href = "#/pomodoro"; g.hidden = true;
+    $(".ust-araclar").prepend(g);
+  }
+  setInterval(pomoTik, 1000);
+  window.addEventListener("storage", (e) => { if (e.key === "mbdn.pomodoro") pomoTik(); });
+
+  function pomodoroSayfasi() {
+    document.title = `Pomodoro — ${AYARLAR.siteAdi}`;
+    const benim = HAZIR.filter(benimMi);
+    const dersler = [...benim, ...HAZIR.filter((d) => !benim.includes(d))];
+    const ciz = () => {
+      const s = pomo(), a = s.ayar;
+      const kayit = Depo.oku("mbdn.odak", []) || [];
+      const bugun = gunBasi(Date.now()).getTime(), hafta = haftaBasi(bugun);
+      const bugunku = kayit.filter((x) => x.t >= bugun), haftalik = kayit.filter((x) => x.t >= hafta);
+      const dk = (l) => l.reduce((t, x) => t + (x.dk || 0), 0);
+      const saatMetni = (m) => (m >= 60 ? `${Math.floor(m / 60)} sa ${m % 60 ? (m % 60) + " dk" : ""}` : `${m} dk`).trim();
+      const dagilim = {};
+      for (const x of haftalik) dagilim[x.k || ""] = (dagilim[x.k || ""] || 0) + (x.dk || 0);
+      const enCok = Math.max(1, ...Object.values(dagilim));
+      app.innerHTML = `
+        <section class="kap sayfa-ust">
+          <h1>Pomodoro</h1>
+          <p class="alt">${a.calisma} dakika çalış, ${a.kisa} dakika mola ver; her ${a.aralik} turda bir ${a.uzun} dakikalık uzun mola. Sayaç başka sayfalara geçince de çalışır; üst çubukta kalan süre görünür. ${kayitYeri()}</p>
+        </section>
+        <section class="kap">
+          <div class="pomo-kutu ${s.evre !== "calisma" ? "mola" : ""}">
+            <div class="filtreler pomo-evreler" role="group" aria-label="Evre">
+              ${Object.entries(EVRELER).map(([e, ad]) => `<button class="filtre" data-evre="${e}" aria-pressed="${s.evre === e}">${ad}</button>`).join("")}
+            </div>
+            <div class="pomo-sure" id="pomo-sure" role="timer" aria-live="off">${sureMetni(kalanMs(s))}</div>
+            <div class="pomo-cubuk">${ilerlemeCubugu(1 - kalanMs(s) / evreMs(s), "Geçen süre")}</div>
+            <div class="pomo-turlar" aria-label="Uzun molaya kalan turlar">${Array.from({ length: a.aralik }, (_, i) => `<span class="${i < s.sayac % a.aralik ? "dolu" : ""}"></span>`).join("")}</div>
+            <div class="buton-satir pomo-dugmeler">
+              <button class="buton" id="pomo-baslat">${s.bitis ? "Duraklat" : s.kalan != null ? "Devam et" : "Başlat"}</button>
+              <button class="buton ikincil" id="pomo-sifirla" ${!s.bitis && s.kalan == null ? "disabled" : ""}>Sıfırla</button>
+              <button class="buton ikincil" id="pomo-atla">Atla</button>
+            </div>
+            <label class="pomo-ders">Ne çalışıyorsun?
+              <select class="secim" id="pomo-dersi">
+                <option value="">Genel</option>
+                ${dersler.map((d) => `<option value="${kacis(d.kod)}" ${s.ders === d.kod ? "selected" : ""}>${kacis(d.ad)}</option>`).join("")}
+              </select>
+            </label>
+          </div>
+        </section>
+        <section class="kap">
+          <h2 class="bolum-baslik">Çalışma süren</h2>
+          <div class="istatistik-izgara">
+            <div class="istatistik"><b>${bugunku.length}</b><span>bugün tamamlanan pomodoro</span></div>
+            <div class="istatistik"><b>${saatMetni(dk(bugunku))}</b><span>bugün</span></div>
+            <div class="istatistik"><b>${saatMetni(dk(haftalik))}</b><span>bu hafta</span></div>
+            <div class="istatistik"><b>${saatMetni(dk(kayit))}</b><span>toplam</span></div>
+          </div>
+          ${Object.keys(dagilim).length ? `
+          <h3 class="pomo-alt-baslik">Bu hafta derslere göre</h3>
+          <div class="pomo-dagilim">${Object.entries(dagilim).sort((x, y) => y[1] - x[1]).map(([k, m]) => {
+            const d = k && dersKod(k);
+            return `<div class="pomo-satir"><span>${kacis(d ? d.ad : "Genel")}</span>${ilerlemeCubugu(m / enCok, d ? d.ad : "Genel")}<b>${saatMetni(m)}</b></div>`;
+          }).join("")}</div>` : `<p class="alt">Tamamlanan her çalışma turu burada sayılır. Hangi derse ne kadar çalıştığını görmek için başlamadan önce dersi seç.</p>`}
+        </section>
+        <section class="kap">
+          <details class="pomo-ayarlar">
+            <summary class="bolum-baslik">Sayaç ayarları</summary>
+            <div class="pomo-ayar-izgara">
+              ${[["calisma", "Çalışma (dk)", 5, 90], ["kisa", "Kısa mola (dk)", 1, 30], ["uzun", "Uzun mola (dk)", 5, 60], ["aralik", "Uzun mola kaç turda bir", 2, 8]].map(([k, ad, en, ust]) =>
+                `<label>${ad}<input class="secim" type="number" min="${en}" max="${ust}" data-ayar="${k}" value="${a[k]}"></label>`).join("")}
+            </div>
+            <label class="onay"><input type="checkbox" data-ayar="ses" ${a.ses ? "checked" : ""}> Süre bitince ses çal</label>
+            <label class="onay"><input type="checkbox" data-ayar="otomatik" ${a.otomatik ? "checked" : ""}> Sonraki turu kendiliğinden başlat</label>
+            ${window.Notification && Notification.permission !== "granted" ? `<div class="buton-satir"><button class="buton ikincil kucuk" id="pomo-bildirim" ${Notification.permission === "denied" ? "disabled" : ""}>${Notification.permission === "denied" ? "Bildirimler tarayıcıda kapalı" : "Süre bitince bildirim göster"}</button></div>` : ""}
+            ${kayit.length ? `<div class="buton-satir"><button class="buton tehlike kucuk" id="pomo-kayit-sil">Çalışma kayıtlarını sil</button></div>` : ""}
+          </details>
+        </section>`;
+
+      const yaz = (f) => { const x = pomo(); f(x); Depo.yaz("mbdn.pomodoro", x); ciz(); pomoTik(); };
+      $("#pomo-baslat").addEventListener("click", () => yaz((x) => {
+        if (x.ayar.ses) { try { sesBaglam = sesBaglam || new (window.AudioContext || window.webkitAudioContext)(); sesBaglam.resume(); } catch (e) {} }
+        if (x.bitis) { x.kalan = Math.max(0, x.bitis - Date.now()); x.bitis = null; }
+        else { x.bitis = Date.now() + (x.kalan != null ? x.kalan : evreMs(x)); x.kalan = null; }
+      }));
+      $("#pomo-sifirla").addEventListener("click", () => yaz((x) => { x.bitis = null; x.kalan = null; }));
+      $("#pomo-atla").addEventListener("click", () => yaz((x) => {
+        x.evre = x.evre === "calisma" ? (((x.sayac + 1) % x.ayar.aralik === 0) ? "uzun" : "kisa") : "calisma";
+        x.bitis = null; x.kalan = null;
+      }));
+      app.querySelectorAll("[data-evre]").forEach((b) => b.addEventListener("click", () => yaz((x) => { x.evre = b.dataset.evre; x.bitis = null; x.kalan = null; })));
+      $("#pomo-dersi").addEventListener("change", (e) => yaz((x) => { x.ders = e.target.value || null; }));
+      app.querySelectorAll("[data-ayar]").forEach((g) => g.addEventListener("change", () => yaz((x) => {
+        const k = g.dataset.ayar;
+        if (g.type === "checkbox") x.ayar[k] = g.checked;
+        else { const v = Math.round(Number(g.value)); if (v >= Number(g.min) && v <= Number(g.max)) x.ayar[k] = v; }
+        if (!x.bitis) x.kalan = null; // duran sayaç yeni süreyle başlasın
+      })));
+      const bildirim = $("#pomo-bildirim");
+      if (bildirim) bildirim.addEventListener("click", () => Notification.requestPermission().then(ciz));
+      const sil = $("#pomo-kayit-sil");
+      if (sil) sil.addEventListener("click", () => {
+        if (!confirm("Bütün pomodoro çalışma kayıtların silinecek. Bu geri alınamaz. Emin misin?")) return;
+        Depo.sil("mbdn.odak"); ciz();
+      });
+    };
+    ciz();
+    const tik = (s) => {
+      const el = $("#pomo-sure");
+      if (!el) return;
+      el.textContent = sureMetni(kalanMs(s));
+      const c = $(".pomo-cubuk .cubuk span");
+      if (c) c.style.width = `${Math.min(100, (1 - kalanMs(s) / evreMs(s)) * 100)}%`;
+      const evreBtn = $(`[data-evre="${s.evre}"]`);
+      if (evreBtn && evreBtn.getAttribute("aria-pressed") !== "true") ciz(); // evre değişti
+      const b = $("#pomo-baslat");
+      if (b && (b.textContent === "Duraklat") !== !!s.bitis) ciz();
+    };
+    const dinle = (e) => { if (e.key === "mbdn.odak") ciz(); };
+    window.addEventListener("storage", dinle);
+    return { tik, yokEt: () => window.removeEventListener("storage", dinle) };
   }
 
   // ---------------- ayarlar ----------------
@@ -2259,7 +2442,7 @@
         <section class="kap ayar-bolum">
           <h2 class="bolum-baslik">Verilerim</h2>
           <p class="alt">${h.kurulu ? (h.kullanici ? `Hesabınla giriş yaptın (${kacis(h.kullanici.takmaAd || h.kullanici.email)}). Ayarların da hesabına kaydedilir. <a href="#/hesap">Hesabım →</a>` : `Hesap açarsan ilerlemen ve ayarların telefonla bilgisayar arasında eşitlenir. <a href="#/hesap">Giriş yap / hesap aç →</a>`) : ""}
-          Yedek dosyası; ilerlemeni, sınav takvimini, hata defterini, kartlarını ve ayarlarını içerir.</p>
+          Yedek dosyası; ilerlemeni, sınav takvimini, hata defterini, kartlarını, pomodoro kayıtlarını ve ayarlarını içerir.</p>
           ${veriDugmeleri()}
         </section>`;
 
@@ -2299,6 +2482,7 @@
     ["takvim", /^\/takvim\/?$/, takvim],
     ["hesap", /^\/hesap\/?$/, hesapSayfasi],
     ["ayarlar", /^\/ayarlar\/?$/, ayarlarSayfasi],
+    ["pomodoro", /^\/pomodoro\/?$/, pomodoroSayfasi],
     ["bu-hafta", /^\/bu-hafta\/?$/, buHafta],
     ["bildir", /^\/bildir\/?$/, bildir],
     ["hatalar", /^\/pratik\/hatalar\/?$/, hataDefteri],

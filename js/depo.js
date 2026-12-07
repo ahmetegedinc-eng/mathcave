@@ -14,6 +14,8 @@
  *   mbdn.gece     : eski defter gece modu tercihi ("1"/"0"); mbdn.tema yoksa defterlerde hâlâ okunur
  *   mbdn.derslerim: [ders kodu…]  Ayarlar → Derslerim (ana sayfa sekmesi, Bu hafta, günün testi)
  *   mbdn.yazi     : "kucuk" | "normal" | "buyuk" | "cok"  defterlerde yazı boyutu
+ *   mbdn.pomodoro : pomodoro sayacının ayarları ve o anki durumu (eşitlenmez)
+ *   mbdn.odak     : [ { t: bitiş ms, dk, k: ders kodu | null } ]  tamamlanan pomodoro çalışma turları
  */
 const Depo = (() => {
   const oku = (anahtar, varsayilan) => {

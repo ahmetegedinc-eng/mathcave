@@ -136,6 +136,7 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
   Derslerim (`mbdn.derslerim`: ana sayfa sekmesi, Bu hafta, günün testi), notlarda yazı boyutu (`mbdn.yazi`, `defter-ek.js`), yedek/sıfırlama.
   Açık tema `css/stil.css`'teki `html[data-tema="acik"]` değişkenleriyle gelir: yeni stillerde renk sabit yazma, değişken kullan.
   Tema seçilmediyse koyu; "Sistem" seçilirse cihazın koyu/açık ayarı izlenir.
+- Pomodoro (`#/pomodoro`, `js/uygulama.js`): sayaç durumu `mbdn.pomodoro` (eşitlenmez), tamamlanan turlar `mbdn.odak` (eşitlenir).
 - Kullanıcı yerel yönetim panelini `python3 araclar/yonet.py` ile açar (http://localhost:8000/yonetim);
   panel yalnızca ders.json'daki `bolum`, `sinav`, `gizli` alanlarını değiştirir.
 - Hesap sistemi: `js/hesap.js` (Supabase, README → "Hesap sistemi"). Eşitlenen anahtarlar

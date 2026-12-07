@@ -260,4 +260,5 @@ const ARACLAR = [
   { yol: "#/vize", ad: "Vize Oluşturucu", aciklama: "Ders, konu, zorluk ve teorik/uygulama ağırlığına göre sana özel vize.", simge: "✓" },
   { yol: "#/ilerleme", ad: "İlerleme", aciklama: "Çalıştığın bölümler, test skorların, zayıf konuların.", simge: "▲" },
   { yol: "#/takvim", ad: "Sınav Takvimi", aciklama: "Sınav tarihleri, geri sayım ve çalışma planı.", simge: "◷" },
+  { yol: "#/pomodoro", ad: "Pomodoro", aciklama: "Odaklanma sayacı: 25 dk çalış, 5 dk mola; hangi derse ne kadar çalıştığını tutar.", simge: "◔" },
 ];

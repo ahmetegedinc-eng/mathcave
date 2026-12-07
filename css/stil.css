@@ -141,6 +141,41 @@ kbd {
 .hesap-takma { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 14px; }
 .hesap-takma .alan { flex: 1; margin: 0; }
 .hesap-buton { display: inline-block; line-height: 34px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+/* ---------------- pomodoro ---------------- */
+.pomo-gosterge {
+  display: inline-flex; align-items: center; height: 36px; padding: 0 10px; border-radius: 10px; flex-shrink: 0;
+  border: 1px solid var(--vurgu); color: var(--vurgu); background: var(--vurgu-acik);
+  font-family: var(--mono); font-size: 14px; font-weight: 600; text-decoration: none; font-variant-numeric: tabular-nums;
+}
+.pomo-gosterge[hidden] { display: none; }
+.pomo-gosterge.mola { border-color: var(--mavi); color: var(--mavi); background: transparent; }
+.pomo-gosterge.durdu { opacity: .6; }
+.pomo-kutu {
+  max-width: 560px; margin: 0 auto; text-align: center; padding: 26px 20px 22px;
+  background: var(--kart); border: 1px solid var(--cizgi-guclu); border-radius: var(--yaricap); box-shadow: var(--golge);
+}
+.pomo-evreler { justify-content: center; }
+.pomo-sure {
+  font-family: var(--baslik-font); font-size: clamp(64px, 18vw, 112px); line-height: 1.05; margin: 18px 0 14px;
+  font-variant-numeric: tabular-nums; color: var(--yazi);
+}
+.pomo-kutu.mola .pomo-sure { color: var(--mavi); }
+.pomo-cubuk { display: flex; max-width: 360px; margin: 0 auto; }
+.pomo-kutu.mola .cubuk span { background: var(--mavi); box-shadow: none; }
+.pomo-turlar { display: flex; justify-content: center; gap: 8px; margin: 14px 0 4px; }
+.pomo-turlar span { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--cizgi-guclu); }
+.pomo-turlar span.dolu { background: var(--vurgu); border-color: var(--vurgu); }
+.pomo-dugmeler { justify-content: center; margin-top: 14px; }
+.pomo-ders { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; color: var(--soluk); font-size: 14px; }
+.pomo-alt-baslik { font-size: 15px; color: var(--soluk); margin: 22px 0 10px; }
+.pomo-dagilim { display: flex; flex-direction: column; gap: 8px; max-width: 640px; }
+.pomo-satir { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 70px; align-items: center; gap: 12px; font-size: 14px; }
+.pomo-satir b { text-align: right; font-variant-numeric: tabular-nums; }
+.pomo-ayarlar summary { cursor: pointer; }
+.pomo-ayar-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 6px 0 12px; max-width: 760px; }
+.pomo-ayar-izgara label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--soluk); }
+@media (max-width: 520px) { .pomo-gosterge { padding: 0 7px; font-size: 13px; } .ust-araclar { gap: 6px; } .pomo-satir { grid-template-columns: 1fr 64px; } .pomo-satir .cubuk { grid-column: 1 / -1; grid-row: 2; } }
+
 .ayar-bolum { margin-top: 26px; }
 .ayar-bolum .filtreler { margin-bottom: 10px; }
 .ders-secim { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
