@@ -362,7 +362,7 @@
   // Eski "mbdn.gece" ("1"/"0") yalnızca mbdn.tema hiç seçilmediyse okunur.
   function geceKur() {
     var TEMA = "mbdn.tema", GECE = "mbdn.gece", kok = doc.documentElement;
-    // Hiç seçim yapılmadıysa cihazın koyu/açık ayarı izlenir; düğmeye basınca seçim kaydedilir.
+    // Hiç seçim yapılmadıysa koyu; "sistem" seçildiyse cihazın ayarı izlenir; düğmeye basınca seçim kaydedilir.
     var sistem = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
     var acikMi = function () {
       var t = null, k = null;
@@ -371,6 +371,7 @@
       if (t !== "sistem") {
         try { k = localStorage.getItem(GECE); } catch (e) {}
         if (k === "1" || k === "0") return k === "1";
+        return true; // hiç seçilmediyse koyu (sitedeki varsayılanla aynı)
       }
       return !!(sistem && sistem.matches);
     };

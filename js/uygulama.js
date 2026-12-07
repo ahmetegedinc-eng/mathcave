@@ -57,8 +57,8 @@
   // mbdn.tema: "sistem" | "koyu" | "acik"; mbdn.derslerim: [ders kodu…]; mbdn.yazi: notlarda yazı boyutu.
   const sistemAcik = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   function temaUygula() {
-    const t = Depo.oku("mbdn.tema", "sistem");
-    const acik = t === "acik" || (t !== "koyu" && !!(sistemAcik && sistemAcik.matches));
+    const t = Depo.oku("mbdn.tema", "koyu"); // seçilmediyse koyu
+    const acik = t === "acik" || (t === "sistem" && !!(sistemAcik && sistemAcik.matches));
     document.documentElement.setAttribute("data-tema", acik ? "acik" : "koyu");
     const m = $('meta[name="theme-color"]');
     if (m) m.content = acik ? "#f4f7f4" : "#000000";
@@ -2220,7 +2220,7 @@
   function ayarlarSayfasi() {
     document.title = `Ayarlar — ${AYARLAR.siteAdi}`;
     const ciz = () => {
-      const tema = Depo.oku("mbdn.tema", "sistem"), yazi = Depo.oku("mbdn.yazi", "normal");
+      const tema = Depo.oku("mbdn.tema", "koyu"), yazi = Depo.oku("mbdn.yazi", "normal");
       const secili = new Set(derslerim() || []);
       const h = Hesap.durum();
       const onay = (d) => `<label class="onay cip"><input type="checkbox" value="${kacis(d.kod)}" ${secili.has(d.kod) ? "checked" : ""}> ${kacis(d.ad)}</label>`;

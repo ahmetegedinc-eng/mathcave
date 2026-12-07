@@ -36,7 +36,7 @@
   --golge-buyuk: 0 20px 60px rgba(0, 0, 0, .8);
   color-scheme: dark;
 }
-/* Açık tema (Ayarlar → Tema). data-tema, index.html'in başındaki küçük betikle sayfa çizilmeden kurulur. */
+/* Açık tema (Ayarlar → Tema; varsayılan koyu). data-tema, index.html'in başındaki küçük betikle sayfa çizilmeden kurulur. */
 html[data-tema="acik"] {
   --zemin: #f4f7f4;
   --konu: #3f5a70;
