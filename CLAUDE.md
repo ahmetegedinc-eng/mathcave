@@ -129,6 +129,11 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 
 ## Diğer
 
+- **iPad notları** (el yazısı görünümlü, konu konu PDF): `python3 araclar/ipad-notlar.py --degisen` kaynağı değişen
+  not sayfalarının PDF'ini yeniden üretir (`ipad/<klasör>/<id>.pdf`) ve `js/ipad.js` listesini yazar; ders sayfasında
+  "iPad notları" menüsünde görünür. Bir not sayfası eklenince ya da değişince bu komutu da çalıştır (Google Chrome gerekir).
+  Görünüm `araclar/ipad-notlar.css`'te. `ipad/` ve `js/ipad.js` elle düzenlenmez.
+
 - Yeni bir ders eklemek: README.md → "Yeni ders eklemek".
 - Pratik → Tekrar kartları: `js/kartlar.js` (önemli formül ve teoremler; biçim dosyanın başında). Yeni konu
   eklenince o konunun 1–3 temel formül/teoremini kart olarak eklemek iyi olur. Terim sözlüğü (`js/sozluk.js`) ayrı durur.

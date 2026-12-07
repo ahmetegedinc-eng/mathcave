@@ -1,0 +1,127 @@
+/* iPad notu görünümü — araclar/ipad-notlar.py bu stili defter sayfalarının üstüne ekler.
+   Kâğıt: krem renkli noktalı sayfa; yazı: el yazısı; kutular: renkli kalemle çizilmiş çerçeveler. */
+@page { size: A4; margin: 0; }
+:root {
+  --murekkep: #1d2f6f;      /* ana yazı: lacivert kalem */
+  --kursun: #4a4a4a;
+  --kirmizi: #c0392b;
+  --yesil: #1e7a46;
+  --mor: #6b3fa0;
+  --turuncu: #c46a10;
+  --fosfor-sari: rgba(255, 230, 0, .45);
+  --fosfor-pembe: rgba(255, 105, 180, .28);
+  --fosfor-yesil: rgba(80, 220, 120, .30);
+  --fosfor-mavi: rgba(90, 180, 255, .28);
+  --el: "Noteworthy", "Chalkboard SE", "Bradley Hand", cursive;
+  --baslik: "Marker Felt", "Chalkboard SE", "Noteworthy", cursive;
+}
+html, body {
+  background: transparent !important;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body { margin: 0 !important; padding: 0 !important; color: var(--murekkep) !important;
+  font-family: var(--el) !important; font-size: 15.5px !important; line-height: 1.62 !important; }
+#menuBtn, #side, .tab, .gun, .mbdn-yazdirma, .goto, .score, .konu-son, .mbdn-konu-son { display: none !important; }
+main { max-width: none !important; margin: 0 !important; padding: 0 !important; background: none !important; }
+section.sheet {
+  background: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+  margin: 0 !important; padding: 14mm 15mm 16mm 24mm !important; max-width: none !important; color: var(--murekkep) !important;
+  position: relative; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+/* sol kenar çizgisi (defter marjı) */
+section.sheet p, section.sheet li, section.sheet td, section.sheet th, section.sheet div, section.sheet span:not(.katex *) {
+  font-family: var(--el); color: inherit;
+}
+section.sheet .katex, section.sheet .katex * { font-family: KaTeX_Main, "Times New Roman", serif; }
+section.sheet .katex { color: #14204d; }
+
+/* başlıklar */
+h2.title, section.sheet h2 {
+  font-family: var(--baslik) !important; font-weight: 400 !important; font-size: 30px !important; line-height: 1.25 !important;
+  color: #142a7a !important; margin: 0 0 6mm !important; padding: 0 !important; border: 0 !important; background: none !important;
+}
+h2.title { text-decoration: underline !important; text-decoration-color: var(--fosfor-sari) !important; text-decoration-thickness: .5em !important; text-underline-offset: -.32em !important; text-decoration-skip-ink: none !important; background: none !important; }
+h2.title small, section.sheet h2 small {
+  display: block !important; font-family: var(--el) !important; font-size: 14px !important; color: var(--kursun) !important;
+  margin-top: 3mm !important; font-weight: 400 !important; background: #fffdf6; padding-bottom: 4mm;
+}
+h3, h3.ch, section.sheet h3 {
+  font-family: var(--baslik) !important; font-weight: 400 !important; font-size: 22px !important; color: var(--kirmizi) !important;
+  margin: 8mm 0 3mm !important; padding: 0 !important; border: 0 !important; background: none !important;
+  break-after: avoid;
+}
+h3::after { content: ""; display: block; width: 55%; margin-top: 1mm; border-bottom: 3px solid rgba(192, 57, 43, .55); border-radius: 3px; }
+h4, section.sheet h4 { font-family: var(--baslik) !important; font-weight: 400 !important; color: var(--mor) !important; font-size: 18px !important; }
+b, strong { color: #0e1d52; font-weight: 700; text-decoration: underline !important; text-decoration-color: var(--fosfor-sari) !important; text-decoration-thickness: .5em !important; text-underline-offset: -.32em !important; text-decoration-skip-ink: none !important; background: none !important; }
+em { color: var(--mor); }
+
+/* kutular: elle çizilmiş çerçeve hissi */
+.box, .card, .callout, .note, .thm, .def, .ex {
+  background: rgba(255, 255, 255, .55) !important; box-shadow: none !important;
+  border: 2px solid var(--murekkep) !important;
+  border-radius: 14px 4px 16px 5px / 5px 15px 4px 14px !important;
+  padding: 3mm 4mm !important; margin: 4mm 0 !important;
+}
+.box .lab, .box > .lab {
+  display: inline-block !important; font-family: var(--baslik) !important; font-size: 16px !important; font-weight: 400 !important;
+  text-transform: none !important; letter-spacing: 0 !important; color: inherit !important; background: none !important;
+  padding: 0 2mm 0 0 !important; margin-bottom: 1mm !important; border: 0 !important;
+}
+.box.def { border-color: var(--mavi, #1f5fbf) !important; background: rgba(90, 180, 255, .08) !important; }
+.box.def .lab { text-decoration: underline !important; text-decoration-color: var(--fosfor-mavi) !important; text-decoration-thickness: .5em !important; text-underline-offset: -.32em !important; text-decoration-skip-ink: none !important; background: none !important; color: #1f5fbf !important; }
+.box.thm { border-color: var(--kirmizi) !important; border-width: 2.4px !important; background: rgba(255, 120, 120, .06) !important; }
+.box.thm .lab { text-decoration: underline !important; text-decoration-color: var(--fosfor-pembe) !important; text-decoration-thickness: .5em !important; text-underline-offset: -.32em !important; text-decoration-skip-ink: none !important; background: none !important; color: var(--kirmizi) !important; }
+.box.proof { border-style: dashed !important; border-color: var(--kursun) !important; }
+.box.ex { border-color: var(--yesil) !important; background: rgba(80, 220, 120, .06) !important; }
+.box.ex .lab { text-decoration: underline !important; text-decoration-color: var(--fosfor-yesil) !important; text-decoration-thickness: .5em !important; text-underline-offset: -.32em !important; text-decoration-skip-ink: none !important; background: none !important; color: var(--yesil) !important; }
+.box.warn { border-color: var(--turuncu) !important; background: rgba(255, 170, 60, .10) !important; }
+.box.warn .lab { color: var(--turuncu) !important; }
+.box.warn .lab::before { content: "! "; font-weight: 700; }
+.box.idea { border-color: var(--mor) !important; background: rgba(160, 110, 230, .07) !important; }
+.box.idea .lab { color: var(--mor) !important; }
+.box.idea .lab::before { content: "★ "; }
+.box.recipe, .box.sum { border-color: #0f7c80 !important; background: rgba(40, 190, 190, .07) !important; }
+.box.recipe .lab, .box.sum .lab { color: #0f7c80 !important; }
+.box.note { border-color: var(--kursun) !important; }
+/* Türkçe açıklamalar: yapışkan not kâğıdı */
+.box.tr {
+  background: #fff6b8 !important; border: 0 !important; border-radius: 2px !important;
+  box-shadow: 2px 3px 0 rgba(0, 0, 0, .08) !important; transform: rotate(-.35deg); color: #3a3210 !important;
+}
+.box.tr .lab { color: #8a6d00 !important; }
+.box.tr .lab::before { content: "✎ "; }
+p.trn { color: var(--yesil) !important; border-left: 3px solid rgba(30, 122, 70, .5) !important; padding-left: 3mm !important;
+  background: none !important; font-style: normal !important; }
+/* alıştırmalar */
+.box.prac { border-color: var(--mor) !important; border-style: solid !important; }
+.box.prac .lab { color: var(--mor) !important; }
+.pq { border: 0 !important; border-top: 1.5px dashed rgba(107, 63, 160, .45) !important; background: none !important; padding: 2.5mm 0 1mm !important; margin: 0 !important; }
+.pq .no { font-family: var(--baslik) !important; color: var(--mor) !important; background: none !important; }
+.lv { font-family: var(--el) !important; border-radius: 10px !important; padding: 0 2mm !important; font-size: 12px !important; border: 1.4px solid currentColor !important; background: none !important; }
+.lv.e { color: var(--yesil) !important; } .lv.m { color: var(--turuncu) !important; } .lv.h { color: var(--kirmizi) !important; }
+details, details.qs { border: 0 !important; background: none !important; margin: 1.5mm 0 !important; padding: 0 !important; }
+details > summary { list-style: none; font-family: var(--baslik) !important; color: var(--yesil) !important; background: none !important;
+  border: 0 !important; padding: 0 !important; cursor: default; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "→ "; }
+details .inner { border-left: 2px solid rgba(30, 122, 70, .35) !important; padding: 1mm 0 1mm 3mm !important; background: none !important; margin: 1mm 0 0 1mm !important; }
+.ans { background: var(--fosfor-yesil) !important; border: 0 !important; padding: 0 1mm !important; border-radius: 3px; }
+/* adımlar */
+.steps { background: none !important; border: 0 !important; }
+.steps > b { color: var(--kirmizi) !important; background: none !important; font-family: var(--baslik) !important; font-weight: 400 !important; }
+.mathblock, .katex-display { background: none !important; border: 0 !important; }
+table { border-collapse: collapse !important; background: rgba(255, 255, 255, .5) !important; }
+th, td { border: 1.3px solid rgba(29, 47, 111, .55) !important; background: none !important; color: var(--murekkep) !important; }
+th { background: var(--fosfor-mavi) !important; }
+img, svg { max-width: 100%; }
+a { color: inherit !important; text-decoration: none !important; }
+code { font-family: "Menlo", monospace; font-size: 13px; background: rgba(0, 0, 0, .05); }
+/* sayfa bölünmeleri */
+.box:not(.prac):not(.proof), .pq, .mathblock, h3 + p { break-inside: avoid; }
+.ipad-ust { font-family: var(--el); font-size: 12px; color: #8a8fa8; margin: 0 0 3mm; }
+
+/* kâğıt deseni: her sayfada tekrar eden sabit SVG (vektör kalsın diye arka plan resmi değil) */
+.ipad-kagit { position: fixed; left: 0; top: 0; width: 210mm; height: 297mm; z-index: -1; pointer-events: none; }
+/* uzun blok formüller sayfa genişliğine sığsın */
+.katex-display > .katex { font-size: 1.04em !important; }
+.katex-display { overflow: visible !important; }

@@ -672,6 +672,11 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14.5px
 .pdf-panel hr { border: 0; border-top: 1px solid var(--cizgi); margin: 8px 0; width: 100%; }
 .pdf-panel .buton { margin-top: 10px; align-self: flex-start; }
 .pdf-panel .kucuk-metin { margin: 8px 0 0; }
+.ipad-panel { width: min(380px, calc(100vw - 32px)); }
+.ipad-liste { display: flex; flex-direction: column; max-height: min(60vh, 420px); overflow-y: auto; margin: 4px -6px 0; }
+.ipad-oge { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 6px; border-radius: 8px; color: var(--yazi); text-decoration: none; }
+.ipad-oge:hover { background: var(--cizgi); }
+.ipad-oge small { flex: none; }
 /* ---- pratik kısayolları, hata defteri, tekrar kartları ---- */
 .kisayol-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 16px; }
 .kisayol { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: var(--yaricap); background: var(--kart); border: 1px solid var(--cizgi); text-decoration: none; color: var(--yazi); }

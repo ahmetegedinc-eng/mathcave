@@ -43,7 +43,17 @@
     { a: "formul", ad: "Formül Kâğıdı", birim: "" },
   ];
   const BOLUM_AD = Object.fromEntries(BOLUMLER.map((b) => [b.a, b.ad]));
-  const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
+  // iPad notları: araclar/ipad-notlar.py'nin ürettiği konu konu el yazısı görünümlü PDF'ler (js/ipad.js → window.IPAD).
+function ipadListesi(d) {
+  const x = window.IPAD && window.IPAD[d.kod];
+  if (!x || !x.notlar.length) return "";
+  const boyut = (kb) => (kb >= 1024 ? `${(kb / 1024).toFixed(1).replace(".", ",")} MB` : `${kb} KB`);
+  return `<p class="pdf-baslik">iPad notları <small class="soluk">· el yazısı görünümlü, konu konu</small></p>
+    <div class="ipad-liste">${x.notlar.map((n) => `<a class="ipad-oge" href="ipad/${x.klasor}/${encodeURIComponent(n.id)}.pdf" target="_blank" rel="noopener"><span>${kacis(n.ad)}</span><small class="soluk">${boyut(n.kb)}</small></a>`).join("")}</div>
+    <p class="kucuk-metin soluk">PDF yeni sekmede açılır. iPad'de Paylaş → <b>Dosyalar'a Kaydet</b> ya da GoodNotes/Notability'de aç.</p>`;
+}
+
+const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
   const ZORLUK_SINIF = { Kolay: "kolay", Orta: "orta", Zor: "zor" };
 
   DERSLER.forEach((d) => {
@@ -562,6 +572,10 @@
           </div>
           <div class="sekme-araclar">
             ${d.dizin.havuz ? `<a class="buton ikincil kucuk" href="#/vize?ders=${d.slug}">Vize oluştur</a>` : ""}
+            ${ipadListesi(d) ? `<details class="pdf-menu" id="ipad-menu">
+              <summary class="buton ikincil kucuk">iPad notları</summary>
+              <div class="pdf-panel ipad-panel">${ipadListesi(d)}</div>
+            </details>` : ""}
             <details class="pdf-menu" id="pdf-menu">
               <summary class="buton ikincil kucuk">PDF indir</summary>
               <form class="pdf-panel" id="pdf-form"></form>
