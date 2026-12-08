@@ -463,7 +463,12 @@
         "html,body{background:#fff!important}" +
         "main{max-width:none!important;padding:0!important;margin:0!important}" +
         "section.sheet{box-shadow:none!important;margin:0!important;border-radius:0!important}" +
-        "section.sheet+section.sheet{break-before:page}" +
+        // Sayfalar (konu, çözümlü sorular, özet…) arka arkaya akar: her birini yeni kâğıttan başlatmak
+        // kısa sayfalarda ya da bir iki satır taşınca neredeyse boş kâğıtlar bırakıyordu.
+        "section.sheet+section.sheet{margin-top:9mm!important}" +
+        // Üstteki etiket (.tab) sayfanın dışına taşmasın; yoksa bir parçası önceki kâğıdın dibinde kalıyor.
+        "section.sheet .tab{position:relative!important;top:0!important;left:0!important;display:inline-block;margin:0 0 3mm}" +
+        "h1,h2,h3,h4,.tab{break-after:avoid}" +
         "details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}" +
         "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
       "}";
