@@ -469,6 +469,10 @@
         // Üstteki etiket (.tab) sayfanın dışına taşmasın; yoksa bir parçası önceki kâğıdın dibinde kalıyor.
         "section.sheet .tab{position:relative!important;top:0!important;left:0!important;display:inline-block;margin:0 0 3mm}" +
         "h1,h2,h3,h4,.tab{break-after:avoid}" +
+        // Safari PDF'e çevirirken saydam geçişli (transparent → renk) vurguları siyah basıyor:
+        // aynı görünüm saydamlıksız, boyutlu düz bir şeritle.
+        "h3.ch{display:block!important;width:fit-content;background:linear-gradient(var(--yellow-soft),var(--yellow-soft)) no-repeat left bottom/100% 38%!important}" +
+        ".hl{background:linear-gradient(var(--yellow),var(--yellow)) no-repeat left bottom/100% 45%!important}" +
         "details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}" +
         "*{-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
       "}";
@@ -487,8 +491,29 @@
         btn.disabled = false;
         if (params.get("otomatik") !== "0") window.print();
       };
+      // Bazı defterler formülleri sayfa açıldıktan sonra konu konu işler; Safari bu bitmeden
+      // yazdırırsa işlenmemiş formüller boş çıkar. Hepsi işlenene kadar bekle (en çok ~20 sn),
+      // kalan olursa kendimiz işleyelim.
+      var islenmemis = function () {
+        return hepsi(".mx").filter(function (e) { return !e.classList.contains("r") && !e.querySelector(".katex"); });
+      };
+      var formulBekle = function (n) {
+        var kalan = islenmemis();
+        if (kalan.length && n < 130) {
+          bant.firstChild.textContent = "Formüller işleniyor… (" + kalan.length + " kaldı)";
+          return setTimeout(function () { formulBekle(n + 1); }, 150);
+        }
+        if (kalan.length && window.katex) {
+          var M = { "\\R": "\\mathbb{R}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\N": "\\mathbb{N}", "\\C": "\\mathbb{C}", "\\eps": "\\varepsilon" };
+          kalan.forEach(function (e) {
+            try { katex.render(e.textContent, e, { displayMode: e.classList.contains("d"), throwOnError: false, strict: false, macros: M }); } catch (err) {}
+            e.classList.add("r");
+          });
+        }
+        setTimeout(hazir, 700);
+      };
       var yaziTipi = doc.fonts && doc.fonts.ready ? doc.fonts.ready : Promise.resolve();
-      yaziTipi.then(function () { setTimeout(hazir, 700); });
+      yaziTipi.then(function () { formulBekle(0); });
     });
   }
 
