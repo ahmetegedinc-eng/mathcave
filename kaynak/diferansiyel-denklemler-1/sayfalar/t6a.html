@@ -7,17 +7,35 @@
 <div class="q " id="t6a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t6a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y'-3y=e^{3x}</span> by the <strong>variation of parameters</strong> method.</p></div>
 <div class="q " id="t6a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t6a-s6">çözüme git ↓</a></div><p>Solve <span class="mx">y\,dx-(x+2y^3)\,dy=0</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 6A · First-Order Linear Equations</summary><div class="inner">
-<div class="sol" id="t6a-s1"><a class="goto" href="#t6a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">P=2</span>, <span class="mx">\lambda=e^{2x}</span>: <span class="mx">(e^{2x}y)'=e^{x}\Rightarrow e^{2x}y=e^x+C</span>.</p>
+<div class="sol" id="t6a-s1"><a class="goto" href="#t6a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Form</b><div>Already standard: <span class="mx">P=2</span>, <span class="mx">F=e^{-x}</span>.</div>
+<b>2. <span class="mx">\lambda</span></b><div><span class="mx">\lambda=e^{\int2\,dx}=e^{2x}</span>.</div>
+<b>3. Multiply</b><div><span class="mx">(e^{2x}y)'=e^{2x}e^{-x}=e^{x}</span>.</div>
+<b>4. Integrate</b><div><span class="mx">e^{2x}y=e^x+C</span>; divide by <span class="mx">e^{2x}</span>.</div></div>
 <span class="ansbox"><span class="mx">y=e^{-x}+Ce^{-2x}</span></span></div>
-<div class="sol" id="t6a-s2"><a class="goto" href="#t6a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">y'+\dfrac2xy=x</span>, <span class="mx">\lambda=e^{2\ln x}=x^2</span>: <span class="mx">(x^2y)'=x^3\Rightarrow x^2y=\dfrac{x^4}{4}+C</span>.</p>
+<div class="sol" id="t6a-s2"><a class="goto" href="#t6a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Form</b><div>Divide by <span class="mx">x</span>: <span class="mx">y'+\dfrac2xy=x</span>.</div>
+<b>2. <span class="mx">\lambda</span></b><div><span class="mx">\lambda=e^{2\ln x}=x^2</span>.</div>
+<b>3. Multiply</b><div><span class="mx">(x^2y)'=x^2\cdot x=x^3</span>.</div>
+<b>4. Integrate</b><div><span class="mx">x^2y=\dfrac{x^4}{4}+C</span>; divide by <span class="mx">x^2</span>.</div></div>
 <span class="ansbox"><span class="mx">y=\dfrac{x^2}{4}+\dfrac{C}{x^2}</span></span></div>
-<div class="sol" id="t6a-s3"><a class="goto" href="#t6a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">P=-\tan x</span>, <span class="mx">\int P\,dx=\ln|\cos x|</span>, so <span class="mx">\lambda=\cos x</span>.</p>
-<div class="mathblock"><span class="mx d">(y\cos x)'=\sec x\cos x=1\ \Rightarrow\ y\cos x=x+C .</span></div>
+<div class="sol" id="t6a-s3"><a class="goto" href="#t6a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. <span class="mx">P</span></b><div><span class="mx">P=-\tan x</span>. <span class="mx">\int-\tan x\,dx=\int\dfrac{-\sin x}{\cos x}dx=\ln|\cos x|</span> (the numerator is the derivative of the denominator).</div>
+<b>2. <span class="mx">\lambda</span></b><div><span class="mx">\lambda=e^{\ln\cos x}=\cos x</span> (<span class="mx">\cos x&gt;0</span> on <span class="mx">|x|&lt;\frac\pi2</span>).</div>
+<b>3. Multiply</b><div><span class="mx">(y\cos x)'=\sec x\cos x=1</span>.</div>
+<b>4. Integrate</b><div><span class="mx">y\cos x=x+C</span>; divide by <span class="mx">\cos x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=(x+C)\sec x</span></span></div>
-<div class="sol" id="t6a-s4"><a class="goto" href="#t6a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">\lambda=x</span>: <span class="mx">(xy)'=3x^2\Rightarrow xy=x^3+C</span>. <span class="mx">y(1)=2</span>: <span class="mx">2=1+C\Rightarrow C=1</span>.</p>
+<div class="sol" id="t6a-s4"><a class="goto" href="#t6a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. <span class="mx">\lambda</span></b><div><span class="mx">P=\frac1x</span>, <span class="mx">\lambda=e^{\ln x}=x</span>.</div>
+<b>2. Multiply</b><div><span class="mx">(xy)'=x\cdot3x=3x^2</span>.</div>
+<b>3. Integrate</b><div><span class="mx">xy=x^3+C</span>, so <span class="mx">y=x^2+\dfrac Cx</span>.</div>
+<b>4. Condition</b><div><span class="mx">y(1)=1+C=2\Rightarrow C=1</span>.</div></div>
 <span class="ansbox"><span class="mx">y=x^2+\dfrac1x</span></span></div>
-<div class="sol" id="t6a-s5"><a class="goto" href="#t6a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p>Homogeneous: <span class="mx">y'=3y\Rightarrow y_c=ce^{3x}</span>, <span class="mx">y_1=e^{3x}</span>. <span class="mx">y_p=c(x)e^{3x}</span>: <span class="mx">c'e^{3x}+3ce^{3x}-3ce^{3x}=e^{3x}\Rightarrow c'=1\Rightarrow c(x)=x</span>, <span class="mx">y_p=xe^{3x}</span>.</p>
+<div class="sol" id="t6a-s5"><a class="goto" href="#t6a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Homogeneous</b><div><span class="mx">y'-3y=0\Rightarrow\dfrac{dy}{y}=3\,dx\Rightarrow y_c=ce^{3x}</span>, <span class="mx">y_1=e^{3x}</span>.</div>
+<b>2. Vary</b><div><span class="mx">y_p=c(x)e^{3x}</span>, <span class="mx">y_p'=c'e^{3x}+3ce^{3x}</span>.</div>
+<b>3. Substitute</b><div><span class="mx">c'e^{3x}+3ce^{3x}-3ce^{3x}=e^{3x}\Rightarrow c'e^{3x}=e^{3x}\Rightarrow c'=1</span>.</div>
+<b>4. Integrate</b><div><span class="mx">c(x)=x</span>, <span class="mx">y_p=xe^{3x}</span>.</div></div>
 <span class="ansbox"><span class="mx">y=(x+C)e^{3x}</span></span></div>
-<div class="sol" id="t6a-s6"><a class="goto" href="#t6a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p>Not linear in <span class="mx">y</span>, but in <span class="mx">x</span>: <span class="mx">y\dfrac{dx}{dy}-x=2y^3\Rightarrow\dfrac{dx}{dy}-\dfrac1yx=2y^2</span>. <span class="mx">\lambda(y)=e^{-\ln y}=\dfrac1y</span>: <span class="mx">\left(\dfrac xy\right)'=2y\Rightarrow\dfrac xy=y^2+C</span>.</p>
+<div class="sol" id="t6a-s6"><a class="goto" href="#t6a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Which variable?</b><div>As <span class="mx">y(x)</span>: <span class="mx">y'=\dfrac{y}{x+2y^3}</span>, not linear. As <span class="mx">x(y)</span>: <span class="mx">y\dfrac{dx}{dy}=x+2y^3</span>, linear in <span class="mx">x</span>.</div>
+<b>2. Form</b><div>Divide by <span class="mx">y</span>: <span class="mx">\dfrac{dx}{dy}-\dfrac1yx=2y^2</span>.</div>
+<b>3. <span class="mx">\lambda(y)</span></b><div><span class="mx">\lambda=e^{-\ln y}=\dfrac1y</span>.</div>
+<b>4. Multiply</b><div><span class="mx">\dfrac{d}{dy}\left(\dfrac xy\right)=\dfrac1y\cdot2y^2=2y</span>.</div>
+<b>5. Integrate</b><div><span class="mx">\dfrac xy=y^2+C</span>; multiply by <span class="mx">y</span>.</div></div>
 <span class="ansbox"><span class="mx">x=y^3+Cy</span></span></div>
 </div></details></section>

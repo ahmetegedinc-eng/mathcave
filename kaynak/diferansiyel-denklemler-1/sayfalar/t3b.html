@@ -15,16 +15,16 @@
 <div class="mathblock"><span class="mx d">\frac12\ln\left|\frac{y-1}{y+1}\right|=\frac12\ln\left|\frac{x-1}{x+1}\right|+c\ \Rightarrow</span></div>
 <span class="ansbox"><span class="mx">\dfrac{y-1}{y+1}=C\,\dfrac{x-1}{x+1}</span></span>
 <p>Constant solutions <span class="mx">y=\pm1</span>: <span class="mx">y=1</span> is <span class="mx">C=0</span>; <span class="mx">y=-1</span> is lost (it is a solution: <span class="mx">0=0</span>). Also <span class="mx">x=\pm1</span> are solution lines if <span class="mx">x</span> is regarded as a function of <span class="mx">y</span>.</p></div>
-<div class="sol" id="t3b-s3"><a class="goto" href="#t3b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p>Already separated. <span class="mx">\int\tan x\,dx=-\ln|\cos x|</span>:</p>
+<div class="sol" id="t3b-s3"><a class="goto" href="#t3b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p>Already separated. <span class="mx">\int\tan x\,dx=\int\frac{\sin x}{\cos x}dx=-\ln|\cos x|</span> (substitute <span class="mx">t=\cos x</span>, <span class="mx">dt=-\sin x\,dx</span>):</p>
 <div class="mathblock"><span class="mx d">-\ln|\cos x|-\ln|\cos y|=c\ \Rightarrow\ \cos x\cos y=C .</span></div>
 <p><span class="mx">y(0)=\frac\pi3</span>: <span class="mx">1\cdot\frac12=C</span>. <span class="ansbox"><span class="mx">\cos x\,\cos y=\dfrac12</span></span></p></div>
-<div class="sol" id="t3b-s4"><a class="goto" href="#t3b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p><span class="mx">u=x+y</span>: <span class="mx">u'=1+y'=1+\dfrac{1-u}{u}=\dfrac1u</span>. So <span class="mx">u\,du=dx\Rightarrow\dfrac{u^2}{2}=x+c</span>:</p>
+<div class="sol" id="t3b-s4"><a class="goto" href="#t3b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p>The right side depends only on <span class="mx">x+y</span>. <span class="mx">u=x+y</span>: <span class="mx">u'=1+y'=1+\dfrac{1-u}{u}=\dfrac{u+1-u}{u}=\dfrac1u</span>. So <span class="mx">u\,du=dx\Rightarrow\dfrac{u^2}{2}=x+c</span>:</p>
 <span class="ansbox"><span class="mx">(x+y)^2=2x+C</span></span></div>
 <div class="sol" id="t3b-s5"><a class="goto" href="#t3b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y'=xy^2</span>, <span class="mx">y(0)=1</span>. For <span class="mx">y\neq0</span>: <span class="mx">\dfrac{dy}{y^2}=x\,dx\Rightarrow-\dfrac1y=\dfrac{x^2}{2}+c</span>. At <span class="mx">(0,1)</span>: <span class="mx">c=-1</span>.</p>
 <div class="mathblock"><span class="mx d">-\frac1y=\frac{x^2}{2}-1=\frac{x^2-2}{2}\ \Rightarrow\ \boxed{y=\frac{2}{2-x^2}}</span></div>
 <p>It blows up at <span class="mx">x=\pm\sqrt2</span>; the solution through <span class="mx">(0,1)</span> lives on <span class="ansbox"><span class="mx">-\sqrt2&lt;x&lt;\sqrt2</span></span>. (Unit 2 only promised "some" interval.)</p></div>
 <div class="sol" id="t3b-s6"><a class="goto" href="#t3b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">x\dfrac{dy}{dx}=y^2-y=y(y-1)</span> ⇒ <span class="mx">\dfrac{dy}{y(y-1)}=\dfrac{dx}{x}</span>, <span class="mx">\;\dfrac1{y(y-1)}=\dfrac1{y-1}-\dfrac1y</span>:</p>
-<div class="mathblock"><span class="mx d">\ln\left|\frac{y-1}{y}\right|=\ln|x|+c\ \Rightarrow\ \frac{y-1}{y}=Cx\ \Rightarrow\ y=\frac{1}{1-Cx}.</span></div>
+<div class="mathblock"><span class="mx d">\ln\left|\frac{y-1}{y}\right|=\ln|x|+c\ \Rightarrow\ \frac{y-1}{y}=Cx\ \Rightarrow\ 1-\frac1y=Cx\ \Rightarrow\ \frac1y=1-Cx\ \Rightarrow\ y=\frac{1}{1-Cx}.</span></div>
 <p>Constant solutions: <span class="mx">y=1</span> (<span class="mx">C=0</span>, included) and <span class="mx">y=0</span> (<strong>lost</strong>).</p>
 <span class="ansbox"><span class="mx">y=\dfrac1{1-Cx}</span> and <span class="mx">y\equiv0</span></span>. (It is also a Bernoulli equation; Unit 7 gives the same answer.)</div>
 </div></details></section>

@@ -104,7 +104,7 @@ details > summary { list-style: none; font-family: var(--baslik) !important; col
   border: 0 !important; padding: 0 !important; cursor: default; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary::before { content: "→ "; }
-details .inner { border-left: 2px solid rgba(30, 122, 70, .35) !important; padding: 1mm 0 1mm 3mm !important; background: none !important; margin: 1mm 0 0 1mm !important; }
+details > .inner, details > div.inner { border-left: 2px solid rgba(30, 122, 70, .35) !important; padding: 1mm 0 1mm 3mm !important; background: none !important; margin: 1mm 0 0 1mm !important; }
 .ans { background: var(--fosfor-yesil) !important; border: 0 !important; padding: 0 1mm !important; border-radius: 3px; }
 /* adımlar */
 .steps { background: none !important; border: 0 !important; }

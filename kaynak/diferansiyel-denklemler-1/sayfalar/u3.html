@@ -1,4 +1,4 @@
-<section class="sheet" id="u3"><div class="tab ">Unit 3 · Konu Anlatımı</div><h2 class="title">3. Separable Equations<small>Değişkenlerine ayrılabilen denklemler, kayıp (sabit) çözümler, y′ = f(ax+by+c)</small></h2>
+<section class="sheet" id="u3"><div class="tab ">Unit 3 · Konu Anlatımı</div><h2 class="title">3. Separable Equations<small>değişkenlerine ayrılabilen denklemler · kayıp (sabit) çözümler · y′ = f(ax+by+c) · adım adım örnekler ve alıştırmalar</small></h2>
 
 <h3 class="ch" id="u3-def">Definition and method</h3>
 <div class="box def"><span class="lab">Definition — Separable equation</span>
@@ -10,32 +10,42 @@
 <ol><li>Write <span class="mx">p(y)\,dy=g(x)\,dx</span> with <span class="mx">p(y)=\dfrac1{h(y)}</span> (divide by <span class="mx">h(y)</span>, <strong>assuming <span class="mx">h(y)\ne0</span></strong>).</li><li>Integrate: <span class="mx">\displaystyle\int p(y)\,dy=\int g(x)\,dx+C</span>.</li><li><strong>Go back to step 1:</strong> every root <span class="mx">y=k</span> of <span class="mx">h(k)=0</span> gives a <strong>constant solution</strong> <span class="mx">y\equiv k</span>. Check whether it is contained in the family; if not, it is a solution lost by the division.</li><li>If there is an initial condition, find <span class="mx">C</span> (and check the constant solutions too!).</li></ol>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
-<p>"Ayrılabilir" demek: tüm <span class="mx">y</span>'leri <span class="mx">dy</span> ile bir tarafa, tüm <span class="mx">x</span>'leri <span class="mx">dx</span> ile diğer tarafa toplayabiliyorsun. Bölme yaptığın her ifade için "<strong>sıfır olabilir mi?</strong>" diye sor. <span class="mx">h(y)=0</span> yapan <span class="mx">y=k</span> değerleri <strong>sabit çözümlerdir</strong>; bazıları genel çözümün içinde yoktur → tekil/kayıp çözüm. Derste bu nokta defterdeki IVP'de özellikle vurgulandı.</p>
+<p>"Ayrılabilir" demek: tüm <span class="mx">y</span>'leri <span class="mx">dy</span> ile bir tarafa, tüm <span class="mx">x</span>'leri <span class="mx">dx</span> ile diğer tarafa toplayabiliyorsun. Bölme yaptığın her ifade için "<strong>sıfır olabilir mi?</strong>" diye sor. <span class="mx">h(y)=0</span> yapan <span class="mx">y=k</span> değerleri <strong>sabit çözümlerdir</strong>; bazıları genel çözümün içinde yoktur → tekil/kayıp çözüm. Sınavda en sık kaybedilen puan budur: IVP'de hiçbir <span class="mx">c</span> uymuyorsa cevap çoğu zaman sabit çözümdür.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">(1+x)\,dy-y\,dx=0</span></span>
-<div class="mathblock"><span class="mx d">\frac{dy}{y}=\frac{dx}{1+x}\ \Rightarrow\ \ln|y|=\ln|1+x|+\ln|c|\ \Rightarrow\ y=c(1+x).</span></div>
-<p>We divided by <span class="mx">y</span>: <span class="mx">y\equiv0</span> is also a solution, but it is the case <span class="mx">c=0</span>, so nothing is lost. <span class="ansbox"><span class="mx">y=c(1+x)</span></span></p>
+<div class="steps"><b>Adım 1</b><div><strong>Separate.</strong> Move <span class="mx">y\,dx</span> to the right: <span class="mx">(1+x)\,dy=y\,dx</span>. Divide by <span class="mx">y(1+x)</span> (assume <span class="mx">y\ne0,\ x\ne-1</span>):
+<div class="mathblock"><span class="mx d">\frac{dy}{y}=\frac{dx}{1+x}.</span></div></div>
+<b>Adım 2</b><div><strong>Integrate.</strong> <span class="mx">\ln|y|=\ln|1+x|+\ln|c|</span> (writing the constant as <span class="mx">\ln|c|</span> makes the next step easy).</div>
+<b>Adım 3</b><div><strong>Combine logs.</strong> <span class="mx">\ln|y|=\ln|c(1+x)|\Rightarrow y=c(1+x)</span>.</div>
+<b>Adım 4</b><div><strong>Lost solutions?</strong> We divided by <span class="mx">y</span>: <span class="mx">y\equiv0</span> gives <span class="mx">(1+x)\cdot0-0=0</span> ✓, a solution. It is the case <span class="mx">c=0</span>, so nothing is lost.</div></div>
+<span class="ansbox"><span class="mx">y=c(1+x)</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">\dfrac{dy}{dx}=-\dfrac{x}{y},\ y(4)=3</span></span>
-<p><span class="mx">\displaystyle\int y\,dy=-\int x\,dx\Rightarrow\frac{y^2}{2}=-\frac{x^2}{2}+C</span>. <span class="mx">\;y(4)=3:\ \frac92=-8+C\Rightarrow C=\frac{25}{2}</span>.</p>
-<span class="ansbox"><span class="mx">x^2+y^2=25</span></span> (implicit solution; the explicit one through <span class="mx">(4,3)</span> is <span class="mx">y=\sqrt{25-x^2}</span>).
+<div class="steps"><b>Adım 1</b><div>Multiply by <span class="mx">y\,dx</span>: <span class="mx">y\,dy=-x\,dx</span>.</div>
+<b>Adım 2</b><div>Integrate: <span class="mx">\displaystyle\int y\,dy=-\int x\,dx\Rightarrow\frac{y^2}{2}=-\frac{x^2}{2}+C</span>.</div>
+<b>Adım 3</b><div><span class="mx">y(4)=3</span>: <span class="mx">\frac{9}{2}=-\frac{16}{2}+C\Rightarrow C=\frac92+8=\frac{25}{2}</span>.</div>
+<b>Adım 4</b><div>Multiply by 2: <span class="mx">y^2=-x^2+25</span>.</div></div>
+<span class="ansbox"><span class="mx">x^2+y^2=25</span></span> (implicit solution; the explicit one through <span class="mx">(4,3)</span> is <span class="mx">y=\sqrt{25-x^2}</span>, the <strong>positive</strong> root because <span class="mx">y(4)=3&gt;0</span>).
 </div>
 <div class="box ex"><span class="lab">Example 3 (lecture) — <span class="mx">\dfrac{dy}{dx}=y^2-4,\ y(0)=-2</span></span>
-<p>Partial fractions: <span class="mx">\dfrac1{y^2-4}=\dfrac{1/4}{y-2}-\dfrac{1/4}{y+2}</span>. Then</p>
-<div class="mathblock"><span class="mx d">\frac14\big[\ln|y-2|-\ln|y+2|\big]=x+c_1\ \Rightarrow\ \frac{y-2}{y+2}=ce^{4x}\ \Rightarrow\ y=\frac{2(1+ce^{4x})}{1-ce^{4x}}.</span></div>
-<p>Put <span class="mx">y(0)=-2</span>: <span class="mx">-2=\dfrac{2(1+c)}{1-c}\Rightarrow -2+2c=2+2c\Rightarrow -2=2</span>. <strong>No value of <span class="mx">c</span> works!</strong></p>
-<p>But we divided by <span class="mx">y^2-4</span>. Its zeros give the constant solutions <span class="mx">y=\pm2</span>. <span class="mx">y\equiv-2</span>: <span class="mx">y'=0=(-2)^2-4</span> ✓ and <span class="mx">y(0)=-2</span> ✓.</p>
+<div class="steps"><b>Adım 1</b><div><strong>Separate</strong> (assume <span class="mx">y^2-4\ne0</span>): <span class="mx">\dfrac{dy}{y^2-4}=dx</span>.</div>
+<b>Adım 2</b><div><strong>Partial fractions.</strong> <span class="mx">\dfrac1{(y-2)(y+2)}=\dfrac{A}{y-2}+\dfrac{B}{y+2}</span>, <span class="mx">1=A(y+2)+B(y-2)</span>. <span class="mx">y=2</span>: <span class="mx">1=4A\Rightarrow A=\frac14</span>; <span class="mx">y=-2</span>: <span class="mx">1=-4B\Rightarrow B=-\frac14</span>.</div>
+<b>Adım 3</b><div><strong>Integrate.</strong> <span class="mx">\frac14\ln|y-2|-\frac14\ln|y+2|=x+c_1</span>, i.e. <span class="mx">\ln\left|\dfrac{y-2}{y+2}\right|=4x+4c_1</span>.</div>
+<b>Adım 4</b><div><strong>Exponentiate.</strong> <span class="mx">\dfrac{y-2}{y+2}=ce^{4x}</span> (<span class="mx">c=\pm e^{4c_1}</span>).</div>
+<b>Adım 5</b><div><strong>Solve for <span class="mx">y</span>.</strong> <span class="mx">y-2=ce^{4x}(y+2)\Rightarrow y(1-ce^{4x})=2+2ce^{4x}\Rightarrow y=\dfrac{2(1+ce^{4x})}{1-ce^{4x}}</span>.</div>
+<b>Adım 6</b><div><strong>Initial condition.</strong> <span class="mx">-2=\dfrac{2(1+c)}{1-c}\Rightarrow -2+2c=2+2c\Rightarrow -2=2</span>. <strong>No value of <span class="mx">c</span> works!</strong></div>
+<b>Adım 7</b><div><strong>Go back to the division.</strong> We divided by <span class="mx">y^2-4</span>; its zeros give the constant solutions <span class="mx">y=\pm2</span>. <span class="mx">y\equiv-2</span>: <span class="mx">y'=0</span> and <span class="mx">(-2)^2-4=0</span> ✓; <span class="mx">y(0)=-2</span> ✓.</div></div>
 <span class="ansbox"><span class="mx">y\equiv-2</span></span> is the solution of the IVP — a singular (lost) solution. (<span class="mx">y\equiv2</span> is the case <span class="mx">c=0</span>.)
-</div>
-<div class="box warn"><span class="lab">Correction from the notebook</span>
-<p>The notebook stopped at "no <span class="mx">c</span> value satisfies the initial condition". The missing step is checking <span class="mx">y^2-4=0</span>. This is the most common lost point in this topic.</p>
+<p class="trn">Adım 7 bu konudaki en önemli adım: bölme yaptığın ifadenin sıfırlarını kontrol etmeyi unutursan "çözüm yok" gibi yanlış bir sonuca varırsın.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 4 — <span class="mx">x(y^2+1)\,dx+y(x^2-1)\,dy=0</span></span>
-<p>Divide by <span class="mx">(y^2+1)(x^2-1)</span>:</p>
-<div class="mathblock"><span class="mx d">\frac{x\,dx}{x^2-1}+\frac{y\,dy}{y^2+1}=0\ \Rightarrow\ \tfrac12\ln|x^2-1|+\tfrac12\ln(y^2+1)=c .</span></div>
-<span class="ansbox"><span class="mx">(x^2-1)(y^2+1)=C</span></span>. (<span class="mx">y^2+1\ne0</span>; the lines <span class="mx">x=\pm1</span> are solutions too if we regard <span class="mx">x</span> as a function of <span class="mx">y</span>.)
+<div class="steps"><b>Adım 1</b><div>Each coefficient is (function of <span class="mx">x</span>)·(function of <span class="mx">y</span>). Divide by <span class="mx">(y^2+1)(x^2-1)</span> (<span class="mx">y^2+1&gt;0</span> always; assume <span class="mx">x\ne\pm1</span>):
+<div class="mathblock"><span class="mx d">\frac{x\,dx}{x^2-1}+\frac{y\,dy}{y^2+1}=0 .</span></div></div>
+<b>Adım 2</b><div>Both integrals are of the form <span class="mx">\int\frac{u'}{u}=\ln|u|</span> up to a factor <span class="mx">\frac12</span>: <span class="mx">\frac{d}{dx}(x^2-1)=2x</span>, so <span class="mx">\int\frac{x\,dx}{x^2-1}=\frac12\ln|x^2-1|</span>; similarly <span class="mx">\int\frac{y\,dy}{y^2+1}=\frac12\ln(y^2+1)</span>.</div>
+<b>Adım 3</b><div><span class="mx">\tfrac12\ln|x^2-1|+\tfrac12\ln(y^2+1)=c\Rightarrow\ln\big(|x^2-1|(y^2+1)\big)=2c</span>.</div></div>
+<span class="ansbox"><span class="mx">(x^2-1)(y^2+1)=C</span></span>. (The lines <span class="mx">x=\pm1</span> are solutions too if we regard <span class="mx">x</span> as a function of <span class="mx">y</span>: then <span class="mx">dx=0</span> and <span class="mx">x^2-1=0</span>; they are the case <span class="mx">C=0</span>.)
 </div>
 
 <h3 class="ch" id="u3-red">Equations reducible to separable form: y′ = f(ax+by+c)</h3>
@@ -44,15 +54,47 @@
 <div class="mathblock"><span class="mx d">u'=a+b\,f(u)\qquad\text{(separable in }u,x).</span></div>
 </div>
 <div class="box ex"><span class="lab">Example 5 — <span class="mx">y'=(x+y+1)^2</span></span>
-<p><span class="mx">u=x+y+1</span>, <span class="mx">u'=1+y'=1+u^2</span>. <span class="mx">\displaystyle\int\frac{du}{1+u^2}=\int dx\Rightarrow\arctan u=x+c</span>.</p>
-<p><span class="mx">x+y+1=\tan(x+c)</span> ⇒ <span class="ansbox"><span class="mx">y=\tan(x+c)-x-1</span></span></p>
+<div class="steps"><b>Adım 1</b><div><strong>Substitute.</strong> <span class="mx">u=x+y+1</span>. Differentiate: <span class="mx">u'=1+y'</span>.</div>
+<b>Adım 2</b><div><strong>New equation.</strong> <span class="mx">y'=u^2</span>, so <span class="mx">u'=1+u^2</span> — separable in <span class="mx">u,x</span>.</div>
+<b>Adım 3</b><div><strong>Separate and integrate.</strong> <span class="mx">\displaystyle\int\frac{du}{1+u^2}=\int dx\Rightarrow\arctan u=x+c</span>. (<span class="mx">1+u^2\ne0</span>, so no lost solution.)</div>
+<b>Adım 4</b><div><strong>Back-substitute.</strong> <span class="mx">u=\tan(x+c)</span>: <span class="mx">x+y+1=\tan(x+c)</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\tan(x+c)-x-1</span></span>
 </div>
-<div class="box ex"><span class="lab">Example 6 (notebook) — <span class="mx">y'=\sin^2(3x-3y+1)</span></span>
-<p><span class="mx">u=3x-3y+1</span>, <span class="mx">u'=3-3y'\Rightarrow y'=1-\frac{u'}{3}</span>. So <span class="mx">1-\frac{u'}3=\sin^2u\Rightarrow\frac{u'}{3}=\cos^2u</span>.</p>
-<div class="mathblock"><span class="mx d">\int\frac{du}{\cos^2u}=\int3\,dx\ \Rightarrow\ \tan u=3x+C\ \Rightarrow\ \tan(3x-3y+1)=3x+C .</span></div>
-<p>Lost solutions: <span class="mx">\cos u=0</span>, i.e. <span class="mx">3x-3y+1=\frac\pi2+k\pi</span> — straight lines <span class="mx">y=x+\frac13-\frac\pi6-\frac{k\pi}3</span> (check: <span class="mx">y'=1</span> and <span class="mx">\sin^2(\frac\pi2+k\pi)=1</span> ✓).</p>
+<div class="box ex"><span class="lab">Example 6 — <span class="mx">y'=\sin^2(3x-3y+1)</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">u=3x-3y+1</span>, <span class="mx">u'=3-3y'\Rightarrow y'=1-\dfrac{u'}{3}</span>.</div>
+<b>Adım 2</b><div>Substitute: <span class="mx">1-\dfrac{u'}3=\sin^2u\Rightarrow\dfrac{u'}{3}=1-\sin^2u=\cos^2u</span>.</div>
+<b>Adım 3</b><div>Separate (assume <span class="mx">\cos u\ne0</span>): <span class="mx">\dfrac{du}{\cos^2u}=3\,dx</span>. Since <span class="mx">(\tan u)'=\dfrac1{\cos^2u}</span>:
+<div class="mathblock"><span class="mx d">\tan u=3x+C\ \Rightarrow\ \tan(3x-3y+1)=3x+C .</span></div></div>
+<b>Adım 4</b><div><strong>Lost solutions:</strong> <span class="mx">\cos u=0</span>, i.e. <span class="mx">3x-3y+1=\frac\pi2+k\pi</span>. Solve for <span class="mx">y</span>: <span class="mx">y=x+\frac13-\frac\pi6-\frac{k\pi}3</span>. Check: <span class="mx">y'=1</span> and <span class="mx">\sin^2(\frac\pi2+k\pi)=1</span> ✓.</div></div>
+<span class="ansbox"><span class="mx">\tan(3x-3y+1)=3x+C</span></span> and the lines <span class="mx">y=x+\frac13-\frac\pi6-\frac{k\pi}3</span>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p><span class="mx">x</span> ve <span class="mx">y</span> hep aynı <span class="mx">ax+by+c</span> kombinasyonunda geçiyorsa o kombinasyona yeni bir isim ver (<span class="mx">u</span>). <span class="mx">u'</span>'yü hesapla, <span class="mx">y'</span>'yü <span class="mx">u'</span> cinsinden yaz, yerine koy: denklem <span class="mx">u</span> ve <span class="mx">x</span>'te ayrılabilir olur. Sonda <span class="mx">u</span>'yu geri yerine koymayı unutma.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — separable equations (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">y'=xy^2</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Separate (<span class="mx">y\ne0</span>): <span class="mx">y^{-2}dy=x\,dx</span>. Integrate: <span class="mx">-\dfrac1y=\dfrac{x^2}{2}+c</span>. Solve: <span class="mx">y=\dfrac{-1}{x^2/2+c}=\dfrac{-2}{x^2+C}</span> (<span class="mx">C=2c</span>).</p>
+<p>Lost: <span class="mx">y\equiv0</span> (✓ solution, not of the form <span class="mx">-2/(x^2+C)</span>).</p>
+<span class="ans"><span class="mx">y=\dfrac{-2}{x^2+C}</span>, and <span class="mx">y\equiv0</span></span></div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">e^{x}y\,y'=e^{-y}+e^{-2x-y},\ y(0)=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Factor the right side: <span class="mx">e^{-y}(1+e^{-2x})</span>. Separate: <span class="mx">ye^{y}\,dy=e^{-x}(1+e^{-2x})\,dx=(e^{-x}+e^{-3x})\,dx</span>.</p>
+<p>Left, by parts (<span class="mx">u=y,\ dv=e^ydy</span>): <span class="mx">\int ye^ydy=ye^y-e^y</span>. Right: <span class="mx">-e^{-x}-\frac13e^{-3x}</span>.</p>
+<p><span class="mx">(y-1)e^y=-e^{-x}-\frac13e^{-3x}+C</span>. At <span class="mx">(0,0)</span>: <span class="mx">-1=-1-\frac13+C\Rightarrow C=\frac13</span>.</p>
+<span class="ans"><span class="mx">(y-1)e^y=-e^{-x}-\tfrac13e^{-3x}+\tfrac13</span></span></div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y'=\dfrac{y^2-1}{x},\ y(1)=1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Separate: <span class="mx">\dfrac{dy}{y^2-1}=\dfrac{dx}{x}</span>; <span class="mx">\dfrac{1}{y^2-1}=\dfrac12\left(\dfrac1{y-1}-\dfrac1{y+1}\right)</span>.</p>
+<p><span class="mx">\frac12\ln\left|\frac{y-1}{y+1}\right|=\ln|x|+c\Rightarrow\frac{y-1}{y+1}=Cx^2</span>.</p>
+<p><span class="mx">y(1)=1</span>: <span class="mx">0=C</span>, so <span class="mx">y-1=0</span>: <span class="mx">y\equiv1</span>. This is the constant solution (<span class="mx">y^2-1=0</span>), contained in the family for <span class="mx">C=0</span>.</p>
+<span class="ans"><span class="mx">y\equiv1</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>Solve <span class="mx">y'=\cos(x-y)</span> with <span class="mx">u=x-y</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">u'=1-y'=1-\cos u=2\sin^2\frac u2</span>. Separate: <span class="mx">\dfrac{du}{2\sin^2(u/2)}=dx</span>.</p>
+<p><span class="mx">\int\frac{du}{2\sin^2(u/2)}=-\cot\frac u2</span> (since <span class="mx">(\cot\frac u2)'=-\frac{1}{2\sin^2(u/2)}</span>). So <span class="mx">-\cot\frac{x-y}{2}=x+C</span>.</p>
+<p>Lost: <span class="mx">1-\cos u=0\Rightarrow u=2k\pi</span>: <span class="mx">y=x-2k\pi</span> (check: <span class="mx">y'=1=\cos(2k\pi)</span> ✓).</p>
+<span class="ans"><span class="mx">\cot\dfrac{x-y}{2}=-x+C</span>, and <span class="mx">y=x-2k\pi</span></span></div></details></div>
+<div class="pq"><span class="no">A5.</span>Solve <span class="mx">y'=\sqrt{x+y+1}-1</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">u=x+y+1</span>, <span class="mx">u'=1+y'=\sqrt u</span>. Separate: <span class="mx">u^{-1/2}du=dx\Rightarrow2\sqrt u=x+c</span>.</p>
+<p>So <span class="mx">\sqrt{x+y+1}=\frac{x+c}{2}</span>, <span class="mx">x+y+1=\frac{(x+c)^2}{4}</span> (with <span class="mx">x+c\ge0</span>).</p>
+<p>Lost: <span class="mx">u=0</span>, i.e. <span class="mx">y=-x-1</span> (check: <span class="mx">y'=-1=\sqrt0-1</span> ✓).</p>
+<span class="ans"><span class="mx">y=\dfrac{(x+c)^2}{4}-x-1</span>, and <span class="mx">y=-x-1</span></span></div></details></div>
 </div>
 </section>

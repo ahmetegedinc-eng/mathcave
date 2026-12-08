@@ -1,4 +1,4 @@
-<section class="sheet" id="u9"><div class="tab ">Unit 9 · Konu Anlatımı</div><h2 class="title">9. Higher-Order Linear Equations<small>Temel teoremler, lineer bağımsızlık, Wronskian, sabit katsayılı homojen denklemler</small></h2>
+<section class="sheet" id="u9"><div class="tab ">Unit 9 · Konu Anlatımı</div><h2 class="title">9. Higher-Order Linear Equations<small>temel teoremler · lineer bağımsızlık · Wronskian · sabit katsayılı homojen denklemler · adım adım örnekler ve alıştırmalar</small></h2>
 
 <h3 class="ch" id="u9-thm">Basic theory</h3>
 <p>We study <span class="mx">n</span>-th order linear equations, in particular second-order ones:</p>
@@ -23,9 +23,6 @@
 <div class="mathblock"><span class="mx d">c_1f_1(x)+c_2f_2(x)+\dots+c_nf_n(x)=0\quad\text{for all }x\in[a,b].</span></div>
 <p>If the only such constants are <span class="mx">c_1=c_2=\dots=c_n=0</span>, the functions are <strong>linearly independent</strong>.</p>
 </div>
-<div class="box warn"><span class="lab">Correction from the notebook</span>
-<p>In the first definition the notebook wrote "linearly independent". If we can get zero with constants that are <strong>not all zero</strong>, the functions are linearly <strong>dependent</strong>.</p>
-</div>
 <div class="box thm"><span class="lab">Theorem 3 (fundamental set, general solution)</span>
 <p>The <span class="mx">n</span>-th order homogeneous equation (2) always has <span class="mx">n</span> linearly independent solutions <span class="mx">f_1,\dots,f_n</span> (a <strong>fundamental set</strong>). Every solution of (2) can be written as</p>
 <div class="mathblock"><span class="mx d">f=c_1f_1+c_2f_2+\dots+c_nf_n,</span></div>
@@ -46,7 +43,11 @@
 <p>So they are independent and <span class="mx">y=c_1\sin x+c_2\cos x</span> is the general solution of <span class="mx">y''+y=0</span>.</p>
 </div>
 <div class="box ex"><span class="lab">Example (lecture homework) — <span class="mx">e^x,e^{2x},e^{3x}</span> for <span class="mx">y'''-6y''+11y'-6y=0</span></span>
-<div class="mathblock"><span class="mx d">W=\begin{vmatrix}e^x&amp;e^{2x}&amp;e^{3x}\\e^x&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\big[1(18-12)-1(9-3)+1(4-2)\big]=2e^{6x}\ne0 .</span></div>
+<div class="steps"><b>Adım 1</b><div>Rows: functions, first derivatives, second derivatives:
+<div class="mathblock"><span class="mx d">W=\begin{vmatrix}e^x&amp;e^{2x}&amp;e^{3x}\\e^x&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}.</span></div></div>
+<b>Adım 2</b><div>Factor <span class="mx">e^x</span> from column 1, <span class="mx">e^{2x}</span> from column 2, <span class="mx">e^{3x}</span> from column 3: <span class="mx">e^{x}e^{2x}e^{3x}=e^{6x}</span>, leaving <span class="mx">\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}</span>.</div>
+<b>Adım 3</b><div>Expand along the first row: <span class="mx">1(2\cdot9-3\cdot4)-1(1\cdot9-3\cdot1)+1(1\cdot4-2\cdot1)=6-6+2=2</span>.</div></div>
+<p><span class="mx">W=2e^{6x}\ne0</span>. (Each function is a solution: e.g. <span class="mx">e^{2x}</span>: <span class="mx">8-24+22-6=0</span> ✓.)</p>
 <p>They are linearly independent; G.S.: <span class="mx">y=c_1e^x+c_2e^{2x}+c_3e^{3x}</span>.</p>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
@@ -83,32 +84,71 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y''-3y'+2y=0</span></span>
-<p><span class="mx">m^2-3m+2=0\Rightarrow m=1,2</span>. <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}</span></span>. Independence: <span class="mx">W(e^x,e^{2x})=\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=e^{3x}\ne0</span>.</p>
+<div class="steps"><b>Adım 1</b><div>Characteristic equation: replace <span class="mx">y''\to m^2</span>, <span class="mx">y'\to m</span>, <span class="mx">y\to1</span>: <span class="mx">m^2-3m+2=0</span>.</div>
+<b>Adım 2</b><div>Factor: two numbers with product 2 and sum <span class="mx">-3</span>: <span class="mx">(m-1)(m-2)=0\Rightarrow m=1,2</span> (distinct real).</div>
+<b>Adım 3</b><div>Independence: <span class="mx">W(e^x,e^{2x})=\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=2e^{3x}-e^{3x}=e^{3x}\ne0</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 2 (lecture homework) — <span class="mx">y'''-4y''+y'+6y=0</span></span>
-<p>Try divisors of 6: <span class="mx">m=-1</span>: <span class="mx">-1-4-1+6=0</span> ✓. Divide: <span class="mx">m^3-4m^2+m+6=(m+1)(m^2-5m+6)=(m+1)(m-2)(m-3)</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^3-4m^2+m+6=0</span>. Integer roots must divide the constant term 6: try <span class="mx">\pm1,\pm2,\pm3,\pm6</span>.</div>
+<b>Adım 2</b><div><span class="mx">m=-1</span>: <span class="mx">-1-4-1+6=0</span> ✓.</div>
+<b>Adım 3</b><div>Divide by <span class="mx">m+1</span> (synthetic division with <span class="mx">-1</span>: coefficients <span class="mx">1,-4,1,6\to1,-5,6,0</span>): <span class="mx">m^3-4m^2+m+6=(m+1)(m^2-5m+6)</span>.</div>
+<b>Adım 4</b><div><span class="mx">m^2-5m+6=(m-2)(m-3)</span>. Roots <span class="mx">-1,2,3</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^{-x}+c_2e^{2x}+c_3e^{3x}</span></span>
 </div>
-<div class="box note"><span class="lab">About the notebook photo</span>
-<p>In the notebook photo the sign in front of <span class="mx">\frac{d^2y}{dx^2}</span> is unclear. With <span class="mx">-4</span> the polynomial factors nicely as <span class="mx">(m+1)(m-2)(m-3)</span>, so <span class="mx">-4</span> is almost certainly right — check your own notebook.</p>
-</div>
 <div class="box ex"><span class="lab">Example 3 (lecture) — <span class="mx">y''-6y'+9y=0</span></span>
-<p><span class="mx">(m-3)^2=0</span>, <span class="mx">m=3</span> double. <span class="mx">c_1e^{3x}</span> and <span class="mx">c_2e^{3x}</span> are dependent, so we take <span class="mx">xe^{3x}</span>:</p>
-<span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2xe^{3x}</span></span>, <span class="mx">\;W(e^{3x},xe^{3x})=\begin{vmatrix}e^{3x}&amp;xe^{3x}\\3e^{3x}&amp;(1+3x)e^{3x}\end{vmatrix}=e^{6x}\ne0</span>.
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2-6m+9=(m-3)^2=0</span>, <span class="mx">m=3</span> double.</div>
+<b>Adım 2</b><div><span class="mx">c_1e^{3x}+c_2e^{3x}=(c_1+c_2)e^{3x}</span> is really one constant, so we need a second independent solution: <span class="mx">xe^{3x}</span>.</div>
+<b>Adım 3</b><div>Check <span class="mx">xe^{3x}</span>: <span class="mx">y'=(1+3x)e^{3x}</span>, <span class="mx">y''=(6+9x)e^{3x}</span>; <span class="mx">(6+9x)-6(1+3x)+9x=6+9x-6-18x+9x=0</span> ✓.</div>
+<b>Adım 4</b><div><span class="mx">W(e^{3x},xe^{3x})=\begin{vmatrix}e^{3x}&amp;xe^{3x}\\3e^{3x}&amp;(1+3x)e^{3x}\end{vmatrix}=(1+3x)e^{6x}-3xe^{6x}=e^{6x}\ne0</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2xe^{3x}</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">y'''-4y''-3y'+18y=0</span></span>
-<p><span class="mx">m=-2</span>: <span class="mx">-8-16+6+18=0</span> ✓. <span class="mx">m^3-4m^2-3m+18=(m+2)(m^2-6m+9)=(m+2)(m-3)^2</span>.</p>
+<div class="steps"><b>Adım 1</b><div>Divisors of 18. <span class="mx">m=-2</span>: <span class="mx">-8-16+6+18=0</span> ✓.</div>
+<b>Adım 2</b><div>Synthetic division by <span class="mx">-2</span>: <span class="mx">1,-4,-3,18\to1,-6,9,0</span>, so <span class="mx">(m+2)(m^2-6m+9)=(m+2)(m-3)^2</span>.</div>
+<b>Adım 3</b><div>Roots: <span class="mx">-2</span> (simple), <span class="mx">3</span> (double).</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^{3x}+c_2xe^{3x}+c_3e^{-2x}</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">y''+y=0</span> and a repeated complex pair</span>
-<p><span class="mx">m^2+1=0\Rightarrow m=\pm i</span> (<span class="mx">a=0,b=1</span>): <span class="mx">y=c_1\sin x+c_2\cos x</span>.</p>
-<p><span class="mx">y^{(4)}-4y'''+14y''-20y'+25y=0</span>: <span class="mx">m^4-4m^3+14m^2-20m+25=(m^2-2m+5)^2</span>, roots <span class="mx">1\pm2i</span>, each twice:</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2+1=0\Rightarrow m=\pm i</span>, i.e. <span class="mx">a=0,\ b=1</span>: <span class="mx">y=e^{0}(c_1\sin x+c_2\cos x)=c_1\sin x+c_2\cos x</span>.</div>
+<b>Adım 2</b><div><span class="mx">y^{(4)}-4y'''+14y''-20y'+25y=0</span>: <span class="mx">m^4-4m^3+14m^2-20m+25</span>. Check that it is a square: <span class="mx">(m^2-2m+5)^2=m^4-4m^3+(4+10)m^2-20m+25</span> ✓.</div>
+<b>Adım 3</b><div><span class="mx">m^2-2m+5=0\Rightarrow m=\dfrac{2\pm\sqrt{4-20}}{2}=1\pm2i</span>, each twice: <span class="mx">a=1,\ b=2</span>, multiplicity 2.</div></div>
 <span class="ansbox"><span class="mx">y=e^x\big[(c_1+c_2x)\cos2x+(c_3+c_4x)\sin2x\big]</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 6 (YTÜ exam) — from the roots back to the equation</span>
-<p>The roots of the characteristic equation are <span class="mx">i,-i,2,2,3</span>. Then</p>
-<div class="mathblock"><span class="mx d">(r^2+1)(r-2)^2(r-3)=r^5-7r^4+17r^3-19r^2+16r-12=0,</span></div>
-<p>so the equation is <span class="mx">y^{(5)}-7y^{(4)}+17y'''-19y''+16y'-12y=0</span> and</p>
+<p>The roots of the characteristic equation are <span class="mx">i,-i,2,2,3</span>.</p>
+<div class="steps"><b>Adım 1</b><div>Factors: <span class="mx">(r-i)(r+i)=r^2+1</span>; <span class="mx">(r-2)^2</span>; <span class="mx">(r-3)</span>.</div>
+<b>Adım 2</b><div><span class="mx">(r-2)^2(r-3)=(r^2-4r+4)(r-3)=r^3-7r^2+16r-12</span>.</div>
+<b>Adım 3</b><div>Times <span class="mx">r^2+1</span>: <span class="mx">r^5-7r^4+16r^3-12r^2+r^3-7r^2+16r-12=r^5-7r^4+17r^3-19r^2+16r-12</span>.</div></div>
+<p>So the equation is <span class="mx">y^{(5)}-7y^{(4)}+17y'''-19y''+16y'-12y=0</span> and</p>
 <span class="ansbox"><span class="mx">y=c_1\cos x+c_2\sin x+c_3e^{2x}+c_4xe^{2x}+c_5e^{3x}</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 7 — an initial value problem: <span class="mx">y''+4y'+13y=0,\ y(0)=1,\ y'(0)=0</span></span>
+<div class="steps"><b>Adım 1</b><div><span class="mx">m^2+4m+13=0\Rightarrow m=\dfrac{-4\pm\sqrt{16-52}}{2}=\dfrac{-4\pm6i}{2}=-2\pm3i</span>.</div>
+<b>Adım 2</b><div><span class="mx">y=e^{-2x}(c_1\cos3x+c_2\sin3x)</span>.</div>
+<b>Adım 3</b><div><span class="mx">y(0)=c_1=1</span>.</div>
+<b>Adım 4</b><div>Product rule: <span class="mx">y'=-2e^{-2x}(c_1\cos3x+c_2\sin3x)+e^{-2x}(-3c_1\sin3x+3c_2\cos3x)</span>. At 0: <span class="mx">y'(0)=-2c_1+3c_2=0\Rightarrow c_2=\frac23</span>.</div></div>
+<span class="ansbox"><span class="mx">y=e^{-2x}\left(\cos3x+\tfrac23\sin3x\right)</span></span>
+</div>
+
+<div class="box prac"><span class="lab">Practice — higher-order linear equations (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Are <span class="mx">x</span> and <span class="mx">x^2</span> linearly independent on <span class="mx">(0,\infty)</span>? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">W=\begin{vmatrix}x&amp;x^2\\1&amp;2x\end{vmatrix}=2x^2-x^2=x^2\ne0</span> for <span class="mx">x&gt;0</span>.</p><span class="ans">independent</span></div></details></div>
+<div class="pq"><span class="no">A2.</span>Show that <span class="mx">1,\ \sin^2x,\ \cos^2x</span> are linearly dependent. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">1\cdot1-1\cdot\sin^2x-1\cdot\cos^2x=0</span> for all <span class="mx">x</span>, with constants <span class="mx">(1,-1,-1)</span> not all zero.</p><span class="ans">dependent</span></div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y''+2y'-15y=0</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^2+2m-15=(m+5)(m-3)=0</span>.</p><span class="ans"><span class="mx">y=c_1e^{3x}+c_2e^{-5x}</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>Solve <span class="mx">y'''-y=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^3-1=(m-1)(m^2+m+1)=0</span>. <span class="mx">m^2+m+1=0\Rightarrow m=-\frac12\pm\frac{\sqrt3}{2}i</span>.</p>
+<span class="ans"><span class="mx">y=c_1e^x+e^{-x/2}\left(c_2\cos\tfrac{\sqrt3}{2}x+c_3\sin\tfrac{\sqrt3}{2}x\right)</span></span></div></details></div>
+<div class="pq"><span class="no">A5.</span>Solve <span class="mx">y^{(4)}-2y''+y=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">m^4-2m^2+1=(m^2-1)^2=(m-1)^2(m+1)^2</span>: <span class="mx">\pm1</span>, each double.</p>
+<span class="ans"><span class="mx">y=(c_1+c_2x)e^x+(c_3+c_4x)e^{-x}</span></span></div></details></div>
+<div class="pq"><span class="no">A6.</span>Solve <span class="mx">y''-4y'+4y=0,\ y(0)=1,\ y'(0)=4</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">(m-2)^2=0</span>: <span class="mx">y=(c_1+c_2x)e^{2x}</span>. <span class="mx">y(0)=c_1=1</span>. <span class="mx">y'=c_2e^{2x}+2(c_1+c_2x)e^{2x}</span>, <span class="mx">y'(0)=c_2+2c_1=4\Rightarrow c_2=2</span>.</p>
+<span class="ans"><span class="mx">y=(1+2x)e^{2x}</span></span></div></details></div>
+<div class="pq"><span class="no">A7.</span>Find the constant-coefficient homogeneous equation of lowest order having <span class="mx">y=xe^{-x}+\cos2x</span> as a solution. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">xe^{-x}</span> needs <span class="mx">-1</span> as a double root; <span class="mx">\cos2x</span> needs <span class="mx">\pm2i</span>. Polynomial: <span class="mx">(m+1)^2(m^2+4)=(m^2+2m+1)(m^2+4)=m^4+2m^3+5m^2+8m+4</span>.</p>
+<span class="ans"><span class="mx">y^{(4)}+2y'''+5y''+8y'+4y=0</span></span></div></details></div>
 </div>
 </section>

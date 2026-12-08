@@ -1,4 +1,4 @@
-<section class="sheet" id="u8"><div class="tab ">Unit 8 · Konu Anlatımı</div><h2 class="title">8. Clairaut and Lagrange (d'Alembert) Equations<small>y′ = p dönüşümü, genel çözüm, tekil çözüm, parametrik çözüm</small></h2>
+<section class="sheet" id="u8"><div class="tab ">Unit 8 · Konu Anlatımı</div><h2 class="title">8. Clairaut and Lagrange (d'Alembert) Equations<small>y′ = p dönüşümü · genel çözüm · tekil çözüm · parametrik çözüm · adım adım örnekler ve alıştırmalar</small></h2>
 <p>These equations are not solved for <span class="mx">y'</span>; they are solved for <span class="mx">y</span>. The trick is to call <span class="mx">y'=p</span> and <strong>differentiate the equation with respect to <span class="mx">x</span></strong>.</p>
 <h3 class="ch" id="u8-cl">Clairaut equations</h3>
 <div class="box def"><span class="lab">Definition</span>
@@ -19,20 +19,35 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y=xy'-(y')^2</span></span>
-<p><span class="mx">y=xp-p^2</span>. Differentiate: <span class="mx">p=p+xp'-2pp'\Rightarrow p'(x-2p)=0</span>.</p>
-<p>(i) <span class="mx">p'=0\Rightarrow p=c</span>: <span class="ansbox"><span class="mx">y=cx-c^2</span></span> (general solution).</p>
-<p>(ii) <span class="mx">x-2p=0\Rightarrow p=\frac x2</span>: <span class="mx">y=x\cdot\frac x2-\frac{x^2}{4}</span> ⇒ <span class="ansbox"><span class="mx">y=\dfrac{x^2}{4}</span></span> (singular solution).</p>
+<div class="steps"><b>Adım 1</b><div>Clairaut with <span class="mx">f(p)=-p^2</span>. Put <span class="mx">y'=p</span>: <span class="mx">y=xp-p^2</span>.</div>
+<b>Adım 2</b><div>Differentiate with respect to <span class="mx">x</span> (<span class="mx">p=p(x)</span>; left side <span class="mx">y'=p</span>): <span class="mx">p=p+xp'-2pp'</span>.</div>
+<b>Adım 3</b><div>Cancel <span class="mx">p</span> and factor: <span class="mx">0=p'(x-2p)</span>.</div>
+<b>Adım 4 — (i)</b><div><span class="mx">p'=0\Rightarrow p=c</span>. Put into <span class="mx">y=xp-p^2</span>: <span class="mx">y=cx-c^2</span> (general solution).</div>
+<b>Adım 5 — (ii)</b><div><span class="mx">x-2p=0\Rightarrow p=\frac x2</span>. Put into <span class="mx">y=xp-p^2</span>: <span class="mx">y=x\cdot\frac x2-\frac{x^2}{4}=\frac{x^2}{2}-\frac{x^2}{4}=\frac{x^2}{4}</span> (singular solution).</div></div>
+<span class="ansbox"><span class="mx">y=cx-c^2</span>; singular: <span class="mx">y=\dfrac{x^2}{4}</span></span>
+<p class="trn">Kontrol: <span class="mx">y=\frac{x^2}{4}</span>, <span class="mx">y'=\frac x2</span>: <span class="mx">x\cdot\frac x2-\frac{x^2}{4}=\frac{x^2}{4}</span> ✓. Parabol, <span class="mx">y=cx-c^2</span> doğrularının zarfıdır.</p>
 </div>
 <div class="box ex"><span class="lab">Example 2 (lecture homework) — <span class="mx">y=xy'-(y')^3</span></span>
-<p><span class="mx">y=xp-p^3</span>, <span class="mx">p'(x-3p^2)=0</span>.</p>
-<p>General: <span class="mx">y=cx-c^3</span>. Singular: <span class="mx">x=3p^2</span>, <span class="mx">y=3p^3-p^3=2p^3</span>. Then <span class="mx">y^2=4p^6</span>, <span class="mx">x^3=27p^6</span> ⇒ <span class="ansbox"><span class="mx">27y^2=4x^3</span></span></p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">y=xp-p^3</span>; differentiate: <span class="mx">p=p+xp'-3p^2p'\Rightarrow p'(x-3p^2)=0</span>.</div>
+<b>Adım 2</b><div>General: <span class="mx">p=c</span>, <span class="mx">y=cx-c^3</span>.</div>
+<b>Adım 3</b><div>Singular (parametric): <span class="mx">x=3p^2</span>, <span class="mx">y=xp-p^3=3p^3-p^3=2p^3</span>.</div>
+<b>Adım 4</b><div>Eliminate <span class="mx">p</span>: bring both to the power <span class="mx">p^6</span>: <span class="mx">y^2=4p^6</span>, <span class="mx">x^3=27p^6</span>. So <span class="mx">\dfrac{y^2}{4}=\dfrac{x^3}{27}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=cx-c^3</span>; singular: <span class="mx">27y^2=4x^3</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 3 (YTÜ 2016) — <span class="mx">y-xy'=\dfrac{1}{(y')^2}</span></span>
-<p><span class="mx">y=xp+p^{-2}</span> (Clairaut, <span class="mx">f(p)=p^{-2}</span>). Differentiating: <span class="mx">p'\left(x-\dfrac{2}{p^3}\right)=0</span>.</p>
-<p>General: <span class="ansbox"><span class="mx">y=cx+\dfrac1{c^2}</span></span>. Singular: <span class="mx">x=\dfrac2{p^3}</span>, <span class="mx">y=\dfrac2{p^2}+\dfrac1{p^2}=\dfrac3{p^2}</span>. From <span class="mx">p^3=\frac2x</span> and <span class="mx">p^2=\frac3y</span>: <span class="mx">p^6=\frac4{x^2}=\frac{27}{y^3}</span> ⇒ <span class="ansbox"><span class="mx">4y^3=27x^2</span></span></p>
+<div class="steps"><b>Adım 1</b><div>Rewrite: <span class="mx">y=xp+p^{-2}</span> — Clairaut, <span class="mx">f(p)=p^{-2}</span>.</div>
+<b>Adım 2</b><div>Differentiate: <span class="mx">p=p+xp'-2p^{-3}p'\Rightarrow p'\left(x-\dfrac{2}{p^3}\right)=0</span>.</div>
+<b>Adım 3</b><div>General: <span class="mx">y=cx+\dfrac1{c^2}</span>.</div>
+<b>Adım 4</b><div>Singular: <span class="mx">x=\dfrac2{p^3}</span>; <span class="mx">y=xp+\dfrac1{p^2}=\dfrac2{p^2}+\dfrac1{p^2}=\dfrac3{p^2}</span>.</div>
+<b>Adım 5</b><div>Eliminate: <span class="mx">p^3=\frac2x\Rightarrow p^6=\frac4{x^2}</span>; <span class="mx">p^2=\frac3y\Rightarrow p^6=\frac{27}{y^3}</span>. Equal: <span class="mx">\frac4{x^2}=\frac{27}{y^3}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=cx+\dfrac1{c^2}</span>; singular: <span class="mx">4y^3=27x^2</span></span>
 </div>
-<div class="box ex"><span class="lab">Example 4 (notebook) — <span class="mx">xy'-y=e^{y'}</span></span>
-<p><span class="mx">y=xp-e^p</span>; <span class="mx">p'(x-e^p)=0</span>. General: <span class="mx">y=Cx-e^C</span>. Singular: <span class="mx">e^p=x\Rightarrow p=\ln x</span> (<span class="mx">x&gt;0</span>): <span class="mx">y=x\ln x-x</span> ⇒ <span class="ansbox"><span class="mx">y=x(\ln x-1)</span></span></p>
+<div class="box ex"><span class="lab">Example 4 — <span class="mx">xy'-y=e^{y'}</span></span>
+<div class="steps"><b>Adım 1</b><div>Solve for <span class="mx">y</span>: <span class="mx">y=xp-e^p</span> — Clairaut, <span class="mx">f(p)=-e^p</span>.</div>
+<b>Adım 2</b><div>Differentiate: <span class="mx">p=p+xp'-e^pp'\Rightarrow p'(x-e^p)=0</span>.</div>
+<b>Adım 3</b><div>General: <span class="mx">y=Cx-e^C</span>.</div>
+<b>Adım 4</b><div>Singular: <span class="mx">e^p=x\Rightarrow p=\ln x</span> (<span class="mx">x&gt;0</span>). <span class="mx">y=x\ln x-e^{\ln x}=x\ln x-x</span>.</div></div>
+<span class="ansbox"><span class="mx">y=Cx-e^C</span>; singular: <span class="mx">y=x(\ln x-1)</span></span>
 </div>
 
 <h3 class="ch" id="u8-lag">Lagrange (d'Alembert) equations</h3>
@@ -53,18 +68,42 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">y=2xy'-(y')^2</span></span>
-<p><span class="mx">g(p)=2p</span>, <span class="mx">f(p)=-p^2</span>: <span class="mx">y=2xp-p^2</span>. Differentiate: <span class="mx">p=2p+2xp'-2pp'\Rightarrow-p=(2x-2p)\dfrac{dp}{dx}</span>, so</p>
-<div class="mathblock"><span class="mx d">-p\frac{dx}{dp}=2x-2p\ \Rightarrow\ \frac{dx}{dp}+\frac2px=2\qquad\text{(linear in }x).</span></div>
-<p><span class="mx">\lambda=p^2</span>: <span class="mx">(p^2x)'=2p^2\Rightarrow p^2x=\frac23p^3+c\Rightarrow x=\frac23p+\frac c{p^2}</span>. Then</p>
-<div class="mathblock"><span class="mx d">y=2p\left(\frac23p+\frac c{p^2}\right)-p^2=\frac43p^2+\frac{2c}p-p^2=\frac13p^2+\frac{2c}{p}.</span></div>
-<span class="ansbox"><span class="mx">x=\dfrac23p+\dfrac c{p^2},\quad y=\dfrac13p^2+\dfrac{2c}{p}</span></span> (parametric general solution)
-<p>(ii) <span class="mx">p-g(p)=-p=0\Rightarrow p=0</span>: <span class="mx">y=0</span>. Check: <span class="mx">0=2x\cdot0-0</span> ✓ — <span class="ansbox"><span class="mx">y=0</span></span> is a singular solution.</p>
-</div>
-<div class="box warn"><span class="lab">Correction from the notebook</span>
-<p>The notebook had <span class="mx">y=\frac43p^2+2c-p^2</span>. But <span class="mx">2p\cdot\dfrac{c}{p^2}=\dfrac{2c}{p}</span>, so <span class="mx">y=\dfrac13p^2+\dfrac{2c}{p}</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">g(p)=2p</span>, <span class="mx">f(p)=-p^2</span>: <span class="mx">y=2xp-p^2</span>.</div>
+<b>Adım 2</b><div>Differentiate: <span class="mx">p=2p+2xp'-2pp'\Rightarrow-p=(2x-2p)\dfrac{dp}{dx}</span>.</div>
+<b>Adım 3</b><div>Flip (<span class="mx">\frac{dp}{dx}=\frac{1}{dx/dp}</span>): <span class="mx">-p\dfrac{dx}{dp}=2x-2p</span>. Divide by <span class="mx">-p</span>:
+<div class="mathblock"><span class="mx d">\frac{dx}{dp}+\frac2px=2\qquad\text{(linear in }x).</span></div></div>
+<b>Adım 4</b><div><span class="mx">\lambda=e^{2\ln p}=p^2</span>: <span class="mx">\dfrac{d}{dp}(p^2x)=2p^2\Rightarrow p^2x=\frac23p^3+c\Rightarrow x=\frac23p+\frac c{p^2}</span>.</div>
+<b>Adım 5</b><div>Put into <span class="mx">y=2xp-p^2</span>; note <span class="mx">2p\cdot\dfrac{c}{p^2}=\dfrac{2c}{p}</span>:
+<div class="mathblock"><span class="mx d">y=2p\left(\frac23p+\frac c{p^2}\right)-p^2=\frac43p^2+\frac{2c}p-p^2=\frac13p^2+\frac{2c}{p}.</span></div></div>
+<b>Adım 6 — (ii)</b><div><span class="mx">p-g(p)=p-2p=-p=0\Rightarrow p=0</span>: <span class="mx">y=2x\cdot0-0=0</span>. Check in the equation: <span class="mx">y=0,\ y'=0</span>: <span class="mx">0=0-0</span> ✓.</div></div>
+<span class="ansbox"><span class="mx">x=\dfrac23p+\dfrac c{p^2},\quad y=\dfrac13p^2+\dfrac{2c}{p}</span></span> (parametric general solution); singular: <span class="ansbox"><span class="mx">y=0</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 6 (YTÜ exam) — <span class="mx">y=(1+y')x+(y')^2</span></span>
-<p><span class="mx">y=(1+p)x+p^2</span>: <span class="mx">p=1+p+(x+2p)p'\Rightarrow-1=(x+2p)\dfrac{dp}{dx}\Rightarrow\dfrac{dx}{dp}+x=-2p</span>. <span class="mx">\lambda=e^p</span>: <span class="mx">(e^px)'=-2pe^p\Rightarrow e^px=-2pe^p+2e^p+C</span>.</p>
-<span class="ansbox"><span class="mx">x=2-2p+Ce^{-p},\quad y=(1+p)x+p^2</span></span>. Here <span class="mx">p-g(p)=-1\ne0</span>, so there is no singular solution.
+<div class="steps"><b>Adım 1</b><div><span class="mx">y=(1+p)x+p^2</span>: <span class="mx">g=1+p</span>, <span class="mx">f=p^2</span>.</div>
+<b>Adım 2</b><div>Differentiate: <span class="mx">p=(1+p)+xp'+2pp'\Rightarrow-1=(x+2p)\dfrac{dp}{dx}</span>.</div>
+<b>Adım 3</b><div>Flip: <span class="mx">\dfrac{dx}{dp}=-(x+2p)\Rightarrow\dfrac{dx}{dp}+x=-2p</span>.</div>
+<b>Adım 4</b><div><span class="mx">\lambda=e^p</span>: <span class="mx">(e^px)'=-2pe^p</span>. By parts <span class="mx">\int pe^pdp=(p-1)e^p</span>, so <span class="mx">e^px=-2(p-1)e^p+C\Rightarrow x=2-2p+Ce^{-p}</span>.</div>
+<b>Adım 5</b><div><span class="mx">y=(1+p)(2-2p+Ce^{-p})+p^2=2-2p^2+C(1+p)e^{-p}+p^2=2-p^2+C(1+p)e^{-p}</span>.</div></div>
+<span class="ansbox"><span class="mx">x=2-2p+Ce^{-p},\quad y=2-p^2+C(1+p)e^{-p}</span></span>. Here <span class="mx">p-g(p)=-1\ne0</span>, so there is no singular solution.
+</div>
+
+<div class="box prac"><span class="lab">Practice — Clairaut and Lagrange (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">y=xy'+(y')^2</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>General: <span class="mx">y=cx+c^2</span>. Differentiate <span class="mx">y=xp+p^2</span>: <span class="mx">p'(x+2p)=0</span>; singular: <span class="mx">p=-\frac x2</span>, <span class="mx">y=-\frac{x^2}{2}+\frac{x^2}{4}=-\frac{x^2}{4}</span>.</p>
+<span class="ans"><span class="mx">y=cx+c^2</span>; singular <span class="mx">y=-\dfrac{x^2}{4}</span></span></div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">y=xy'+\sqrt{1+(y')^2}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>General: <span class="mx">y=cx+\sqrt{1+c^2}</span>. Singular: <span class="mx">x=-f'(p)=-\dfrac{p}{\sqrt{1+p^2}}</span>, <span class="mx">y=xp+\sqrt{1+p^2}=\dfrac{-p^2+1+p^2}{\sqrt{1+p^2}}=\dfrac{1}{\sqrt{1+p^2}}</span>.</p>
+<p><span class="mx">x^2+y^2=\dfrac{p^2+1}{1+p^2}=1</span>.</p>
+<span class="ans"><span class="mx">y=cx+\sqrt{1+c^2}</span>; singular <span class="mx">x^2+y^2=1</span> (<span class="mx">y&gt;0</span>)</span></div></details></div>
+<div class="pq"><span class="no">A3.</span>Write <span class="mx">(y-xy')^2=1+(y')^2</span> as Clairaut and give the general solution. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">y-xy'=\pm\sqrt{1+(y')^2}\Rightarrow y=xy'\pm\sqrt{1+(y')^2}</span>. Replace <span class="mx">y'</span> by <span class="mx">c</span>:</p>
+<span class="ans"><span class="mx">(y-cx)^2=1+c^2</span></span>
+<p class="trn">Tekil çözüm A2'deki gibi birim çember <span class="mx">x^2+y^2=1</span>.</p></div></details></div>
+<div class="pq"><span class="no">A4.</span>Solve the Lagrange equation <span class="mx">y=x(y')^2+(y')^2</span> in parametric form. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">y=(x+1)p^2</span>. Differentiate: <span class="mx">p=p^2+2(x+1)pp'</span>. For <span class="mx">p\ne0</span>: <span class="mx">1-p=2(x+1)\frac{dp}{dx}</span>.</p>
+<p>This is even separable: <span class="mx">\dfrac{2\,dp}{1-p}=\dfrac{dx}{x+1}\Rightarrow-2\ln|1-p|=\ln|x+1|+c\Rightarrow x+1=\dfrac{C}{(1-p)^2}</span>.</p>
+<p>So <span class="mx">x=\dfrac{C}{(1-p)^2}-1</span>, <span class="mx">y=(x+1)p^2=\dfrac{Cp^2}{(1-p)^2}</span>. Eliminating: <span class="mx">\sqrt y=\sqrt{x+1}\,p</span>, <span class="mx">\sqrt{x+1}(1-p)=\sqrt C\Rightarrow\sqrt{x+1}-\sqrt y=\sqrt C</span>.</p>
+<p>Singular candidates: <span class="mx">p-g(p)=p-p^2=0\Rightarrow p=0,1</span>: <span class="mx">y=0</span> ✓ and <span class="mx">y=x+1</span> ✓ (<span class="mx">y'=1</span>: <span class="mx">x+1=x+1</span>).</p>
+<span class="ans"><span class="mx">(\sqrt{x+1}-\sqrt y)^2=C</span>; also <span class="mx">y=0</span>, <span class="mx">y=x+1</span></span></div></details></div>
 </div>
 </section>

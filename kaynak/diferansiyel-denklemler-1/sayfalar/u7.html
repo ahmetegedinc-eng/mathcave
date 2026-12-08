@@ -1,4 +1,4 @@
-<section class="sheet" id="u7"><div class="tab ">Unit 7 · Konu Anlatımı</div><h2 class="title">7. Bernoulli and Riccati Equations<small>v = y¹⁻ⁿ dönüşümü, y = y₁ + 1/u dönüşümü</small></h2>
+<section class="sheet" id="u7"><div class="tab ">Unit 7 · Konu Anlatımı</div><h2 class="title">7. Bernoulli and Riccati Equations<small>v = y¹⁻ⁿ dönüşümü · y = y₁ + 1/u dönüşümü · adım adım örnekler ve alıştırmalar</small></h2>
 
 <h3 class="ch" id="u7-bern">The Bernoulli equation</h3>
 <div class="box def"><span class="lab">Definition</span>
@@ -20,21 +20,35 @@
 <ul><li><span class="mx">n&gt;0</span> ise <span class="mx">y\equiv0</span> da bir çözümdür (<span class="mx">y^n</span>'e bölerken kaybolur).</li><li>Quizdeki gibi önce denklemi <strong>standart forma</strong> getir (<span class="mx">y'</span>'nün katsayısı 1 olsun), <span class="mx">n</span>'yi oku.</li><li><span class="mx">n</span> kesirli ya da irrasyonel olabilir (2017 sınavında <span class="mx">n=\sqrt3</span>!). Yöntem aynı.</li></ul>
 </div>
 
+<div class="box recipe"><span class="lab">Method — Bernoulli in 5 steps</span>
+<ol><li>Standard form <span class="mx">y'+Py=Qy^n</span>; read <span class="mx">n</span>.</li><li>Divide by <span class="mx">y^n</span>: <span class="mx">y^{-n}y'+Py^{1-n}=Q</span>.</li><li><span class="mx">v=y^{1-n}</span>, <span class="mx">v'=(1-n)y^{-n}y'</span>, so <span class="mx">y^{-n}y'=\frac{v'}{1-n}</span>.</li><li>Solve the linear equation for <span class="mx">v</span> (Unit 6).</li><li>Back to <span class="mx">y</span>; add <span class="mx">y\equiv0</span> if <span class="mx">n&gt;0</span>.</li></ol></div>
+
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y'+y=xy^3</span></span>
-<p><span class="mx">n=3</span>, <span class="mx">v=y^{-2}</span>, <span class="mx">v'=-2y^{-3}y'</span>. Divide by <span class="mx">y^3</span>: <span class="mx">y^{-3}y'+y^{-2}=x\Rightarrow-\dfrac{v'}{2}+v=x\Rightarrow v'-2v=-2x</span>. <span class="mx">\lambda=e^{-2x}</span>: <span class="mx">(e^{-2x}v)'=-2xe^{-2x}</span>. By parts: <span class="mx">\int-2xe^{-2x}dx=xe^{-2x}+\dfrac{e^{-2x}}{2}</span>.</p>
-<div class="mathblock"><span class="mx d">e^{-2x}v=e^{-2x}\left(x+\tfrac12\right)+c\ \Rightarrow\ y^{-2}=x+\frac12+ce^{2x}\ \Rightarrow\ \boxed{y=\left(x+\tfrac12+ce^{2x}\right)^{-1/2}}</span></div>
-<p>and <span class="mx">y\equiv0</span>.</p>
+<div class="steps"><b>Adım 1</b><div>Bernoulli with <span class="mx">P=1,\ Q=x,\ n=3</span>.</div>
+<b>Adım 2</b><div>Divide by <span class="mx">y^3</span>: <span class="mx">y^{-3}y'+y^{-2}=x</span>.</div>
+<b>Adım 3</b><div><span class="mx">v=y^{1-3}=y^{-2}</span>, <span class="mx">v'=-2y^{-3}y'\Rightarrow y^{-3}y'=-\dfrac{v'}{2}</span>. Substitute: <span class="mx">-\dfrac{v'}{2}+v=x</span>; multiply by <span class="mx">-2</span>: <span class="mx">v'-2v=-2x</span>.</div>
+<b>Adım 4</b><div><span class="mx">\lambda=e^{-2x}</span>: <span class="mx">(e^{-2x}v)'=-2xe^{-2x}</span>. By parts (<span class="mx">u=x</span>, <span class="mx">dv=-2e^{-2x}dx</span>, <span class="mx">v=e^{-2x}</span>): <span class="mx">\int-2xe^{-2x}dx=xe^{-2x}-\int e^{-2x}dx=xe^{-2x}+\dfrac{e^{-2x}}{2}</span>.</div>
+<b>Adım 5</b><div><span class="mx">e^{-2x}v=e^{-2x}\left(x+\tfrac12\right)+c\Rightarrow v=x+\frac12+ce^{2x}</span>.</div>
+<b>Adım 6</b><div>Back: <span class="mx">y^{-2}=x+\frac12+ce^{2x}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\left(x+\tfrac12+ce^{2x}\right)^{-1/2}</span></span> and <span class="mx">y\equiv0</span>.
 </div>
 <div class="box ex"><span class="lab">Example 2 (quiz) — which linear equation?</span>
-<p><span class="mx">\dfrac1x\,y'+\dfrac{2}{x^2}\,y=-x\sec^2x\,y^2</span>. Multiply by <span class="mx">x</span>: <span class="mx">\;y'+\dfrac2x\,y=-x^2\sec^2x\;y^2</span> → Bernoulli, <span class="mx">n=2</span>, <span class="mx">u=y^{-1}</span>, <span class="mx">u'=-y^{-2}y'</span>.</p>
-<p>Divide by <span class="mx">y^2</span>: <span class="mx">y^{-2}y'+\dfrac2x\,y^{-1}=-x^2\sec^2x\Rightarrow-u'+\dfrac2xu=-x^2\sec^2x</span>:</p>
-<div class="mathblock"><span class="mx d">\boxed{\frac{du}{dx}-\frac2x\,u=x^2\sec^2x}</span></div>
-<p>Finishing: <span class="mx">\lambda=x^{-2}</span>, <span class="mx">(u/x^2)'=\sec^2x\Rightarrow u=x^2(\tan x+C)</span>, so <span class="mx">y=\dfrac{1}{x^2(\tan x+C)}</span>.</p>
+<p><span class="mx">\dfrac1x\,y'+\dfrac{2}{x^2}\,y=-x\sec^2x\,y^2</span>.</p>
+<div class="steps"><b>Adım 1</b><div>Multiply by <span class="mx">x</span> (coefficient of <span class="mx">y'</span> must be 1): <span class="mx">y'+\dfrac2x\,y=-x^2\sec^2x\;y^2</span> → Bernoulli, <span class="mx">n=2</span>.</div>
+<b>Adım 2</b><div><span class="mx">u=y^{1-2}=y^{-1}</span>, <span class="mx">u'=-y^{-2}y'</span>.</div>
+<b>Adım 3</b><div>Divide by <span class="mx">y^2</span>: <span class="mx">y^{-2}y'+\dfrac2x\,y^{-1}=-x^2\sec^2x</span>, i.e. <span class="mx">-u'+\dfrac2xu=-x^2\sec^2x</span>. Multiply by <span class="mx">-1</span>:
+<div class="mathblock"><span class="mx d">\boxed{\frac{du}{dx}-\frac2x\,u=x^2\sec^2x}</span></div></div>
+<b>Adım 4</b><div>Finish: <span class="mx">\lambda=e^{-2\ln x}=x^{-2}</span>, <span class="mx">\left(\dfrac{u}{x^2}\right)'=\sec^2x\Rightarrow\dfrac{u}{x^2}=\tan x+C</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac1u=\dfrac{1}{x^2(\tan x+C)}</span></span> and <span class="mx">y\equiv0</span>
 </div>
 <div class="box ex"><span class="lab">Example 3 (YTÜ 2016) — <span class="mx">y^3y'+\dfrac{y^4}{2x}-x=0,\ y(1)=2</span></span>
-<p><span class="mx">y'+\dfrac{1}{2x}y=xy^{-3}</span>: Bernoulli with <span class="mx">n=-3</span>, so <span class="mx">z=y^{1-(-3)}=y^4</span>, <span class="mx">z'=4y^3y'</span>:</p>
-<div class="mathblock"><span class="mx d">\frac{z'}{4}+\frac{z}{2x}=x\ \Rightarrow\ z'+\frac2xz=4x,\qquad\lambda=x^2,\quad(x^2z)'=4x^3 .</span></div>
-<p><span class="mx">x^2z=x^4+K\Rightarrow y^4=x^2+\dfrac{K}{x^2}</span>. <span class="mx">y(1)=2</span>: <span class="mx">16=1+K</span>, <span class="mx">K=15</span>. <span class="ansbox"><span class="mx">y^4=\dfrac{x^4+15}{x^2}</span></span></p>
+<div class="steps"><b>Adım 1</b><div>Divide by <span class="mx">y^3</span>: <span class="mx">y'+\dfrac{1}{2x}y=xy^{-3}</span>. Bernoulli with <span class="mx">n=-3</span>.</div>
+<b>Adım 2</b><div><span class="mx">z=y^{1-(-3)}=y^4</span>, <span class="mx">z'=4y^3y'\Rightarrow y^3y'=\dfrac{z'}4</span>. In the original equation: <span class="mx">\dfrac{z'}{4}+\dfrac{z}{2x}=x</span>.</div>
+<b>Adım 3</b><div>Multiply by 4: <span class="mx">z'+\dfrac2xz=4x</span>. <span class="mx">\lambda=e^{2\ln x}=x^2</span>: <span class="mx">(x^2z)'=4x^3</span>.</div>
+<b>Adım 4</b><div><span class="mx">x^2z=x^4+K\Rightarrow y^4=x^2+\dfrac{K}{x^2}</span>.</div>
+<b>Adım 5</b><div><span class="mx">y(1)=2</span>: <span class="mx">16=1+K\Rightarrow K=15</span>.</div></div>
+<span class="ansbox"><span class="mx">y^4=\dfrac{x^4+15}{x^2}</span></span>
+<p class="trn"><span class="mx">n</span> negatif olduğunda <span class="mx">y\equiv0</span> çözüm değildir (<span class="mx">y^{-3}</span> tanımsız).</p>
 </div>
 
 <h3 class="ch" id="u7-ricc">The Riccati equation</h3>
@@ -55,17 +69,50 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">x(x-1)y'-(2x+1)y+y^2+2x=0</span>, <span class="mx">\ y_1=x</span></span>
-<p>Check: <span class="mx">x(x-1)\cdot1-(2x+1)x+x^2+2x=x^2-x-2x^2-x+x^2+2x=0</span> ✓.</p>
-<p><span class="mx">y=x+\dfrac1u</span>, <span class="mx">y'=1-\dfrac{u'}{u^2}</span>:</p>
-<div class="mathblock"><span class="mx d">x(x-1)\left(1-\frac{u'}{u^2}\right)-(2x+1)\left(x+\frac1u\right)+\left(x+\frac1u\right)^2+2x=0 .</span></div>
-<p>The terms without <span class="mx">u</span> cancel (that is <span class="mx">y_1</span> being a solution). What remains, multiplied by <span class="mx">-\dfrac{u^2}{x(x-1)}</span>:</p>
-<div class="mathblock"><span class="mx d">u'+\frac{1}{x(x-1)}u=\frac{1}{x(x-1)}\qquad\text{(linear in }u).</span></div>
-<p><span class="mx">\lambda=e^{\int\frac{dx}{x(x-1)}}=e^{\ln\left|\frac{x-1}{x}\right|}=\dfrac{x-1}{x}</span>, <span class="mx">\;(\lambda u)'=\dfrac{1}{x^2}\Rightarrow\dfrac{x-1}{x}u=-\dfrac1x+c\Rightarrow u=\dfrac{cx-1}{x-1}</span>.</p>
+<div class="steps"><b>Adım 1</b><div><strong>Check <span class="mx">y_1</span>.</strong> <span class="mx">y_1'=1</span>: <span class="mx">x(x-1)\cdot1-(2x+1)x+x^2+2x=x^2-x-2x^2-x+x^2+2x=0</span> ✓.</div>
+<b>Adım 2</b><div><strong>Substitute</strong> <span class="mx">y=x+\dfrac1u</span>, <span class="mx">y'=1-\dfrac{u'}{u^2}</span>, <span class="mx">y^2=x^2+\dfrac{2x}{u}+\dfrac1{u^2}</span>:
+<div class="mathblock"><span class="mx d">x(x-1)\left(1-\frac{u'}{u^2}\right)-(2x+1)\left(x+\frac1u\right)+x^2+\frac{2x}{u}+\frac1{u^2}+2x=0 .</span></div></div>
+<b>Adım 3</b><div><strong>Sort by powers of <span class="mx">1/u</span>.</strong>
+<ul><li>no <span class="mx">u</span>: <span class="mx">x(x-1)-(2x+1)x+x^2+2x=0</span> (Step 1);</li>
+<li><span class="mx">\frac1u</span>: <span class="mx">-(2x+1)+2x=-1</span>;</li>
+<li><span class="mx">\frac1{u^2}</span>: <span class="mx">-x(x-1)u'+1</span>.</li></ul>
+So <span class="mx">-\dfrac{x(x-1)u'}{u^2}-\dfrac1u+\dfrac1{u^2}=0</span>.</div>
+<b>Adım 4</b><div>Multiply by <span class="mx">-\dfrac{u^2}{x(x-1)}</span>:
+<div class="mathblock"><span class="mx d">u'+\frac{1}{x(x-1)}u=\frac{1}{x(x-1)}\qquad\text{(linear in }u).</span></div></div>
+<b>Adım 5</b><div><strong>Integrating factor.</strong> <span class="mx">\dfrac1{x(x-1)}=\dfrac1{x-1}-\dfrac1x</span>, so <span class="mx">\int\dfrac{dx}{x(x-1)}=\ln\left|\dfrac{x-1}{x}\right|</span> and <span class="mx">\lambda=\dfrac{x-1}{x}</span>.</div>
+<b>Adım 6</b><div><span class="mx">(\lambda u)'=\dfrac{x-1}{x}\cdot\dfrac{1}{x(x-1)}=\dfrac{1}{x^2}\Rightarrow\dfrac{x-1}{x}u=-\dfrac1x+c=\dfrac{cx-1}{x}\Rightarrow u=\dfrac{cx-1}{x-1}</span>.</div>
+<b>Adım 7</b><div><span class="mx">y=x+\dfrac1u</span>.</div></div>
 <span class="ansbox"><span class="mx">y=x+\dfrac{x-1}{cx-1}</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 5 (YTÜ exam) — <span class="mx">y'=1+t^2-2ty+y^2</span>, <span class="mx">\ y_1(t)=t</span></span>
-<p><span class="mx">y=t+\frac1u</span>, <span class="mx">y'=1-\frac{u'}{u^2}</span>:</p>
-<div class="mathblock"><span class="mx d">1-\frac{u'}{u^2}=1+t^2-2t\left(t+\frac1u\right)+\left(t+\frac1u\right)^2=1+\frac1{u^2}\ \Rightarrow\ u'=-1\ \Rightarrow\ u=C-t .</span></div>
+<div class="steps"><b>Adım 1</b><div>Check: <span class="mx">y_1'=1</span> and <span class="mx">1+t^2-2t^2+t^2=1</span> ✓.</div>
+<b>Adım 2</b><div><span class="mx">y=t+\frac1u</span>, <span class="mx">y'=1-\frac{u'}{u^2}</span>. Right side: <span class="mx">1+t^2-2t^2-\frac{2t}{u}+t^2+\frac{2t}{u}+\frac1{u^2}=1+\frac1{u^2}</span>.</div>
+<b>Adım 3</b><div><span class="mx">1-\dfrac{u'}{u^2}=1+\dfrac{1}{u^2}\Rightarrow-u'=1\Rightarrow u'=-1\Rightarrow u=C-t</span>.</div></div>
 <span class="ansbox"><span class="mx">y=t+\dfrac{1}{C-t}</span></span>
+<p class="trn">Sağ taraf <span class="mx">1+(y-t)^2</span> diye de yazılabilir; <span class="mx">w=y-t</span> ile <span class="mx">w'=w^2</span> ayrılabilir denklemi çıkar, aynı cevap.</p>
+</div>
+
+<div class="box prac"><span class="lab">Practice — Bernoulli and Riccati (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">y'-y=-y^2</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">n=2</span>, <span class="mx">v=y^{-1}</span>, <span class="mx">v'=-y^{-2}y'</span>. Divide by <span class="mx">y^2</span>: <span class="mx">y^{-2}y'-y^{-1}=-1\Rightarrow-v'-v=-1\Rightarrow v'+v=1</span>.</p>
+<p><span class="mx">(e^xv)'=e^x\Rightarrow v=1+Ce^{-x}</span>.</p>
+<span class="ans"><span class="mx">y=\dfrac{1}{1+Ce^{-x}}</span>, and <span class="mx">y\equiv0</span></span>
+<p class="trn">Bu lojistik denklemdir; ayrılabilir olarak da çözülür.</p></div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">xy'+y=x^2y^2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">y'+\frac1xy=xy^2</span>, <span class="mx">n=2</span>, <span class="mx">v=y^{-1}</span>: <span class="mx">-v'+\frac1xv=x\Rightarrow v'-\frac1xv=-x</span>.</p>
+<p><span class="mx">\lambda=\frac1x</span>: <span class="mx">\left(\frac vx\right)'=-1\Rightarrow\frac vx=-x+C\Rightarrow v=-x^2+Cx</span>.</p>
+<span class="ans"><span class="mx">y=\dfrac{1}{Cx-x^2}</span>, and <span class="mx">y\equiv0</span></span></div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y'+\dfrac{y}{x}=\sqrt y\ (x,y&gt;0)</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">n=\frac12</span>, <span class="mx">v=y^{1/2}</span>, <span class="mx">v'=\frac12y^{-1/2}y'</span>. Divide by <span class="mx">y^{1/2}</span>: <span class="mx">y^{-1/2}y'+\frac1xy^{1/2}=1\Rightarrow2v'+\frac vx=1\Rightarrow v'+\frac{1}{2x}v=\frac12</span>.</p>
+<p><span class="mx">\lambda=x^{1/2}</span>: <span class="mx">(\sqrt x\,v)'=\frac12\sqrt x\Rightarrow\sqrt x\,v=\frac13x^{3/2}+C\Rightarrow v=\frac x3+\frac{C}{\sqrt x}</span>.</p>
+<span class="ans"><span class="mx">\sqrt y=\dfrac x3+\dfrac{C}{\sqrt x}</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>Riccati: <span class="mx">y'=y^2-\dfrac{2}{x^2}</span>. Find a solution <span class="mx">y_1=\dfrac ax</span>, then the general solution. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">y_1'=-\frac{a}{x^2}</span>; <span class="mx">-\frac a{x^2}=\frac{a^2}{x^2}-\frac2{x^2}\Rightarrow a^2+a-2=0\Rightarrow a=1</span> or <span class="mx">a=-2</span>. Take <span class="mx">y_1=\frac1x</span>.</p>
+<p>Formula with <span class="mx">P=1,\ Q=0</span>: <span class="mx">u'+\frac2xu=-1</span>. <span class="mx">\lambda=x^2</span>: <span class="mx">(x^2u)'=-x^2\Rightarrow x^2u=-\frac{x^3}{3}+C\Rightarrow u=\frac{3C-x^3}{3x^2}</span>.</p>
+<span class="ans"><span class="mx">y=\dfrac1x+\dfrac{3x^2}{K-x^3}</span></span></div></details></div>
+<div class="pq"><span class="no">A5.</span>Riccati: <span class="mx">y'=-y^2+e^{2x}+e^x\ \ (y_1=e^x)</span>. Reduce to a linear equation. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Check: <span class="mx">y_1'=e^x</span>, <span class="mx">-e^{2x}+e^{2x}+e^x=e^x</span> ✓.</p>
+<p><span class="mx">P=-1,\ Q=0</span>: <span class="mx">u'+(2\cdot(-1)e^x)u=1\Rightarrow u'-2e^xu=1</span>.</p>
+<span class="ans"><span class="mx">u'-2e^xu=1,\quad y=e^x+\dfrac1u</span></span></div></details></div>
 </div>
 </section>

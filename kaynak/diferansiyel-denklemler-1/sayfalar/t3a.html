@@ -8,9 +8,10 @@
 <div class="q " id="t3a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t3a-s6">çözüme git ↓</a></div><p>Find all solutions of <span class="mx">y'=x(y^2-1)</span> and solve the IVPs (a) <span class="mx">y(0)=0</span>, (b) <span class="mx">y(0)=-1</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 3A · Separable Equations</summary><div class="inner">
 <div class="sol" id="t3a-s1"><a class="goto" href="#t3a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p>Separate: <span class="mx">\dfrac{dy}{1+y^2}=\dfrac{dx}{1+x^2}\Rightarrow\arctan y=\arctan x+c</span>.</p>
-<p>Take <span class="mx">\tan</span> of both sides with <span class="mx">C=\tan c</span> and <span class="mx">\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}</span>:</p>
+<p>Take <span class="mx">\tan</span> of both sides: <span class="mx">y=\tan(\arctan x+c)</span>. Use <span class="mx">\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}</span> with <span class="mx">\tan(\arctan x)=x</span> and <span class="mx">C=\tan c</span>:</p>
+<div class="mathblock"><span class="mx d">y=\frac{x+\tan c}{1-x\tan c}=\frac{x+C}{1-Cx}.</span></div>
 <span class="ansbox"><span class="mx">y=\dfrac{x+C}{1-Cx}</span></span> (plus <span class="mx">y=-1/x</span>, which corresponds to <span class="mx">C\to\infty</span>). <span class="mx">1+y^2</span> is never 0, so no constant solutions.</div>
-<div class="sol" id="t3a-s2"><a class="goto" href="#t3a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>For <span class="mx">y\ne1</span>: <span class="mx">\dfrac{dy}{y-1}=2x\,dx\Rightarrow\ln|y-1|=x^2+c\Rightarrow y-1=Ce^{x^2}</span>.</p>
+<div class="sol" id="t3a-s2"><a class="goto" href="#t3a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>For <span class="mx">y\ne1</span>: <span class="mx">\dfrac{dy}{y-1}=2x\,dx\Rightarrow\ln|y-1|=x^2+c\Rightarrow |y-1|=e^ce^{x^2}\Rightarrow y-1=Ce^{x^2}</span> (<span class="mx">C=\pm e^c</span>).</p>
 <p><span class="mx">y(0)=3\Rightarrow 2=C</span>: <span class="ansbox"><span class="mx">y=1+2e^{x^2}</span></span></p>
 <p>Constant solution: <span class="mx">y-1=0\Rightarrow y\equiv1</span> (it is the case <span class="mx">C=0</span> of the family).</p></div>
 <div class="sol" id="t3a-s3"><a class="goto" href="#t3a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">e^xe^y\dfrac{dy}{dx}=x\Rightarrow e^y\,dy=xe^{-x}\,dx</span>.</p>
@@ -24,7 +25,8 @@
 <p>Back-substitute: <span class="mx">x+y-\ln|x+y+1|=x+c</span>:</p>
 <span class="ansbox"><span class="mx">y-\ln|x+y+1|=c</span></span>. (Also <span class="mx">u=-1</span>, i.e. <span class="mx">y=-x-1</span>: <span class="mx">y'=-1</span>, <span class="mx">\frac1{x+y}=-1</span> ✓ — a lost solution.)</div>
 <div class="sol" id="t3a-s6"><a class="goto" href="#t3a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><p><span class="mx">\dfrac{dy}{y^2-1}=x\,dx</span>, <span class="mx">\;\dfrac1{y^2-1}=\dfrac12\left(\dfrac1{y-1}-\dfrac1{y+1}\right)</span>:</p>
-<div class="mathblock"><span class="mx d">\frac12\ln\left|\frac{y-1}{y+1}\right|=\frac{x^2}{2}+c\ \Rightarrow\ \frac{y-1}{y+1}=Ce^{x^2}\ \Rightarrow\ y=\frac{1+Ce^{x^2}}{1-Ce^{x^2}} .</span></div>
+<div class="mathblock"><span class="mx d">\frac12\ln\left|\frac{y-1}{y+1}\right|=\frac{x^2}{2}+c\ \Rightarrow\ \ln\left|\frac{y-1}{y+1}\right|=x^2+2c\ \Rightarrow\ \frac{y-1}{y+1}=Ce^{x^2}.</span></div>
+<p>Solve for <span class="mx">y</span>: <span class="mx">y-1=Ce^{x^2}y+Ce^{x^2}\Rightarrow y(1-Ce^{x^2})=1+Ce^{x^2}\Rightarrow y=\dfrac{1+Ce^{x^2}}{1-Ce^{x^2}}</span>.</p>
 <p>Constant solutions: <span class="mx">y=1</span> (<span class="mx">C=0</span>, included) and <strong><span class="mx">y=-1</span></strong> (not obtainable — lost).</p>
 <p><strong>(a)</strong> <span class="mx">0=\dfrac{1+C}{1-C}\Rightarrow C=-1</span>: <span class="ansbox"><span class="mx">y=\dfrac{1-e^{x^2}}{1+e^{x^2}}</span></span></p>
 <p><strong>(b)</strong> <span class="mx">-1=\dfrac{1+C}{1-C}\Rightarrow -1+C=1+C</span>, impossible. The answer is the lost solution <span class="ansbox"><span class="mx">y\equiv-1</span></span>.</p></div>

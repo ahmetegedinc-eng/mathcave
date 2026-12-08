@@ -1,4 +1,4 @@
-<section class="sheet" id="u5"><div class="tab ">Unit 5 · Konu Anlatımı</div><h2 class="title">5. Exact Equations and Integrating Factors<small>Tam diferansiyel denklemler, integral çarpanı λ(x), λ(y), xᵐyⁿ</small></h2>
+<section class="sheet" id="u5"><div class="tab ">Unit 5 · Konu Anlatımı</div><h2 class="title">5. Exact Equations and Integrating Factors<small>tam diferansiyel denklemler · integral çarpanı λ(x), λ(y), xᵐyⁿ · gruplama · adım adım örnekler ve alıştırmalar</small></h2>
 
 <h3 class="ch" id="u5-exact">Exact differential equations</h3>
 <p>If <span class="mx">z=f(x,y)</span>, its <strong>total differential</strong> is</p>
@@ -21,18 +21,28 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">2xy\,dx+(x^2-1)\,dy=0</span></span>
-<p><span class="mx">M_y=2x=N_x</span> ⇒ exact. <span class="mx">f=\int2xy\,dx+g(y)=x^2y+g(y)</span>. <span class="mx">\;f_y=x^2+g'(y)=x^2-1\Rightarrow g'=-1\Rightarrow g=-y+c_1</span>.</p>
+<div class="steps"><b>Adım 1</b><div><strong>Identify.</strong> <span class="mx">M=2xy</span> (coefficient of <span class="mx">dx</span>), <span class="mx">N=x^2-1</span> (coefficient of <span class="mx">dy</span>).</div>
+<b>Adım 2</b><div><strong>Test.</strong> <span class="mx">M_y=\frac{\partial}{\partial y}(2xy)=2x</span>, <span class="mx">N_x=\frac{\partial}{\partial x}(x^2-1)=2x</span>. Equal ⇒ exact.</div>
+<b>Adım 3</b><div><strong>Integrate <span class="mx">M</span> in <span class="mx">x</span></strong> (<span class="mx">y</span> constant): <span class="mx">f=\int2xy\,dx+g(y)=x^2y+g(y)</span>.</div>
+<b>Adım 4</b><div><strong>Match <span class="mx">N</span>.</strong> <span class="mx">f_y=x^2+g'(y)</span> must equal <span class="mx">x^2-1</span> ⇒ <span class="mx">g'(y)=-1</span> (only <span class="mx">y</span>, good) ⇒ <span class="mx">g=-y</span>.</div>
+<b>Adım 5</b><div><span class="mx">f=x^2y-y</span>; the solution is <span class="mx">f=c</span>.</div></div>
 <span class="ansbox"><span class="mx">x^2y-y=c</span></span>
-<p>Second way: <span class="mx">f=\int(x^2-1)\,dy+h(x)=x^2y-y+h(x)</span>, <span class="mx">f_x=2xy+h'(x)=2xy\Rightarrow h=c_1</span>. Same answer.</p>
+<p>Second way: <span class="mx">f=\int(x^2-1)\,dy+h(x)=x^2y-y+h(x)</span>, <span class="mx">f_x=2xy+h'(x)=2xy\Rightarrow h'=0</span>. Same answer.</p>
 </div>
 <div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">(e^{2y}-y\cos xy)\,dx+(2xe^{2y}-x\cos xy+2y)\,dy=0</span></span>
-<p><span class="mx">M_y=2e^{2y}-\cos xy+xy\sin xy</span>, <span class="mx">\;N_x=2e^{2y}-\cos xy+xy\sin xy</span> ⇒ exact.</p>
-<p><span class="mx">f=\int(e^{2y}-y\cos xy)\,dx+g(y)=xe^{2y}-\sin xy+g(y)</span>. <span class="mx">f_y=2xe^{2y}-x\cos xy+g'(y)=2xe^{2y}-x\cos xy+2y\Rightarrow g'=2y\Rightarrow g=y^2</span>.</p>
+<div class="steps"><b>Adım 1</b><div><strong>Test.</strong> <span class="mx">M_y=2e^{2y}-\big[1\cdot\cos xy+y\cdot(-\sin xy)\cdot x\big]=2e^{2y}-\cos xy+xy\sin xy</span> (product rule on <span class="mx">y\cos xy</span>).<br>
+<span class="mx">N_x=2e^{2y}-\big[\cos xy+x(-\sin xy)y\big]+0=2e^{2y}-\cos xy+xy\sin xy</span>. Equal ⇒ exact.</div>
+<b>Adım 2</b><div><strong>Integrate <span class="mx">M</span> in <span class="mx">x</span>.</strong> <span class="mx">\int e^{2y}dx=xe^{2y}</span>; <span class="mx">\int y\cos(xy)\,dx=\sin(xy)</span> (since <span class="mx">\frac{\partial}{\partial x}\sin xy=y\cos xy</span>). So <span class="mx">f=xe^{2y}-\sin xy+g(y)</span>.</div>
+<b>Adım 3</b><div><strong>Match <span class="mx">N</span>.</strong> <span class="mx">f_y=2xe^{2y}-x\cos xy+g'(y)=2xe^{2y}-x\cos xy+2y\Rightarrow g'=2y\Rightarrow g=y^2</span>.</div></div>
 <span class="ansbox"><span class="mx">xe^{2y}-\sin xy+y^2=c</span></span>
 </div>
 
 <div class="box ex"><span class="lab">Example 3 (quiz) — for which <span class="mx">a</span> is it exact?</span>
-<p><span class="mx">(e^x+ax)\,dy+(ye^x+y)\,dx=0</span>. Here <span class="mx">M=ye^x+y</span> (coefficient of <span class="mx">dx</span>), <span class="mx">N=e^x+ax</span>. <span class="mx">M_y=e^x+1</span>, <span class="mx">\;N_x=e^x+a</span> ⇒ <span class="mx">a=1</span>. Then <span class="mx">f=ye^x+xy=C</span>.</p>
+<p><span class="mx">(e^x+ax)\,dy+(ye^x+y)\,dx=0</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">M</span> is the coefficient of <span class="mx">dx</span>: <span class="mx">M=ye^x+y</span>; <span class="mx">N=e^x+ax</span>.</div>
+<b>Adım 2</b><div><span class="mx">M_y=e^x+1</span>, <span class="mx">N_x=e^x+a</span>. Exact ⇔ <span class="mx">e^x+1=e^x+a</span> ⇔ <span class="mx">a=1</span>.</div>
+<b>Adım 3</b><div>Solve with <span class="mx">a=1</span>: <span class="mx">f=\int(ye^x+y)\,dx=ye^x+xy+g(y)</span>, <span class="mx">f_y=e^x+x+g'=e^x+x\Rightarrow g'=0</span>.</div></div>
+<span class="ansbox"><span class="mx">a=1,\quad ye^x+xy=C</span></span>
 </div>
 <div class="box warn"><span class="lab">Careful</span>
 <p>Read which function multiplies <span class="mx">dx</span> — in the quiz the <span class="mx">dy</span> term was written <strong>first</strong>. <span class="mx">M</span> is always the coefficient of <span class="mx">dx</span>.</p>
@@ -48,6 +58,8 @@
 <p><strong>If <span class="mx">\lambda=\lambda(y)</span></strong> (<span class="mx">\lambda_x=0</span>): <span class="mx">\dfrac{\lambda'}{\lambda}=\dfrac{N_x-M_y}{M}</span>, which must depend <strong>only on <span class="mx">y</span></strong>:</p>
 <div class="mathblock"><span class="mx d">\lambda(y)=e^{\int\frac{N_x-M_y}{M}dy}</span></div>
 </div>
+<div class="box proof"><span class="lab">Where the first formula comes from</span>
+<p>Put <span class="mx">\lambda=\lambda(x)</span> into <span class="mx">\lambda_yM+\lambda M_y=\lambda_xN+\lambda N_x</span>: <span class="mx">\lambda_y=0</span>, <span class="mx">\lambda_x=\lambda'</span>, so <span class="mx">\lambda M_y=\lambda'N+\lambda N_x</span>, i.e. <span class="mx">\lambda(M_y-N_x)=\lambda'N</span>. Divide by <span class="mx">\lambda N</span>: <span class="mx">\dfrac{\lambda'}{\lambda}=\dfrac{M_y-N_x}{N}</span>. Integrate: <span class="mx">\ln\lambda=\int\frac{M_y-N_x}{N}dx</span>. The second formula is the same computation with the roles of <span class="mx">x,y</span> swapped.</p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — hangi çarpan?</span>
 <p>Önce <span class="mx">M_y-N_x</span> farkını hesapla. Sonra</p>
 <ul><li>farkı <span class="mx">N</span>'ye böl: sonuç <strong>sadece <span class="mx">x</span></strong> içeriyorsa <span class="mx">\lambda(x)=e^{\int(\cdot)dx}</span>;</li><li>farkın ters işaretlisini (<span class="mx">N_x-M_y</span>) <span class="mx">M</span>'ye böl: sonuç <strong>sadece <span class="mx">y</span></strong> içeriyorsa <span class="mx">\lambda(y)=e^{\int(\cdot)dy}</span>.</li></ul>
@@ -55,21 +67,29 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 4 (lecture) — <span class="mx">(x^2+y^2)\,dx+xy\,dy=0</span></span>
-<p><span class="mx">M_y=2y</span>, <span class="mx">N_x=y</span> → not exact. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-y}{x^2+y^2}</span> depends on <span class="mx">x</span> too ✗. <span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{y}{xy}=\dfrac1x</span> ✓.</p>
-<div class="mathblock"><span class="mx d">\lambda(x)=e^{\int\frac{dx}{x}}=x .</span></div>
-<p><span class="mx">(x^3+xy^2)\,dx+x^2y\,dy=0</span> is exact (<span class="mx">2xy=2xy</span>). <span class="mx">f=\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}+g(y)</span>, <span class="mx">f_y=x^2y+g'=x^2y\Rightarrow g=c_1</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">M_y=2y</span>, <span class="mx">N_x=y</span> → not exact. <span class="mx">M_y-N_x=y</span>.</div>
+<b>Adım 2</b><div>Try <span class="mx">\lambda(y)</span>: <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-y}{x^2+y^2}</span> contains <span class="mx">x</span> ✗. Try <span class="mx">\lambda(x)</span>: <span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{y}{xy}=\dfrac1x</span> ✓ (only <span class="mx">x</span>).</div>
+<b>Adım 3</b><div><span class="mx">\lambda(x)=e^{\int\frac{dx}{x}}=e^{\ln x}=x</span>.</div>
+<b>Adım 4</b><div>Multiply: <span class="mx">(x^3+xy^2)\,dx+x^2y\,dy=0</span>. Check: <span class="mx">(x^3+xy^2)_y=2xy</span>, <span class="mx">(x^2y)_x=2xy</span> ✓.</div>
+<b>Adım 5</b><div><span class="mx">f=\int(x^3+xy^2)\,dx=\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}+g(y)</span>, <span class="mx">f_y=x^2y+g'=x^2y\Rightarrow g'=0</span>.</div></div>
 <span class="ansbox"><span class="mx">\dfrac{x^4}{4}+\dfrac{x^2y^2}{2}=c</span></span>
+<p class="trn">Bu denklem homojen de (ikisi de 2. derece); <span class="mx">y=ux</span> ile de aynı sonuca varılır. Bir soruyu iki yoldan çözebilmek kontrol için iyidir.</p>
 </div>
 <div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">(xy+1)y\,dx+(2y-x)\,dy=0</span></span>
-<p><span class="mx">M=xy^2+y</span>: <span class="mx">M_y=2xy+1</span>, <span class="mx">N_x=-1</span>. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-2xy-2}{y(xy+1)}=-\dfrac2y</span> ✓.</p>
-<div class="mathblock"><span class="mx d">\lambda(y)=e^{-\int\frac2ydy}=y^{-2}.</span></div>
-<p><span class="mx">\left(x+\dfrac1y\right)dx+\left(\dfrac2y-\dfrac x{y^2}\right)dy=0</span> (exact). <span class="mx">f=\dfrac{x^2}{2}+\dfrac xy+g(y)</span>, <span class="mx">\;f_y=-\dfrac x{y^2}+g'=\dfrac2y-\dfrac x{y^2}\Rightarrow g=2\ln|y|</span>.</p>
-<span class="ansbox"><span class="mx">\dfrac{x^2}{2}+\dfrac xy+2\ln|y|=C</span></span> (and <span class="mx">y\equiv0</span>, where <span class="mx">\lambda</span> is undefined, is also a solution of the original equation).
+<div class="steps"><b>Adım 1</b><div><span class="mx">M=xy^2+y</span>: <span class="mx">M_y=2xy+1</span>. <span class="mx">N=2y-x</span>: <span class="mx">N_x=-1</span>. Not exact.</div>
+<b>Adım 2</b><div><span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{2xy+2}{2y-x}</span> ✗ (both variables). <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac{-1-2xy-1}{y(xy+1)}=\dfrac{-2(xy+1)}{y(xy+1)}=-\dfrac2y</span> ✓.</div>
+<b>Adım 3</b><div><span class="mx">\lambda(y)=e^{-\int\frac2ydy}=e^{-2\ln y}=y^{-2}</span>.</div>
+<b>Adım 4</b><div>Multiply by <span class="mx">y^{-2}</span>: <span class="mx">\left(x+\dfrac1y\right)dx+\left(\dfrac2y-\dfrac x{y^2}\right)dy=0</span>. Check: <span class="mx">\left(x+\frac1y\right)_y=-\frac1{y^2}</span>, <span class="mx">\left(\frac2y-\frac{x}{y^2}\right)_x=-\frac1{y^2}</span> ✓.</div>
+<b>Adım 5</b><div><span class="mx">f=\dfrac{x^2}{2}+\dfrac xy+g(y)</span>, <span class="mx">\;f_y=-\dfrac x{y^2}+g'=\dfrac2y-\dfrac x{y^2}\Rightarrow g'=\dfrac2y\Rightarrow g=2\ln|y|</span>.</div></div>
+<span class="ansbox"><span class="mx">\dfrac{x^2}{2}+\dfrac xy+2\ln|y|=C</span></span> (and <span class="mx">y\equiv0</span>, where <span class="mx">\lambda</span> is undefined, is also a solution of the original equation: <span class="mx">dy=0</span> and <span class="mx">M=0</span>).
 </div>
 
 <div class="box ex"><span class="lab">Example 6 (quiz) — find <span class="mx">a</span> so that <span class="mx">1/y^2</span> is an integrating factor</span>
-<p><span class="mx">ax^2y\,dx+(y+x^3)\,dy=0</span>. Multiply by <span class="mx">1/y^2</span>: <span class="mx">M=\dfrac{ax^2}{y}</span>, <span class="mx">N=\dfrac1y+\dfrac{x^3}{y^2}</span>.</p>
-<div class="mathblock"><span class="mx d">M_y=-\frac{ax^2}{y^2},\qquad N_x=\frac{3x^2}{y^2}\ \Rightarrow\ -a=3\ \Rightarrow\ \boxed{a=-3}</span></div>
+<p><span class="mx">ax^2y\,dx+(y+x^3)\,dy=0</span>.</p>
+<div class="steps"><b>Adım 1</b><div>Multiply by <span class="mx">1/y^2</span>: new <span class="mx">M=\dfrac{ax^2y}{y^2}=\dfrac{ax^2}{y}</span>, new <span class="mx">N=\dfrac{y+x^3}{y^2}=\dfrac1y+\dfrac{x^3}{y^2}</span>.</div>
+<b>Adım 2</b><div><span class="mx">M_y=ax^2\cdot\left(-\dfrac1{y^2}\right)=-\dfrac{ax^2}{y^2}</span>, <span class="mx">N_x=\dfrac{3x^2}{y^2}</span>.</div>
+<b>Adım 3</b><div>Equal ⇔ <span class="mx">-a=3</span>.</div></div>
+<span class="ansbox"><span class="mx">a=-3</span></span>
 </div>
 
 <h3 class="ch" id="u5-xmyn">Integrating factors of the form xᵐyⁿ, and grouping</h3>
@@ -77,15 +97,59 @@
 <p>Multiply by <span class="mx">x^my^n</span>, impose <span class="mx">(x^my^nM)_y=(x^my^nN)_x</span> and compare the coefficients of equal monomials. This gives linear equations for <span class="mx">m,n</span>.</p>
 </div>
 <div class="box ex"><span class="lab">Example 7 (YTÜ 2016) — <span class="mx">(4x+3y^2)\,dx+2xy\,dy=0</span>, <span class="mx">\lambda=x^n</span></span>
-<p><span class="mx">\big(x^n(4x+3y^2)\big)_y=6x^ny</span>, <span class="mx">\;(2x^{n+1}y)_x=2(n+1)x^ny</span> ⇒ <span class="mx">6=2(n+1)\Rightarrow n=2</span>. (Or: <span class="mx">\frac{M_y-N_x}{N}=\frac{6y-2y}{2xy}=\frac2x\Rightarrow\lambda=x^2</span>.)</p>
-<p><span class="mx">(4x^3+3x^2y^2)\,dx+2x^3y\,dy=0</span>: <span class="mx">f=x^4+x^3y^2+g(y)</span>, <span class="mx">f_y=2x^3y+g'=2x^3y\Rightarrow g=K</span>.</p>
+<div class="steps"><b>Adım 1</b><div>New <span class="mx">M=4x^{n+1}+3x^ny^2</span>, new <span class="mx">N=2x^{n+1}y</span>.</div>
+<b>Adım 2</b><div><span class="mx">M_y=6x^ny</span>, <span class="mx">N_x=2(n+1)x^ny</span>. Equal ⇔ <span class="mx">6=2(n+1)\Rightarrow n=2</span>. (Or: <span class="mx">\frac{M_y-N_x}{N}=\frac{6y-2y}{2xy}=\frac2x\Rightarrow\lambda=e^{2\ln x}=x^2</span>.)</div>
+<b>Adım 3</b><div><span class="mx">(4x^3+3x^2y^2)\,dx+2x^3y\,dy=0</span>: <span class="mx">f=\int(4x^3+3x^2y^2)dx=x^4+x^3y^2+g(y)</span>.</div>
+<b>Adım 4</b><div><span class="mx">f_y=2x^3y+g'=2x^3y\Rightarrow g'=0</span>.</div></div>
 <span class="ansbox"><span class="mx">x^4+x^3y^2=C</span></span>
+</div>
+<div class="box ex"><span class="lab">Example 8 — two exponents: <span class="mx">(3y+4xy^2)\,dx+(2x+3x^2y)\,dy=0</span>, <span class="mx">\lambda=x^my^n</span></span>
+<div class="steps"><b>Adım 1</b><div>Multiply: <span class="mx">M=3x^my^{n+1}+4x^{m+1}y^{n+2}</span>, <span class="mx">N=2x^{m+1}y^n+3x^{m+2}y^{n+1}</span>.</div>
+<b>Adım 2</b><div><span class="mx">M_y=3(n+1)x^my^n+4(n+2)x^{m+1}y^{n+1}</span>,<br><span class="mx">N_x=2(m+1)x^my^n+3(m+2)x^{m+1}y^{n+1}</span>.</div>
+<b>Adım 3</b><div>Compare the coefficients of <span class="mx">x^my^n</span> and of <span class="mx">x^{m+1}y^{n+1}</span>:
+<div class="mathblock"><span class="mx d">3(n+1)=2(m+1),\qquad 4(n+2)=3(m+2)\ \iff\ 2m-3n=1,\quad 3m-4n=2 .</span></div></div>
+<b>Adım 4</b><div>Solve: from the first <span class="mx">m=\frac{1+3n}{2}</span>; put in the second: <span class="mx">\frac{3+9n}{2}-4n=2\Rightarrow 3+9n-8n=4\Rightarrow n=1</span>, <span class="mx">m=2</span>.</div>
+<b>Adım 5</b><div><span class="mx">\lambda=x^2y</span>: <span class="mx">(3x^2y^2+4x^3y^3)\,dx+(2x^3y+3x^4y^2)\,dy=0</span>. <span class="mx">f=x^3y^2+x^4y^3+g(y)</span>, <span class="mx">f_y=2x^3y+3x^4y^2+g'</span> ⇒ <span class="mx">g'=0</span>.</div></div>
+<span class="ansbox"><span class="mx">x^3y^2+x^4y^3=C</span></span>
 </div>
 <div class="box note"><span class="lab">Useful exact combinations (grouping)</span>
 <div class="mathblock"><span class="mx d">x\,dy+y\,dx=d(xy),\qquad \frac{x\,dy-y\,dx}{x^2}=d\!\left(\frac yx\right),\qquad \frac{x\,dy-y\,dx}{x^2+y^2}=d\!\left(\arctan\frac yx\right),\qquad \frac{x\,dx+y\,dy}{x^2+y^2}=d\big(\tfrac12\ln(x^2+y^2)\big).</span></div>
 <p>If you see <span class="mx">x\,dy-y\,dx</span> in an equation, try dividing by <span class="mx">x^2</span>, <span class="mx">y^2</span>, <span class="mx">xy</span> or <span class="mx">x^2+y^2</span>.</p>
 </div>
+<div class="box ex"><span class="lab">Example 9 — grouping: <span class="mx">x\,dy-y\,dx=x^2\,dx</span></span>
+<div class="steps"><b>Adım 1</b><div>The left side is the numerator of <span class="mx">d(y/x)</span>. Divide by <span class="mx">x^2</span>: <span class="mx">\dfrac{x\,dy-y\,dx}{x^2}=dx</span>.</div>
+<b>Adım 2</b><div>So <span class="mx">d\!\left(\dfrac yx\right)=dx</span>; integrate: <span class="mx">\dfrac yx=x+c</span>.</div></div>
+<span class="ansbox"><span class="mx">y=x^2+cx</span></span>
+</div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p><span class="mx">\lambda(x)</span> veya <span class="mx">\lambda(y)</span> çıkmıyorsa soru genelde "<strong><span class="mx">x^my^n</span> biçiminde</strong> bir çarpan bulun" der. Çarp, çapraz türevleri eşitle, aynı <span class="mx">x^ay^b</span> terimlerinin katsayılarını eşitle: iki bilinmeyenli lineer sistem çıkar. Quizdeki gibi "hangi <span class="mx">a</span> için şu çarpan işe yarar?" sorusunda da aynı fikir: çarp, <span class="mx">M_y=N_x</span> yaz, <span class="mx">a</span>'yı bul.</p>
+</div>
+
+<div class="box prac"><span class="lab">Practice — exact equations and integrating factors (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">(2x+y)\,dx+(x+2y)\,dy=0</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">M_y=1=N_x</span>. <span class="mx">f=x^2+xy+g(y)</span>, <span class="mx">f_y=x+g'=x+2y\Rightarrow g=y^2</span>.</p>
+<span class="ans"><span class="mx">x^2+xy+y^2=C</span></span></div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">(y\cos x+2xe^y)\,dx+(\sin x+x^2e^y-1)\,dy=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">M_y=\cos x+2xe^y</span>, <span class="mx">N_x=\cos x+2xe^y</span> ✓.</p>
+<p><span class="mx">f=y\sin x+x^2e^y+g(y)</span>, <span class="mx">f_y=\sin x+x^2e^y+g'=\sin x+x^2e^y-1\Rightarrow g=-y</span>.</p>
+<span class="ans"><span class="mx">y\sin x+x^2e^y-y=C</span></span></div></details></div>
+<div class="pq"><span class="no">A3.</span>Find an integrating factor and solve <span class="mx">y\,dx+(2x-ye^y)\,dy=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">M_y=1</span>, <span class="mx">N_x=2</span>. <span class="mx">\dfrac{N_x-M_y}{M}=\dfrac1y</span> ✓ ⇒ <span class="mx">\lambda=e^{\ln y}=y</span>.</p>
+<p><span class="mx">y^2\,dx+(2xy-y^2e^y)\,dy=0</span>: <span class="mx">2y=2y</span> ✓. <span class="mx">f=xy^2+g(y)</span>, <span class="mx">f_y=2xy+g'=2xy-y^2e^y\Rightarrow g'=-y^2e^y</span>.</p>
+<p>By parts twice: <span class="mx">\int y^2e^ydy=(y^2-2y+2)e^y</span>.</p>
+<span class="ans"><span class="mx">xy^2-(y^2-2y+2)e^y=C</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>Solve <span class="mx">(x^2+y^2+x)\,dx+xy\,dy=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">M_y=2y</span>, <span class="mx">N_x=y</span>; <span class="mx">\dfrac{M_y-N_x}{N}=\dfrac{y}{xy}=\dfrac1x\Rightarrow\lambda=x</span>.</p>
+<p><span class="mx">(x^3+xy^2+x^2)\,dx+x^2y\,dy=0</span>: <span class="mx">f=\frac{x^4}{4}+\frac{x^2y^2}{2}+\frac{x^3}{3}+g(y)</span>, <span class="mx">f_y=x^2y+g'\Rightarrow g'=0</span>.</p>
+<span class="ans"><span class="mx">3x^4+6x^2y^2+4x^3=C</span></span>
+<p class="trn">12 ile çarpıp kesirlerden kurtulduk; <span class="mx">C</span> keyfi olduğu için sorun değil.</p></div></details></div>
+<div class="pq"><span class="no">A5.</span>For which <span class="mx">k</span> is <span class="mx">(ye^{2xy}+x)\,dx+kxe^{2xy}\,dy=0</span> exact? Solve it. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">M_y=e^{2xy}+2xye^{2xy}</span>, <span class="mx">N_x=k(e^{2xy}+2xye^{2xy})</span> ⇒ <span class="mx">k=1</span>.</p>
+<p><span class="mx">f=\int(ye^{2xy}+x)dx=\frac12e^{2xy}+\frac{x^2}{2}+g(y)</span>, <span class="mx">f_y=xe^{2xy}+g'=xe^{2xy}\Rightarrow g'=0</span>.</p>
+<span class="ans"><span class="mx">k=1,\quad e^{2xy}+x^2=C</span></span></div></details></div>
+<div class="pq"><span class="no">A6.</span>Solve <span class="mx">y\,dx-x\,dy+(x^2+y^2)\,dx=0</span> by grouping. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Divide by <span class="mx">x^2+y^2</span>: <span class="mx">\dfrac{y\,dx-x\,dy}{x^2+y^2}+dx=0</span>.</p>
+<p><span class="mx">\dfrac{x\,dy-y\,dx}{x^2+y^2}=d\left(\arctan\frac yx\right)</span>, so the first term is <span class="mx">-d\left(\arctan\frac yx\right)</span>: <span class="mx">-d\left(\arctan\frac yx\right)+dx=0</span>.</p>
+<span class="ans"><span class="mx">\arctan\dfrac yx=x+C</span>, i.e. <span class="mx">y=x\tan(x+C)</span></span></div></details></div>
 </div>
 </section>

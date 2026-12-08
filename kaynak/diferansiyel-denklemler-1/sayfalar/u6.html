@@ -1,4 +1,4 @@
-<section class="sheet" id="u6"><div class="tab ">Unit 6 · Konu Anlatımı</div><h2 class="title">6. First-Order Linear Equations<small>İntegral çarpanı yöntemi, parametrelerin değişimi, x'e göre lineer denklemler</small></h2>
+<section class="sheet" id="u6"><div class="tab ">Unit 6 · Konu Anlatımı</div><h2 class="title">6. First-Order Linear Equations<small>integral çarpanı yöntemi · parametrelerin değişimi · x'e göre lineer denklemler · adım adım örnekler ve alıştırmalar</small></h2>
 
 <h3 class="ch" id="u6-def">Standard form</h3>
 <p>The general linear equation of order <span class="mx">n</span> is <span class="mx">a_n(x)y^{(n)}+\dots+a_1(x)y'+a_0(x)y=g(x)</span>. For <span class="mx">n=1</span>:</p>
@@ -18,18 +18,27 @@
 </div>
 
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">x\dfrac{dy}{dx}-4y=x^6e^x</span></span>
-<p>Standard form: <span class="mx">y'-\dfrac4xy=x^5e^x</span>. <span class="mx">\;\lambda=e^{-\int\frac4xdx}=e^{-4\ln x}=x^{-4}</span>.</p>
-<div class="mathblock"><span class="mx d">(x^{-4}y)'=xe^x\ \Rightarrow\ x^{-4}y=\int xe^x\,dx=xe^x-e^x+c .</span></div>
+<div class="steps"><b>Adım 1</b><div><strong>Standard form.</strong> Divide by <span class="mx">x</span>: <span class="mx">y'-\dfrac4xy=x^5e^x</span>. So <span class="mx">P=-\dfrac4x</span>, <span class="mx">F=x^5e^x</span>.</div>
+<b>Adım 2</b><div><strong>Integrating factor.</strong> <span class="mx">\int P\,dx=-4\ln x</span>, <span class="mx">\lambda=e^{-4\ln x}=e^{\ln x^{-4}}=x^{-4}</span>.</div>
+<b>Adım 3</b><div><strong>Multiply.</strong> <span class="mx">x^{-4}y'-4x^{-5}y=x^{-4}\cdot x^5e^x=xe^x</span>. The left side is <span class="mx">(x^{-4}y)'</span> (product rule: <span class="mx">(x^{-4})'=-4x^{-5}</span>).</div>
+<b>Adım 4</b><div><strong>Integrate</strong> (by parts, <span class="mx">u=x,\ dv=e^xdx</span>): <span class="mx">x^{-4}y=\int xe^x\,dx=xe^x-\int e^xdx=xe^x-e^x+c</span>.</div>
+<b>Adım 5</b><div><strong>Multiply by <span class="mx">x^4</span>.</strong></div></div>
 <span class="ansbox"><span class="mx">y=x^5e^x-x^4e^x+cx^4</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">x\dfrac{dy}{dx}+(2x+1)y=xe^{-2x}</span></span>
-<p><span class="mx">y'+\left(2+\dfrac1x\right)y=e^{-2x}</span>, <span class="mx">\;\lambda=e^{2x+\ln x}=xe^{2x}</span>.</p>
-<div class="mathblock"><span class="mx d">(xe^{2x}y)'=xe^{2x}e^{-2x}=x\ \Rightarrow\ xe^{2x}y=\frac{x^2}{2}+c\ \Rightarrow\ \boxed{y=\frac x2e^{-2x}+\frac cxe^{-2x}}</span></div>
+<div class="steps"><b>Adım 1</b><div>Divide by <span class="mx">x</span>: <span class="mx">y'+\left(2+\dfrac1x\right)y=e^{-2x}</span>.</div>
+<b>Adım 2</b><div><span class="mx">\int P\,dx=2x+\ln x</span>, <span class="mx">\lambda=e^{2x+\ln x}=e^{2x}\cdot e^{\ln x}=xe^{2x}</span>.</div>
+<b>Adım 3</b><div><span class="mx">(xe^{2x}y)'=xe^{2x}\cdot e^{-2x}=x</span>.</div>
+<b>Adım 4</b><div>Integrate: <span class="mx">xe^{2x}y=\dfrac{x^2}{2}+c</span>. Divide by <span class="mx">xe^{2x}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac x2e^{-2x}+\dfrac cxe^{-2x}</span></span>
 </div>
 <div class="box ex"><span class="lab">Example 3 (lecture) — IVP <span class="mx">(x^2+1)\dfrac{dy}{dx}+4xy=x,\ y(2)=1</span></span>
-<p><span class="mx">y'+\dfrac{4x}{x^2+1}y=\dfrac{x}{x^2+1}</span>, <span class="mx">\;\lambda=e^{2\ln(x^2+1)}=(x^2+1)^2</span>.</p>
-<div class="mathblock"><span class="mx d">\big((x^2+1)^2y\big)'=x(x^2+1)=x^3+x\ \Rightarrow\ (x^2+1)^2y=\frac{x^4}{4}+\frac{x^2}{2}+c .</span></div>
-<p><span class="mx">y(2)=1</span>: <span class="mx">25=4+2+c\Rightarrow c=19</span>. <span class="ansbox"><span class="mx">y=\dfrac{x^4+2x^2}{4(x^2+1)^2}+\dfrac{19}{(x^2+1)^2}</span></span></p>
+<div class="steps"><b>Adım 1</b><div>Divide by <span class="mx">x^2+1</span>: <span class="mx">y'+\dfrac{4x}{x^2+1}y=\dfrac{x}{x^2+1}</span>.</div>
+<b>Adım 2</b><div><span class="mx">\int\dfrac{4x}{x^2+1}dx=2\int\dfrac{2x}{x^2+1}dx=2\ln(x^2+1)</span>, so <span class="mx">\lambda=e^{2\ln(x^2+1)}=(x^2+1)^2</span>.</div>
+<b>Adım 3</b><div><span class="mx">\big((x^2+1)^2y\big)'=(x^2+1)^2\cdot\dfrac{x}{x^2+1}=x(x^2+1)=x^3+x</span>.</div>
+<b>Adım 4</b><div>Integrate: <span class="mx">(x^2+1)^2y=\dfrac{x^4}{4}+\dfrac{x^2}{2}+c</span>.</div>
+<b>Adım 5</b><div><span class="mx">y(2)=1</span>: <span class="mx">(4+1)^2\cdot1=\dfrac{16}{4}+\dfrac42+c\Rightarrow 25=4+2+c\Rightarrow c=19</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac{x^4+2x^2}{4(x^2+1)^2}+\dfrac{19}{(x^2+1)^2}</span></span>
 </div>
 
 <h3 class="ch" id="u6-vp">Method 2: variation of parameters</h3>
@@ -39,8 +48,14 @@
 <p>remains.</p>
 <ol><li><span class="mx">y=y_c+y_p</span>.</li></ol>
 </div>
+<div class="box proof"><span class="lab">Why the <span class="mx">c(x)</span>-terms cancel</span>
+<p><span class="mx">y_p=c\,y_1\Rightarrow y_p'=c'y_1+c\,y_1'</span>. Then <span class="mx">y_p'+Py_p=c'y_1+c\,(y_1'+Py_1)=c'y_1+c\cdot0=c'y_1</span>. So the equation <span class="mx">y_p'+Py_p=F</span> becomes simply <span class="mx">c'y_1=F</span>.</p></div>
 <div class="box ex"><span class="lab">Example 4 (lecture, 2nd way) — <span class="mx">x\,y'-4y=x^6e^x</span></span>
-<p>Homogeneous: <span class="mx">y'-\frac4xy=0\Rightarrow\ln y=4\ln x+c\Rightarrow y_c=cx^4</span>. <span class="mx">y_p=c(x)x^4</span>: <span class="mx">c'(x)x^4=x^5e^x\Rightarrow c'=xe^x\Rightarrow c(x)=(x-1)e^x</span>, so <span class="mx">y_p=(x^5-x^4)e^x</span>.</p>
+<div class="steps"><b>Adım 1</b><div><strong>Homogeneous part.</strong> <span class="mx">y'-\frac4xy=0\Rightarrow\dfrac{dy}{y}=\dfrac{4\,dx}{x}\Rightarrow\ln|y|=4\ln|x|+c\Rightarrow y_c=cx^4</span>, <span class="mx">y_1=x^4</span>.</div>
+<b>Adım 2</b><div><strong>Vary.</strong> <span class="mx">y_p=c(x)x^4</span>, <span class="mx">y_p'=c'x^4+4cx^3</span>. Substitute into <span class="mx">y'-\frac4xy=x^5e^x</span>:
+<div class="mathblock"><span class="mx d">c'x^4+4cx^3-\frac4x\,c\,x^4=c'x^4+4cx^3-4cx^3=c'x^4=x^5e^x .</span></div></div>
+<b>Adım 3</b><div><span class="mx">c'=xe^x\Rightarrow c(x)=\int xe^xdx=(x-1)e^x</span> (no constant needed here).</div>
+<b>Adım 4</b><div><span class="mx">y_p=(x-1)e^x\cdot x^4=(x^5-x^4)e^x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=cx^4+(x^5-x^4)e^x</span></span> — same as Example 1.
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
@@ -51,10 +66,37 @@
 <p>Sometimes the equation is nonlinear in <span class="mx">y</span> but <strong>linear in <span class="mx">x</span></strong> when <span class="mx">x</span> is taken as the dependent variable:</p>
 <div class="mathblock"><span class="mx d">\frac{dx}{dy}+P(y)\,x=Q(y),\qquad \lambda(y)=e^{\int P(y)\,dy}.</span></div>
 <div class="box ex"><span class="lab">Example 5 (lecture) — <span class="mx">y^2\,dx+(3xy-1)\,dy=0</span></span>
-<p><span class="mx">\dfrac{dy}{dx}=\dfrac{y^2}{1-3xy}</span> — not linear in <span class="mx">y</span>. Flip: <span class="mx">\dfrac{dx}{dy}=\dfrac{1-3xy}{y^2}\Rightarrow\dfrac{dx}{dy}+\dfrac3yx=\dfrac1{y^2}</span> — linear in <span class="mx">x</span>. <span class="mx">\lambda=e^{3\ln y}=y^3</span>: <span class="mx">(y^3x)'=y\Rightarrow y^3x=\dfrac{y^2}{2}+c</span>.</p>
+<div class="steps"><b>Adım 1</b><div>As an equation for <span class="mx">y(x)</span>: <span class="mx">\dfrac{dy}{dx}=\dfrac{y^2}{1-3xy}</span> — not linear in <span class="mx">y</span> (<span class="mx">y^2</span>, <span class="mx">xy</span> in a denominator).</div>
+<b>Adım 2</b><div>Flip: <span class="mx">\dfrac{dx}{dy}=\dfrac{1-3xy}{y^2}=\dfrac1{y^2}-\dfrac3yx</span>, i.e. <span class="mx">\dfrac{dx}{dy}+\dfrac3yx=\dfrac1{y^2}</span> — linear in <span class="mx">x</span>, <span class="mx">P(y)=\frac3y</span>.</div>
+<b>Adım 3</b><div><span class="mx">\lambda=e^{\int\frac3ydy}=e^{3\ln y}=y^3</span>.</div>
+<b>Adım 4</b><div><span class="mx">\dfrac{d}{dy}(y^3x)=y^3\cdot\dfrac1{y^2}=y\Rightarrow y^3x=\dfrac{y^2}{2}+c</span>.</div>
+<b>Adım 5</b><div>Divide by <span class="mx">y^3</span>.</div></div>
 <span class="ansbox"><span class="mx">x=\dfrac1{2y}+\dfrac{c}{y^3}</span></span>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p><span class="mx">x</span> sadece birinci kuvvetten ve tek başına geçiyor ama <span class="mx">y</span> karışık durumdaysa denklemi <span class="mx">dx/dy</span> cinsinden yaz. O zaman <span class="mx">x(y)</span> için lineer denklem olur; integral çarpanı bu sefer <span class="mx">y</span>'ye bağlıdır. Ünite 8'deki Lagrange denklemi de tam olarak bu fikirle çözülüyor.</p>
+</div>
+
+<div class="box prac"><span class="lab">Practice — first-order linear equations (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">y'+y=x</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">\lambda=e^x</span>: <span class="mx">(e^xy)'=xe^x\Rightarrow e^xy=(x-1)e^x+C</span>.</p>
+<span class="ans"><span class="mx">y=x-1+Ce^{-x}</span></span></div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">y'-\dfrac{y}{x}=x\cos x\ (x&gt;0)</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">\lambda=e^{-\ln x}=\frac1x</span>: <span class="mx">\left(\frac yx\right)'=\cos x\Rightarrow\frac yx=\sin x+C</span>.</p>
+<span class="ans"><span class="mx">y=x\sin x+Cx</span></span></div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y'+2y=4,\ y(0)=5</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">(e^{2x}y)'=4e^{2x}\Rightarrow e^{2x}y=2e^{2x}+C\Rightarrow y=2+Ce^{-2x}</span>. <span class="mx">y(0)=2+C=5\Rightarrow C=3</span>.</p>
+<span class="ans"><span class="mx">y=2+3e^{-2x}</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>Solve <span class="mx">\cos x\,y'+\sin x\,y=1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Standard: <span class="mx">y'+\tan x\,y=\sec x</span>. <span class="mx">\int\tan x\,dx=-\ln\cos x\Rightarrow\lambda=\sec x</span>.</p>
+<p><span class="mx">(y\sec x)'=\sec^2x\Rightarrow y\sec x=\tan x+C\Rightarrow y=\sin x+C\cos x</span>.</p>
+<span class="ans"><span class="mx">y=\sin x+C\cos x</span></span></div></details></div>
+<div class="pq"><span class="no">A5.</span>Solve <span class="mx">y'-2xy=x</span> by variation of parameters. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Homogeneous: <span class="mx">\frac{dy}{y}=2x\,dx\Rightarrow y_c=ce^{x^2}</span>. <span class="mx">y_p=c(x)e^{x^2}</span>: <span class="mx">c'e^{x^2}=x\Rightarrow c'=xe^{-x^2}\Rightarrow c=-\frac12e^{-x^2}</span>, <span class="mx">y_p=-\frac12</span>.</p>
+<span class="ans"><span class="mx">y=ce^{x^2}-\dfrac12</span></span></div></details></div>
+<div class="pq"><span class="no">A6.</span>Solve <span class="mx">(x+y^2)\,dy=y\,dx\ (y&gt;0)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Linear in <span class="mx">x</span>: <span class="mx">\dfrac{dx}{dy}=\dfrac{x+y^2}{y}=\dfrac xy+y\Rightarrow\dfrac{dx}{dy}-\dfrac1yx=y</span>.</p>
+<p><span class="mx">\lambda=e^{-\ln y}=\frac1y</span>: <span class="mx">\left(\frac xy\right)'=1\Rightarrow\frac xy=y+C</span>.</p>
+<span class="ans"><span class="mx">x=y^2+Cy</span></span></div></details></div>
 </div>
 </section>

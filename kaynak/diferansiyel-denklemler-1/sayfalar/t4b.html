@@ -7,14 +7,16 @@
 <div class="q " id="t4b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t4b-s5">çözüme git ↓</a></div><p>Solve <span class="mx">\left(1+2e^{x/y}\right)dx+2e^{x/y}\left(1-\dfrac xy\right)dy=0</span>. (Hint: <span class="mx">x/y</span> appears.)</p></div>
 <div class="q " id="t4b-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t4b-s6">çözüme git ↓</a></div><p>(a) For which <span class="mx">n</span> is <span class="mx">(x^2+y^n)\,dx-xy\,dy=0</span> a homogeneous equation? (b) Solve it for that <span class="mx">n</span>.</p></div>
 <details class="key"><summary>Çözümler — Test 4B · Homogeneous Equations</summary><div class="inner">
-<div class="sol" id="t4b-s1"><a class="goto" href="#t4b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p><span class="mx">y=ux</span>: <span class="mx">(1-u)\,dx+(3+u)(u\,dx+x\,du)=0\Rightarrow(1+2u+u^2)\,dx+x(3+u)\,du=0</span>:</p>
-<div class="mathblock"><span class="mx d">\frac{dx}{x}+\frac{u+3}{(u+1)^2}du=0,\qquad \frac{u+3}{(u+1)^2}=\frac{1}{u+1}+\frac{2}{(u+1)^2}.</span></div>
+<div class="sol" id="t4b-s1"><a class="goto" href="#t4b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><p>Both coefficients have degree 1. <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>, divide by <span class="mx">x</span>: <span class="mx">(1-u)\,dx+(3+u)(u\,dx+x\,du)=0</span>.</p>
+<p><span class="mx">dx</span>-coefficient: <span class="mx">1-u+3u+u^2=1+2u+u^2=(u+1)^2</span>. So <span class="mx">(u+1)^2\,dx+x(3+u)\,du=0</span>; divide by <span class="mx">x(u+1)^2</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{dx}{x}+\frac{u+3}{(u+1)^2}du=0,\qquad \frac{u+3}{(u+1)^2}=\frac{(u+1)+2}{(u+1)^2}=\frac{1}{u+1}+\frac{2}{(u+1)^2}.</span></div>
+<p>Integrate: <span class="mx">\int\frac{2}{(u+1)^2}du=-\frac{2}{u+1}</span>.</p>
 <p><span class="mx">\ln|x|+\ln|u+1|-\dfrac{2}{u+1}=c</span>. Since <span class="mx">x(u+1)=x+y</span> and <span class="mx">\frac{2}{u+1}=\frac{2x}{x+y}</span>:</p>
 <div class="mathblock"><span class="mx d">\ln|x+y|-\frac{2x}{x+y}=c .</span></div>
 <p><span class="mx">y(2)=-1</span>: <span class="mx">\ln1-\frac{4}{1}=c\Rightarrow c=-4</span>: <span class="ansbox"><span class="mx">\ln|x+y|=\dfrac{2x}{x+y}-4</span></span></p></div>
 <div class="sol" id="t4b-s2"><a class="goto" href="#t4b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p><span class="mx">2x+y=4,\ x-2y=-3\Rightarrow x_0=1,\ y_0=2</span> (determinant <span class="mx">\begin{vmatrix}2&amp;1\\1&amp;-2\end{vmatrix}=-5\ne0</span>). <span class="mx">x=X+1</span>, <span class="mx">y=Y+2</span>:</p>
 <div class="mathblock"><span class="mx d">(2X+Y)\,dX+(X-2Y)\,dY=0 .</span></div>
-<p><span class="mx">Y=uX</span>: <span class="mx">(2+u)\,dX+(1-2u)(u\,dX+X\,du)=0\Rightarrow 2(1+u-u^2)\,dX+X(1-2u)\,du=0</span>:</p>
+<p><span class="mx">Y=uX</span>, divide by <span class="mx">X</span>: <span class="mx">(2+u)\,dX+(1-2u)(u\,dX+X\,du)=0</span>. <span class="mx">dX</span>-coefficient: <span class="mx">2+u+u-2u^2=2(1+u-u^2)</span>. So <span class="mx">2(1+u-u^2)\,dX+X(1-2u)\,du=0</span>. Note <span class="mx">\frac{d}{du}(1+u-u^2)=1-2u</span>:</p>
 <div class="mathblock"><span class="mx d">\frac{dX}{X}+\frac12\cdot\frac{(1-2u)\,du}{1+u-u^2}=0\ \Rightarrow\ \ln|X|+\tfrac12\ln|1+u-u^2|=c .</span></div>
 <p>So <span class="mx">X^2(1+u-u^2)=C\Rightarrow X^2+XY-Y^2=C</span>:</p>
 <span class="ansbox"><span class="mx">(x-1)^2+(x-1)(y-2)-(y-2)^2=C</span></span>
@@ -28,7 +30,8 @@
 <p><span class="mx">\arctan u-\frac12\ln(1+u^2)=\ln|X|+c\Rightarrow\arctan\frac YX=\ln\sqrt{X^2+Y^2}+c</span>:</p>
 <span class="ansbox"><span class="mx">\arctan\dfrac{y-2}{x+1}=\ln\sqrt{(x+1)^2+(y-2)^2}+c</span></span></div>
 <div class="sol" id="t4b-s5"><a class="goto" href="#t4b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p>Use <span class="mx">x=vy</span>, <span class="mx">dx=v\,dy+y\,dv</span>:</p>
-<div class="mathblock"><span class="mx d">(1+2e^v)(v\,dy+y\,dv)+2e^v(1-v)\,dy=0\ \Rightarrow\ (v+2e^v)\,dy+y(1+2e^v)\,dv=0 .</span></div>
+<div class="mathblock"><span class="mx d">(1+2e^v)(v\,dy+y\,dv)+2e^v(1-v)\,dy=0 .</span></div>
+<p><span class="mx">dy</span>-coefficient: <span class="mx">v+2ve^v+2e^v-2ve^v=v+2e^v</span>. So <span class="mx">(v+2e^v)\,dy+y(1+2e^v)\,dv=0</span>, and <span class="mx">\frac{d}{dv}(v+2e^v)=1+2e^v</span>:</p>
 <div class="mathblock"><span class="mx d">\frac{dy}{y}+\frac{1+2e^v}{v+2e^v}dv=0\ \Rightarrow\ \ln|y|+\ln|v+2e^v|=c\ \Rightarrow\ y\left(v+2e^v\right)=C .</span></div>
 <p>With <span class="mx">v=x/y</span>: <span class="ansbox"><span class="mx">x+2y\,e^{x/y}=C</span></span></p>
 <p>With <span class="mx">y=ux</span> the integral would be much harder — this is why the choice of substitution matters.</p></div>

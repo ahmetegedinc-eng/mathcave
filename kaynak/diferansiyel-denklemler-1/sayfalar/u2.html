@@ -1,4 +1,4 @@
-<section class="sheet" id="u2"><div class="tab ">Unit 2 · Konu Anlatımı</div><h2 class="title">2. Existence and Uniqueness<small>Varlık ve teklik teoremleri, Lipschitz koşulu, en geniş aralık</small></h2>
+<section class="sheet" id="u2"><div class="tab ">Unit 2 · Konu Anlatımı</div><h2 class="title">2. Existence and Uniqueness<small>varlık ve teklik teoremleri · Lipschitz koşulu · h aralığının hesabı · en geniş aralık · adım adım örnekler ve alıştırmalar</small></h2>
 <p>Before solving an IVP we ask two questions: <strong>does a solution exist</strong>, and <strong>is it the only one</strong>? The theorems below give <em>sufficient</em> conditions.</p>
 <h3 class="ch" id="u2-lip">The Lipschitz condition and Picard's theorem</h3>
 <div class="box def"><span class="lab">Definition — Lipschitz condition</span>
@@ -24,26 +24,40 @@
 <p>Teorem şunu söylüyor: <span class="mx">(x_0,y_0)</span> etrafında <span class="mx">f</span> sürekli ve <span class="mx">y</span>'ye göre "çok hızlı değişmiyorsa" (Lipschitz), o noktadan geçen <strong>bir ve yalnız bir</strong> çözüm vardır. Pratikte Lipschitz yerine "<strong><span class="mx">f</span> ve <span class="mx">f_y</span> sürekli mi?</strong>" diye kontrol ederiz. Çözüm garanti edilen aralık <span class="mx">|x-x_0|\le h</span>, <span class="mx">h=\min\{a,\,b/M\}</span>: dikdörtgenin içinde <span class="mx">|y'|\le M</span> olduğu için çözüm eğrisi dikdörtgenden yukarı/aşağı taşamaz.</p>
 </div>
 
+<div class="box recipe"><span class="lab">Method — applying the theorem to <span class="mx">y'=f(x,y),\ y(x_0)=y_0</span></span>
+<ol><li>Read off <span class="mx">f(x,y)</span> (the right side after solving for <span class="mx">y'</span>).</li>
+<li>Compute <span class="mx">f_y=\partial f/\partial y</span> (treat <span class="mx">x</span> as a constant).</li>
+<li>Find where <span class="mx">f</span> and <span class="mx">f_y</span> are <strong>not</strong> continuous (denominators <span class="mx">=0</span>, roots of negative numbers, <span class="mx">\ln</span> of non-positive numbers…).</li>
+<li>If <span class="mx">(x_0,y_0)</span> has a small rectangle around it avoiding those points → unique solution near <span class="mx">x_0</span>. Otherwise → the theorem <strong>says nothing</strong> (it does not say "no solution").</li></ol></div>
 <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">y'=x^2+y^2,\ y(1)=3</span></span>
-<p><span class="mx">f=x^2+y^2</span> and <span class="mx">f_y=2y</span> are continuous in every domain <span class="mx">D</span> of the plane, and <span class="mx">(1,3)\in D</span>. The hypotheses hold, so there is a <strong>unique solution</strong> <span class="mx">\varphi</span> on some interval <span class="mx">|x-1|\le h</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">f(x,y)=x^2+y^2</span>.</div>
+<b>Adım 2</b><div><span class="mx">f_y=\dfrac{\partial}{\partial y}(x^2+y^2)=0+2y=2y</span>.</div>
+<b>Adım 3</b><div>Both are polynomials, hence continuous on the whole plane; in particular on any rectangle around <span class="mx">(1,3)</span>.</div></div>
+<p>The hypotheses hold, so there is a <strong>unique solution</strong> <span class="mx">\varphi</span> on some interval <span class="mx">|x-1|\le h</span>.</p>
+<p class="trn">Teorem çözümün <strong>var ve tek</strong> olduğunu söyler ama formülünü vermez; bu denklemi elementer fonksiyonlarla çözemeyiz bile.</p>
 </div>
 <div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">y'=\dfrac{y}{\sqrt x}</span> with (1) <span class="mx">y(1)=2</span>, (2) <span class="mx">y(0)=2</span></span>
-<p><span class="mx">f=\dfrac{y}{\sqrt x}</span>, <span class="mx">\;f_y=\dfrac1{\sqrt x}</span>.</p>
-<p>(1) Around <span class="mx">x_0=1</span> we can choose <span class="mx">h&lt;1</span> so that <span class="mx">f</span> and <span class="mx">f_y</span> are continuous on <span class="mx">|x-1|\le h</span> ⇒ <strong>unique solution</strong>.</p>
-<p>(2) <span class="mx">f</span> and <span class="mx">f_y</span> are not continuous at <span class="mx">x=0</span>, and every interval around <span class="mx">x_0=0</span> contains <span class="mx">0</span> ⇒ <strong>the theorem cannot be applied</strong>.</p>
-</div>
-<div class="box warn"><span class="lab">Correction from the notebook</span>
-<p>The notebook says "problem (2) has no solution". That is wrong: the theorem gives a <em>sufficient</em> condition only. If its hypotheses fail, it simply says nothing. In fact <span class="mx">y=2e^{2\sqrt x}</span> (<span class="mx">x\ge0</span>) satisfies <span class="mx">y'=\dfrac{2e^{2\sqrt x}}{\sqrt x}=\dfrac{y}{\sqrt x}</span> and <span class="mx">y(0)=2</span>.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">f=\dfrac{y}{\sqrt x}=y\,x^{-1/2}</span>, <span class="mx">\;f_y=x^{-1/2}=\dfrac1{\sqrt x}</span>.</div>
+<b>Adım 2</b><div>Both need <span class="mx">x&gt;0</span> (square root, and it is in the denominator). Bad set: the half-plane <span class="mx">x\le0</span>.</div>
+<b>Adım 3 — (1)</b><div><span class="mx">x_0=1</span>: choose <span class="mx">a&lt;1</span>, e.g. <span class="mx">a=\tfrac12</span>; on <span class="mx">\tfrac12\le x\le\tfrac32</span> both functions are continuous ⇒ <strong>unique solution</strong>.</div>
+<b>Adım 4 — (2)</b><div><span class="mx">x_0=0</span>: every rectangle <span class="mx">|x|\le a</span> contains points with <span class="mx">x\le0</span>, where <span class="mx">f</span> is not even defined ⇒ <strong>the theorem cannot be applied</strong>.</div></div>
+<p>"Cannot be applied" is not "no solution": the theorem gives a <em>sufficient</em> condition only. In fact, separating variables, <span class="mx">\frac{dy}{y}=x^{-1/2}dx\Rightarrow\ln|y|=2\sqrt x+c</span>, and <span class="mx">y=2e^{2\sqrt x}</span> (<span class="mx">x\ge0</span>) satisfies <span class="mx">y'=2e^{2\sqrt x}\cdot\dfrac{1}{\sqrt x}=\dfrac{y}{\sqrt x}</span> and <span class="mx">y(0)=2e^0=2</span>.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 3 — computing <span class="mx">h</span>: <span class="mx">y'=y^2,\ y(0)=1</span></span>
-<p>Take <span class="mx">R:\ |x|\le a,\ |y-1|\le b</span>. On <span class="mx">R</span>, <span class="mx">|y|\le 1+b</span>, so <span class="mx">M=(1+b)^2</span> and</p>
-<div class="mathblock"><span class="mx d">h=\min\left\{a,\ \frac{b}{(1+b)^2}\right\}.</span></div>
-<p>The function <span class="mx">b/(1+b)^2</span> is largest at <span class="mx">b=1</span>, where it equals <span class="mx">1/4</span>. So the theorem guarantees a solution on <span class="mx">|x|\le\frac14</span> (if <span class="mx">a\ge\frac14</span>). The actual solution <span class="mx">y=\dfrac1{1-x}</span> exists on <span class="mx">(-\infty,1)</span> — the theorem's interval is only a <strong>guaranteed</strong> one, usually smaller.</p>
+<div class="steps"><b>Adım 1</b><div>Rectangle <span class="mx">R:\ |x|\le a,\ |y-1|\le b</span>, i.e. <span class="mx">1-b\le y\le 1+b</span>.</div>
+<b>Adım 2</b><div><span class="mx">M=\max_R|f|=\max_R y^2</span>. The largest <span class="mx">|y|</span> on <span class="mx">R</span> is <span class="mx">1+b</span>, so <span class="mx">M=(1+b)^2</span>.</div>
+<b>Adım 3</b><div><span class="mx">h=\min\left\{a,\ \dfrac{b}{M}\right\}=\min\left\{a,\ \dfrac{b}{(1+b)^2}\right\}</span>.</div>
+<b>Adım 4</b><div>Best <span class="mx">b</span>: <span class="mx">g(b)=\dfrac{b}{(1+b)^2}</span>, <span class="mx">g'(b)=\dfrac{(1+b)^2-2b(1+b)}{(1+b)^4}=\dfrac{1-b}{(1+b)^3}=0\Rightarrow b=1</span>, <span class="mx">g(1)=\dfrac14</span>.</div></div>
+<p>So the theorem guarantees a solution on <span class="mx">|x|\le\frac14</span> (if <span class="mx">a\ge\frac14</span>). The actual solution <span class="mx">y=\dfrac1{1-x}</span> exists on <span class="mx">(-\infty,1)</span> — the theorem's interval is only a <strong>guaranteed</strong> one, usually smaller.</p>
+<p class="trn">Gerçek çözüm: <span class="mx">\frac{dy}{y^2}=dx\Rightarrow-\frac1y=x+c</span>, <span class="mx">y(0)=1\Rightarrow c=-1</span>, <span class="mx">y=\frac{1}{1-x}</span>. <span class="mx">x=1</span>'de patlıyor; <span class="mx">f=y^2</span> her yerde düzgün olsa bile çözüm her yerde tanımlı olmayabilir.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 4 — non-uniqueness: <span class="mx">y'=3y^{2/3},\ y(0)=0</span></span>
-<p>Both <span class="mx">y\equiv0</span> and <span class="mx">y=x^3</span> are solutions (<span class="mx">y'=3x^2=3(x^3)^{2/3}</span> ✓). The theorem does not apply because <span class="mx">f_y=2y^{-1/3}</span> is not continuous (not even defined) on <span class="mx">y=0</span>, i.e. at every point of the initial line.</p>
+<div class="steps"><b>Adım 1</b><div><span class="mx">y\equiv0</span>: <span class="mx">y'=0</span> and <span class="mx">3\cdot0^{2/3}=0</span> ✓, <span class="mx">y(0)=0</span> ✓.</div>
+<b>Adım 2</b><div><span class="mx">y=x^3</span>: <span class="mx">y'=3x^2</span> and <span class="mx">3(x^3)^{2/3}=3x^2</span> ✓, <span class="mx">y(0)=0</span> ✓.</div>
+<b>Adım 3</b><div>Why the theorem fails: <span class="mx">f_y=3\cdot\frac23y^{-1/3}=\dfrac{2}{y^{1/3}}</span> is not defined on the line <span class="mx">y=0</span>, which contains the initial point.</div></div>
+<p class="trn">İki farklı çözüm aynı noktadan geçiyor: teklik bozuldu. Teoremin koşulu boşuna değil.</p>
 </div>
 
 <h3 class="ch" id="u2-lin">Linear equations of order n</h3>
@@ -55,11 +69,39 @@
 </div>
 <div class="box ex"><span class="lab">Example (lecture) — the largest interval</span>
 <div class="mathblock"><span class="mx d">(x^2-x-6)y''+(x^2+4)y'+\frac1{2x+3}\,y=e^{-x},\qquad y(2)=0,\ y'(2)=4.</span></div>
-<ul><li><span class="mx">\dfrac1{2x+3}</span> is not continuous at <span class="mx">x=-\tfrac32</span>; the other coefficients and <span class="mx">e^{-x}</span> are continuous everywhere.</li><li><span class="mx">a_0(x)=x^2-x-6=(x-3)(x+2)=0</span> at <span class="mx">x=3</span> and <span class="mx">x=-2</span>.</li></ul>
-<p>Bad points: <span class="mx">-2,\ -\tfrac32,\ 3</span>. The point <span class="mx">x_0=2</span> lies between <span class="mx">-\tfrac32</span> and <span class="mx">3</span>. So any <span class="mx">[a,b]</span> with <span class="mx">-\tfrac32&lt;a&lt;2&lt;b&lt;3</span> works, and the <strong>largest interval</strong> of the unique solution is <span class="ansbox"><span class="mx">-\tfrac32&lt;x&lt;3</span></span></p>
+<div class="steps"><b>Adım 1</b><div>Leading coefficient: <span class="mx">a_0(x)=x^2-x-6=(x-3)(x+2)</span>, zero at <span class="mx">x=3</span> and <span class="mx">x=-2</span>.</div>
+<b>Adım 2</b><div>Other coefficients: <span class="mx">x^2+4</span> is continuous everywhere; <span class="mx">\dfrac1{2x+3}</span> is not defined at <span class="mx">2x+3=0</span>, i.e. <span class="mx">x=-\tfrac32</span>; <span class="mx">F=e^{-x}</span> is continuous everywhere.</div>
+<b>Adım 3</b><div>Bad points on the number line: <span class="mx">-2&lt;-\tfrac32&lt;3</span>. They cut it into <span class="mx">(-\infty,-2),\ (-2,-\tfrac32),\ (-\tfrac32,3),\ (3,\infty)</span>.</div>
+<b>Adım 4</b><div>The initial point <span class="mx">x_0=2</span> lies in <span class="mx">(-\tfrac32,3)</span>.</div></div>
+<p>So any <span class="mx">[a,b]</span> with <span class="mx">-\tfrac32&lt;a&lt;2&lt;b&lt;3</span> works, and the <strong>largest interval</strong> of the unique solution is <span class="ansbox"><span class="mx">-\tfrac32&lt;x&lt;3</span></span></p>
 </div>
 <div class="box tr"><span class="lab">Türkçe açıklama — "En geniş aralık" sorusu</span>
 <ol><li>Denklemi olduğu gibi yaz; <span class="mx">a_0(x)</span>'in <strong>sıfır</strong> olduğu noktaları bul.</li><li>Diğer katsayıların ve <span class="mx">F(x)</span>'in <strong>süreksiz</strong> olduğu noktaları bul (payda <span class="mx">=0</span>, <span class="mx">\ln</span>'in içi <span class="mx">\le0</span>, <span class="mx">\tan</span>'ın tanımsız olduğu yerler…).</li><li>Tüm "kötü noktaları" sayı doğrusuna koy; <span class="mx">x_0</span>'ı içeren ve hiç kötü nokta içermeyen <strong>açık aralık</strong> cevaptır.</li></ol>
 <p>Lineer olmayan denklemde ise cevap bir aralık değil, <span class="mx">f</span> ve <span class="mx">f_y</span>'nin sürekli olduğu bir <strong>bölge</strong>dir.</p>
+</div>
+
+<div class="box prac"><span class="lab">Practice — existence and uniqueness (each solution written out completely)</span>
+<div class="pq"><span class="no">A1.</span>Does <span class="mx">y'=\dfrac{x}{y-2},\ y(1)=5</span> have a unique solution near <span class="mx">x=1</span>? What about <span class="mx">y(1)=2</span>? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">f=\dfrac{x}{y-2}</span>, <span class="mx">f_y=-\dfrac{x}{(y-2)^2}</span>. Both are continuous wherever <span class="mx">y\ne2</span>.</p>
+<p><span class="mx">(1,5)</span>: <span class="mx">5\ne2</span>, take <span class="mx">b&lt;3</span> → unique solution. <span class="mx">(1,2)</span>: the point is on the bad line → the theorem cannot be applied.</p>
+<span class="ans">(1,5): unique; (1,2): no conclusion</span></div></details></div>
+<div class="pq"><span class="no">A2.</span>Find the region of the plane where <span class="mx">y'=\sqrt{x-y}</span> is guaranteed a unique solution through each point. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">f=\sqrt{x-y}</span> is continuous for <span class="mx">x\ge y</span>. <span class="mx">f_y=\dfrac{-1}{2\sqrt{x-y}}</span> needs <span class="mx">x-y&gt;0</span>.</p>
+<p>Initial points must be interior to a region where both are continuous:</p>
+<span class="ans"><span class="mx">\{(x,y):\ y&lt;x\}</span></span>
+<p class="trn"><span class="mx">y=x</span> doğrusunun üzerinde <span class="mx">f_y</span> tanımsız; teorem orada bir şey söylemez.</p></div></details></div>
+<div class="pq"><span class="no">A3.</span>Largest interval for the unique solution of <span class="mx">(x-4)y''+\ln(x)\,y=\tan x,\ y(1)=0,\ y'(1)=1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Bad points: <span class="mx">a_0=x-4=0\Rightarrow x=4</span>; <span class="mx">\ln x</span> needs <span class="mx">x&gt;0</span>; <span class="mx">\tan x</span> is undefined at <span class="mx">x=\frac\pi2\approx1.57,\ \frac{3\pi}{2}\approx4.71,\dots</span></p>
+<p><span class="mx">x_0=1</span>: on the left the first bad point is <span class="mx">0</span>, on the right <span class="mx">\frac\pi2</span> (smaller than <span class="mx">4</span>).</p>
+<span class="ans"><span class="mx">0&lt;x&lt;\dfrac\pi2</span></span></div></details></div>
+<div class="pq"><span class="no">A4.</span>For <span class="mx">y'=1+y^2,\ y(0)=0</span> on <span class="mx">R:|x|\le1,\ |y|\le1</span> compute <span class="mx">M</span> and <span class="mx">h</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p><span class="mx">a=1,\ b=1</span>. On <span class="mx">R</span>, <span class="mx">1+y^2\le1+1=2</span>, so <span class="mx">M=2</span>.</p>
+<p><span class="mx">h=\min\{a,\ b/M\}=\min\{1,\ \tfrac12\}=\tfrac12</span>.</p>
+<span class="ans"><span class="mx">M=2,\ h=\tfrac12</span></span>
+<p class="trn">Gerçek çözüm <span class="mx">y=\tan x</span>, <span class="mx">|x|&lt;\pi/2\approx1.57</span>'de tanımlı; teoremin garanti ettiği <span class="mx">|x|\le\frac12</span> bunun içinde.</p></div></details></div>
+<div class="pq"><span class="no">A5.</span>Show that <span class="mx">f(x,y)=|y|</span> satisfies a Lipschitz condition on the plane although <span class="mx">f_y</span> does not exist at <span class="mx">y=0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p>Reverse triangle inequality: <span class="mx">\big||y_1|-|y_2|\big|\le|y_1-y_2|</span>. So <span class="mx">|f(x,y_1)-f(x,y_2)|\le1\cdot|y_1-y_2|</span>: Lipschitz with <span class="mx">L=1</span>.</p>
+<p>At <span class="mx">y=0</span>: the one-sided derivatives of <span class="mx">|y|</span> are <span class="mx">+1</span> and <span class="mx">-1</span>, so <span class="mx">f_y</span> does not exist.</p>
+<p class="trn">Yani Lipschitz koşulu, "<span class="mx">f_y</span> sürekli" koşulundan daha zayıf (daha genel). Pratik sürüm yeterli koşuldur, gerekli değil.</p></div></details></div>
 </div>
 </section>

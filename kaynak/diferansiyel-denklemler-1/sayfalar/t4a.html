@@ -9,15 +9,16 @@
 <details class="key"><summary>Çözümler — Test 4A · Homogeneous Equations</summary><div class="inner">
 <div class="sol" id="t4a-s1"><a class="goto" href="#t4a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><ul><li><strong>(a)</strong> <span class="mx">t^2(x^2+xy-y^2)</span> → degree <strong>2</strong>.</li><li><strong>(b)</strong> <span class="mx">\sqrt{t^3(x^3+y^3)}=t^{3/2}\sqrt{x^3+y^3}</span> → degree <strong>3/2</strong>.</li><li><strong>(c)</strong> <span class="mx">t^2x^2+ty</span> → <strong>not</strong> homogeneous.</li><li><strong>(d)</strong> <span class="mx">\frac{tx}{ty}e^{ty/tx}=\frac xye^{y/x}</span> → degree <strong>0</strong>.</li><li><strong>(e)</strong> <span class="mx">\ln(tx)-\ln(ty)=\ln\frac xy</span> → degree <strong>0</strong>.</li></ul></div>
 <div class="sol" id="t4a-s2"><a class="goto" href="#t4a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><p>Both degree 1. <span class="mx">y=ux</span>, <span class="mx">dy=u\,dx+x\,du</span>, divide by <span class="mx">x</span>:</p>
-<div class="mathblock"><span class="mx d">(1+u)\,dx-(1-u)(u\,dx+x\,du)=0\ \Rightarrow\ (1+u^2)\,dx=x(1-u)\,du .</span></div>
-<div class="mathblock"><span class="mx d">\frac{dx}{x}=\frac{1-u}{1+u^2}du\ \Rightarrow\ \ln|x|=\arctan u-\tfrac12\ln(1+u^2)+c .</span></div>
+<div class="mathblock"><span class="mx d">(1+u)\,dx-(1-u)(u\,dx+x\,du)=0 .</span></div>
+<p>Expand: <span class="mx">dx</span>-terms <span class="mx">(1+u)-(1-u)u=1+u-u+u^2=1+u^2</span>; <span class="mx">du</span>-term <span class="mx">-(1-u)x</span>. So <span class="mx">(1+u^2)\,dx=x(1-u)\,du</span>.</p>
+<div class="mathblock"><span class="mx d">\frac{dx}{x}=\frac{1-u}{1+u^2}du=\left(\frac{1}{1+u^2}-\frac{u}{1+u^2}\right)du\ \Rightarrow\ \ln|x|=\arctan u-\tfrac12\ln(1+u^2)+c .</span></div>
 <p><span class="mx">\ln|x|+\frac12\ln\left(1+\frac{y^2}{x^2}\right)=\ln\sqrt{x^2+y^2}</span>, so</p>
 <span class="ansbox"><span class="mx">\ln\sqrt{x^2+y^2}=\arctan\dfrac yx+c</span></span> (in polar coordinates: <span class="mx">r=Ce^{\theta}</span>, a spiral).</div>
 <div class="sol" id="t4a-s3"><a class="goto" href="#t4a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><p><span class="mx">y'=\dfrac yx+e^{y/x}=F(u)</span> with <span class="mx">F(u)=u+e^u</span>. <span class="mx">\;u+xu'=u+e^u\Rightarrow e^{-u}du=\dfrac{dx}{x}</span>:</p>
 <div class="mathblock"><span class="mx d">-e^{-u}=\ln|x|+c\ \Rightarrow\ \boxed{-e^{-y/x}=\ln|x|+c}\quad\left(y=-x\ln\big(-\ln|x|-c\big)\right).</span></div></div>
 <div class="sol" id="t4a-s4"><a class="goto" href="#t4a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><p>Degree 2. <span class="mx">y=ux</span>:</p>
-<div class="mathblock"><span class="mx d">(1+2u^2)dx-u(u\,dx+x\,du)=0\ \Rightarrow\ (1+u^2)\,dx=xu\,du\ \Rightarrow\ \frac{dx}{x}=\frac{u\,du}{1+u^2}.</span></div>
-<p><span class="mx">\ln|x|=\frac12\ln(1+u^2)+c\Rightarrow x^2=C(1+u^2)=C\dfrac{x^2+y^2}{x^2}\Rightarrow x^4=C(x^2+y^2)</span>.</p>
+<div class="mathblock"><span class="mx d">(1+2u^2)dx-u(u\,dx+x\,du)=0\ \Rightarrow\ (1+2u^2-u^2)\,dx-xu\,du=0\ \Rightarrow\ \frac{dx}{x}=\frac{u\,du}{1+u^2}.</span></div>
+<p><span class="mx">\ln|x|=\frac12\ln(1+u^2)+c</span>; multiply by 2 and exponentiate: <span class="mx">x^2=C(1+u^2)=C\dfrac{x^2+y^2}{x^2}\Rightarrow x^4=C(x^2+y^2)</span>.</p>
 <p><span class="mx">y(1)=1</span>: <span class="mx">1=2C\Rightarrow C=\frac12</span>: <span class="mx">2x^4=x^2+y^2</span>, <span class="ansbox"><span class="mx">y=\sqrt{2x^4-x^2}</span></span> (positive root since <span class="mx">y(1)&gt;0</span>).</p></div>
 <div class="sol" id="t4a-s5"><a class="goto" href="#t4a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><p><span class="mx">y'=u+\sqrt{1-u^2}</span> (for <span class="mx">x&gt;0</span>). <span class="mx">\;xu'=\sqrt{1-u^2}</span>:</p>
 <div class="mathblock"><span class="mx d">\frac{du}{\sqrt{1-u^2}}=\frac{dx}{x}\ \Rightarrow\ \arcsin u=\ln x+c\ \Rightarrow\ \boxed{\arcsin\frac yx=\ln x+c}</span></div>
