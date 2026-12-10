@@ -1,0 +1,43 @@
+<section class="sheet test" id="d8"><div class="tab tv">2. Vize Denemesi</div>
+<h2 class="title tt">2. Vize Denemesi 3</h2>
+<div class="exam-head">Süre: 75 dk · Toplam: 100 puan · 2 uzun soru × 50 puan · Konular: Cauchy–Euler + UC yöntemi, kuvvet serisi çözümleri</div>
+<div class="q vq" id="d8-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler → UC in t · double root resonance · IVP</span><a class="goto" href="#d8-s1">çözüme git ↓</a></div>
+<p>Solve, for <span class="mx">x&gt;0</span>,</p>
+<div class="mathblock"><span class="mx d">x^2y''-3xy'+4y=6x^2\ln x+9x,\qquad y(1)=10,\quad y'(1)=11 .</span></div>
+<p><strong>a)</strong> Transform with <span class="mx">x=e^t</span>. <strong>b)</strong> Solve the new equation by the UC method (the shift <span class="mx">y=e^{2t}w</span> is recommended). <strong>c)</strong> Return to <span class="mx">x</span> and apply the initial conditions.</p></div>
+<div class="q vq" id="d8-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">Power series · ordinary point · radius · closed form · IVP</span><a class="goto" href="#d8-s2">çözüme git ↓</a></div>
+<p>Consider <span class="mx">\;(1+x^2)y''+4xy'+2y=0 .</span></p>
+<p><strong>a)</strong> Show that <span class="mx">x_0=0</span> is an ordinary point and give a lower bound for the radius of convergence of the series solutions about <span class="mx">0</span>. <strong>b)</strong> Find the recurrence relation. <strong>c)</strong> Find two linearly independent series solutions and write them in closed form. <strong>d)</strong> Solve <span class="mx">y(0)=2,\ y'(0)=-1</span>. <strong>e)</strong> Check your answer by noticing that the left-hand side equals <span class="mx">\big((1+x^2)y\big)''</span>.</p></div>
+<details class="key"><summary>Çözümler — 2. Vize Denemesi 3</summary><div class="inner">
+<div class="sol" id="d8-s1"><a class="goto" href="#d8-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Katsayılar <span class="mx">x^2,\ x,\ 1</span> ⇒ Cauchy–Euler. <span class="mx">x=e^t</span> ile sağ taraf <span class="mx">6te^{2t}+9e^t</span> olur: bunlar UC fonksiyonları, yani bu sefer parametrelerin değişimi gerekmez. Karakteristik denklemin <strong>çift</strong> kökü <span class="mx">2</span> olduğu için <span class="mx">te^{2t}</span>'nin kümesi <span class="mx">t^2</span> ile çarpılır. Kaydırma hilesiyle bu hesap tek satıra iner. Başlangıç koşulları <span class="mx">x=1</span>'de, yani <span class="mx">t=0</span>'da.</p></div>
+<div class="steps"><b>a) Transformation</b><div><span class="mx">xy'=\dot y,\ x^2y''=\ddot y-\dot y</span> (<span class="mx">\dot{}=d/dt</span>). Then <span class="mx">\ddot y-\dot y-3\dot y+4y=6te^{2t}+9e^t</span>:
+<div class="mathblock"><span class="mx d">\ddot y-4\dot y+4y=6te^{2t}+9e^{t} .\qquad[8p]</span></div></div>
+<b>b) <span class="mx">y_c</span></b><div><span class="mx">m^2-4m+4=(m-2)^2\Rightarrow m=2</span> (double): <span class="mx">y_c=(c_1+c_2t)e^{2t}</span>. [5p]</div>
+<b>b) Form</b><div><span class="mx">6te^{2t}</span>: set <span class="mx">\{te^{2t},e^{2t}\}</span>, both overlap; multiplying by <span class="mx">t</span> still overlaps (<span class="mx">te^{2t}</span>), so multiply by <span class="mx">t^2</span>: <span class="mx">\{t^3e^{2t},t^2e^{2t}\}</span>. <span class="mx">9e^t</span>: <span class="mx">\{e^t\}</span>, no overlap.
+<div class="mathblock"><span class="mx d">y_p=(At^3+Bt^2)e^{2t}+Ce^{t} .\qquad[8p]</span></div></div>
+<b>b) Shift</b><div><span class="mx">y=e^{2t}w</span>: <span class="mx">L(D+2)=(D+2)^2-4(D+2)+4=D^2</span>. So <span class="mx">w''=6t</span> with <span class="mx">w=At^3+Bt^2</span>: <span class="mx">6At+2B=6t\Rightarrow A=1,\ B=0</span>. [8p]
+<span class="mx">Ce^t</span>: <span class="mx">C(1-4+4)e^t=9e^t\Rightarrow C=9</span>. [3p]
+<div class="mathblock"><span class="mx d">y=(c_1+c_2t+t^3)e^{2t}+9e^{t}.</span></div></div>
+<b>c) Back to <span class="mx">x</span></b><div><span class="mx">e^{2t}=x^2,\ t=\ln x</span>:
+<div class="mathblock"><span class="mx d">y=x^2\big(c_1+c_2\ln x+\ln^3x\big)+9x .\qquad[4p]</span></div>
+<span class="mx">y(1)=c_1+9=10\Rightarrow c_1=1</span>. <span class="mx">y'=2x(c_1+c_2\ln x+\ln^3x)+x\left(c_2+3\ln^2x\right)+9</span>, so <span class="mx">y'(1)=2c_1+c_2+9=11\Rightarrow c_2=0</span>. [10p]</div></div>
+<span class="ansbox"><span class="mx">y=x^2\left(1+\ln^3x\right)+9x</span></span> [4p]</div>
+
+<div class="sol" id="d8-s2"><a class="goto" href="#d8-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Standart biçimde <span class="mx">P,Q</span>'nun paydası <span class="mx">1+x^2</span>: gerçel eksende hiç sıfır olmaz ama <strong>karmaşık</strong> tekil noktalar <span class="mx">\pm i</span> var; yakınsaklık yarıçapı için bunların uzaklığı (1) kullanılır. Bu soruda bütün toplamlar <span class="mx">n=0</span>'dan başlatılabiliyor, çünkü <span class="mx">n(n-1)</span> ve <span class="mx">n</span> katsayıları küçük indisleri zaten sıfırlıyor. Böylece ayrı terim kalmıyor. Bulduğun seriler geometrik çıkıyor, kapalı biçim kolay. (e) şıkkı bağımsız bir kontrol yolu.</p></div>
+<div class="steps"><b>a) Ordinary point</b><div><span class="mx">P=\dfrac{4x}{1+x^2},\ Q=\dfrac{2}{1+x^2}</span> are analytic at <span class="mx">0</span> (<span class="mx">a_0(0)=1\ne0</span>) ⇒ ordinary point. Singular points: <span class="mx">1+x^2=0\Rightarrow x=\pm i</span>, at distance <span class="mx">1</span> from <span class="mx">0</span> ⇒ <span class="mx">R\ge1</span>. [8p]</div>
+<b>b) Substitute <span class="mx">y=\sum c_nx^n</span></b><div>
+<div class="mathblock"><span class="mx d">\begin{aligned}y''&amp;=\sum_{n\ge2}n(n-1)c_nx^{n-2}=\sum_{n\ge0}(n+2)(n+1)c_{n+2}x^n,\\ x^2y''&amp;=\sum_{n\ge0}n(n-1)c_nx^n,\quad 4xy'=\sum_{n\ge0}4nc_nx^n,\quad 2y=\sum_{n\ge0}2c_nx^n .\end{aligned}</span></div>
+(In <span class="mx">x^2y''</span> and <span class="mx">4xy'</span> the terms with <span class="mx">n=0,1</span> are zero anyway, so every sum can start at <span class="mx">n=0</span>.) Coefficient of <span class="mx">x^n</span>:
+<div class="mathblock"><span class="mx d">(n+2)(n+1)c_{n+2}+\big[n(n-1)+4n+2\big]c_n=0 .</span></div>
+<span class="mx">n^2+3n+2=(n+1)(n+2)</span>, hence
+<div class="mathblock"><span class="mx d">c_{n+2}=-c_n,\qquad n\ge0 .\qquad[14p]</span></div></div>
+<b>c) The two solutions</b><div><span class="mx">c_2=-c_0,\ c_4=c_0,\ c_6=-c_0,\dots,\ c_{2k}=(-1)^kc_0</span>; <span class="mx">c_3=-c_1,\ c_5=c_1,\dots,\ c_{2k+1}=(-1)^kc_1</span>.
+<div class="mathblock"><span class="mx d">\begin{aligned}y_1&amp;=1-x^2+x^4-\dots=\sum_{k\ge0}(-x^2)^k=\frac{1}{1+x^2},\\ y_2&amp;=x-x^3+x^5-\dots=\frac{x}{1+x^2},\qquad |x|&lt;1 .\end{aligned}</span></div>
+(Geometric series with ratio <span class="mx">-x^2</span>; so <span class="mx">R=1</span> exactly.) <span class="mx">W(y_1,y_2)(0)=1\cdot1-0\cdot0=1\neq0</span> ⇒ independent. [12p]</div>
+<b>d) IVP</b><div><span class="mx">c_0=y(0)=2,\ c_1=y'(0)=-1</span>:
+<div class="mathblock"><span class="mx d">y=2-x-2x^2+x^3+2x^4-x^5-\dots=\frac{2-x}{1+x^2}.\qquad[8p]</span></div></div>
+<b>e) Check</b><div><span class="mx">\big((1+x^2)y\big)'=(1+x^2)y'+2xy</span>, <span class="mx">\big((1+x^2)y\big)''=(1+x^2)y''+4xy'+2y</span>. So the equation is <span class="mx">\big((1+x^2)y\big)''=0\Rightarrow(1+x^2)y=a+bx</span>, i.e. <span class="mx">y=\frac{a+bx}{1+x^2}</span> — exactly <span class="mx">ay_1+by_2</span> ✓. (The closed form even works on all of <span class="mx">\mathbb R</span>; the <em>series</em> only for <span class="mx">|x|&lt;1</span>.) [8p]</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac{2-x}{1+x^2}=\sum_{k\ge0}(-1)^k\big(2x^{2k}-x^{2k+1}\big),\ |x|&lt;1</span></span></div>
+</div></details></section>

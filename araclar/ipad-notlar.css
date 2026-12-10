@@ -34,6 +34,22 @@ section.sheet p, section.sheet li, section.sheet td, section.sheet th, section.s
 }
 section.sheet .katex, section.sheet .katex * { font-family: KaTeX_Main, "Times New Roman", serif; }
 section.sheet .katex { color: #14204d; }
+/* yukarıdaki kural KaTeX'in kendi fontlarını da ezer: italik harfler, büyük parantezler ve özel fontlar geri verilir
+   (yoksa harfler sahte eğik çizilir, alt indisler ve kesmeler kayar) */
+section.sheet .katex .mathnormal { font-family: KaTeX_Math; font-style: italic; }
+section.sheet .katex .mathit { font-family: KaTeX_Main; font-style: italic; }
+section.sheet .katex .boldsymbol { font-family: KaTeX_Math; font-weight: 700; font-style: italic; }
+section.sheet .katex .mathbf, section.sheet .katex .textbf { font-family: KaTeX_Main; font-weight: 700; }
+section.sheet .katex .amsrm, section.sheet .katex .mathbb, section.sheet .katex .textbb { font-family: KaTeX_AMS; }
+section.sheet .katex .mathcal { font-family: KaTeX_Caligraphic; }
+section.sheet .katex .mathscr { font-family: KaTeX_Script; }
+section.sheet .katex .mathsf, section.sheet .katex .textsf { font-family: KaTeX_SansSerif; }
+section.sheet .katex .mathtt, section.sheet .katex .texttt { font-family: KaTeX_Typewriter; }
+section.sheet .katex .delimsizing.size1, section.sheet .katex .op-symbol.small-op,
+section.sheet .katex .delimsizing.mult .delim-size1 { font-family: KaTeX_Size1; }
+section.sheet .katex .delimsizing.size2, section.sheet .katex .op-symbol.large-op { font-family: KaTeX_Size2; }
+section.sheet .katex .delimsizing.size3 { font-family: KaTeX_Size3; }
+section.sheet .katex .delimsizing.size4, section.sheet .katex .delimsizing.mult .delim-size4 { font-family: KaTeX_Size4; }
 
 /* başlıklar */
 h2.title, section.sheet h2 {

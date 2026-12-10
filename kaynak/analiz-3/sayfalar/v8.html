@@ -1,0 +1,59 @@
+<section class="sheet vize" id="v8"><div class="tab tv">2. Vize Denemesi</div><h2 class="title">2. Vize Denemesi 3</h2><div class="exam-head"><span>Süre: 90 dk</span><span>3 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: Taylor · kapalı sistem · değişken değiştirme</span></div>
+<div class="q vq" id="v8-q1"><div class="qhead"><span class="qn">1.</span><span class="pts">30 puan</span><a class="goto" href="#v8-q1-s">çözüm ↓</a></div>
+<p><strong>(a)</strong> Let <span class="mx">f(x,y)</span> have continuous partial derivatives up to order 3 near <span class="mx">(a,b)</span>. Using <span class="mx">F(t)=f(a+ht,\,b+kt)</span>, prove that</p>
+<div class="mathblock"><span class="mx d">f(a+h,b+k)=f(a,b)+\big(hf_x+kf_y\big)+\frac1{2!}\big(h^2f_{xx}+2hkf_{xy}+k^2f_{yy}\big)+R_2,</span></div>
+<p>with the derivatives evaluated at <span class="mx">(a,b)</span>, and write <span class="mx">R_2</span>.</p>
+<p><strong>(b)</strong> Write the Taylor formula of <span class="mx">f(x,y)=x^y</span> at <span class="mx">(1,1)</span> up to second order.</p>
+<p><strong>(c)</strong> Approximate <span class="mx">(1.1)^{1.02}</span>.</p></div>
+<div class="q vq" id="v8-q2"><div class="qhead"><span class="qn">2.</span><span class="pts">35 puan</span><a class="goto" href="#v8-q2-s">çözüm ↓</a></div>
+<p>Consider the system <span class="mx">\;u+v=x,\ \ uv=y\;</span> (so <span class="mx">u,v</span> are the roots of <span class="mx">T^2-xT+y=0</span>). <strong>Show that</strong>:</p>
+<p><strong>(a)</strong> the system defines differentiable functions <span class="mx">u=u(x,y),\ v=v(x,y)</span> near every point where <span class="mx">u\neq v</span>, i.e. where <span class="mx">x^2\neq4y</span>;</p>
+<p><strong>(b)</strong> <span class="mx">x\dfrac{\partial u}{\partial x}+2y\dfrac{\partial u}{\partial y}=u</span>;</p>
+<p><strong>(c)</strong> <span class="mx">\dfrac{D(u,v)}{D(x,y)}=\dfrac{1}{u-v}</span>, both by computing the four partial derivatives and by the inverse-mapping rule.</p></div>
+<div class="q vq" id="v8-q3"><div class="qhead"><span class="qn">3.</span><span class="pts">35 puan</span><a class="goto" href="#v8-q3-s">çözüm ↓</a></div>
+<p>Consider, in the region <span class="mx">x\neq y</span>,</p>
+<div class="mathblock"><span class="mx d">y\,\frac{\partial^2z}{\partial x^2}+(x+y)\frac{\partial^2z}{\partial x\,\partial y}+x\,\frac{\partial^2z}{\partial y^2}=0 .</span></div>
+<p><strong>(a)</strong> Show that <span class="mx">u=x-y,\ v=x^2-y^2</span> is an admissible change of variables there. <strong>(b)</strong> Transform the equation into the variables <span class="mx">u,v</span> (the coefficients must contain only <span class="mx">u,v</span>). <strong>(c)</strong> Find the general solution.</p></div>
+
+<details class="key"><summary>Çözümler ve Puanlama — 2. Vize Denemesi 3</summary><div class="inner">
+<div class="sol" id="v8-q1-s"><span class="sn">1.</span> <span class="pts">30 puan</span><a class="goto" href="#v8-q1">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İspat dersteki gibi: iki değişkenli fonksiyonu <span class="mx">(a,b)</span>'den <span class="mx">(a+h,b+k)</span>'ye giden doğru parçası üzerinde tek değişkenli <span class="mx">F(t)</span>'ye çevir, <span class="mx">F</span>'ye tek değişkenli Maclaurin formülünü uygula, <span class="mx">F',F''</span>'yü zincir kuralıyla hesapla. <span class="mx">F''</span>'de <span class="mx">f_{xy}=f_{yx}</span> (Schwarz) kullanılıyor; adını an. (b)'de <span class="mx">x^y=e^{y\ln x}</span> türevleri: <span class="mx">x</span>'e göre üs kuralı, <span class="mx">y</span>'ye göre üstel kural.</p></div>
+<p><strong>(a)</strong> Put <span class="mx">x=a+ht,\ y=b+kt</span>, so <span class="mx">\frac{dx}{dt}=h,\ \frac{dy}{dt}=k</span>, and <span class="mx">F(0)=f(a,b),\ F(1)=f(a+h,b+k)</span>. By the chain rule</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}F'(t)&amp;=hf_x+kf_y,\\ F''(t)&amp;=h(hf_{xx}+kf_{xy})+k(hf_{yx}+kf_{yy})=h^2f_{xx}+2hkf_{xy}+k^2f_{yy}\quad(\text{Schwarz}),\\ F'''(t)&amp;=h^3f_{xxx}+3h^2kf_{xxy}+3hk^2f_{xyy}+k^3f_{yyy},\end{aligned}</span></div>
+<p>all evaluated at <span class="mx">(a+ht,b+kt)</span>. <strong>(7p)</strong> Maclaurin's formula for <span class="mx">F</span> on <span class="mx">[0,1]</span> with Lagrange remainder:</p>
+<div class="mathblock"><span class="mx d">F(1)=F(0)+F'(0)+\frac{F''(0)}{2!}+\frac{F'''(\theta)}{3!},\qquad0&lt;\theta&lt;1 .</span></div>
+<p>Substituting gives the formula, with</p>
+<div class="mathblock"><span class="mx d">R_2=\frac1{3!}\big(h^3f_{xxx}+3h^2kf_{xxy}+3hk^2f_{xyy}+k^3f_{yyy}\big)\Big|_{(a+\theta h,\,b+\theta k)} .\ ∎\quad\textbf{(7p)}</span></div>
+<p><strong>(b)</strong> <span class="mx">f=x^y</span>, <span class="mx">f_x=yx^{y-1}</span>, <span class="mx">f_y=x^y\ln x</span>, <span class="mx">f_{xx}=y(y-1)x^{y-2}</span>, <span class="mx">f_{xy}=x^{y-1}+yx^{y-1}\ln x</span>, <span class="mx">f_{yy}=x^y\ln^2x</span>. At <span class="mx">(1,1)</span> (<span class="mx">\ln1=0</span>): <span class="mx">f=1,\ f_x=1,\ f_y=0,\ f_{xx}=0,\ f_{xy}=1,\ f_{yy}=0</span>. <strong>(8p)</strong></p>
+<div class="mathblock"><span class="mx d">x^y=1+(x-1)+(x-1)(y-1)+R_2 .\quad\textbf{(4p)}</span></div>
+<p><strong>(c)</strong> <span class="mx">h=0.1,\ k=0.02</span>: <span class="mx">(1.1)^{1.02}\approx1+0.1+0.1\cdot0.02=1.102</span> (true value <span class="mx">1.10210\ldots</span>). <strong>(4p)</strong></p></div>
+
+<div class="sol" id="v8-q2-s"><span class="sn">2.</span> <span class="pts">35 puan</span><a class="goto" href="#v8-q2">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sistem: <span class="mx">F=u+v-x</span>, <span class="mx">G=uv-y</span>. Teoremin koşulu <span class="mx">\frac{D(F,G)}{D(u,v)}=u-v\neq0</span>: iki kök farklı olmalı, yani diskriminant <span class="mx">x^2-4y\neq0</span>. Kısmi türevleri bulmak için sistemi türet ve Cramer kullan. (b)'de bulduğun <span class="mx">u_x,u_y</span>'yi yerine koy, <span class="mx">x=u+v</span> ve <span class="mx">y=uv</span> yazarak sadeleştir. (c)'deki iki yol birbirini kontrol eder.</p></div>
+<p><strong>(a)</strong> <span class="mx">F=u+v-x,\ G=uv-y</span> have continuous partial derivatives and</p>
+<div class="mathblock"><span class="mx d">\frac{D(F,G)}{D(u,v)}=\begin{vmatrix}1&amp;1\\v&amp;u\end{vmatrix}=u-v .</span></div>
+<p>By the existence theorem the functions exist near every point with <span class="mx">u\neq v</span>. Since <span class="mx">(u-v)^2=(u+v)^2-4uv=x^2-4y</span>, this is the condition <span class="mx">x^2\neq4y</span>. ∎ <strong>(8p)</strong></p>
+<p><strong>(b)</strong> Differentiate with respect to <span class="mx">x</span>: <span class="mx">u_x+v_x=1,\ v\,u_x+u\,v_x=0</span>. Cramer (determinant <span class="mx">u-v</span>):</p>
+<div class="mathblock"><span class="mx d">u_x=\frac{\begin{vmatrix}1&amp;1\\0&amp;u\end{vmatrix}}{u-v}=\frac{u}{u-v},\qquad v_x=\frac{\begin{vmatrix}1&amp;1\\v&amp;0\end{vmatrix}}{u-v}=\frac{-v}{u-v}.</span></div>
+<p>With respect to <span class="mx">y</span>: <span class="mx">u_y+v_y=0,\ v\,u_y+u\,v_y=1</span>:</p>
+<div class="mathblock"><span class="mx d">u_y=\frac{\begin{vmatrix}0&amp;1\\1&amp;u\end{vmatrix}}{u-v}=\frac{-1}{u-v},\qquad v_y=\frac{\begin{vmatrix}1&amp;0\\v&amp;1\end{vmatrix}}{u-v}=\frac{1}{u-v}. \quad\textbf{(10p)}</span></div>
+<p>Then, using <span class="mx">x=u+v,\ y=uv</span>:</p>
+<div class="mathblock"><span class="mx d">xu_x+2yu_y=\frac{(u+v)u-2uv}{u-v}=\frac{u^2-uv}{u-v}=\frac{u(u-v)}{u-v}=u .\ ∎\quad\textbf{(7p)}</span></div>
+<p><strong>(c)</strong> Directly: <span class="mx">\frac{D(u,v)}{D(x,y)}=u_xv_y-u_yv_x=\frac{u}{(u-v)^2}-\frac{(-1)(-v)}{(u-v)^2}=\frac{u-v}{(u-v)^2}=\frac1{u-v}</span>.</p>
+<p>Inverse rule: <span class="mx">x=u+v,\ y=uv</span> give <span class="mx">\frac{D(x,y)}{D(u,v)}=\begin{vmatrix}1&amp;1\\v&amp;u\end{vmatrix}=u-v</span>, and <span class="mx">\frac{D(u,v)}{D(x,y)}=1\Big/\frac{D(x,y)}{D(u,v)}=\frac1{u-v}</span> ✓. ∎ <strong>(10p)</strong></p></div>
+
+<div class="sol" id="v8-q3-s"><span class="sn">3.</span> <span class="pts">35 puan</span><a class="goto" href="#v8-q3">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Önce dönüşümün geçerli olduğunu göster: Jacobian <span class="mx">x\neq y</span> iken sıfırdan farklı. Sonra 5 adımlı reçete. <span class="mx">v=x^2-y^2</span>'nin ikinci türevleri sıfır değil (<span class="mx">v_{xx}=2,\ v_{yy}=-2</span>), bu yüzden <span class="mx">z_v</span>'li terimler çıkacak. Son denklemde katsayılar <span class="mx">x-y</span> cinsinden gelir; bunu <span class="mx">u</span> ile yaz. Çıkan <span class="mx">u\,z_{uv}+z_v=0</span> aslında <span class="mx">(u\,z_v)_u=0</span>: bunu fark etmek çözümü iki satıra indirir.</p></div>
+<p><strong>(a)</strong> <span class="mx">\frac{D(u,v)}{D(x,y)}=\begin{vmatrix}1&amp;-1\\2x&amp;-2y\end{vmatrix}=-2y+2x=2(x-y)\neq0</span> for <span class="mx">x\neq y</span> ⇒ the map is locally invertible, the change of variables is admissible. <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">u_x=1,\ u_y=-1,\ v_x=2x,\ v_y=-2y</span>; <span class="mx">u_{xx}=u_{xy}=u_{yy}=0</span>; <span class="mx">v_{xx}=2,\ v_{xy}=0,\ v_{yy}=-2</span>.</p>
+<div class="mathblock"><span class="mx d">z_x=z_u+2x\,z_v,\qquad z_y=-z_u-2y\,z_v .</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}z_{xx}&amp;=z_{uu}+4x\,z_{uv}+4x^2z_{vv}+2z_v,\\ z_{xy}&amp;=-z_{uu}+(-2y-2x)z_{uv}-4xy\,z_{vv},\\ z_{yy}&amp;=z_{uu}+4y\,z_{uv}+4y^2z_{vv}-2z_v .\end{aligned}</span></div>
+<p><strong>(12p)</strong> Substitute into <span class="mx">y\,z_{xx}+(x+y)z_{xy}+x\,z_{yy}</span> and collect:</p>
+<ul><li><span class="mx">z_{uu}</span>: <span class="mx">y-(x+y)+x=0</span>;</li>
+<li><span class="mx">z_{vv}</span>: <span class="mx">4x^2y-4xy(x+y)+4xy^2=0</span>;</li>
+<li><span class="mx">z_{uv}</span>: <span class="mx">4xy-2(x+y)^2+4xy=-2(x-y)^2</span>;</li>
+<li><span class="mx">z_v</span>: <span class="mx">2y-2x=-2(x-y)</span>.</li></ul>
+<div class="mathblock"><span class="mx d">-2(x-y)^2z_{uv}-2(x-y)z_v=0\ \overset{x-y=u\neq0}{\Longrightarrow}\ u\,\frac{\partial^2z}{\partial u\,\partial v}+\frac{\partial z}{\partial v}=0 .\quad\textbf{(10p)}</span></div>
+<p><strong>(c)</strong> <span class="mx">u\,z_{uv}+z_v=\frac{\partial}{\partial u}\big(u\,z_v\big)=0\Rightarrow u\,z_v=\varphi(v)\Rightarrow z_v=\frac{\varphi(v)}{u}</span>. Integrate in <span class="mx">v</span> (<span class="mx">u</span> fixed): <span class="mx">z=\frac{\Phi(v)}{u}+\psi(u)</span>, with <span class="mx">\Phi'=\varphi</span>. <strong>(6p)</strong></p>
+<span class="ansbox"><span class="mx">z=\dfrac{\Phi(x^2-y^2)}{x-y}+\psi(x-y)</span></span> <strong>(2p)</strong></div>
+</div></details></section>

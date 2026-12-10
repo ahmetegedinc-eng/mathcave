@@ -1,0 +1,49 @@
+<section class="sheet test" id="d7"><div class="tab tv">2. Vize Denemesi</div>
+<h2 class="title tt">2. Vize Denemesi 2</h2>
+<div class="exam-head">Süre: 75 dk · Toplam: 100 puan · 2 uzun soru × 50 puan · Konular: UC yöntemi (3. mertebe), mertebe düşürme — eksik değişken</div>
+<div class="q vq" id="d7-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">UC method · third order · double resonance · form of y<sub>p</sub></span><a class="goto" href="#d7-s1">çözüme git ↓</a></div>
+<p><strong>a)</strong> Find the general solution of</p>
+<div class="mathblock"><span class="mx d">y'''-y''+y'-y=4xe^{x}+10\cos x .</span></div>
+<p><strong>b)</strong> For the same left-hand side, write (do <strong>not</strong> compute the coefficients) the form of a particular solution when the right-hand side is <span class="mx">x^2e^{x}\sin x+x\cos x+3</span>. Justify each part.</p></div>
+<div class="q vq" id="d7-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">Missing y → Bernoulli · missing x → IVP</span><a class="goto" href="#d7-s2">çözüme git ↓</a></div>
+<p><strong>a)</strong> Find the general solution of <span class="mx">\;xy''+y'=x\,(y')^2\;</span> <span class="mx">(x&gt;0)</span>. Do not forget the solutions lost along the way.</p>
+<p><strong>b)</strong> Solve <span class="mx">\;2y\,y''=1+(y')^2,\quad y(0)=1,\ y'(0)=1 .</span></p></div>
+<details class="key"><summary>Çözümler — 2. Vize Denemesi 2</summary><div class="inner">
+<div class="sol" id="d7-s1"><a class="goto" href="#d7-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Üçüncü mertebe de olsa yol aynı: önce karakteristik denklemi çarpanlara ayır (gruplama: <span class="mx">m^2(m-1)+(m-1)</span>). Sağ taraftaki <strong>iki</strong> parça da <span class="mx">y_c</span> ile çakışıyor: <span class="mx">e^x</span> (kök <span class="mx">1</span>) ve <span class="mx">\cos x</span> (kökler <span class="mx">\pm i</span>). Üstel parçada kaydırma hilesi, trigonometrik parçada <span class="mx">y=xu</span> türev formülü işi kısaltır. (b) şıkkında her parçanın "kökü"nü (<span class="mx">1\pm i</span>, <span class="mx">\pm i</span>, <span class="mx">0</span>) karakteristik köklerle karşılaştır.</p></div>
+<div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m^3-m^2+m-1=m^2(m-1)+(m-1)=(m-1)(m^2+1)=0\Rightarrow m=1,\ \pm i</span>.
+<div class="mathblock"><span class="mx d">y_c=c_1e^x+c_2\cos x+c_3\sin x .\qquad[6p]</span></div></div>
+<b>2. Form of <span class="mx">y_p</span></b><div><span class="mx">4xe^x</span>: set <span class="mx">\{xe^x,e^x\}</span>; <span class="mx">e^x\in y_c</span> (simple root) ⇒ multiply by <span class="mx">x</span>: <span class="mx">\{x^2e^x,xe^x\}</span>.
+<span class="mx">10\cos x</span>: set <span class="mx">\{\cos x,\sin x\}\subset y_c</span> ⇒ <span class="mx">\{x\cos x,x\sin x\}</span>.
+<div class="mathblock"><span class="mx d">y_p=(Ax^2+Bx)e^x+x(C\cos x+D\sin x).\qquad[8p]</span></div></div>
+<b>3. Exponential part — shift</b><div>Put <span class="mx">y=e^xw</span>. Since <span class="mx">L(m)=(m-1)(m^2+1)</span>,
+<div class="mathblock"><span class="mx d">L(D+1)=D\big((D+1)^2+1\big)=D^3+2D^2+2D .</span></div>
+With <span class="mx">w=Ax^2+Bx</span>: <span class="mx">w'=2Ax+B,\ w''=2A,\ w'''=0</span>, so
+<div class="mathblock"><span class="mx d">0+2(2A)+2(2Ax+B)=4Ax+(4A+2B)=4x\ \Rightarrow\ A=1,\ B=-2 .\qquad[10p]</span></div></div>
+<b>4. Trigonometric part</b><div>Let <span class="mx">y=xU</span>, <span class="mx">U=C\cos x+D\sin x</span> (so <span class="mx">L[U]=0</span>). Then <span class="mx">y'=U+xU',\ y''=2U'+xU'',\ y'''=3U''+xU'''</span> and
+<div class="mathblock"><span class="mx d">L[xU]=x\underbrace{(U'''-U''+U'-U)}_{=0}+3U''-2U'+U .</span></div>
+<span class="mx">U''=-U</span>: <span class="mx">3U''-2U'+U=-2U-2U'=(-2C-2D)\cos x+(2C-2D)\sin x</span>.
+Compare with <span class="mx">10\cos x</span>: <span class="mx">2C-2D=0,\ -2C-2D=10\Rightarrow C=D=-\tfrac52</span>. [12p]</div></div>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2\cos x+c_3\sin x+(x^2-2x)e^x-\tfrac52x(\cos x+\sin x)</span></span> [4p]
+<p><strong>b)</strong> Treat the three parts separately. [10p]</p>
+<ul><li><span class="mx">x^2e^x\sin x</span>: "root" <span class="mx">1\pm i</span>, not a characteristic root ⇒ <span class="mx">e^x\big[(A_2x^2+A_1x+A_0)\cos x+(B_2x^2+B_1x+B_0)\sin x\big]</span>.</li>
+<li><span class="mx">x\cos x</span>: root <span class="mx">\pm i</span>, simple characteristic root ⇒ <span class="mx">x\big[(C_1x+C_0)\cos x+(D_1x+D_0)\sin x\big]</span>.</li>
+<li><span class="mx">3</span>: root <span class="mx">0</span>, not a characteristic root ⇒ <span class="mx">E</span>.</li></ul>
+<p><span class="mx">y_p</span> is the sum of the three (11 unknowns).</p></div>
+
+<div class="sol" id="d7-s2"><a class="goto" href="#d7-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a)'da <span class="mx">y</span> yok ⇒ <span class="mx">y'=t(x)</span>; çıkan birinci mertebe denklem <span class="mx">t^2</span> terimi yüzünden <strong>Bernoulli</strong> (<span class="mx">n=2</span>). Bernoulli'de <span class="mx">t^2</span>'ye bölerken <span class="mx">t\equiv0</span> çözümü kaybolur, onu sonda ekle. (b)'de <span class="mx">x</span> yok ⇒ <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\,\frac{dp}{dy}</span>. Başlangıç koşullarını <strong>hemen</strong> kullan: sabitleri erken bulmak karekök işaretini de belirler.</p></div>
+<div class="steps"><b>a) 1. Substitution</b><div><span class="mx">y'=t,\ y''=t'</span>: <span class="mx">xt'+t=xt^2\Rightarrow t'+\dfrac1xt=t^2</span>: Bernoulli with <span class="mx">n=2</span>. [5p]</div>
+<b>a) 2. Linearize</b><div><span class="mx">t\equiv0</span> is a solution. For <span class="mx">t\ne0</span> divide by <span class="mx">t^2</span> and set <span class="mx">w=t^{-1}</span>, <span class="mx">w'=-t^{-2}t'</span>:
+<div class="mathblock"><span class="mx d">t^{-2}t'+\frac1x t^{-1}=1\ \Rightarrow\ -w'+\frac wx=1\ \Rightarrow\ w'-\frac1xw=-1 .\qquad[7p]</span></div></div>
+<b>a) 3. Integrating factor</b><div><span class="mx">\mu=e^{-\int dx/x}=\frac1x</span>: <span class="mx">\left(\dfrac wx\right)'=-\dfrac1x\Rightarrow\dfrac wx=-\ln x+c_1\Rightarrow w=x(c_1-\ln x)</span>, so
+<div class="mathblock"><span class="mx d">y'=t=\frac{1}{x(c_1-\ln x)} .\qquad[6p]</span></div></div>
+<b>a) 4. Integrate</b><div><span class="mx">s=c_1-\ln x,\ ds=-\frac{dx}x</span>: <span class="mx">y=\int\dfrac{dx}{x(c_1-\ln x)}=-\int\dfrac{ds}{s}=-\ln|c_1-\ln x|+c_2</span>. [5p]
+Lost solution: <span class="mx">t\equiv0\Rightarrow y=c</span>. [2p]</div></div>
+<span class="ansbox"><span class="mx">y=c_2-\ln|c_1-\ln x|\quad\text{and}\quad y=c</span></span>
+<div class="steps"><b>b) 1. Substitution</b><div><span class="mx">y'=p,\ y''=p\dfrac{dp}{dy}</span>: <span class="mx">2yp\dfrac{dp}{dy}=1+p^2\Rightarrow\dfrac{2p\,dp}{1+p^2}=\dfrac{dy}{y}</span> (separable; <span class="mx">1+p^2\neq0</span>, and <span class="mx">y\neq0</span> near <span class="mx">y=1</span>). [7p]</div>
+<b>b) 2. First constant</b><div><span class="mx">\ln(1+p^2)=\ln|y|+\ln c_1\Rightarrow1+p^2=c_1y</span>. At <span class="mx">x=0</span>: <span class="mx">y=1,\ p=1\Rightarrow c_1=2</span>, so <span class="mx">p^2=2y-1</span>. Since <span class="mx">p(0)=1&gt;0</span>: <span class="mx">y'=\sqrt{2y-1}</span>. [7p]</div>
+<b>b) 3. Second constant</b><div><span class="mx">\dfrac{dy}{\sqrt{2y-1}}=dx\Rightarrow\sqrt{2y-1}=x+c_2</span>; at <span class="mx">x=0</span>: <span class="mx">1=c_2</span>. So <span class="mx">2y-1=(x+1)^2</span> (valid for <span class="mx">x&gt;-1</span>, where the root is positive). [7p]</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac{(x+1)^2+1}{2}=\dfrac{x^2}{2}+x+1</span></span> [4p]
+<p><strong>Check:</strong> <span class="mx">y'=x+1,\ y''=1</span>: <span class="mx">2y\cdot1=(x+1)^2+1=1+(y')^2</span> ✓, <span class="mx">y(0)=1,\ y'(0)=1</span> ✓.</p></div>
+</div></details></section>

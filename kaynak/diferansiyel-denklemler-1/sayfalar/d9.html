@@ -1,0 +1,42 @@
+<section class="sheet test" id="d9"><div class="tab tv">2. Vize Denemesi</div>
+<h2 class="title tt">2. Vize Denemesi 4</h2>
+<div class="exam-head">Süre: 75 dk · Toplam: 100 puan · 2 uzun soru × 50 puan · Konular: UC yöntemi, parametrelerin değişimi (değişken katsayılı)</div>
+<div class="q vq" id="d9-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">UC method · complex resonance · IVP · parameter</span><a class="goto" href="#d9-s1">çözüme git ↓</a></div>
+<p><strong>a)</strong> Solve <span class="mx">\;y''-4y'+13y=12e^{2x}\sin3x+13x^2+5x-2,\quad y(0)=0,\ y'(0)=2 .</span></p>
+<p><strong>b)</strong> Let <span class="mx">a&gt;0</span>. Find a particular solution of <span class="mx">y''+a^2y=\sin2x</span>. For which value of <span class="mx">a</span> do <strong>all</strong> solutions become unbounded as <span class="mx">x\to\infty</span>? Explain.</p></div>
+<div class="q vq" id="d9-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">Wronskian · variation of parameters · variable coefficients · IVP</span><a class="goto" href="#d9-s2">çözüme git ↓</a></div>
+<p>Consider <span class="mx">\;(x-1)y''-xy'+y=(x-1)^2,\quad x&gt;1 .</span></p>
+<p><strong>a)</strong> Show that <span class="mx">y_1=x</span> and <span class="mx">y_2=e^x</span> form a fundamental set of the homogeneous equation on <span class="mx">(1,\infty)</span>. <strong>b)</strong> Why can neither the UC method nor the characteristic equation be used here? <strong>c)</strong> Find a particular solution by variation of parameters. <strong>d)</strong> Solve the IVP <span class="mx">y(2)=-2,\ y'(2)=-2</span> and explain why this solution exists and is unique on the whole interval <span class="mx">(1,\infty)</span>.</p></div>
+<details class="key"><summary>Çözümler — 2. Vize Denemesi 4</summary><div class="inner">
+<div class="sol" id="d9-s1"><a class="goto" href="#d9-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Kökler <span class="mx">2\pm3i</span>, yani <span class="mx">e^{2x}\sin3x</span> zaten <span class="mx">y_c</span>'de: tahmin <span class="mx">x</span> ile çarpılır. <span class="mx">y=e^{2x}w</span> kaydırması denklemi <span class="mx">w''+9w=12\sin3x</span>'e indirir; bu da derste gördüğümüz <span class="mx">x(A\cos3x+B\sin3x)</span> rezonansı. Polinom kısmında <span class="mx">m=0</span> kök değil, düz tahmin yeter. (b) şıkkı parametreli: <span class="mx">a=2</span> olunca sağ taraf <span class="mx">y_c</span>'ye düşer, <span class="mx">x\cos2x</span> terimi sınırsız büyür (rezonans).</p></div>
+<div class="steps"><b>1. <span class="mx">y_c</span></b><div><span class="mx">m^2-4m+13=0\Rightarrow m=\frac{4\pm\sqrt{16-52}}2=2\pm3i</span>: <span class="mx">y_c=e^{2x}(c_1\cos3x+c_2\sin3x)</span>. [5p]</div>
+<b>2. Form</b><div><span class="mx">y_p=xe^{2x}(A\cos3x+B\sin3x)+(Cx^2+Dx+E)</span> (first set overlaps ⇒ factor <span class="mx">x</span>; <span class="mx">0</span> is not a root). [6p]</div>
+<b>3. Exponential–trigonometric part</b><div><span class="mx">y=e^{2x}w</span>: <span class="mx">L(D+2)=(D+2)^2-4(D+2)+13=D^2+9</span>, so <span class="mx">w''+9w=12\sin3x</span>, <span class="mx">w=xU</span>, <span class="mx">U=A\cos3x+B\sin3x</span>, <span class="mx">U''=-9U</span>:
+<div class="mathblock"><span class="mx d">w''+9w=2U'+x(U''+9U)=2U'=-6A\sin3x+6B\cos3x=12\sin3x</span></div>
+⇒ <span class="mx">A=-2,\ B=0</span>: <span class="mx">y_{p1}=-2xe^{2x}\cos3x</span>. [10p]</div>
+<b>4. Polynomial part</b><div><span class="mx">y=Cx^2+Dx+E</span>: <span class="mx">2C-4(2Cx+D)+13(Cx^2+Dx+E)=13Cx^2+(13D-8C)x+(2C-4D+13E)</span>.
+<span class="mx">13C=13\Rightarrow C=1</span>; <span class="mx">13D-8=5\Rightarrow D=1</span>; <span class="mx">2-4+13E=-2\Rightarrow E=0</span>. [7p]</div>
+<b>5. IVP</b><div><span class="mx">y=e^{2x}(c_1\cos3x+c_2\sin3x)-2xe^{2x}\cos3x+x^2+x</span>.
+<span class="mx">y(0)=c_1=0</span>. <span class="mx">y'(0)=2c_1+3c_2-2+1=3c_2-1=2\Rightarrow c_2=1</span> (the derivative of <span class="mx">-2xe^{2x}\cos3x</span> at <span class="mx">0</span> is <span class="mx">-2</span>). [7p]</div></div>
+<span class="ansbox"><span class="mx">y=e^{2x}\big(\sin3x-2x\cos3x\big)+x^2+x</span></span>
+<p><strong>b)</strong> <span class="mx">y_c=c_1\cos ax+c_2\sin ax</span>. [3p]</p>
+<ul><li><span class="mx">a\neq2</span>: no overlap, <span class="mx">y_p=K\sin2x</span>: <span class="mx">(-4+a^2)K=1\Rightarrow y_p=\dfrac{\sin2x}{a^2-4}</span>. All solutions are bounded. [5p]</li>
+<li><span class="mx">a=2</span>: overlap, <span class="mx">y_p=x(A\cos2x+B\sin2x)</span>; as above <span class="mx">y''+4y=2U'=-4A\sin2x+4B\cos2x=\sin2x\Rightarrow A=-\frac14,B=0</span>: <span class="mx">y_p=-\dfrac x4\cos2x</span>. [5p]</li></ul>
+<p>For <span class="mx">a=2</span> every solution <span class="mx">c_1\cos2x+c_2\sin2x-\frac x4\cos2x</span> is unbounded (at <span class="mx">x=k\pi</span> it equals <span class="mx">c_1-\frac{k\pi}4\to-\infty</span>): <strong>resonance</strong>, answer <span class="mx">a=2</span>. [2p]</p></div>
+
+<div class="sol" id="d9-s2"><a class="goto" href="#d9-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Katsayılar <span class="mx">x</span>'e bağlı ve Cauchy–Euler biçiminde de değil: karakteristik denklem de UC de yalnızca sabit katsayılı denklemler için. Homojen çözümler verildiğinde tek yol parametrelerin değişimi. En sık hata: <span class="mx">g</span>'yi <strong>standart biçimden</strong> okumamak. Burada <span class="mx">(x-1)^2</span> değil, <span class="mx">(x-1)^2/(x-1)=x-1</span>.</p></div>
+<div class="steps"><b>a) Solutions</b><div><span class="mx">y_1=x</span>: <span class="mx">(x-1)\cdot0-x\cdot1+x=0</span> ✓. <span class="mx">y_2=e^x</span>: <span class="mx">(x-1)e^x-xe^x+e^x=0</span> ✓. [4p]
+<span class="mx">W=\begin{vmatrix}x&amp;e^x\\1&amp;e^x\end{vmatrix}=(x-1)e^x\neq0</span> for <span class="mx">x&gt;1</span> ⇒ independent ⇒ fundamental set. [5p]</div>
+<b>b) Why not</b><div>The coefficients <span class="mx">x-1,\ -x,\ 1</span> are not constant (and not of Euler type <span class="mx">x^2,x,1</span>), so there is no characteristic equation; UC works only for constant coefficients. [5p]</div>
+<b>c) Standard form</b><div>Divide by <span class="mx">x-1</span>: <span class="mx">y''-\dfrac{x}{x-1}y'+\dfrac1{x-1}y=x-1</span>, so <span class="mx">g(x)=x-1</span>. [5p]
+<div class="mathblock"><span class="mx d">\begin{aligned}u_1'&amp;=-\frac{y_2g}{W}=-\frac{e^x(x-1)}{(x-1)e^x}=-1\ \Rightarrow\ u_1=-x,\\ u_2'&amp;=\frac{y_1g}{W}=\frac{x(x-1)}{(x-1)e^x}=xe^{-x}\ \Rightarrow\ u_2=\int xe^{-x}dx=-(x+1)e^{-x}.\end{aligned}</span></div>
+(By parts: <span class="mx">\int xe^{-x}dx=-xe^{-x}+\int e^{-x}dx=-xe^{-x}-e^{-x}</span>.) [10p]
+<div class="mathblock"><span class="mx d">y_p=u_1y_1+u_2y_2=-x^2-(x+1)=-x^2-x-1 .</span></div>
+<span class="mx">-x</span> is a multiple of <span class="mx">y_1</span>, drop it: <span class="mx">y_p=-x^2-1</span>. Check: <span class="mx">(x-1)(-2)-x(-2x)+(-x^2-1)=x^2-2x+1=(x-1)^2</span> ✓. [5p]</div>
+<b>d) IVP</b><div><span class="mx">y=c_1x+c_2e^x-x^2-1,\ y'=c_1+c_2e^x-2x</span>.
+<div class="mathblock"><span class="mx d">\begin{cases}2c_1+c_2e^2-5=-2\\ c_1+c_2e^2-4=-2\end{cases}\ \Rightarrow\ c_1=1,\ c_2e^2=1 .\qquad[8p]</span></div>
+Existence and uniqueness: in standard form the coefficients <span class="mx">-\frac x{x-1},\ \frac1{x-1},\ x-1</span> are continuous on <span class="mx">(1,\infty)</span>, which contains <span class="mx">x_0=2</span>; for linear equations the solution then exists and is unique on that whole interval. [4p]</div></div>
+<span class="ansbox"><span class="mx">y=x+e^{x-2}-x^2-1</span></span> [4p]</div>
+</div></details></section>

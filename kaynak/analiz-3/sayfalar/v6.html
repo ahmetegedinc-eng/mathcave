@@ -1,0 +1,64 @@
+<section class="sheet vize" id="v6"><div class="tab tv">2. Vize Denemesi</div><h2 class="title">2. Vize Denemesi 1</h2><div class="exam-head"><span>Süre: 90 dk</span><span>3 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: Taylor · kapalı sistem · değişken değiştirme</span></div>
+<div class="q vq" id="v6-q1"><div class="qhead"><span class="qn">1.</span><span class="pts">35 puan</span><a class="goto" href="#v6-q1-s">çözüm ↓</a></div>
+<p>The equation <span class="mx">z^3+z\,e^{x}-2\cos y=0</span> is given.</p>
+<p><strong>(a)</strong> Show that it defines a unique differentiable function <span class="mx">z=z(x,y)</span> near <span class="mx">(0,0)</span> with <span class="mx">z(0,0)=1</span>.</p>
+<p><strong>(b)</strong> Find <span class="mx">z_x,\ z_y,\ z_{xx},\ z_{xy},\ z_{yy}</span> at <span class="mx">(0,0)</span>.</p>
+<p><strong>(c)</strong> Write the Maclaurin formula of <span class="mx">z(x,y)</span> up to second order and use it to approximate <span class="mx">z(0.2,\,0.4)</span>.</p></div>
+<div class="q vq" id="v6-q2"><div class="qhead"><span class="qn">2.</span><span class="pts">35 puan</span><a class="goto" href="#v6-q2-s">çözüm ↓</a></div>
+<p>The system <span class="mx">\;x=e^{u}\cos v,\ \ y=e^{u}\sin v\;</span> is given. Without solving it for <span class="mx">u,v</span>, <strong>show that</strong>:</p>
+<p><strong>(a)</strong> near every point with <span class="mx">(x,y)\neq(0,0)</span> the system defines differentiable functions <span class="mx">u=u(x,y),\ v=v(x,y)</span>, and <span class="mx">\dfrac{D(u,v)}{D(x,y)}=\dfrac{1}{x^2+y^2}</span>;</p>
+<p><strong>(b)</strong> <span class="mx">\dfrac{\partial u}{\partial x}=\dfrac{\partial v}{\partial y}</span> and <span class="mx">\dfrac{\partial u}{\partial y}=-\dfrac{\partial v}{\partial x}</span>;</p>
+<p><strong>(c)</strong> <span class="mx">u_{xx}+u_{yy}=0</span> and <span class="mx">v_{xx}+v_{yy}=0</span>.</p></div>
+<div class="q vq" id="v6-q3"><div class="qhead"><span class="qn">3.</span><span class="pts">30 puan</span><a class="goto" href="#v6-q3-s">çözüm ↓</a></div>
+<p>Transform the equation</p>
+<div class="mathblock"><span class="mx d">\frac{\partial^2z}{\partial x^2}-2\sin x\,\frac{\partial^2z}{\partial x\,\partial y}-\cos^2x\,\frac{\partial^2z}{\partial y^2}-\cos x\,\frac{\partial z}{\partial y}=0</span></div>
+<p>by the change of variables <span class="mx">u=x+y-\cos x,\ v=y-x-\cos x</span>, and find its general solution.</p></div>
+
+<details class="key"><summary>Çözümler ve Puanlama — 2. Vize Denemesi 1</summary><div class="inner">
+<div class="sol" id="v6-q1-s"><span class="sn">1.</span> <span class="pts">35 puan</span><a class="goto" href="#v6-q1">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Önce noktanın denklemi sağladığını ve <span class="mx">F_z\neq0</span> olduğunu göster (kapalı fonksiyon teoremi). Sonra denklemi <span class="mx">x</span>'e ve <span class="mx">y</span>'ye göre türet; <span class="mx">z</span>'nin her yerde <span class="mx">x,y</span>'ye bağlı olduğunu unutma. Kural: <strong>önce türet, sonra noktayı koy.</strong> İkinci türevler için birinci türev denklemlerini bir kez daha türetmek, formülü (<span class="mx">-F_x/F_z</span>'nin türevini) almaktan çok daha az hata verir.</p></div>
+<p><strong>(a)</strong> <span class="mx">F=z^3+ze^x-2\cos y</span>. <span class="mx">F(0,0,1)=1+1-2=0</span> ✓. <span class="mx">F,F_x=ze^x,F_y=2\sin y,F_z=3z^2+e^x</span> are continuous everywhere and <span class="mx">F_z(0,0,1)=3+1=4\neq0</span>. By the implicit function theorem a unique differentiable <span class="mx">z(x,y)</span> with <span class="mx">z(0,0)=1</span> exists near <span class="mx">(0,0)</span>. <strong>(6p)</strong></p>
+<p><strong>(b)</strong> Differentiate the equation (with <span class="mx">z=z(x,y)</span>):</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}(\text{I})\quad &amp;3z^2z_x+e^xz+e^xz_x=0,\\ (\text{II})\quad &amp;3z^2z_y+e^xz_y+2\sin y=0 .\end{aligned}</span></div>
+<p>At <span class="mx">(0,0)</span>, <span class="mx">z=1</span>: (I) <span class="mx">3z_x+1+z_x=0\Rightarrow z_x=-\frac14</span>; (II) <span class="mx">4z_y=0\Rightarrow z_y=0</span>. <strong>(7p)</strong></p>
+<p>Differentiate (I) with respect to <span class="mx">x</span> (product rule in every term):</p>
+<div class="mathblock"><span class="mx d">6z\,z_x^2+3z^2z_{xx}+e^xz+e^xz_x+e^xz_x+e^xz_{xx}=0 .</span></div>
+<p>At the point: <span class="mx">6\cdot\frac1{16}+3z_{xx}+1-\frac14-\frac14+z_{xx}=0\Rightarrow4z_{xx}=-\frac78\Rightarrow z_{xx}=-\frac{7}{32}</span>. <strong>(5p)</strong></p>
+<p>Differentiate (I) with respect to <span class="mx">y</span>: <span class="mx">6z\,z_yz_x+3z^2z_{xy}+e^xz_y+e^xz_{xy}=0</span>. At the point (<span class="mx">z_y=0</span>): <span class="mx">4z_{xy}=0\Rightarrow z_{xy}=0</span>. <strong>(4p)</strong></p>
+<p>Differentiate (II) with respect to <span class="mx">y</span>: <span class="mx">6z\,z_y^2+3z^2z_{yy}+e^xz_{yy}+2\cos y=0</span>. At the point: <span class="mx">4z_{yy}+2=0\Rightarrow z_{yy}=-\frac12</span>. <strong>(4p)</strong></p>
+<p><strong>(c)</strong> Maclaurin formula of order 2:</p>
+<div class="mathblock"><span class="mx d">z(x,y)\approx z+z_xx+z_yy+\frac1{2!}\big(z_{xx}x^2+2z_{xy}xy+z_{yy}y^2\big)=1-\frac x4-\frac{7}{64}x^2-\frac{y^2}{4}. \quad\textbf{(6p)}</span></div>
+<p><span class="mx">z(0.2,0.4)\approx1-0.05-\frac{7\cdot0.04}{64}-\frac{0.16}{4}=1-0.05-0.004375-0.04=0.905625</span> (true value <span class="mx">\approx0.9038</span>). <strong>(3p)</strong></p></div>
+
+<div class="sol" id="v6-q2-s"><span class="sn">2.</span> <span class="pts">35 puan</span><a class="goto" href="#v6-q2">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>"Çözmeden" deniyor: sistem teoremini ve Cramer kuralını kullanacağız. Sistemi <span class="mx">F=x-e^u\cos v=0</span>, <span class="mx">G=y-e^u\sin v=0</span> diye yaz. Teoremin koşulu <span class="mx">\frac{D(F,G)}{D(u,v)}\neq0</span>. (a)'daki Jacobian için ters dönüşüm kuralı <span class="mx">J\cdot K=1</span>. (b)'de dört kısmi türevi Cramer ile bul; (c)'de bunları bir kez daha türet, <span class="mx">u,v</span>'nin de <span class="mx">x,y</span>'ye bağlı olduğunu unutmadan.</p></div>
+<p><strong>(a)</strong> Let <span class="mx">F=x-e^u\cos v,\ G=y-e^u\sin v</span>. All partial derivatives are continuous and</p>
+<div class="mathblock"><span class="mx d">\frac{D(F,G)}{D(u,v)}=\begin{vmatrix}-e^u\cos v&amp;e^u\sin v\\-e^u\sin v&amp;-e^u\cos v\end{vmatrix}=e^{2u}(\cos^2v+\sin^2v)=e^{2u}\neq0 .</span></div>
+<p>So by the existence theorem for systems, near every point of the system <span class="mx">u=u(x,y),\ v=v(x,y)</span> exist and are differentiable. Every point with <span class="mx">(x,y)\neq(0,0)</span> is of this form, because <span class="mx">x^2+y^2=e^{2u}</span> can take every positive value; <span class="mx">(0,0)</span> is never reached. <strong>(6p)</strong></p>
+<p>For the Jacobian: <span class="mx">\frac{D(x,y)}{D(u,v)}=\begin{vmatrix}e^u\cos v&amp;-e^u\sin v\\e^u\sin v&amp;e^u\cos v\end{vmatrix}=e^{2u}=x^2+y^2</span>, and by the inverse rule <span class="mx">\frac{D(u,v)}{D(x,y)}\cdot\frac{D(x,y)}{D(u,v)}=1</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{D(u,v)}{D(x,y)}=\frac1{e^{2u}}=\frac1{x^2+y^2}. \quad\textbf{(6p)}</span></div>
+<p><strong>(b)</strong> Differentiate both equations with respect to <span class="mx">x</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{cases}1=e^u\cos v\,u_x-e^u\sin v\,v_x\\ 0=e^u\sin v\,u_x+e^u\cos v\,v_x\end{cases}\ \Rightarrow\ u_x=e^{-u}\cos v,\quad v_x=-e^{-u}\sin v</span></div>
+<p>(Cramer: determinant <span class="mx">e^{2u}</span>; <span class="mx">u_x=\frac{e^u\cos v}{e^{2u}}</span>, <span class="mx">v_x=\frac{-e^u\sin v}{e^{2u}}</span>.) With respect to <span class="mx">y</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{cases}0=e^u\cos v\,u_y-e^u\sin v\,v_y\\ 1=e^u\sin v\,u_y+e^u\cos v\,v_y\end{cases}\ \Rightarrow\ u_y=e^{-u}\sin v,\quad v_y=e^{-u}\cos v .</span></div>
+<p>Hence <span class="mx">u_x=e^{-u}\cos v=v_y</span> and <span class="mx">u_y=e^{-u}\sin v=-v_x</span>. ∎ <strong>(11p)</strong></p>
+<p><strong>(c)</strong> Differentiate <span class="mx">u_x=e^{-u}\cos v</span> with respect to <span class="mx">x</span> and <span class="mx">u_y=e^{-u}\sin v</span> with respect to <span class="mx">y</span>, using (b):</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}u_{xx}&amp;=-e^{-u}u_x\cos v-e^{-u}\sin v\,v_x=-e^{-2u}\cos^2v+e^{-2u}\sin^2v,\\ u_{yy}&amp;=-e^{-u}u_y\sin v+e^{-u}\cos v\,v_y=-e^{-2u}\sin^2v+e^{-2u}\cos^2v .\end{aligned}</span></div>
+<p>Adding: <span class="mx">u_{xx}+u_{yy}=0</span>. For <span class="mx">v</span> use (b) and Schwarz (all second derivatives are continuous): <span class="mx">v_{xx}+v_{yy}=(-u_y)_x+(u_x)_y=-u_{yx}+u_{xy}=0</span>. ∎ <strong>(12p)</strong></p></div>
+
+<div class="sol" id="v6-q3-s"><span class="sn">3.</span> <span class="pts">30 puan</span><a class="goto" href="#v6-q3">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Derste gördüğümüz 5 adım: yeni değişkenlerin dört birinci türevi, gerekenler için ikinci türevler, <span class="mx">z_x,z_y</span>, sonra ikinci türevler (<span class="mx">z_u,z_v</span> yine <span class="mx">u,v</span>'nin fonksiyonu: her biri iki terim verir) ve yerine koyma. <span class="mx">\cos x</span> içeren <span class="mx">u_{xx}=v_{xx}=\cos x</span> terimleri, denklemdeki <span class="mx">-\cos x\,z_y</span> ile tam olarak sadeleşir; soru bu yüzden böyle seçilmiş. Sonuç <span class="mx">z_{uv}=0</span>: iki kez integral.</p></div>
+<p><strong>Step 1.</strong> <span class="mx">u_x=1+\sin x,\ u_y=1,\ v_x=-1+\sin x,\ v_y=1</span>; <span class="mx">u_{xx}=v_{xx}=\cos x</span>, all other second derivatives are <span class="mx">0</span>. <strong>(4p)</strong></p>
+<p><strong>Step 2.</strong> <span class="mx">z_x=(1+\sin x)z_u+(\sin x-1)z_v,\quad z_y=z_u+z_v</span>. <strong>(4p)</strong></p>
+<p><strong>Step 3.</strong> Second derivatives (write <span class="mx">s=\sin x</span>):</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}z_{xx}&amp;=(1+s)^2z_{uu}+2(1+s)(s-1)z_{uv}+(s-1)^2z_{vv}+\cos x\,(z_u+z_v),\\ z_{xy}&amp;=(1+s)(z_{uu}+z_{uv})+(s-1)(z_{uv}+z_{vv})=(1+s)z_{uu}+2s\,z_{uv}+(s-1)z_{vv},\\ z_{yy}&amp;=z_{uu}+2z_{uv}+z_{vv}.\end{aligned}</span></div>
+<p><strong>(10p)</strong></p>
+<p><strong>Step 4.</strong> Substitute and collect:</p>
+<ul><li><span class="mx">z_{uu}</span>: <span class="mx">(1+s)^2-2s(1+s)-\cos^2x=1-s^2-\cos^2x=0</span>;</li>
+<li><span class="mx">z_{vv}</span>: <span class="mx">(s-1)^2-2s(s-1)-\cos^2x=1-s^2-\cos^2x=0</span>;</li>
+<li><span class="mx">z_{uv}</span>: <span class="mx">2(s^2-1)-4s^2-2\cos^2x=-2s^2-2-2\cos^2x=-4</span>;</li>
+<li><span class="mx">z_u,z_v</span>: <span class="mx">\cos x(z_u+z_v)-\cos x(z_u+z_v)=0</span>.</li></ul>
+<div class="mathblock"><span class="mx d">-4\,z_{uv}=0\ \Longrightarrow\ \frac{\partial^2z}{\partial u\,\partial v}=0 .\quad\textbf{(8p)}</span></div>
+<p><strong>Step 5.</strong> <span class="mx">(z_u)_v=0\Rightarrow z_u=f(u)\Rightarrow z=\int f(u)\,du+\psi(v)=\varphi(u)+\psi(v)</span>, with arbitrary twice-differentiable <span class="mx">\varphi,\psi</span>: <strong>(4p)</strong></p>
+<span class="ansbox"><span class="mx">z=\varphi(x+y-\cos x)+\psi(y-x-\cos x)</span></span></div>
+</div></details></section>

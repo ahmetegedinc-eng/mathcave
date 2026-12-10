@@ -1,0 +1,60 @@
+<section class="sheet test" id="d6"><div class="tab tv">2. Vize Denemesi</div>
+<h2 class="title tt">2. Vize Denemesi 1</h2>
+<div class="exam-head">Süre: 75 dk · Toplam: 100 puan · 2 uzun soru × 50 puan · Konular: UC yöntemi, Cauchy–Euler, parametrelerin değişimi</div>
+<div class="q vq" id="d6-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">UC method · resonance with a polynomial factor · IVP</span><a class="goto" href="#d6-s1">çözüme git ↓</a></div><p>Solve the initial value problem</p>
+<div class="mathblock"><span class="mx d">y''+4y=8x\sin2x+5e^{x},\qquad y(0)=1,\quad y'(0)=3 .</span></div>
+<p><strong>a)</strong> Find <span class="mx">y_c</span> and write the UC form of <span class="mx">y_p</span>, explaining every modification. <strong>b)</strong> Determine the coefficients. <strong>c)</strong> Apply the initial conditions.</p></div>
+<div class="q vq" id="d6-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">50 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler · variation of parameters (two ways) · IVP</span><a class="goto" href="#d6-s2">çözüme git ↓</a></div><p>Consider</p>
+<div class="mathblock"><span class="mx d">x^2y''+xy'+y=\sec(\ln x),\qquad e^{-\pi/2}&lt;x&lt;e^{\pi/2}.</span></div>
+<p><strong>a)</strong> Using <span class="mx">x=e^t</span>, transform the equation into one with constant coefficients and find <span class="mx">y_c</span>. <strong>b)</strong> Explain why the UC method cannot be used, and find <span class="mx">y_p</span> by variation of parameters in the variable <span class="mx">t</span>. <strong>c)</strong> Find <span class="mx">y_p</span> once more by variation of parameters <strong>directly in <span class="mx">x</span></strong> (standard form!) and compare. <strong>d)</strong> Solve the IVP <span class="mx">y(1)=1,\ y'(1)=2</span>.</p></div>
+<details class="key"><summary>Çözümler — 2. Vize Denemesi 1</summary><div class="inner">
+<div class="sol" id="d6-s1"><a class="goto" href="#d6-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sağ taraf iki parçadan oluşuyor; <strong>üst üste koyma</strong> ile her parça için ayrı <span class="mx">y_p</span> bulunur. <span class="mx">8x\sin2x</span> parçası <span class="mx">y_c</span> ile çakışıyor (rezonans), üstelik önünde bir <span class="mx">x</span> polinomu var: bu yüzden tahminde dört bilinmeyen olacak. <span class="mx">5e^x</span> parçası çakışmıyor, tek bilinmeyen yeter. En son başlangıç koşulları <strong>genel</strong> çözüme (yani <span class="mx">y_c+y_p</span>'ye) uygulanır, yalnızca <span class="mx">y_c</span>'ye değil.</p></div>
+<div class="steps"><b>a) <span class="mx">y_c</span></b><div>Characteristic equation <span class="mx">m^2+4=0\Rightarrow m=\pm2i</span>, so
+<div class="mathblock"><span class="mx d">y_c=c_1\cos2x+c_2\sin2x .\qquad[5p]</span></div></div>
+<b>a) UC set of <span class="mx">8x\sin2x</span></b><div><span class="mx">x\sin2x</span> is a product of <span class="mx">x</span> (set <span class="mx">\{x,1\}</span>) and <span class="mx">\sin2x</span> (set <span class="mx">\{\sin2x,\cos2x\}</span>). The UC set is the set of all products:
+<div class="mathblock"><span class="mx d">S_1=\{x\sin2x,\ x\cos2x,\ \sin2x,\ \cos2x\}.</span></div>
+<span class="mx">\sin2x,\cos2x</span> are solutions of the homogeneous equation ⇒ multiply the <strong>whole</strong> set by <span class="mx">x</span> (the lowest power that removes every overlap):
+<div class="mathblock"><span class="mx d">S_1'=\{x^2\sin2x,\ x^2\cos2x,\ x\sin2x,\ x\cos2x\}.</span></div>
+Nothing in <span class="mx">S_1'</span> solves the homogeneous equation any more. [6p]</div>
+<b>a) UC set of <span class="mx">5e^x</span></b><div><span class="mx">S_2=\{e^x\}</span>; <span class="mx">m=1</span> is not a root, no change. Hence
+<div class="mathblock"><span class="mx d">y_p=(Ax^2+Bx)\cos2x+(Cx^2+Dx)\sin2x+Ee^x .\qquad[4p]</span></div></div>
+<b>b) A useful formula</b><div>Write the trigonometric part as <span class="mx">Y=P\cos2x+Q\sin2x</span> with <span class="mx">P=Ax^2+Bx</span>, <span class="mx">Q=Cx^2+Dx</span>. Then
+<div class="mathblock"><span class="mx d">\begin{aligned}Y'&amp;=(P'+2Q)\cos2x+(Q'-2P)\sin2x,\\ Y''&amp;=(P''+4Q'-4P)\cos2x+(Q''-4P'-4Q)\sin2x,\end{aligned}</span></div>
+so all the terms <span class="mx">\pm4P,\pm4Q</span> cancel against <span class="mx">4Y</span>:
+<div class="mathblock"><span class="mx d">Y''+4Y=(P''+4Q')\cos2x+(Q''-4P')\sin2x .\qquad[8p]</span></div>
+(This cancellation is exactly why the resonance terms are needed: <span class="mx">P,Q</span> constant would give <span class="mx">0</span>.)</div>
+<b>b) Compare coefficients</b><div><span class="mx">P''=2A,\ P'=2Ax+B,\ Q''=2C,\ Q'=2Cx+D</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}\cos2x:&amp;\quad 2A+4(2Cx+D)=0\ \Rightarrow\ 8C=0,\ \ 2A+4D=0,\\ \sin2x:&amp;\quad 2C-4(2Ax+B)=8x\ \Rightarrow\ -8A=8,\ \ 2C-4B=0 .\end{aligned}</span></div>
+Hence <span class="mx">A=-1,\ C=0,\ B=0,\ D=-\tfrac{A}{2}=\tfrac12</span>. [10p]</div>
+<b>b) The exponential part</b><div><span class="mx">(Ee^x)''+4Ee^x=5Ee^x=5e^x\Rightarrow E=1</span>. [3p]
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p&amp;=-x^2\cos2x+\frac x2\sin2x+e^x,\\ y&amp;=c_1\cos2x+c_2\sin2x-x^2\cos2x+\frac x2\sin2x+e^x .\end{aligned}</span></div></div>
+<b>c) Initial conditions</b><div><span class="mx">y(0)=c_1+0+0+1=1\Rightarrow c_1=0</span>.
+<span class="mx">y'=-2c_1\sin2x+2c_2\cos2x-2x\cos2x+2x^2\sin2x+\tfrac12\sin2x+x\cos2x+e^x</span>, so
+<span class="mx">y'(0)=2c_2+1=3\Rightarrow c_2=1</span>. [10p]</div></div>
+<span class="ansbox"><span class="mx">y=-x^2\cos2x+\left(1+\dfrac x2\right)\sin2x+e^x</span></span> [4p]
+<p><strong>Check:</strong> <span class="mx">y(0)=1</span> ✓; the terms <span class="mx">x^2\cos2x</span>, <span class="mx">x\sin2x</span> grow without bound — this is resonance.</p></div>
+
+<div class="sol" id="d6-s2"><a class="goto" href="#d6-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Katsayılar <span class="mx">x^2,\ x,\ 1</span> biçiminde: bu bir <strong>Cauchy–Euler</strong> denklemi. <span class="mx">x=e^t</span> ile sabit katsayılı olur. Sağ taraf <span class="mx">\sec t</span> bir UC fonksiyonu değil (türevleri sonlu bir kümede kalmaz), bu yüzden <strong>parametrelerin değişimi</strong> gerekir. Aynı işi doğrudan <span class="mx">x</span>'te de yapabilirsin; o zaman denklemi önce <span class="mx">x^2</span>'ye bölmek zorunlu, yoksa <span class="mx">g</span> yanlış okunur.</p></div>
+<div class="steps"><b>a) Transformation</b><div><span class="mx">x=e^t</span>, <span class="mx">t=\ln x</span>, <span class="mx">\dfrac{dt}{dx}=\dfrac1x</span>. With <span class="mx">\dot y=\frac{dy}{dt}</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}y'&amp;=\frac1x\dot y,\qquad y''=-\frac1{x^2}\dot y+\frac1x\cdot\frac1x\ddot y=\frac1{x^2}(\ddot y-\dot y)\\ &amp;\Rightarrow\ x^2y''=\ddot y-\dot y,\quad xy'=\dot y .\end{aligned}</span></div>
+The equation becomes <span class="mx">\ddot y-\dot y+\dot y+y=\sec t</span>:
+<div class="mathblock"><span class="mx d">\ddot y+y=\sec t,\qquad -\tfrac\pi2&lt;t&lt;\tfrac\pi2 .\qquad[8p]</span></div>
+<span class="mx">m^2+1=0\Rightarrow m=\pm i</span>: <span class="mx">y_c=c_1\cos t+c_2\sin t=c_1\cos(\ln x)+c_2\sin(\ln x)</span>. [4p]</div>
+<b>b) Why not UC</b><div>The derivatives of <span class="mx">\sec t</span> are <span class="mx">\sec t\tan t,\ \sec t\tan^2t+\sec^3t,\dots</span>: infinitely many independent functions, so <span class="mx">\sec t</span> has no finite UC set. [3p]</div>
+<b>b) Variation of parameters in <span class="mx">t</span></b><div><span class="mx">y_1=\cos t,\ y_2=\sin t,\ g=\sec t</span> (coefficient of <span class="mx">\ddot y</span> is already 1).
+<span class="mx">W=\cos t\cdot\cos t-(-\sin t)\sin t=1</span>.
+<div class="mathblock"><span class="mx d">\begin{aligned}u_1'&amp;=-\frac{y_2g}{W}=-\sin t\sec t=-\tan t\ \Rightarrow\ u_1=\ln(\cos t),\\ u_2'&amp;=\frac{y_1g}{W}=\cos t\sec t=1\ \Rightarrow\ u_2=t .\end{aligned}</span></div>
+(<span class="mx">\int\tan t\,dt=-\ln|\cos t|</span>, and <span class="mx">\cos t&gt;0</span> on <span class="mx">(-\frac\pi2,\frac\pi2)</span>.)
+<div class="mathblock"><span class="mx d">y_p=u_1y_1+u_2y_2=\cos t\,\ln(\cos t)+t\sin t .\qquad[12p]</span></div></div>
+<b>c) Directly in <span class="mx">x</span></b><div>Standard form (divide by <span class="mx">x^2</span>): <span class="mx">y''+\frac1xy'+\frac1{x^2}y=\dfrac{\sec(\ln x)}{x^2}</span>, so <span class="mx">g(x)=\dfrac{\sec(\ln x)}{x^2}</span>.
+<span class="mx">y_1=\cos(\ln x),\ y_2=\sin(\ln x)</span>, <span class="mx">y_1'=-\frac{\sin(\ln x)}x,\ y_2'=\frac{\cos(\ln x)}x</span>:
+<div class="mathblock"><span class="mx d">W=\frac{\cos^2(\ln x)+\sin^2(\ln x)}{x}=\frac1x .</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}u_1'&amp;=-\frac{\sin(\ln x)\cdot\sec(\ln x)/x^2}{1/x}=-\frac{\tan(\ln x)}{x}\ \Rightarrow\ u_1=\ln\cos(\ln x),\\ u_2'&amp;=\frac{\cos(\ln x)\cdot\sec(\ln x)/x^2}{1/x}=\frac1x\ \Rightarrow\ u_2=\ln x .\end{aligned}</span></div>
+(For <span class="mx">u_1</span> substitute <span class="mx">s=\ln x</span>, <span class="mx">ds=\frac{dx}x</span>.) Thus <span class="mx">y_p=\cos(\ln x)\ln\cos(\ln x)+\ln x\,\sin(\ln x)</span> — the same as in (b) with <span class="mx">t=\ln x</span>. [10p]</div>
+<b>d) IVP</b><div><span class="mx">y=c_1\cos(\ln x)+c_2\sin(\ln x)+\cos(\ln x)\ln\cos(\ln x)+\ln x\sin(\ln x)</span>.
+At <span class="mx">x=1</span>: <span class="mx">\ln1=0,\ \cos0=1,\ \ln\cos0=0</span>, so <span class="mx">y(1)=c_1=1</span>.
+Derivative of the particular part: <span class="mx">\dfrac1x\big[-\sin(\ln x)\ln\cos(\ln x)-\sin(\ln x)+\sin(\ln x)+\ln x\cos(\ln x)\big]</span>, which is <span class="mx">0</span> at <span class="mx">x=1</span>. Hence <span class="mx">y'(1)=c_2=2</span>. [9p]</div></div>
+<span class="ansbox"><span class="mx">y=\cos(\ln x)+2\sin(\ln x)+\cos(\ln x)\,\ln\cos(\ln x)+\ln x\,\sin(\ln x)</span></span> [4p]</div>
+</div></details></section>
