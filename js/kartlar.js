@@ -255,6 +255,18 @@ $A=C$ ise $\alpha=\frac\pi4$. $F$ değişmez; kontrol: $A'+C'=A+C$, $4A'C'=4AC-B
 Genel koniğin türü $\Delta$ ve $\Delta'$ ile nasıl belirlenir?
 $\Delta=4AC-B^2$: $\gt0$ elips, $=0$ parabol, $\lt0$ hiperbol sınıfı. $$\Delta'=\begin{vmatrix}2A&B&D\\B&2C&E\\D&E&2F\end{vmatrix}$$
 $\Delta'=0$ → bozulmuş konik (nokta, paralel ya da kesişen iki doğru). Elips sınıfında ($A\gt0$) $\Delta'\lt0$ gerçek, $\Delta'\gt0$ sanal elips.`,
+  K`MAT2141 k14 Formül ag-cap
+Koniğin $m$ doğrultusuna eşlenik çapı ve eşlenik doğrultu bağıntısı?
+Eğimi $m$ olan paralel kirişlerin orta noktaları: $$\varphi_x+m\varphi_y=0$$ Eşlenik doğrultu: $2Cmm'+B(m+m')+2A=0$.
+$\varphi_x=2Ax+By+D$, $\varphi_y=Bx+2Cy+E$. Merkezil konikte her çap merkezden geçer.`,
+  K`MAT2141 k14 Formül ag-eksen
+Koniğin eksenleri nasıl bulunur?
+Asal doğrultular ($mm'=-1$): $$Bm^2+2(A-C)m-B=0$$ Her kök için eksen $\varphi_x+m\varphi_y=0$ (eksen kendi $m$'sine diktir).
+Köşeler: eksen ∩ konik (elips 4, hiperbol 2, parabol 1). Parabolde $m=-\frac{2A}B$ sonsuzdaki doğruyu verir.`,
+  K`MAT2141 k14 Formül ag-asimptot
+Genel koniğin asimptotları nasıl bulunur?
+Asimptot doğrultuları ($m=m'$): $$Cm^2+Bm+A=0$$ Her kök için asimptot $\varphi_x+m\varphi_y=0$; merkezden geçer.
+Diskriminant $-\Delta$: elipste asimptot yok, hiperbolde 2. $C=0$ ise bir asimptot düşey: $\varphi_y=0$.`,
   K`MAT2141 k12 Formül ag-ozdeger
 Genel koniği özdeğer yöntemiyle merkezil biçime getirmek?
 $z^TAz+Bz+a_{33}=0$, $A=\begin{bmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{bmatrix}$ ($a_{12}$: $xy$ katsayısının yarısı). Birim özvektörler $P=[P_1\ P_2]$, $\det P=1$: $$z=Pz'\ \Rightarrow\ \lambda_1x'^2+\lambda_2y'^2+BPz'+a_{33}=0$$
@@ -336,6 +348,14 @@ $$G/\operatorname{Ker}f\simeq f(G),\qquad H/(H\cap K)\simeq HK/K\ \ (K\trianglel
 4, 6 ve 8 mertebeli değişmeli olmayan gruplar?
 4: $\Z_4$, $V_4$. 6: $\Z_6$, $S_3$. 8 (değişmeli değil): $D_8$ ($o(b)=2$) ve $Q_8$ ($b^2=a^2$), ikisinde de $ba=a^3b$.
 $D_8$'de 5, $Q_8$'de 1 tane 2 mertebeli eleman ⇒ $D_8\not\simeq Q_8$.`,
+  K`MAT2091 n-act Teorem cb-yorunge
+Yörünge–sabitleyici teoremi?
+$G_a=\{g\mid ga=a\}\le G$, $[a]=\{ga\mid g\in G\}$ ve $$[G:G_a]=\big|[a]\big|$$
+İspat: $gG_a\mapsto ga$ iyi tanımlı, 1-1, örten. Sonlu grupta $|[a]|\cdot|G_a|=|G|$.`,
+  K`MAT2091 n-act Teorem cb-etki
+Grup etkisinin iki şartı ve yörüngelerle sayma formülü?
+$g_1(g_2x)=(g_1g_2)x$, $ex=x$. Yörüngeler $S$'yi parçalar: $$|S|=\sum_{a\in A}[G:G_a]$$
+$A$: her yörüngeden bir eleman. Etki bir $G\to A(S)$, $g\mapsto\tau_g$ homomorfizması verir.`,
   // ---------------------------------------------------------------- Analiz 1
   K`MAT1141 u1 Teorem a1-sup
 $M=\sup A$ olmasının iki şartı nedir?

@@ -47,6 +47,10 @@
     {
       "id": "k12",
       "ad": "12. General Conics — Translation, Rotation & Classification"
+    },
+    {
+      "id": "k14",
+      "ad": "13. Elements of a Conic — Centre, Diameters, Axes, Asymptotes"
     }
   ],
   "sorular": [
@@ -663,6 +667,56 @@
       "tur": "uygulama",
       "konular": [
         "k12"
+      ]
+    },
+    {
+      "id": "y-k14-k1",
+      "kaynak": "yeni",
+      "puan": 15,
+      "zorluk": "Kolay",
+      "tur": "uygulama",
+      "konular": [
+        "k14"
+      ]
+    },
+    {
+      "id": "y-k14-k2",
+      "kaynak": "yeni",
+      "puan": 15,
+      "zorluk": "Kolay",
+      "tur": "teorik",
+      "konular": [
+        "k14"
+      ]
+    },
+    {
+      "id": "y-k14-o1",
+      "kaynak": "yeni",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k14"
+      ]
+    },
+    {
+      "id": "y-k14-o2",
+      "kaynak": "yeni",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "teorik",
+      "konular": [
+        "k14"
+      ]
+    },
+    {
+      "id": "y-k14-z1",
+      "kaynak": "yeni",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k14"
       ]
     }
   ]

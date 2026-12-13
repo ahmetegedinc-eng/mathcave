@@ -1,7 +1,10 @@
 {
   "kod": "MAT2091",
   "klasor": "cebir-1",
-  "ders_gunleri": ["salı", "çarşamba"],
+  "ders_gunleri": [
+    "salı",
+    "çarşamba"
+  ],
   "formul": [
     "bilinmesi"
   ],
@@ -110,6 +113,15 @@
       "eklendi": "2026-12-02"
     },
     {
+      "id": "n-act",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 11,
+      "islendi": "2026-12-09",
+      "eklendi": "2026-12-13"
+    },
+    {
       "id": "t-groups",
       "bolum": "testler",
       "sinav": "1v",
@@ -185,6 +197,13 @@
       "sinav": "2v",
       "gizli": false,
       "eklendi": "2026-12-02"
+    },
+    {
+      "id": "t-act",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-13"
     },
     {
       "id": "uygulama",

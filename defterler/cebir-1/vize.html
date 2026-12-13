@@ -559,6 +559,32 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
   (ii) <span class="mx">V</span> is a subgroup: each element is its own inverse, and the product of two distinct non-identity elements is the third (e.g. <span class="mx">(1\,2)(3\,4)\cdot(1\,3)(2\,4)=(1\,4)(2\,3)</span>). Conjugation preserves cycle type: <span class="mx">\alpha(a\,b)(c\,d)\alpha^{-1}=(\alpha(a)\,\alpha(b))(\alpha(c)\,\alpha(d))</span>. <span class="mx">V</span> contains <b>all</b> elements of this type, so <span class="mx">\alpha V\alpha^{-1}=V</span>. Since <span class="mx">\{e\}\neq V\neq A_4</span>, <span class="mx">A_4</span> is not simple.<br>
   (iii) <span class="mx">|A_4/V|=12/4=3</span>, a prime, so <span class="mx">A_4/V\cong\Z_3</span>. ■</div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-act-k1" data-puan="20">
+<p class="part">Q1)</p>
+  <div class="q"><span class="lvl e">kolay</span>  Let <span class="mx">G=\langle(1\,2\,3)(4\,5)\rangle\le S_6</span> act on <span class="mx">S=\{1,2,3,4,5,6\}</span> by <span class="mx">\sigma\cdot s=\sigma(s)</span>.<br>
+  <span class="qn">(i)</span> List the elements of <span class="mx">G</span>.<br>
+  <span class="qn">(ii)</span> Find all orbits and the stabilizers <span class="mx">G_1,\ G_4,\ G_6</span>.<br>
+  <span class="qn">(iii)</span> Verify <span class="mx">[G:G_a]=|[a]|</span> for <span class="mx">a=1,4,6</span> and <span class="mx">|S|=\sum_{a\in A}[G:G_a]</span>.</div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol"><span class="sn">Çözüm</span> (i) <span class="mx">\sigma=(1\,2\,3)(4\,5)</span> has order <span class="mx">\operatorname{lcm}(3,2)=6</span>: <span class="mx">G=\{(1),\ \sigma=(1\,2\,3)(4\,5),\ \sigma^2=(1\,3\,2),\ \sigma^3=(4\,5),\ \sigma^4=(1\,2\,3),\ \sigma^5=(1\,3\,2)(4\,5)\}</span>.<br>
+  (ii) Orbits <span class="mx">\{1,2,3\},\ \{4,5\},\ \{6\}</span>. <span class="mx">G_1=\{(1),(4\,5)\}</span>, <span class="mx">G_4=\{(1),(1\,2\,3),(1\,3\,2)\}</span>, <span class="mx">G_6=G</span>.<br>
+  (iii) <span class="mx">6/2=3=|[1]|</span>, <span class="mx">6/3=2=|[4]|</span>, <span class="mx">6/6=1=|[6]|</span>; with <span class="mx">A=\{1,4,6\}</span>: <span class="mx">|S|=3+2+1=6</span> ✓. ■</div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-act-o1" data-puan="20">
+<p class="part">Q1)</p>
+  <div class="q"><span class="lvl m">orta</span>  Let <span class="mx">G</span> be a group and <span class="mx">S</span> a <span class="mx">G</span>-set.<br>
+  <span class="qn">(i)</span> Show that <span class="mx">a\sim b\iff ga=b</span> for some <span class="mx">g\in G</span> is an equivalence relation on <span class="mx">S</span>.<br>
+  <span class="qn">(ii)</span> Show that <span class="mx">G_a=\{g\in G\mid ga=a\}</span> is a subgroup of <span class="mx">G</span>.</div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol"><span class="sn">Çözüm</span> (i) Reflexive: <span class="mx">ea=a</span>. Symmetric: <span class="mx">ga=b\Rightarrow g^{-1}b=g^{-1}(ga)=(g^{-1}g)a=a</span>, <span class="mx">g^{-1}\in G</span>. Transitive: <span class="mx">g_1a=b,\ g_2b=c\Rightarrow c=g_2(g_1a)=(g_2g_1)a</span>, <span class="mx">g_2g_1\in G</span>.<br>
+  (ii) <span class="mx">e\in G_a</span>, so <span class="mx">G_a\ne\emptyset</span>. Let <span class="mx">g_1,g_2\in G_a</span>. From <span class="mx">g_2a=a</span>: <span class="mx">a=g_2^{-1}(g_2a)=g_2^{-1}a</span>. Then <span class="mx">(g_1g_2^{-1})a=g_1(g_2^{-1}a)=g_1a=a</span>, so <span class="mx">g_1g_2^{-1}\in G_a</span> and <span class="mx">G_a\le G</span> by the one-step test. ■</div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-act-z1" data-puan="20">
+<p class="part">Q1)</p>
+  <div class="q"><span class="lvl h">zor</span>  Let <span class="mx">G</span> be a group and <span class="mx">S</span> a <span class="mx">G</span>-set.<br>
+  <span class="qn">(i)</span> Prove the orbit–stabilizer theorem <span class="mx">[G:G_a]=|[a]|</span>.<br>
+  <span class="qn">(ii)</span> A group of order 25 acts on a set with 12 elements. Show that there are at least two fixed points.</div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol"><span class="sn">Çözüm</span> (i) Let <span class="mx">\mathcal L=\{gG_a\mid g\in G\}</span> and <span class="mx">\varphi:\mathcal L\to[a]</span>, <span class="mx">gG_a\mapsto ga</span>. Well defined and 1-1: <span class="mx">g_1G_a=g_2G_a\iff g_2^{-1}g_1\in G_a\iff g_2^{-1}g_1a=a\iff g_1a=g_2a</span>. Onto: every <span class="mx">b\in[a]</span> is <span class="mx">b=ga=\varphi(gG_a)</span>. So <span class="mx">\varphi</span> is a bijection and <span class="mx">[G:G_a]=|\mathcal L|=|[a]|</span>.<br>
+  (ii) Orbit sizes divide 25: 1, 5 or 25; 25 is impossible since <span class="mx">|S|=12</span>. With <span class="mx">f</span> fixed points and <span class="mx">t</span> orbits of size 5: <span class="mx">12=f+5t</span>, so <span class="mx">f\equiv12\equiv2\pmod5</span>, i.e. <span class="mx">f\in\{2,7,12\}</span>: at least two fixed points. ■</div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2091","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=3704688c"></script>

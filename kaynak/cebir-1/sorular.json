@@ -31,6 +31,10 @@
   {
    "id": "n-simple",
    "ad": "1.8 Basit gruplar & Aₙ"
+  },
+  {
+   "id": "n-act",
+   "ad": "1.12 Grup etkileri"
   }
  ],
  "sorular": [
@@ -456,6 +460,36 @@
     "n-simple",
     "n-normal",
     "n-quot"
+   ]
+  },
+  {
+   "id": "y-act-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-act-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-act-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-act"
    ]
   }
  ]

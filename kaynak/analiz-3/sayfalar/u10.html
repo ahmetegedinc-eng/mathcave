@@ -137,6 +137,35 @@
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Partials</b><div><span class="mx">u_x=\tfrac1x,\ u_y=-\tfrac1y,\ v_x=\tfrac1y-\tfrac{y}{x^2},\ v_y=\tfrac1x-\tfrac{x}{y^2}</span> (write <span class="mx">v=\frac xy+\frac yx</span>)</div><b>Jacobian</b><div><span class="mx">\tfrac1x\big(\tfrac1x-\tfrac x{y^2}\big)+\tfrac1y\big(\tfrac1y-\tfrac y{x^2}\big)=\tfrac1{x^2}-\tfrac1{y^2}+\tfrac1{y^2}-\tfrac1{x^2}=0</span></div><b>Relation</b><div><span class="mx">u=\ln\frac xy\Rightarrow\frac xy=e^u</span>, so <span class="ans"><span class="mx">v=e^u+e^{-u}</span></span></div></div>
 <p class="trn">Her iki fonksiyon da yalnızca <span class="mx">\frac xy</span> oranına bağlı. <span class="mx">v</span>'yi <span class="mx">\frac xy+\frac yx</span> diye yazmak hem türevleri hem ilişkiyi kolaylaştırıyor: <span class="mx">v=e^u+e^{-u}</span>.</p></div></details></div>
 </div>
+<h3 class="ch" id="u10-ex">10.4 Exercise session: a dependence with a hidden square <span class="gun">9 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example — 7 — <span class="mx">u=e^{x+2y},\ v=\cos\big(\frac{x^2}4+y^2+xy-2x-4y+1\big)</span></span>
+<p>Are these functions functionally dependent? If yes, find the relation.</p>
+<div class="steps"><b>Test</b><div>If <span class="mx">\dfrac{D(u,v)}{D(x,y)}=0</span> (identically), they are dependent.</div>
+<b>Abbreviation</b><div>Let <span class="mx">A=\frac{x^2}4+y^2+xy-2x-4y+1</span>. Then <span class="mx">A_x=\frac x2+y-2</span>, <span class="mx">A_y=2y+x-4=2\big(\frac x2+y-2\big)</span>.</div>
+<b>Partial derivatives</b><div><span class="mx">u_x=e^{x+2y},\quad u_y=2e^{x+2y},\quad v_x=-\big(\tfrac x2+y-2\big)\sin A,\quad v_y=-(2y+x-4)\sin A</span>.</div>
+<b>Jacobian</b><div>
+<div class="mathblock"><span class="mx d">\frac{D(u,v)}{D(x,y)}=\begin{vmatrix}e^{x+2y}&2e^{x+2y}\\-\big(\frac x2+y-2\big)\sin A&-(2y+x-4)\sin A\end{vmatrix}</span></div>
+<div class="mathblock"><span class="mx d">=-(2y+x-4)e^{x+2y}\sin A+2\big(\tfrac x2+y-2\big)e^{x+2y}\sin A=(-2y-x+4+x+2y-4)\,e^{x+2y}\sin A=0 .</span></div>
+So <span class="mx">u</span> and <span class="mx">v</span> are <strong>functionally dependent</strong>.</div>
+<b>Relation — eliminate</b><div>From <span class="mx">u=e^{x+2y}</span>: <span class="mx">\ln u=x+2y\Rightarrow x=\ln u-2y</span>. Substitute in <span class="mx">v</span>:
+<div class="mathblock"><span class="mx d">v=\cos\Big[\tfrac14(\ln u-2y)^2+y^2+y(\ln u-2y)-2(\ln u-2y)-4y+1\Big]</span></div>
+<div class="mathblock"><span class="mx d">=\cos\Big[\tfrac{\ln^2u}4-y\ln u+y^2+y^2+y\ln u-2y^2-2\ln u+4y-4y+1\Big] .</span></div>
+Every <span class="mx">y</span> cancels:</div>
+<b>Answer</b><div><span class="ans"><span class="mx">v=\cos\Big(\dfrac{\ln^2u}4-2\ln u+1\Big)</span></span></div>
+<b>Shortcut</b><div><span class="mx">\frac{x^2}4+xy+y^2=\big(\frac x2+y\big)^2</span> and <span class="mx">-2x-4y=-4\big(\frac x2+y\big)</span>. With <span class="mx">w=\frac x2+y=\frac{x+2y}2=\frac{\ln u}2</span>: <span class="mx">A=w^2-4w+1=\frac{\ln^2u}4-2\ln u+1</span> ✓</div></div></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — İlişkiyi bulmanın iki yolu</span><p><strong>1. yol (derste):</strong> <span class="mx">u</span>'dan <span class="mx">x</span>'i çek (<span class="mx">x=\ln u-2y</span>) ve <span class="mx">v</span>'de yerine koy. Jacobian sıfır çıktığı için <span class="mx">y</span>'li terimlerin hepsi birbirini götürmek <strong>zorunda</strong>; götürmüyorsa bir işlem hatası var demektir.</p>
+<p><strong>2. yol (kısa):</strong> Kosinüsün içindeki ifadede gizli bir tam kare var: <span class="mx">\frac{x^2}4+xy+y^2=(\frac x2+y)^2</span>. <span class="mx">u</span>'nun üssü de <span class="mx">x+2y=2(\frac x2+y)</span>. İkisi de aynı <span class="mx">w=\frac x2+y</span>'ye bağlı olduğu için bağımlılar. Sınavda Jacobian'ı mutlaka yaz (soru onu istiyor), ilişkiyi bulurken kısa yolu kullanabilirsin.</p>
+<p>Jacobian'da ortak çarpanları (<span class="mx">e^{x+2y}\sin A</span>) dışarı al; geriye kalan parantezin sıfır olduğu hemen görünür.</p></div>
+<div class="box prac"><span class="lab">Practice — Dependence</span>
+<div class="pq"><span class="no">J9.</span>Are <span class="mx">u=x+y</span> and <span class="mx">v=x^2+2xy+y^2+3</span> dependent? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">\frac{D(u,v)}{D(x,y)}=\begin{vmatrix}1&amp;1\\2x+2y&amp;2x+2y\end{vmatrix}=0</span>: dependent, <span class="ans"><span class="mx">v=u^2+3</span></span>.
+<p class="trn">İki satır orantılı olunca determinant sıfır; ilişki tam kareden okunuyor.</p></div></details></div>
+<div class="pq"><span class="no">J10.</span>Show that <span class="mx">u=\dfrac{x+y}{1-xy}</span> and <span class="mx">v=\arctan x+\arctan y</span> are dependent (for <span class="mx">xy\lt1</span>) and find the relation. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">u_x=\frac{(1-xy)+y(x+y)}{(1-xy)^2}=\frac{1+y^2}{(1-xy)^2}</span>, <span class="mx">u_y=\frac{1+x^2}{(1-xy)^2}</span>; <span class="mx">v_x=\frac1{1+x^2}</span>, <span class="mx">v_y=\frac1{1+y^2}</span>.
+<span class="mx">\frac{D(u,v)}{D(x,y)}=\frac{1+y^2}{(1-xy)^2}\cdot\frac1{1+y^2}-\frac{1+x^2}{(1-xy)^2}\cdot\frac1{1+x^2}=0</span>: dependent.
+<br>Relation: <span class="mx">\tan v=\frac{\tan(\arctan x)+\tan(\arctan y)}{1-xy}=u</span>, so <span class="ans"><span class="mx">v=\arctan u</span></span> (for <span class="mx">xy\lt1</span>, where <span class="mx">|v|\lt\frac\pi2</span>).
+<p class="trn">İlişkiyi tanjant toplam formülü veriyor. <span class="mx">xy\lt1</span> şartı, <span class="mx">v</span>'nin <span class="mx">(-\frac\pi2,\frac\pi2)</span> aralığında kalması için.</p></div></details></div>
+</div>
 <div class="box sum"><span class="lab">Summary of Topic 10</span><ul>
 <li><span class="mx">\frac{D(u,v)}{D(x,y)}=u_xv_y-u_yv_x</span>: the area-stretching factor; polar: <span class="mx">\frac{D(x,y)}{D(\rho,\theta)}=\rho</span>.</li>
 <li>Inverse: <span class="mx">\frac{D(x,y)}{D(u,v)}\cdot\frac{D(u,v)}{D(x,y)}=1</span>; chain: <span class="mx">\frac{D(u,v)}{D(t,s)}=\frac{D(u,v)}{D(x,y)}\frac{D(x,y)}{D(t,s)}</span>.</li>
