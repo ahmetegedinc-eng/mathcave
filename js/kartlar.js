@@ -336,6 +336,51 @@ $$G/\operatorname{Ker}f\simeq f(G),\qquad H/(H\cap K)\simeq HK/K\ \ (K\trianglel
 4, 6 ve 8 mertebeli değişmeli olmayan gruplar?
 4: $\Z_4$, $V_4$. 6: $\Z_6$, $S_3$. 8 (değişmeli değil): $D_8$ ($o(b)=2$) ve $Q_8$ ($b^2=a^2$), ikisinde de $ba=a^3b$.
 $D_8$'de 5, $Q_8$'de 1 tane 2 mertebeli eleman ⇒ $D_8\not\simeq Q_8$.`,
+  // ---------------------------------------------------------------- Analiz 1
+  K`MAT1141 u1 Teorem a1-sup
+$M=\sup A$ olmasının iki şartı nedir?
+(i) Her $a\in A$ için $a\le M$ (üst sınır). (ii) Her $\varepsilon>0$ için $a>M-\varepsilon$ olan bir $a\in A$ vardır (daha küçük üst sınır yok).
+İnfimumda: $a<m+\varepsilon$.`,
+  K`MAT1141 u4 Formül a1-ozel-diziler
+Önemli dizi limitleri?
+$$\sqrt[n]{n}\to1,\quad r^n\to0\ (|r|<1),\quad \Big(1+\frac an\Big)^n\to e^a,\quad \frac{a^n}{n!}\to0$$
+Oran testi: $\big|\frac{a_{n+1}}{a_n}\big|\to L<1$ ⇒ $a_n\to0$.`,
+  K`MAT1141 u5 Teorem a1-monoton
+Monoton yakınsaklık teoremi ve Bolzano–Weierstrass?
+Monoton ve sınırlı her dizi yakınsaktır (artan ise limit $\sup$). Sınırlı her dizinin yakınsak bir alt dizisi vardır.
+Rekürsif dizide: sınırlılık ve monotonluk tümevarımla, limit $L=f(L)$ denkleminden.`,
+  K`MAT1141 u6 Teorem a1-epsdelta
+$\lim_{x\to a}f(x)=L$ tanımı ve $\delta$ seçme yolu?
+Her $\varepsilon>0$ için $\exists\delta>0$: $0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$.
+$|f(x)-L|=|x-a|\,|g(x)|$ yaz; $\delta\le1$ ile $|g|\le K$ bul; $\delta=\min\{1,\varepsilon/K\}$.`,
+  K`MAT1141 u7 Formül a1-ozel-limit
+Özel limitler ($x\to0$)?
+$$\frac{\sin x}x\to1,\ \ \frac{1-\cos x}{x^2}\to\frac12,\ \ \frac{e^x-1}x\to1,\ \ \frac{\ln(1+x)}x\to1,\ \ (1+x)^{1/x}\to e$$
+$1^\infty$: $\lim f^g=e^{\lim g(f-1)}$.`,
+  K`MAT1141 u9 Teorem a1-bolzano
+Bolzano ve ara değer teoremi?
+$f$, $[a,b]$'de sürekli, $f(a)f(b)<0$ ⇒ $f(c)=0$ olan $c\in(a,b)$ var (kesin monoton ise tek). $k$, $f(a)$ ile $f(b)$ arasında ⇒ $f(c)=k$ olan $c$ var.
+Ekstremum değer: $[a,b]$'de sürekli ⇒ max ve min alınır.`,
+  K`MAT1141 u9 Teorem a1-duzgun
+Düzgün süreklilik ve ilgili teoremler?
+Her $\varepsilon$ için tek bir $\delta$ (noktadan bağımsız). $[a,b]$'de sürekli ⇒ düzgün sürekli; Lipschitz ⇒ düzgün sürekli; $(a,b)$'de düzgün ⟺ uç limitler sonlu.
+$x^2$, $\R$'de; $\frac1x$, $(0,1)$'de düzgün sürekli değildir.`,
+  K`MAT1141 u10 Formül a1-ters-turev
+Ters fonksiyonun türevi ve ters trig türevleri?
+$$(f^{-1})'(y_0)=\frac1{f'(x_0)},\quad (\arcsin u)'=\frac{u'}{\sqrt{1-u^2}},\quad (\arctan u)'=\frac{u'}{1+u^2},\quad (\operatorname{arcsec}u)'=\frac{u'}{|u|\sqrt{u^2-1}}$$
+Önce $f(x_0)=y_0$ olan $x_0$'ı bul.`,
+  K`MAT1141 u11 Teorem a1-odt
+Rolle ve Ortalama Değer Teoremi?
+$f$, $[a,b]$'de sürekli, $(a,b)$'de türevli. Rolle: $f(a)=f(b)$ ⇒ $f'(c)=0$. ODT: $f'(c)=\frac{f(b)-f(a)}{b-a}$.
+ODT ispatı: $g(x)=f(x)-f(a)-\frac{f(b)-f(a)}{b-a}(x-a)$'ya Rolle. Sonuç: $f'=0$ ⇒ sabit; $f'\ne0$ ⇒ tersi var.`,
+  K`MAT1141 u12 Teorem a1-turev-test
+Birinci ve ikinci türev testleri?
+Kritik $c$ ($f'=0$ ya da yok): $f'$ işareti $+\to-$ max, $-\to+$ min. $f'(c)=0$ iken $f''(c)>0$ min, $f''(c)<0$ max, $f''(c)=0$ sonuç yok.
+Dönüm: $f$ sürekli ve $f''$ işaret değiştiriyor.`,
+  K`MAT1141 u13 Formül a1-lhopital
+L'Hôpital ve üstlü belirsizlikler?
+$\frac00$ ya da $\frac\infty\infty$ ⇒ $\lim\frac fg=\lim\frac{f'}{g'}$. $1^\infty,0^0,\infty^0$: $\ln y=g\ln f$, sonuç $e^{\lim\ln y}$.
+Pay ve payda ayrı ayrı türevlenir; belirsizlik yoksa uygulanmaz.`,
   // ---------------------------------------------------------------- Analiz 2
   K`MAT1142 u2 Formül a2-riemann
 Eşit aralıklı Riemann toplamı ile $\int_a^bf(x)\,dx$ nasıl yazılır?

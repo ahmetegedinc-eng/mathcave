@@ -18,7 +18,7 @@
 
 const DERSLER = [
   // ---- 1. sınıf · Güz ----
-  { kod: "MAT1141", ad: "Matematik Analiz 1", sinif: 1, donem: "Güz", akts: 6, klasor: "", bologna: 1850,
+  { kod: "MAT1141", ad: "Matematik Analiz 1", sinif: 1, donem: "Güz", akts: 6, klasor: "analiz-1", bologna: 1850,
     konular: ["Reel sayılar", "Diziler", "Cauchy dizileri", "Limit", "Süreklilik", "Düzgün süreklilik", "Türev", "Ortalama değer teoremi"],
     icerik: "Kümeler cebri; bağıntılar ve fonksiyonlar; ispat teknikleri; ters fonksiyonlar; sonlu ve sonsuz kümeler; sıralı cisim ve Reel sayı sistemi; diziler, yakınsaklık, limit teoremleri, monoton diziler, Cauchy dizisi, alt diziler; fonksiyonların limitleri, sonsuzda limit, bir Reel sayıda limit, tek taraflı limitler; süreklilik, bir fonksiyonun sürekliliği, bir fonksiyonun süreksizliği, sürekli fonksiyonların özellikleri; düzgün süreklilik; türev, bir fonksiyonun türevi, türevlenebilir fonksiyonların özellikleri, ortalama değer teoremleri, yüksek mertebeden türevler; belirsiz şekiller." },
   { kod: "MAT1151", ad: "Lineer Cebir 1", sinif: 1, donem: "Güz", akts: 5, klasor: "", bologna: 1828,

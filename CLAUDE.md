@@ -30,6 +30,9 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   konu `uN`, hemen ardından çözümlü sayfa `cN`, testler `tNa/b/c` (Kolay/Orta/Zor, 10 soru, sonuncusu I-II-III öncüllü),
   formül kâğıdı `cheat`; ana metin Türkçe; havuz soruları `y-uN-k1…z3` (%20–30 `teorik`); örnek vize yok.
   Kaynak nottaki hatalar sessizce düzeltilir: doğrusu doğrudan yazılır, "derste yanlış yazıldı" gibi bir not **konmaz**.
+- **Analiz 1** (MAT1141, `kaynak/analiz-1/`) da tarihsizdir, bütün sayfalar `"sinav": "genel"`. Düzen: konu `uN` (N=1–13), ardından
+  testler `tNa/b/c` (Kolay/Orta/Zor, 10 soru, sonuncusu I-II-III öncüllü); konulardan sonra çözümlü sorular `c1…c13`, formül kâğıdı `cheat`.
+  Havuz soruları `y-uN-k1…k3, o1…o4, z1…z3` (Kolay 15, Orta 20, Zor 25 puan). Notlar sade Türkçe; çözümlerde her adım gösterilir.
 - **Soyut Matematik** (MAT1161, `kaynak/soyut-matematik/`) da tarihsizdir, ama 1 vize + final düzenindedir: konu 1–9 `"1v"`,
   10–16 `"final"`. Düzen: konu `kN` (N=1–16), hemen ardından konu tekrar testi `tN` (15 soru; `birim` `tN` → `kN`);
   konu sayfalarında `.box.thm` teorem kartları (★ önem, "Akılda tut", ispat iskeleti, tam ispat) ve `.box.prac` alıştırmalar.
