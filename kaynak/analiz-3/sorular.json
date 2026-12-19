@@ -55,6 +55,18 @@
   {
    "id": "u14",
    "ad": "14. Extreme Values of Functions of Several Variables"
+  },
+  {
+   "id": "u15",
+   "ad": "15. Constrained Extrema and Lagrange Multipliers"
+  },
+  {
+   "id": "u16",
+   "ad": "16. Vector-Valued Functions, Fields and the Gradient"
+  },
+  {
+   "id": "u17",
+   "ad": "17. Divergence, Curl and Laplacian"
   }
  ],
  "sorular": [
@@ -979,6 +991,186 @@
    "tur": "uygulama",
    "konular": [
     "u14"
+   ]
+  },
+  {
+   "id": "y-u15-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u15-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u15-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u15-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u15-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u15-z2",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u16-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u16-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u16-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u16-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u16-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u17-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "y-u17-z2",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u17"
    ]
   }
  ]

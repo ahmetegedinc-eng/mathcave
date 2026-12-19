@@ -1,0 +1,444 @@
+<section class="sheet" id="u16"><div class="tab ">Unit 16 · Konu Anlatımı</div><h2 class="title">16. Laplace Transforms of Elementary Functions and Properties of the Transform<small><span class="mx">e^{at}</span>, <span class="mx">\sin bt</span>, <span class="mx">\cos bt</span>, <span class="mx">\sinh at</span>, <span class="mx">\cosh at</span> dönüşümleri · doğrusallık · türevin dönüşümü · öteleme · <span class="mx">t^n</span> ile çarpma · bütün ispatlar · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>In Topic 15 we defined the transform <span class="mx">F(s)=\mathcal L\{f(t)\}=\int_0^\infty e^{-st}f(t)\,dt</span> and found <span class="mx">\mathcal L\{1\}</span>, <span class="mx">\mathcal L\{t\}</span>, <span class="mx">\mathcal L\{t^n\}</span>. Now we do two things: first we build a <strong>table</strong> of the most important transforms (<span class="mx">e^{at}</span>, <span class="mx">\sin bt</span>, <span class="mx">\cos bt</span>, <span class="mx">\sinh at</span>, <span class="mx">\cosh at</span>), then we prove four <strong>properties</strong> which let us find new transforms without computing an integral every time.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Türev öğrenirken de böyle yapmıştık: önce limit tanımıyla birkaç temel türev bulduk, sonra kuralları (toplam, çarpım, zincir) ispatlayıp limiti bir daha kullanmadık. Laplace'ta da aynı yol izlenir:</p>
+<div class="steps"><b>1. Tablo</b><div>Temel fonksiyonların dönüşümünü tanımdan (integralden) <strong>bir kez</strong> hesapla.</div>
+<b>2. Özellikler</b><div>Doğrusallık, türevin dönüşümü, öteleme ve <span class="mx">t^n</span> ile çarpma kurallarını ispatla.</div>
+<b>3. Uygulama</b><div>Yeni bir fonksiyon görünce integral alma; onu tablodaki parçalara ayır ve uygun özelliği kullan.</div></div>
+<p>En önemli özellik <strong>türevin dönüşümüdür</strong>: diferansiyel denklemi cebirsel denkleme çeviren odur.</p>
+</div>
+
+<h3 class="ch" id="u16-exp">16.1 The transform of <span class="mx">e^{at}</span> <span class="gun">14 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 1 — obtain the Laplace transform of <span class="mx">f(t)=e^{at}</span>, <span class="mx">t\gt0</span>, <span class="mx">s\gt a</span></span>
+<div class="steps"><b>1. Definition</b><div><div class="mathblock"><span class="mx d">\mathcal L\{e^{at}\}=\int_0^\infty e^{-st}e^{at}\,dt</span></div></div>
+<b>2. Add the exponents</b><div><span class="mx">e^{-st}e^{at}=e^{-st+at}=e^{-(s-a)t}</span>, so
+<div class="mathblock"><span class="mx d">\mathcal L\{e^{at}\}=\lim_{b\to\infty}\int_0^b e^{-(s-a)t}\,dt</span></div></div>
+<b>3. Integrate</b><div>With the constant <span class="mx">k=-(s-a)</span> we use <span class="mx">\int e^{kt}dt=\frac{e^{kt}}{k}</span>:
+<div class="mathblock"><span class="mx d">=\lim_{b\to\infty}\left[\frac{e^{-(s-a)t}}{-(s-a)}\right]_0^b</span></div></div>
+<b>4. Put the limits in</b><div>At <span class="mx">t=b</span>: <span class="mx">e^{-(s-a)b}</span>. At <span class="mx">t=0</span>: <span class="mx">e^0=1</span>.
+<div class="mathblock"><span class="mx d">=\lim_{b\to\infty}\frac{1}{-(s-a)}\Big[e^{-(s-a)b}-1\Big]</span></div></div>
+<b>5. Take the limit</b><div>Since <span class="mx">s\gt a</span>, we have <span class="mx">s-a\gt0</span>, so <span class="mx">-(s-a)b\to-\infty</span> and <span class="mx">e^{-(s-a)b}\to0</span>:
+<div class="mathblock"><span class="mx d">=\frac{1}{-(s-a)}\,(0-1)=\frac1{s-a}</span></div></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{e^{at}\}=\dfrac1{s-a},\qquad s\gt a</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">s\gt a</span> koşulu ve işaret</span>
+<p>Koşul tamamen 5. adımdan geliyor. <span class="mx">s=a</span> olsaydı integral <span class="mx">\int_0^\infty1\,dt=\infty</span>; <span class="mx">s\lt a</span> olsaydı <span class="mx">e^{-(s-a)b}\to\infty</span> olurdu. İkisinde de dönüşüm yoktur.</p>
+<p><strong>İşarete dikkat:</strong> paydaya <span class="mx">a</span>'nın <strong>eksilisi</strong> yazılır. Üs <span class="mx">+2</span> ise payda <span class="mx">s-2</span>; üs <span class="mx">-5</span> ise payda <span class="mx">s-(-5)=s+5</span>.</p>
+<p>Kontrol: <span class="mx">a=0</span> yazarsak <span class="mx">e^{0}=1</span> ve <span class="mx">\frac1{s-0}=\frac1s=\mathcal L\{1\}</span> ✓</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 — reading the formula</span>
+<div class="steps"><b><span class="mx">e^{2t}</span></b><div><span class="mx">a=2</span>: <span class="mx">\ \mathcal L\{e^{2t}\}=\dfrac1{s-2},\quad s\gt2</span></div>
+<b><span class="mx">e^{-t}</span></b><div><span class="mx">a=-1</span>: <span class="mx">\ \mathcal L\{e^{-t}\}=\dfrac1{s-(-1)}=\dfrac1{s+1},\quad s\gt-1</span></div>
+<b><span class="mx">e^{-5t}</span></b><div><span class="mx">a=-5</span>: <span class="mx">\ \mathcal L\{e^{-5t}\}=\dfrac1{s-(-5)}=\dfrac1{s+5},\quad s\gt-5</span></div></div>
+</div>
+
+<h3 class="ch" id="u16-trig">16.2 The transforms of <span class="mx">\sin bt</span> and <span class="mx">\cos bt</span> <span class="gun">14 Aralık</span></h3>
+<p>Here the constant in the function is already called <span class="mx">b</span>, so we write the upper limit of the improper integral as <span class="mx">R</span>.</p>
+<div class="box ex"><span class="lab">Example 3 — obtain the Laplace transform of <span class="mx">f(t)=\sin bt</span>, <span class="mx">t\gt0</span></span>
+<p>By definition</p>
+<div class="mathblock"><span class="mx d">\mathcal L\{\sin bt\}=\int_0^\infty e^{-st}\sin bt\,dt=\lim_{R\to\infty}\underbrace{\int_0^R e^{-st}\sin bt\,dt}_{I_R}</span></div>
+<div class="steps"><b>1. First integration by parts</b><div>Choose
+<div class="mathblock"><span class="mx d">\begin{aligned}u&amp;=\sin bt &amp; dv&amp;=e^{-st}dt\\du&amp;=b\cos bt\,dt &amp; v&amp;=-\tfrac1s e^{-st}\end{aligned}</span></div>
+<span class="mx">\int u\,dv=uv-\int v\,du</span> gives
+<div class="mathblock"><span class="mx d">I_R=\left[-\frac1s e^{-st}\sin bt\right]_0^R+\frac1s\int_0^R e^{-st}\,b\cos bt\,dt</span></div></div>
+<b>2. The boundary term</b><div>At <span class="mx">t=0</span> it is <span class="mx">0</span>, because <span class="mx">\sin0=0</span>. At <span class="mx">t=R</span>:
+<div class="mathblock"><span class="mx d">\left|-\frac1s e^{-sR}\sin bR\right|\le\frac1s e^{-sR}\xrightarrow[R\to\infty]{}0\qquad(s\gt0)</span></div>
+So, after <span class="mx">R\to\infty</span>,
+<div class="mathblock"><span class="mx d">\begin{gathered}I=\frac bs\,J,\qquad\text{where}\\I=\int_0^\infty e^{-st}\sin bt\,dt,\quad J=\int_0^\infty e^{-st}\cos bt\,dt\end{gathered}</span></div></div>
+<b>3. Second integration by parts (for <span class="mx">J</span>)</b><div>Choose
+<div class="mathblock"><span class="mx d">\begin{aligned}u&amp;=\cos bt &amp; dv&amp;=e^{-st}dt\\du&amp;=-b\sin bt\,dt &amp; v&amp;=-\tfrac1s e^{-st}\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">J=\lim_{R\to\infty}\left[-\frac1s e^{-st}\cos bt\right]_0^R-\frac1s\int_0^\infty e^{-st}\,b\sin bt\,dt</span></div></div>
+<b>4. This boundary term is not zero</b><div>At <span class="mx">t=R</span> it tends to <span class="mx">0</span> as before, but at <span class="mx">t=0</span> we have <span class="mx">\cos0=1</span>:
+<div class="mathblock"><span class="mx d">0-\left(-\frac1s\cdot1\cdot1\right)=\frac1s\quad\Longrightarrow\quad J=\frac1s-\frac bs\,I</span></div></div>
+<b>5. The same integral <span class="mx">I</span> came back</b><div>Substitute <span class="mx">J</span> into <span class="mx">I=\frac bsJ</span>:
+<div class="mathblock"><span class="mx d">I=\frac bs\left(\frac1s-\frac bs I\right)=\frac b{s^2}-\frac{b^2}{s^2}\,I</span></div></div>
+<b>6. Solve for <span class="mx">I</span></b><div>Collect the <span class="mx">I</span> terms on the left:
+<div class="mathblock"><span class="mx d">I+\frac{b^2}{s^2}I=\frac b{s^2}\ \Longrightarrow\ I\cdot\frac{s^2+b^2}{s^2}=\frac b{s^2}\ \Longrightarrow\ I=\frac b{s^2+b^2}</span></div></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{\sin bt\}=\dfrac b{s^2+b^2},\qquad s\gt0</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — hesabın mantığı</span>
+<ul>
+<li><strong>Neden iki kez kısmi integrasyon?</strong> <span class="mx">\sin</span>'in türevi <span class="mx">\cos</span>, <span class="mx">\cos</span>'un türevi yine <span class="mx">-\sin</span>. İki adım sonra başladığımız integral geri gelir; onu bilinmeyen gibi (<span class="mx">I</span>) karşıya atıp çözeriz.</li>
+<li><strong>Tutarlı seçim:</strong> iki adımda da <span class="mx">dv=e^{-st}dt</span> seçildi. İkinci adımda seçimi değiştirirsen her şey sadeleşir ve <span class="mx">I=I</span> kalır.</li>
+<li><strong>Sınır terimleri farklı:</strong> <span class="mx">\sin0=0</span> olduğu için birincisi tamamen gider; <span class="mx">\cos0=1</span> olduğu için ikincisinden <span class="mx">\frac1s</span> kalır. En sık unutulan terim budur.</li>
+<li><strong><span class="mx">s\gt0</span> nerede kullanıldı?</strong> <span class="mx">e^{-sR}\to0</span> olması için. <span class="mx">\sin bR</span> salınır ama <span class="mx">-1</span> ile <span class="mx">1</span> arasında kalır; sınırlı × sıfıra giden = sıfıra gider.</li>
+</ul>
+</div>
+<div class="box ex"><span class="lab">Example 4 — <span class="mx">f(t)=\cos bt</span>, <span class="mx">t\gt0</span></span>
+<p>We do not need a new computation. In Example 3, <span class="mx">\mathcal L\{\cos bt\}=J</span> and step 2 gave <span class="mx">I=\frac bsJ</span>. For <span class="mx">b\ne0</span>:</p>
+<div class="mathblock"><span class="mx d">J=\frac sb\,I=\frac sb\cdot\frac b{s^2+b^2}=\frac s{s^2+b^2}</span></div>
+<p>For <span class="mx">b=0</span> the function is <span class="mx">\cos0=1</span> and the formula gives <span class="mx">\frac s{s^2}=\frac1s=\mathcal L\{1\}</span> ✓</p>
+<p class="ansbox"><span class="mx">\mathcal L\{\cos bt\}=\dfrac s{s^2+b^2},\qquad s\gt0</span></p>
+<p class="trn">Ezber: payda ikisinde de <span class="mx">s^2+b^2</span>. <span class="mx">\sin</span>'in payında sabit <span class="mx">b</span>, <span class="mx">\cos</span>'un payında <span class="mx">s</span> vardır. Karıştırırsan <span class="mx">t=0</span>'ı düşün: <span class="mx">\cos0=1</span> ve <span class="mx">\mathcal L\{1\}=\frac1s</span>; <span class="mx">b=0</span> yazınca <span class="mx">\frac1s</span> veren formül <span class="mx">\cos</span>'unkidir.</p>
+</div>
+<div class="box ex"><span class="lab">Example 5 — reading the formulas</span>
+<table class="t"><tr><th><span class="mx">f(t)</span></th><th><span class="mx">b</span></th><th><span class="mx">F(s)</span></th><th>valid for</th></tr>
+<tr><td><span class="mx">\sin3t</span></td><td><span class="mx">3</span></td><td><span class="mx">\dfrac3{s^2+3^2}=\dfrac3{s^2+9}</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">\cos5t</span></td><td><span class="mx">5</span></td><td><span class="mx">\dfrac s{s^2+5^2}=\dfrac s{s^2+25}</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">\sin t</span></td><td><span class="mx">1</span></td><td><span class="mx">\dfrac1{s^2+1^2}=\dfrac1{s^2+1}</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">\cos t</span></td><td><span class="mx">1</span></td><td><span class="mx">\dfrac s{s^2+1^2}=\dfrac s{s^2+1}</span></td><td><span class="mx">s\gt0</span></td></tr></table>
+</div>
+
+<h3 class="ch" id="u16-hyp">16.3 The transforms of <span class="mx">\sinh at</span> and <span class="mx">\cosh at</span>; the table <span class="gun">14 Aralık</span></h3>
+<p>Recall the definitions: <span class="mx">\sinh x=\dfrac{e^x-e^{-x}}2</span> and <span class="mx">\cosh x=\dfrac{e^x+e^{-x}}2</span>.</p>
+<div class="box ex"><span class="lab">Example 6 — <span class="mx">f(t)=\sinh at</span></span>
+<div class="steps"><b>1. Definition</b><div><div class="mathblock"><span class="mx d">\mathcal L\{\sinh at\}=\int_0^\infty e^{-st}\sinh at\,dt=\int_0^\infty e^{-st}\,\frac{e^{at}-e^{-at}}2\,dt</span></div></div>
+<b>2. Split the integral</b><div><div class="mathblock"><span class="mx d">=\frac12\int_0^\infty e^{-st}e^{at}\,dt-\frac12\int_0^\infty e^{-st}e^{-at}\,dt=\frac12\mathcal L\{e^{at}\}-\frac12\mathcal L\{e^{-at}\}</span></div></div>
+<b>3. Use Example 1 twice</b><div><span class="mx">\mathcal L\{e^{at}\}=\frac1{s-a}</span> needs <span class="mx">s\gt a</span>, and <span class="mx">\mathcal L\{e^{-at}\}=\frac1{s+a}</span> needs <span class="mx">s\gt-a</span>. Both hold when <span class="mx">s\gt|a|</span>:
+<div class="mathblock"><span class="mx d">=\frac12\left(\frac1{s-a}-\frac1{s+a}\right)</span></div></div>
+<b>4. Common denominator</b><div><div class="mathblock"><span class="mx d">=\frac12\cdot\frac{(s+a)-(s-a)}{(s-a)(s+a)}=\frac12\cdot\frac{2a}{s^2-a^2}=\frac a{s^2-a^2}</span></div></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{\sinh at\}=\dfrac a{s^2-a^2},\qquad s\gt|a|</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 7 — <span class="mx">f(t)=\cosh at</span></span>
+<div class="steps"><b>1. Exponentials</b><div><div class="mathblock"><span class="mx d">\mathcal L\{\cosh at\}=\frac12\mathcal L\{e^{at}\}+\frac12\mathcal L\{e^{-at}\}=\frac12\left(\frac1{s-a}+\frac1{s+a}\right)</span></div></div>
+<b>2. Common denominator</b><div><div class="mathblock"><span class="mx d">=\frac12\cdot\frac{(s+a)+(s-a)}{(s-a)(s+a)}=\frac12\cdot\frac{2s}{s^2-a^2}=\frac s{s^2-a^2}</span></div></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{\cosh at\}=\dfrac s{s^2-a^2},\qquad s\gt|a|</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — trigonometrik ve hiperbolik formüller</span>
+<p>Formüller ikiz gibidir; tek fark paydadaki işaret:</p>
+<ul><li><span class="mx">\sin,\cos</span> → payda <span class="mx">s^2\,\mathbf{+}\,b^2</span> (salınan, sınırlı fonksiyonlar; <span class="mx">s\gt0</span> yeter).</li>
+<li><span class="mx">\sinh,\cosh</span> → payda <span class="mx">s^2\,\mathbf{-}\,a^2</span> (üstel büyüyen fonksiyonlar; <span class="mx">s\gt|a|</span> gerekir).</li></ul>
+<p>Neden <span class="mx">|a|</span>? <span class="mx">\sinh at</span> içinde hem <span class="mx">e^{at}</span> hem <span class="mx">e^{-at}</span> var. <span class="mx">a</span> pozitifse birincisi, negatifse ikincisi büyür; büyüyen üs her durumda <span class="mx">|a|</span>'dır. Yalnızca <span class="mx">s\ne a</span>, <span class="mx">s\gt0</span> demek yetmez: örneğin <span class="mx">a=3</span>, <span class="mx">s=1</span> için integral ıraksar.</p>
+</div>
+<div class="box thm"><span class="lab">Table — basic Laplace transforms</span>
+<table class="t"><tr><th><span class="mx">f(t)</span></th><th><span class="mx">F(s)=\mathcal L\{f(t)\}</span></th><th>valid for</th></tr>
+<tr><td><span class="mx">1</span></td><td><span class="mx">\dfrac1s</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">t^n\ \ (n=0,1,2,\dots)</span></td><td><span class="mx">\dfrac{n!}{s^{n+1}}</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">e^{at}</span></td><td><span class="mx">\dfrac1{s-a}</span></td><td><span class="mx">s\gt a</span></td></tr>
+<tr><td><span class="mx">\sin bt</span></td><td><span class="mx">\dfrac b{s^2+b^2}</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">\cos bt</span></td><td><span class="mx">\dfrac s{s^2+b^2}</span></td><td><span class="mx">s\gt0</span></td></tr>
+<tr><td><span class="mx">\sinh at</span></td><td><span class="mx">\dfrac a{s^2-a^2}</span></td><td><span class="mx">s\gt|a|</span></td></tr>
+<tr><td><span class="mx">\cosh at</span></td><td><span class="mx">\dfrac s{s^2-a^2}</span></td><td><span class="mx">s\gt|a|</span></td></tr></table>
+</div>
+<div class="box prac"><span class="lab">Practice — basic transforms</span>
+<div class="pq"><span class="no">A1.</span>Find <span class="mx">\mathcal L\{e^{7t}\}</span>, <span class="mx">\mathcal L\{e^{-3t}\}</span> and <span class="mx">\mathcal L\{e^{t/2}\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p>Use <span class="mx">\frac1{s-a}</span> with <span class="mx">a=7</span>, <span class="mx">a=-3</span>, <span class="mx">a=\frac12</span>:</p>
+<div class="mathblock"><span class="mx d">\frac1{s-7}\ (s\gt7),\qquad\frac1{s+3}\ (s\gt-3),\qquad\frac1{s-\frac12}=\frac2{2s-1}\ \left(s\gt\tfrac12\right)</span></div>
+<p class="trn">Son örnekte pay ve payda <span class="mx">2</span> ile çarpıldı; iki yazım da doğrudur.</p>
+</div></details></div>
+<div class="pq"><span class="no">A2.</span>Find <span class="mx">\mathcal L\{\sin4t\}</span>, <span class="mx">\mathcal L\{\cos\sqrt2\,t\}</span> and <span class="mx">\mathcal L\{\sinh3t\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b><span class="mx">\sin4t</span></b><div><span class="mx">b=4</span>: <span class="mx">\dfrac4{s^2+16}</span>, <span class="mx">s\gt0</span></div>
+<b><span class="mx">\cos\sqrt2\,t</span></b><div><span class="mx">b=\sqrt2</span>, <span class="mx">b^2=2</span>: <span class="mx">\dfrac s{s^2+2}</span>, <span class="mx">s\gt0</span></div>
+<b><span class="mx">\sinh3t</span></b><div><span class="mx">a=3</span>: <span class="mx">\dfrac3{s^2-9}</span>, <span class="mx">s\gt3</span></div></div>
+</div></details></div>
+<div class="pq"><span class="no">A3.</span>Compute <span class="mx">\mathcal L\{\cos bt\}</span> directly from the definition, without using <span class="mx">\mathcal L\{\sin bt\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p>Let <span class="mx">J=\int_0^\infty e^{-st}\cos bt\,dt</span> and <span class="mx">s\gt0</span>.</p>
+<div class="steps"><b>1. By parts</b><div><span class="mx">u=\cos bt</span>, <span class="mx">dv=e^{-st}dt</span>: the boundary term is <span class="mx">0-\left(-\frac1s\right)=\frac1s</span>, so <span class="mx">J=\frac1s-\frac bs\int_0^\infty e^{-st}\sin bt\,dt</span>.</div>
+<b>2. By parts again</b><div><span class="mx">u=\sin bt</span>, <span class="mx">dv=e^{-st}dt</span>: the boundary term is <span class="mx">0</span>, so <span class="mx">\int_0^\infty e^{-st}\sin bt\,dt=\frac bsJ</span>.</div>
+<b>3. Combine</b><div><span class="mx">J=\frac1s-\frac{b^2}{s^2}J</span>.</div>
+<b>4. Solve</b><div><span class="mx">J\cdot\frac{s^2+b^2}{s^2}=\frac1s</span>, so <span class="mx">J=\frac1s\cdot\frac{s^2}{s^2+b^2}=\frac s{s^2+b^2}</span>.</div></div>
+<p class="trn">Örnek 3'ün aynısı, yalnızca başlangıç <span class="mx">\cos</span>. Bu kez <span class="mx">\frac1s</span> terimi ilk adımda çıkıyor.</p>
+</div></details></div>
+<div class="pq"><span class="no">A4.</span>For which <span class="mx">s</span> does <span class="mx">\int_0^\infty e^{-st}\cosh2t\,dt</span> converge? Show that it diverges at <span class="mx">s=1</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">e^{-st}\cosh2t=\frac12e^{-(s-2)t}+\frac12e^{-(s+2)t}</span>.</p>
+<div class="steps"><b>Converges</b><div>if <span class="mx">s-2\gt0</span> and <span class="mx">s+2\gt0</span>, i.e. <span class="mx">s\gt2</span>. The value is <span class="mx">\frac s{s^2-4}</span>.</div>
+<b>At <span class="mx">s=1</span></b><div><span class="mx">e^{-t}\cosh2t=\frac12e^{t}+\frac12e^{-3t}\ge\frac12e^t</span>, and <span class="mx">\int_0^\infty\frac12e^tdt=\infty</span>. So it diverges.</div></div>
+<p class="trn">Formüle <span class="mx">s=1</span> yazınca <span class="mx">\frac1{1-4}=-\frac13</span> çıkar; ama pozitif bir fonksiyonun integrali negatif olamaz. Geçerlilik koşulunu atlamanın tehlikesi budur.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u16-lin">16.4 Property I — Linearity <span class="gun">14 Aralık</span></h3>
+<div class="box thm"><span class="lab">Theorem (Linearity Property)</span>
+<p>Let <span class="mx">f_1</span> and <span class="mx">f_2</span> be functions of exponential order (piecewise continuous on every <span class="mx">[0,b]</span>), and let <span class="mx">c_1,c_2</span> be constants. Then</p>
+<div class="mathblock"><span class="mx d">\mathcal L\{c_1f_1(t)+c_2f_2(t)\}=c_1\mathcal L\{f_1(t)\}+c_2\mathcal L\{f_2(t)\}</span></div>
+</div>
+<div class="box ex"><span class="lab">Proof</span>
+<div class="steps"><b>1. Definition on <span class="mx">[0,b]</span></b><div>The finite integral is linear:
+<div class="mathblock"><span class="mx d">\int_0^be^{-st}\big(c_1f_1+c_2f_2\big)dt=c_1\int_0^be^{-st}f_1\,dt+c_2\int_0^be^{-st}f_2\,dt</span></div></div>
+<b>2. Limit <span class="mx">b\to\infty</span></b><div>If <span class="mx">f_1,f_2</span> have orders <span class="mx">\alpha_1,\alpha_2</span>, then for <span class="mx">s\gt\max(\alpha_1,\alpha_2)</span> both limits on the right exist (existence theorem, 15.4). The limit of a sum is then the sum of the limits:
+<div class="mathblock"><span class="mx d">\mathcal L\{c_1f_1+c_2f_2\}=c_1\mathcal L\{f_1\}+c_2\mathcal L\{f_2\}\qquad\blacksquare</span></div></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — ne yapabiliriz, ne yapamayız?</span>
+<p><strong>Toplam</strong> terim terim ayrılır, <strong>sabit</strong> dışarı çıkar. Geçerlilik aralığı, terimlerin aralıklarının <strong>ortak</strong> kısmıdır.</p>
+<p><strong>Çarpım ayrılmaz:</strong> <span class="mx">\mathcal L\{f\cdot g\}\ne\mathcal L\{f\}\cdot\mathcal L\{g\}</span>. Örnek: <span class="mx">\mathcal L\{t\cdot t\}=\mathcal L\{t^2\}=\frac2{s^3}</span>, ama <span class="mx">\mathcal L\{t\}\cdot\mathcal L\{t\}=\frac1{s^4}</span>. Bu yüzden <span class="mx">\sin^2at</span> gibi bir çarpımı önce özdeşlikle <strong>toplama</strong> çeviririz.</p>
+</div>
+<div class="box ex"><span class="lab">Example 8 — <span class="mx">\mathcal L\{3t^2-4\sin3t-7e^{-2t}\}</span></span>
+<div class="steps"><b>1. Linearity</b><div><div class="mathblock"><span class="mx d">=3\mathcal L\{t^2\}-4\mathcal L\{\sin3t\}-7\mathcal L\{e^{-2t}\}</span></div></div>
+<b>2. Table</b><div><span class="mx">\mathcal L\{t^2\}=\dfrac{2!}{s^3}</span>, <span class="mx">\quad\mathcal L\{\sin3t\}=\dfrac3{s^2+3^2}</span>, <span class="mx">\quad\mathcal L\{e^{-2t}\}=\dfrac1{s+2}</span></div>
+<b>3. Put together</b><div><div class="mathblock"><span class="mx d">=3\cdot\frac{2!}{s^3}-4\cdot\frac3{s^2+3^2}-7\cdot\frac1{s+2}</span></div></div>
+<b>4. Simplify</b><div><span class="mx">3\cdot2=6</span> and <span class="mx">4\cdot3=12</span>.</div>
+<b>5. Valid for</b><div>The terms need <span class="mx">s\gt0</span>, <span class="mx">s\gt0</span>, <span class="mx">s\gt-2</span>. Common part: <span class="mx">s\gt0</span>.</div></div>
+<p class="ansbox"><span class="mx">\dfrac6{s^3}-\dfrac{12}{s^2+9}-\dfrac7{s+2},\qquad s\gt0</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 9 — <span class="mx">\mathcal L\{\sin^2at\}</span></span>
+<p><span class="mx">\sin^2at</span> is a product, so it is not in the table. We use the half angle identity.</p>
+<div class="steps"><b>1. Identity</b><div><span class="mx">\cos2at=\cos^2at-\sin^2at</span> and <span class="mx">\cos^2at=1-\sin^2at</span>, so
+<div class="mathblock"><span class="mx d">\cos2at=1-2\sin^2at\ \Longrightarrow\ \sin^2at=\frac{1-\cos2at}2</span></div></div>
+<b>2. Linearity</b><div><div class="mathblock"><span class="mx d">\mathcal L\{\sin^2at\}=\mathcal L\left\{\frac12\right\}-\frac12\mathcal L\{\cos2at\}</span></div></div>
+<b>3. Table (<span class="mx">b=2a</span>)</b><div><div class="mathblock"><span class="mx d">=\frac12\cdot\frac1s-\frac12\cdot\frac s{s^2+(2a)^2}</span></div></div>
+<b>4. Common denominator</b><div><div class="mathblock"><span class="mx d">=\frac12\cdot\frac{(s^2+4a^2)-s^2}{s(s^2+4a^2)}=\frac12\cdot\frac{4a^2}{s(s^2+4a^2)}=\frac{2a^2}{s(s^2+4a^2)}</span></div></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{\sin^2at\}=\dfrac1{2s}-\dfrac s{2(s^2+4a^2)}=\dfrac{2a^2}{s(s^2+4a^2)},\qquad s\gt0</span></p>
+<p class="trn"><span class="mx">b=2a</span> olduğuna dikkat: <span class="mx">(2a)^2=4a^2</span>, <span class="mx">2a^2</span> değil. Özdeşliği hatırlamazsan <span class="mx">\cos2x=\cos^2x-\sin^2x</span>'ten başla ve <span class="mx">\cos^2x=1-\sin^2x</span> yaz.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — linearity</span>
+<div class="pq"><span class="no">B1.</span>Find <span class="mx">\mathcal L\{4-2\cos3t+5e^{t}\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">4\mathcal L\{1\}-2\mathcal L\{\cos3t\}+5\mathcal L\{e^t\}</span>. The conditions are <span class="mx">s\gt0</span>, <span class="mx">s\gt0</span>, <span class="mx">s\gt1</span>; the common part is <span class="mx">s\gt1</span>.</p>
+<p class="ansbox"><span class="mx">\dfrac4s-\dfrac{2s}{s^2+9}+\dfrac5{s-1},\quad s\gt1</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B2.</span>Find <span class="mx">\mathcal L\{\cos^2at\}</span> in two ways. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First way</b><div><span class="mx">\cos^2at=\frac{1+\cos2at}2</span> gives <span class="mx">\dfrac1{2s}+\dfrac s{2(s^2+4a^2)}=\dfrac{(s^2+4a^2)+s^2}{2s(s^2+4a^2)}=\dfrac{s^2+2a^2}{s(s^2+4a^2)}</span>.</div>
+<b>Second way</b><div><span class="mx">\cos^2at=1-\sin^2at</span> gives <span class="mx">\dfrac1s-\dfrac{2a^2}{s(s^2+4a^2)}=\dfrac{s^2+4a^2-2a^2}{s(s^2+4a^2)}=\dfrac{s^2+2a^2}{s(s^2+4a^2)}</span> ✓</div></div>
+</div></details></div>
+<div class="pq"><span class="no">B3.</span>Find <span class="mx">\mathcal L\{\sin2t\cos2t\}</span> and <span class="mx">\mathcal L\{(e^t+e^{-t})^2\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First</b><div><span class="mx">\sin2x=2\sin x\cos x</span> with <span class="mx">x=2t</span> gives <span class="mx">\sin2t\cos2t=\frac12\sin4t</span>. So <span class="mx">\frac12\cdot\dfrac4{s^2+16}=\dfrac2{s^2+16}</span>, <span class="mx">s\gt0</span>.</div>
+<b>Second</b><div>Expand: <span class="mx">(e^t+e^{-t})^2=e^{2t}+2+e^{-2t}</span>. So <span class="mx">\dfrac1{s-2}+\dfrac2s+\dfrac1{s+2}</span>, <span class="mx">s\gt2</span>.</div></div>
+<p class="trn">İkisinde de ilk iş çarpımı toplama çevirmek.</p>
+</div></details></div>
+<div class="pq"><span class="no">B4.</span>Find <span class="mx">\mathcal L\{\sin(3t+\tfrac\pi4)\}</span> and <span class="mx">\mathcal L\{\sin3t\cos t\}</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First</b><div><span class="mx">\sin(3t+\frac\pi4)=\sin3t\cos\frac\pi4+\cos3t\sin\frac\pi4=\frac{\sqrt2}2(\sin3t+\cos3t)</span>. So <span class="mx">\dfrac{\sqrt2}2\cdot\dfrac{3+s}{s^2+9}</span>.</div>
+<b>Second</b><div><span class="mx">\sin A\cos B=\frac12[\sin(A+B)+\sin(A-B)]</span> with <span class="mx">A=3t</span>, <span class="mx">B=t</span>: <span class="mx">\frac12(\sin4t+\sin2t)</span>. So <span class="mx">\frac12\left(\dfrac4{s^2+16}+\dfrac2{s^2+4}\right)=\dfrac2{s^2+16}+\dfrac1{s^2+4}</span>.</div></div>
+<p>Both for <span class="mx">s\gt0</span>.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u16-der">16.5 Property II — Laplace transform of the derivative <span class="gun">14 Aralık</span></h3>
+<p>This answers the question left open in Topic 15: <span class="mx">\mathcal L\{y'(t)\}=?</span></p>
+<div class="box thm"><span class="lab">Theorem (transform of the derivative)</span>
+<p>Let <span class="mx">f</span> be a continuous function of exponential order <span class="mx">\alpha</span>, and let <span class="mx">f'</span> be piecewise continuous on every interval <span class="mx">0\le t\le b</span>. Then, for <span class="mx">s\gt\alpha</span>,</p>
+<div class="mathblock"><span class="mx d">\boxed{\ \mathcal L\{f'(t)\}=s\,\mathcal L\{f(t)\}-f(0)\ }</span></div>
+</div>
+<div class="box ex"><span class="lab">Proof</span>
+<div class="steps"><b>1. Definition</b><div><div class="mathblock"><span class="mx d">\mathcal L\{f'(t)\}=\int_0^\infty e^{-st}f'(t)\,dt=\lim_{b\to\infty}\int_0^be^{-st}f'(t)\,dt</span></div></div>
+<b>2. Integration by parts</b><div>We want to remove the derivative from <span class="mx">f</span>, so <span class="mx">f'(t)dt</span> is the part we integrate:
+<div class="mathblock"><span class="mx d">\begin{aligned}u&amp;=e^{-st} &amp; dv&amp;=f'(t)\,dt\\du&amp;=-s\,e^{-st}dt &amp; v&amp;=f(t)\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">=\lim_{b\to\infty}\left(\Big[e^{-st}f(t)\Big]_0^b+s\int_0^be^{-st}f(t)\,dt\right)</span></div>
+The minus of “<span class="mx">-\int v\,du</span>” and the minus of <span class="mx">du=-se^{-st}dt</span> give the plus sign.</div>
+<b>3. Boundary values</b><div><div class="mathblock"><span class="mx d">\Big[e^{-st}f(t)\Big]_0^b=e^{-sb}f(b)-e^{0}f(0)=e^{-sb}f(b)-f(0)</span></div></div>
+<b>4. Why <span class="mx">e^{-sb}f(b)\to0</span></b><div><span class="mx">f</span> is of exponential order: <span class="mx">|f(b)|\lt Me^{\alpha b}</span> for large <span class="mx">b</span>. So
+<div class="mathblock"><span class="mx d">\big|e^{-sb}f(b)\big|\lt e^{-sb}Me^{\alpha b}=Me^{-(s-\alpha)b}\xrightarrow[b\to\infty]{}0\qquad(s\gt\alpha)</span></div></div>
+<b>5. The integral</b><div><span class="mx">\displaystyle\lim_{b\to\infty}s\int_0^be^{-st}f(t)\,dt=s\,\mathcal L\{f(t)\}</span>, which exists for <span class="mx">s\gt\alpha</span>.</div>
+<b>6. Result</b><div><div class="mathblock"><span class="mx d">\mathcal L\{f'(t)\}=0-f(0)+s\,\mathcal L\{f(t)\}=s\,\mathcal L\{f(t)\}-f(0)\qquad\blacksquare</span></div></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — bu teorem neden bu kadar önemli?</span>
+<p><span class="mx">t</span> dünyasında <strong>türev almak</strong>, <span class="mx">s</span> dünyasında <strong><span class="mx">s</span> ile çarpıp başlangıç değerini çıkarmaktır</strong>. Türev ortadan kalkar, geriye cebir kalır. Üstelik <span class="mx">f(0)</span> kendiliğinden formüle girdiği için başlangıç değer problemlerinde sabit (<span class="mx">c_1,c_2</span>) bulmakla uğraşmayız.</p>
+<p>Koşulların görevi:</p>
+<ul><li><strong><span class="mx">f</span> sürekli:</strong> kısmi integrasyonun sınır terimi yalnızca <span class="mx">0</span> ve <span class="mx">b</span>'den gelsin diye. <span class="mx">f</span> arada sıçrarsa her sıçrama fazladan terim getirir (bkz. D5).</li>
+<li><strong><span class="mx">f'</span> parçalı sürekli:</strong> <span class="mx">\int_0^be^{-st}f'(t)dt</span> var olsun diye.</li>
+<li><strong><span class="mx">f</span> üstel mertebeden:</strong> 4. adımda <span class="mx">e^{-sb}f(b)\to0</span> olsun diye.</li></ul>
+</div>
+<p>We can make a <strong>generalization</strong>. Apply the theorem to <span class="mx">f'</span> in place of <span class="mx">f</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}\mathcal L\{f''(t)\}&amp;=s\,\mathcal L\{f'(t)\}-f'(0)\\&amp;=s\big(s\,\mathcal L\{f(t)\}-f(0)\big)-f'(0)\\&amp;=s^2\mathcal L\{f(t)\}-s\,f(0)-f'(0)\end{aligned}</span></div>
+<div class="box thm"><span class="lab">Theorem (higher derivatives)</span>
+<p>Let <span class="mx">f,f',\dots,f^{(n-1)}</span> be continuous and of exponential order <span class="mx">\alpha</span>, and let <span class="mx">f^{(n)}</span> be piecewise continuous on every <span class="mx">0\le t\le b</span>. Then for <span class="mx">s\gt\alpha</span></p>
+<div class="mathblock"><span class="mx d">\mathcal L\{f^{(n)}(t)\}=s^n\mathcal L\{f(t)\}-s^{n-1}f(0)-s^{n-2}f'(0)-\cdots-f^{(n-1)}(0)</span></div>
+<p>In particular</p>
+<div class="mathblock"><span class="mx d">\mathcal L\{f''(t)\}=s^2\mathcal L\{f(t)\}-s\,f(0)-f'(0)</span></div>
+<div class="mathblock"><span class="mx d">\mathcal L\{f'''(t)\}=s^3\mathcal L\{f(t)\}-s^2f(0)-s\,f'(0)-f''(0)</span></div>
+</div>
+<div class="box ex"><span class="lab">Proof of the general formula (induction)</span>
+<div class="steps"><b><span class="mx">n=1</span></b><div>This is the theorem above.</div>
+<b>Assume it for <span class="mx">n</span></b><div><span class="mx">\mathcal L\{f^{(n)}\}=s^n\mathcal L\{f\}-s^{n-1}f(0)-\cdots-f^{(n-1)}(0)</span>.</div>
+<b>Step to <span class="mx">n+1</span></b><div>Apply the first theorem to <span class="mx">f^{(n)}</span>, whose derivative is <span class="mx">f^{(n+1)}</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}\mathcal L\{f^{(n+1)}\}&amp;=s\,\mathcal L\{f^{(n)}\}-f^{(n)}(0)\\&amp;=s^{n+1}\mathcal L\{f\}-s^nf(0)-\cdots-s\,f^{(n-1)}(0)-f^{(n)}(0)\qquad\blacksquare\end{aligned}</span></div></div></div>
+<p class="trn">Kalıbı ezberle: <span class="mx">s</span>'nin kuvveti her terimde bir azalır, <span class="mx">f</span>'nin türev mertebesi bir artar; ilk terim dışında hepsi <strong>eksi</strong>. Üsler ile türev mertebesinin toplamı hep <span class="mx">n-1</span>'dir.</p>
+</div>
+<div class="box ex"><span class="lab">Example 10 — check the theorem with <span class="mx">f(t)=\cos2t</span></span>
+<div class="steps"><b>1. Transform of <span class="mx">f</span></b><div><span class="mx">\mathcal L\{f(t)\}=F(s)=\dfrac s{s^2+2^2}=\dfrac s{s^2+4}</span>, and <span class="mx">f(0)=\cos0=1</span>.</div>
+<b>2. Theorem</b><div><div class="mathblock"><span class="mx d">\mathcal L\{f'(t)\}=s\,F(s)-f(0)=s\cdot\frac s{s^2+4}-1</span></div></div>
+<b>3. Common denominator</b><div><div class="mathblock"><span class="mx d">=\frac{s^2-(s^2+4)}{s^2+4}=\frac{s^2-s^2-4}{s^2+4}=-\frac4{s^2+4}</span></div></div>
+<b>4. Direct check</b><div><span class="mx">f'(t)=-2\sin2t</span> (chain rule). From the table, with <span class="mx">b=2</span>:
+<div class="mathblock"><span class="mx d">\mathcal L\{-2\sin2t\}=-2\cdot\frac2{s^2+4}=-\frac4{s^2+4}\ ✓</span></div></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{f'(t)\}=\mathcal L\{-2\sin2t\}=-\dfrac4{s^2+4},\qquad s\gt0</span></p>
+<p class="trn">İki yol aynı sonucu verdi. <span class="mx">f(0)=1</span> terimini unutsaydık <span class="mx">\frac{s^2}{s^2+4}</span> bulurduk; bu yanlış olurdu.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — transforms of derivatives</span>
+<div class="pq"><span class="no">D1.</span>Let <span class="mx">\mathcal L\{y\}=Y(s)</span>, <span class="mx">y(0)=3</span>, <span class="mx">y'(0)=-2</span>. Write <span class="mx">\mathcal L\{y'\}</span> and <span class="mx">\mathcal L\{y''\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b><span class="mx">\mathcal L\{y'\}</span></b><div><span class="mx">sY-y(0)=sY-3</span></div>
+<b><span class="mx">\mathcal L\{y''\}</span></b><div><span class="mx">s^2Y-s\,y(0)-y'(0)=s^2Y-3s-(-2)=s^2Y-3s+2</span></div></div>
+<p class="trn"><span class="mx">y'(0)=-2</span> olduğunda <span class="mx">-(-2)=+2</span> olur; işaret hatası en çok burada yapılır.</p>
+</div></details></div>
+<div class="pq"><span class="no">D2.</span>Find <span class="mx">\mathcal L\{\sin bt\}</span> from <span class="mx">\mathcal L\{\cos bt\}=\frac s{s^2+b^2}</span> using the derivative theorem (<span class="mx">b\ne0</span>). <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>1. Choose <span class="mx">f</span></b><div><span class="mx">f(t)=\cos bt</span>, <span class="mx">f(0)=1</span>, <span class="mx">f'(t)=-b\sin bt</span>.</div>
+<b>2. Theorem</b><div><span class="mx">-b\,\mathcal L\{\sin bt\}=s\cdot\dfrac s{s^2+b^2}-1=\dfrac{s^2-s^2-b^2}{s^2+b^2}=-\dfrac{b^2}{s^2+b^2}</span></div>
+<b>3. Divide by <span class="mx">-b</span></b><div><span class="mx">\mathcal L\{\sin bt\}=\dfrac b{s^2+b^2}</span> ✓</div></div>
+</div></details></div>
+<div class="pq"><span class="no">D3.</span>Transform the problem <span class="mx">y''+4y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=0</span> and solve for <span class="mx">Y(s)</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>1. Transform both sides</b><div><span class="mx">\mathcal L\{y''\}+4\mathcal L\{y\}=\mathcal L\{0\}=0</span></div>
+<b>2. Derivative formula</b><div><span class="mx">\big(s^2Y-s\cdot1-0\big)+4Y=0</span></div>
+<b>3. Collect <span class="mx">Y</span></b><div><span class="mx">(s^2+4)Y=s</span></div>
+<b>4. Solve</b><div><span class="mx">Y=\dfrac s{s^2+4}</span></div></div>
+<p>This is <span class="mx">\mathcal L\{\cos2t\}</span>, so <span class="mx">y=\cos2t</span>. Check: <span class="mx">y''=-4\cos2t</span>, so <span class="mx">y''+4y=0</span>, and <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=0</span> ✓</p>
+<p class="trn">Yöntemin tamamı bu küçük örnekte görünüyor: dönüştür → cebirle <span class="mx">Y</span>'yi çek → tablodan geri dön.</p>
+</div></details></div>
+<div class="pq"><span class="no">D4.</span>Find <span class="mx">\mathcal L\{f\}</span> using <span class="mx">f''</span> for <span class="mx">f(t)=\sin^2at</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">f(0)=0</span>; <span class="mx">f'(t)=2a\sin at\cos at=a\sin2at</span>, <span class="mx">f'(0)=0</span>; so <span class="mx">\mathcal L\{f'\}=sF-0</span>.</p>
+<div class="mathblock"><span class="mx d">sF=a\,\mathcal L\{\sin2at\}=a\cdot\frac{2a}{s^2+4a^2}\ \Longrightarrow\ F=\frac{2a^2}{s(s^2+4a^2)}\ ✓</span></div>
+<p class="trn">Örnek 9 ile aynı sonuç. Burada birinci türev bile yetti; <span class="mx">f'</span> tablodaki bir fonksiyon olunca durabiliriz.</p>
+</div></details></div>
+<div class="pq"><span class="no">D5.</span>Let <span class="mx">f(t)=1</span> for <span class="mx">0\le t\lt1</span> and <span class="mx">f(t)=0</span> for <span class="mx">t\ge1</span>. Show that <span class="mx">\mathcal L\{f'\}=sF-f(0)</span> fails, and explain why. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b><span class="mx">F</span></b><div><span class="mx">F(s)=\int_0^1e^{-st}dt=\dfrac{1-e^{-s}}s</span> (<span class="mx">s\gt0</span>), <span class="mx">f(0)=1</span>.</div>
+<b>Right side</b><div><span class="mx">sF-f(0)=(1-e^{-s})-1=-e^{-s}</span>.</div>
+<b>Left side</b><div><span class="mx">f'(t)=0</span> everywhere except at <span class="mx">t=1</span>, so <span class="mx">\mathcal L\{f'\}=0</span>.</div>
+<b>Reason</b><div><span class="mx">0\ne-e^{-s}</span>. The theorem needs <span class="mx">f</span> <strong>continuous</strong>, but <span class="mx">f</span> jumps by <span class="mx">-1</span> at <span class="mx">t=1</span>. The missing term is exactly <span class="mx">e^{-s}\cdot(\text{jump})=-e^{-s}</span>.</div></div>
+<p class="trn">Teoremi uygulamadan önce <span class="mx">f</span>'nin sürekliliğine bak. Yalnızca <span class="mx">f'</span>'nin parçalı sürekli olması yetmez.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u16-shift">16.6 Property III — Translation property <span class="gun">14 Aralık</span></h3>
+<div class="box thm"><span class="lab">Theorem (Translation Property)</span>
+<p>Suppose <span class="mx">\mathcal L\{f(t)\}=F(s)</span> exists for <span class="mx">s\gt\alpha</span>. Then for any constant <span class="mx">a</span></p>
+<div class="mathblock"><span class="mx d">\boxed{\ \mathcal L\{e^{at}f(t)\}=F(s-a)\ },\qquad s\gt\alpha+a</span></div>
+</div>
+<div class="box ex"><span class="lab">Proof</span>
+<div class="steps"><b>1. Definition</b><div><div class="mathblock"><span class="mx d">\mathcal L\{e^{at}f(t)\}=\int_0^\infty e^{-st}e^{at}f(t)\,dt=\int_0^\infty e^{-(s-a)t}f(t)\,dt</span></div></div>
+<b>2. Compare with <span class="mx">F</span></b><div><span class="mx">F(\,\cdot\,)=\int_0^\infty e^{-(\,\cdot\,)t}f(t)\,dt</span>. Our integral is this one with <span class="mx">s-a</span> in the place of the dot:
+<div class="mathblock"><span class="mx d">\int_0^\infty e^{-(s-a)t}f(t)\,dt=F(s-a)</span></div></div>
+<b>3. Validity</b><div><span class="mx">F</span> exists when its argument is greater than <span class="mx">\alpha</span>: <span class="mx">s-a\gt\alpha</span>, i.e. <span class="mx">s\gt\alpha+a</span>. <span class="mx">\blacksquare</span></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — uygulama tarifi</span>
+<div class="steps"><b>1. Üsteli kapat</b><div><span class="mx">e^{at}</span>'yi elinle kapat; geriye kalan <span class="mx">f(t)</span>'nin dönüşümü <span class="mx">F(s)</span>'yi tablodan yaz.</div>
+<b>2. <span class="mx">a</span>'yı oku</b><div>Üs <span class="mx">e^{2t}</span> ise <span class="mx">a=2</span>; <span class="mx">e^{-3t}</span> ise <span class="mx">a=-3</span>.</div>
+<b>3. Her <span class="mx">s</span>'yi değiştir</b><div><span class="mx">F(s)</span>'deki <strong>bütün</strong> <span class="mx">s</span>'lerin yerine <span class="mx">(s-a)</span> yaz; paydaki <span class="mx">s</span>'yi unutma.</div></div>
+<p>“Öteleme” denmesinin nedeni: <span class="mx">F(s-a)</span>'nın grafiği, <span class="mx">F(s)</span> grafiğinin <span class="mx">a</span> birim sağa kaydırılmış hâlidir.</p>
+</div>
+<div class="box ex"><span class="lab">Example 11 — <span class="mx">\mathcal L\{e^{2t}\cos3t\}</span></span>
+<div class="steps"><b>1. Without <span class="mx">e^{2t}</span></b><div><span class="mx">f(t)=\cos3t</span>: <span class="mx">\ F(s)=\dfrac s{s^2+3^2}</span></div>
+<b>2. <span class="mx">a=2</span></b><div>Replace every <span class="mx">s</span> by <span class="mx">s-2</span>, also in the numerator.</div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{e^{2t}\cos3t\}=F(s-2)=\dfrac{s-2}{(s-2)^2+3^2},\qquad s\gt2</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 12 — <span class="mx">\mathcal L\{e^{3t}t^4\}</span></span>
+<div class="steps"><b>1. Without <span class="mx">e^{3t}</span></b><div><span class="mx">f(t)=t^4</span>: <span class="mx">\ F(s)=\dfrac{4!}{s^5}</span></div>
+<b>2. <span class="mx">a=3</span></b><div><span class="mx">s\to s-3</span></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{e^{3t}t^4\}=F(s-3)=\dfrac{4!}{(s-3)^5}=\dfrac{24}{(s-3)^5},\qquad s\gt3</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 13 — <span class="mx">\mathcal L\{e^t\sin2t\}</span></span>
+<div class="steps"><b>1. Without <span class="mx">e^t</span></b><div><span class="mx">f(t)=\sin2t</span>: <span class="mx">\ F(s)=\dfrac2{s^2+2^2}</span></div>
+<b>2. <span class="mx">a=1</span></b><div><span class="mx">s\to s-1</span>. The numerator <span class="mx">2</span> contains no <span class="mx">s</span>, so it does not change.</div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{e^t\sin2t\}=F(s-1)=\dfrac2{(s-1)^2+2^2},\qquad s\gt1</span></p>
+<p class="trn">Paydayı açmak istersen: <span class="mx">(s-1)^2+4=s^2-2s+5</span>. Ama ters dönüşümde tam kare biçimi daha kullanışlıdır; açmadan bırakmak daha iyi.</p>
+</div>
+<div class="box warn"><span class="lab">Common mistakes</span>
+<ul><li><span class="mx">\mathcal L\{e^{2t}\cos3t\}=\frac s{(s-2)^2+9}</span> ✗ The <span class="mx">s</span> in the numerator must also be shifted.</li>
+<li><span class="mx">\mathcal L\{e^{-3t}t\}=\frac1{(s-3)^2}</span> ✗ Here <span class="mx">a=-3</span>, so <span class="mx">s-a=s+3</span>.</li>
+<li><span class="mx">\mathcal L\{e^{2t}\cos3t\}=\frac1{s-2}\cdot\frac s{s^2+9}</span> ✗ The transform of a product is not the product of the transforms.</li></ul>
+<p class="trn">Üç klasik hata: paydaki <span class="mx">s</span>'yi kaydırmamak, negatif üste işareti yanlış almak, iki dönüşümü çarpmak.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — translation</span>
+<div class="pq"><span class="no">E1.</span>Find <span class="mx">\mathcal L\{e^{-2t}t^3\}</span> and <span class="mx">\mathcal L\{e^{4t}\sin5t\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First</b><div><span class="mx">F(s)=\frac{3!}{s^4}=\frac6{s^4}</span>, <span class="mx">a=-2</span>: <span class="mx">\dfrac6{(s+2)^4}</span>, <span class="mx">s\gt-2</span></div>
+<b>Second</b><div><span class="mx">F(s)=\frac5{s^2+25}</span>, <span class="mx">a=4</span>: <span class="mx">\dfrac5{(s-4)^2+25}</span>, <span class="mx">s\gt4</span></div></div>
+</div></details></div>
+<div class="pq"><span class="no">E2.</span>Find <span class="mx">\mathcal L\{e^{-t}(2\cos3t-\sin3t)\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">F(s)=\dfrac{2s}{s^2+9}-\dfrac3{s^2+9}=\dfrac{2s-3}{s^2+9}</span>. Replace <span class="mx">s</span> by <span class="mx">s+1</span>:</p>
+<div class="mathblock"><span class="mx d">F(s+1)=\frac{2(s+1)-3}{(s+1)^2+9}=\frac{2s-1}{(s+1)^2+9},\qquad s\gt-1</span></div>
+</div></details></div>
+<div class="pq"><span class="no">E3.</span>Find <span class="mx">\mathcal L\{\sinh2t\,\cos t\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>1. Exponentials</b><div><span class="mx">\sinh2t\cos t=\frac12e^{2t}\cos t-\frac12e^{-2t}\cos t</span></div>
+<b>2. Shift twice</b><div><span class="mx">F(s)=\mathcal L\{\cos t\}=\frac s{s^2+1}</span>:
+<div class="mathblock"><span class="mx d">\frac12\left(\frac{s-2}{(s-2)^2+1}-\frac{s+2}{(s+2)^2+1}\right),\qquad s\gt2</span></div></div></div>
+<p class="trn">Hiperbolik fonksiyon bir çarpımda görünüyorsa üstellere çevir; öteleme özelliği devreye girer.</p>
+</div></details></div>
+<div class="pq"><span class="no">E4.</span>Use the translation property to find <span class="mx">\mathcal L\{e^{at}\}</span> and <span class="mx">\mathcal L\{te^{at}\sinh bt\}</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First</b><div><span class="mx">f=1</span>, <span class="mx">F=\frac1s</span> ⇒ <span class="mx">F(s-a)=\frac1{s-a}</span> ✓ (the same as Example 1)</div>
+<b>Second, expand</b><div><span class="mx">te^{at}\sinh bt=\frac12te^{(a+b)t}-\frac12te^{(a-b)t}</span></div>
+<b>Shift <span class="mx">\frac1{s^2}</span></b><div><span class="mx">\dfrac12\left(\dfrac1{(s-a-b)^2}-\dfrac1{(s-a+b)^2}\right)</span></div>
+<b>Simplify with <span class="mx">p=s-a</span></b><div><span class="mx">\dfrac12\cdot\dfrac{(p+b)^2-(p-b)^2}{(p-b)^2(p+b)^2}=\dfrac12\cdot\dfrac{4pb}{(p^2-b^2)^2}=\dfrac{2b(s-a)}{\big((s-a)^2-b^2\big)^2}</span></div></div>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u16-tn">16.7 Property IV — Multiplying by <span class="mx">t^n</span> <span class="gun">14 Aralık</span></h3>
+<div class="box thm"><span class="lab">Theorem (multiplication by <span class="mx">t^n</span>)</span>
+<p>Let <span class="mx">f</span> be piecewise continuous on every <span class="mx">[0,b]</span> and of exponential order <span class="mx">\alpha</span>, and let <span class="mx">\mathcal L\{f(t)\}=F(s)</span>. Then for <span class="mx">n=1,2,3,\dots</span> and <span class="mx">s\gt\alpha</span></p>
+<div class="mathblock"><span class="mx d">\boxed{\ \mathcal L\{t^nf(t)\}=(-1)^n\,\frac{d^nF(s)}{ds^n}\ }</span></div>
+</div>
+<div class="box ex"><span class="lab">Proof</span>
+<div class="steps"><b>1. Differentiate <span class="mx">F</span></b><div><span class="mx">F(s)=\int_0^\infty e^{-st}f(t)\,dt</span>. The variable <span class="mx">s</span> occurs only in <span class="mx">e^{-st}</span>. Under our conditions we may differentiate under the integral sign:
+<div class="mathblock"><span class="mx d">\frac{dF}{ds}=\int_0^\infty\frac{\partial}{\partial s}\Big(e^{-st}\Big)f(t)\,dt=\int_0^\infty(-t)e^{-st}f(t)\,dt</span></div></div>
+<b>2. Read it</b><div>The right side is <span class="mx">-\int_0^\infty e^{-st}\,t f(t)\,dt=-\mathcal L\{tf(t)\}</span>. So
+<div class="mathblock"><span class="mx d">\mathcal L\{tf(t)\}=-\frac{dF}{ds}\qquad(\text{the case }n=1)</span></div></div>
+<b>3. Induction</b><div>Suppose the formula is true for <span class="mx">n</span>. Apply the case <span class="mx">n=1</span> to the function <span class="mx">g(t)=t^nf(t)</span>, whose transform is <span class="mx">G(s)=(-1)^nF^{(n)}(s)</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}\mathcal L\{t^{n+1}f\}&amp;=\mathcal L\{t\,g(t)\}=-\frac{dG}{ds}\\&amp;=-(-1)^nF^{(n+1)}(s)=(-1)^{n+1}F^{(n+1)}(s)\qquad\blacksquare\end{aligned}</span></div></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — II ile IV birbirinin aynası</span>
+<p><span class="mx">f</span>'yi türevlemek, <span class="mx">F</span>'yi <span class="mx">s</span> ile <strong>çarpmak</strong> demekti. Tersi de doğru: <span class="mx">f</span>'yi <span class="mx">t</span> ile çarpmak, <span class="mx">F</span>'yi <strong>türevlemek</strong> (ve işaret değiştirmek) demektir.</p>
+<p>İşaret <span class="mx">(-1)^n</span>, her türevde <span class="mx">e^{-st}</span>'nin üssünden bir <span class="mx">-t</span> inmesinden gelir: <span class="mx">n</span> tekse eksi, çiftse artı.</p>
+<p>Kontrol: <span class="mx">f=1</span>, <span class="mx">F=\frac1s</span>, <span class="mx">n=1</span>: <span class="mx">-\left(\frac1s\right)'=\frac1{s^2}=\mathcal L\{t\}</span> ✓ &nbsp; <span class="mx">n=2</span>: <span class="mx">+\left(\frac1s\right)''=\frac2{s^3}=\mathcal L\{t^2\}</span> ✓</p>
+</div>
+<div class="box ex"><span class="lab">Example 14 — <span class="mx">\mathcal L\{t^2\sin bt\}</span></span>
+<div class="steps"><b>1. <span class="mx">F</span></b><div><span class="mx">f(t)=\sin bt</span>: <span class="mx">\ F(s)=\dfrac b{s^2+b^2}=b\,(s^2+b^2)^{-1}</span></div>
+<b>2. Property with <span class="mx">n=2</span></b><div><div class="mathblock"><span class="mx d">\mathcal L\{t^2\sin bt\}=(-1)^2\frac{d^2F}{ds^2}=\frac{d^2}{ds^2}\left(\frac b{s^2+b^2}\right)</span></div></div>
+<b>3. First derivative</b><div>Chain rule:
+<div class="mathblock"><span class="mx d">F'(s)=b\cdot(-1)(s^2+b^2)^{-2}\cdot2s=\frac{-2bs}{(s^2+b^2)^2}</span></div></div>
+<b>4. Second derivative</b><div>Quotient rule with numerator <span class="mx">-2bs</span> and denominator <span class="mx">(s^2+b^2)^2</span>, whose derivative is <span class="mx">2(s^2+b^2)\cdot2s=4s(s^2+b^2)</span>:
+<div class="mathblock"><span class="mx d">F''(s)=\frac{-2b\,(s^2+b^2)^2-(-2bs)\cdot4s(s^2+b^2)}{(s^2+b^2)^4}</span></div></div>
+<b>5. Cancel one factor <span class="mx">(s^2+b^2)</span></b><div><div class="mathblock"><span class="mx d">F''(s)=\frac{-2b(s^2+b^2)+8bs^2}{(s^2+b^2)^3}</span></div></div>
+<b>6. Simplify the numerator</b><div><span class="mx">-2bs^2-2b^3+8bs^2=6bs^2-2b^3</span></div></div>
+<p class="ansbox"><span class="mx">\mathcal L\{t^2\sin bt\}=\dfrac{6bs^2-2b^3}{(s^2+b^2)^3}=\dfrac{2b(3s^2-b^2)}{(s^2+b^2)^3},\qquad s\gt0</span></p>
+<p class="trn">Tanımdan gitseydik dört kez kısmi integrasyon gerekirdi; burada iki türev yetti. 5. adımdaki sadeleştirmeyi yapmazsan payda 4. dereceden kalır ve ifade gereksiz büyür.</p>
+</div>
+<div class="box ex"><span class="lab">Example 15 — two useful results: <span class="mx">\mathcal L\{t\sin bt\}</span> and <span class="mx">\mathcal L\{t\cos bt\}</span></span>
+<div class="steps"><b><span class="mx">t\sin bt</span></b><div><div class="mathblock"><span class="mx d">-\frac d{ds}\left(\frac b{s^2+b^2}\right)=-\frac{-2bs}{(s^2+b^2)^2}=\frac{2bs}{(s^2+b^2)^2}</span></div></div>
+<b><span class="mx">t\cos bt</span></b><div><div class="mathblock"><span class="mx d">-\frac d{ds}\left(\frac s{s^2+b^2}\right)=-\frac{1\cdot(s^2+b^2)-s\cdot2s}{(s^2+b^2)^2}=-\frac{b^2-s^2}{(s^2+b^2)^2}=\frac{s^2-b^2}{(s^2+b^2)^2}</span></div></div></div>
+</div>
+<div class="box idea"><span class="lab">Which property should I use?</span>
+<table class="t"><tr><th>I see…</th><th>I use…</th><th>Example</th></tr>
+<tr><td>sum, constants</td><td>I. Linearity</td><td><span class="mx">3t^2-4\sin3t</span></td></tr>
+<tr><td><span class="mx">f',\ f''</span></td><td>II. <span class="mx">sF-f(0)</span>, …</td><td><span class="mx">y''+4y=0</span></td></tr>
+<tr><td><span class="mx">e^{at}\times f(t)</span></td><td>III. <span class="mx">F(s-a)</span></td><td><span class="mx">e^{2t}\cos3t</span></td></tr>
+<tr><td><span class="mx">t^n\times f(t)</span></td><td>IV. <span class="mx">(-1)^nF^{(n)}(s)</span></td><td><span class="mx">t^2\sin bt</span></td></tr>
+<tr><td><span class="mx">\sin^2</span>, <span class="mx">\sin\cdot\cos</span>, powers</td><td>identity first, then I</td><td><span class="mx">\sin^2at</span></td></tr></table>
+<p class="trn"><span class="mx">t^ne^{at}</span> görürsen III, IV'ten daha kısadır: <span class="mx">t^n</span>'nin dönüşümünü yaz ve kaydır. <span class="mx">t</span>, <span class="mx">e^{at}</span> ve <span class="mx">\sin/\cos</span> birlikteyse önce IV (türev), en son III (kaydırma).</p>
+</div>
+<div class="box prac"><span class="lab">Practice — multiplication by <span class="mx">t^n</span> and mixed</span>
+<div class="pq"><span class="no">F1.</span>Find <span class="mx">\mathcal L\{te^{5t}\}</span> with Property IV and check it with Property III. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>IV</b><div><span class="mx">F(s)=\frac1{s-5}</span>, <span class="mx">-F'(s)=-\left(-\frac1{(s-5)^2}\right)=\dfrac1{(s-5)^2}</span></div>
+<b>III</b><div><span class="mx">\mathcal L\{t\}=\frac1{s^2}</span>, shift <span class="mx">s\to s-5</span>: <span class="mx">\dfrac1{(s-5)^2}</span> ✓</div></div>
+<p>Valid for <span class="mx">s\gt5</span>.</p>
+</div></details></div>
+<div class="pq"><span class="no">F2.</span>Find <span class="mx">\mathcal L\{t\sinh3t\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">F(s)=\dfrac3{s^2-9}</span>, <span class="mx">\ F'(s)=\dfrac{-3\cdot2s}{(s^2-9)^2}</span>, so <span class="mx">-F'(s)=\dfrac{6s}{(s^2-9)^2}</span>.</p>
+<p class="ansbox"><span class="mx">\dfrac{6s}{(s^2-9)^2},\quad s\gt3</span></p>
+</div></details></div>
+<div class="pq"><span class="no">F3.</span>Find <span class="mx">\mathcal L\{t^2\cos t\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b><span class="mx">F</span></b><div><span class="mx">F=\dfrac s{s^2+1}</span></div>
+<b><span class="mx">F'</span></b><div><span class="mx">\dfrac{(s^2+1)-2s^2}{(s^2+1)^2}=\dfrac{1-s^2}{(s^2+1)^2}</span></div>
+<b><span class="mx">F''</span></b><div><span class="mx">\dfrac{-2s(s^2+1)^2-(1-s^2)\cdot4s(s^2+1)}{(s^2+1)^4}</span>
+<span class="mx">=\dfrac{-2s(s^2+1)-4s(1-s^2)}{(s^2+1)^3}</span></div>
+<b>Numerator</b><div><span class="mx">-2s^3-2s-4s+4s^3=2s^3-6s</span></div></div>
+<p class="ansbox"><span class="mx">\dfrac{2s^3-6s}{(s^2+1)^3}=\dfrac{2s(s^2-3)}{(s^2+1)^3},\quad s\gt0</span></p>
+</div></details></div>
+<div class="pq"><span class="no">F4.</span>Find <span class="mx">\mathcal L\{te^{-2t}\sin3t\}</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>1. Multiply by <span class="mx">t</span> first</b><div>From Example 15 with <span class="mx">b=3</span>: <span class="mx">\mathcal L\{t\sin3t\}=\dfrac{6s}{(s^2+9)^2}</span></div>
+<b>2. Then shift</b><div><span class="mx">a=-2</span>, so <span class="mx">s\to s+2</span>:</div></div>
+<p class="ansbox"><span class="mx">\dfrac{6(s+2)}{\big((s+2)^2+9\big)^2},\quad s\gt-2</span></p>
+<p class="trn">Sırayı değiştirip önce kaydırıp sonra türev alsan da aynı sonuç çıkar; ama türev alınacak ifade daha uzun olur.</p>
+</div></details></div>
+<div class="pq"><span class="no">F5.</span>Evaluate <span class="mx">\displaystyle\int_0^\infty te^{-2t}\cos t\,dt</span> without integrating. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p>This is <span class="mx">\mathcal L\{t\cos t\}</span> at <span class="mx">s=2</span>. By Example 15 with <span class="mx">b=1</span>: <span class="mx">\mathcal L\{t\cos t\}=\dfrac{s^2-1}{(s^2+1)^2}</span>. At <span class="mx">s=2</span>: <span class="mx">\dfrac{4-1}{(4+1)^2}=\dfrac3{25}</span>.</p>
+<p class="ansbox"><span class="mx">\dfrac3{25}</span></p>
+<p class="trn">Laplace tablosu aynı zamanda bir integral tablosudur: <span class="mx">\int_0^\infty e^{-st}f(t)dt</span> biçimindeki integrali, <span class="mx">F</span>'ye <span class="mx">s</span>'nin değerini yazarak bul. (<span class="mx">s=2\gt0</span> olduğundan formül geçerli.)</p>
+</div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 16. konuda bilmen gerekenler</span>
+<ol>
+<li><strong>Tablo:</strong> <span class="mx">e^{at}\to\frac1{s-a}</span> (<span class="mx">s\gt a</span>); <span class="mx">\sin bt\to\frac b{s^2+b^2}</span>, <span class="mx">\cos bt\to\frac s{s^2+b^2}</span> (<span class="mx">s\gt0</span>); <span class="mx">\sinh at\to\frac a{s^2-a^2}</span>, <span class="mx">\cosh at\to\frac s{s^2-a^2}</span> (<span class="mx">s\gt|a|</span>).</li>
+<li><strong><span class="mx">\mathcal L\{\sin bt\}</span> ispatı:</strong> iki kez kısmi integrasyon, aynı integral geri gelir, <span class="mx">I</span>'yı çek. İkinci sınır teriminden <span class="mx">\frac1s</span> kalır.</li>
+<li><strong>I. Doğrusallık:</strong> toplam ayrılır, sabit çıkar; çarpım ayrılmaz. <span class="mx">\sin^2at=\frac{1-\cos2at}2</span>.</li>
+<li><strong>II. Türev:</strong> <span class="mx">\mathcal L\{f'\}=sF-f(0)</span>; <span class="mx">\mathcal L\{f''\}=s^2F-sf(0)-f'(0)</span>. İspat: kısmi integrasyon ve <span class="mx">e^{-sb}f(b)\to0</span> (üstel mertebe). <span class="mx">f</span> sürekli olmalı.</li>
+<li><strong>III. Öteleme:</strong> <span class="mx">\mathcal L\{e^{at}f\}=F(s-a)</span>; pay ve paydadaki her <span class="mx">s</span> değişir.</li>
+<li><strong>IV. <span class="mx">t^n</span> ile çarpma:</strong> <span class="mx">\mathcal L\{t^nf\}=(-1)^nF^{(n)}(s)</span>. İspat: <span class="mx">F</span>'yi integral altında türevle, sonra tümevarım.</li>
+</ol>
+</div>
+</section>

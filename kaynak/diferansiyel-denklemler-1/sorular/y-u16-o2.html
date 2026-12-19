@@ -1,0 +1,11 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · transform of the derivative</span></div>
+<p><strong>a)</strong> Let <span class="mx">f</span> be continuous and of exponential order <span class="mx">\alpha</span>, and let <span class="mx">f'</span> be piecewise continuous on every <span class="mx">0\le t\le b</span>. Prove that <span class="mx">\mathcal L\{f'(t)\}=s\mathcal L\{f(t)\}-f(0)</span> for <span class="mx">s\gt\alpha</span>.</p>
+<p><strong>b)</strong> Deduce the formula for <span class="mx">\mathcal L\{f''(t)\}</span> (assume <span class="mx">f'</span> satisfies the same conditions as <span class="mx">f</span>).</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u16-o2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> By parts with <span class="mx">u=e^{-st}</span>, <span class="mx">dv=f'(t)\,dt</span>, <span class="mx">du=-se^{-st}dt</span>, <span class="mx">v=f(t)</span>: <span class="mx">\displaystyle\int_0^be^{-st}f'(t)\,dt=e^{-sb}f(b)-f(0)+s\int_0^be^{-st}f(t)\,dt</span>. [6p]</p>
+<p>Exponential order: for large <span class="mx">b</span>, <span class="mx">|e^{-sb}f(b)|\lt e^{-sb}Me^{\alpha b}=Me^{-(s-\alpha)b}\to0</span>, since <span class="mx">s\gt\alpha</span>. [5p] Letting <span class="mx">b\to\infty</span>: <span class="mx">\mathcal L\{f'\}=s\mathcal L\{f\}-f(0)</span>. <span class="mx">\blacksquare</span> [3p]</p>
+<p><strong>b)</strong> Apply a) to <span class="mx">f'</span>: <span class="mx">\mathcal L\{f''\}=s\mathcal L\{f'\}-f'(0)=s\big(s\mathcal L\{f\}-f(0)\big)-f'(0)</span>. [4p] <span class="ansbox"><span class="mx">\mathcal L\{f''\}=s^2\mathcal L\{f\}-sf(0)-f'(0)</span></span> [2p]</p></div>
+</div>

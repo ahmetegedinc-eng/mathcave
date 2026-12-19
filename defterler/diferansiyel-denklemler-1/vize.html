@@ -765,6 +765,90 @@ table.dec td{text-align:left}
 <p><span class="mx">y'=-\ln|x+c_1|+c_2</span>, <span class="mx">y=-(x+c_1)\ln|x+c_1|+(x+c_1)+c_2x+c_3</span>, i.e. <span class="ansbox"><span class="mx">y=-(x+c_1)\ln|x+c_1|+C_2x+C_3</span></span> [5p]</p>
 <p>Lost solution (<span class="mx">w=0</span>): <span class="ansbox"><span class="mx">y=c_2x+c_3</span></span> [2p]</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u16-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Laplace transform · table and linearity</span></div>
+<p><strong>a)</strong> Find <span class="mx">\mathcal L\{4e^{-3t}-2\cos5t+t^3\}</span> and state for which <span class="mx">s</span> it is valid.</p>
+<p><strong>b)</strong> Find <span class="mx">\mathcal L\{e^{2t}\sin4t\}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-k1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> Linearity and the table: <span class="mx">4\cdot\dfrac1{s+3}-2\cdot\dfrac s{s^2+25}+\dfrac{3!}{s^4}</span>. [6p] The conditions are <span class="mx">s\gt-3</span>, <span class="mx">s\gt0</span>, <span class="mx">s\gt0</span>; common part <span class="mx">s\gt0</span>. [2p]</p>
+<p><span class="ansbox"><span class="mx">\dfrac4{s+3}-\dfrac{2s}{s^2+25}+\dfrac6{s^4},\ s\gt0</span></span></p>
+<p><strong>b)</strong> <span class="mx">\mathcal L\{\sin4t\}=\dfrac4{s^2+16}=F(s)</span> [3p]; translation with <span class="mx">a=2</span>: replace <span class="mx">s</span> by <span class="mx">s-2</span>. [4p] <span class="ansbox"><span class="mx">\dfrac4{(s-2)^2+16},\ s\gt2</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Laplace transform · from the definition</span></div>
+<p>Using the definition, find <span class="mx">\mathcal L\{e^{at}\}</span>. Show clearly where the condition <span class="mx">s\gt a</span> is used, and explain what happens for <span class="mx">s=a</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-k2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">\mathcal L\{e^{at}\}=\displaystyle\lim_{b\to\infty}\int_0^be^{-(s-a)t}\,dt=\lim_{b\to\infty}\left[\frac{e^{-(s-a)t}}{-(s-a)}\right]_0^b</span> [5p] <span class="mx">=\displaystyle\lim_{b\to\infty}\frac{1-e^{-(s-a)b}}{s-a}</span>. [3p]</p>
+<p>For <span class="mx">s\gt a</span> we have <span class="mx">s-a\gt0</span>, so <span class="mx">e^{-(s-a)b}\to0</span>: <span class="ansbox"><span class="mx">\mathcal L\{e^{at}\}=\dfrac1{s-a},\ s\gt a</span></span> [4p]</p>
+<p>For <span class="mx">s=a</span> the integrand is <span class="mx">1</span> and <span class="mx">\int_0^b1\,dt=b\to\infty</span>: the transform does not exist. [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace transform · properties</span></div>
+<p><strong>a)</strong> Find <span class="mx">\mathcal L\{\sin^22t\}</span>.</p>
+<p><strong>b)</strong> Find <span class="mx">\mathcal L\{e^{-2t}(3\cos t+t^2)\}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-o1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">\sin^22t=\dfrac{1-\cos4t}2</span> [4p], so <span class="mx">\dfrac12\left(\dfrac1s-\dfrac s{s^2+16}\right)=\dfrac12\cdot\dfrac{16}{s(s^2+16)}</span> [6p] <span class="ansbox"><span class="mx">\dfrac8{s(s^2+16)},\ s\gt0</span></span></p>
+<p><strong>b)</strong> <span class="mx">F(s)=\mathcal L\{3\cos t+t^2\}=\dfrac{3s}{s^2+1}+\dfrac2{s^3}</span> [4p]. Translation with <span class="mx">a=-2</span>: every <span class="mx">s</span> becomes <span class="mx">s+2</span>. [6p] <span class="ansbox"><span class="mx">\dfrac{3(s+2)}{(s+2)^2+1}+\dfrac2{(s+2)^3},\ s\gt-2</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Theory · transform of the derivative</span></div>
+<p><strong>a)</strong> Let <span class="mx">f</span> be continuous and of exponential order <span class="mx">\alpha</span>, and let <span class="mx">f'</span> be piecewise continuous on every <span class="mx">0\le t\le b</span>. Prove that <span class="mx">\mathcal L\{f'(t)\}=s\mathcal L\{f(t)\}-f(0)</span> for <span class="mx">s\gt\alpha</span>.</p>
+<p><strong>b)</strong> Deduce the formula for <span class="mx">\mathcal L\{f''(t)\}</span> (assume <span class="mx">f'</span> satisfies the same conditions as <span class="mx">f</span>).</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-o2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> By parts with <span class="mx">u=e^{-st}</span>, <span class="mx">dv=f'(t)\,dt</span>, <span class="mx">du=-se^{-st}dt</span>, <span class="mx">v=f(t)</span>: <span class="mx">\displaystyle\int_0^be^{-st}f'(t)\,dt=e^{-sb}f(b)-f(0)+s\int_0^be^{-st}f(t)\,dt</span>. [6p]</p>
+<p>Exponential order: for large <span class="mx">b</span>, <span class="mx">|e^{-sb}f(b)|\lt e^{-sb}Me^{\alpha b}=Me^{-(s-\alpha)b}\to0</span>, since <span class="mx">s\gt\alpha</span>. [5p] Letting <span class="mx">b\to\infty</span>: <span class="mx">\mathcal L\{f'\}=s\mathcal L\{f\}-f(0)</span>. <span class="mx">\blacksquare</span> [3p]</p>
+<p><strong>b)</strong> Apply a) to <span class="mx">f'</span>: <span class="mx">\mathcal L\{f''\}=s\mathcal L\{f'\}-f'(0)=s\big(s\mathcal L\{f\}-f(0)\big)-f'(0)</span>. [4p] <span class="ansbox"><span class="mx">\mathcal L\{f''\}=s^2\mathcal L\{f\}-sf(0)-f'(0)</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace transform · multiplication by t</span></div>
+<p><strong>a)</strong> Prove that <span class="mx">\mathcal L\{tf(t)\}=-F'(s)</span>, where <span class="mx">F(s)=\mathcal L\{f(t)\}</span> (you may differentiate under the integral sign).</p>
+<p><strong>b)</strong> Find <span class="mx">\mathcal L\{te^{2t}\cos3t\}</span>.</p>
+<p><strong>c)</strong> Evaluate <span class="mx">\displaystyle\int_0^\infty te^{-3t}\cos3t\,dt</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-z1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">F'(s)=\displaystyle\int_0^\infty\frac{\partial}{\partial s}\big(e^{-st}\big)f(t)\,dt=-\int_0^\infty e^{-st}\,tf(t)\,dt=-\mathcal L\{tf(t)\}</span>. <span class="mx">\blacksquare</span> [8p]</p>
+<p><strong>b)</strong> <span class="mx">\mathcal L\{t\cos3t\}=-\dfrac d{ds}\left(\dfrac s{s^2+9}\right)=-\dfrac{(s^2+9)-2s^2}{(s^2+9)^2}=\dfrac{s^2-9}{(s^2+9)^2}</span>. [7p] Translation with <span class="mx">a=2</span>: [4p] <span class="ansbox"><span class="mx">\dfrac{(s-2)^2-9}{\big((s-2)^2+9\big)^2},\ s\gt2</span></span></p>
+<p><strong>c)</strong> The integral is <span class="mx">\mathcal L\{t\cos3t\}</span> at <span class="mx">s=3\gt0</span>: <span class="mx">\dfrac{9-9}{(9+9)^2}=0</span>. [6p] <span class="ansbox"><span class="mx">0</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Inverse Laplace · basic formulas</span></div>
+<p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac5s-\dfrac4{s^3}+\dfrac6{s^2+4}\right\}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-k1-s"><span class="sn">Çözüm</span>
+<p>Linearity: <span class="mx">5\mathcal L^{-1}\left\{\dfrac1s\right\}-4\mathcal L^{-1}\left\{\dfrac1{s^3}\right\}+6\mathcal L^{-1}\left\{\dfrac1{s^2+2^2}\right\}</span>. [3p]</p>
+<p><span class="mx">\mathcal L^{-1}\left\{\dfrac1s\right\}=1</span> [3p], <span class="mx">\ \mathcal L^{-1}\left\{\dfrac1{s^3}\right\}=\dfrac{t^2}{2!}</span> [3p], <span class="mx">\ \mathcal L^{-1}\left\{\dfrac1{s^2+2^2}\right\}=\dfrac12\sin2t</span> [4p].</p>
+<p><span class="ansbox"><span class="mx">5-2t^2+3\sin2t</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · inverse Laplace transform</span></div>
+<p><strong>a)</strong> Define the inverse Laplace transform and show that it is linear.</p>
+<p><strong>b)</strong> Starting from <span class="mx">\mathcal L\{t^n\}=\dfrac{n!}{s^{n+1}}</span>, find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{(s-a)^{n+1}}\right\}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-k2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> If <span class="mx">\mathcal L\{f(t)\}=F(s)</span>, then <span class="mx">\mathcal L^{-1}\{F(s)\}=f(t)</span>. [3p] Let <span class="mx">\mathcal L\{f_1\}=F_1</span>, <span class="mx">\mathcal L\{f_2\}=F_2</span>. Linearity of <span class="mx">\mathcal L</span> gives <span class="mx">\mathcal L\{c_1f_1+c_2f_2\}=c_1F_1+c_2F_2</span>, i.e. <span class="mx">\mathcal L^{-1}\{c_1F_1+c_2F_2\}=c_1f_1+c_2f_2</span>. [5p]</p>
+<p><strong>b)</strong> Dividing by <span class="mx">n!</span>: <span class="mx">\mathcal L\left\{\dfrac{t^n}{n!}\right\}=\dfrac1{s^{n+1}}</span>. [3p] The translation property <span class="mx">\mathcal L\{e^{at}f\}=F(s-a)</span> gives <span class="mx">\mathcal L\left\{e^{at}\dfrac{t^n}{n!}\right\}=\dfrac1{(s-a)^{n+1}}</span>. [3p] <span class="ansbox"><span class="mx">e^{at}\dfrac{t^n}{n!}</span></span> [1p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Inverse Laplace · completing the square</span></div>
+<p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{4s-1}{s^2-2s+10}\right\}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">s^2-2s+10=(s-1)^2+3^2</span>. [5p] Numerator: <span class="mx">4s-1=4(s-1)+3</span>. [5p]</p>
+<p><span class="mx">\dfrac{4s-1}{s^2-2s+10}=4\cdot\dfrac{s-1}{(s-1)^2+3^2}+\dfrac3{(s-1)^2+3^2}</span>. [4p] With <span class="mx">a=1</span>, <span class="mx">b=3</span> the two terms give <span class="mx">4e^t\cos3t</span> and <span class="mx">e^t\sin3t</span>. [4p]</p>
+<p><span class="ansbox"><span class="mx">e^t(4\cos3t+\sin3t)</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Inverse Laplace · partial fractions</span></div>
+<p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{2s+5}{s^2-s-2}\right\}</span> and check your answer by transforming it.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">s^2-s-2=(s-2)(s+1)</span>. [3p] <span class="mx">\dfrac{2s+5}{(s-2)(s+1)}=\dfrac A{s-2}+\dfrac B{s+1}</span>, so <span class="mx">2s+5=A(s+1)+B(s-2)</span>. [4p]</p>
+<p><span class="mx">s=2</span>: <span class="mx">9=3A</span>, <span class="mx">A=3</span>. <span class="mx">\ s=-1</span>: <span class="mx">3=-3B</span>, <span class="mx">B=-1</span>. [5p] <span class="ansbox"><span class="mx">3e^{2t}-e^{-t}</span></span> [4p]</p>
+<p>Check: <span class="mx">\dfrac3{s-2}-\dfrac1{s+1}=\dfrac{3s+3-s+2}{(s-2)(s+1)}=\dfrac{2s+5}{s^2-s-2}</span> ✓ [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace transform · initial value problem</span></div>
+<p>Solve <span class="mx">y''+2y'+2y=0</span>, <span class="mx">\ y(0)=1</span>, <span class="mx">\ y'(0)=2</span> with the Laplace transform. Verify the initial conditions.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-z1-s"><span class="sn">Çözüm</span>
+<p>Transform: <span class="mx">(s^2Y-s-2)+2(sY-1)+2Y=0</span>. [7p] So <span class="mx">(s^2+2s+2)Y=s+4</span>, <span class="mx">\ Y=\dfrac{s+4}{s^2+2s+2}</span>. [5p]</p>
+<p><span class="mx">s^2+2s+2=(s+1)^2+1</span> and <span class="mx">s+4=(s+1)+3</span>: <span class="mx">\ Y=\dfrac{s+1}{(s+1)^2+1}+\dfrac3{(s+1)^2+1}</span>. [6p] <span class="ansbox"><span class="mx">y=e^{-t}(\cos t+3\sin t)</span></span> [4p]</p>
+<p>Check: <span class="mx">y(0)=1</span> ✓; <span class="mx">\ y'=-e^{-t}(\cos t+3\sin t)+e^{-t}(-\sin t+3\cos t)</span>, <span class="mx">\ y'(0)=-1+3=2</span> ✓ [3p]</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2171","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=3704688c"></script>

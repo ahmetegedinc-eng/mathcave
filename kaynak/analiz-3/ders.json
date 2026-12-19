@@ -392,6 +392,96 @@
       "eklendi": "2026-12-05"
     },
     {
+      "id": "u15",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "islendi": "2026-12-16",
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t15a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t15b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t15c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "u16",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "islendi": "2026-12-18",
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t16a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t16b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t16c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "u17",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "islendi": "2026-12-18",
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t17a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t17b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t17c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
       "id": "past",
       "bolum": "vizeler",
       "sinav": "1v",

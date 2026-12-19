@@ -1,0 +1,83 @@
+<section class="sheet" id="n-cauchy">
+  <div class="tab">1 · Ders Notları · son hafta ★</div>
+  <h3 class="ch">1.14 Cauchy’s Theorem and p-Groups</h3>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">Her bölümden sonra çözümlü alıştırmalar</p>
+
+  <div class="box idea"><span class="lab">Idea — a partial converse of Lagrange</span>
+<p>Lagrange: the order of an element divides <span class="mx">|G|</span>. The converse is false: <span class="mx">4</span> divides <span class="mx">|V_4|=4</span> but <span class="mx">V_4</span> has no element of order <span class="mx">4</span>. <b>Cauchy’s theorem</b> says that for a <b>prime</b> divisor <span class="mx">p</span> of <span class="mx">|G|</span> the converse is true: there is an element of order <span class="mx">p</span>.</p>
+<p class="trn">Lagrange "mertebe böler" der, Cauchy "asal bölen gerçekten mertebe olarak çıkar" der. Bu derste önce değişmeli gruplar için ispatlıyoruz; genel hâlin ispatı sınıf denklemini (1.13) kullanır.</p></div>
+
+  <h4 class="sec" id="n-cauchy-ab">1.14.1 Cauchy’s theorem for abelian groups <span class="gun">16 Aralık</span></h4>
+<div class="box thm"><span class="lab">Theorem (lecture) — Cauchy, abelian case</span>
+<p>Let <span class="mx">G</span> be a finite <b>commutative</b> group of order <span class="mx">n</span> and let <span class="mx">p</span> be a prime such that <span class="mx">p\mid n</span>. Then <span class="mx">G</span> has an element of order <span class="mx">p</span> and a subgroup of order <span class="mx">p</span>.</p></div>
+<div class="box proof"><span class="lab">Proof — induction on <span class="mx">|G|</span> (lecture)</span>
+<div class="steps"><b>Base</b><div><span class="mx">|G|=2</span>: then <span class="mx">p=2</span>, and the nonidentity element of <span class="mx">G</span> has order <span class="mx">2</span>.</div>
+<b>Hypothesis</b><div>Suppose the theorem is true for all commutative groups of order <span class="mx">k</span>, <span class="mx">2\le k&lt;n</span> (and every prime dividing <span class="mx">k</span>).</div>
+<b>Choose <span class="mx">a</span></b><div>Let <span class="mx">|G|=n</span>, take <span class="mx">e\ne a\in G</span> and let <span class="mx">o(a)=m&gt;1</span>. Either <span class="mx">p\mid m</span> or <span class="mx">p\nmid m</span>.</div>
+<b>Case 1: <span class="mx">p\mid m</span></b><div><span class="mx">m=pt</span> for some <span class="mx">t\in\Z^+</span>. Then <span class="mx">e=a^m=(a^t)^p</span>, so <span class="mx">o(a^t)\mid p</span>: <span class="mx">o(a^t)=1</span> or <span class="mx">p</span>. Since <span class="mx">0&lt;t&lt;m</span>, <span class="mx">a^t\ne e</span>. Hence <span class="mx">o(a^t)=p</span>.</div>
+<b>Case 2: <span class="mx">p\nmid m</span></b><div>Let <span class="mx">H=\langle a\rangle</span>, <span class="mx">|H|=m</span>. <span class="mx">G</span> is commutative, so <span class="mx">H\trianglelefteq G</span> and <span class="mx">G/H</span> is a commutative group.</div>
+<b><span class="mx">p</span> divides <span class="mx">|G/H|</span></b><div><span class="mx">|G|=|H|\,[G:H]</span>, i.e. <span class="mx">n=m\,|G/H|</span>; <span class="mx">p\mid n</span>, <span class="mx">p\nmid m</span> and <span class="mx">p</span> is prime, so <span class="mx">p\mid|G/H|</span>.</div>
+<b>Use the hypothesis</b><div><span class="mx">|G/H|=n/m&lt;n</span>, so <span class="mx">G/H</span> has an element of order <span class="mx">p</span>, say <span class="mx">bH</span>: <span class="mx">o(bH)=p</span>.</div>
+<b>Back to <span class="mx">G</span></b><div><span class="mx">(bH)^p=H\Rightarrow b^pH=H\Rightarrow b^p\in H</span>. Since <span class="mx">|H|=m</span>: <span class="mx">(b^p)^m=e</span>, i.e. <span class="mx">(b^m)^p=e</span>. So <span class="mx">o(b^m)=1</span> or <span class="mx">p</span>.</div>
+<b><span class="mx">b^m\ne e</span></b><div>If <span class="mx">b^m=e</span>, then <span class="mx">(bH)^m=b^mH=H</span>, so <span class="mx">o(bH)=p</span> divides <span class="mx">m</span>: contradiction to <span class="mx">p\nmid m</span>. Hence <span class="mx">o(b^m)=p</span>.</div>
+<b>Subgroup</b><div>If <span class="mx">x</span> has order <span class="mx">p</span>, then <span class="mx">\langle x\rangle</span> is a subgroup of order <span class="mx">p</span>. <span class="qed">∎</span></div></div><p class="trn">İspatın iskeleti: (1) bir eleman seç, mertebesi <span class="mx">p</span>’ye bölünüyorsa uygun kuvvetini al; (2) bölünmüyorsa <span class="mx">\langle a\rangle</span>’yı "böl at", küçülen grupta tümevarımla <span class="mx">p</span> mertebeli <span class="mx">bH</span>’yi bul; (3) <span class="mx">b</span>’yi <span class="mx">m</span>. kuvvetine yükselterek <span class="mx">G</span>’ye geri taşı. Değişmelilik iki yerde lazım: <span class="mx">H</span>’nin normal olması ve <span class="mx">G/H</span>’nin yine değişmeli olması (hipotezi uygulayabilmek için).</p>
+</div>
+<div class="box note"><span class="lab">Two details that are often asked</span>
+<ul><li><b>Why is <span class="mx">a^t\ne e</span>?</b> <span class="mx">o(a)=m</span> is the <i>smallest</i> positive exponent giving <span class="mx">e</span>, and <span class="mx">0&lt;t&lt;m</span> because <span class="mx">p\ge2</span>.</li><li><b>Why not simply take <span class="mx">b</span>?</b> <span class="mx">b^p\in H</span> only; <span class="mx">b^p</span> need not be <span class="mx">e</span>. Raising to the power <span class="mx">m=|H|</span> kills everything in <span class="mx">H</span>.</li></ul></div>
+<div class="box ex"><span class="lab">Example — following the proof in <span class="mx">G=\Z_{12}</span>, <span class="mx">p=3</span></span>
+<div class="steps"><b>Choose <span class="mx">a</span></b><div><span class="mx">a=\overline6</span>: <span class="mx">m=o(\overline6)=2</span>, and <span class="mx">3\nmid2</span>: Case 2.</div>
+<b><span class="mx">H</span></b><div><span class="mx">H=\langle\overline6\rangle=\{\overline0,\overline6\}</span>, <span class="mx">|G/H|=6</span>, <span class="mx">3\mid6</span>.</div>
+<b><span class="mx">bH</span></b><div><span class="mx">b=\overline2</span>: <span class="mx">\ \overline2\notin H,\ \overline4\notin H,\ \overline6\in H</span>, so <span class="mx">o(\overline2+H)=3</span>.</div>
+<b><span class="mx">b^m</span></b><div>In additive notation <span class="mx">mb=2\cdot\overline2=\overline4</span>.</div>
+<b>Check</b><div><span class="mx">\overline4+\overline4+\overline4=\overline{12}=\overline0</span>: <span class="mx">o(\overline4)=3</span> ✓, subgroup <span class="mx">\{\overline0,\overline4,\overline8\}</span>.</div></div>
+<p class="trn">Not: <span class="mx">b=\overline2</span>’nin kendi mertebesi <span class="mx">6</span>, yani <span class="mx">3</span> değil; <span class="mx">m</span>. kuvveti almak gerçekten gerekliydi. <span class="mx">a=\overline1</span> seçseydik (<span class="mx">m=12</span>, <span class="mx">3\mid12</span>) Durum 1 hemen <span class="mx">\overline{12/3}=\overline4</span>’ü verirdi.</p></div>
+<div class="box ex"><span class="lab">Example — every abelian group of order 15 is cyclic</span>
+<div class="steps"><b>Cauchy</b><div><span class="mx">3\mid15</span> and <span class="mx">5\mid15</span>: there are <span class="mx">x,y\in G</span> with <span class="mx">o(x)=3,\ o(y)=5</span>.</div>
+<b>Product</b><div><span class="mx">G</span> is commutative: <span class="mx">(xy)^{15}=x^{15}y^{15}=e</span>, so <span class="mx">o(xy)\mid15</span>.</div>
+<b>Not 1, 3, 5</b><div><span class="mx">xy=e\Rightarrow y=x^{-1}</span> has order 3, no. <span class="mx">(xy)^3=x^3y^3=y^3\ne e</span>; <span class="mx">\ (xy)^5=x^5y^5=x^2\ne e</span>.</div>
+<b>Conclude</b><div><span class="mx">o(xy)=15=|G|</span>, so <span class="mx">G=\langle xy\rangle\simeq\Z_{15}</span>.</div></div>
+<p class="trn">Genel: <span class="mx">G</span> değişmeli, <span class="mx">|G|=pq</span> (<span class="mx">p\neq q</span> asal) ise <span class="mx">G</span> devirlidir. Değişmeli değilse yanlış: <span class="mx">|S_3|=6=2\cdot3</span> ama <span class="mx">S_3</span> devirli değil.</p></div>
+<div class="box prac"><span class="lab">Practice — Cauchy’s theorem</span>
+<div class="pq"><span class="no">Q1.</span>Find all elements of order <span class="mx">5</span> in <span class="mx">\Z_{20}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>One element</b><div><span class="mx">20/5=4</span>: <span class="mx">o(\overline4)=5</span></div>
+<b>All</b><div>the generators of <span class="mx">\langle\overline4\rangle=\{\overline0,\overline4,\overline8,\overline{12},\overline{16}\}</span> except <span class="mx">\overline0</span></div></div><span class="ans"><span class="mx">\overline4,\overline8,\overline{12},\overline{16}</span></span>
+<p class="trn">Asal mertebeli grupta birim dışındaki her eleman üreteçtir.</p></div></details></div>
+<div class="pq"><span class="no">Q2.</span>Show by an example that "<span class="mx">p</span> prime" cannot be dropped in Cauchy’s theorem. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="ans"><span class="mx">V_4</span>: <span class="mx">4\mid4</span>, but every nonidentity element has order <span class="mx">2</span></span> (<span class="mx">\Z_2\times\Z_2</span> is abelian and has no element of order <span class="mx">4</span>).
+<p class="trn">Başka örnek: <span class="mx">\Z_3\times\Z_3</span>’te mertebesi 9 olan eleman yok.</p></div></details></div>
+<div class="pq"><span class="no">Q3.</span>Show that an abelian group of order <span class="mx">12</span> has an element of order <span class="mx">6</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Cauchy</b><div><span class="mx">o(x)=2</span>, <span class="mx">o(y)=3</span> for some <span class="mx">x,y</span>.</div>
+<b><span class="mx">xy</span></b><div><span class="mx">(xy)^6=x^6y^6=e</span>; <span class="mx">\ (xy)^2=y^2\ne e</span>; <span class="mx">\ (xy)^3=x^3y^3=x\ne e</span>.</div></div><span class="ans"><span class="mx">o(xy)=6</span></span>
+<p class="trn"><span class="mx">A_4</span> de 12 mertebeli ama değişmeli değil; onda 6 mertebeli eleman yoktur.</p></div></details></div>
+<div class="pq"><span class="no">Q4.</span>Let <span class="mx">G</span> be a finite abelian group in which the order of every element is a power of the prime <span class="mx">p</span>. Show that <span class="mx">|G|</span> is a power of <span class="mx">p</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Suppose not</b><div>Then a prime <span class="mx">q\ne p</span> divides <span class="mx">|G|</span>.</div>
+<b>Cauchy</b><div><span class="mx">G</span> has an element of order <span class="mx">q</span>, which is not a power of <span class="mx">p</span>: contradiction.</div></div><span class="ans"><span class="mx">|G|=p^r</span></span>
+<p class="trn">Bu tür gruplara <span class="mx">p</span>-grubu denir; bir sonraki bölüm.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-cauchy-gen">1.14.2 The general theorem and p-groups <span class="pill">Kitaptan ek</span></h4>
+<div class="box thm"><span class="lab">Cauchy’s Theorem (general)</span>
+<p>Let <span class="mx">G</span> be a finite group and <span class="mx">p</span> a prime with <span class="mx">p\mid|G|</span>. Then <span class="mx">G</span> has an element of order <span class="mx">p</span>.</p></div>
+<div class="box proof"><span class="lab">Proof — with the class equation</span>
+<div class="steps"><b>Induction</b><div>Assume the theorem for groups of smaller order. If a <b>proper</b> subgroup <span class="mx">H</span> has <span class="mx">p\mid|H|</span>, the hypothesis gives an element of order <span class="mx">p</span> in <span class="mx">H\subseteq G</span>. So assume <span class="mx">p\nmid|H|</span> for every proper <span class="mx">H</span>.</div>
+<b>Non-central classes</b><div>For <span class="mx">a\notin Z(G)</span>, <span class="mx">C(a)\ne G</span> is proper, so <span class="mx">p\nmid|C(a)|</span>; since <span class="mx">|G|=|C(a)|\,[G:C(a)]</span>, <span class="mx">p\mid[G:C(a)]</span>.</div>
+<b>Class equation</b><div><span class="mx">|Z(G)|=|G|-\displaystyle\sum_{a\notin Z(G)}[G:C(a)]</span> is divisible by <span class="mx">p</span>.</div>
+<b>Conclude</b><div><span class="mx">Z(G)</span> is a subgroup with <span class="mx">p\mid|Z(G)|</span>, so it is not proper: <span class="mx">Z(G)=G</span>. Then <span class="mx">G</span> is abelian and 1.14.1 applies. <span class="qed">∎</span></div></div><p class="trn">Sınıf denkleminin ilk büyük uygulaması. Anahtar: merkezde olmayan her terim <span class="mx">p</span>’ye bölünüyor, <span class="mx">|G|</span> de bölünüyor; o hâlde <span class="mx">|Z(G)|</span> de bölünür.</p>
+</div>
+<div class="box def"><span class="lab">Definition and first theorem — p-groups</span>
+<p>A finite group of order <span class="mx">p^r</span> (<span class="mx">p</span> prime, <span class="mx">r\ge1</span>) is called a <span class="hl"><span class="mx">p</span>-group</span>. <b>Theorem.</b> If <span class="mx">G</span> is a <span class="mx">p</span>-group, then <span class="mx">Z(G)\ne\{e\}</span>.</p>
+<div class="steps"><b>Terms</b><div>For <span class="mx">a\notin Z(G)</span>: <span class="mx">[G:C(a)]</span> divides <span class="mx">p^r</span> and is <span class="mx">&gt;1</span>, so it is divisible by <span class="mx">p</span>.</div>
+<b>Class equation</b><div><span class="mx">p\mid|G|-\sum[G:C(a)]=|Z(G)|</span>, so <span class="mx">|Z(G)|\ge p&gt;1</span>. <span class="qed">∎</span></div></div>
+<p class="trn">Örnek: <span class="mx">|D_8|=|Q_8|=2^3</span> ve ikisinin merkezi 2 elemanlı ✓. <span class="mx">S_3</span> (<span class="mx">6</span> asal kuvveti değil) merkezi aşikâr.</p></div>
+<div class="box prac"><span class="lab">Practice — p-groups</span>
+<div class="pq"><span class="no">Q5.</span>Show that every group of order <span class="mx">p^2</span> (<span class="mx">p</span> prime) is abelian. (Use: if <span class="mx">G/Z(G)</span> is cyclic, <span class="mx">G</span> is abelian.) <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Centre</b><div><span class="mx">|Z(G)|\in\{p,p^2\}</span>, since <span class="mx">Z(G)\ne\{e\}</span>.</div>
+<b>If <span class="mx">|Z(G)|=p</span></b><div><span class="mx">|G/Z(G)|=p</span> is prime, so <span class="mx">G/Z(G)</span> is cyclic, so <span class="mx">G</span> is abelian and <span class="mx">Z(G)=G</span>: contradiction.</div></div><span class="ans"><span class="mx">|Z(G)|=p^2</span>: <span class="mx">G</span> is abelian</span>
+<p class="trn">Örneğin 4, 9, 25 mertebeli bütün gruplar değişmeli. <span class="mx">p^3</span> için yanlış: <span class="mx">D_8</span>, <span class="mx">Q_8</span>.</p></div></details></div>
+<div class="pq"><span class="no">Q6.</span>Show that a finite group <span class="mx">G</span> in which every element has order a power of <span class="mx">p</span> is a <span class="mx">p</span>-group (no commutativity assumed). <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Suppose</b><div>a prime <span class="mx">q\ne p</span> divides <span class="mx">|G|</span>.</div>
+<b>General Cauchy</b><div>there is <span class="mx">x</span> with <span class="mx">o(x)=q</span>, not a power of <span class="mx">p</span>: contradiction.</div></div><span class="ans"><span class="mx">|G|=p^r</span></span>
+<p class="trn">Q4’ün genel hâli; tek fark genel Cauchy teoremini kullanmak.</p></div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 1.14</span><ul><li><b>Cauchy (değişmeli):</b> <span class="mx">p</span> asal, <span class="mx">p\mid|G|</span> ⇒ mertebesi <span class="mx">p</span> olan eleman ve <span class="mx">p</span> mertebeli alt grup var.</li><li><b>İspat:</b> <span class="mx">|G|</span> üzerinde tümevarım; <span class="mx">o(a)=m</span>. <span class="mx">p\mid m</span> ise <span class="mx">a^{m/p}</span>; <span class="mx">p\nmid m</span> ise <span class="mx">G/\langle a\rangle</span>’da <span class="mx">o(bH)=p</span> bul, aranan eleman <span class="mx">b^m</span>.</li><li><b>Asal şartı şart:</b> <span class="mx">V_4</span>’te 4 mertebeli eleman yok.</li><li><b>Uygulama:</b> değişmeli ve <span class="mx">|G|=pq</span> ⇒ devirli.</li><li><b>Ek:</b> genel Cauchy ve "<span class="mx">p</span>-grubunun merkezi aşikâr değil" sınıf denkleminden çıkar.</li></ul></div>
+</section>

@@ -1,10 +1,10 @@
-<section class="sheet" id="k10"><span class="tab">Konu 10</span><h2 class="title">10. Planes in E³<small>Düzlem denklemi · özel durumlar · noktanın düzleme uzaklığı · doğru–düzlem · iki düzlem · üç düzlem · düzlem demeti</small></h2>
+<section class="sheet" id="k10"><span class="tab">Konu 10</span><h2 class="title">10. Planes in E³<small>Düzlem denklemi · özel durumlar · noktanın düzleme uzaklığı · doğru–düzlem · iki düzlem · üç düzlem · düzlem demeti · doğrunun düzleme göre simetriği</small></h2>
 <p>A plane is determined by a point and a <b>normal vector</b> (one vector perpendicular to it), or by a point and <b>two independent directions</b>, or by three non-collinear points. In space, one linear equation $Ax+By+Cz+D=0$ is a plane.</p>
 
 <h3 class="ch" id="k10a">10.1 Equations of a plane</h3>
 <figure class="fig" style="max-width:460px"><svg viewBox="0 0 420 290" width="420" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a40_0" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#6a3fb5"/></marker><marker id="a40_1" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#2f9a55"/></marker></defs><polygon points="167.8,118.3 60.5,188.1 240.0,233.7 347.3,163.9" fill="#9fb7e6" fill-opacity="0.3" stroke="#2f6fd0" stroke-width="1.1" stroke-opacity="1" stroke-linejoin="round"/><line x1="200.0" y1="175.0" x2="200.0" y2="99.4" stroke="#6a3fb5" stroke-width="2.8" marker-end="url(#a40_0)" stroke-linecap="round"/><text x="250.0" y="99.4" fill="#6a3fb5" font-size="14" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">n = (A, B, C)</text><line x1="200.0" y1="175.0" x2="255.6" y2="202.4" stroke="#2f9a55" stroke-width="2.2" marker-end="url(#a40_1)" stroke-linecap="round"/><polyline points="207.3,178.6 207.3,168.1 200.0,164.5" fill="none" fill-opacity="1" stroke="#24232b" stroke-width="1.2" stroke-opacity="1" stroke-linejoin="round"/><circle cx="200.0" cy="175.0" r="3.6" fill="#24232b" fill-opacity="1" stroke="#24232b" stroke-width="1"/><text x="186.0" y="185.0" fill="#24232b" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">P₀</text><circle cx="255.6" cy="202.4" r="3.6" fill="#2f9a55" fill-opacity="1" stroke="#2f9a55" stroke-width="1"/><text x="267.6" y="210.4" fill="#2f9a55" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">X</text></svg><figcaption>A plane through $P_0$ with normal $n$: $X$ is in the plane iff $\ip{\vv{P_0X}}{n}=0$.</figcaption></figure>
 <div class="box thm"><span class="lab">Point + normal</span>Through $P_0(x_0,y_0,z_0)$ with normal $n=(A,B,C)\neq\vec0$: $\ \ip{\vv{P_0X}}n=0$, i.e.
-$$A(x-x_0)+B(y-y_0)+C(z-z_0)=0\quad\Longleftrightarrow\quad Ax+By+Cz+D=0\ \ (D=-Ax_0-By_0-Cz_0).$$
+$$\begin{gathered}A(x-x_0)+B(y-y_0)+C(z-z_0)=0\\ \Longleftrightarrow\ Ax+By+Cz+D=0\quad(D=-Ax_0-By_0-Cz_0).\end{gathered}$$
 Conversely, in $Ax+By+Cz+D=0$ the coefficient vector $(A,B,C)$ is a normal.</div>
 <figure class="fig" style="max-width:460px"><svg viewBox="0 0 420 290" width="420" xmlns="http://www.w3.org/2000/svg" role="img"><defs><marker id="a41_0" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#2f6fd0"/></marker><marker id="a41_1" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#c2408d"/></marker><marker id="a41_2" viewBox="0 0 10 10" refX="8.6" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto-start-reverse"><path d="M0,0.6 L10,5 L0,9.4 z" fill="#2f9a55"/></marker></defs><polygon points="168.0,123.7 58.4,195.1 237.8,240.7 347.5,169.3" fill="#e3b700" fill-opacity="0.3" stroke="#e0801b" stroke-width="1.1" stroke-opacity="1" stroke-linejoin="round"/><line x1="121.7" y1="189.1" x2="262.2" y2="189.5" stroke="#2f6fd0" stroke-width="2.4" marker-end="url(#a41_0)" stroke-linecap="round"/><line x1="121.7" y1="189.1" x2="221.2" y2="223.2" stroke="#c2408d" stroke-width="2.4" marker-end="url(#a41_1)" stroke-linecap="round"/><line x1="121.7" y1="189.1" x2="200.7" y2="151.8" stroke="#2f9a55" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#a41_2)" stroke-linecap="round"/><circle cx="121.7" cy="189.1" r="3.6" fill="#24232b" fill-opacity="1" stroke="#24232b" stroke-width="1"/><text x="127.7" y="203.1" fill="#24232b" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">A</text><circle cx="262.2" cy="189.5" r="3.6" fill="#24232b" fill-opacity="1" stroke="#24232b" stroke-width="1"/><text x="252.2" y="179.5" fill="#24232b" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">B</text><circle cx="221.2" cy="223.2" r="3.6" fill="#24232b" fill-opacity="1" stroke="#24232b" stroke-width="1"/><text x="233.2" y="217.2" fill="#24232b" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">C</text><circle cx="200.7" cy="151.8" r="3.6" fill="#24232b" fill-opacity="1" stroke="#24232b" stroke-width="1"/><text x="188.7" y="157.8" fill="#24232b" font-size="15" text-anchor="middle" dominant-baseline="middle" font-family="Georgia,Times New Roman,serif" font-style="italic" paint-order="stroke" stroke="#fff" stroke-width="4" stroke-linejoin="round">X</text></svg><figcaption>Through three points: $\vv{AX},\vv{AB},\vv{AC}$ must be coplanar, i.e. $\det(\vv{AX},\vv{AB},\vv{AC})=0$. Same with a point and two directions $u,v$: $\det(\vv{AX},u,v)=0$.</figcaption></figure>
 <div class="box thm"><span class="lab">Other forms</span>
@@ -88,8 +88,71 @@ $$(A_1x+B_1y+C_1z+D_1)+\lambda(A_2x+B_2y+C_2z+D_2)=0,\qquad\lambda\in\R$$
 <div class="box ex"><span class="lab">Example 7 (notes)</span>Plane of the pencil of $2x-3y+5z+10=0$ and $4x-y-z-5=0$ through $O$:
 $(2x-3y+5z+10)+\lambda(4x-y-z-5)=0$; at $O$: $10-5\lambda=0\Rightarrow\lambda=2$ ⇒ <span class="ans">$10x-5y+3z=0$</span>.</div>
 <div class="box ex"><span class="lab">Example 8 (notes)</span>Line through $C(1,2,-3)$ not meeting $H_1:\ y+2z-5=0$ and $H_2:\ 3x-y+z-2=0$: it must be parallel to both ⇒ $u=n_1\wedge n_2=(3,6,-3)$ ⇒ $\frac{x-1}{3}=\frac{y-2}{6}=\frac{z+3}{-3}$.</div>
+<h3 class="ch" id="k10h">10.8 Symmetric line with respect to a plane</h3>
+<div class="box idea"><span class="lab">Idea</span>A reflection sends lines to lines, so it is enough to know the images of <b>two points</b> of $d$ (or one point and the direction). First look at $\ip un$:
+<ul><li>$\ip un=0$ ($d\parallel H$): the image is parallel to $d$. Reflect <b>one</b> point and keep the direction $u$.</li>
+<li>$\ip un\neq0$: the intersection point $K=d\cap H$ does not move. Reflect <b>one more</b> point $P$; the image is the line $KP'$.</li></ul></div>
+<div class="box thm"><span class="lab">Reflection formulas</span>For $H:\ \ip nX+D=0$:
+$$P'=P-2\,\frac{\ip nP+D}{\nm n^2}\,n,\qquad u'=u-2\,\frac{\ip un}{\nm n^2}\,n .$$</div>
+<div class="box proof"><span class="lab">Proof</span>The perpendicular to $H$ through $P$ is $P+sn$. It meets $H$ when $\ip nP+s\nm n^2+D=0$, i.e. $s=-\frac{\ip nP+D}{\nm n^2}$; this is the foot $H_0=P+sn$. Since $H_0$ is the midpoint of $PP'$, $P'=2H_0-P=P+2sn$. For a direction $u=Q-P$ subtract the formulas for $Q'$ and $P'$: the constant $D$ cancels and $u'=Q'-P'=u-2\frac{\ip un}{\nm n^2}n$. ∎</div>
+<div class="box ex"><span class="lab">Example 9 (notes) — the line is parallel to the plane</span>Find the line $d'$ symmetric to $d:\ x=y=z+1$ with respect to $H:\ 2x-y-z=0$.
+<br>① Points of $d$: put $x=y=z+1=\lambda$. $\lambda=0\Rightarrow P=(0,0,-1)$, $\ \lambda=1\Rightarrow Q=(1,1,0)$. Direction $u=(1,1,1)$, normal $n=(2,-1,-1)$.
+<br>② $\ip un=2-1-1=0$ and $P$ gives $0-0+1=1\neq0$, so $d\parallel H$.
+<br>③ Perpendicular to $H$ through $P$: $(2s,\,-s,\,-1-s)$. In $H$: $4s+s+1+s=0\Rightarrow s=-\tfrac16$. Foot $M_1=\big(-\tfrac13,\tfrac16,-\tfrac56\big)$.
+<br>④ $M_1$ is the midpoint of $PP'$: $P'=2M_1-P=\big(-\tfrac23,\tfrac13,-\tfrac53+1\big)=\big(-\tfrac23,\tfrac13,-\tfrac23\big)$.
+<br>⑤ The same for $Q$: $(1+2s,1-s,-s)$ in $H$: $2+4s-1+s+s=0\Rightarrow s=-\tfrac16$, $Q'=Q+2sn=\big(\tfrac13,\tfrac43,\tfrac13\big)$.
+<br>⑥ $\vv{P'Q'}=(1,1,1)$ — the direction did not change, as expected. $\ \ d':\ $<span class="ans">$x+\tfrac23=y-\tfrac13=z+\tfrac23$</span>.</div>
+<div class="box ex"><span class="lab">Example 10 — the line meets the plane</span>Find the line symmetric to $d:\ \frac{x-1}1=\frac{y-1}2=\frac{z-1}3$ with respect to $H:\ x+y+z-3=0$.
+<br>① $u=(1,2,3)$, $n=(1,1,1)$, $\ip un=6\neq0$: they meet. $(1+t)+(1+2t)+(1+3t)-3=6t=0\Rightarrow t=0$, $K=(1,1,1)$.
+<br>② $K$ stays fixed. Reflect the point $P=(2,3,4)$ ($t=1$): $\ip nP+D=2+3+4-3=6$, so $P'=P-2\cdot\tfrac63(1,1,1)=(2,3,4)-(4,4,4)=(-2,-1,0)$.
+<br>③ $\vv{KP'}=(-3,-2,-1)\parallel(3,2,1)$. $\ \ d':\ $<span class="ans">$\dfrac{x-1}3=\dfrac{y-1}2=\dfrac{z-1}1$</span>.
+<br>Check with the direction formula: $u'=(1,2,3)-2\cdot\tfrac63(1,1,1)=(-3,-2,-1)$ ✓.</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span><p>Önce $\ip un$'e bak. <b>Sıfırsa</b> doğru düzleme paraleldir: bir noktanın simetriğini al, doğrultu aynı kalır (Örnek 9'da ikinci noktayı kontrol için aldık). <b>Sıfır değilse</b> kesişim noktası $K$ yerinde kalır; doğrudan bir nokta daha alıp simetriğini bul ve $K$ ile birleştir. Noktanın simetriği her zamanki gibi: $P$'den düzleme dik in, dikme ayağı orta noktadır, $P'=2H_0-P$. En sık hata, cevap olarak $P'$ yerine dikme ayağını yazmak.</p></div>
+
+<h3 class="ch" id="k10i">10.9 Lines given by planes or by Plücker coordinates</h3>
+<div class="box ex"><span class="lab">Example 11 (notes) — two lines, each given by two planes</span>Determine the relative position of
+$$d_1:\ \begin{cases}x+3y+3z+1=0\\ y+2z+1=0\end{cases}\qquad d_2:\ \begin{cases}2x+y-z=0\\ 3x+2z-7=0\end{cases}$$
+<b>1. Parametrize $d_1$.</b> Put $z=t$: $\ y=-1-2t$ and $x=-1-3(-1-2t)-3t=2+3t$. So $P=(2,-1,0)$, $u_1=(3,-2,1)$.
+<br><b>2. Parametrize $d_2$.</b> Put $x=2s$ (to avoid fractions): $\ z=\tfrac72-3s$ and $y=z-2x=\tfrac72-7s$. So $Q=\big(0,\tfrac72,\tfrac72\big)$, $u_2=(2,-7,-3)$.
+<br>Check: $n_1\wedge n_2=(1,3,3)\wedge(0,1,2)=(3,-2,1)$ ✓ and $(2,1,-1)\wedge(3,0,2)=(2,-7,-3)$ ✓.
+<br><b>3. Compare.</b> $u_1\nparallel u_2$, so use the determinant with $\vv{PQ}=\big(-2,\tfrac92,\tfrac72\big)$:
+$$\begin{aligned}\det(u_1,u_2,\vv{PQ})&=\begin{vmatrix}3&-2&1\\2&-7&-3\\-2&\frac92&\frac72\end{vmatrix}\\&=3\big(-\tfrac{49}2+\tfrac{27}2\big)+2(7-6)+1(9-14)\\&=-33+2-5=-36\neq0\end{aligned}$$
+⇒ <span class="ans">$d_1$ and $d_2$ are skew</span>.</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span><p>Doğru iki düzlemin arakesiti olarak verilmişse önce "nokta + doğrultu" biçimine çevir: bir değişkene parametre ver, ötekileri çöz (ya da $u=n_1\wedge n_2$, nokta için bir koordinatı seç). Ondan sonrası 9.1'deki tablo.</p></div>
+<div class="box ex"><span class="lab">Example 12 (notes) — plane parallel to two Plücker lines</span>Let
+$$d_1=\tfrac1{\sqrt3}(-1,1,-1)\,;\,(0,3,3),\qquad d_2=\tfrac1{\sqrt5}(2,0,-1)\,;\,(-2,1,-4).$$
+(a) Find the plane through $O$ parallel to $d_1$ and $d_2$. (b) $P=d_1\cap xOy$, $Q=d_2\cap yOz$. Find the parametric equation of the line $PQ$.
+<br><b>(a)</b> $H\parallel d_1\Rightarrow n\perp a$ and $H\parallel d_2\Rightarrow n\perp b$, so $n\parallel a\wedge b$. Lengths do not matter, work without the roots:
+$$(-1,1,-1)\wedge(2,0,-1)=\begin{vmatrix}e_1&e_2&e_3\\-1&1&-1\\2&0&-1\end{vmatrix}=(-1,-3,-2)\parallel(1,3,2).$$
+Through $O$: <span class="ans">$x+3y+2z=0$</span>. (Only the direction parts $a,b$ are needed here, not the moments.)
+<br><b>(b)</b> Points of the lines (9.4): $p_1=a\wedge a^*$ and $p_2=b\wedge b^*$, since $a,b$ are unit vectors.
+$$\begin{aligned}p_1&=\tfrac1{\sqrt3}(-1,1,-1)\wedge(0,3,3)=\tfrac1{\sqrt3}(6,3,-3)=(2\sqrt3,\sqrt3,-\sqrt3)\\ p_2&=\tfrac1{\sqrt5}(2,0,-1)\wedge(-2,1,-4)=\tfrac1{\sqrt5}(1,10,2)\end{aligned}$$
+$d_1:\ (2\sqrt3-t,\ \sqrt3+t,\ -\sqrt3-t)$. On $xOy$: $z=0\Rightarrow t=-\sqrt3$ ⇒ $P=(3\sqrt3,\,0,\,0)$.
+<br>$d_2:\ \big(\tfrac1{\sqrt5}+2s,\ 2\sqrt5,\ \tfrac2{\sqrt5}-s\big)$. On $yOz$: $x=0\Rightarrow s=-\tfrac1{2\sqrt5}$, $z=\tfrac2{\sqrt5}+\tfrac1{2\sqrt5}=\tfrac{5}{2\sqrt5}=\tfrac{\sqrt5}2$ ⇒ $Q=\big(0,\,2\sqrt5,\,\tfrac{\sqrt5}2\big)$.
+<br>$\vv{PQ}=\big(-3\sqrt3,\,2\sqrt5,\,\tfrac{\sqrt5}2\big)$, so the line is
+<span class="ans">$x=3\sqrt3-3\sqrt3\,\mu,\quad y=2\sqrt5\,\mu,\quad z=\tfrac{\sqrt5}2\,\mu$</span>.</div>
+<div class="box tr"><span class="lab">Türkçe açıklama</span><p>Plücker'de ilk üçlü doğrultu, ikinci üçlü momenttir. Paralellik ve açı soruları yalnızca doğrultuyla çözülür; doğru üzerinde <b>nokta</b> gerekince $a\wedge a^*$ ($\nm a=1$ ise) hesaplanır. Koordinat düzlemleriyle kesişim: $xOy$ için $z=0$, $yOz$ için $x=0$, $xOz$ için $y=0$.</p></div>
+<div class="box prac"><span class="lab">Practice — Planes</span>
+<div class="pq"><span class="no">H1.</span>Find the line symmetric to $d:\ x=t,\ y=1,\ z=2-t$ with respect to $H:\ x+y+z=0$. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$u=(1,0,-1)$, $n=(1,1,1)$: $\ip un=0$, and $P=(0,1,2)$ gives $0+1+2=3\neq0$, so $d\parallel H$. Keep $u$ and reflect $P$:
+$$P'=P-2\cdot\tfrac{3}{3}(1,1,1)=(0,1,2)-(2,2,2)=(-2,-1,0).$$
+<span class="ans">$d':\ x=-2+t,\ y=-1,\ z=-t$</span>. Check: the midpoint of $PP'$ is $(-1,0,1)$ and $-1+0+1=0$ ✓.
+<p class="trn">$\ip un=0$ olduğu için tek nokta yetti. Kontrol: $P$ ile $P^{\prime}$ noktalarının ortası düzlemde olmalı.</p></div></details></div>
+<div class="pq"><span class="no">H2.</span>Find $m$ so that $d_1:\ \frac x2=\frac{y-2m}1=\frac{z-1}1$ and $d_2:\ \frac{x-m}1=\frac y2=\frac{z-1}1$ intersect, and find the plane containing them. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$u_1=(2,1,1)$, $A=(0,2m,1)$; $u_2=(1,2,1)$, $B=(m,0,1)$; $\vv{AB}=(m,-2m,0)$. They are not parallel, so they intersect iff
+$$\begin{aligned}\begin{vmatrix}2&1&1\\1&2&1\\m&-2m&0\end{vmatrix}&=2(0+2m)-1(0-m)+1(-2m-2m)\\&=4m+m-4m=m=0 .\end{aligned}$$
+So <span class="ans">$m=0$</span>; then $A=B=(0,0,1)$ is the common point. Normal: $n=u_1\wedge u_2=(1-2,\ -(2-1),\ 4-1)=(-1,-1,3)$. Through $(0,0,1)$: $-x-y+3(z-1)=0$, i.e. <span class="ans">$x+y-3z+3=0$</span>.
+<p class="trn">Kesişme şartı determinant $=0$. Kesişen iki doğru bir düzlem belirler: normali $u_1\wedge u_2$, noktası kesişim noktası.</p></div></details></div>
+<div class="pq"><span class="no">H3.</span>Find the intersection line of $H_1:\ 3x+4y+z+3=0$ and $H_2:\ 9x-8y-6z+7=0$. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$n_1=(3,4,1)$, $n_2=(9,-8,-6)$ are not parallel, so the planes meet in a line.<br>
+<b>Direction:</b> $n_1\wedge n_2=\big(4(-6)-1(-8),\ -(3(-6)-1\cdot9),\ 3(-8)-4\cdot9\big)=(-16,27,-60)$.<br>
+<b>Point:</b> put $x=0$: $4y+z=-3$ and $-8y-6z=-7$. From the first, $z=-3-4y$; then $-8y+18+24y=-7\Rightarrow 16y=-25\Rightarrow y=-\tfrac{25}{16}$, $z=\tfrac{13}4$.<br>
+<span class="ans">$\dfrac{x}{-16}=\dfrac{y+\frac{25}{16}}{27}=\dfrac{z-\frac{13}4}{-60}$</span>. Check in $H_2$: $0+\tfrac{25}2-\tfrac{39}2+7=0$ ✓.
+<p class="trn">Doğrultu $n_1\wedge n_2$, nokta için bir koordinatı $0$ seç. Bulduğun noktayı iki düzlemde de dene; tek düzlemde denemek hatayı yakalamaz.</p></div></details></div>
+</div>
 <div class="box sum"><span class="lab">Summary of Topic 10</span><ul>
 <li>$A(x-x_0)+B(y-y_0)+C(z-z_0)=0$; normal from a cross product; $\det(\vv{AX},u,v)=0$.</li>
 <li>dist$(P,H)=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$; foot via the normal line; symmetric $P'=2H_0-P$.</li>
-<li>Line–plane: $\ip un$; two planes: ratios / $n_1\wedge n_2$; three planes: ranks; pencil $H_1+\lambda H_2=0$.</li></ul></div>
+<li>Line–plane: $\ip un$; two planes: ratios / $n_1\wedge n_2$; three planes: ranks; pencil $H_1+\lambda H_2=0$.</li>
+<li>Symmetric line: $\ip un=0$ ⇒ one point $P'$, same direction; $\ip un\neq0$ ⇒ join $K=d\cap H$ with $P'$; $\ u'=u-2\frac{\ip un}{\nm n^2}n$.</li></ul></div>
 </section>

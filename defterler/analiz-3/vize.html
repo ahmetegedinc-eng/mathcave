@@ -1179,6 +1179,163 @@ Directly: <span class="mx">u=(x+y+z)^2-(x^2+y^2+z^2)=2(xy+yz+zx)</span>, so <spa
 <p><span class="mx">z_{xx}=-\tfrac{2-y^2}{(2-x^2-y^2)^{3/2}}=-2,\ z_{xy}=0,\ z_{yy}=-1</span>, <span class="mx">\Delta=-2&lt;0,\ A&lt;0</span>: maximum <span class="mx">z=2</span> at <span class="mx">(1,0)</span>. <strong>(7p)</strong></p>
 <p>Lower branch: <span class="mx">(-1,0)</span>, <span class="mx">z=-2</span>, <span class="mx">A=2,\ C=1</span>: minimum <span class="mx">z=-2</span>. <strong>(6p)</strong></p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u15-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Find the rectangle with perimeter <span class="mx">8</span> that has the largest area, using Lagrange multipliers. Justify that it is a maximum.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-k1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">f=xy</span>, <span class="mx">g=x+y-4=0</span>, <span class="mx">H=xy+\lambda(x+y-4)</span>. <strong>(4p)</strong></p>
+<p><span class="mx">H_x=y+\lambda=0,\ H_y=x+\lambda=0\Rightarrow x=y</span>; with <span class="mx">x+y=4</span>: <span class="mx">(2,2)</span>. <strong>(6p)</strong></p>
+<p>Substitution: <span class="mx">G(x)=x(4-x)=4x-x^2</span>, <span class="mx">G'(2)=0</span>, <span class="mx">G''=-2&lt;0</span>: maximum. The rectangle is the square of side <span class="mx">2</span>, area <span class="mx">4</span>. <strong>(5p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Find the point of the plane <span class="mx">x+2y+2z=9</span> that is nearest to the origin and the distance.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p>Minimize <span class="mx">f=x^2+y^2+z^2</span> with <span class="mx">g=x+2y+2z-9=0</span>. <strong>(3p)</strong></p>
+<p><span class="mx">2x+\lambda=0,\ 2y+2\lambda=0,\ 2z+2\lambda=0\Rightarrow x=-\frac\lambda2,\ y=z=-\lambda</span>. <strong>(5p)</strong></p>
+<p><span class="mx">-\frac\lambda2-4\lambda=9\Rightarrow\lambda=-2</span>: the point <span class="mx">(1,2,2)</span>. <strong>(4p)</strong></p>
+<p>Distance <span class="mx">\sqrt{1+4+4}=3</span>. It is a minimum: the distance from the origin to a plane has a smallest value and there is only one candidate. <strong>(3p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">f(x,y)</span>, <span class="mx">g(x,y)</span> have continuous first partial derivatives and <span class="mx">g_y\ne0</span>. Show that at an extremum of <span class="mx">f</span> subject to <span class="mx">g(x,y)=0</span></p><div class="mathblock"><span class="mx d">\frac{D(f,g)}{D(x,y)}=0,</span></div><p>and explain how the equations <span class="mx">f_x+\lambda g_x=0,\ f_y+\lambda g_y=0</span> follow.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-o1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p>Since <span class="mx">g_y\neq0</span>, the implicit function theorem gives <span class="mx">y=h(x)</span> with <span class="mx">h^{\prime}=-\dfrac{g_x}{g_y}</span>. <strong>(5p)</strong></p>
+<p><span class="mx">F(x)=f(x,h(x))</span> has an ordinary extremum: <span class="mx">F^{\prime}=f_x+f_yh^{\prime}=f_x-f_y\dfrac{g_x}{g_y}=0</span>. <strong>(6p)</strong></p>
+<p>Multiply by <span class="mx">g_y</span>: <span class="mx">f_xg_y-f_yg_x=\dfrac{D(f,g)}{D(x,y)}=0</span>. <strong>(4p)</strong></p>
+<p>Put <span class="mx">\lambda=-\dfrac{f_y}{g_y}</span>. Then <span class="mx">f_y+\lambda g_y=0</span>, and <span class="mx">f_x+\lambda g_x=f_x-f_y\dfrac{g_x}{g_y}=0</span>. ∎ <strong>(5p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Find the points of the curve <span class="mx">x^2+xy+y^2=3</span> nearest to and farthest from the origin.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-o2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">f=x^2+y^2</span>, <span class="mx">g=x^2+xy+y^2-3</span>: <span class="mx">\ 2x+\lambda(2x+y)=0,\ 2y+\lambda(x+2y)=0</span>. <strong>(5p)</strong></p>
+<p>Subtract: <span class="mx">(x-y)(2+\lambda)=0</span>. <strong>(4p)</strong></p>
+<p><span class="mx">x=y</span>: <span class="mx">3x^2=3</span>, <span class="mx">\pm(1,1)</span>, <span class="mx">f=2</span>. <strong>(4p)</strong></p>
+<p><span class="mx">\lambda=-2</span>: <span class="mx">y=-x</span>, <span class="mx">x^2=3</span>, <span class="mx">\pm(\sqrt3,-\sqrt3)</span>, <span class="mx">f=6</span>. <strong>(4p)</strong></p>
+<p>The curve (an ellipse) is closed and bounded, so comparing is enough: nearest <span class="mx">\pm(1,1)</span>, distance <span class="mx">\sqrt2</span>; farthest <span class="mx">\pm(\sqrt3,-\sqrt3)</span>, distance <span class="mx">\sqrt6</span>. <strong>(3p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Find the extreme point of <span class="mx">f(x,y,z)=x^2y^2z^2</span> under the condition <span class="mx">x^2+y^2+z^2-3=0</span> <span class="mx">(x,y,z&gt;0)</span> and classify it.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><span class="mx">H=x^2y^2z^2+\lambda(x^2+y^2+z^2-3)</span>; <span class="mx">\ \lambda=-y^2z^2=-x^2z^2=-x^2y^2</span>. <strong>(7p)</strong></p>
+<p><span class="mx">x^2=y^2=z^2</span>, <span class="mx">3x^2=3</span>: <span class="mx">P(1,1,1)</span>. <strong>(5p)</strong></p>
+<p><span class="mx">z^2=3-x^2-y^2</span>: <span class="mx">G=3x^2y^2-x^4y^2-x^2y^4</span>. <strong>(3p)</strong></p>
+<p><span class="mx">G_{xx}=6y^2-12x^2y^2-2y^4=-8</span>, <span class="mx">G_{xy}=12xy-8x^3y-8xy^3=-4</span>, <span class="mx">G_{yy}=6x^2-2x^4-12x^2y^2=-8</span> at <span class="mx">(1,1)</span>. <strong>(6p)</strong></p>
+<p><span class="mx">\Delta=16-64=-48&lt;0</span>, <span class="mx">G_{xx}&lt;0</span>: maximum, <span class="mx">f(1,1,1)=1</span>. <strong>(4p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Find the largest and the smallest value of <span class="mx">f(x,y)=x^2+2y^2-x</span> on the disk <span class="mx">x^2+y^2\le1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p>Interior: <span class="mx">2x-1=0,\ 4y=0\Rightarrow\big(\frac12,0\big)</span>, <span class="mx">f=-\frac14</span>. <strong>(6p)</strong></p>
+<p>Boundary: <span class="mx">2x-1+2\lambda x=0</span>, <span class="mx">2y(2+\lambda)=0</span>, <span class="mx">x^2+y^2=1</span>. <strong>(6p)</strong></p>
+<p><span class="mx">y=0</span>: <span class="mx">f(1,0)=0,\ f(-1,0)=2</span>. <strong>(4p)</strong></p>
+<p><span class="mx">\lambda=-2</span>: <span class="mx">x=-\frac12,\ y=\pm\frac{\sqrt3}2</span>, <span class="mx">f=\frac94</span>. <strong>(5p)</strong></p>
+<p>Largest <span class="mx">\frac94</span> at <span class="mx">\big(-\frac12,\pm\frac{\sqrt3}2\big)</span>, smallest <span class="mx">-\frac14</span> at <span class="mx">\big(\frac12,0\big)</span>. <strong>(4p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>For <span class="mx">\vec r(t)=t\,\vec i+t^2\vec j+t^3\vec k</span> find the velocity, the speed, the acceleration and the tangent line at the point <span class="mx">(1,1,1)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-k1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">(1,1,1)</span> corresponds to <span class="mx">t=1</span>. <strong>(2p)</strong></p>
+<p><span class="mx">\vec v=(1,2t,3t^2)=(1,2,3)</span>, speed <span class="mx">\sqrt{14}</span>. <strong>(6p)</strong></p>
+<p><span class="mx">\vec a=(0,2,6t)=(0,2,6)</span>. <strong>(4p)</strong></p>
+<p>Tangent line <span class="mx">(x,y,z)=(1,1,1)+s(1,2,3)</span>. <strong>(3p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Let <span class="mx">f=\dfrac xy+\dfrac yz+\dfrac zx-2</span>. Find <span class="mx">\nabla f</span> at <span class="mx">A(1,-1,-1)</span> and the unit vector in the direction of <span class="mx">\nabla f</span> at <span class="mx">A</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\nabla f=\Big(\dfrac1y-\dfrac z{x^2},\ -\dfrac x{y^2}+\dfrac1z,\ -\dfrac y{z^2}+\dfrac1x\Big)</span>. <strong>(7p)</strong></p>
+<p>At <span class="mx">A</span>: <span class="mx">(0,-2,2)</span>, length <span class="mx">2\sqrt2</span>. <strong>(5p)</strong></p>
+<p>Unit vector <span class="mx">\dfrac1{\sqrt2}(-\vec j+\vec k)</span>. <strong>(3p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p><strong>(a)</strong> When is the path of <span class="mx">\vec r(t)</span> called a smooth curve?</p><p><strong>(b)</strong> Show that <span class="mx">\vec r(t)=t^3\vec i+t^2\vec j</span> is not smooth at the origin although its components have derivatives of all orders.</p><p><strong>(c)</strong> Prove <span class="mx">\dfrac{d}{dt}|\vec u|=\dfrac{\vec u\cdot\vec u^{\,\prime}}{|\vec u|}</span> for <span class="mx">\vec u\neq\vec0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-o1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> Where the velocity <span class="mx">\vec v=\vec r^{\,\prime}</span> exists, is continuous and does not vanish. <strong>(5p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\vec v=(3t^2,2t)</span> and <span class="mx">\vec v(0)=\vec0</span>; the origin is <span class="mx">t=0</span>. The curve is <span class="mx">y=x^{2/3}</span>, which has a cusp there. <strong>(7p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">|\vec u|^2=\vec u\cdot\vec u</span>. Differentiate: <span class="mx">2|\vec u|\dfrac{d}{dt}|\vec u|=\vec u^{\,\prime}\cdot\vec u+\vec u\cdot\vec u^{\,\prime}=2\vec u\cdot\vec u^{\,\prime}</span>; divide by <span class="mx">2|\vec u|\ne0</span>. ∎ <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Prove that <span class="mx">\nabla(FG)=(\nabla F)\,G+F\,(\nabla G)</span> and verify it for <span class="mx">F=xy,\ G=x+z</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-o2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\nabla(FG)=\frac{\partial (FG)}{\partial x}\vec i+\frac{\partial (FG)}{\partial y}\vec j+\frac{\partial (FG)}{\partial z}\vec k</span>. <strong>(3p)</strong></p>
+<p>Product rule: <span class="mx">\Big(\frac{\partial F}{\partial x}G+F\frac{\partial G}{\partial x}\Big)\vec i+\Big(\frac{\partial F}{\partial y}G+F\frac{\partial G}{\partial y}\Big)\vec j+\Big(\frac{\partial F}{\partial z}G+F\frac{\partial G}{\partial z}\Big)\vec k=(\nabla F)G+F\nabla G</span>. ∎ <strong>(9p)</strong></p>
+<p><span class="mx">FG=x^2y+xyz</span>: <span class="mx">\nabla(FG)=(2xy+yz,\ x^2+xz,\ xy)</span>; <span class="mx">\ (x+z)(y,x,0)+xy(1,0,1)</span> gives the same. <strong>(8p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u16-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec r=x\vec i+y\vec j+z\vec k</span> and <span class="mx">r=|\vec r|\ne0</span>.</p><p><strong>(a)</strong> Show that <span class="mx">\nabla r=\dfrac{\vec r}r</span>. <strong>(b)</strong> Find <span class="mx">\nabla\Big(\dfrac1r\Big)</span>. <strong>(c)</strong> Show that <span class="mx">\nabla(r^n)=n\,r^{n-2}\,\vec r</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u16-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">\frac{\partial r}{\partial x}=\dfrac{2x}{2\sqrt{x^2+y^2+z^2}}=\dfrac xr</span>, similarly for <span class="mx">y,z</span>. So <span class="mx">\nabla r=\dfrac{\vec r}r</span>. <strong>(8p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\frac{\partial }{\partial x}\Big(\dfrac1r\Big)=-\dfrac1{r^2}\cdot\dfrac xr=-\dfrac x{r^3}</span>: <span class="mx">\ \nabla\Big(\dfrac1r\Big)=-\dfrac{\vec r}{r^3}</span>. <strong>(8p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">\frac{\partial }{\partial x}(r^n)=nr^{n-1}\cdot\dfrac xr=nr^{n-2}x</span>; the three components give <span class="mx">nr^{n-2}\vec r</span>. For <span class="mx">n=-1</span> this is (b). ∎ <strong>(9p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>For <span class="mx">\vec V=2xz^2\vec i-yz\,\vec j+2xz^2\vec k</span> find <span class="mx">\operatorname{div}\vec V</span> and <span class="mx">\operatorname{rot}\vec V</span>. Is <span class="mx">\vec V</span> irrotational?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-k1-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">\operatorname{div}\vec V=2z^2-z+4xz</span>. <strong>(5p)</strong></p>
+<p><span class="mx">\operatorname{rot}\vec V=(0+y)\vec i+(4xz-2z^2)\vec j+0\,\vec k</span>. <strong>(8p)</strong></p>
+<p>Not irrotational, since <span class="mx">\operatorname{rot}\vec V\not\equiv\vec0</span>. <strong>(2p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">15 puan</span></div>
+<p>Show that <span class="mx">z=e^x\cos y</span> and <span class="mx">u=\ln(x^2+y^2)</span>, <span class="mx">(x,y)\ne(0,0)</span>, are harmonic.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-k2-s"><span class="sn">1.</span> <span class="pts">15 puan</span>
+<p><span class="mx">z_{xx}=e^x\cos y,\ z_{yy}=-e^x\cos y</span>: sum <span class="mx">0</span>. <strong>(5p)</strong></p>
+<p><span class="mx">u_x=\dfrac{2x}{x^2+y^2}</span>, <span class="mx">u_{xx}=\dfrac{2(y^2-x^2)}{(x^2+y^2)^2}</span>; by symmetry <span class="mx">u_{yy}=\dfrac{2(x^2-y^2)}{(x^2+y^2)^2}</span>. <strong>(8p)</strong></p>
+<p><span class="mx">u_{xx}+u_{yy}=0</span>. ∎ <strong>(2p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">\vec V=2xyz\,\vec i+x^2z\,\vec j+x^2y\,\vec k</span>. Show that <span class="mx">\operatorname{rot}\vec V=\vec0</span> and find all functions <span class="mx">f</span> with <span class="mx">\vec V=\operatorname{grad} f</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o1-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\operatorname{rot}\vec V=(x^2-x^2)\vec i-(2xy-2xy)\vec j+(2xz-2xz)\vec k=\vec0</span>. <strong>(6p)</strong></p>
+<p><span class="mx">f_x=2xyz\Rightarrow f=x^2yz+\varphi(y,z)</span>. <strong>(5p)</strong></p>
+<p><span class="mx">f_y=x^2z+\varphi_y=x^2z\Rightarrow\varphi=\varphi(z)</span>. <strong>(4p)</strong></p>
+<p><span class="mx">f_z=x^2y+\varphi'(z)=x^2y\Rightarrow\varphi=C</span>. So <span class="mx">f=x^2yz+C</span>. <strong>(5p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>Let <span class="mx">f</span> be a scalar function and <span class="mx">\vec V</span> a vector field with continuous second partial derivatives. Prove:</p><p><strong>(a)</strong> <span class="mx">\operatorname{rot}(\operatorname{grad} f)=\vec0</span>; <strong>(b)</strong> <span class="mx">\operatorname{div}(\operatorname{rot}\vec V)=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o2-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><strong>(a)</strong> <span class="mx">\operatorname{rot}(\operatorname{grad} f)=(f_{zy}-f_{yz})\vec i+(f_{xz}-f_{zx})\vec j+(f_{yx}-f_{xy})\vec k=\vec0</span> by Schwarz’s theorem. <strong>(9p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\operatorname{rot}\vec V=\Big(\frac{\partial V_3}{\partial y}-\frac{\partial V_2}{\partial z},\ \frac{\partial V_1}{\partial z}-\frac{\partial V_3}{\partial x},\ \frac{\partial V_2}{\partial x}-\frac{\partial V_1}{\partial y}\Big)</span>. <strong>(4p)</strong></p>
+<p>Its divergence is <span class="mx">\frac{\partial^2 V_3}{\partial x\,\partial y}-\frac{\partial^2 V_2}{\partial x\,\partial z}+\frac{\partial^2 V_1}{\partial y\,\partial z}-\frac{\partial^2 V_3}{\partial y\,\partial x}+\frac{\partial^2 V_2}{\partial z\,\partial x}-\frac{\partial^2 V_1}{\partial z\,\partial y}=0</span>, the terms cancel in pairs. ∎ <strong>(7p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div>
+<p>For <span class="mx">\vec V=2xz^2\vec i-yz\,\vec j+3xz^3\vec k</span> calculate <span class="mx">\nabla(\vec V\cdot\operatorname{rot}\vec V)</span> at <span class="mx">(1,1,1)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-o3-s"><span class="sn">1.</span> <span class="pts">20 puan</span>
+<p><span class="mx">\operatorname{rot}\vec V=y\,\vec i+(4xz-3z^3)\vec j</span>. <strong>(7p)</strong></p>
+<p><span class="mx">\vec V\cdot\operatorname{rot}\vec V=2xyz^2-4xyz^2+3yz^4=-2xyz^2+3yz^4</span>. <strong>(5p)</strong></p>
+<p>Gradient: <span class="mx">-2yz^2\vec i+(-2xz^2+3z^4)\vec j+(-4xyz+12yz^3)\vec k</span>. <strong>(5p)</strong></p>
+<p>At <span class="mx">(1,1,1)</span>: <span class="mx">-2\vec i+\vec j+8\vec k</span>. <strong>(3p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p><strong>(a)</strong> Prove that <span class="mx">\operatorname{rot}(f\vec V)=f\,\operatorname{rot}\vec V+\operatorname{grad} f\wedge\vec V</span>.</p><p><strong>(b)</strong> Show that <span class="mx">\operatorname{rot}(\vec a\wedge\vec r)=2\vec a</span> for a constant vector <span class="mx">\vec a</span> and <span class="mx">\vec r=(x,y,z)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-z1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><strong>(a)</strong> <span class="mx">\vec i</span> component: <span class="mx">\frac{\partial (fV_3)}{\partial y}-\frac{\partial (fV_2)}{\partial z}=f\Big(\frac{\partial V_3}{\partial y}-\frac{\partial V_2}{\partial z}\Big)+(f_yV_3-f_zV_2)</span>. <strong>(6p)</strong></p>
+<p>The first part is the <span class="mx">\vec i</span> component of <span class="mx">f\operatorname{rot}\vec V</span>, the second that of <span class="mx">\operatorname{grad} f\wedge\vec V</span>; <span class="mx">\vec j</span>: <span class="mx">f\Big(\frac{\partial V_1}{\partial z}-\frac{\partial V_3}{\partial x}\Big)+(f_zV_1-f_xV_3)</span>, <span class="mx">\vec k</span>: <span class="mx">f\Big(\frac{\partial V_2}{\partial x}-\frac{\partial V_1}{\partial y}\Big)+(f_xV_2-f_yV_1)</span>. ∎ <strong>(8p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">\vec a\wedge\vec r=(a_2z-a_3y,\ a_3x-a_1z,\ a_1y-a_2x)</span>. <strong>(4p)</strong></p>
+<p><span class="mx">\operatorname{rot}=(a_1+a_1,\ a_2+a_2,\ a_3+a_3)=2\vec a</span>. ∎ <strong>(7p)</strong></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u17-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec a</span> be a constant vector and let <span class="mx">\vec V</span> satisfy <span class="mx">\operatorname{div}\vec V=0</span> and <span class="mx">\operatorname{rot}\vec V=\vec0</span>. Show that <span class="mx">\operatorname{grad}(\vec V\cdot\vec a)=\operatorname{rot}(\vec V\wedge\vec a)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u17-z2-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<p><span class="mx">\vec i</span> component of the left side: <span class="mx">a_1\frac{\partial V_1}{\partial x}+a_2\frac{\partial V_2}{\partial x}+a_3\frac{\partial V_3}{\partial x}</span>. <strong>(5p)</strong></p>
+<p><span class="mx">\vec V\wedge\vec a=(a_3V_2-a_2V_3,\ a_1V_3-a_3V_1,\ a_2V_1-a_1V_2)</span>; <span class="mx">\ \vec i</span> component of its curl: <span class="mx">a_2\frac{\partial V_1}{\partial y}-a_1\frac{\partial V_2}{\partial y}-a_1\frac{\partial V_3}{\partial z}+a_3\frac{\partial V_1}{\partial z}</span>. <strong>(8p)</strong></p>
+<p>Difference: <span class="mx">a_1\,\operatorname{div}\vec V+a_2\Big(\frac{\partial V_2}{\partial x}-\frac{\partial V_1}{\partial y}\Big)+a_3\Big(\frac{\partial V_3}{\partial x}-\frac{\partial V_1}{\partial z}\Big)=0</span> by the two conditions. <strong>(7p)</strong></p>
+<p>The <span class="mx">\vec j</span> and <span class="mx">\vec k</span> components are the same after the cyclic change <span class="mx">1\to2\to3\to1</span>, <span class="mx">x\to y\to z\to x</span>. ∎ <strong>(5p)</strong></p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2041","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=3704688c"></script>

@@ -1,0 +1,36 @@
+<section class="sheet test" id="t17a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 17A · The Inverse Laplace Transform <span class="lvl m">Orta</span></h2>
+<div class="q " id="t17a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t17a-s1">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac3{s-2}-\dfrac{4s}{s^2+25}+\dfrac7{s^2+4}\right\}</span>.</p></div>
+<div class="q " id="t17a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t17a-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{10}{(s+1)^6}\right\}</span>.</p></div>
+<div class="q " id="t17a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t17a-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{5s-6}{s^2+9}\right\}</span>.</p></div>
+<div class="q " id="t17a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t17a-s4">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{s^2-3s+4}{s^3}\right\}</span>.</p></div>
+<div class="q " id="t17a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t17a-s5">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^2+4s+8}\right\}</span>.</p></div>
+<div class="q " id="t17a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t17a-s6">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{9s^2-4}\right\}</span>.</p></div>
+<div class="q " id="t17a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t17a-s7">çözüme git ↓</a></div><p>Solve <span class="mx">y'-4y=0</span>, <span class="mx">y(0)=5</span> with the Laplace transform.</p></div>
+<details class="key"><summary>Çözümler — Test 17A · The Inverse Laplace Transform</summary><div class="inner">
+<div class="sol" id="t17a-s1"><a class="goto" href="#t17a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Linearity</b><div><span class="mx">3\mathcal L^{-1}\left\{\dfrac1{s-2}\right\}-4\mathcal L^{-1}\left\{\dfrac s{s^2+5^2}\right\}+7\mathcal L^{-1}\left\{\dfrac1{s^2+2^2}\right\}</span></div>
+<b>2. Formulas</b><div><span class="mx">e^{2t}</span>, <span class="mx">\ \cos5t</span>, <span class="mx">\ \dfrac12\sin2t</span></div></div>
+<span class="ansbox"><span class="mx">3e^{2t}-4\cos5t+\dfrac72\sin2t</span></span></div>
+<div class="sol" id="t17a-s2"><a class="goto" href="#t17a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Read</b><div><span class="mx">n+1=6</span>, <span class="mx">n=5</span>; <span class="mx">a=-1</span></div>
+<b>2. Formula</b><div><span class="mx">\mathcal L^{-1}\left\{\dfrac1{(s+1)^6}\right\}=e^{-t}\dfrac{t^5}{5!}</span></div>
+<b>3. Constant</b><div><span class="mx">\dfrac{10}{120}=\dfrac1{12}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac1{12}t^5e^{-t}</span></span></div>
+<div class="sol" id="t17a-s3"><a class="goto" href="#t17a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Split</b><div><span class="mx">5\cdot\dfrac s{s^2+9}-6\cdot\dfrac1{s^2+9}</span></div>
+<b>2. <span class="mx">a=3</span></b><div><span class="mx">5\cos3t-6\cdot\dfrac13\sin3t</span></div></div>
+<span class="ansbox"><span class="mx">5\cos3t-2\sin3t</span></span></div>
+<div class="sol" id="t17a-s4"><a class="goto" href="#t17a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Divide term by term</b><div><span class="mx">\dfrac1s-\dfrac3{s^2}+\dfrac4{s^3}</span></div>
+<b>2. Invert</b><div><span class="mx">1-3t+4\cdot\dfrac{t^2}{2!}</span></div></div>
+<span class="ansbox"><span class="mx">1-3t+2t^2</span></span></div>
+<div class="sol" id="t17a-s5"><a class="goto" href="#t17a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Complete the square</b><div><span class="mx">s^2+4s+8=(s+2)^2+4=(s+2)^2+2^2</span></div>
+<b>2. Read</b><div><span class="mx">a=-2</span>, <span class="mx">b=2</span>: <span class="mx">\dfrac1be^{at}\sin bt</span></div>
+<b>3. Check</b><div><span class="mx">\dfrac12\cdot\dfrac2{(s+2)^2+4}=\dfrac1{s^2+4s+8}</span> ✓</div></div>
+<span class="ansbox"><span class="mx">\dfrac12e^{-2t}\sin2t</span></span></div>
+<div class="sol" id="t17a-s6"><a class="goto" href="#t17a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Coefficient of <span class="mx">s^2</span></b><div><span class="mx">\dfrac1{9s^2-4}=\dfrac19\cdot\dfrac1{s^2-\frac49}</span>, so <span class="mx">a=\dfrac23</span></div>
+<b>2. Formula 5)</b><div><span class="mx">\dfrac19\cdot\dfrac1a\sinh at=\dfrac19\cdot\dfrac32\sinh\dfrac{2t}3</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac16\sinh\dfrac{2t}3</span></span></div>
+<div class="sol" id="t17a-s7"><a class="goto" href="#t17a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>1. Transform</b><div><span class="mx">(sY-5)-4Y=0</span></div>
+<b>2. Solve</b><div><span class="mx">(s-4)Y=5</span>, <span class="mx">\ Y=\dfrac5{s-4}</span></div>
+<b>3. Invert</b><div><span class="mx">y=5e^{4t}</span></div>
+<b>4. Check</b><div><span class="mx">y(0)=5</span>, <span class="mx">y'=20e^{4t}=4y</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=5e^{4t}</span></span></div>
+</div></details></section>

@@ -1,0 +1,34 @@
+<section class="sheet test" id="t17c"><div class="tab te">Test</div>
+<h2 class="title tt">Test 17C · The Inverse Laplace Transform <span class="lvl e">Kolay</span></h2>
+<div class="q " id="t17c-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t17c-s1">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^3}\right\}</span> and <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^6}\right\}</span>.</p></div>
+<div class="q " id="t17c-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t17c-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s-8}\right\}</span> and <span class="mx">\mathcal L^{-1}\left\{\dfrac2{s+5}\right\}</span>.</p></div>
+<div class="q " id="t17c-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t17c-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac s{s^2+36}\right\}</span>.</p></div>
+<div class="q " id="t17c-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t17c-s4">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^2+16}\right\}</span>.</p></div>
+<div class="q " id="t17c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t17c-s5">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac s{s^2-9}\right\}</span> and <span class="mx">\mathcal L^{-1}\left\{\dfrac3{s^2-9}\right\}</span>.</p></div>
+<div class="q " id="t17c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t17c-s6">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac1{(s-4)^2}\right\}</span>.</p></div>
+<div class="q " id="t17c-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t17c-s7">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac4s+\dfrac3{s-1}\right\}</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 17C · The Inverse Laplace Transform</summary><div class="inner">
+<div class="sol" id="t17c-s1"><a class="goto" href="#t17c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Formula</b><div><span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^{n+1}}\right\}=\dfrac{t^n}{n!}</span></div>
+<b>2. <span class="mx">n+1=3</span></b><div><span class="mx">n=2</span>: <span class="mx">\dfrac{t^2}{2!}=\dfrac{t^2}2</span></div>
+<b>3. <span class="mx">n+1=6</span></b><div><span class="mx">n=5</span>: <span class="mx">\dfrac{t^5}{5!}=\dfrac{t^5}{120}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac{t^2}2,\quad\dfrac{t^5}{120}</span></span></div>
+<div class="sol" id="t17c-s2"><a class="goto" href="#t17c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. First</b><div><span class="mx">a=8</span>: <span class="mx">e^{8t}</span></div>
+<b>2. Second</b><div><span class="mx">s+5=s-(-5)</span>, <span class="mx">a=-5</span>: <span class="mx">2e^{-5t}</span></div></div>
+<span class="ansbox"><span class="mx">e^{8t},\quad2e^{-5t}</span></span></div>
+<div class="sol" id="t17c-s3"><a class="goto" href="#t17c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Denominator</b><div><span class="mx">36=6^2</span>, plus sign → <span class="mx">\sin/\cos</span> with <span class="mx">a=6</span></div>
+<b>2. Numerator</b><div><span class="mx">s</span> → <span class="mx">\cos</span></div></div>
+<span class="ansbox"><span class="mx">\cos6t</span></span></div>
+<div class="sol" id="t17c-s4"><a class="goto" href="#t17c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Denominator</b><div><span class="mx">16=4^2</span>, <span class="mx">a=4</span>; the numerator is a constant → <span class="mx">\sin</span></div>
+<b>2. Constant</b><div><span class="mx">\dfrac1{s^2+16}=\dfrac14\cdot\dfrac4{s^2+16}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac14\sin4t</span></span></div>
+<div class="sol" id="t17c-s5"><a class="goto" href="#t17c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Denominator</b><div>minus sign → hyperbolic, <span class="mx">a=3</span></div>
+<b>2. First</b><div>numerator <span class="mx">s</span> → <span class="mx">\cosh3t</span></div>
+<b>3. Second</b><div>numerator <span class="mx">3=a</span> → <span class="mx">\sinh3t</span> (no extra constant)</div></div>
+<span class="ansbox"><span class="mx">\cosh3t,\quad\sinh3t</span></span></div>
+<div class="sol" id="t17c-s6"><a class="goto" href="#t17c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Without the shift</b><div><span class="mx">\dfrac1{s^2}\to t</span></div>
+<b>2. Shift <span class="mx">a=4</span></b><div>multiply by <span class="mx">e^{4t}</span></div></div>
+<span class="ansbox"><span class="mx">te^{4t}</span></span></div>
+<div class="sol" id="t17c-s7"><a class="goto" href="#t17c-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>1. Linearity</b><div><span class="mx">4\mathcal L^{-1}\left\{\dfrac1s\right\}+3\mathcal L^{-1}\left\{\dfrac1{s-1}\right\}</span></div>
+<b>2. Formulas</b><div><span class="mx">4\cdot1+3e^t</span></div></div>
+<span class="ansbox"><span class="mx">4+3e^t</span></span></div>
+</div></details></section>

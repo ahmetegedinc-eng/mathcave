@@ -1,0 +1,7 @@
+<div class="mbdn-soru-metin">
+<p class="part">Q1)</p>
+  <div class="q"><span class="lvl h">zor</span>  Let <span class="mx">G</span> be a finite commutative group and <span class="mx">p</span> a prime with <span class="mx">p\mid|G|</span>. Prove that <span class="mx">G</span> has an element of order <span class="mx">p</span>.</div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol"><span class="sn">Çözüm</span> Induction on <span class="mx">|G|=n</span>. If <span class="mx">n=2</span>, the nonidentity element has order <span class="mx">2=p</span>. Assume the statement for commutative groups of order less than <span class="mx">n</span>. Take <span class="mx">e\ne a\in G</span>, <span class="mx">o(a)=m</span>.<br>Case <span class="mx">p\mid m</span>: <span class="mx">m=pt</span>, <span class="mx">(a^t)^p=e</span>, and <span class="mx">a^t\ne e</span> since <span class="mx">0&lt;t&lt;m</span>; so <span class="mx">o(a^t)=p</span>.<br>Case <span class="mx">p\nmid m</span>: <span class="mx">H=\langle a\rangle\trianglelefteq G</span> (<span class="mx">G</span> commutative), <span class="mx">n=m|G/H|</span>, so <span class="mx">p\mid|G/H|&lt;n</span>. By the hypothesis some <span class="mx">bH</span> has order <span class="mx">p</span>. Then <span class="mx">b^p\in H</span>, so <span class="mx">(b^m)^p=(b^p)^m=e</span>. If <span class="mx">b^m=e</span>, then <span class="mx">(bH)^m=H</span> and <span class="mx">p\mid m</span>, a contradiction. So <span class="mx">o(b^m)=p</span>. ■</div>
+</div>

@@ -176,10 +176,105 @@
   <p class="trn">1.7'deki “<span class="mx">G/Z(G)</span> devirli ⇒ <span class="mx">G</span> değişmeli” teoreminin otomorfizma diliyle söylenişi. 1.11'de 2p mertebeli grupları incelerken aynı teoremi kullanacağız.</p></div></details></div>
   </div>
 
+  <!-- ============================================================ 1.10.4 -->
+  <h4 class="sec" id="n-isothm-inn">1.10.4 Inner automorphisms in detail: <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span> and <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span> <span class="gun">8 Aralık</span></h4>
+  <div class="box idea"><span class="lab">Idea — what this lecture adds to 1.10.3</span>
+  <p>In 1.10.3 the statements were given with short proofs. Here every step is proved in full: why conjugation is an automorphism (1-1, homomorphism, onto), the four rules of <span class="mx">\theta_a</span>, why <span class="mx">\operatorname{Inn}(G)</span> is a <b>normal</b> subgroup of <span class="mx">\operatorname{Aut}(G)</span>, and two worked examples of <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>: <span class="mx">S_3</span> and <span class="mx">Q_8</span>.</p>
+  <p class="trn">1.10.3'teki teoremler burada adım adım ispatlanıyor. Yeni olan: iç otomorfizmaların normal alt grup oluşturduğunun tam ispatı ve <span class="mx">S_3</span>, <span class="mx">Q_8</span> için <span class="mx">\operatorname{Inn}</span> hesabı.</p></div>
+  <div class="box def"><span class="lab">Recall (lecture)</span> <span class="mx">\operatorname{Aut}(G)</span> = the set of automorphisms of <span class="mx">G</span> (isomorphisms of <span class="mx">G</span> onto itself); <span class="mx">(\operatorname{Aut}(G),\circ)</span> is a group. For <span class="mx">a\in G</span>:
+  <span class="mx d">\theta_a:G\to G,\qquad \theta_a(g)=aga^{-1}.</span></div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">G</span> be a group and <span class="mx">a,b\in G</span>. Then
+  <ol type="i"><li><span class="mx">\theta_a\in\operatorname{Aut}(G)</span>;</li>
+  <li><span class="mx">\theta_a\circ\theta_b=\theta_{ab}</span>;</li>
+  <li><span class="mx">(\theta_a)^{-1}=\theta_{a^{-1}}</span>;</li>
+  <li><span class="mx">\alpha\circ\theta_a\circ\alpha^{-1}=\theta_{\alpha(a)}</span> for every <span class="mx">\alpha\in\operatorname{Aut}(G)</span>.</li></ol></div>
+  <div class="box proof"><span class="lab">Proof of (i) (lecture)</span>
+  <div class="steps"><b>Well-defined and 1-1</b><div>For <span class="mx">g_1,g_2\in G</span>:
+  <span class="mx d">g_1=g_2\iff ag_1=ag_2\iff ag_1a^{-1}=ag_2a^{-1}\iff\theta_a(g_1)=\theta_a(g_2).</span>
+  “<span class="mx">\Rightarrow</span>” says <span class="mx">\theta_a</span> is well-defined (equal inputs give equal outputs); “<span class="mx">\Leftarrow</span>” is cancellation (multiply by <span class="mx">a^{-1}</span> on the left and by <span class="mx">a</span> on the right) and says <span class="mx">\theta_a</span> is 1-1.</div>
+  <b>Homomorphism</b><div>For <span class="mx">g_1,g_2\in G</span>, insert <span class="mx">e=a^{-1}a</span> in the middle:
+  <span class="mx d">\theta_a(g_1g_2)=ag_1g_2a^{-1}=ag_1(a^{-1}a)g_2a^{-1}=(ag_1a^{-1})(ag_2a^{-1})=\theta_a(g_1)\theta_a(g_2).</span></div>
+  <b>Onto</b><div>Let <span class="mx">x\in G</span>. We look for <span class="mx">g</span> with <span class="mx">aga^{-1}=x</span>; solving gives <span class="mx">g=a^{-1}xa\in G</span>. Check:
+  <span class="mx d">\theta_a(a^{-1}xa)=a(a^{-1}xa)a^{-1}=(aa^{-1})x(aa^{-1})=x.</span></div>
+  <b>Conclusion</b><div><span class="mx">\theta_a</span> is a bijective homomorphism <span class="mx">G\to G</span>, i.e. <span class="mx">\theta_a\in\operatorname{Aut}(G)</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Üç adım: (1) <span class="mx">g_1=g_2 \iff ag_1a^{-1}=ag_2a^{-1}</span>; soldan sağa iyi tanımlılık, sağdan sola birebirlik (sadeleştirme). (2) Ortaya <span class="mx">a^{-1}a=e</span> ekleyince çarpım ikiye ayrılıyor. (3) Örtenlik için denklemi çöz: <span class="mx">aga^{-1}=x\Rightarrow g=a^{-1}xa</span>.</p></div>
+  <div class="box proof"><span class="lab">Proof of (ii), (iii), (iv) (lecture)</span>
+  <div class="steps"><b>(ii)</b><div>For every <span class="mx">x\in G</span>:
+  <span class="mx d">(\theta_a\circ\theta_b)(x)=\theta_a(bxb^{-1})=a(bxb^{-1})a^{-1}=(ab)\,x\,(b^{-1}a^{-1})=(ab)\,x\,(ab)^{-1}=\theta_{ab}(x).</span>
+  We used <span class="mx">(ab)^{-1}=b^{-1}a^{-1}</span>.</div>
+  <b>(iii)</b><div>By (ii): <span class="mx">\theta_a\circ\theta_{a^{-1}}=\theta_{aa^{-1}}=\theta_e</span> and <span class="mx">\theta_{a^{-1}}\circ\theta_a=\theta_{a^{-1}a}=\theta_e</span>. And <span class="mx">\theta_e(x)=exe^{-1}=x</span>, so <span class="mx">\theta_e=\mathrm{id}_G</span>. Hence <span class="mx">\theta_{a^{-1}}</span> is the inverse of <span class="mx">\theta_a</span>.</div>
+  <b>(iv)</b><div>Let <span class="mx">\alpha\in\operatorname{Aut}(G)</span> and <span class="mx">b\in G</span>. Then
+  <span class="mx d">\begin{aligned}(\alpha\circ\theta_a\circ\alpha^{-1})(b)&amp;=\alpha\big(\theta_a(\alpha^{-1}(b))\big)=\alpha\big(a\,\alpha^{-1}(b)\,a^{-1}\big)\\&amp;=\alpha(a)\,\alpha\big(\alpha^{-1}(b)\big)\,\alpha(a^{-1})\qquad(\alpha\text{ is a homomorphism})\\&amp;=\alpha(a)\,b\,\alpha(a)^{-1}=\theta_{\alpha(a)}(b).\end{aligned}</span>
+  We used <span class="mx">\alpha(\alpha^{-1}(b))=b</span> and <span class="mx">\alpha(a^{-1})=\alpha(a)^{-1}</span> (a homomorphism respects inverses). Since this holds for every <span class="mx">b</span>, <span class="mx">\alpha\circ\theta_a\circ\alpha^{-1}=\theta_{\alpha(a)}</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">(iv)'te sırayla: önce <span class="mx">\alpha^{-1}</span>, sonra <span class="mx">\theta_a</span>, en son <span class="mx">\alpha</span> uygulanıyor (bileşke sağdan sola). <span class="mx">\alpha</span> homomorfizma olduğu için üç parçalı çarpımın içine dağılıyor.</p></div>
+  <div class="box def"><span class="lab">Definition (lecture)</span> The automorphisms <span class="mx">\theta_a</span> (<span class="mx">a\in G</span>) are called <span class="hl">inner automorphisms</span>; <span class="mx">\operatorname{Inn}(G)=\{\theta_a\mid a\in G\}</span>.</div>
+  <div class="box note"><span class="lab">Recall (lecture, side note on the board)</span> For <span class="mx">N\le G</span>: <span class="mx">N\trianglelefteq G\iff gng^{-1}\in N</span> for all <span class="mx">g\in G</span>, <span class="mx">n\in N</span>.</div>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span>.</div>
+  <div class="box proof"><span class="lab">Proof (lecture)</span>
+  <div class="steps"><b>Subset</b><div>By (i), every <span class="mx">\theta_a</span> is in <span class="mx">\operatorname{Aut}(G)</span>: <span class="mx">\operatorname{Inn}(G)\subseteq\operatorname{Aut}(G)</span>.</div>
+  <b>Non-empty</b><div><span class="mx">\theta_e=\mathrm{id}_G\in\operatorname{Inn}(G)</span>.</div>
+  <b>Closed</b><div><span class="mx">\theta_a\circ\theta_b=\theta_{ab}\in\operatorname{Inn}(G)</span> by (ii).</div>
+  <b>Inverses</b><div><span class="mx">(\theta_a)^{-1}=\theta_{a^{-1}}\in\operatorname{Inn}(G)</span> by (iii). So <span class="mx">\operatorname{Inn}(G)\le\operatorname{Aut}(G)</span>.</div>
+  <b>Normal</b><div>Let <span class="mx">\alpha\in\operatorname{Aut}(G)</span> (the “<span class="mx">g</span>”) and <span class="mx">\theta_a\in\operatorname{Inn}(G)</span> (the “<span class="mx">n</span>”). By (iv), <span class="mx">\alpha\circ\theta_a\circ\alpha^{-1}=\theta_{\alpha(a)}</span>, and <span class="mx">\alpha(a)\in G</span>, so this is again an inner automorphism. By the criterion, <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Normallik kriteri “<span class="mx">gng^{-1}\in N</span>”; burada grup <span class="mx">\operatorname{Aut}(G)</span>, işlem bileşke, “<span class="mx">g</span>” bir <span class="mx">\alpha</span>, “<span class="mx">n</span>” bir <span class="mx">\theta_a</span>. (iv) tam olarak bu eşleniğin yine bir iç otomorfizma olduğunu söylüyor.</p></div>
+  <div class="box thm"><span class="lab">Theorem (lecture, recalled from 1.10.3)</span> Let <span class="mx">H\le G</span>, <span class="mx">N(H)=\{g\in G\mid gHg^{-1}=H\}</span>, <span class="mx">C(H)=\{g\in G\mid gh=hg\ \ \forall h\in H\}</span>. Then <span class="mx">N(H)/C(H)</span> is isomorphic to a subgroup of <span class="mx">\operatorname{Aut}(H)</span>.
+  <p>Proof scheme (board): <span class="mx">f:N(H)\to\operatorname{Aut}(H)</span>, <span class="mx">f(a)=\theta_a|_H</span>. (1) well-defined: <span class="mx">aHa^{-1}=H</span> so <span class="mx">\theta_a|_H:H\to H</span> is an automorphism of <span class="mx">H</span>; (2) homomorphism: <span class="mx">f(ab)=\theta_{ab}|_H=\theta_a|_H\circ\theta_b|_H</span>; (3) <span class="mx">\operatorname{Ker}f=\{a\in N(H)\mid\theta_a|_H=\theta_e|_H\}=\{a\mid aha^{-1}=h\ \forall h\in H\}=C(H)</span>; (4) first isomorphism theorem: <span class="mx">N(H)/C(H)\simeq f(N(H))\le\operatorname{Aut}(H)</span>.</p>
+  <p><b>Corollary.</b> <span class="mx">H=G</span>: <span class="mx">N(G)=G</span>, <span class="mx">C(G)=Z(G)</span>, <span class="mx">f(G)=\operatorname{Inn}(G)</span>, so <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</p></div>
+  <div class="box ex"><span class="lab">Example 1 (lecture) — <span class="mx">S_3</span></span>
+  <div class="steps"><b>Center</b><div><span class="mx">Z(S_3)=\{(1)\}</span>: e.g. <span class="mx">(1\,2)</span> does not commute with <span class="mx">(1\,3)</span>, <span class="mx">(1\,2\,3)</span> does not commute with <span class="mx">(1\,2)</span>, and similarly for the others.</div>
+  <b>Quotient</b><div><span class="mx">S_3/Z(S_3)=S_3/\{(1)\}\simeq S_3</span> (each coset <span class="mx">\sigma\{(1)\}=\{\sigma\}</span> has one element).</div>
+  <b>Answer</b><div><span class="ans"><span class="mx">\operatorname{Inn}(S_3)\simeq S_3</span></span>: the six elements of <span class="mx">S_3</span> give six different conjugations.</div></div></div>
+  <div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">Q_8</span></span> <span class="mx">Q_8=\{\pm1,\pm i,\pm j,\pm k\}</span> with <span class="mx">i^2=j^2=k^2=-1</span>, <span class="mx">ij=k</span>, <span class="mx">ji=-k</span> (see 1.11.4 for the full table).
+  <div class="steps"><b>Center</b><div><span class="mx">\pm1</span> commute with everything. <span class="mx">\pm i</span> are not central (<span class="mx">ij=k\ne-k=ji</span>), and in the same way <span class="mx">\pm j,\pm k</span> are not. So <span class="mx">Z(Q_8)=\{1,-1\}=:H</span>.</div>
+  <b>Cosets</b><div><span class="mx">[Q_8:H]=8/2=4</span>: <span class="mx">Q_8/H=\{H,\ iH,\ jH,\ kH\}</span> with <span class="mx">iH=\{i,-i\}</span>, <span class="mx">jH=\{j,-j\}</span>, <span class="mx">kH=\{k,-k\}</span>.</div>
+  <b>Orders</b><div><span class="mx">(iH)^2=i^2H=(-1)H=H</span>, and likewise <span class="mx">(jH)^2=(kH)^2=H</span>. Every element <span class="mx">\ne H</span> has order 2.</div>
+  <b>Which group?</b><div>A group of order 4 in which every non-identity element has order 2 is not cyclic, so it is the Klein 4-group <span class="mx">V_4</span> (1.11.1).</div>
+  <b>Answer</b><div><span class="ans"><span class="mx">\operatorname{Inn}(Q_8)\simeq Q_8/Z(Q_8)\simeq V_4</span></span>.</div></div>
+  <p>Concretely, the four inner automorphisms are <span class="mx">\theta_1=\theta_{-1}=\mathrm{id}</span> and</p>
+  <table class="t"><tr><th></th><th><span class="mx">i</span></th><th><span class="mx">j</span></th><th><span class="mx">k</span></th></tr>
+  <tr><th><span class="mx">\theta_i=\theta_{-i}</span></th><td><span class="mx">i</span></td><td><span class="mx">-j</span></td><td><span class="mx">-k</span></td></tr>
+  <tr><th><span class="mx">\theta_j=\theta_{-j}</span></th><td><span class="mx">-i</span></td><td><span class="mx">j</span></td><td><span class="mx">-k</span></td></tr>
+  <tr><th><span class="mx">\theta_k=\theta_{-k}</span></th><td><span class="mx">-i</span></td><td><span class="mx">-j</span></td><td><span class="mx">k</span></td></tr></table>
+  <p>For example <span class="mx">\theta_i(j)=i\,j\,i^{-1}=(ij)(-i)=k(-i)=-ki=-j</span>.</p>
+  <p class="trn"><span class="mx">a</span> ve <span class="mx">-a</span> aynı iç otomorfizmayı veriyor çünkü farkları merkezde (<span class="mx">-1\in Z</span>). Bu yüzden 8 eleman yalnızca 4 farklı eşlenik alma veriyor; bölüm grubunun her elemanının karesi birim olduğu için Klein dörtlü grubu.</p></div>
+  <div class="box prac"><span class="lab">Practice — inner automorphisms</span>
+  <div class="pq"><span class="no">A4.</span>In <span class="mx">Q_8</span>, compute <span class="mx">\theta_j(i)</span> and <span class="mx">\theta_j(k)</span>. <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Inverse</b><div><span class="mx">j^{-1}=-j</span>, since <span class="mx">j(-j)=-j^2=1</span>.</div>
+  <b><span class="mx">\theta_j(i)</span></b><div><span class="mx">=j\,i\,(-j)=(ji)(-j)=(-k)(-j)=kj=-i</span>.</div>
+  <b><span class="mx">\theta_j(k)</span></b><div><span class="mx">=j\,k\,(-j)=(jk)(-j)=i(-j)=-ij=-k</span>.</div></div>
+  <span class="ans"><span class="mx">\theta_j(i)=-i,\ \theta_j(k)=-k</span></span>
+  <p class="trn">Kurallar: <span class="mx">ij=k,\ jk=i,\ ki=j</span> (döngüsel sıra), ters sırada eksi işaret.</p></div></details></div>
+  <div class="pq"><span class="no">A5.</span>Show: <span class="mx">\theta_a=\mathrm{id}_G\iff a\in Z(G)</span>. <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Unfold</b><div><span class="mx">\theta_a=\mathrm{id}\iff aga^{-1}=g\ \ \forall g\in G</span>.</div>
+  <b>Multiply by <span class="mx">a</span> on the right</b><div><span class="mx">\iff ag=ga\ \ \forall g\in G\iff a\in Z(G)</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">Bu, <span class="mx">a\mapsto\theta_a</span> homomorfizmasının çekirdeğinin <span class="mx">Z(G)</span> olduğunu söylüyor; sonuç teoreminin kalbi bu.</p></div></details></div>
+  <div class="pq"><span class="no">A6.</span>Find <span class="mx">\operatorname{Inn}(D_8)</span> up to isomorphism. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Center</b><div><span class="mx">Z(D_8)=\{e,a^2\}</span> (1.11.2, D2).</div>
+  <b>Quotient</b><div><span class="mx">|D_8/Z|=4</span>, cosets <span class="mx">Z,\ aZ,\ bZ,\ abZ</span>.</div>
+  <b>Squares</b><div><span class="mx">(aZ)^2=a^2Z=Z</span>; <span class="mx">(bZ)^2=b^2Z=Z</span>; <span class="mx">(abZ)^2=(ab)^2Z=Z</span>, since <span class="mx">ba=a^3b</span> gives <span class="mx">(ab)^2=a(ba)b=a\,a^3b\,b=a^4b^2=e</span>.</div>
+  <b>Conclude</b><div>Every non-identity element has order 2 ⇒ <span class="mx">V_4</span>.</div></div>
+  <span class="ans"><span class="mx">\operatorname{Inn}(D_8)\simeq V_4</span></span>
+  <p class="trn">İlginç: <span class="mx">D_8</span> ile <span class="mx">Q_8</span> izomorf değil ama iç otomorfizma grupları aynı (<span class="mx">V_4</span>).</p></div></details></div>
+  <div class="pq"><span class="no">A7.</span>Find <span class="mx">|\operatorname{Inn}(S_4)|</span> and <span class="mx">|\operatorname{Inn}(\Z_{12})|</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Formula</b><div><span class="mx">\operatorname{Inn}(G)\simeq G/Z(G)\Rightarrow|\operatorname{Inn}(G)|=[G:Z(G)]</span>.</div>
+  <b><span class="mx">S_4</span></b><div><span class="mx">Z(S_4)=\{(1)\}</span>: a non-identity permutation moves some <span class="mx">i</span> to <span class="mx">j\ne i</span>, and does not commute with a suitable transposition. So <span class="mx">|\operatorname{Inn}(S_4)|=24</span>.</div>
+  <b><span class="mx">\Z_{12}</span></b><div>commutative: <span class="mx">Z=\Z_{12}</span>, <span class="mx">|\operatorname{Inn}|=1</span>.</div></div>
+  <span class="ans"><span class="mx">24</span> and <span class="mx">1</span></span>
+  <p class="trn">Değişmeli grupta eşlenik almak hiçbir şeyi değiştirmez: tek iç otomorfizma birim.</p></div></details></div>
+  <div class="pq"><span class="no">A8.</span>Let <span class="mx">\alpha\in\operatorname{Aut}(S_3)</span> be <span class="mx">\alpha=\theta_{(1\,2)}</span> and <span class="mx">a=(1\,2\,3)</span>. Check (iv): <span class="mx">\alpha\circ\theta_a\circ\alpha^{-1}=\theta_{\alpha(a)}</span> by computing <span class="mx">\alpha(a)</span>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">\alpha(a)</span></b><div><span class="mx">(1\,2)(1\,2\,3)(1\,2)^{-1}=(1\,2)(1\,2\,3)(1\,2)</span>. Right to left: <span class="mx">1\to2\to3\to3</span>, <span class="mx">3\to3\to1\to2</span>, <span class="mx">2\to1\to2\to1</span>: <span class="mx">(1\,3\,2)</span>.</div>
+  <b>Left side</b><div>By (ii) and (iii): <span class="mx">\theta_{(1\,2)}\circ\theta_a\circ\theta_{(1\,2)}^{-1}=\theta_{(1\,2)}\circ\theta_a\circ\theta_{(1\,2)}=\theta_{(1\,2)a(1\,2)}=\theta_{(1\,3\,2)}</span>.</div>
+  <b>Right side</b><div><span class="mx">\theta_{\alpha(a)}=\theta_{(1\,3\,2)}</span> ✓</div></div>
+  <span class="ans">both sides equal <span class="mx">\theta_{(1\,3\,2)}</span></span>
+  <p class="trn">Eşlenik alırken döngüdeki sayıların adı değişir: <span class="mx">(1\,2)</span> ile eşlenik, döngüde 1 ile 2'yi yer değiştirir: <span class="mx">(1\,2\,3)\to(2\,1\,3)=(1\,3\,2)</span>.</p></div></details></div>
+  </div>
+
   <div class="box tr"><span class="lab">Türkçe özet — 1.10</span>
   <ul><li><b>Birinci izomorfizma teoremi:</b> <span class="mx">f:G\to G_1</span> homomorfizma ⇒ <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>; <span class="mx">f</span> örtense <span class="mx">G/\operatorname{Ker}f\simeq G_1</span>. İspat: <span class="mx">\varphi(aK)=f(a)</span>, iyi tanımlılık ve birebirlik aynı zincirden.</li>
   <li>Örnekler: <span class="mx">\Z/n\Z\simeq\Z_n</span>, <span class="mx">\R^*/\{\pm1\}\simeq\R^+</span>, <span class="mx">S_n/A_n\simeq\Z_2</span>. Sonlu grupta <span class="mx">|G|=|\operatorname{Ker}f|\,|f(G)|</span>.</li>
   <li><b>İkinci izomorfizma teoremi:</b> <span class="mx">H\le G</span>, <span class="mx">K\trianglelefteq G</span> ⇒ <span class="mx">H/(H\cap K)\simeq HK/K</span>. Örnek: <span class="mx">4\Z/12\Z\simeq2\Z/6\Z</span>.</li>
   <li><b>Otomorfizma:</b> <span class="mx">G\to G</span> izomorfizma; <span class="mx">\operatorname{Aut}(G)</span> bir grup. İç otomorfizma <span class="mx">\theta_a(b)=aba^{-1}</span>; <span class="mx">\theta_a\theta_b=\theta_{ab}</span>, <span class="mx">\theta_a^{-1}=\theta_{a^{-1}}</span>, <span class="mx">\alpha\theta_a\alpha^{-1}=\theta_{\alpha(a)}</span>, <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span>.</li>
-  <li><span class="mx">N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)</span> ve <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</li></ul></div>
+  <li><span class="mx">N(H)/C(H)\hookrightarrow\operatorname{Aut}(H)</span> ve <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>.</li>
+  <li><b>1.10.4:</b> <span class="mx">\theta_a</span> örten çünkü <span class="mx">\theta_a(a^{-1}xa)=x</span>. <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span> ispatı: alt grup (ii), (iii) ile; normallik (iv) ile. <span class="mx">\theta_a=\mathrm{id}\iff a\in Z(G)</span>.</li>
+  <li>Hesaplar: <span class="mx">\operatorname{Inn}(S_3)\simeq S_3</span> (merkez trivial); <span class="mx">Z(Q_8)=\{\pm1\}</span>, <span class="mx">\operatorname{Inn}(Q_8)\simeq Q_8/\{\pm1\}\simeq V_4</span>; aynı şekilde <span class="mx">\operatorname{Inn}(D_8)\simeq V_4</span>.</li></ul></div>
 </section>

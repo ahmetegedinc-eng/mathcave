@@ -130,10 +130,20 @@ table { border-collapse: collapse !important; background: rgba(255, 255, 255, .5
 th, td { border: 1.3px solid rgba(29, 47, 111, .55) !important; background: none !important; color: var(--murekkep) !important; }
 th { background: var(--fosfor-mavi) !important; }
 img, svg { max-width: 100%; }
+/* KaTeX'in \vec oku svg'dir; üst kutusu 0 genişlikte olduğu için sınırlanırsa ok kaybolur */
+.katex svg { max-width: none; }
 a { color: inherit !important; text-decoration: none !important; }
 code { font-family: "Menlo", monospace; font-size: 13px; background: rgba(0, 0, 0, .05); }
 /* sayfa bölünmeleri */
 .box:not(.prac):not(.proof), .pq, .mathblock, h3 + p { break-inside: avoid; }
+/* Başlık, kutu etiketi ve adım adı sayfa sonunda tek başına kalmasın. break-after yalnızca blok öğelerde çalışır;
+   defterin stilinde bunlar inline-block olduğu için bloğa çevrilir. .tek sınıfını ipad-notlar.py'deki betik ekler. */
+section.sheet h3, section.sheet h4 { display: block !important; width: fit-content !important; break-after: avoid !important; break-inside: avoid; }
+/* Önceki sayfadan taşan kutunun hemen ardından gelen başlıkta Chrome bu kuralı kaçırıyor; betik araya boş .ara bloğu koyar */
+.ara { height: 5mm; }
+.ara + h3, .ara + h4 { margin-top: 3mm !important; }
+section.sheet .tek { display: block !important; width: fit-content !important; break-after: avoid !important; }
+.steps > b, details > summary { break-after: avoid; }
 .ipad-ust { font-family: var(--el); font-size: 12px; color: #8a8fa8; margin: 0 0 3mm; }
 
 /* kâğıt deseni: her sayfada tekrar eden sabit SVG (vektör kalsın diye arka plan resmi değil) */

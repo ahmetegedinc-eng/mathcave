@@ -24,6 +24,15 @@ window.IntersectionObserver=G;})();
 </script>"""
 SON_BETIK = """<script>
 document.querySelectorAll('details').forEach(function(d){d.open=true;});
+document.querySelectorAll('section.sheet h3, section.sheet h4').forEach(function(h){
+  var o=h.previousElementSibling;if(!o||!o.matches('.box'))return;
+  var a=document.createElement('div');a.className='ara';h.parentNode.insertBefore(a,h);
+});
+// kutu etiketinden sonra yeni bir blok başlıyorsa etiketi o bloğa bağla (bkz. ipad-notlar.css .tek)
+document.querySelectorAll('.lab').forEach(function(l){
+  var n=l.nextSibling;while(n&&n.nodeType===3&&!n.textContent.trim())n=n.nextSibling;
+  if(n&&n.nodeType===1&&!/^inline/.test(getComputedStyle(n).display))l.classList.add('tek');
+});
 window.addEventListener('load',function(){
   if(!window.katex)return;
   document.querySelectorAll('.mx').forEach(function(el){

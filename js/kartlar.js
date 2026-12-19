@@ -87,6 +87,30 @@ Kitaplardaki $D=AC-B^2=-\Delta$; işaretler ters. $\Delta=0$ ise $f(a+h,b+k)-f(a
 Üç değişkenli fonksiyonda kritik noktanın minimum/maksimum olduğu nasıl anlaşılır?
 Hessian'ın baş minörleri $D_1=f_{xx},\ D_2,\ D_3$: $(+,+,+)$ → minimum; $(-,+,-)$ → maksimum.
 Önce $f_x=f_y=f_z=0$ sistemini çöz.`,
+  K`MAT2041 u15 Teorem a3-lagrange
+$g(x,y)=0$ koşulu altında $f$'nin ekstremumları nasıl bulunur?
+$H=f+\lambda g$: $$f_x+\lambda g_x=0,\quad f_y+\lambda g_y=0,\quad g=0$$ Bu, $\nabla f\parallel\nabla g$, yani $\dfrac{D(f,g)}{D(x,y)}=0$ demek.
+Yalnızca gerekli koşul: kapalı-sınırlı kümede değerleri karşılaştır, değilse yerine koyup ikinci türev testi yap.`,
+  K`MAT2041 u16 Formül a3-hiz
+$\vec r(t)$ için hız, sürat, ivme nedir; eğri ne zaman düzgündür (smooth)?
+$\vec v=\vec r^{\,\prime}$ (teğet), sürat $|\vec v|$, $\vec a=\vec r^{\,\prime\prime}$. Düzgün: $\vec v$ sürekli ve $\vec v\ne\vec0$.
+$t^3\vec i+t^2\vec j$ orijinde düzgün değil: $\vec v(0)=\vec0$, sivri uç.`,
+  K`MAT2041 u16 Formül a3-gradyan
+Gradyan nedir, geometrik anlamı ve çarpım kuralı?
+$$\nabla f=f_x\vec i+f_y\vec j+f_z\vec k,\qquad\nabla(FG)=G\nabla F+F\nabla G$$ En hızlı artış yönü; $f=c$ seviye yüzeyine diktir.
+$r=|\vec r|$ için $\nabla r=\vec r/r$, $\nabla(1/r)=-\vec r/r^3$.`,
+  K`MAT2041 u17 Formül a3-div-rot
+$\operatorname{div}\vec V$ ve $\operatorname{rot}\vec V$ formülleri?
+$$\operatorname{div}\vec V=\frac{\partial V_1}{\partial x}+\frac{\partial V_2}{\partial y}+\frac{\partial V_3}{\partial z},\qquad\operatorname{rot}\vec V=\begin{vmatrix}\vec i&\vec j&\vec k\\\partial_x&\partial_y&\partial_z\\V_1&V_2&V_3\end{vmatrix}$$
+div skaler, rot vektör. $\vec j$ bileşeni: $\frac{\partial V_1}{\partial z}-\frac{\partial V_3}{\partial x}$.`,
+  K`MAT2041 u17 Teorem a3-ozdeslik
+Vektör analizinin temel özdeşlikleri?
+$\operatorname{rot}(\operatorname{grad}f)=\vec0$, $\ \operatorname{div}(\operatorname{rot}\vec V)=0$, $\ \operatorname{div}(\operatorname{grad}f)=\nabla^2f$, $$\operatorname{div}(\vec u\wedge\vec V)=\vec V\cdot\operatorname{rot}\vec u-\vec u\cdot\operatorname{rot}\vec V$$
+İlk ikisi Schwarz'dan. Laplace: $\nabla^2f=0$ ise $f$ harmonik.`,
+  K`MAT2041 u17 Teorem a3-potansiyel
+$\vec V=\operatorname{grad}f$ olan $f$ ne zaman vardır, nasıl bulunur?
+$\operatorname{rot}\vec V=\vec0$ ise (delik içermeyen bölgede). $f=\int V_1\,dx+\varphi(y,z)$; sonra $f_y=V_2$, $f_z=V_3$ ile $\varphi$ bulunur.
+Sonuca $+C$ ekle, türeterek kontrol et.`,
 
   // ---------------------------------------------------------------- Diferansiyel Denklemler 1
   K`MAT2171 u2 Teorem dd-picard
@@ -171,6 +195,22 @@ Dönüşüm $s$'nin fonksiyonudur; integralin yakınsadığı $s$ değerlerini m
 Laplace dönüşümünün varlık teoremi ne der?
 $f$, $[0,\infty)$'da parçalı sürekli ve üstel mertebeden ise ($t\gt t_0$ için $|f(t)|\le Me^{\alpha t}$), $\mathcal L\{f\}(s)$ her $s\gt\alpha$ için vardır.
 Yeter koşuldur, gerekli değil: $t^{-1/2}$ koşulu sağlamaz ama dönüşümü vardır.`,
+  K`MAT2171 u16 Formül dd-laplace-tablo
+$\mathcal L\{\sin bt\}$, $\mathcal L\{\cos bt\}$, $\mathcal L\{\sinh at\}$, $\mathcal L\{\cosh at\}$?
+$$\mathcal L\{\sin bt\}=\frac b{s^2+b^2},\quad \mathcal L\{\cos bt\}=\frac s{s^2+b^2}$$ $\mathcal L\{\sinh at\}=\frac a{s^2-a^2}$, $\mathcal L\{\cosh at\}=\frac s{s^2-a^2}$.
+Trigonometrikte payda $+$ ($s\gt0$), hiperbolikte $-$ ($s\gt|a|$). Payı $s$ olanlar $\cos$ ve $\cosh$.`,
+  K`MAT2171 u16 Teorem dd-laplace-turev
+Türevin Laplace dönüşümü: $\mathcal L\{f'\}$ ve $\mathcal L\{f''\}$?
+$$\mathcal L\{f'\}=sF(s)-f(0),\qquad \mathcal L\{f''\}=s^2F(s)-sf(0)-f'(0)$$
+$f$ sürekli ve üstel mertebeden, $f'$ parçalı sürekli. İspat: kısmi integrasyon ve $e^{-sb}f(b)\to0$.`,
+  K`MAT2171 u16 Teorem dd-laplace-oteleme
+$\mathcal L\{e^{at}f(t)\}$ ve $\mathcal L\{t^nf(t)\}$ nasıl bulunur?
+$$\mathcal L\{e^{at}f(t)\}=F(s-a),\qquad \mathcal L\{t^nf(t)\}=(-1)^n\frac{d^nF}{ds^n}$$
+Ötelemede paydaki $s$ de kayar: $\mathcal L\{e^{2t}\cos3t\}=\frac{s-2}{(s-2)^2+9}$.`,
+  K`MAT2171 u17 Formül dd-ters-laplace
+Temel ters Laplace formülleri?
+$$\mathcal L^{-1}\Big\{\frac1{(s-a)^{n+1}}\Big\}=e^{at}\frac{t^n}{n!},\qquad \mathcal L^{-1}\Big\{\frac1{s^2+a^2}\Big\}=\frac1a\sin at$$ $\frac s{s^2+a^2}\to\cos at$, $\frac1{s^2-a^2}\to\frac1a\sinh at$, $\frac s{s^2-a^2}\to\cosh at$.
+Payda çarpanlara ayrılmıyorsa tam kareye tamamla, payı da $(s-a)$ cinsinden yaz.`,
   K`MAT2171 u10 Formül dd-integraller
 $\int\sec x\,dx$, $\int\tan x\,dx$, $\int\cot x\,dx$?
 $$\int\sec x\,dx=\ln|\sec x+\tan x|,\quad\int\tan x\,dx=-\ln|\cos x|,\quad\int\cot x\,dx=\ln|\sin x|$$`,
@@ -227,6 +267,9 @@ $u_1\parallel u_2$: $\vv{AB}\parallel u_1$ ise çakışık, değilse paralel. $u
 Noktanın $Ax+By+Cz+D=0$ düzlemine uzaklığı?
 $$\operatorname{dist}(P,H)=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}$$
 Paralel düzlemler: $\frac{|D_1-D_2|}{\nm n}$. Doğru–düzlem açısı: $\sin\varphi=\frac{|\ip un|}{\nm u\nm n}$.`,
+  K`MAT2141 k10 Formül ag-dogru-simetri
+Bir doğrunun düzleme göre simetriği nasıl bulunur?
+$\ip un=0$ ise bir noktanın simetriğini al, doğrultu aynı kalır. $\ip un\neq0$ ise $K=d\cap H$ sabit, bir noktanın simetriği $P'$ ile birleştir. $$u'=u-2\,\frac{\ip un}{\nm n^2}\,n$$`,
   K`MAT2141 k10 Teorem ag-uc-duzlem
 Üç düzlemin konumu (rank ile)?
 rank$A$ = rank$[A|B]$ = 3: tek nokta · = 2: bir doğru · = 1: çakışık. rank$A$ < rank$[A|B]$: ortak nokta yok (paralel / prizma).
@@ -267,6 +310,18 @@ Köşeler: eksen ∩ konik (elips 4, hiperbol 2, parabol 1). Parabolde $m=-\frac
 Genel koniğin asimptotları nasıl bulunur?
 Asimptot doğrultuları ($m=m'$): $$Cm^2+Bm+A=0$$ Her kök için asimptot $\varphi_x+m\varphi_y=0$; merkezden geçer.
 Diskriminant $-\Delta$: elipste asimptot yok, hiperbolde 2. $C=0$ ise bir asimptot düşey: $\varphi_y=0$.`,
+  K`MAT2141 k15 Formül ag-kuadrik
+Standart kuadrik nasıl tanınır?
+Sağ taraf $1$ iken: eksi yok → elipsoid; bir eksi → tek parçalı hiperboloid (eksen: eksi değişken); iki eksi → iki parçalı hiperboloid (eksen: artı değişken). Sağ taraf $0$, karışık işaret → koni.
+$cz=\frac{x^2}{a^2}\pm\frac{y^2}{b^2}$: eliptik ($+$) / hiperbolik ($-$, eyer) paraboloid. Bir değişken eksik → silindir.`,
+  K`MAT2141 k15 Teorem ag-kuadrik-sinif
+Kuadrik $|C|$ ve $|A|$ ile nasıl sınıflandırılır?
+$|C|\neq0$: $|A|\neq0$ → elipsoid / hiperboloid, $|A|=0$ → paraboloid. $|C|=0$: $|A|\neq0$ → koni, $|A|=0$ → silindir (ya da düzlem çifti).
+Elipsoid mi hiperboloid mi: $A$'nın özdeğerleri aynı işaretli → elipsoid, karışık → hiperboloid.`,
+  K`MAT2141 k15 Formül ag-kuadrik-indirge
+Kuadrik merkezî biçime nasıl getirilir?
+$Z^TAZ+BZ+a_{44}=0$. Birim özvektörlerle $P=[P_1\ P_2\ P_3]$, $\det P=1$, $Z=PZ'$: $$\lambda_1x'^2+\lambda_2y'^2+\lambda_3z'^2+BPZ'+a_{44}=0$$ Sonra kareye tamamla (öteleme).
+Merkez $\varphi_x=\varphi_y=\varphi_z=0$; ötelemeden sonra sabit $\varphi(M)=\frac{|C|}{|A|}$.`,
   K`MAT2141 k12 Formül ag-ozdeger
 Genel koniği özdeğer yöntemiyle merkezil biçime getirmek?
 $z^TAz+Bz+a_{33}=0$, $A=\begin{bmatrix}a_{11}&a_{12}\\a_{12}&a_{22}\end{bmatrix}$ ($a_{12}$: $xy$ katsayısının yarısı). Birim özvektörler $P=[P_1\ P_2]$, $\det P=1$: $$z=Pz'\ \Rightarrow\ \lambda_1x'^2+\lambda_2y'^2+BPz'+a_{33}=0$$
@@ -356,6 +411,33 @@ $G_a=\{g\mid ga=a\}\le G$, $[a]=\{ga\mid g\in G\}$ ve $$[G:G_a]=\big|[a]\big|$$
 Grup etkisinin iki şartı ve yörüngelerle sayma formülü?
 $g_1(g_2x)=(g_1g_2)x$, $ex=x$. Yörüngeler $S$'yi parçalar: $$|S|=\sum_{a\in A}[G:G_a]$$
 $A$: her yörüngeden bir eleman. Etki bir $G\to A(S)$, $g\mapsto\tau_g$ homomorfizması verir.`,
+  K`MAT2091 n-isothm Teorem cb-inn
+İç otomorfizmalar: $\operatorname{Inn}(G)$ neden $\operatorname{Aut}(G)$'de normal, ve $\operatorname{Inn}(G)$ neye izomorf?
+$\theta_a(g)=aga^{-1}$; $\theta_a\theta_b=\theta_{ab}$, $\theta_a^{-1}=\theta_{a^{-1}}$, $$\alpha\theta_a\alpha^{-1}=\theta_{\alpha(a)}$$ (normallik). $G/Z(G)\simeq\operatorname{Inn}(G)$; ör. $\operatorname{Inn}(Q_8)\simeq V_4$, $\operatorname{Inn}(S_3)\simeq S_3$.`,
+  K`MAT2091 n-small Teorem cb-sekiz
+Değişmeli olmayan 8 mertebeli gruplar hangileri?
+Yalnızca $D_8$ ($b^2=e$) ve $Q_8$ ($b^2=a^2$); ikisinde de $o(a)=4$, $ba=a^3b$.
+Ayırt etme: $D_8$'de 5, $Q_8$'de 1 tane 2 mertebeli eleman.`,
+  K`MAT2091 n-act Teorem cb-indeks
+$H<G$, $[G:H]=n$ ve $|G|\nmid n!$ ise ne söylenir?
+$G$'nin $H$ içinde aşikâr olmayan bir normal alt grubu vardır ($G$ basit değil). Koset etkisi $\psi:G\to A(S)$, $\operatorname{Ker}\psi\subseteq H$, $\dfrac{|G|}{|\operatorname{Ker}\psi|}\ \Big|\ n!$
+$|H|$ asalsa $\operatorname{Ker}\psi=H$, yani $H\trianglelefteq G$ (ör. $|G|=44$, $|H|=11$).`,
+  K`MAT2091 n-act Teorem cb-burnside
+Burnside teoremi (yörünge sayısı)?
+$$k=\frac1{|G|}\sum_{g\in G}F(g),\qquad F(g)=|\{a\in S\mid ga=a\}|$$
+İspat: $T=\{(g,a)\mid ga=a\}$ iki yoldan sayılır; $|[a]|\cdot|G_a|=|G|$.`,
+  K`MAT2091 n-conj Teorem cb-eslenik
+Eşlenik sınıfının eleman sayısı?
+$\operatorname{Cl}(a)=\{gag^{-1}\mid g\in G\}$, $C(a)=\{g\mid ga=ag\}\le G$ ve $$|\operatorname{Cl}(a)|=[G:C(a)]$$
+$gC(a)\mapsto gag^{-1}$ bire bir ve örten. $a\in Z(G)\iff\operatorname{Cl}(a)=\{a\}$.`,
+  K`MAT2091 n-conj Teorem cb-sinif-denklemi
+Sınıf denklemi? $S_3$ ve $Q_8$ için yaz.
+$$|G|=|Z(G)|+\sum_{a\notin Z(G)}[G:C(a)]$$ $S_3$: $6=1+3+2$; $\ Q_8$: $8=2+2+2+2$.
+Toplamdaki her terim 1'den büyük ve $|G|$'yi böler.`,
+  K`MAT2091 n-cauchy Teorem cb-cauchy
+Cauchy teoremi (değişmeli gruplar) ve ispatın iki durumu?
+$p$ asal, $p\mid|G|$ ise $p$ mertebeli eleman vardır. $o(a)=m$: $p\mid m$ ise $a^{m/p}$; $p\nmid m$ ise $G/\langle a\rangle$'da $o(bH)=p$ ve aranan eleman $b^m$.
+Asal şartı gerekli: $V_4$'te 4 mertebeli eleman yok.`,
   // ---------------------------------------------------------------- Analiz 1
   K`MAT1141 u1 Teorem a1-sup
 $M=\sup A$ olmasının iki şartı nedir?

@@ -1,0 +1,44 @@
+<section class="sheet test" id="t16b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 16B · Basic Transforms and Properties <span class="lvl h">Zor</span></h2>
+<div class="q " id="t16b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t16b-s1">çözüme git ↓</a></div><p>Derive <span class="mx">\mathcal L\{\sin bt\}=\dfrac b{s^2+b^2}</span> (<span class="mx">s\gt0</span>) from the definition.</p></div>
+<div class="q " id="t16b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t16b-s2">çözüme git ↓</a></div><p>State and prove the formula for <span class="mx">\mathcal L\{f'(t)\}</span>. Mark where exponential order is used.</p></div>
+<div class="q " id="t16b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t16b-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{t^2e^{3t}\sin t\}</span>.</p></div>
+<div class="q " id="t16b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t16b-s4">çözüme git ↓</a></div><p>Prove <span class="mx">\mathcal L\{e^{at}f(t)\}=F(s-a)</span> and use it to find <span class="mx">\mathcal L\{e^{-t}\sin^2t\}</span>.</p></div>
+<div class="q " id="t16b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t16b-s5">çözüme git ↓</a></div><p>Evaluate <span class="mx">\displaystyle\int_0^\infty t\,e^{-3t}\sin t\,dt</span>.</p></div>
+<div class="q " id="t16b-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t16b-s6">çözüme git ↓</a></div><p>Let <span class="mx">f(t)=t</span> for <span class="mx">0\le t\lt1</span> and <span class="mx">f(t)=1</span> for <span class="mx">t\ge1</span>. Find <span class="mx">\mathcal L\{f\}</span> using the derivative theorem.</p></div>
+<details class="key"><summary>Çözümler — Test 16B · Basic Transforms and Properties</summary><div class="inner">
+<div class="sol" id="t16b-s1"><a class="goto" href="#t16b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Set up</b><div><span class="mx">I=\int_0^\infty e^{-st}\sin bt\,dt</span>, <span class="mx">\ J=\int_0^\infty e^{-st}\cos bt\,dt</span></div>
+<b>2. By parts in <span class="mx">I</span></b><div><span class="mx">u=\sin bt</span>, <span class="mx">dv=e^{-st}dt</span>, <span class="mx">v=-\frac1se^{-st}</span>:
+<div class="mathblock"><span class="mx d">I=\left[-\frac1se^{-st}\sin bt\right]_0^\infty+\frac bsJ=0+\frac bsJ</span></div>
+The boundary term vanishes: <span class="mx">\sin0=0</span> and <span class="mx">|e^{-sR}\sin bR|\le e^{-sR}\to0</span> for <span class="mx">s\gt0</span>.</div>
+<b>3. By parts in <span class="mx">J</span></b><div><span class="mx">u=\cos bt</span>, <span class="mx">du=-b\sin bt\,dt</span>:
+<div class="mathblock"><span class="mx d">J=\left[-\frac1se^{-st}\cos bt\right]_0^\infty-\frac bsI=\frac1s-\frac bsI</span></div></div>
+<b>4. Combine</b><div><span class="mx">I=\dfrac bs\left(\dfrac1s-\dfrac bsI\right)=\dfrac b{s^2}-\dfrac{b^2}{s^2}I</span></div>
+<b>5. Solve</b><div><span class="mx">I\cdot\dfrac{s^2+b^2}{s^2}=\dfrac b{s^2}\ \Rightarrow\ I=\dfrac b{s^2+b^2}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac b{s^2+b^2},\ s\gt0</span></span></div>
+<div class="sol" id="t16b-s2"><a class="goto" href="#t16b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Statement</b><div>If <span class="mx">f</span> is continuous, of exponential order <span class="mx">\alpha</span>, and <span class="mx">f'</span> is piecewise continuous on every <span class="mx">[0,b]</span>, then <span class="mx">\mathcal L\{f'\}=s\mathcal L\{f\}-f(0)</span> for <span class="mx">s\gt\alpha</span>.</div>
+<b>2. By parts</b><div><span class="mx">u=e^{-st}</span>, <span class="mx">dv=f'(t)dt</span>, <span class="mx">du=-se^{-st}dt</span>, <span class="mx">v=f(t)</span>:
+<div class="mathblock"><span class="mx d">\int_0^be^{-st}f'(t)\,dt=e^{-sb}f(b)-f(0)+s\int_0^be^{-st}f(t)\,dt</span></div></div>
+<b>3. Exponential order</b><div><strong>Here it is used:</strong> <span class="mx">|e^{-sb}f(b)|\lt Me^{-(s-\alpha)b}\to0</span> for <span class="mx">s\gt\alpha</span>.</div>
+<b>4. Limit</b><div><span class="mx">b\to\infty</span>: <span class="mx">\ \mathcal L\{f'\}=0-f(0)+s\mathcal L\{f\}</span> <span class="mx">\blacksquare</span></div></div>
+<span class="ansbox"><span class="mx">\mathcal L\{f'\}=s\mathcal L\{f\}-f(0),\ s\gt\alpha</span></span></div>
+<div class="sol" id="t16b-s3"><a class="goto" href="#t16b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. <span class="mx">F=\mathcal L\{\sin t\}</span></b><div><span class="mx">F=\dfrac1{s^2+1}</span></div>
+<b>2. Two derivatives</b><div><span class="mx">F'=\dfrac{-2s}{(s^2+1)^2}</span> and
+<div class="mathblock"><span class="mx d">F''=\frac{-2(s^2+1)^2+2s\cdot4s(s^2+1)}{(s^2+1)^4}=\frac{-2(s^2+1)+8s^2}{(s^2+1)^3}=\frac{6s^2-2}{(s^2+1)^3}</span></div></div>
+<b>3. Sign</b><div><span class="mx">(-1)^2=1</span>, so <span class="mx">\mathcal L\{t^2\sin t\}=\dfrac{6s^2-2}{(s^2+1)^3}</span></div>
+<b>4. Shift <span class="mx">a=3</span></b><div>replace every <span class="mx">s</span> by <span class="mx">s-3</span>.</div></div>
+<span class="ansbox"><span class="mx">\dfrac{6(s-3)^2-2}{\big((s-3)^2+1\big)^3},\ s\gt3</span></span></div>
+<div class="sol" id="t16b-s4"><a class="goto" href="#t16b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Proof</b><div><span class="mx">\mathcal L\{e^{at}f\}=\int_0^\infty e^{-st}e^{at}f(t)\,dt=\int_0^\infty e^{-(s-a)t}f(t)\,dt=F(s-a)</span>, valid when <span class="mx">s-a\gt\alpha</span>.</div>
+<b>2. <span class="mx">f(t)=\sin^2t</span></b><div><span class="mx">\sin^2t=\dfrac{1-\cos2t}2</span> gives <span class="mx">F(s)=\dfrac1{2s}-\dfrac s{2(s^2+4)}=\dfrac2{s(s^2+4)}</span></div>
+<b>3. Shift <span class="mx">a=-1</span></b><div><span class="mx">s\to s+1</span>, <span class="mx">\ (s+1)^2+4=s^2+2s+5</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac2{(s+1)(s^2+2s+5)},\ s\gt-1</span></span></div>
+<div class="sol" id="t16b-s5"><a class="goto" href="#t16b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Recognise</b><div>It is <span class="mx">\mathcal L\{t\sin t\}</span> at <span class="mx">s=3</span>.</div>
+<b>2. Property IV</b><div><span class="mx">\mathcal L\{t\sin t\}=-\dfrac d{ds}\left(\dfrac1{s^2+1}\right)=\dfrac{2s}{(s^2+1)^2}</span>, <span class="mx">\ s\gt0</span></div>
+<b>3. Put <span class="mx">s=3</span></b><div><span class="mx">\dfrac{6}{(9+1)^2}=\dfrac6{100}=\dfrac3{50}</span>. Allowed, since <span class="mx">3\gt0</span>.</div></div>
+<span class="ansbox"><span class="mx">\dfrac3{50}</span></span></div>
+<div class="sol" id="t16b-s6"><a class="goto" href="#t16b-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Check the conditions</b><div>At <span class="mx">t=1</span> both pieces give <span class="mx">1</span>, so <span class="mx">f</span> is continuous. <span class="mx">f</span> is bounded. <span class="mx">f'=1</span> on <span class="mx">(0,1)</span> and <span class="mx">f'=0</span> for <span class="mx">t\gt1</span>: piecewise continuous ✓</div>
+<b>2. Transform <span class="mx">f'</span></b><div><span class="mx">\mathcal L\{f'\}=\int_0^1e^{-st}dt=\dfrac{1-e^{-s}}s</span></div>
+<b>3. Theorem</b><div><span class="mx">\dfrac{1-e^{-s}}s=sF(s)-f(0)=sF(s)-0</span></div>
+<b>4. Solve</b><div><span class="mx">F(s)=\dfrac{1-e^{-s}}{s^2}</span> (the same as A5 in Topic 15 ✓)</div></div>
+<span class="ansbox"><span class="mx">\dfrac{1-e^{-s}}{s^2},\ s\gt0</span></span></div>
+</div></details></section>

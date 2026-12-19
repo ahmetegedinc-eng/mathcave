@@ -1,0 +1,40 @@
+<section class="sheet test" id="t16a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 16A · Basic Transforms and Properties <span class="lvl m">Orta</span></h2>
+<div class="q " id="t16a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t16a-s1">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{2t^3-5\cos4t+3e^{-t}\}</span>.</p></div>
+<div class="q " id="t16a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t16a-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{\sin^23t\}</span>.</p></div>
+<div class="q " id="t16a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t16a-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{e^{-3t}\cos2t\}</span>.</p></div>
+<div class="q " id="t16a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t16a-s4">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{t\sin2t\}</span>.</p></div>
+<div class="q " id="t16a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t16a-s5">çözüme git ↓</a></div><p>Let <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span> and <span class="mx">\mathcal L\{y\}=Y(s)</span>. Transform <span class="mx">y''-3y'+2y</span>.</p></div>
+<div class="q " id="t16a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t16a-s6">çözüme git ↓</a></div><p>Use <span class="mx">f(t)=\sin5t</span> and the derivative theorem to find <span class="mx">\mathcal L\{\cos5t\}</span>.</p></div>
+<div class="q " id="t16a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t16a-s7">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{\cosh3t-\sinh3t\}</span> from the table and explain the result.</p></div>
+<details class="key"><summary>Çözümler — Test 16A · Basic Transforms and Properties</summary><div class="inner">
+<div class="sol" id="t16a-s1"><a class="goto" href="#t16a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Linearity</b><div><span class="mx">2\mathcal L\{t^3\}-5\mathcal L\{\cos4t\}+3\mathcal L\{e^{-t}\}</span></div>
+<b>2. Table</b><div><span class="mx">\mathcal L\{t^3\}=\dfrac{3!}{s^4}=\dfrac6{s^4}</span>, <span class="mx">\ \mathcal L\{\cos4t\}=\dfrac s{s^2+16}</span>, <span class="mx">\ \mathcal L\{e^{-t}\}=\dfrac1{s+1}</span></div>
+<b>3. Combine</b><div><span class="mx">2\cdot6=12</span>. Conditions: <span class="mx">s\gt0</span>, <span class="mx">s\gt0</span>, <span class="mx">s\gt-1</span>; common part <span class="mx">s\gt0</span>.</div></div>
+<span class="ansbox"><span class="mx">\dfrac{12}{s^4}-\dfrac{5s}{s^2+16}+\dfrac3{s+1},\ s\gt0</span></span></div>
+<div class="sol" id="t16a-s2"><a class="goto" href="#t16a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Identity</b><div><span class="mx">\cos6t=1-2\sin^23t</span>, so <span class="mx">\sin^23t=\dfrac{1-\cos6t}2</span></div>
+<b>2. Transform</b><div><span class="mx">\dfrac12\cdot\dfrac1s-\dfrac12\cdot\dfrac s{s^2+36}</span></div>
+<b>3. Common denominator</b><div><span class="mx">\dfrac12\cdot\dfrac{s^2+36-s^2}{s(s^2+36)}=\dfrac{18}{s(s^2+36)}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac{18}{s(s^2+36)},\ s\gt0</span></span></div>
+<div class="sol" id="t16a-s3"><a class="goto" href="#t16a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Without the exponential</b><div><span class="mx">F(s)=\mathcal L\{\cos2t\}=\dfrac s{s^2+4}</span></div>
+<b>2. Shift</b><div><span class="mx">a=-3</span>, so replace every <span class="mx">s</span> by <span class="mx">s-(-3)=s+3</span>.</div>
+<b>3. Validity</b><div><span class="mx">s+3\gt0</span>, i.e. <span class="mx">s\gt-3</span>.</div></div>
+<span class="ansbox"><span class="mx">\dfrac{s+3}{(s+3)^2+4},\ s\gt-3</span></span></div>
+<div class="sol" id="t16a-s4"><a class="goto" href="#t16a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. <span class="mx">F</span></b><div><span class="mx">F(s)=\dfrac2{s^2+4}=2(s^2+4)^{-1}</span></div>
+<b>2. Derivative</b><div><span class="mx">F'(s)=-2(s^2+4)^{-2}\cdot2s=\dfrac{-4s}{(s^2+4)^2}</span></div>
+<b>3. Property IV, <span class="mx">n=1</span></b><div><span class="mx">\mathcal L\{t\sin2t\}=-F'(s)</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac{4s}{(s^2+4)^2},\ s\gt0</span></span></div>
+<div class="sol" id="t16a-s5"><a class="goto" href="#t16a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. <span class="mx">y''</span></b><div><span class="mx">s^2Y-s\cdot2-(-1)=s^2Y-2s+1</span></div>
+<b>2. <span class="mx">y'</span></b><div><span class="mx">sY-2</span>, so <span class="mx">-3\mathcal L\{y'\}=-3sY+6</span></div>
+<b>3. Add</b><div><span class="mx">s^2Y-2s+1-3sY+6+2Y</span></div>
+<b>4. Collect</b><div><span class="mx">(s^2-3s+2)Y-2s+7</span></div></div>
+<span class="ansbox"><span class="mx">(s^2-3s+2)Y-2s+7</span></span></div>
+<div class="sol" id="t16a-s6"><a class="goto" href="#t16a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Derivative</b><div><span class="mx">f'(t)=5\cos5t</span>, <span class="mx">f(0)=0</span></div>
+<b>2. Theorem</b><div><span class="mx">5\mathcal L\{\cos5t\}=s\cdot\dfrac5{s^2+25}-0</span></div>
+<b>3. Divide by 5</b><div><span class="mx">\mathcal L\{\cos5t\}=\dfrac s{s^2+25}</span>, which agrees with the table ✓</div></div>
+<span class="ansbox"><span class="mx">\dfrac s{s^2+25},\ s\gt0</span></span></div>
+<div class="sol" id="t16a-s7"><a class="goto" href="#t16a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>1. Table</b><div><span class="mx">\dfrac s{s^2-9}-\dfrac3{s^2-9}=\dfrac{s-3}{(s-3)(s+3)}=\dfrac1{s+3}</span></div>
+<b>2. Explain</b><div><span class="mx">\cosh3t-\sinh3t=\dfrac{e^{3t}+e^{-3t}-e^{3t}+e^{-3t}}2=e^{-3t}</span> and <span class="mx">\mathcal L\{e^{-3t}\}=\dfrac1{s+3}</span> ✓</div>
+<b>3. Validity</b><div>The table formulas need <span class="mx">s\gt3</span>, but the integral of <span class="mx">e^{-3t}</span> itself converges for <span class="mx">s\gt-3</span>.</div></div>
+<span class="ansbox"><span class="mx">\dfrac1{s+3},\ s\gt-3</span></span></div>
+</div></details></section>

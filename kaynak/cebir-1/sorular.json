@@ -33,8 +33,24 @@
    "ad": "1.8 Basit gruplar & Aₙ"
   },
   {
+   "id": "n-isothm",
+   "ad": "1.10 İzomorfizma teoremleri & otomorfizmalar"
+  },
+  {
+   "id": "n-small",
+   "ad": "1.11 Küçük mertebeli gruplar"
+  },
+  {
    "id": "n-act",
    "ad": "1.12 Grup etkileri"
+  },
+  {
+   "id": "n-conj",
+   "ad": "1.13 Eşlenik sınıfları & sınıf denklemi"
+  },
+  {
+   "id": "n-cauchy",
+   "ad": "1.14 Cauchy teoremi & p-gruplar"
   }
  ],
  "sorular": [
@@ -490,6 +506,146 @@
    "tur": "teorik",
    "konular": [
     "n-act"
+   ]
+  },
+  {
+   "id": "y-isothm-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-isothm"
+   ]
+  },
+  {
+   "id": "y-isothm-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-isothm"
+   ]
+  },
+  {
+   "id": "y-small-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-small"
+   ]
+  },
+  {
+   "id": "y-small-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-small"
+   ]
+  },
+  {
+   "id": "y-act-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-act-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-conj-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-conj"
+   ]
+  },
+  {
+   "id": "y-conj-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "n-conj"
+   ]
+  },
+  {
+   "id": "y-conj-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-conj"
+   ]
+  },
+  {
+   "id": "y-conj-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-conj"
+   ]
+  },
+  {
+   "id": "y-conj-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-conj"
+   ]
+  },
+  {
+   "id": "y-cauchy-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-cauchy-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-cauchy-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-cauchy"
    ]
   }
  ]

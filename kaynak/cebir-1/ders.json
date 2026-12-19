@@ -91,11 +91,12 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 10,
+      "hafta": 11,
       "islendi": [
         "2026-11-25",
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-08"
       ],
       "eklendi": "2026-12-02"
     },
@@ -104,11 +105,12 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 10,
+      "hafta": 11,
       "islendi": [
         "2026-11-25",
         "2026-12-01",
-        "2026-12-02"
+        "2026-12-02",
+        "2026-12-08"
       ],
       "eklendi": "2026-12-02"
     },
@@ -117,9 +119,34 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 11,
-      "islendi": "2026-12-09",
+      "hafta": 12,
+      "islendi": [
+        "2026-12-09",
+        "2026-12-15",
+        "2026-12-16"
+      ],
       "eklendi": "2026-12-13"
+    },
+    {
+      "id": "n-conj",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "islendi": [
+        "2026-12-15",
+        "2026-12-16"
+      ],
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "n-cauchy",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "islendi": "2026-12-16",
+      "eklendi": "2026-12-19"
     },
     {
       "id": "t-groups",
@@ -204,6 +231,20 @@
       "sinav": "2v",
       "gizli": false,
       "eklendi": "2026-12-13"
+    },
+    {
+      "id": "t-conj",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t-cauchy",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-19"
     },
     {
       "id": "uygulama",

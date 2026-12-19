@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace transform · multiplication by t</span></div>
+<p><strong>a)</strong> Prove that <span class="mx">\mathcal L\{tf(t)\}=-F'(s)</span>, where <span class="mx">F(s)=\mathcal L\{f(t)\}</span> (you may differentiate under the integral sign).</p>
+<p><strong>b)</strong> Find <span class="mx">\mathcal L\{te^{2t}\cos3t\}</span>.</p>
+<p><strong>c)</strong> Evaluate <span class="mx">\displaystyle\int_0^\infty te^{-3t}\cos3t\,dt</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u16-z1-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">F'(s)=\displaystyle\int_0^\infty\frac{\partial}{\partial s}\big(e^{-st}\big)f(t)\,dt=-\int_0^\infty e^{-st}\,tf(t)\,dt=-\mathcal L\{tf(t)\}</span>. <span class="mx">\blacksquare</span> [8p]</p>
+<p><strong>b)</strong> <span class="mx">\mathcal L\{t\cos3t\}=-\dfrac d{ds}\left(\dfrac s{s^2+9}\right)=-\dfrac{(s^2+9)-2s^2}{(s^2+9)^2}=\dfrac{s^2-9}{(s^2+9)^2}</span>. [7p] Translation with <span class="mx">a=2</span>: [4p] <span class="ansbox"><span class="mx">\dfrac{(s-2)^2-9}{\big((s-2)^2+9\big)^2},\ s\gt2</span></span></p>
+<p><strong>c)</strong> The integral is <span class="mx">\mathcal L\{t\cos3t\}</span> at <span class="mx">s=3\gt0</span>: <span class="mx">\dfrac{9-9}{(9+9)^2}=0</span>. [6p] <span class="ansbox"><span class="mx">0</span></span></p></div>
+</div>

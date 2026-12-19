@@ -1,7 +1,10 @@
 {
   "kod": "MAT2141",
   "klasor": "analitik-geometri-1",
-  "ders_gunleri": ["pazartesi", "salı"],
+  "ders_gunleri": [
+    "pazartesi",
+    "salı"
+  ],
   "formul": [
     "bilmen"
   ],
@@ -355,10 +358,11 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 11,
+      "hafta": 12,
       "islendi": [
         "2026-12-07",
-        "2026-12-08"
+        "2026-12-08",
+        "2026-12-14"
       ],
       "eklendi": "2026-12-13"
     },
@@ -382,6 +386,39 @@
       "sinav": "2v",
       "gizli": false,
       "eklendi": "2026-12-13"
+    },
+    {
+      "id": "k15",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "islendi": [
+        "2026-12-14",
+        "2026-12-15"
+      ],
+      "eklendi": "2026-12-15"
+    },
+    {
+      "id": "k15-e",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-15"
+    },
+    {
+      "id": "k15-m",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-15"
+    },
+    {
+      "id": "k15-h",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-15"
     },
     {
       "id": "cozumlu",

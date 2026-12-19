@@ -1,0 +1,10 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Laplace transform · from the definition</span></div>
+<p>Using the definition, find <span class="mx">\mathcal L\{e^{at}\}</span>. Show clearly where the condition <span class="mx">s\gt a</span> is used, and explain what happens for <span class="mx">s=a</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u16-k2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">\mathcal L\{e^{at}\}=\displaystyle\lim_{b\to\infty}\int_0^be^{-(s-a)t}\,dt=\lim_{b\to\infty}\left[\frac{e^{-(s-a)t}}{-(s-a)}\right]_0^b</span> [5p] <span class="mx">=\displaystyle\lim_{b\to\infty}\frac{1-e^{-(s-a)b}}{s-a}</span>. [3p]</p>
+<p>For <span class="mx">s\gt a</span> we have <span class="mx">s-a\gt0</span>, so <span class="mx">e^{-(s-a)b}\to0</span>: <span class="ansbox"><span class="mx">\mathcal L\{e^{at}\}=\dfrac1{s-a},\ s\gt a</span></span> [4p]</p>
+<p>For <span class="mx">s=a</span> the integrand is <span class="mx">1</span> and <span class="mx">\int_0^b1\,dt=b\to\infty</span>: the transform does not exist. [3p]</p></div>
+</div>

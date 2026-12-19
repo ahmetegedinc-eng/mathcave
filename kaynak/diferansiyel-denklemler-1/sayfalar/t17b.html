@@ -1,0 +1,35 @@
+<section class="sheet test" id="t17b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 17B · The Inverse Laplace Transform <span class="lvl h">Zor</span></h2>
+<div class="q " id="t17b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t17b-s1">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{2s-1}{s^2-6s+25}\right\}</span>.</p></div>
+<div class="q " id="t17b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t17b-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{s^2}{(s-1)^3}\right\}</span>.</p></div>
+<div class="q " id="t17b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t17b-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{6s}{(s^2+9)^2}\right\}</span> using <span class="mx">\mathcal L\{tf(t)\}=-F'(s)</span>.</p></div>
+<div class="q " id="t17b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t17b-s4">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L^{-1}\left\{\dfrac{s+7}{s^2+2s-3}\right\}</span>.</p></div>
+<div class="q " id="t17b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t17b-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y''+4y'+13y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span> with the Laplace transform.</p></div>
+<details class="key"><summary>Çözümler — Test 17B · The Inverse Laplace Transform</summary><div class="inner">
+<div class="sol" id="t17b-s1"><a class="goto" href="#t17b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Complete the square</b><div><span class="mx">s^2-6s+25=(s-3)^2+16=(s-3)^2+4^2</span></div>
+<b>2. Numerator</b><div><span class="mx">2s-1=2(s-3)+6-1=2(s-3)+5</span></div>
+<b>3. Split</b><div><span class="mx">2\cdot\dfrac{s-3}{(s-3)^2+4^2}+5\cdot\dfrac1{(s-3)^2+4^2}</span></div>
+<b>4. Invert</b><div><span class="mx">2e^{3t}\cos4t+5\cdot\dfrac14e^{3t}\sin4t</span></div></div>
+<span class="ansbox"><span class="mx">e^{3t}\left(2\cos4t+\dfrac54\sin4t\right)</span></span></div>
+<div class="sol" id="t17b-s2"><a class="goto" href="#t17b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. Numerator in <span class="mx">s-1</span></b><div><span class="mx">s=(s-1)+1</span>, so <span class="mx">s^2=(s-1)^2+2(s-1)+1</span></div>
+<b>2. Divide</b><div><span class="mx">\dfrac1{s-1}+\dfrac2{(s-1)^2}+\dfrac1{(s-1)^3}</span></div>
+<b>3. Invert</b><div><span class="mx">e^t+2te^t+\dfrac{t^2}2e^t</span></div></div>
+<span class="ansbox"><span class="mx">e^t\left(1+2t+\dfrac{t^2}2\right)</span></span></div>
+<div class="sol" id="t17b-s3"><a class="goto" href="#t17b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. Look for a derivative</b><div><span class="mx">\dfrac d{ds}\left(\dfrac3{s^2+9}\right)=-\dfrac{6s}{(s^2+9)^2}</span></div>
+<b>2. So</b><div><span class="mx">\dfrac{6s}{(s^2+9)^2}=-F'(s)</span> with <span class="mx">F(s)=\dfrac3{s^2+9}=\mathcal L\{\sin3t\}</span></div>
+<b>3. Read the property backwards</b><div><span class="mx">-F'(s)=\mathcal L\{t\sin3t\}</span></div></div>
+<span class="ansbox"><span class="mx">t\sin3t</span></span></div>
+<div class="sol" id="t17b-s4"><a class="goto" href="#t17b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Factor</b><div><span class="mx">s^2+2s-3=(s-1)(s+3)</span></div>
+<b>2. Partial fractions</b><div><span class="mx">s+7=A(s+3)+B(s-1)</span></div>
+<b>3. <span class="mx">s=1</span></b><div><span class="mx">8=4A</span>, <span class="mx">A=2</span></div>
+<b>4. <span class="mx">s=-3</span></b><div><span class="mx">4=-4B</span>, <span class="mx">B=-1</span></div>
+<b>5. Invert</b><div><span class="mx">\dfrac2{s-1}-\dfrac1{s+3}\to2e^t-e^{-3t}</span></div></div>
+<span class="ansbox"><span class="mx">2e^t-e^{-3t}</span></span></div>
+<div class="sol" id="t17b-s5"><a class="goto" href="#t17b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Transform</b><div><span class="mx">(s^2Y-2s+1)+4(sY-2)+13Y=0</span></div>
+<b>2. Collect</b><div><span class="mx">(s^2+4s+13)Y=2s-1+8=2s+7</span></div>
+<b>3. Square</b><div><span class="mx">s^2+4s+13=(s+2)^2+3^2</span>; <span class="mx">\ 2s+7=2(s+2)+3</span></div>
+<b>4. Split</b><div><span class="mx">Y=2\cdot\dfrac{s+2}{(s+2)^2+3^2}+\dfrac3{(s+2)^2+3^2}</span></div>
+<b>5. Invert</b><div><span class="mx">y=e^{-2t}(2\cos3t+\sin3t)</span></div>
+<b>6. Check</b><div><span class="mx">y(0)=2</span> ✓; <span class="mx">y'(0)=-2\cdot2+3\cdot1=-1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=e^{-2t}(2\cos3t+\sin3t)</span></span></div>
+</div></details></section>

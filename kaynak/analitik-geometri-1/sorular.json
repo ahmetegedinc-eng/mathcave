@@ -51,6 +51,10 @@
     {
       "id": "k14",
       "ad": "13. Elements of a Conic — Centre, Diameters, Axes, Asymptotes"
+    },
+    {
+      "id": "k15",
+      "ad": "14. Quadric Surfaces — Standard Forms, Classification, Reduction"
     }
   ],
   "sorular": [
@@ -427,6 +431,17 @@
       ]
     },
     {
+      "id": "y-k10-z1",
+      "kaynak": "yeni",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k10",
+        "k8"
+      ]
+    },
+    {
       "id": "y-k11-k1",
       "kaynak": "yeni",
       "puan": 15,
@@ -717,6 +732,56 @@
       "tur": "uygulama",
       "konular": [
         "k14"
+      ]
+    },
+    {
+      "id": "y-k15-k1",
+      "kaynak": "yeni",
+      "puan": 15,
+      "zorluk": "Kolay",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "y-k15-k2",
+      "kaynak": "yeni",
+      "puan": 15,
+      "zorluk": "Kolay",
+      "tur": "teorik",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "y-k15-o1",
+      "kaynak": "yeni",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "y-k15-o2",
+      "kaynak": "yeni",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "teorik",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "y-k15-z1",
+      "kaynak": "yeni",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
       ]
     }
   ]

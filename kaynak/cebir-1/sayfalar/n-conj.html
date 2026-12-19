@@ -1,0 +1,171 @@
+<section class="sheet" id="n-conj">
+  <div class="tab">1 · Ders Notları · son hafta ★</div>
+  <h3 class="ch">1.13 Conjugacy Classes and the Class Equation</h3>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">Her bölümden sonra çözümlü alıştırmalar</p>
+
+  <div class="box idea"><span class="lab">Idea — let the group act on itself by conjugation</span>
+<p>Take the action of 1.12 with <span class="mx">S=G</span> and <span class="mx">g\cdot a=gag^{-1}</span>. Every notion of the last topic gets a special name: the <b>orbit</b> of <span class="mx">a</span> is its <b>conjugacy class</b> <span class="mx">\operatorname{Cl}(a)</span>, the <b>stabilizer</b> of <span class="mx">a</span> is its <b>centralizer</b> <span class="mx">C(a)</span>. Orbit–stabilizer becomes <span class="mx">|\operatorname{Cl}(a)|=[G:C(a)]</span>.</p>
+<p>Adding up the sizes of the classes gives the <b>class equation</b>, one of the strongest counting tools in finite group theory.</p><p class="trn">Bu konuda yeni bir teori yok; 1.12’deki etkiyi <span class="mx">g\cdot a=gag^{-1}</span>’ye uyguluyoruz. Yörünge → eşlenik sınıfı, sabitleyici → merkezleyici, sayma formülü → sınıf denklemi.</p>
+</div>
+
+  <h4 class="sec" id="n-conj-def">1.13.1 Centralizer and conjugate elements <span class="gun">15 Aralık</span> <span class="gun">16 Aralık</span></h4>
+<div class="box def"><span class="lab">Definition (lecture) — centralizer</span>
+<p>Let <span class="mx">G</span> be a group and <span class="mx">a\in G</span>. The set of all elements of <span class="mx">G</span> which commute with <span class="mx">a</span>, <span class="mx d">C(a)=\{g\in G\mid ga=ag\}=\{g\in G\mid gag^{-1}=a\},</span> is called the <span class="hl">centralizer</span> (or normalizer) of <span class="mx">a</span> in <span class="mx">G</span>.</p></div>
+<p class="trn"><span class="mx">ga=ag</span>’yi sağdan <span class="mx">g^{-1}</span> ile çarp: <span class="mx">gag^{-1}=a</span>. İki yazılış aynı şey. <span class="mx">C(a)</span>’da her zaman en az <span class="mx">e</span>, <span class="mx">a</span> ve <span class="mx">a</span>’nın bütün kuvvetleri vardır: <span class="mx">\langle a\rangle\subseteq C(a)</span>.</p>
+<div class="box note"><span class="lab">Two facts (lecture)</span>
+<ul><li><span class="mx">a\in Z(G)\iff C(a)=G</span>.</li><li><span class="mx">G</span> is abelian <span class="mx">\iff G=Z(G)</span>.</li></ul>
+<div class="steps"><b>First fact</b><div><span class="mx">a\in Z(G)\iff ga=ag\ \ \forall g\in G\iff</span> every <span class="mx">g\in G</span> lies in <span class="mx">C(a)\iff C(a)=G</span>.</div>
+<b>Second fact</b><div><span class="mx">G</span> abelian <span class="mx">\iff</span> every <span class="mx">a</span> commutes with every <span class="mx">g\iff</span> every <span class="mx">a\in Z(G)\iff Z(G)=G</span>.</div></div>
+<p class="trn">Merkez <span class="mx">Z(G)</span> "herkesle değişenler", merkezleyici <span class="mx">C(a)</span> "<span class="mx">a</span> ile değişenler". Bağlantı: <span class="mx">Z(G)=\bigcap_{a\in G}C(a)</span>.</p></div>
+<div class="box def"><span class="lab">Definition (lecture) — conjugate elements</span>
+<p>Let <span class="mx">a,b\in G</span>. <span class="mx">b</span> is said to be a <span class="hl">conjugate of <span class="mx">a</span></span> in <span class="mx">G</span> if <span class="mx d">b=cac^{-1}\quad\text{for some }c\in G.</span></p></div>
+<div class="box ex"><span class="lab">Example — centralizers in <span class="mx">S_3</span></span>
+<div class="steps"><b><span class="mx">C((1))</span></b><div><span class="mx">S_3</span>: the identity commutes with everything.</div>
+<b><span class="mx">C((1\,2))</span></b><div><span class="mx">g(1\,2)g^{-1}=(g(1)\,g(2))=(1\,2)</span> needs <span class="mx">g\{1,2\}=\{1,2\}</span>: <span class="mx">\ \{(1),(1\,2)\}</span></div>
+<b><span class="mx">C((1\,2\,3))</span></b><div><span class="mx">(g(1)\,g(2)\,g(3))=(1\,2\,3)</span>: <span class="mx">g</span> is a power of <span class="mx">(1\,2\,3)</span>: <span class="mx">\ \{(1),(1\,2\,3),(1\,3\,2)\}=A_3</span></div></div>
+<p class="trn">Kullanılan kural: <span class="mx">g(a_1\,a_2\dots a_k)g^{-1}=(g(a_1)\,g(a_2)\dots g(a_k))</span>. Eşlenik almak = devrin içindeki sayılara <span class="mx">g</span>’yi uygulamak. Bu yüzden eşlenik permütasyonlar aynı devir tipindedir.</p></div>
+<div class="box prac"><span class="lab">Practice — centralizers</span>
+<div class="pq"><span class="no">Q1.</span>Find <span class="mx">C(i)</span> in <span class="mx">Q_8</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Powers of <span class="mx">i</span></b><div><span class="mx">\{\pm1,\pm i\}\subseteq C(i)</span></div>
+<b>Others</b><div><span class="mx">ij=k</span> but <span class="mx">ji=-k</span>, so <span class="mx">j\notin C(i)</span>; the same for <span class="mx">-j,\pm k</span>.</div></div><span class="ans"><span class="mx">C(i)=\{\pm1,\pm i\}=\langle i\rangle</span></span>
+<p class="trn"><span class="mx">C(i)</span> bir alt grup; mertebesi 8’i böler ve <span class="mx">4\le|C(i)|&lt;8</span>, yani 4. Tek bir değişmeyen eleman bulmak yetti.</p></div></details></div>
+<div class="pq"><span class="no">Q2.</span>Show that <span class="mx">C(a)=C(a^{-1})</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>One direction</b><div><span class="mx">ga=ag</span>. Multiply by <span class="mx">a^{-1}</span> on both sides: <span class="mx">a^{-1}(ga)a^{-1}=a^{-1}(ag)a^{-1}\Rightarrow a^{-1}g=ga^{-1}</span>.</div>
+<b>Other direction</b><div>Apply the same to <span class="mx">a^{-1}</span>, since <span class="mx">(a^{-1})^{-1}=a</span>.</div></div><span class="ans">equal</span>
+<p class="trn">Bir elemanla değişen, tersiyle de değişir.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-conj-cl">1.13.2 Conjugacy classes <span class="gun">15 Aralık</span> <span class="gun">16 Aralık</span></h4>
+<div class="box thm"><span class="lab">Theorem (lecture)</span>
+<p>Let <span class="mx">G</span> be a group and <span class="mx">a\in G</span>.</p>
+<ol><li><span class="mx">C(a)\le G</span>.</li><li>The relation <span class="mx">a\sim b\iff b=cac^{-1}</span> for some <span class="mx">c\in G</span> is an equivalence relation on <span class="mx">G</span> (<b>conjugacy</b>). The equivalence class of <span class="mx">a</span> is called the <span class="hl">conjugacy class</span> of <span class="mx">a</span> and is denoted <span class="mx d">\operatorname{Cl}(a)=\{gag^{-1}\mid g\in G\}.</span></li><li><span class="mx">|\operatorname{Cl}(a)|=[G:C(a)]</span>.</li></ol></div>
+<div class="box proof"><span class="lab">Proof of (1)</span>
+<div class="steps"><b>Nonempty</b><div><span class="mx">ea=ae</span>, so <span class="mx">e\in C(a)\ne\emptyset</span>.</div>
+<b>Closed</b><div>Let <span class="mx">g_1,g_2\in C(a)</span>: <span class="mx">(g_1g_2)a=g_1(g_2a)=g_1(ag_2)=(g_1a)g_2=(ag_1)g_2=a(g_1g_2)</span>. So <span class="mx">g_1g_2\in C(a)</span>.</div>
+<b>Inverse</b><div>Let <span class="mx">g\in C(a)</span>: <span class="mx">ga=ag</span>. Multiply by <span class="mx">g^{-1}</span> on the left and on the right: <span class="mx">g^{-1}(ga)g^{-1}=g^{-1}(ag)g^{-1}\Rightarrow ag^{-1}=g^{-1}a</span>. So <span class="mx">g^{-1}\in C(a)</span>.</div>
+<b>Conclude</b><div><span class="mx">C(a)\le G</span>. <span class="qed">∎</span></div></div><p class="trn">Ters eleman adımında <span class="mx">g^{-1}</span>’i hem soldan hem sağdan çarpmak püf nokta. Alternatif: <span class="mx">C(a)</span>, eşlenik etkisinde <span class="mx">a</span>’nın sabitleyicisi; sabitleyiciler alt gruptur (1.12.3).</p>
+</div>
+<div class="box proof"><span class="lab">Proof of (2)</span>
+<div class="steps"><b>Reflexive</b><div><span class="mx">a=eae^{-1}</span>, so <span class="mx">a\sim a</span>.</div>
+<b>Symmetric</b><div><span class="mx">a\sim b\Rightarrow b=cac^{-1}</span>. Multiply: <span class="mx">c^{-1}bc=a</span>, i.e. <span class="mx">a=(c^{-1})b(c^{-1})^{-1}</span> with <span class="mx">c^{-1}\in G</span>. So <span class="mx">b\sim a</span>.</div>
+<b>Transitive</b><div><span class="mx">a\sim b,\ b\sim c</span>: <span class="mx">b=xax^{-1}</span>, <span class="mx">c=yby^{-1}</span> for some <span class="mx">x,y\in G</span>. Then <span class="mx">c=y(xax^{-1})y^{-1}=(yx)a(yx)^{-1}</span>, <span class="mx">yx\in G</span>. So <span class="mx">a\sim c</span>. <span class="qed">∎</span></div></div></div>
+<div class="box proof"><span class="lab">Proof of (3)</span>
+<div class="steps"><b>Set-up</b><div>Let <span class="mx">\mathcal H=\{gC(a)\mid g\in G\}</span> be the set of all distinct left cosets of <span class="mx">C(a)</span> in <span class="mx">G</span>. Define <span class="mx d">\varphi:\mathcal H\to\operatorname{Cl}(a),\qquad gC(a)\mapsto gag^{-1}.</span></div>
+<b>Well defined (⇒) and 1-1 (⇐)</b><div><span class="mx">g_1C(a)=g_2C(a)\iff g_2^{-1}g_1\in C(a)\iff(g_2^{-1}g_1)a=a(g_2^{-1}g_1)\iff g_1ag_1^{-1}=g_2ag_2^{-1}\iff\varphi(g_1C(a))=\varphi(g_2C(a))</span>.</div>
+<b>Third "iff" in detail</b><div>Multiply <span class="mx">g_2^{-1}g_1a=ag_2^{-1}g_1</span> by <span class="mx">g_2</span> on the left and <span class="mx">g_1^{-1}</span> on the right: <span class="mx">g_1ag_1^{-1}=g_2ag_2^{-1}</span>. Every step is reversible.</div>
+<b>Onto</b><div>Every element of <span class="mx">\operatorname{Cl}(a)</span> is <span class="mx">gag^{-1}=\varphi(gC(a))</span> for some <span class="mx">g\in G</span>.</div>
+<b>Conclude</b><div><span class="mx">\varphi</span> is a bijection, so <span class="mx">[G:C(a)]=|\mathcal H|=|\operatorname{Cl}(a)|</span>. <span class="qed">∎</span></div></div><p class="trn">Orbit–stabilizer ispatının aynısı. Resim olarak: <span class="mx">G</span>’yi <span class="mx">C(a)</span>’nın kosetlerine böl; aynı <span class="mx">g_iC(a)</span> kosetindeki bütün elemanlar aynı eşleniği verir. Çünkü <span class="mx">x=g_ix_1</span>, <span class="mx">x_1\in C(a)</span> ise <span class="mx">xax^{-1}=g_i(x_1ax_1^{-1})g_i^{-1}=g_iag_i^{-1}</span>. Yani farklı eşlenik sayısı = farklı koset sayısı.</p>
+</div>
+<div class="box note"><span class="lab">Consequences</span>
+<ul><li>If <span class="mx">G</span> is finite, <span class="mx">|\operatorname{Cl}(a)|</span> <b>divides</b> <span class="mx">|G|</span> and <span class="mx">|\operatorname{Cl}(a)|\cdot|C(a)|=|G|</span>.</li><li><span class="mx">\operatorname{Cl}(a)=\{a\}\iff C(a)=G\iff a\in Z(G)</span>.</li><li>In an abelian group every class has one element.</li></ul>
+<p class="trn"><span class="mx">a\in Z(G)</span> ise <span class="mx">xax^{-1}=axx^{-1}=a</span>: sınıfı tek elemanlı. Dikkat: <span class="mx">\operatorname{Cl}(e)=\{e\}</span> dışındaki eşlenik sınıfları <b>alt grup değildir</b> (<span class="mx">e</span>’yi içermezler).</p></div>
+<div class="box prac"><span class="lab">Practice — conjugacy classes</span>
+<div class="pq"><span class="no">Q3.</span>In a group of order <span class="mx">20</span>, can an element have exactly <span class="mx">8</span> conjugates? Exactly <span class="mx">5</span>? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>8</b><div><span class="mx">|\operatorname{Cl}(a)|</span> divides <span class="mx">20</span>; <span class="mx">8\nmid20</span>: no.</div>
+<b>5</b><div><span class="mx">5\mid20</span>: not excluded; then <span class="mx">|C(a)|=20/5=4</span>.</div></div><span class="ans">8: no; 5: possible</span>
+<p class="trn">Bölünebilme gerekli koşul; gerçekten olup olmadığı gruba bağlı.</p></div></details></div>
+<div class="pq"><span class="no">Q4.</span>Show that conjugate elements have the same order. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Powers</b><div><span class="mx">(cac^{-1})^n=ca(c^{-1}c)a\cdots ac^{-1}=ca^nc^{-1}</span></div>
+<b>Order</b><div><span class="mx">(cac^{-1})^n=e\iff ca^nc^{-1}=e\iff a^n=c^{-1}c=e</span></div></div><span class="ans"><span class="mx">o(cac^{-1})=o(a)</span></span>
+<p class="trn">Tersi yanlış: <span class="mx">\Z_3</span>’te 1 ile 2’nin mertebesi aynı (3) ama grup değişmeli olduğu için eşlenik değiller.</p></div></details></div>
+<div class="pq"><span class="no">Q5.</span>Find <span class="mx">|C((1\,2\,3\,4))|</span> in <span class="mx">S_4</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Class</b><div>The conjugates are all 4-cycles: <span class="mx">\dfrac{4!}{4}=6</span> of them.</div>
+<b>Centralizer</b><div><span class="mx">|C|=24/6=4</span>, so <span class="mx">C=\langle(1\,2\,3\,4)\rangle</span>, which has 4 elements.</div></div><span class="ans">4</span>
+<p class="trn">Sınıfı saymak, merkezleyiciyi doğrudan bulmaktan kolay.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-conj-eq">1.13.3 The class equation <span class="gun">16 Aralık</span></h4>
+<div class="box thm"><span class="lab">Theorem (lecture)</span>
+<p>Let <span class="mx">G</span> be a finite group. Then <span class="mx d">|G|=\sum_{a\in A}[G:C(a)],</span> where <span class="mx">A</span> is a complete set of distinct conjugacy class representatives (one element from each class).</p></div>
+<div class="box proof"><span class="lab">Proof</span>
+<div class="steps"><b>Partition</b><div>Conjugacy is an equivalence relation, so <span class="mx">G</span> is the <b>disjoint</b> union of the classes: <span class="mx">G=\bigcup_{a\in A}\operatorname{Cl}(a)</span>.</div>
+<b>Count</b><div><span class="mx">|G|=\sum_{a\in A}|\operatorname{Cl}(a)|</span></div>
+<b>Theorem (3)</b><div><span class="mx">|\operatorname{Cl}(a)|=[G:C(a)]</span>, so <span class="mx">|G|=\sum_{a\in A}[G:C(a)]</span>. <span class="qed">∎</span></div></div></div>
+<div class="box thm"><span class="lab">Theorem (lecture) — Class Equation</span>
+<p>Let <span class="mx">G</span> be a finite group. Then <span class="mx d">|G|=|Z(G)|+\sum_{\substack{a\in A\\a\notin Z(G)}}[G:C(a)],</span> where the sum runs over representatives of the distinct conjugacy classes that do not lie in <span class="mx">Z(G)</span>.</p></div>
+<div class="box proof"><span class="lab">Proof</span>
+<div class="steps"><b>Split the sum</b><div><span class="mx">|G|=\displaystyle\sum_{\substack{a\in A\\a\in Z(G)}}[G:C(a)]+\sum_{\substack{a\in A\\a\notin Z(G)}}[G:C(a)]</span></div>
+<b>Central elements</b><div>If <span class="mx">a\in Z(G)</span>, then <span class="mx">C(a)=G</span>, so <span class="mx">[G:C(a)]=[G:G]=1</span>; its class is <span class="mx">\{a\}</span>, so every central element is its own representative.</div>
+<b>First sum</b><div><span class="mx">\underbrace{1+1+\cdots+1}_{|Z(G)|\text{ times}}=|Z(G)|</span></div>
+<b>Conclude</b><div><span class="mx">|G|=|Z(G)|+\displaystyle\sum_{\substack{a\in A\\a\notin Z(G)}}[G:C(a)]</span>. <span class="qed">∎</span></div></div><p class="trn">Tek elemanlı sınıflar toplanıp <span class="mx">|Z(G)|</span> oldu; geri kalan her terim <span class="mx">1</span>’den <b>büyük</b> ve <span class="mx">|G|</span>’yi <b>bölüyor</b>. Sorularda kullanılan bilgi bu ikisi.</p>
+</div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">G=S_3</span></span>
+<div class="steps"><b>Centre</b><div><span class="mx">Z(S_3)=\{(1)\}</span></div>
+<b><span class="mx">\operatorname{Cl}((1\,2))</span></b><div><span class="mx">\{g(1\,2)g^{-1}\mid g\in S_3\}=\{(1\,2),(1\,3),(2\,3)\}</span></div>
+<b><span class="mx">\operatorname{Cl}((1\,2\,3))</span></b><div><span class="mx">\{g(1\,2\,3)g^{-1}\mid g\in S_3\}=\{(1\,2\,3),(1\,3\,2)\}</span></div>
+<b>Class equation</b><div><span class="mx">|S_3|=|Z(S_3)|+[S_3:C((1\,2))]+[S_3:C((1\,2\,3))]=1+3+2=6</span> ✓</div></div>
+<p class="trn">Merkezleyicilerle kontrol: <span class="mx">|C((1\,2))|=2\Rightarrow6/2=3</span>, <span class="mx">\ |C((1\,2\,3))|=3\Rightarrow6/3=2</span>.</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">G=Q_8=\{\pm1,\pm i,\pm j,\pm k\}</span></span>
+<div class="steps"><b>Centre</b><div><span class="mx">Z(Q_8)=\{1,-1\}</span>: <span class="mx">\ \operatorname{Cl}(1)=\{1\}</span>, <span class="mx">\ \operatorname{Cl}(-1)=\{-1\}</span></div>
+<b><span class="mx">\operatorname{Cl}(i)</span></b><div><span class="mx">i\cdot i\cdot i^{-1}=i</span>, <span class="mx">\quad j\cdot i\cdot j^{-1}=j\,i\,(-j)=-(ji)j=-(-k)j=kj=-i</span>. So <span class="mx">\operatorname{Cl}(i)=\{i,-i\}</span> (<span class="mx">|C(i)|=4</span>, <span class="mx">8/4=2</span>).</div>
+<b><span class="mx">\operatorname{Cl}(j),\operatorname{Cl}(k)</span></b><div>In the same way <span class="mx">\operatorname{Cl}(j)=\{j,-j\}</span>, <span class="mx">\ \operatorname{Cl}(k)=\{k,-k\}</span>.</div>
+<b>Class equation</b><div><span class="mx">8=|Z(Q_8)|+2+2+2=2+2+2+2</span> ✓</div></div>
+<p class="trn">Sınıf sayısı 5: <span class="mx">\{1\},\{-1\},\{\pm i\},\{\pm j\},\{\pm k\}</span>. <span class="mx">-1</span> herkesle değiştiği için her <span class="mx">x</span>’in eşlenikleri ancak <span class="mx">\pm x</span> olabiliyor.</p></div>
+<div class="box ex"><span class="lab">Exercise (lecture), solved — the class equation of <span class="mx">D_4</span></span>
+<p>The symmetry group of the square has order 8; it is written <span class="mx">D_4</span> in the lecture and <span class="mx">D_8</span> in 1.11 (same group). <span class="mx">\ D_8=\{e,a,a^2,a^3,b,ab,a^2b,a^3b\}</span>, <span class="mx">a^4=e,\ b^2=e,\ ba=a^3b=a^{-1}b</span>.</p>
+<div class="steps"><b>Centre</b><div><span class="mx">Z=\{e,a^2\}</span>: <span class="mx">\ ba^2=(ba)a=a^3ba=a^3a^3b=a^6b=a^2b</span>, so <span class="mx">a^2</span> commutes with <span class="mx">b</span> and with <span class="mx">a</span>.</div>
+<b><span class="mx">\operatorname{Cl}(a)</span></b><div><span class="mx">bab^{-1}=a^{-1}bb^{-1}=a^3</span>, so <span class="mx">\{a,a^3\}</span>.</div>
+<b><span class="mx">\operatorname{Cl}(b)</span></b><div><span class="mx">aba^{-1}=a(ba^{-1})=a(ab)=a^2b</span>, so <span class="mx">\{b,a^2b\}</span>. (From <span class="mx">ba=a^{-1}b</span> follows <span class="mx">ba^{-1}=ab</span>.)</div>
+<b><span class="mx">\operatorname{Cl}(ab)</span></b><div><span class="mx">a(ab)a^{-1}=a^2(ba^{-1})=a^2ab=a^3b</span>, so <span class="mx">\{ab,a^3b\}</span>.</div>
+<b>Sizes</b><div>Each of these elements has a centralizer of order at least 4 (it contains <span class="mx">Z</span> and the element itself), so each class has at most <span class="mx">8/4=2</span> elements: the lists are complete.</div>
+<b>Class equation</b><div><span class="mx">8=|Z(D_8)|+2+2+2=2+2+2+2</span></div></div>
+<p class="trn"><span class="mx">D_8</span> ile <span class="mx">Q_8</span> izomorf değil ama sınıf denklemleri aynı! Sınıf denklemi grubu tek başına belirlemez. Geometrik anlam: <span class="mx">\{a,a^3\}</span> <span class="mx">\pm90^\circ</span> dönmeler, iki yansıma türü (köşegen ve kenar orta dikmesi) ayrı sınıflar.</p></div>
+<div class="box prac"><span class="lab">Practice — the class equation</span>
+<div class="pq"><span class="no">Q6.</span>Can <span class="mx">10=1+2+3+4</span> be the class equation of a group of order 10? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Divisors</b><div>Every term must divide <span class="mx">10</span>; <span class="mx">3\nmid10</span> and <span class="mx">4\nmid10</span>.</div></div><span class="ans">no</span>
+<p class="trn">10 mertebeli değişmeli olmayan grup <span class="mx">D_{10}</span>’un sınıf denklemi: <span class="mx">10=1+2+2+5</span>.</p></div></details></div>
+<div class="pq"><span class="no">Q7.</span>Find the class equation of <span class="mx">S_4</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Classes = cycle types</b><div><span class="mx">(1)</span>: <span class="mx">1</span>; <span class="mx">\ (a\,b)</span>: <span class="mx">\binom42=6</span>; <span class="mx">\ (a\,b)(c\,d)</span>: <span class="mx">3</span>; <span class="mx">\ (a\,b\,c)</span>: <span class="mx">4\cdot2=8</span>; <span class="mx">\ (a\,b\,c\,d)</span>: <span class="mx">3!=6</span></div>
+<b>Centre</b><div><span class="mx">Z(S_4)=\{(1)\}</span></div></div><span class="ans"><span class="mx">24=1+3+6+6+8</span></span>
+<p class="trn"><span class="mx">S_n</span>’de iki permütasyon eşlenik ⇔ devir tipleri aynı. Her terim 24’ü bölüyor ✓.</p></div></details></div>
+<div class="pq"><span class="no">Q8.</span>Let <span class="mx">G</span> be a finite group with exactly two conjugacy classes. Show that <span class="mx">|G|=2</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Classes</b><div>One class is <span class="mx">\{e\}</span>, the other has <span class="mx">|G|-1</span> elements.</div>
+<b>Divide</b><div><span class="mx">|G|-1</span> divides <span class="mx">|G|</span>, so it divides <span class="mx">|G|-(|G|-1)=1</span>.</div>
+<b>Conclude</b><div><span class="mx">|G|-1=1</span></div></div><span class="ans"><span class="mx">|G|=2</span></span>
+<p class="trn">Sınıf büyüklükleri <span class="mx">|G|</span>’yi böler; ardışık iki sayı ancak <span class="mx">1,2</span> iken birbirini böler.</p></div></details></div>
+<div class="pq"><span class="no">Q9.</span>Use Burnside’s theorem to show that the number of conjugacy classes of <span class="mx">G</span> is <span class="mx">\dfrac1{|G|}\displaystyle\sum_{g\in G}|C(g)|</span>, and check it for <span class="mx">S_3</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Action</b><div><span class="mx">g\cdot x=gxg^{-1}</span>; orbits = conjugacy classes; <span class="mx">F(g)=|\{x\mid gxg^{-1}=x\}|=|C(g)|</span>.</div>
+<b><span class="mx">S_3</span></b><div><span class="mx">\dfrac{6+3\cdot2+2\cdot3}6=\dfrac{18}6=3</span> ✓</div></div><span class="ans">3 classes</span>
+<p class="trn"><span class="mx">gxg^{-1}=x\iff gx=xg\iff x\in C(g)</span>.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-conj-norm">1.13.4 Conjugate subgroups and the normalizer <span class="gun">16 Aralık</span></h4>
+<div class="box def"><span class="lab">Definitions (lecture)</span>
+<p>Let <span class="mx">G</span> be a group, <span class="mx">H,K\le G</span> and <span class="mx">a\in G</span>.</p>
+<ul><li><span class="mx">aHa^{-1}=\{aha^{-1}\mid h\in H\}</span> is a subgroup of <span class="mx">G</span>, called a <span class="hl">conjugate subgroup</span> of <span class="mx">H</span>.</li><li><span class="mx">H</span> is called <span class="hl">invariant under <span class="mx">a</span></span> if <span class="mx">aHa^{-1}=H</span>.</li><li>The <span class="hl">normalizer of <span class="mx">H</span> in <span class="mx">K</span></span> is <span class="mx d">N_K(H)=\{k\in K\mid kHk^{-1}=H\}.</span> For <span class="mx">K=G</span> we write <span class="mx">N(H)=N_G(H)=\{g\in G\mid gHg^{-1}=H\}</span>; clearly <span class="mx">N_K(H)=N_G(H)\cap K</span>.</li></ul></div>
+<div class="box proof"><span class="lab">Proof that <span class="mx">aHa^{-1}\le G</span> and <span class="mx">N_K(H)\le K</span></span>
+<div class="steps"><b><span class="mx">aHa^{-1}</span></b><div><span class="mx">e=aea^{-1}</span>. If <span class="mx">x=ah_1a^{-1},\ y=ah_2a^{-1}</span>, then <span class="mx">xy^{-1}=ah_1a^{-1}\,ah_2^{-1}a^{-1}=a(h_1h_2^{-1})a^{-1}\in aHa^{-1}</span>.</div>
+<b><span class="mx">N_K(H)</span>: nonempty</b><div><span class="mx">eHe^{-1}=H</span>, so <span class="mx">e\in N_K(H)</span>.</div>
+<b>Closed</b><div><span class="mx">k_1,k_2\in N_K(H)</span>: <span class="mx">(k_1k_2)H(k_1k_2)^{-1}=k_1(k_2Hk_2^{-1})k_1^{-1}=k_1Hk_1^{-1}=H</span>.</div>
+<b>Inverse</b><div><span class="mx">kHk^{-1}=H</span>. Multiply by <span class="mx">k^{-1}</span> on the left and <span class="mx">k</span> on the right: <span class="mx">H=k^{-1}Hk</span>, so <span class="mx">k^{-1}\in N_K(H)</span>. <span class="qed">∎</span></div></div><p class="trn"><span class="mx">kHk^{-1}=H</span> bir <b>küme eşitliği</b>: her <span class="mx">h</span> için <span class="mx">khk^{-1}=h</span> demek değil, yalnızca <span class="mx">khk^{-1}\in H</span> ve bütün <span class="mx">H</span> doluyor demek. Faydalı gerçekler: <span class="mx">H\trianglelefteq N(H)</span> ve <span class="mx">H\trianglelefteq G\iff N(H)=G</span>.</p>
+</div>
+<div class="box thm"><span class="lab">Theorem (lecture)</span>
+<p>Let <span class="mx">G</span> be a group and <span class="mx">H,K\le G</span>. The number of distinct conjugates of <span class="mx">H</span> induced by the elements of <span class="mx">K</span> (the subgroups <span class="mx">kHk^{-1}</span>, <span class="mx">k\in K</span>) is <span class="mx d">[K:N_K(H)].</span></p></div>
+<div class="box proof"><span class="lab">Proof</span>
+<div class="steps"><b>Set-up</b><div><span class="mx">\mathcal H=\{kHk^{-1}\mid k\in K\}</span>, <span class="mx">\ \mathcal L=\{kN_K(H)\mid k\in K\}</span>. Define <span class="mx">\varphi:\mathcal H\to\mathcal L,\ \ kHk^{-1}\mapsto kN_K(H)</span>.</div>
+<b>Well defined (⇒) and 1-1 (⇐)</b><div><span class="mx">k_1Hk_1^{-1}=k_2Hk_2^{-1}\iff H=(k_1^{-1}k_2)H(k_2^{-1}k_1)\iff H=(k_1^{-1}k_2)H(k_1^{-1}k_2)^{-1}\iff k_1^{-1}k_2\in N_K(H)\iff k_1N_K(H)=k_2N_K(H)</span>.</div>
+<b>Onto</b><div>Every coset <span class="mx">kN_K(H)</span> is the image of <span class="mx">kHk^{-1}</span>.</div>
+<b>Conclude</b><div><span class="mx">|\mathcal H|=|\mathcal L|=[K:N_K(H)]</span>. <span class="qed">∎</span></div></div><p class="trn">Aynı kalıp üçüncü kez: <span class="mx">|[a]|=[G:G_a]</span>, <span class="mx">|\operatorname{Cl}(a)|=[G:C(a)]</span>, şimdi <span class="mx">|\{kHk^{-1}\}|=[K:N_K(H)]</span>. Üçü de "yörünge = sabitleyicinin indeksi"; burada <span class="mx">K</span>, alt grupların kümesi üzerine eşlenikle etki ediyor. Özellikle <span class="mx">K=G</span>: <span class="mx">H</span>’nin eşlenik sayısı <span class="mx">[G:N(H)]</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example — the conjugates of <span class="mx">H=\{(1),(1\,2)\}</span> in <span class="mx">S_3</span></span>
+<div class="steps"><b>Conjugates</b><div><span class="mx">gHg^{-1}=\{(1),(g(1)\,g(2))\}</span>: <span class="mx">\ \{(1),(1\,2)\},\ \{(1),(1\,3)\},\ \{(1),(2\,3)\}</span>: three subgroups.</div>
+<b>Normalizer</b><div><span class="mx">gHg^{-1}=H\iff g(1\,2)g^{-1}=(1\,2)\iff g\in\{(1),(1\,2)\}</span>: <span class="mx">\ N(H)=H</span>.</div>
+<b>Theorem</b><div><span class="mx">[S_3:N(H)]=6/2=3</span> ✓</div>
+<b><span class="mx">K=A_3</span></b><div><span class="mx">N_{A_3}(H)=N(H)\cap A_3=\{(1)\}</span>, <span class="mx">\ [A_3:\{(1)\}]=3</span>: the three conjugates are already obtained with elements of <span class="mx">A_3</span>.</div></div>
+<p class="trn"><span class="mx">H</span> normal olsaydı tek eşleniği kendisi olurdu: <span class="mx">[G:N(H)]=1\iff N(H)=G\iff H\trianglelefteq G</span>.</p></div>
+<div class="box prac"><span class="lab">Practice — normalizers</span>
+<div class="pq"><span class="no">Q10.</span>Let <span class="mx">H\le G</span> with <span class="mx">|G|=24</span> and <span class="mx">|N(H)|=6</span>. How many conjugates does <span class="mx">H</span> have? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><span class="ans"><span class="mx">[G:N(H)]=24/6=4</span></span>
+<p class="trn"><span class="mx">H\subseteq N(H)</span> olduğundan <span class="mx">|H|</span> ayrıca 6’yı böler.</p></div></details></div>
+<div class="pq"><span class="no">Q11.</span>Find <span class="mx">|N(H)|</span> in <span class="mx">S_4</span> for <span class="mx">H=\langle(1\,2\,3)\rangle</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Conjugates</b><div>The subgroups generated by 3-cycles: 8 three-cycles, two in each subgroup, so <span class="mx">4</span> subgroups; all conjugate (same cycle type).</div>
+<b>Normalizer</b><div><span class="mx">[S_4:N(H)]=4\Rightarrow|N(H)|=24/4=6</span></div></div><span class="ans"><span class="mx">|N(H)|=6</span>; <span class="mx">\ N(H)=\{\sigma\mid\sigma(4)=4\}\simeq S_3</span></span>
+<p class="trn"><span class="mx">S_3</span> (4’ü sabitleyenler) <span class="mx">\langle(1\,2\,3)\rangle</span>’yi normal alt grup olarak içerir, yani <span class="mx">N(H)</span>’nin içindedir; mertebesi 6 olduğundan eşittir.</p></div></details></div>
+<div class="pq"><span class="no">Q12.</span>Let <span class="mx">G</span> be finite and <span class="mx">H</span> a proper subgroup. Show that <span class="mx">G\ne\bigcup_{g\in G}gHg^{-1}</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Number</b><div><span class="mx">H</span> has <span class="mx">[G:N(H)]\le[G:H]</span> conjugates (because <span class="mx">H\subseteq N(H)</span>), each with <span class="mx">|H|</span> elements.</div>
+<b>Overlap</b><div>All conjugates contain <span class="mx">e</span>. So the union has at most <span class="mx">[G:H](|H|-1)+1=|G|-[G:H]+1</span> elements.</div>
+<b>Conclude</b><div><span class="mx">[G:H]\ge2\Rightarrow</span> at most <span class="mx">|G|-1&lt;|G|</span> elements.</div></div><span class="ans">the union is not <span class="mx">G</span></span>
+<p class="trn">Sayma + "hepsi <span class="mx">e</span>’yi paylaşıyor" gözlemi. Bir tek eşlenik bile fazladan sayılınca eşitlik bozuluyor.</p></div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 1.13</span><ul><li><b>Merkezleyici:</b> <span class="mx">C(a)=\{g\mid ga=ag\}\le G</span>; <span class="mx">a\in Z(G)\iff C(a)=G</span>.</li><li><b>Eşleniklik:</b> <span class="mx">b=cac^{-1}</span>; denklik bağıntısı; sınıfı <span class="mx">\operatorname{Cl}(a)=\{gag^{-1}\mid g\in G\}</span>.</li><li><b>Ana teorem:</b> <span class="mx">|\operatorname{Cl}(a)|=[G:C(a)]</span>; ispat <span class="mx">gC(a)\mapsto gag^{-1}</span> (iyi tanımlı, 1-1, örten).</li><li><b>Sınıf denklemi:</b> <span class="mx">|G|=|Z(G)|+\sum_{a\notin Z(G)}[G:C(a)]</span>; terimler <span class="mx">&gt;1</span> ve <span class="mx">|G|</span>’yi böler. <span class="mx">S_3</span>: <span class="mx">1+3+2</span>; <span class="mx">Q_8</span> ve <span class="mx">D_8</span>: <span class="mx">2+2+2+2</span>.</li><li><b>Normalleştirici:</b> <span class="mx">N_K(H)=\{k\in K\mid kHk^{-1}=H\}\le K</span>; <span class="mx">H</span>’nin <span class="mx">K</span> ile elde edilen eşlenik sayısı <span class="mx">[K:N_K(H)]</span>.</li><li><b>Ortak kalıp:</b> yörünge = sabitleyicinin indeksi.</li></ul></div>
+</section>

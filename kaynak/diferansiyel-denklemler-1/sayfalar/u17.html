@@ -1,0 +1,246 @@
+<section class="sheet" id="u17"><div class="tab ">Unit 17 · Konu Anlatımı</div><h2 class="title">17. The Inverse Laplace Transform<small>Ters Laplace dönüşümü · temel formüller · doğrusallık · tam kareye tamamlama · başlangıç değer problemine ilk bakış · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>In Topic 16 we went from <span class="mx">f(t)</span> to <span class="mx">F(s)</span>. To solve a differential equation we must also come <strong>back</strong>: we find <span class="mx">Y(s)</span> by algebra and need the function <span class="mx">y(t)</span> whose transform it is. This way back is the <strong>inverse Laplace transform</strong>.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Türev–integral ilişkisine benzer: türev almayı öğrendikten sonra “türevi bu olan fonksiyon hangisi?” diye sormuştuk. Şimdi soru şu: <strong>“Laplace dönüşümü <span class="mx">F(s)</span> olan fonksiyon hangisi?”</strong></p>
+<p>Yeni bir integral hesabı yok. Tabloyu <strong>sağdan sola</strong> okuyacağız; asıl iş, verilen <span class="mx">F(s)</span>'yi tablodaki kalıplara benzetmek.</p>
+</div>
+
+<h3 class="ch" id="u17-def">17.1 Definition of the inverse Laplace transform <span class="gun">14 Aralık</span></h3>
+<div class="box def"><span class="lab">Definition — inverse Laplace transform</span>
+<p>Let <span class="mx">\mathcal L\{f(t)\}=F(s)</span>. Then the <strong>inverse Laplace transform</strong> of <span class="mx">F</span> is</p>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\{F(s)\}=f(t)</span></div>
+</div>
+<div class="box ex"><span class="lab">Example 1 — reading a transform backwards</span>
+<div class="steps"><b>Forward</b><div><span class="mx">\mathcal L\{e^{2t}\}=\dfrac1{s-2}</span></div>
+<b>Backward</b><div><span class="mx">\mathcal L^{-1}\left\{\dfrac1{s-2}\right\}=e^{2t}</span></div>
+<b>Forward</b><div><span class="mx">\mathcal L\{\cos3t\}=\dfrac s{s^2+9}</span></div>
+<b>Backward</b><div><span class="mx">\mathcal L^{-1}\left\{\dfrac s{s^2+9}\right\}=\cos3t</span></div></div>
+</div>
+<div class="box note"><span class="lab">Is the inverse unique?</span>
+<p>Two <strong>continuous</strong> functions on <span class="mx">[0,\infty)</span> of exponential order with the same transform are equal (Lerch's theorem). So among continuous functions the inverse is unique, and the notation <span class="mx">\mathcal L^{-1}\{F\}=f</span> makes sense.</p>
+<p class="trn">Sürekli fonksiyonlar arasında tek bir cevap vardır. Bir fonksiyonu tek bir noktada değiştirmek integrali değiştirmez; bu yüzden süreksiz fonksiyonlarda teklik yalnızca “süreksizlik noktaları dışında” geçerlidir. Bizim sorularımızda cevap her zaman tek, sürekli fonksiyondur.</p>
+</div>
+<div class="box thm"><span class="lab">Remark — the inverse transform is also linear</span>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\{c_1F_1(s)+c_2F_2(s)\}=c_1\mathcal L^{-1}\{F_1(s)\}+c_2\mathcal L^{-1}\{F_2(s)\}</span></div>
+<p><strong>Why?</strong> Let <span class="mx">f_1=\mathcal L^{-1}\{F_1\}</span>, <span class="mx">f_2=\mathcal L^{-1}\{F_2\}</span>. By the linearity of <span class="mx">\mathcal L</span>,</p>
+<div class="mathblock"><span class="mx d">\mathcal L\{c_1f_1+c_2f_2\}=c_1F_1+c_2F_2</span></div>
+<p>Reading this backwards gives the statement. <span class="mx">\blacksquare</span></p>
+<p class="trn">Toplam terim terim çözülür, sabit dışarı çıkar. <strong>Çarpım ise yine ayrılmaz:</strong> <span class="mx">\mathcal L^{-1}\{F\cdot G\}\ne f\cdot g</span>. Örnek: <span class="mx">\frac1s\cdot\frac1s=\frac1{s^2}</span>'nin tersi <span class="mx">t</span>'dir, <span class="mx">1\cdot1=1</span> değil.</p>
+</div>
+
+<h3 class="ch" id="u17-tab">17.2 Some basic inverse transform formulas <span class="gun">14 Aralık</span></h3>
+<p>Each formula is a formula of Topic 16 read backwards. We only divide by the constant in the numerator.</p>
+<div class="box thm"><span class="lab">1) Powers of <span class="mx">s</span></span>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\left\{\frac1s\right\}=1,\qquad\mathcal L^{-1}\left\{\frac1{s^2}\right\}=t,\qquad\mathcal L^{-1}\left\{\frac1{s^3}\right\}=\frac{t^2}{2!}</span></div>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\left\{\frac1{s^{n+1}}\right\}=\frac{t^n}{n!}\qquad(n=0,1,2,\dots)</span></div>
+<p><strong>Why?</strong> <span class="mx">\mathcal L\{t^n\}=\dfrac{n!}{s^{n+1}}</span>. Divide by the constant <span class="mx">n!</span>: <span class="mx">\ \mathcal L\left\{\dfrac{t^n}{n!}\right\}=\dfrac1{s^{n+1}}</span>.</p>
+</div>
+<div class="box thm"><span class="lab">2) Powers of <span class="mx">s-a</span></span>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\left\{\frac1{s-a}\right\}=e^{at},\qquad\mathcal L^{-1}\left\{\frac1{(s-a)^2}\right\}=e^{at}\,t,\qquad\mathcal L^{-1}\left\{\frac1{(s-a)^3}\right\}=e^{at}\,\frac{t^2}{2!}</span></div>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\left\{\frac1{(s-a)^{n+1}}\right\}=e^{at}\,\frac{t^n}{n!}</span></div>
+<p><strong>Why?</strong> Translation property: <span class="mx">\dfrac1{(s-a)^{n+1}}</span> is <span class="mx">\dfrac1{s^{n+1}}</span> with <span class="mx">s\to s-a</span>, so the function <span class="mx">\dfrac{t^n}{n!}</span> is multiplied by <span class="mx">e^{at}</span>.</p>
+</div>
+<div class="box thm"><span class="lab">3)–6) Quadratic denominators (<span class="mx">a\ne0</span> in 3 and 5)</span>
+<table class="t"><tr><th></th><th><span class="mx">F(s)</span></th><th><span class="mx">\mathcal L^{-1}\{F(s)\}</span></th><th>from</th></tr>
+<tr><td>3)</td><td><span class="mx">\dfrac1{s^2+a^2}</span></td><td><span class="mx">\dfrac1a\sin at</span></td><td><span class="mx">\mathcal L\{\sin at\}=\dfrac a{s^2+a^2}</span></td></tr>
+<tr><td>4)</td><td><span class="mx">\dfrac s{s^2+a^2}</span></td><td><span class="mx">\cos at</span></td><td><span class="mx">\mathcal L\{\cos at\}=\dfrac s{s^2+a^2}</span></td></tr>
+<tr><td>5)</td><td><span class="mx">\dfrac1{s^2-a^2}</span></td><td><span class="mx">\dfrac1a\sinh at</span></td><td><span class="mx">\mathcal L\{\sinh at\}=\dfrac a{s^2-a^2}</span></td></tr>
+<tr><td>6)</td><td><span class="mx">\dfrac s{s^2-a^2}</span></td><td><span class="mx">\cosh at</span></td><td><span class="mx">\mathcal L\{\cosh at\}=\dfrac s{s^2-a^2}</span></td></tr></table>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — sabitler nereden geliyor?</span>
+<ul>
+<li><strong><span class="mx">\frac1a</span> çarpanı:</strong> <span class="mx">\sin at</span>'nin dönüşümünün payında <span class="mx">a</span> vardır. Soruda pay <span class="mx">1</span> ise <span class="mx">a</span> ile çarpıp bölersin: <span class="mx">\frac1{s^2+a^2}=\frac1a\cdot\frac a{s^2+a^2}</span>. <span class="mx">\cos</span> ve <span class="mx">\cosh</span> için buna gerek yoktur, çünkü payları zaten <span class="mx">s</span>.</li>
+<li><strong><span class="mx">\frac1{n!}</span> çarpanı:</strong> aynı nedenle; <span class="mx">\frac1{s^4}=\frac1{3!}\cdot\frac{3!}{s^4}\to\frac{t^3}{3!}</span>.</li>
+<li><strong>Üs bir eksilir:</strong> paydadaki kuvvet <span class="mx">4</span> ise <span class="mx">t</span>'nin kuvveti <span class="mx">3</span>'tür.</li>
+<li><strong><span class="mx">a^2</span>'den <span class="mx">a</span>'ya geç:</strong> payda <span class="mx">s^2+9</span> ise <span class="mx">a=3</span>; <span class="mx">s^2+5</span> ise <span class="mx">a=\sqrt5</span>.</li>
+</ul>
+</div>
+<div class="box warn"><span class="lab">Common mistakes</span>
+<ul><li><span class="mx">\mathcal L^{-1}\left\{\frac1{s^2+9}\right\}=\sin3t</span> ✗ Correct: <span class="mx">\frac13\sin3t</span>.</li>
+<li><span class="mx">\mathcal L^{-1}\left\{\frac1{s^3}\right\}=t^3</span> ✗ Correct: <span class="mx">\frac{t^2}{2!}=\frac{t^2}2</span>.</li>
+<li><span class="mx">\mathcal L^{-1}\left\{\frac1{s+4}\right\}=e^{4t}</span> ✗ Since <span class="mx">s+4=s-(-4)</span>, it is <span class="mx">e^{-4t}</span>.</li></ul>
+<p class="trn">Cevabını her zaman kontrol edebilirsin: bulduğun <span class="mx">f(t)</span>'nin dönüşümünü al, verilen <span class="mx">F(s)</span> çıkmalı. Sınavda birkaç saniye sürer.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — direct use of the formulas</span>
+<div class="pq"><span class="no">A1.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac1{s^5}\right\}</span>, <span class="mx">\mathcal L^{-1}\left\{\frac3{s+2}\right\}</span> and <span class="mx">\mathcal L^{-1}\left\{\frac6{s^2+4}\right\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First</b><div><span class="mx">n+1=5</span>, <span class="mx">n=4</span>: <span class="mx">\dfrac{t^4}{4!}=\dfrac{t^4}{24}</span></div>
+<b>Second</b><div><span class="mx">a=-2</span>: <span class="mx">3e^{-2t}</span></div>
+<b>Third</b><div><span class="mx">a=2</span>: <span class="mx">6\cdot\frac12\sin2t=3\sin2t</span></div></div>
+<p>Check of the third: <span class="mx">3\cdot\frac2{s^2+4}=\frac6{s^2+4}</span> ✓</p>
+</div></details></div>
+<div class="pq"><span class="no">A2.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac s{s^2-16}\right\}</span> and <span class="mx">\mathcal L^{-1}\left\{\frac5{s^2-16}\right\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">a=4</span>. The first is <span class="mx">\cosh4t</span>; the second is <span class="mx">5\cdot\frac14\sinh4t=\frac54\sinh4t</span>.</p>
+</div></details></div>
+<div class="pq"><span class="no">A3.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac{2s+3}{s^2+7}\right\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>1. Split the numerator</b><div><span class="mx">\dfrac{2s+3}{s^2+7}=2\cdot\dfrac s{s^2+7}+3\cdot\dfrac1{s^2+7}</span></div>
+<b>2. <span class="mx">a=\sqrt7</span></b><div>formulas 4) and 3)</div></div>
+<p class="ansbox"><span class="mx">2\cos\sqrt7\,t+\dfrac3{\sqrt7}\sin\sqrt7\,t</span></p>
+<p class="trn">Payda karesel, payında hem <span class="mx">s</span> hem sabit varsa kesri ikiye ayır: <span class="mx">s</span>'li kısım <span class="mx">\cos</span>, sabit kısım <span class="mx">\sin</span> verir.</p>
+</div></details></div>
+<div class="pq"><span class="no">A4.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac1{2s-5}\right\}</span> and <span class="mx">\mathcal L^{-1}\left\{\frac1{4s^2+9}\right\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>First</b><div>Make the coefficient of <span class="mx">s</span> equal to 1: <span class="mx">\dfrac1{2s-5}=\dfrac12\cdot\dfrac1{s-\frac52}</span>, so <span class="mx">\dfrac12e^{5t/2}</span>.</div>
+<b>Second</b><div><span class="mx">\dfrac1{4s^2+9}=\dfrac14\cdot\dfrac1{s^2+\frac94}</span>, <span class="mx">a=\frac32</span>: <span class="mx">\dfrac14\cdot\dfrac23\sin\dfrac{3t}2=\dfrac16\sin\dfrac{3t}2</span></div></div>
+<p class="trn">Formüllerde <span class="mx">s</span> ve <span class="mx">s^2</span>'nin katsayısı <span class="mx">1</span>'dir. Değilse önce paydayı o katsayı parantezine al.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u17-ex">17.3 Using linearity — a complete example <span class="gun">14 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 2 — find <span class="mx">\mathcal L^{-1}\left\{\dfrac4{s-3}-\dfrac{2s}{s^2+49}+\dfrac5{s^2+9}+\dfrac7{(s-3)^4}\right\}</span></span>
+<div class="steps"><b>1. Linearity</b><div><div class="mathblock"><span class="mx d">\begin{aligned}=\;&amp;4\mathcal L^{-1}\left\{\frac1{s-3}\right\}-2\mathcal L^{-1}\left\{\frac s{s^2+7^2}\right\}\\&amp;+5\mathcal L^{-1}\left\{\frac1{s^2+3^2}\right\}+7\mathcal L^{-1}\left\{\frac1{(s-3)^4}\right\}\end{aligned}</span></div></div>
+<b>2. First term</b><div>Formula 2) with <span class="mx">a=3</span>: <span class="mx">\ \mathcal L^{-1}\left\{\dfrac1{s-3}\right\}=e^{3t}</span></div>
+<b>3. Second term</b><div><span class="mx">49=7^2</span>, numerator <span class="mx">s</span> → formula 4) with <span class="mx">a=7</span>: <span class="mx">\ \cos7t</span></div>
+<b>4. Third term</b><div><span class="mx">9=3^2</span>, numerator constant → formula 3) with <span class="mx">a=3</span>: <span class="mx">\ \dfrac13\sin3t</span></div>
+<b>5. Fourth term</b><div><span class="mx">(s-3)^4</span>: <span class="mx">n+1=4</span>, so <span class="mx">n=3</span> and <span class="mx">a=3</span>. Since <span class="mx">\mathcal L\{t^3\}=\dfrac{3!}{s^4}</span>, we have <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^4}\right\}=\dfrac{t^3}{3!}</span>, and the shift gives
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\left\{\frac1{(s-3)^4}\right\}=e^{3t}\,\frac{t^3}{3!}</span></div></div>
+<b>6. Combine</b><div><div class="mathblock"><span class="mx d">4e^{3t}-2\cos7t+5\cdot\frac13\sin3t+7e^{3t}\frac{t^3}{3!}</span></div></div></div>
+<p class="ansbox"><span class="mx">f(t)=4e^{3t}-2\cos7t+\dfrac53\sin3t+\dfrac76\,t^3e^{3t}</span></p>
+</div>
+<div class="box ex"><span class="lab">Check of Example 2</span>
+<p>Transform the answer forward, term by term:</p>
+<div class="steps"><b><span class="mx">4e^{3t}</span></b><div><span class="mx">\dfrac4{s-3}</span> ✓</div>
+<b><span class="mx">-2\cos7t</span></b><div><span class="mx">-\dfrac{2s}{s^2+49}</span> ✓</div>
+<b><span class="mx">\frac53\sin3t</span></b><div><span class="mx">\dfrac53\cdot\dfrac3{s^2+9}=\dfrac5{s^2+9}</span> ✓</div>
+<b><span class="mx">\frac76t^3e^{3t}</span></b><div><span class="mx">\dfrac76\cdot\dfrac{3!}{(s-3)^4}=\dfrac7{(s-3)^4}</span> ✓</div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — terimi görünce ne düşünmeliyim?</span>
+<table class="t"><tr><th>Payda</th><th>Pay</th><th>Sonuç</th></tr>
+<tr><td><span class="mx">s^{n+1}</span></td><td>sabit</td><td><span class="mx">\dfrac{t^n}{n!}</span></td></tr>
+<tr><td><span class="mx">(s-a)^{n+1}</span></td><td>sabit</td><td><span class="mx">e^{at}\dfrac{t^n}{n!}</span></td></tr>
+<tr><td><span class="mx">s^2+a^2</span></td><td><span class="mx">s</span> / sabit</td><td><span class="mx">\cos at</span> / <span class="mx">\dfrac1a\sin at</span></td></tr>
+<tr><td><span class="mx">s^2-a^2</span></td><td><span class="mx">s</span> / sabit</td><td><span class="mx">\cosh at</span> / <span class="mx">\dfrac1a\sinh at</span></td></tr></table>
+<p>Önce <strong>paydaya</strong> bak (hangi aile?), sonra <strong>paya</strong> (<span class="mx">s</span> mi sabit mi?), en son sabit çarpanı düzelt.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — linearity of the inverse</span>
+<div class="pq"><span class="no">B1.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac2s-\frac6{s^4}+\frac1{s+1}\right\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b><span class="mx">\frac2s</span></b><div><span class="mx">2</span></div>
+<b><span class="mx">\frac6{s^4}</span></b><div><span class="mx">6\cdot\dfrac{t^3}{3!}=t^3</span></div>
+<b><span class="mx">\frac1{s+1}</span></b><div><span class="mx">e^{-t}</span></div></div>
+<p class="ansbox"><span class="mx">2-t^3+e^{-t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B2.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac{3s-8}{s^2+4}+\frac5{(s+2)^3}\right\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>1. Split</b><div><span class="mx">3\cdot\dfrac s{s^2+4}-8\cdot\dfrac1{s^2+4}+5\cdot\dfrac1{(s+2)^3}</span></div>
+<b>2. Quadratic part</b><div><span class="mx">a=2</span>: <span class="mx">3\cos2t-8\cdot\frac12\sin2t=3\cos2t-4\sin2t</span></div>
+<b>3. Last part</b><div><span class="mx">n=2</span>, <span class="mx">a=-2</span>: <span class="mx">5e^{-2t}\dfrac{t^2}{2!}</span></div></div>
+<p class="ansbox"><span class="mx">3\cos2t-4\sin2t+\dfrac52t^2e^{-2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B3.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac{(s+1)^2}{s^4}\right\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p>Expand and divide: <span class="mx">\dfrac{s^2+2s+1}{s^4}=\dfrac1{s^2}+\dfrac2{s^3}+\dfrac1{s^4}</span>.</p>
+<p class="ansbox"><span class="mx">t+2\cdot\dfrac{t^2}{2!}+\dfrac{t^3}{3!}=t+t^2+\dfrac{t^3}6</span></p>
+<p class="trn">Payda tek terimliyse payı aç ve her terimi ayrı böl.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u17-kare">17.4 More techniques: shifted numerators and completing the square</h3>
+<p>The formulas of 17.2 together with the translation property <span class="mx">\mathcal L^{-1}\{F(s-a)\}=e^{at}f(t)</span> are enough for every quadratic denominator. These examples show how (extra worked examples).</p>
+<div class="box thm"><span class="lab">Translation property read backwards</span>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\{F(s-a)\}=e^{at}\,\mathcal L^{-1}\{F(s)\}</span></div>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\left\{\frac{s-a}{(s-a)^2+b^2}\right\}=e^{at}\cos bt,\qquad\mathcal L^{-1}\left\{\frac1{(s-a)^2+b^2}\right\}=\frac1be^{at}\sin bt\quad(b\ne0)</span></div>
+</div>
+<div class="box ex"><span class="lab">Example 3 — <span class="mx">\mathcal L^{-1}\left\{\dfrac1{s^2-2s+5}\right\}</span></span>
+<div class="steps"><b>1. Can we factor?</b><div>Discriminant <span class="mx">(-2)^2-4\cdot5=-16\lt0</span>: no real factors, so complete the square.</div>
+<b>2. Complete the square</b><div><span class="mx">s^2-2s+5=(s^2-2s+1)+4=(s-1)^2+2^2</span></div>
+<b>3. Read</b><div><span class="mx">a=1</span>, <span class="mx">b=2</span>: <span class="mx">\ \dfrac1{(s-1)^2+2^2}\to\dfrac12e^t\sin2t</span></div>
+<b>4. Check</b><div>By Example 13 of Topic 16, <span class="mx">\mathcal L\{e^t\sin2t\}=\dfrac2{(s-1)^2+4}</span>; half of it is our <span class="mx">F</span> ✓</div></div>
+<p class="ansbox"><span class="mx">\dfrac12e^t\sin2t</span></p>
+<p class="trn">Tam kareye tamamlama: <span class="mx">s</span>'nin katsayısının yarısının karesini ekle–çıkar. <span class="mx">-2</span>'nin yarısı <span class="mx">-1</span>, karesi <span class="mx">1</span>.</p>
+</div>
+<div class="box ex"><span class="lab">Example 4 — <span class="mx">\mathcal L^{-1}\left\{\dfrac{3s+1}{s^2+4s+13}\right\}</span></span>
+<div class="steps"><b>1. Complete the square</b><div>Half of <span class="mx">4</span> is <span class="mx">2</span>, <span class="mx">2^2=4</span>: <span class="mx">\ s^2+4s+13=(s^2+4s+4)+9=(s+2)^2+3^2</span></div>
+<b>2. Write the numerator with <span class="mx">s+2</span></b><div>The shift is <span class="mx">s\to s+2</span>, so the numerator must contain <span class="mx">s+2</span>, not <span class="mx">s</span>:
+<div class="mathblock"><span class="mx d">3s+1=3(s+2)-6+1=3(s+2)-5</span></div></div>
+<b>3. Split</b><div><div class="mathblock"><span class="mx d">\frac{3s+1}{s^2+4s+13}=3\cdot\frac{s+2}{(s+2)^2+3^2}-5\cdot\frac1{(s+2)^2+3^2}</span></div></div>
+<b>4. Invert</b><div><span class="mx">a=-2</span>, <span class="mx">b=3</span>:
+<div class="mathblock"><span class="mx d">3e^{-2t}\cos3t-5\cdot\frac13e^{-2t}\sin3t</span></div></div></div>
+<p class="ansbox"><span class="mx">e^{-2t}\left(3\cos3t-\dfrac53\sin3t\right)</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — en kritik adım: payı düzenlemek</span>
+<p>Paydada <span class="mx">(s+2)</span> varken payında çıplak <span class="mx">s</span> bırakılamaz. <span class="mx">s=(s+2)-2</span> yazıp payı <span class="mx">(s+2)</span> cinsinden ifade et; artan sabit <span class="mx">\sin</span> terimine gider.</p>
+<p>Kontrol: <span class="mx">3(s+2)-5=3s+6-5=3s+1</span> ✓</p>
+</div>
+<div class="box ex"><span class="lab">Example 5 — <span class="mx">\mathcal L^{-1}\left\{\dfrac s{(s-2)^3}\right\}</span></span>
+<div class="steps"><b>1. Numerator in terms of <span class="mx">s-2</span></b><div><span class="mx">s=(s-2)+2</span></div>
+<b>2. Split</b><div><span class="mx">\dfrac{(s-2)+2}{(s-2)^3}=\dfrac1{(s-2)^2}+\dfrac2{(s-2)^3}</span></div>
+<b>3. Invert</b><div><span class="mx">e^{2t}t+2e^{2t}\dfrac{t^2}{2!}</span></div></div>
+<p class="ansbox"><span class="mx">e^{2t}(t+t^2)</span></p>
+</div>
+<div class="box prac"><span class="lab">Practice — completing the square</span>
+<div class="pq"><span class="no">C1.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac6{s^2+6s+18}\right\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<p><span class="mx">s^2+6s+18=(s+3)^2+9</span>, so <span class="mx">a=-3</span>, <span class="mx">b=3</span>: <span class="mx">6\cdot\frac13e^{-3t}\sin3t</span>.</p>
+<p class="ansbox"><span class="mx">2e^{-3t}\sin3t</span></p>
+</div></details></div>
+<div class="pq"><span class="no">C2.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac s{s^2-6s+10}\right\}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Square</b><div><span class="mx">s^2-6s+10=(s-3)^2+1</span></div>
+<b>Numerator</b><div><span class="mx">s=(s-3)+3</span></div>
+<b>Invert</b><div><span class="mx">e^{3t}\cos t+3e^{3t}\sin t</span></div></div>
+<p class="ansbox"><span class="mx">e^{3t}(\cos t+3\sin t)</span></p>
+</div></details></div>
+<div class="pq"><span class="no">C3.</span>Find <span class="mx">\mathcal L^{-1}\left\{\frac{2s+5}{s^2+2s-8}\right\}</span> in two ways. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Completing the square</b><div><span class="mx">s^2+2s-8=(s+1)^2-3^2</span> and <span class="mx">2s+5=2(s+1)+3</span>. Formulas 5), 6) with a shift: <span class="mx">e^{-t}\left(2\cosh3t+3\cdot\frac13\sinh3t\right)=e^{-t}(2\cosh3t+\sinh3t)</span>.</div>
+<b>Partial fractions</b><div><span class="mx">s^2+2s-8=(s-2)(s+4)</span>. Write <span class="mx">\dfrac{2s+5}{(s-2)(s+4)}=\dfrac A{s-2}+\dfrac B{s+4}</span>, i.e. <span class="mx">2s+5=A(s+4)+B(s-2)</span>. At <span class="mx">s=2</span>: <span class="mx">9=6A</span>, <span class="mx">A=\frac32</span>. At <span class="mx">s=-4</span>: <span class="mx">-3=-6B</span>, <span class="mx">B=\frac12</span>. So <span class="mx">\frac32e^{2t}+\frac12e^{-4t}</span>.</div>
+<b>Compare</b><div><span class="mx">e^{-t}\left(2\cdot\frac{e^{3t}+e^{-3t}}2+\frac{e^{3t}-e^{-3t}}2\right)=\frac32e^{2t}+\frac12e^{-4t}</span> ✓</div></div>
+<p class="trn">Payda gerçek çarpanlara ayrılıyorsa kısmi kesirler genellikle daha kolaydır; ayrılmıyorsa tam kareye tamamla.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u17-ode">17.5 Looking ahead: solving an initial value problem</h3>
+<p>Now both directions are available, so we can already solve a simple initial value problem completely. (Extra example: it puts Topics 15–17 together.)</p>
+<div class="box ex"><span class="lab">Example 6 — <span class="mx">y''+9y=0</span>, <span class="mx">\ y(0)=2</span>, <span class="mx">\ y'(0)=6</span></span>
+<div class="steps"><b>1. Transform</b><div><span class="mx">\mathcal L\{y''\}+9\mathcal L\{y\}=0</span></div>
+<b>2. Derivative formula</b><div><span class="mx">\big(s^2Y-s\,y(0)-y'(0)\big)+9Y=0\ \Longrightarrow\ s^2Y-2s-6+9Y=0</span></div>
+<b>3. Solve for <span class="mx">Y</span></b><div><span class="mx">(s^2+9)Y=2s+6\ \Longrightarrow\ Y=\dfrac{2s+6}{s^2+9}</span></div>
+<b>4. Split</b><div><span class="mx">Y=2\cdot\dfrac s{s^2+9}+6\cdot\dfrac1{s^2+9}</span></div>
+<b>5. Invert</b><div><span class="mx">y=2\cos3t+6\cdot\dfrac13\sin3t=2\cos3t+2\sin3t</span></div>
+<b>6. Check</b><div><span class="mx">y(0)=2</span> ✓; <span class="mx">y'=-6\sin3t+6\cos3t</span>, <span class="mx">y'(0)=6</span> ✓; <span class="mx">y''=-9y</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=2\cos3t+2\sin3t</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — eski yöntemle karşılaştır</span>
+<p>Karakteristik denklemle: <span class="mx">m^2+9=0</span>, <span class="mx">m=\pm3i</span>, <span class="mx">y=c_1\cos3t+c_2\sin3t</span>, sonra başlangıç koşullarından <span class="mx">c_1=2</span>, <span class="mx">3c_2=6</span>. Sonuç aynı. Laplace'ta fark şu: başlangıç koşulları 2. adımda denkleme kendiliğinden girdi; <span class="mx">c_1,c_2</span> hiç ortaya çıkmadı.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — initial value problems</span>
+<div class="pq"><span class="no">D1.</span>Solve <span class="mx">y'+2y=0</span>, <span class="mx">y(0)=3</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Transform</b><div><span class="mx">(sY-3)+2Y=0</span></div>
+<b>Solve</b><div><span class="mx">(s+2)Y=3</span>, <span class="mx">Y=\dfrac3{s+2}</span></div>
+<b>Invert</b><div><span class="mx">y=3e^{-2t}</span></div></div>
+<p>Check: <span class="mx">y(0)=3</span>, <span class="mx">y'=-6e^{-2t}=-2y</span> ✓</p>
+</div></details></div>
+<div class="pq"><span class="no">D2.</span>Solve <span class="mx">y'-y=e^{t}</span>, <span class="mx">y(0)=0</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Transform</b><div><span class="mx">(sY-0)-Y=\dfrac1{s-1}</span></div>
+<b>Solve</b><div><span class="mx">(s-1)Y=\dfrac1{s-1}</span>, so <span class="mx">Y=\dfrac1{(s-1)^2}</span></div>
+<b>Invert</b><div><span class="mx">y=te^t</span></div></div>
+<p>Check: <span class="mx">y'-y=(e^t+te^t)-te^t=e^t</span> ✓</p>
+</div></details></div>
+<div class="pq"><span class="no">D3.</span>Solve <span class="mx">y''+2y'+5y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=1</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Transform</b><div><span class="mx">(s^2Y-s-1)+2(sY-1)+5Y=0</span></div>
+<b>Collect</b><div><span class="mx">(s^2+2s+5)Y=s+3</span></div>
+<b>Square</b><div><span class="mx">Y=\dfrac{s+3}{(s+1)^2+2^2}=\dfrac{s+1}{(s+1)^2+4}+\dfrac2{(s+1)^2+4}</span></div>
+<b>Invert</b><div><span class="mx">y=e^{-t}\cos2t+e^{-t}\sin2t</span></div></div>
+<p>Check: <span class="mx">y(0)=1</span>; <span class="mx">y'(0)=-1+2=1</span> ✓</p>
+<p class="ansbox"><span class="mx">y=e^{-t}(\cos2t+\sin2t)</span></p>
+<p class="trn"><span class="mx">2\mathcal L\{y'\}=2(sY-y(0))</span>: başlangıç değeri parantezin içinde olduğu için o da <span class="mx">2</span> ile çarpılır. <span class="mx">s+1+2=s+3</span>.</p>
+</div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 17. konuda bilmen gerekenler</span>
+<ol>
+<li><strong>Tanım:</strong> <span class="mx">\mathcal L\{f\}=F</span> ise <span class="mx">\mathcal L^{-1}\{F\}=f</span>. Sürekli fonksiyonlar arasında tektir.</li>
+<li><strong>Doğrusal:</strong> <span class="mx">\mathcal L^{-1}\{c_1F_1+c_2F_2\}=c_1f_1+c_2f_2</span>; çarpım ayrılmaz.</li>
+<li><strong>Kuvvetler:</strong> <span class="mx">\frac1{s^{n+1}}\to\frac{t^n}{n!}</span>, <span class="mx">\ \frac1{(s-a)^{n+1}}\to e^{at}\frac{t^n}{n!}</span>.</li>
+<li><strong>Karesel payda:</strong> <span class="mx">\frac1{s^2+a^2}\to\frac1a\sin at</span>, <span class="mx">\frac s{s^2+a^2}\to\cos at</span>, <span class="mx">\frac1{s^2-a^2}\to\frac1a\sinh at</span>, <span class="mx">\frac s{s^2-a^2}\to\cosh at</span>.</li>
+<li><strong>Sıra:</strong> paydaya bak → paya bak → sabiti düzelt → dönüşümünü alıp kontrol et.</li>
+<li><strong><span class="mx">s</span>'nin katsayısı 1 olmalı;</strong> değilse paranteze al.</li>
+<li><strong>Çarpanlara ayrılmayan payda:</strong> tam kareye tamamla, payı da <span class="mx">(s-a)</span> cinsinden yaz.</li>
+</ol>
+</div>
+</section>

@@ -88,7 +88,15 @@
 <div class="mathblock"><span class="mx d">\begin{aligned}\mathcal L\{f\}=F(s)&amp;=\int_0^\infty e^{-st}f(t)\,dt\\&amp;=\lim_{b\to\infty}\int_0^b e^{-st}f(t)\,dt\end{aligned}</span></div>
 <p><span class="mx">\mathcal L\{1\}=\frac1s,\ \mathcal L\{t\}=\frac1{s^2},\ \mathcal L\{t^n\}=\frac{n!}{s^{n+1}}\ (s&gt;0)</span>; <span class="mx">\mathcal L\{e^{at}\}=\frac1{s-a}\ (s&gt;a)</span>; linear. <strong>Exponential order</strong> <span class="mx">\alpha</span>: <span class="mx">|f(t)|\le Me^{\alpha t}</span> for <span class="mx">t\ge T</span>. Piecewise continuous on every <span class="mx">[0,b]</span> + exponential order <span class="mx">\alpha</span> ⇒ <span class="mx">\mathcal L\{f\}</span> exists for <span class="mx">s&gt;\alpha</span>. (<span class="mx">e^{t^2}</span> is not of exponential order.)</p>
 </div>
-<div class="box note"><span class="lab">22 · Integrals you will need</span>
+<div class="box def"><span class="lab">22 · Laplace table and properties</span>
+<div class="mathblock"><span class="mx d">\begin{aligned}\mathcal L\{\sin bt\}&amp;=\frac b{s^2+b^2} &amp; \mathcal L\{\cos bt\}&amp;=\frac s{s^2+b^2}\\\mathcal L\{\sinh at\}&amp;=\frac a{s^2-a^2} &amp; \mathcal L\{\cosh at\}&amp;=\frac s{s^2-a^2}\end{aligned}</span></div>
+<p>(<span class="mx">s\gt0</span> for <span class="mx">\sin,\cos</span>; <span class="mx">s\gt|a|</span> for <span class="mx">\sinh,\cosh</span>.) <strong>Derivative:</strong> <span class="mx">\mathcal L\{f'\}=sF-f(0)</span>, <span class="mx">\ \mathcal L\{f''\}=s^2F-sf(0)-f'(0)</span>. <strong>Translation:</strong> <span class="mx">\mathcal L\{e^{at}f\}=F(s-a)</span>. <strong>Times <span class="mx">t^n</span>:</strong> <span class="mx">\mathcal L\{t^nf\}=(-1)^nF^{(n)}(s)</span>. Products: use an identity first, <span class="mx">\sin^2at=\frac{1-\cos2at}2</span>.</p>
+</div>
+<div class="box def"><span class="lab">23 · Inverse Laplace transform</span>
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\Big\{\frac1{(s-a)^{n+1}}\Big\}=e^{at}\frac{t^n}{n!}</span></div>
+<p><span class="mx">\frac1{s^2+a^2}\to\frac1a\sin at</span>, <span class="mx">\ \frac s{s^2+a^2}\to\cos at</span>, <span class="mx">\ \frac1{s^2-a^2}\to\frac1a\sinh at</span>, <span class="mx">\ \frac s{s^2-a^2}\to\cosh at</span>. Linear. No real factors: complete the square and write the numerator with <span class="mx">s-a</span>: <span class="mx">\ \frac{s-a}{(s-a)^2+b^2}\to e^{at}\cos bt</span>, <span class="mx">\ \frac1{(s-a)^2+b^2}\to\frac1be^{at}\sin bt</span>.</p>
+</div>
+<div class="box note"><span class="lab">24 · Integrals you will need</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span>, <span class="mx">\;\int\tan x\,dx=-\ln|\cos x|</span>, <span class="mx">\;\int\cot x\,dx=\ln|\sin x|</span> <span class="mx">\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|</span>, <span class="mx">\;\int\frac{dx}{\sqrt{1+x^2}}=\ln\big(x+\sqrt{1+x^2}\big)</span> <span class="mx">\int xe^{ax}dx=\left(\frac xa-\frac1{a^2}\right)e^{ax}</span>, <span class="mx">\;\int x^2e^xdx=(x^2-2x+2)e^x</span>, <span class="mx">\;\int\frac{\ln x}{x^2}dx=-\frac{\ln x+1}{x}</span></p>
 </div>
 </div>

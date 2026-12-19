@@ -1,0 +1,35 @@
+<section class="sheet test" id="t16c"><div class="tab te">Test</div>
+<h2 class="title tt">Test 16C · Basic Transforms and Properties <span class="lvl e">Kolay</span></h2>
+<div class="q " id="t16c-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t16c-s1">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{e^{6t}\}</span> and <span class="mx">\mathcal L\{e^{-4t}\}</span>.</p></div>
+<div class="q " id="t16c-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t16c-s2">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{\sin7t\}</span> and <span class="mx">\mathcal L\{\cos7t\}</span>.</p></div>
+<div class="q " id="t16c-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t16c-s3">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{\sinh2t\}</span> and <span class="mx">\mathcal L\{\cosh2t\}</span>.</p></div>
+<div class="q " id="t16c-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t16c-s4">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{5-2\sin3t\}</span>.</p></div>
+<div class="q " id="t16c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t16c-s5">çözüme git ↓</a></div><p>Let <span class="mx">y(0)=4</span> and <span class="mx">\mathcal L\{y\}=Y(s)</span>. Write <span class="mx">\mathcal L\{y'\}</span>.</p></div>
+<div class="q " id="t16c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t16c-s6">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{e^{2t}t^3\}</span>.</p></div>
+<div class="q " id="t16c-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t16c-s7">çözüme git ↓</a></div><p>Find <span class="mx">\mathcal L\{t\,e^{t}\}</span> with the rule <span class="mx">\mathcal L\{tf(t)\}=-F'(s)</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 16C · Basic Transforms and Properties</summary><div class="inner">
+<div class="sol" id="t16c-s1"><a class="goto" href="#t16c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>1. Formula</b><div><span class="mx">\mathcal L\{e^{at}\}=\dfrac1{s-a}</span>, <span class="mx">s\gt a</span></div>
+<b>2. <span class="mx">a=6</span></b><div><span class="mx">\dfrac1{s-6}</span>, <span class="mx">s\gt6</span></div>
+<b>3. <span class="mx">a=-4</span></b><div><span class="mx">\dfrac1{s-(-4)}=\dfrac1{s+4}</span>, <span class="mx">s\gt-4</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac1{s-6}\ (s\gt6),\quad\dfrac1{s+4}\ (s\gt-4)</span></span></div>
+<div class="sol" id="t16c-s2"><a class="goto" href="#t16c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>1. <span class="mx">b=7</span></b><div><span class="mx">s^2+b^2=s^2+49</span></div>
+<b>2. Numerators</b><div><span class="mx">\sin</span>: the constant <span class="mx">b=7</span>; <span class="mx">\ \cos</span>: <span class="mx">s</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac7{s^2+49},\quad\dfrac s{s^2+49}\quad(s\gt0)</span></span></div>
+<div class="sol" id="t16c-s3"><a class="goto" href="#t16c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>1. <span class="mx">a=2</span></b><div>The denominator has a minus sign: <span class="mx">s^2-4</span>.</div>
+<b>2. Numerators</b><div><span class="mx">\sinh</span>: <span class="mx">a=2</span>; <span class="mx">\ \cosh</span>: <span class="mx">s</span></div>
+<b>3. Validity</b><div><span class="mx">s\gt|a|=2</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac2{s^2-4},\quad\dfrac s{s^2-4}\quad(s\gt2)</span></span></div>
+<div class="sol" id="t16c-s4"><a class="goto" href="#t16c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>1. Linearity</b><div><span class="mx">5\mathcal L\{1\}-2\mathcal L\{\sin3t\}</span></div>
+<b>2. Table</b><div><span class="mx">5\cdot\dfrac1s-2\cdot\dfrac3{s^2+9}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac5s-\dfrac6{s^2+9},\ s\gt0</span></span></div>
+<div class="sol" id="t16c-s5"><a class="goto" href="#t16c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>1. Theorem</b><div><span class="mx">\mathcal L\{y'\}=sY-y(0)</span></div>
+<b>2. Put <span class="mx">y(0)=4</span></b><div><span class="mx">sY-4</span></div></div>
+<span class="ansbox"><span class="mx">sY(s)-4</span></span></div>
+<div class="sol" id="t16c-s6"><a class="goto" href="#t16c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>1. Without <span class="mx">e^{2t}</span></b><div><span class="mx">\mathcal L\{t^3\}=\dfrac{3!}{s^4}=\dfrac6{s^4}</span></div>
+<b>2. Shift <span class="mx">a=2</span></b><div><span class="mx">s\to s-2</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac6{(s-2)^4},\ s\gt2</span></span></div>
+<div class="sol" id="t16c-s7"><a class="goto" href="#t16c-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>1. <span class="mx">F</span></b><div><span class="mx">F(s)=\mathcal L\{e^t\}=\dfrac1{s-1}=(s-1)^{-1}</span></div>
+<b>2. Derivative</b><div><span class="mx">F'(s)=-(s-1)^{-2}=-\dfrac1{(s-1)^2}</span></div>
+<b>3. Minus sign</b><div><span class="mx">-F'(s)=\dfrac1{(s-1)^2}</span></div></div>
+<span class="ansbox"><span class="mx">\dfrac1{(s-1)^2},\ s\gt1</span></span></div>
+</div></details></section>

@@ -14,8 +14,8 @@
   <tr><td>2, 3, 5, 7</td><td><span class="mx">\Z_2,\ \Z_3,\ \Z_5,\ \Z_7</span></td><td>prime order ⇒ cyclic (1.5) ⇒ <span class="mx">\Z_p</span> (1.9.5)</td></tr>
   <tr><td>4</td><td><span class="mx">\Z_4</span> or Klein-4 <span class="mx">V_4</span></td><td>1.11.1</td></tr>
   <tr><td>6</td><td><span class="mx">\Z_6</span> or <span class="mx">S_3</span></td><td>1.11.1</td></tr>
-  <tr><td>8</td><td>“?” on the board. Non-commutative ones: <span class="mx">D_8</span>, <span class="mx">Q_8</span></td><td>1.11.2</td></tr></table>
-  <p class="trn">8 mertebeli gruplar tahtada önce “?” olarak kaldı; sonraki derste değişmeli olmayan iki tanesi (<span class="mx">D_8</span>, <span class="mx">Q_8</span>) tanımlandı. Tam liste <span class="pill">Kitaptan ek</span>: üç değişmeli grup <span class="mx">\Z_8,\ \Z_4\times\Z_2,\ \Z_2\times\Z_2\times\Z_2</span> ve iki değişmeli olmayan <span class="mx">D_8,\ Q_8</span>, toplam 5 (ispatı bu derste yok).</p></div>
+  <tr><td>8</td><td>commutative: <span class="mx">\Z_8,\ \Z_4\times\Z_2,\ \Z_2^3</span>; non-commutative: only <span class="mx">D_8</span>, <span class="mx">Q_8</span></td><td>1.11.2, 1.11.5</td></tr></table>
+  <p class="trn">8 mertebeli gruplar tahtada önce “?” olarak kaldı; sonraki derste değişmeli olmayan iki tanesi (<span class="mx">D_8</span>, <span class="mx">Q_8</span>) tanımlandı. Tam liste <span class="pill">Kitaptan ek</span>: üç değişmeli grup <span class="mx">\Z_8,\ \Z_4\times\Z_2,\ \Z_2\times\Z_2\times\Z_2</span> ve iki değişmeli olmayan <span class="mx">D_8,\ Q_8</span>, toplam 5. Değişmeli olmayanların yalnızca bu ikisi olduğu 1.11.5'te ispatlandı; değişmeli üçlü kitaptan.</p></div>
 
   <!-- ============================================================ 1.11.1 -->
   <h4 class="sec" id="n-small-46">1.11.1 Groups of order 4 and 6 <span class="gun">25 Kasım</span><span class="gun">1 Aralık</span></h4>
@@ -164,10 +164,145 @@
   <p class="trn">Sonuç: değişmeli olmayan <span class="mx">2p</span> mertebeli grupta <span class="mx">p</span> mertebeli bütün elemanlar (<span class="mx">p-1</span> tane) aynı alt grupta, geri kalan <span class="mx">p</span> eleman 2 mertebeli. <span class="mx">S_3</span>'te: 2 tane 3-devir, 3 tane transpozisyon.</p></div></details></div>
   </div>
 
+  <!-- ============================================================ 1.11.4 -->
+  <h4 class="sec" id="n-small-dq">1.11.4 <span class="mx">D_8</span> and <span class="mx">Q_8</span> again: permutations, quaternions, subgroups <span class="gun">8 Aralık</span></h4>
+  <div class="box idea"><span class="lab">Idea — the same two groups, new models</span>
+  <p>1.11.2 defined <span class="mx">D_8</span> and <span class="mx">Q_8</span> by generators and relations. This lecture looks at them again in concrete models: <span class="mx">D_8</span> inside <span class="mx">S_4</span> with a different flip, <span class="mx">Q_8</span> as <span class="mx">\{\pm1,\pm i,\pm j,\pm k\}</span>. Then it shows they are different groups and (1.11.5) that they are the <b>only</b> non-commutative groups of order 8.</p>
+  <p class="trn">Dersteki gösterim: dihedral grup “4. dereceden dihedral grup” <span class="mx">D_4</span> diye de yazıldı (karenin 4 köşesi); burada tutarlı olsun diye mertebesine göre <span class="mx">D_8</span> yazıyoruz. İkisi aynı grup.</p></div>
+  <div class="box ex"><span class="lab">Example 1 (lecture) — another flip: <span class="mx">a=(1\,2\,3\,4)</span>, <span class="mx">b=(1\,2)(3\,4)</span></span>
+  <p><span class="mx">b</span> is the flip of the square about the vertical axis (it swaps corners 1↔2 and 3↔4). Check the three relations; products are computed <b>right to left</b>.</p>
+  <div class="steps"><b><span class="mx">o(a)</span></b><div>a 4-cycle: <span class="mx">o(a)=4</span>. Powers: <span class="mx">a^2=(1\,3)(2\,4)</span>, <span class="mx">a^3=(1\,4\,3\,2)</span>.</div>
+  <b><span class="mx">o(b)</span></b><div>product of two disjoint transpositions: <span class="mx">o(b)=\operatorname{lcm}(2,2)=2</span>.</div>
+  <b><span class="mx">ba</span></b><div>first <span class="mx">a</span>, then <span class="mx">b</span>: <span class="mx">1\xrightarrow{a}2\xrightarrow{b}1</span>, <span class="mx">2\xrightarrow{a}3\xrightarrow{b}4</span>, <span class="mx">4\xrightarrow{a}1\xrightarrow{b}2</span>, <span class="mx">3\xrightarrow{a}4\xrightarrow{b}3</span>. So <span class="mx">ba=(2\,4)</span>.</div>
+  <b><span class="mx">a^3b</span></b><div>first <span class="mx">b</span>, then <span class="mx">a^3=(1\,4\,3\,2)</span>: <span class="mx">1\to2\to1</span>, <span class="mx">2\to1\to4</span>, <span class="mx">4\to3\to2</span>, <span class="mx">3\to4\to3</span>. So <span class="mx">a^3b=(2\,4)</span>.</div>
+  <b>Conclude</b><div><span class="mx">ba=a^3b</span> ✓. Hence <span class="mx">\langle(1\,2\,3\,4),(1\,2)(3\,4)\rangle\le S_4</span> is a dihedral group of order 8.</div></div>
+  <table class="t"><tr><th>rotations</th><th><span class="mx">e</span></th><th><span class="mx">a</span></th><th><span class="mx">a^2</span></th><th><span class="mx">a^3</span></th></tr><tr><th>permutation</th><td><span class="mx">(1)</span></td><td><span class="mx">(1\,2\,3\,4)</span></td><td><span class="mx">(1\,3)(2\,4)</span></td><td><span class="mx">(1\,4\,3\,2)</span></td></tr><tr><th>reflections</th><th><span class="mx">b</span></th><th><span class="mx">ab</span></th><th><span class="mx">a^2b</span></th><th><span class="mx">a^3b</span></th></tr><tr><th>permutation</th><td><span class="mx">(1\,2)(3\,4)</span></td><td><span class="mx">(1\,3)</span></td><td><span class="mx">(1\,4)(2\,3)</span></td><td><span class="mx">(2\,4)</span></td></tr></table>
+  <p class="trn">Aynı grup, iki farklı üreteç seçimi: 1.11.2'deki <span class="mx">b=(2\,4)</span> burada <span class="mx">a^3b</span> olarak çıkıyor. Dört yansıma: iki köşegen (<span class="mx">(1\,3)</span>, <span class="mx">(2\,4)</span>) ve iki kenar ortası ekseni (<span class="mx">(1\,2)(3\,4)</span>, <span class="mx">(1\,4)(2\,3)</span>).</p></div>
+  <div class="box def"><span class="lab">The quaternion group as numbers (lecture)</span>
+  <span class="mx d">\begin{gathered}Q_8=\{1,-1,i,-i,j,-j,k,-k\},\qquad i^2=j^2=k^2=-1,\\ ij=k,\ jk=i,\ ki=j,\qquad ji=-k,\ kj=-i,\ ik=-j.\end{gathered}</span>
+  <p>Take <span class="mx">a=i</span>, <span class="mx">b=j</span>. Then <span class="mx">o(i)=4</span> (<span class="mx">i^2=-1,\ i^4=1</span>), <span class="mx">i^2=-1=j^2</span>, and <span class="mx">a^3b=i^3j=(-i)j=-k=ji=ba</span> ✓. So it satisfies the definition of 1.11.2, with
+  <span class="mx">a^2=-1</span>, <span class="mx">a^3=-i</span>, <span class="mx">ab=k</span>, <span class="mx">a^2b=-j</span>, <span class="mx">a^3b=-k</span>.</p>
+  <p class="trn">Hafıza kuralı: <span class="mx">i\to j\to k\to i</span> çemberinde ok yönünde çarpım pozitif (<span class="mx">ij=k</span>), ters yönde negatif (<span class="mx">ji=-k</span>).</p></div>
+  <div class="box ex"><span class="lab">Multiplication table of <span class="mx">Q_8</span> (row · column)</span>
+  <table class="t"><tr><th>·</th><th>1</th><th>−1</th><th>i</th><th>−i</th><th>j</th><th>−j</th><th>k</th><th>−k</th></tr>
+  <tr><th>1</th><td>1</td><td>−1</td><td>i</td><td>−i</td><td>j</td><td>−j</td><td>k</td><td>−k</td></tr>
+  <tr><th>−1</th><td>−1</td><td>1</td><td>−i</td><td>i</td><td>−j</td><td>j</td><td>−k</td><td>k</td></tr>
+  <tr><th>i</th><td>i</td><td>−i</td><td>−1</td><td>1</td><td>k</td><td>−k</td><td>−j</td><td>j</td></tr>
+  <tr><th>−i</th><td>−i</td><td>i</td><td>1</td><td>−1</td><td>−k</td><td>k</td><td>j</td><td>−j</td></tr>
+  <tr><th>j</th><td>j</td><td>−j</td><td>−k</td><td>k</td><td>−1</td><td>1</td><td>i</td><td>−i</td></tr>
+  <tr><th>−j</th><td>−j</td><td>j</td><td>k</td><td>−k</td><td>1</td><td>−1</td><td>−i</td><td>i</td></tr>
+  <tr><th>k</th><td>k</td><td>−k</td><td>j</td><td>−j</td><td>−i</td><td>i</td><td>−1</td><td>1</td></tr>
+  <tr><th>−k</th><td>−k</td><td>k</td><td>−j</td><td>j</td><td>i</td><td>−i</td><td>1</td><td>−1</td></tr></table>
+  <p class="trn">Tablo simetrik değil (ör. <span class="mx">ij=k</span> ama <span class="mx">ji=-k</span>): grup değişmeli değil. <span class="mx">\pm1</span> satır ve sütunları her elemanla değişiyor: merkez <span class="mx">\{\pm1\}</span>.</p></div>
+  <div class="box ex"><span class="lab">Example 2 (lecture) — subgroups of <span class="mx">Q_8</span></span>
+  <div class="steps"><b>Orders</b><div><span class="mx">o(1)=1</span>, <span class="mx">o(-1)=2</span>, and <span class="mx">\pm i,\pm j,\pm k</span> all have order 4 (each squares to <span class="mx">-1</span>).</div>
+  <b>Order 2</b><div>a subgroup of order 2 is <span class="mx">\{1,x\}</span> with <span class="mx">o(x)=2</span>; only <span class="mx">x=-1</span>: <span class="mx">\langle-1\rangle=\{1,-1\}</span>.</div>
+  <b>Order 4</b><div>it contains an element of order 4 or is Klein-4. Klein-4 needs three elements of order 2, but <span class="mx">Q_8</span> has only one. So it is cyclic, generated by an element of order 4: <span class="mx">\langle i\rangle=\{\pm1,\pm i\}</span>, <span class="mx">\langle j\rangle=\{\pm1,\pm j\}</span>, <span class="mx">\langle k\rangle=\{\pm1,\pm k\}</span> (note <span class="mx">\langle-i\rangle=\langle i\rangle</span>).</div>
+  <b>Lattice</b><div>orders 1, 2, 4, 8 by Lagrange; altogether 6 subgroups:</div></div>
+  <div class="figrow" style="text-align:center"><svg viewBox="0 0 300 200" width="300" height="200" role="img" aria-label="Q8 alt grup kafesi">
+  <g font-size="14" fill="currentColor" text-anchor="middle" font-family="serif">
+  <line x1="150" y1="28" x2="60" y2="78" stroke="currentColor"/><line x1="150" y1="28" x2="150" y2="78" stroke="currentColor"/><line x1="150" y1="28" x2="240" y2="78" stroke="currentColor"/>
+  <line x1="60" y1="98" x2="150" y2="138" stroke="currentColor"/><line x1="150" y1="98" x2="150" y2="138" stroke="currentColor"/><line x1="240" y1="98" x2="150" y2="138" stroke="currentColor"/>
+  <line x1="150" y1="158" x2="150" y2="178" stroke="currentColor"/>
+  <text x="150" y="22">Q₈</text><text x="60" y="94">⟨i⟩</text><text x="150" y="94">⟨j⟩</text><text x="240" y="94">⟨k⟩</text>
+  <text x="150" y="154">⟨−1⟩</text><text x="150" y="194">{1}</text></g></svg></div>
+  <p class="trn">Her 4 mertebeli alt grup <span class="mx">-1</span>'i içeriyor; tek 2 mertebeli alt grup <span class="mx">\{\pm1\}</span> bütün zincirlerin ortasında. Hepsi normal (indeks 2 ya da merkezde), ama grup değişmeli değil: 1.11.2, D3.</p></div>
+  <div class="box ex"><span class="lab">Example 3 (lecture) — why <span class="mx">D_8\not\simeq Q_8</span>, by counting</span>
+  <table class="t"><tr><th>order</th><th>1</th><th>2</th><th>4</th></tr>
+  <tr><th><span class="mx">D_8</span></th><td><span class="mx">e</span></td><td><span class="mx">a^2,\ b,\ ab,\ a^2b,\ a^3b</span> (5)</td><td><span class="mx">a,\ a^3</span> (2)</td></tr>
+  <tr><th><span class="mx">Q_8</span></th><td><span class="mx">1</span></td><td><span class="mx">-1</span> (1)</td><td><span class="mx">\pm i,\ \pm j,\ \pm k</span> (6)</td></tr></table>
+  <div class="steps"><b>Suppose</b><div><span class="mx">f:D_8\to Q_8</span> is an isomorphism.</div>
+  <b>Orders are kept</b><div><span class="mx">o(f(x))=o(x)</span> for every <span class="mx">x</span> (1.9.4), and <span class="mx">f</span> is a bijection, so it sends the 5 elements of order 2 to 5 distinct elements of order 2.</div>
+  <b>Contradiction</b><div><span class="mx">Q_8</span> has only one element of order 2. So no such <span class="mx">f</span>: <span class="mx">D_8\not\simeq Q_8</span>. <span class="qed">∎</span></div></div>
+  <p class="trn">İzomorfizma mertebe korur; mertebelere göre eleman sayıları farklıysa gruplar izomorf olamaz. Bu sayım sınavda en hızlı yol.</p></div>
+  <div class="box ex"><span class="lab">Example 4 (lecture) — computing with the relations</span> Write <span class="mx">x=a^2b^2a</span> and <span class="mx">y=ba^2ba</span> in the form <span class="mx">a^ib^j</span>, in <span class="mx">D_8</span> and in <span class="mx">Q_8</span>.
+  <div class="steps"><b>Tool</b><div><span class="mx">ba^i=a^{-i}b=a^{4-i}b</span> (in both groups), in particular <span class="mx">ba^2=a^2b</span>: <span class="mx">a^2</span> commutes with <span class="mx">b</span>.</div>
+  <b><span class="mx">x</span> in <span class="mx">D_8</span></b><div><span class="mx">b^2=e</span>: <span class="mx">x=a^2\,e\,a=a^3</span>.</div>
+  <b><span class="mx">x</span> in <span class="mx">Q_8</span></b><div><span class="mx">b^2=a^2</span>: <span class="mx">x=a^2a^2a=a^5=a</span>. (Check with numbers: <span class="mx">(-1)(-1)i=i</span> ✓.)</div>
+  <b><span class="mx">y</span> in <span class="mx">D_8</span></b><div><span class="mx">y=(ba^2)ba=a^2b\,ba=a^2b^2a=a^3</span> (same as <span class="mx">x</span>).</div>
+  <b><span class="mx">y</span> in <span class="mx">Q_8</span></b><div><span class="mx">y=a^2b^2a=a</span>. Check: <span class="mx">j(-1)j\,i=-j^2i=i</span> ✓.</div></div>
+  <span class="ans"><span class="mx">D_8</span>: <span class="mx">x=y=a^3</span>; <span class="mx">Q_8</span>: <span class="mx">x=y=a</span></span></div>
+  <div class="box prac"><span class="lab">Practice — the two models</span>
+  <div class="pq"><span class="no">D4.</span>In <span class="mx">Q_8</span>, compute <span class="mx">(ij)^2</span>, <span class="mx">i^{-1}ji</span> and <span class="mx">(jk)^{-1}</span>. <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">(ij)^2</span></b><div><span class="mx">=k^2=-1</span>.</div>
+  <b><span class="mx">i^{-1}ji</span></b><div><span class="mx">i^{-1}=-i</span> (since <span class="mx">i(-i)=-i^2=1</span>). <span class="mx">ji=-k</span>, so <span class="mx">(-i)(-k)=ik=-j</span>.</div>
+  <b><span class="mx">(jk)^{-1}</span></b><div><span class="mx">jk=i</span>, so <span class="mx">(jk)^{-1}=i^{-1}=-i</span>. (Also <span class="mx">k^{-1}j^{-1}=(-k)(-j)=kj=-i</span> ✓.)</div></div>
+  <span class="ans"><span class="mx">-1,\ -j,\ -i</span></span>
+  <p class="trn">Tersi kolay: <span class="mx">\pm i,\pm j,\pm k</span> için tersi işaret değiştirmek (<span class="mx">x^{-1}=-x</span>), çünkü <span class="mx">x^2=-1</span>.</p></div></details></div>
+  <div class="pq"><span class="no">D5.</span>With <span class="mx">a=(1\,2\,3\,4)</span>, <span class="mx">b=(1\,2)(3\,4)</span>, compute <span class="mx">ab</span> as a permutation and verify <span class="mx">(ab)^2=e</span>. <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Right to left</b><div>first <span class="mx">b</span>, then <span class="mx">a</span>: <span class="mx">1\to2\to3</span>, <span class="mx">3\to4\to1</span>, <span class="mx">2\to1\to2</span>, <span class="mx">4\to3\to4</span>.</div>
+  <b>Result</b><div><span class="mx">ab=(1\,3)</span>, a transposition, so <span class="mx">(ab)^2=e</span>.</div>
+  <b>With relations</b><div><span class="mx">(ab)^2=a(ba)b=a\cdot a^3b\cdot b=a^4b^2=e</span> ✓.</div></div>
+  <span class="ans"><span class="mx">ab=(1\,3)</span></span></div></details></div>
+  <div class="pq"><span class="no">D6.</span>Find all subgroups of order 4 of <span class="mx">D_8=\langle a,b\rangle</span>. Compare with <span class="mx">Q_8</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Cyclic ones</b><div>need an element of order 4: only <span class="mx">a,a^3</span>, both give <span class="mx">\langle a\rangle=\{e,a,a^2,a^3\}</span>.</div>
+  <b>Klein-4 ones</b><div>three elements of order 2 that multiply to each other. <span class="mx">a^2</span> is central, and <span class="mx">b\cdot a^2b=a^2b^2=a^2</span>. So <span class="mx">\{e,a^2,b,a^2b\}</span> is closed. Likewise <span class="mx">ab\cdot a^3b=a(ba^3)b=a\,ab\,b=a^2</span>, so <span class="mx">\{e,a^2,ab,a^3b\}</span>.</div>
+  <b>No others</b><div>a Klein-4 subgroup without <span class="mx">a^2</span> would contain two reflections <span class="mx">a^ib,a^jb</span> with product <span class="mx">a^ib\,a^jb=a^{i-j}</span> of order 2, i.e. <span class="mx">a^{i-j}=a^2</span>, so <span class="mx">a^2</span> is in it after all.</div>
+  <b>Compare</b><div><span class="mx">D_8</span>: 3 subgroups of order 4 (1 cyclic, 2 Klein). <span class="mx">Q_8</span>: 3 subgroups of order 4, all cyclic.</div></div>
+  <span class="ans"><span class="mx">\langle a\rangle,\ \{e,a^2,b,a^2b\},\ \{e,a^2,ab,a^3b\}</span></span>
+  <p class="trn">Sayılar aynı (3) ama tipleri farklı: bu da <span class="mx">D_8\not\simeq Q_8</span>'in başka bir kanıtı.</p></div></details></div>
+  </div>
+
+  <!-- ============================================================ 1.11.5 -->
+  <h4 class="sec" id="n-small-sinif">1.11.5 The non-commutative groups of order 8 are exactly <span class="mx">D_8</span> and <span class="mx">Q_8</span> <span class="gun">8 Aralık</span></h4>
+  <div class="box thm"><span class="lab">Theorem (lecture)</span> Up to isomorphism there are only two non-commutative groups of order 8: <span class="mx">D_8</span> and <span class="mx">Q_8</span>.</div>
+  <div class="box idea"><span class="lab">Plan of the proof</span> Find an element <span class="mx">a</span> of order 4, take any <span class="mx">b\notin\langle a\rangle</span>, and pin down the two unknowns <span class="mx">bab^{-1}</span> and <span class="mx">b^2</span>: each must lie in <span class="mx">\langle a\rangle</span>, and all but one choice for each leads to a contradiction.
+  <p class="trn">Strateji: iki bilinmeyen var, <span class="mx">bab^{-1}</span> ve <span class="mx">b^2</span>. İkisi de <span class="mx">\langle a\rangle=\{e,a,a^2,a^3\}</span>'te; dörder aday tek tek eleniyor.</p></div>
+  <div class="box proof"><span class="lab">Proof (lecture)</span> Let <span class="mx">G</span> be a non-commutative group, <span class="mx">|G|=8</span>.
+  <div class="steps"><b>Step 1: possible orders</b><div>By Lagrange, <span class="mx">o(x)\mid8</span>, so <span class="mx">o(x)\in\{1,2,4,8\}</span>.</div>
+  <b>Step 2: no order 8</b><div>If some <span class="mx">o(x)=8</span>, then <span class="mx">G=\langle x\rangle</span> is cyclic, hence commutative. ✗</div>
+  <b>Step 3: not all order 2</b><div>If <span class="mx">x^2=e</span> for all <span class="mx">x</span>, then for any <span class="mx">x,y</span>: <span class="mx">xy=(xy)^{-1}=y^{-1}x^{-1}=yx</span>, so <span class="mx">G</span> is commutative. ✗</div>
+  <b>Step 4: an element of order 4</b><div>So there is <span class="mx">a\in G</span> with <span class="mx">o(a)=4</span>. Let <span class="mx">H=\langle a\rangle=\{e,a,a^2,a^3\}</span>.</div>
+  <b>Step 5: <span class="mx">H\trianglelefteq G</span></b><div><span class="mx">[G:H]=8/4=2</span>, and a subgroup of index 2 is normal (1.6). Take <span class="mx">b\in G\setminus H</span>; then <span class="mx">G=H\cup bH=\{e,a,a^2,a^3,b,ba,ba^2,ba^3\}</span> and <span class="mx">G=\langle a,b\rangle</span>.</div>
+  <b>Step 6: <span class="mx">bab^{-1}\in H</span></b><div>by normality. Also <span class="mx">o(bab^{-1})=o(a)=4</span> (conjugation <span class="mx">\theta_b</span> is an automorphism, 1.10.4). Check the four candidates:
+  <ul><li><span class="mx">bab^{-1}=e\Rightarrow ba=b\Rightarrow a=e</span> ✗</li>
+  <li><span class="mx">bab^{-1}=a\Rightarrow ba=ab</span>; then <span class="mx">b</span> commutes with <span class="mx">a</span>, and <span class="mx">G=\langle a,b\rangle</span> would be commutative ✗</li>
+  <li><span class="mx">bab^{-1}=a^2</span>: order 2, but it must be 4 ✗ (directly: squaring, <span class="mx">ba^2b^{-1}=a^4=e\Rightarrow a^2=e</span>)</li>
+  <li><span class="mx">bab^{-1}=a^3</span> ✓</li></ul>
+  So <span class="mx">bab^{-1}=a^3</span>, i.e. <span class="hl"><span class="mx">ba=a^3b</span></span>.</div>
+  <b>Step 7: <span class="mx">b^2\in H</span></b><div><span class="mx">G/H=\{H,bH\}</span> has order 2, so <span class="mx">(bH)^2=b^2H=H</span>, i.e. <span class="mx">b^2\in H</span>.</div>
+  <b>Step 8: candidates for <span class="mx">b^2</span></b><div>
+  <ul><li><span class="mx">b^2=a</span> or <span class="mx">b^2=a^3</span>: then <span class="mx">o(b^2)=4</span>, so <span class="mx">o(b)=8</span> (as <span class="mx">b^8=e</span>, <span class="mx">b^4\ne e</span>). By Step 2 ✗</li>
+  <li><span class="mx">b^2=e</span>: <span class="mx">o(a)=4,\ o(b)=2,\ ba=a^3b</span>: <span class="mx">G</span> is the dihedral group <span class="mx">D_8</span>.</li>
+  <li><span class="mx">b^2=a^2</span>: <span class="mx">o(a)=4,\ a^2=b^2,\ ba=a^3b</span>: <span class="mx">G</span> is the quaternion group <span class="mx">Q_8</span>.</li></ul></div>
+  <b>Step 9: isomorphism</b><div>In both cases <span class="mx">G=\{a^ib^j\}</span> and the relations decide every product (1.11.2), so the multiplication table is the same as that of <span class="mx">D_8</span> resp. <span class="mx">Q_8</span>: <span class="mx">G\simeq D_8</span> or <span class="mx">G\simeq Q_8</span>. And <span class="mx">D_8\not\simeq Q_8</span> (1.11.4). <span class="qed">∎</span></div></div>
+  <p class="trn">Özet zinciri: mertebe 8 yok (devirli olurdu) → hepsi 2 değil (değişmeli olurdu) → <span class="mx">o(a)=4</span> → <span class="mx">\langle a\rangle</span> indeks 2, normal → <span class="mx">bab^{-1}=a^3</span> → <span class="mx">b^2\in\{e,a^2\}</span> → <span class="mx">D_8</span> ya da <span class="mx">Q_8</span>.</p></div>
+  <div class="box note"><span class="lab">Why <span class="mx">a^2b=ba^2</span> matters in Step 8</span> If <span class="mx">b^2=a^k</span>, then <span class="mx">b</span> commutes with <span class="mx">b^2=a^k</span>, so <span class="mx">ba^k=a^kb</span>. But <span class="mx">ba^k=a^{3k}b</span>, so <span class="mx">a^{2k}=e</span>, i.e. <span class="mx">k</span> even. This is a second way to rule out <span class="mx">b^2=a,a^3</span>.
+  <p class="trn">İkinci yol: <span class="mx">b</span> kendi karesiyle her zaman değişir; bu, <span class="mx">b^2</span>'nin <span class="mx">a</span>'nın çift kuvveti olmasını zorluyor.</p></div>
+  <div class="box ex"><span class="lab">Complete list of groups of order 8</span>
+  <table class="t"><tr><th></th><th>groups</th><th>elements of order 2</th><th>of order 4</th><th>of order 8</th></tr>
+  <tr><td rowspan="3">commutative <span class="pill">Kitaptan ek</span></td><td><span class="mx">\Z_8</span></td><td>1</td><td>2</td><td>4</td></tr>
+  <tr><td><span class="mx">\Z_4\times\Z_2</span></td><td>3</td><td>4</td><td>0</td></tr>
+  <tr><td><span class="mx">\Z_2\times\Z_2\times\Z_2</span></td><td>7</td><td>0</td><td>0</td></tr>
+  <tr><td rowspan="2">non-commutative (1.11.5)</td><td><span class="mx">D_8</span></td><td>5</td><td>2</td><td>0</td></tr>
+  <tr><td><span class="mx">Q_8</span></td><td>1</td><td>6</td><td>0</td></tr></table>
+  <p class="trn">Beş grubun mertebe dağılımları birbirinden farklı; bir grup verildiğinde elemanların mertebesini saymak hangisi olduğunu söyler.</p></div>
+  <div class="box prac"><span class="lab">Practice — classification</span>
+  <div class="pq"><span class="no">C1.</span>Is <span class="mx">\langle(1\,2\,3\,4),(1\,3)\rangle\le S_4</span> isomorphic to <span class="mx">D_8</span> or to <span class="mx">Q_8</span>? <span class="lv e">Easy</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Orders</b><div><span class="mx">a=(1\,2\,3\,4)</span>: 4; <span class="mx">b=(1\,3)</span>: 2.</div>
+  <b><span class="mx">b\notin\langle a\rangle</span></b><div><span class="mx">\langle a\rangle</span> has <span class="mx">(1\,3)(2\,4)</span> but not <span class="mx">(1\,3)</span>, so the group has more than 4 elements; it lies in the 8-element group of Example 1 (<span class="mx">(1\,3)=ab</span> there), so it has order 8.</div>
+  <b>Decide</b><div><span class="mx">Q_8</span> has a single element of order 2, here <span class="mx">b=(1\,3)</span> and <span class="mx">a^2=(1\,3)(2\,4)</span> are two different ones.</div></div>
+  <span class="ans"><span class="mx">D_8</span></span>
+  <p class="trn">Kısa yol: <span class="mx">Q_8</span>'de 2 mertebeli tek eleman var; iki tane bulduysan <span class="mx">Q_8</span> değil.</p></div></details></div>
+  <div class="pq"><span class="no">C2.</span>Let <span class="mx">G</span> be a group of order 8 with exactly one element of order 2. Show that <span class="mx">G\simeq\Z_8</span> or <span class="mx">G\simeq Q_8</span>. <span class="lv m">Medium</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Commutative case</b><div>Count elements of order 2 in the three commutative groups: <span class="mx">\Z_8</span> has 1, <span class="mx">\Z_4\times\Z_2</span> has 3, <span class="mx">\Z_2^3</span> has 7. Only <span class="mx">\Z_8</span>.</div>
+  <b>Non-commutative case</b><div>By 1.11.5, <span class="mx">G\simeq D_8</span> or <span class="mx">Q_8</span>. <span class="mx">D_8</span> has 5 elements of order 2, so <span class="mx">G\simeq Q_8</span>.</div></div>
+  <span class="ans"><span class="mx">\Z_8</span> or <span class="mx">Q_8</span></span></div></details></div>
+  <div class="pq"><span class="no">C3.</span>Let <span class="mx">G</span> be non-commutative of order 8. Show that <span class="mx">|Z(G)|=2</span> and <span class="mx">G/Z(G)\simeq V_4</span>. <span class="lv h">Hard</span>
+  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Use the classification</b><div><span class="mx">G\simeq D_8</span> or <span class="mx">Q_8</span>, both <span class="mx">\{a^ib^j\}</span> with <span class="mx">ba=a^3b</span>.</div>
+  <b><span class="mx">a^2</span> is central</b><div><span class="mx">ba^2=a^6b=a^2b</span>, and <span class="mx">a^2</span> commutes with <span class="mx">a</span>, so with all of <span class="mx">G=\langle a,b\rangle</span>.</div>
+  <b>Nothing else</b><div><span class="mx">a,a^3</span> do not commute with <span class="mx">b</span> (<span class="mx">ba=a^3b\ne ab</span>); <span class="mx">a^ib</span> does not commute with <span class="mx">a</span>: <span class="mx">a\cdot a^ib=a^{i+1}b</span> but <span class="mx">a^ib\cdot a=a^ia^3b=a^{i+3}b</span>, and <span class="mx">a^{i+1}\ne a^{i+3}</span>. So <span class="mx">Z(G)=\{e,a^2\}</span>.</div>
+  <b>Quotient</b><div><span class="mx">|G/Z|=4</span>; <span class="mx">(aZ)^2=a^2Z=Z</span>, <span class="mx">(bZ)^2=b^2Z=Z</span> (as <span class="mx">b^2\in\{e,a^2\}</span>), <span class="mx">(abZ)^2=(ab)^2Z=b^2Z=Z</span>. Not cyclic ⇒ <span class="mx">V_4</span>.</div></div>
+  <span class="ans"><span class="mx">Z(G)=\{e,a^2\}</span>, <span class="mx">G/Z(G)\simeq V_4\simeq\operatorname{Inn}(G)</span></span>
+  <p class="trn">1.10.4 ile bağlantı: <span class="mx">\operatorname{Inn}(D_8)\simeq\operatorname{Inn}(Q_8)\simeq V_4</span>. Ayrıca <span class="mx">G/Z</span> devirli olamazdı, yoksa <span class="mx">G</span> değişmeli olurdu (1.10.3, A3).</p></div></details></div>
+  </div>
+
   <div class="box tr"><span class="lab">Türkçe özet — 1.11</span>
   <ul><li>Asal mertebe ⇒ <span class="mx">\Z_p</span>. 4 elemanlı: <span class="mx">\Z_4</span> ya da <span class="mx">V_4</span>. 6 elemanlı: <span class="mx">\Z_6</span> ya da <span class="mx">S_3=\langle a,b: o(a)=2,\ o(b)=3,\ ab=b^2a\rangle</span>.</li>
   <li>Çift mertebeli grupta 2 mertebeli eleman vardır. Her eleman için <span class="mx">x^2=e</span> ise grup değişmelidir.</li>
   <li><span class="mx">D_8=\langle a,b: o(a)=4,\ o(b)=2,\ ba=a^3b\rangle</span> (karenin simetrileri); <span class="mx">Q_8=\langle a,b: o(a)=4,\ a^2=b^2,\ ba=a^3b\rangle</span>. İkisi de <span class="mx">\{a^ib^j\}</span>, 8 elemanlı, değişmeli değil.</li>
   <li><span class="mx">(a^ib)^2=b^2</span>: <span class="mx">D_8</span>'de 5 tane 2 mertebeli eleman, <span class="mx">Q_8</span>'de sadece 1 ⇒ <span class="mx">Q_8\not\simeq D_8</span>.</li>
+  <li><span class="mx">Q_8=\{\pm1,\pm i,\pm j,\pm k\}</span>, <span class="mx">ij=k,\ ji=-k</span>; alt grupları <span class="mx">\{1\},\ \langle-1\rangle,\ \langle i\rangle,\ \langle j\rangle,\ \langle k\rangle,\ Q_8</span>. <span class="mx">D_8</span> için <span class="mx">a=(1\,2\,3\,4)</span>, <span class="mx">b=(1\,2)(3\,4)</span> de olur (<span class="mx">ba=a^3b=(2\,4)</span>).</li>
+  <li><b>1.11.5:</b> değişmeli olmayan 8 mertebeli grup yalnızca <span class="mx">D_8</span> ya da <span class="mx">Q_8</span>. İspat: <span class="mx">o(a)=4</span> olan <span class="mx">a</span> var; <span class="mx">\langle a\rangle</span> indeks 2 ⇒ normal ⇒ <span class="mx">bab^{-1}=a^3</span>; <span class="mx">b^2\in\langle a\rangle</span> ve <span class="mx">b^2=a^{\pm1}</span> olamaz ⇒ <span class="mx">b^2=e</span> (<span class="mx">D_8</span>) ya da <span class="mx">b^2=a^2</span> (<span class="mx">Q_8</span>).</li>
   <li><span class="mx">|G|=2p</span>: ya değişmeli ya <span class="mx">Z(G)=\{e\}</span>; değişmeli değilse <span class="mx">p</span> mertebeli normal alt grubu var.</li></ul></div>
 </section>

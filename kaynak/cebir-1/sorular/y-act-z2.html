@@ -1,0 +1,7 @@
+<div class="mbdn-soru-metin">
+<p class="part">Q1)</p>
+  <div class="q"><span class="lvl h">zor</span>  State and prove Burnside’s theorem on the number of orbits of a finite group <span class="mx">G</span> acting on a finite nonempty set <span class="mx">S</span>. (You may use <span class="mx">[G:G_a]=|[a]|</span>.)</div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol"><span class="sn">Çözüm</span> Statement: the number of orbits is <span class="mx">k=\frac1{|G|}\sum_{g\in G}F(g)</span>, <span class="mx">F(g)=|\{a\in S\mid ga=a\}|</span>.<br>Proof. Let <span class="mx">T=\{(g,a)\in G\times S\mid ga=a\}</span>. Counting by <span class="mx">g</span>: <span class="mx">|T|=\sum_{g}F(g)</span>. Counting by <span class="mx">a</span>: <span class="mx">|T|=\sum_{a\in S}|G_a|</span>.<br>If <span class="mx">a,b</span> are in the same orbit, then <span class="mx">\frac{|G|}{|G_a|}=|[a]|=|[b]|=\frac{|G|}{|G_b|}</span>, so <span class="mx">|G_a|=|G_b|</span>. Let <span class="mx">[a_1],\dots,[a_k]</span> be the orbits: <span class="mx">\sum_{a\in S}|G_a|=\sum_{i=1}^k|[a_i]|\,|G_{a_i}|=\sum_{i=1}^k\frac{|G|}{|G_{a_i}|}|G_{a_i}|=k|G|</span>.<br>So <span class="mx">\sum_gF(g)=k|G|</span>. ■</div>
+</div>
