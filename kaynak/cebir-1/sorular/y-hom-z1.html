@@ -1,0 +1,7 @@
+<div class="mbdn-soru-metin">
+<p class="part">Q1)</p>
+  <div class="q"><span class="lvl h">zor</span>  Let <span class="mx">G</span> be a finite group and <span class="mx">n</span> an integer such that <span class="mx">(ab)^n=a^nb^n</span> for all <span class="mx">a,b\in G</span>. Let <span class="mx">G^n=\{x^n\mid x\in G\}</span> and <span class="mx">G_n=\{x\in G\mid x^n=e\}</span>. Prove that <span class="mx">G^n</span> and <span class="mx">G_n</span> are normal subgroups of <span class="mx">G</span> and that <span class="mx">|G^n|=[G:G_n]</span>.</div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol"><span class="sn">Çözüm</span> <b>Step 1.</b> Define <span class="mx">f:G\to G</span>, <span class="mx">f(x)=x^n</span>. By hypothesis <span class="mx">f(ab)=(ab)^n=a^nb^n=f(a)f(b)</span>, so <span class="mx">f</span> is a homomorphism. (4p)<br><b>Step 2.</b> <span class="mx">\operatorname{Ker}f=\{x:x^n=e\}=G_n</span>, so <span class="mx">G_n\trianglelefteq G</span>. (4p)<br><b>Step 3.</b> <span class="mx">f(G)=G^n</span> is a subgroup (the image of a homomorphism). It is normal: for <span class="mx">g\in G</span>, <span class="mx">g\,x^n\,g^{-1}=(gxg^{-1})^n\in G^n</span>, because <span class="mx">y\mapsto gyg^{-1}</span> is a homomorphism. (7p)<br><b>Step 4.</b> By the first isomorphism theorem <span class="mx">G/G_n\simeq G^n</span>, so <span class="mx">|G^n|=|G|/|G_n|=[G:G_n]</span>. ■ (5p)</div>
+</div>

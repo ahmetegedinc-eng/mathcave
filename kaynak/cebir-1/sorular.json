@@ -33,6 +33,10 @@
    "ad": "1.8 Basit gruplar & Aₙ"
   },
   {
+   "id": "n-hom",
+   "ad": "1.9 Homomorfizmalar"
+  },
+  {
    "id": "n-isothm",
    "ad": "1.10 İzomorfizma teoremleri & otomorfizmalar"
   },
@@ -646,6 +650,267 @@
    "tur": "teorik",
    "konular": [
     "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-hom-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-hom"
+   ]
+  },
+  {
+   "id": "y-hom-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "n-hom"
+   ]
+  },
+  {
+   "id": "y-hom-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-hom",
+    "n-isothm"
+   ]
+  },
+  {
+   "id": "y-hom-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-hom"
+   ]
+  },
+  {
+   "id": "y-hom-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-hom",
+    "n-small"
+   ]
+  },
+  {
+   "id": "y-hom-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-hom",
+    "n-isothm"
+   ]
+  },
+  {
+   "id": "y-hom-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-hom",
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-hom-dy",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-hom",
+    "n-isothm",
+    "n-small"
+   ]
+  },
+  {
+   "id": "y-isothm-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-isothm"
+   ]
+  },
+  {
+   "id": "y-isothm-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-isothm",
+    "n-cyclic",
+    "n-quot"
+   ]
+  },
+  {
+   "id": "y-isothm-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-isothm"
+   ]
+  },
+  {
+   "id": "y-isothm-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-isothm",
+    "n-quot"
+   ]
+  },
+  {
+   "id": "y-isothm-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-isothm",
+    "n-coset"
+   ]
+  },
+  {
+   "id": "y-small-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-small",
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-small-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-small"
+   ]
+  },
+  {
+   "id": "y-small-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-small",
+    "n-normal"
+   ]
+  },
+  {
+   "id": "y-small-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-small",
+    "n-conj",
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-act-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-act-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-act",
+    "n-simple"
+   ]
+  },
+  {
+   "id": "y-act-dy",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-act",
+    "n-conj",
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-conj-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "n-conj",
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-cauchy-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-cauchy",
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-cauchy-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-cauchy",
+    "n-conj"
+   ]
+  },
+  {
+   "id": "y-cauchy-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-cauchy",
+    "n-conj"
    ]
   }
  ]
