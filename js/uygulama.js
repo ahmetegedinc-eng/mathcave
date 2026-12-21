@@ -154,6 +154,13 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
         m: norm(`${duzTex(k.on)} ${duzTex(k.arka)} ${duzTex(k.not)} ${n ? n.ad : ""} ${k.tur}`), w: 14,
       });
     }
+    for (const p of ISPAT_TAMAMLA) {
+      const d = dersKod(p.d);
+      ogeler.push({
+        tur: "İspat", b: p.ad, a: [d ? d.ad : "", "İspatı tamamla"].filter(Boolean).join(" · "),
+        yol: `#/ispat/${p.d}/${p.kisa}`, m: norm(`${p.ad} ${duzTex(p.ifade)} ispat`), w: 14,
+      });
+    }
     for (const d of HAZIR) {
       for (const [b, id, metin, ust] of d.dizin.konular) {
         ogeler.push({
@@ -189,10 +196,10 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       kap.innerHTML = `<p class="sonuc-yok">“${kacis(sorgu)}” için sonuç bulunamadı.</p>`;
       return;
     }
-    const sira = ["Ders", "Araç", "Formül", "Terim", "Konu"];
+    const sira = ["Ders", "Araç", "Formül", "İspat", "Terim", "Konu"];
     const gruplar = sira.map((t) => [t, sonuclar.filter((s) => s.tur === t)]).filter(([, l]) => l.length);
     kap.innerHTML = gruplar.map(([t, l]) => `
-      <div class="sonuc-grup"><div class="sonuc-grup-ad">${t === "Konu" ? "Konular" : t === "Terim" ? "Terimler" : t === "Formül" ? "Formüller ve teoremler" : t === "Ders" ? "Dersler" : "Araçlar"}</div>
+      <div class="sonuc-grup"><div class="sonuc-grup-ad">${t === "Konu" ? "Konular" : t === "Terim" ? "Terimler" : t === "Formül" ? "Formüller ve teoremler" : t === "İspat" ? "İspatı tamamla" : t === "Ders" ? "Dersler" : "Araçlar"}</div>
       ${l.slice(0, t === "Konu" ? 14 : 6).map((s) => `
         <a class="sonuc" href="${s.yol}"><span class="sonuc-baslik">${kacis(s.b)}</span><span class="sonuc-alt">${kacis(s.a)}</span></a>`).join("")}
       </div>`).join("");
@@ -1956,6 +1963,250 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     return { yokEt: () => { bitti = true; app.removeEventListener("click", tikla); document.removeEventListener("keydown", tus); } };
   }
 
+  // ---------------- ispatı tamamla ----------------
+  // İspatlar js/ispat-tamamla.js'te (ISPAT_TAMAMLA). Kayıt: mbdn.ispat = { "<ispat id>": { k: Kolay en iyi %, z: Zor en iyi %, t: son bitiş (ms) } }
+  // Mod (Kolay: yalnızca seçmeli boşluklar · Zor: + "kendin yaz" adımları) mbdn.ispatmod'da durur, eşitlenmez.
+  const ispatKaydi = () => Depo.oku("mbdn.ispat", {}) || {};
+  const ispatModu = () => (Depo.oku("mbdn.ispatmod", "k") === "z" ? "z" : "k");
+  const ispatYolu = (p) => `#/ispat/${p.d}/${encodeURIComponent(p.kisa)}`;
+  // Metin: $…$ formül, **kalın**, *italik*.
+  const ispatMetni = (metin) => String(metin).split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map((p) => {
+    if ((p.startsWith("$$") && p.length > 4) || (p.startsWith("$") && p.length > 2)) return formulHtml(p);
+    return kacis(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  }).join("");
+  // Bir adımı metin / seçmeli boşluk / yazma boşluğu parçalarına ayırır.
+  const ispatParcala = (adim) => adim.split(/(\[\[[\s\S]+?\]\]|<<[\s\S]+?>>)/).filter((x) => x !== "").map((p) => {
+    if (p.startsWith("[[")) {
+      return { tur: "sec", secenekler: p.slice(2, -2).split(" // ").map((x) => { const [m, ac = ""] = x.split(" ?? "); return { m: m.trim(), ac: ac.trim() }; }) };
+    }
+    if (p.startsWith("<<")) { const [soru, cevap = ""] = p.slice(2, -2).split(" :: "); return { tur: "yaz", soru: soru.trim(), cevap: cevap.trim() }; }
+    return { tur: "metin", m: p };
+  });
+  const ispatBoslukSayisi = (p, mod) => p.adimlar.reduce((n, a) => n + ispatParcala(a).filter((x) => x.tur === "sec" || (mod === "z" && x.tur === "yaz")).length, 0);
+  const karistir = (dizi) => { const a = [...dizi]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const ispatDersleri = () => HAZIR.filter((d) => ISPAT_TAMAMLA.some((p) => p.d === d.kod));
+  const ispatKonuAdi = (p) => {
+    const d = dersKod(p.d), n = d && d.dizin && d.dizin.notlar.find((x) => x.id === p.konu);
+    return n ? n.ad : "";
+  };
+
+  function ispatTamamla([kod, kisa], q) {
+    if (kod && kisa) {
+      const p = ISPAT_TAMAMLA.find((x) => x.d === kod && x.kisa === decodeURIComponent(kisa));
+      if (p) return ispatCoz(p);
+    }
+    return ispatListesi(q);
+  }
+
+  function ispatListesi(q) {
+    document.title = `İspatı tamamla — ${AYARLAR.siteAdi}`;
+    const dersler = ispatDersleri();
+    let ders = (q && q.get("ders")) || "";
+    if (!dersler.some((d) => d.kod === ders)) ders = dersler.length ? dersler[0].kod : "";
+    let mod = ispatModu(), bitti = false;
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <h1>İspatı tamamla</h1>
+        <p class="alt">Sınav usulü yazılmış ispatlarda bazı adımlar boş. Her boşluk için doğru ifadeyi seç.
+          Zor modda bazı adımları da kendin yazıp örnek çözümle karşılaştırırsın. Yalnızca ispat ağırlıklı derslerde var.</p>
+        <div class="ispat-arac">
+          <div class="secim-satir" role="group" aria-label="Ders"><span class="ispat-arac-ad">Ders</span>${dersler.map((d) => `<button type="button" class="filtre" data-ders="${d.kod}">${kacis(d.ad)}</button>`).join("")}</div>
+          <div class="secim-satir" role="group" aria-label="Zorluk"><span class="ispat-arac-ad">Mod</span>
+            <button type="button" class="filtre" data-mod="k" title="Yalnızca seçmeli boşluklar">Kolay</button>
+            <button type="button" class="filtre" data-mod="z" title="Seçmeli boşluklar + kendin yazacağın adımlar">Zor</button>
+          </div>
+        </div>
+        <div id="ispat-ozet"></div>
+      </section>
+      <section class="kap" id="ispat-liste"></section>`;
+    const ciz = () => {
+      if (bitti) return;
+      $$(".ispat-arac [data-ders]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ders === ders)));
+      $$(".ispat-arac [data-mod]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mod === mod)));
+      const liste = ISPAT_TAMAMLA.filter((p) => p.d === ders), kayit = ispatKaydi();
+      const skor = (p) => (kayit[p.id] || {})[mod];
+      const biten = liste.filter((p) => skor(p) != null).length;
+      const sirada = liste.find((p) => skor(p) == null) || [...liste].sort((a, b) => skor(a) - skor(b))[0];
+      $("#ispat-ozet").innerHTML = liste.length ? `
+        <p class="sayac">${liste.length} ispat · ${mod === "z" ? "Zor" : "Kolay"} modda ${biten} tanesini bitirdin</p>
+        ${sirada ? `<a class="buton" href="${ispatYolu(sirada)}">${biten ? "Sıradaki ispat" : "İlk ispattan başla"} →</a>` : ""}` : "";
+      $("#ispat-liste").innerHTML = liste.length ? `
+        <div class="ispat-izgara">${liste.map((p) => {
+          const s = skor(p);
+          return `<a class="ispat-kart" href="${ispatYolu(p)}">
+            <span class="ispat-kart-konu">${kacis(ispatKonuAdi(p))}</span>
+            <div class="ispat-kart-ust"><b>${kacis(p.ad)}</b><span class="ispat-yildiz" title="Sınav önemi">${"★".repeat(p.yildiz)}</span></div>
+            <p class="ispat-kart-ifade">${ispatMetni(p.ifade)}</p>
+            <div class="ispat-kart-alt"><span class="etiket">${ispatBoslukSayisi(p, mod)} boşluk</span>
+              ${s == null ? `<span class="soluk kucuk-metin">çözülmedi</span>` : `<span class="ispat-skor ${s === 100 ? "tam" : ""}">${s === 100 ? "✓ " : ""}%${s}</span>`}</div>
+          </a>`;
+        }).join("")}</div>` : `<p class="sonuc-yok">Bu ders için henüz ispat yok.</p>`;
+    };
+    const tikla = (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.ders) { ders = b.dataset.ders; history.replaceState(null, "", "#/ispat?ders=" + ders); ciz(); }
+      else if (b.dataset.mod) { mod = b.dataset.mod; Depo.yaz("mbdn.ispatmod", mod); ciz(); }
+    };
+    app.addEventListener("click", tikla);
+    ciz();
+    katexYukle().then(ciz, () => {});
+    return { yokEt: () => { bitti = true; app.removeEventListener("click", tikla); } };
+  }
+
+  function ispatCoz(p) {
+    const d = dersKod(p.d);
+    document.title = `${p.ad} — İspatı tamamla — ${AYARLAR.siteAdi}`;
+    const kardes = ISPAT_TAMAMLA.filter((x) => x.d === p.d), sira = kardes.indexOf(p);
+    const onceki = kardes[sira - 1], sonraki = kardes[sira + 1];
+    const konuAdi = ispatKonuAdi(p);
+    let mod = ispatModu(), bitti = false, bos = [], aktif = -1, gosterildi = false, kaydedildi = null;
+    // Boşlukların durumu; mod değişince ya da "Baştan başla"da sıfırlanır.
+    const kur = () => {
+      bos = []; aktif = -1; gosterildi = false; kaydedildi = null;
+      p.adimlar.forEach((a, ai) => ispatParcala(a).forEach((x) => {
+        if (x.tur === "sec") bos.push({ tur: "sec", ai, x, sira: karistir(x.secenekler.map((_, j) => j)), denenen: [], dogru: false });
+        else if (x.tur === "yaz" && mod === "z") bos.push({ tur: "yaz", ai, x, metin: "", acik: false, oz: null });
+      }));
+      aktif = bos.findIndex((b) => b.tur === "sec");
+    };
+    const cozuldu = (b) => (b.tur === "sec" ? b.dogru : b.oz != null);
+    const ilkte = (b) => (b.tur === "sec" ? b.dogru && !b.denenen.length : b.oz === "dogru");
+    app.innerHTML = `
+      <section class="kap sayfa-ust sikisik">
+        <nav class="kirinti" aria-label="Konum"><a href="#/ispat?ders=${p.d}">İspatı tamamla</a><span>›</span><span>${kacis(d ? d.ad : p.d)}</span><span>›</span><span>${sira + 1} / ${kardes.length}</span></nav>
+        <h1 class="ispat-baslik">${kacis(p.ad)} <span class="ispat-yildiz" title="Sınav önemi">${"★".repeat(p.yildiz)}</span></h1>
+        <div class="ispat-arac">
+          <div class="secim-satir" role="group" aria-label="Zorluk"><span class="ispat-arac-ad">Mod</span>
+            <button type="button" class="filtre" data-mod="k" title="Yalnızca seçmeli boşluklar">Kolay</button>
+            <button type="button" class="filtre" data-mod="z" title="Seçmeli boşluklar + kendin yazacağın adımlar">Zor</button>
+          </div>
+          ${konuAdi ? `<a class="kart-konu-git" href="${dersYolu(d, "notlar", p.konu)}">Konu: ${kacis(konuAdi)} →</a>` : ""}
+        </div>
+      </section>
+      <section class="kap ispat-alan" id="ispat-govde"></section>`;
+    const ciz = () => {
+      if (bitti) return;
+      $$(".ispat-arac [data-mod]", app).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mod === mod)));
+      const fikirAcik = $(".ispat-fikir", app) ? $(".ispat-fikir", app).open : false;
+      let n = 0; // boşluk sayacı (bos dizisiyle aynı sırada)
+      const adimlar = p.adimlar.map((a, ai) => {
+        let panel = "";
+        const icerik = ispatParcala(a).map((x) => {
+          if (x.tur === "metin") return ispatMetni(x.m);
+          if (x.tur === "yaz" && mod !== "z") return `<span class="iy-acik">${ispatMetni(x.cevap)}</span>`;
+          const i = n++, b = bos[i], no = `<span class="ib-no">${i + 1}</span>`;
+          if (b.tur === "sec") {
+            if (b.dogru) return `<span class="ib dolu${b.denenen.length ? " hatali" : ""}${gosterildi && !ilkte(b) ? " gosterildi" : ""}">${ispatMetni(x.secenekler[0].m)}</span>`;
+            if (i === aktif) {
+              const son = b.denenen[b.denenen.length - 1];
+              panel = `<div class="ib-panel" role="group" aria-label="Boşluk ${i + 1} seçenekleri">
+                <div class="ib-panel-ust">${no} Boşluğa gelecek ifadeyi seç</div>
+                <div class="ib-secenekler">${b.sira.map((j, k) => {
+                  const yanlis = b.denenen.includes(j);
+                  return `<button type="button" class="ib-secenek${yanlis ? " yanlis" : ""}" data-b="${i}" data-s="${j}"${yanlis ? " disabled" : ""}><kbd>${k + 1}</kbd><span>${ispatMetni(x.secenekler[j].m)}</span></button>`;
+                }).join("")}</div>
+                ${son != null ? `<p class="ib-aciklama">✗ ${x.secenekler[son].ac ? ispatMetni(x.secenekler[son].ac) : "Bu değil, bir daha dene."}</p>` : ""}
+              </div>`;
+            }
+            return `<button type="button" class="ib${i === aktif ? " aktif" : ""}" data-b="${i}" aria-label="Boşluk ${i + 1}">${no}<span class="ib-soru">?</span></button>`;
+          }
+          // yazma boşluğu (Zor mod)
+          return `<div class="iy${b.oz ? " " + b.oz : ""}">
+            <div class="iy-ust">${no} <b>Kendin yaz:</b> ${ispatMetni(x.soru)}</div>
+            ${b.acik ? `${b.metin.trim() ? `<div class="iy-senin"><span class="iy-etiket">Senin cevabın</span>${kacis(b.metin)}</div>` : ""}
+              <div class="iy-cevap"><span class="iy-etiket">Örnek çözüm</span>${ispatMetni(x.cevap)}</div>
+              ${b.oz ? `<div class="iy-sonuc">${b.oz === "dogru" ? "✓ Doğru yazdın" : "✗ Eksik kaldı: örnek çözümü bir kez de kâğıda yaz"}</div>`
+                : `<div class="buton-satir"><button type="button" class="buton kucuk" data-oz="dogru" data-b="${i}">✓ Doğru yazmıştım</button><button type="button" class="buton kucuk ikincil" data-oz="eksik" data-b="${i}">✗ Eksik ya da yanlış</button></div>`}`
+              : `<textarea class="iy-girdi" data-b="${i}" rows="3" placeholder="Bu adımı buraya ya da kâğıda yaz, sonra örnek çözümle karşılaştır…">${kacis(b.metin)}</textarea>
+              <div class="buton-satir"><button type="button" class="buton kucuk ikincil" data-goster="${i}">Örnek çözümü göster</button></div>`}
+          </div>`;
+        }).join("");
+        return `<li><div class="ispat-satir">${icerik}</div>${panel}</li>`;
+      }).join("");
+      const toplam = bos.length, cozulen = bos.filter(cozuldu).length, ilk = bos.filter(ilkte).length;
+      const tamam = toplam > 0 && cozulen === toplam;
+      const yuzde = toplam ? Math.round((100 * ilk) / toplam) : 100;
+      if (tamam && !gosterildi && kaydedildi == null) {
+        const kayit = ispatKaydi(), e = kayit[p.id] || {};
+        kaydedildi = e[mod] == null || yuzde > e[mod];
+        kayit[p.id] = { ...e, [mod]: Math.max(yuzde, e[mod] || 0), t: Date.now() };
+        Depo.yaz("mbdn.ispat", kayit);
+      }
+      $("#ispat-govde").innerHTML = `
+        <div class="panel ispat-ifade"><span class="ispat-etiket">Theorem.</span> ${ispatMetni(p.ifade)}</div>
+        ${p.fikir ? `<details class="ispat-fikir"${fikirAcik ? " open" : ""}><summary>İpucu: ispatın fikri</summary><p>${ispatMetni(p.fikir)}</p></details>` : ""}
+        <div class="ispat-durum">
+          <span>${cozulen} / ${toplam} boşluk</span>
+          <div class="cubuk"><span style="width:${toplam ? (100 * cozulen) / toplam : 0}%"></span></div>
+          <span class="soluk">${ilk} ilk denemede</span>
+        </div>
+        <div class="panel ispat-metin">
+          <span class="ispat-etiket">Proof.</span>
+          <ol class="ispat-adimlar">${adimlar}</ol>
+        </div>
+        ${tamam ? `<div class="panel ispat-sonuc">
+          <h2>${gosterildi ? "Cevaplar gösterildi" : yuzde === 100 ? "Kusursuz! ✓" : "İspat tamamlandı"}</h2>
+          <p class="alt">${gosterildi ? "Bu deneme skora sayılmadı. Bir de kendin çöz." : `${toplam} boşluğun ${ilk} tanesini ilk denemede doğru buldun (%${yuzde}).${kaydedildi ? " Bu ispattaki en iyi skorun." : ""}`}
+            ${mod === "k" && !gosterildi ? " Hazırsan Zor modda adımları kendin yazmayı dene." : ""}</p>
+          ${p.dikkat ? `<div class="ispat-dikkat"><b>Sınavda dikkat.</b> ${ispatMetni(p.dikkat)}</div>` : ""}
+          <div class="buton-satir">
+            ${sonraki ? `<a class="buton" href="${ispatYolu(sonraki)}">Sıradaki ispat →</a>` : `<a class="buton" href="#/ispat?ders=${p.d}">Bütün ispatlar</a>`}
+            <button type="button" class="buton ikincil" data-islem="bastan">Tekrar çöz</button>
+          </div>
+        </div>` : ""}
+        <div class="ispat-alt">
+          <button type="button" class="buton kucuk ikincil" data-islem="bastan">Baştan başla</button>
+          ${tamam ? "" : `<button type="button" class="buton kucuk ikincil" data-islem="goster">Hepsini göster</button>`}
+          <span class="ispat-gezinti">
+            ${onceki ? `<a class="buton kucuk ikincil" href="${ispatYolu(onceki)}">← Önceki</a>` : ""}
+            ${sonraki ? `<a class="buton kucuk ikincil" href="${ispatYolu(sonraki)}">Sonraki →</a>` : ""}
+          </span>
+        </div>`;
+    };
+    const sec = (i, j) => {
+      const b = bos[i];
+      if (!b || b.tur !== "sec" || b.dogru || b.denenen.includes(j)) return;
+      if (j === 0) {
+        b.dogru = true;
+        // Sıradaki çözülmemiş seçmeli boşluğa geç (önce ileri, sonra baştan).
+        const sonra = [...bos.keys()].filter((k) => bos[k].tur === "sec" && !bos[k].dogru);
+        aktif = sonra.find((k) => k > i) ?? sonra[0] ?? -1;
+      } else b.denenen.push(j);
+      ciz();
+    };
+    const tikla = (e) => {
+      const el = e.target.closest("button");
+      if (!el || !app.contains(el)) return;
+      const i = el.dataset.b != null ? +el.dataset.b : -1;
+      if (el.dataset.mod) { if (el.dataset.mod !== mod) { mod = el.dataset.mod; Depo.yaz("mbdn.ispatmod", mod); kur(); ciz(); } }
+      else if (el.dataset.s != null) sec(i, +el.dataset.s);
+      else if (el.dataset.goster != null) { const b = bos[+el.dataset.goster]; b.acik = true; ciz(); }
+      else if (el.dataset.oz) { bos[i].oz = el.dataset.oz; ciz(); }
+      else if (el.dataset.islem === "bastan") { kur(); ciz(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      else if (el.dataset.islem === "goster") {
+        gosterildi = true;
+        bos.forEach((b) => { if (b.tur === "sec" && !b.dogru) { b.dogru = true; b.denenen.push(-1); } if (b.tur === "yaz" && !b.oz) { b.acik = true; b.oz = "eksik"; } });
+        aktif = -1; ciz();
+      } else if (i >= 0 && bos[i] && bos[i].tur === "sec") { aktif = i; ciz(); }
+    };
+    const yaz = (e) => { const t = e.target; if (t.classList && t.classList.contains("iy-girdi")) bos[+t.dataset.b].metin = t.value; };
+    const tus = (e) => {
+      if ((e.target.closest && e.target.closest("input, select, textarea")) || e.metaKey || e.ctrlKey || e.altKey) return;
+      const b = bos[aktif];
+      if (!b || b.tur !== "sec" || b.dogru) return;
+      const k = +e.key;
+      if (k >= 1 && k <= b.sira.length) { e.preventDefault(); sec(aktif, b.sira[k - 1]); }
+    };
+    app.addEventListener("click", tikla);
+    app.addEventListener("input", yaz);
+    document.addEventListener("keydown", tus);
+    kur();
+    ciz();
+    katexYukle().then(ciz, () => {});
+    return { yokEt: () => { bitti = true; app.removeEventListener("click", tikla); app.removeEventListener("input", yaz); document.removeEventListener("keydown", tus); } };
+  }
+
   // ---------------- bu haftanın notları ----------------
   // ders.json'daki "eklendi" tarihi (araç yeni sayfalara kendisi yazar) ve "hafta" numarasına göre.
   const GUN = 86400000;
@@ -2501,6 +2752,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     ["bildir", /^\/bildir\/?$/, bildir],
     ["hatalar", /^\/pratik\/hatalar\/?$/, hataDefteri],
     ["kartlar", /^\/pratik\/kartlar\/?$/, kartlarSayfasi],
+    ["ispat", /^\/ispat(?:\/([^/]+)\/([^/]+))?\/?$/, ispatTamamla],
   ];
   let aktif = null;
   function yonlendir() {

@@ -14,7 +14,7 @@
  *   mbdn.oturum  : Supabase oturumu (eşitlenmez)
  */
 const Hesap = (() => {
-  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi", "mbdn.odak"];
+  const ANAHTARLAR = ["mbdn.ilerleme", "mbdn.son", "mbdn.takvim", "mbdn.sinav", "mbdn.vize", "mbdn.gorulen", "mbdn.grafik", "mbdn.cizim", "mbdn.hatalar", "mbdn.kartlar", "mbdn.ispat", "mbdn.tema", "mbdn.derslerim", "mbdn.yazi", "mbdn.odak"];
 
   // ---- birleştirme (ilk girişte: tarayıcıdaki hesapsız ilerleme + hesaptaki) ----
   const nesne = (x) => x && typeof x === "object" && !Array.isArray(x);
@@ -80,6 +80,19 @@ const Hesap = (() => {
         if (!nesne(yerel) || !nesne(uzak)) return yerel;
         const r = { ...uzak };
         for (const k of Object.keys(yerel)) if (!uzak[k] || (yerel[k].s || 0) >= (uzak[k].s || 0)) r[k] = yerel[k];
+        return r;
+      }
+      case "mbdn.ispat": {
+        // İspatı tamamla: her ispatta iki moddaki en iyi skor ve en son çözüm zamanı kalır.
+        if (!nesne(yerel) || !nesne(uzak)) return yerel;
+        const r = { ...uzak };
+        for (const [id, y] of Object.entries(yerel)) {
+          const u = r[id];
+          if (!nesne(u) || !nesne(y)) { r[id] = nesne(y) ? y : u; continue; }
+          const enIyi = (a, b) => (a == null ? b : b == null ? a : Math.max(a, b));
+          r[id] = { k: enIyi(y.k, u.k), z: enIyi(y.z, u.z), t: Math.max(y.t || 0, u.t || 0) };
+          for (const m of ["k", "z"]) if (r[id][m] == null) delete r[id][m];
+        }
         return r;
       }
       case "mbdn.odak": {

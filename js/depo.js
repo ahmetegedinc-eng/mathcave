@@ -10,6 +10,8 @@
  *   mbdn.cizim    : kalem çizimleri (defterler/defter-kalem.js)
  *   mbdn.hatalar  : { KOD: { "sayfa:sıra": {...} } }  hata defteri (defterler/defter-ek.js yazar)
  *   mbdn.kartlar  : { terim: { k: kutu, t: sonraki tekrar, s: son tekrar } }  tekrar kartları
+ *   mbdn.ispat    : { ispat id: { k: Kolay en iyi %, z: Zor en iyi %, t: son bitiş } }  İspatı tamamla
+ *   mbdn.ispatmod : "k" | "z"  İspatı tamamla modu (eşitlenmez)
  *   mbdn.tema     : "sistem" | "koyu" | "acik"  site ve defterlerin teması (Ayarlar); yoksa koyu
  *   mbdn.gece     : eski defter gece modu tercihi ("1"/"0"); mbdn.tema yoksa defterlerde hâlâ okunur
  *   mbdn.derslerim: [ders kodu…]  Ayarlar → Derslerim (ana sayfa sekmesi, Bu hafta, günün testi)

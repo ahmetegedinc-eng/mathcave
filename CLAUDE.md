@@ -140,6 +140,11 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 - Yeni bir ders eklemek: README.md → "Yeni ders eklemek".
 - Pratik → Tekrar kartları: `js/kartlar.js` (önemli formül ve teoremler; biçim dosyanın başında). Yeni konu
   eklenince o konunun 1–3 temel formül/teoremini kart olarak eklemek iyi olur. Terim sözlüğü (`js/sozluk.js`) ayrı durur.
+- **İspatı tamamla** (üst menü, `#/ispat`, `js/ispat-tamamla.js`): boşluklu sınav ispatları, yalnızca ispat ağırlıklı
+  dersler (şimdilik Cebir 1; sırada Soyut Matematik). Biçim dosyanın başında: `[[doğru // yanlış ?? açıklama // yanlış]]`
+  seçmeli boşluk, `<<ne yazılacak :: örnek çözüm>>` "kendin yaz" adımı (yalnızca Zor mod). Yeni ders eklemek için yalnızca
+  o dersin kodu ve konu id'leriyle `I\`…\`` blokları yaz; ders seçimi kendiliğinden çıkar. İspat id'si `mbdn.ispat` kaydının
+  anahtarıdır (eşitlenir), değiştirme. Sıra = sitedeki sıra (konu sırasıyla yaz).
 - Ayarlar sayfası (`#/ayarlar`, `js/uygulama.js`): tema (`mbdn.tema`: sistem/koyu/açık; site ve defterler ortak, defterdeki ay/güneş düğmesi de bunu yazar),
   Derslerim (`mbdn.derslerim`: ana sayfa sekmesi, Bu hafta, günün testi), notlarda yazı boyutu (`mbdn.yazi`, `defter-ek.js`), yedek/sıfırlama.
   Açık tema `css/stil.css`'teki `html[data-tema="acik"]` değişkenleriyle gelir: yeni stillerde renk sabit yazma, değişken kullan.
