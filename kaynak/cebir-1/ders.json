@@ -295,6 +295,14 @@
       "gizli": false
     },
     {
+      "id": "ps4",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 12,
+      "eklendi": "2026-12-21"
+    },
+    {
       "id": "ps-ek",
       "bolum": "testler",
       "sinav": "1v",

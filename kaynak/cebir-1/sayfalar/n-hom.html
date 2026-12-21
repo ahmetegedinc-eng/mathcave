@@ -39,7 +39,8 @@
 
   <div class="box ex"><span class="lab">Example 3 (lecture) — the exponential</span> <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=e^a</span>. For <span class="mx">a,b\in\R</span>:
   <span class="mx d">f(a+b)=e^{a+b}=e^a\cdot e^b=f(a)\cdot f(b).</span>
-  <p class="trn">Soldaki işlem <b>toplama</b>, sağdaki <b>çarpma</b>. Homomorfizma tanımına <span class="mx">f(a+b)=f(a)\cdot f(b)</span> diye yerleştirmek gerekiyor, <span class="mx">f(a)+f(b)</span> diye değil.</p></div>
+  <p class="trn">Soldaki işlem <b>toplama</b>, sağdaki <b>çarpma</b>. Homomorfizma tanımına <span class="mx">f(a+b)=f(a)\cdot f(b)</span> diye yerleştirmek gerekiyor, <span class="mx">f(a)+f(b)</span> diye değil.</p>
+  <p>The lecture also did this with base 2: <span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(a)=2^a</span>. Since <span class="mx">2^a&gt;0</span>, <span class="mx">f(a)\in\R^+</span>, and <span class="mx">f(a+b)=2^{a+b}=2^a\cdot2^b=f(a)\cdot f(b)</span>. The identity of <span class="mx">(\R^+,\cdot)</span> is <span class="mx">1</span>, so <span class="mx">\operatorname{Ker}f=\{a\in\R\mid 2^a=1\}=\{0\}</span> and <span class="mx">f</span> is one-one (1.9.3).</p></div>
 
   <div class="box warn"><span class="lab">Non-examples</span> <span class="pill">Kitaptan ek</span>
   <ul><li><span class="mx">g:(\Z,+)\to(\Z,+)</span>, <span class="mx">g(a)=a+1</span>: <span class="mx">g(0+0)=1</span> but <span class="mx">g(0)+g(0)=2</span>.</li>
@@ -132,6 +133,22 @@
   <p class="trn">Hatırlatma (1.4): <span class="mx">x^n=e\iff o(x)\mid n</span>. <span class="mx">f(a)</span> en geç <span class="mx">n</span> adımda birime döner, belki daha erken. Örnek: <span class="mx">\Z_6\to\Z_3</span>, <span class="mx">\overline a\mapsto a \bmod 3</span>: <span class="mx">o(\overline1)=6</span>, görüntünün mertebesi <span class="mx">3</span>, ve <span class="mx">3\mid6</span>.</p></div>
   <div class="box note"><span class="lab">Useful consequence</span> <span class="pill">Kitaptan ek</span> By the same computation and (2): <span class="mx">f(a^k)=f(a)^k</span> for <b>every</b> integer <span class="mx">k</span>. So a homomorphism defined on a cyclic group <span class="mx">\langle a\rangle</span> is completely determined by the single value <span class="mx">f(a)</span>.</div>
 
+  <div class="box ex"><span class="lab">Example (lecture) — coprime orders give only the trivial homomorphism</span> Let <span class="mx">G</span> and <span class="mx">H</span> be finite groups with <span class="mx">\gcd(|G|,|H|)=1</span>. Find all homomorphisms <span class="mx">\varphi:G\to H</span>.
+  <div class="steps"><b>Take</b><div>any homomorphism <span class="mx">\varphi:G\to H</span> and any <span class="mx">g\in G</span>. We look at <span class="mx">o(\varphi(g))</span>.</div>
+  <b>In <span class="mx">G</span></b><div><span class="mx">o(\varphi(g))\mid o(g)</span> by (6), and <span class="mx">o(g)\mid|G|</span> by Lagrange. So <span class="mx">o(\varphi(g))\mid|G|</span>.</div>
+  <b>In <span class="mx">H</span></b><div><span class="mx">\varphi(g)\in H</span>, so Lagrange in <span class="mx">H</span> gives <span class="mx">o(\varphi(g))\mid|H|</span>.</div>
+  <b>Both</b><div><span class="mx">o(\varphi(g))</span> divides <span class="mx">|G|</span> and <span class="mx">|H|</span>, so it divides <span class="mx">\gcd(|G|,|H|)=1</span>. Hence <span class="mx">o(\varphi(g))=1</span>, i.e. <span class="mx">\varphi(g)=e_H</span>.</div></div>
+  So the <b>only</b> homomorphism is the trivial one, <span class="mx">g\mapsto e_H</span>. <span class="qed">∎</span>
+  <p class="trn">Görüntünün mertebesi iki taraftan sıkışıyor: kaynağın mertebesini de, hedefin mertebesini de bölmek zorunda. Örneğin <span class="mx">\Z_3\to\Z_4</span>, <span class="mx">S_3\to\Z_5</span> ya da <span class="mx">\Z_{15}\to\Z_8</span> arasında aşikâr olmayan homomorfizma yok.</p></div>
+  <div class="box ex"><span class="lab">Example (lecture) — all homomorphisms <span class="mx">\Z_{12}\to\Z_8</span></span> Determine all homomorphisms <span class="mx">\varphi:\Z_{12}\to\Z_8</span>.
+  <div class="steps"><b>Determined by <span class="mx">\varphi(\overline1)</span></b><div><span class="mx">\Z_{12}=\langle\overline1\rangle</span>. Put <span class="mx">\varphi(\overline1)=\overline k\in\Z_8</span>. For <span class="mx">\overline a\in\Z_{12}</span> (<span class="mx">0\le a\le11</span>): <span class="mx">\varphi(\overline a)=\varphi(\underbrace{\overline1+\cdots+\overline1}_{a})=\underbrace{\varphi(\overline1)+\cdots+\varphi(\overline1)}_{a}=\overline{ak}</span> (mod 8).</div>
+  <b>Order condition</b><div><span class="mx">o(\overline k)\mid o(\overline1)=12</span> by (6), and <span class="mx">o(\overline k)\mid|\Z_8|=8</span> by Lagrange. So <span class="mx">o(\overline k)\mid\gcd(12,8)=4</span>, i.e. <span class="mx">o(\overline k)\in\{1,2,4\}</span>.</div>
+  <b>List them in <span class="mx">\Z_8</span></b><div>order 1: <span class="mx">\overline0</span>; order 2: <span class="mx">\overline4</span>; order 4: <span class="mx">\overline2,\overline6</span>. (The odd <span class="mx">\overline k</span> have order 8 and are excluded.)</div>
+  <b>Well-defined</b><div>If <span class="mx">\overline a=\overline b</span> in <span class="mx">\Z_{12}</span>, then <span class="mx">12\mid a-b</span>. Since <span class="mx">o(\overline k)\mid12</span>, <span class="mx">12\overline k=\overline0</span>, so <span class="mx">(a-b)\overline k=\overline0</span>, i.e. <span class="mx">\overline{ak}=\overline{bk}</span> in <span class="mx">\Z_8</span>.</div>
+  <b>Homomorphism</b><div><span class="mx">\varphi(\overline a+\overline b)=\overline{(a+b)k}=\overline{ak}+\overline{bk}=\varphi(\overline a)+\varphi(\overline b)</span>.</div></div>
+  There are exactly <b>4</b> homomorphisms: <span class="mx">\varphi_1(\overline a)=\overline0</span>, <span class="mx">\varphi_2(\overline a)=\overline{2a}</span>, <span class="mx">\varphi_3(\overline a)=\overline{4a}</span>, <span class="mx">\varphi_4(\overline a)=\overline{6a}</span>. <span class="qed">∎</span>
+  <p class="trn">Neden <span class="mx">\overline k=\overline1</span> olmuyor: <span class="mx">\Z_{12}</span>'de <span class="mx">\overline{12}=\overline0</span>, ama <span class="mx">\overline{12\cdot1}=\overline4\ne\overline0</span> in <span class="mx">\Z_8</span>. Aynı elemana iki farklı değer verilirdi, fonksiyon iyi tanımlı olmazdı. Genel kural: <span class="mx">\Z_m\to\Z_n</span> homomorfizma sayısı <span class="mx">\gcd(m,n)</span>; burada <span class="mx">\gcd(12,8)=4</span>.</p></div>
+
   <div class="box prac"><span class="lab">Practice — properties</span>
   <div class="pq"><span class="no">P1.</span><span class="mx">f:G\to G_1</span> is a homomorphism and <span class="mx">o(a)=10</span>. Which values are possible for <span class="mx">o(f(a))</span>: <span class="mx">1,2,4,5,10</span>? <span class="lv e">Easy</span>
   <details class="qs"><summary>Solution</summary><div class="inner">By (6), <span class="mx">o(f(a))\mid10</span>. <span class="ans"><span class="mx">1,2,5,10</span> (not <span class="mx">4</span>)</span>
@@ -181,6 +198,15 @@
   <b>Homomorphism</b><div><span class="mx">f\big((a,b)+(c,d)\big)=f\big((a+c,b+d)\big)=b+d=f((a,b))+f((c,d))</span></div>
   <b>Kernel</b><div><span class="mx">\{(a,b)\in\Z\times\Z\mid b=0\}=\Z\times\{0\}=\{(a,0)\mid a\in\Z\}</span></div></div>
   <p class="trn">Çekirdek <span class="mx">\{(0,0)\}</span> değil, bu yüzden <span class="mx">f</span> birebir değil: örneğin <span class="mx">f((1,0))=f((0,0))=0</span>. Ama örten: <span class="mx">b=f((0,b))</span>.</p></div>
+
+  <div class="box ex"><span class="lab">Example (lecture) — the power map <span class="mx">a\mapsto a^n</span> on a finite abelian group</span> Let <span class="mx">G</span> be a finite <b>abelian</b> group and <span class="mx">n\in\Z^+</span> with <span class="mx">\gcd(|G|,n)=1</span>. Show that <span class="mx">\varphi:G\to G</span>, <span class="mx">\varphi(a)=a^n</span>, is an isomorphism.
+  <div class="steps"><b>Well-defined</b><div><span class="mx">a=b\Rightarrow a^n=b^n\Rightarrow\varphi(a)=\varphi(b)</span>.</div>
+  <b>Homomorphism</b><div><span class="mx">\varphi(ab)=(ab)^n=a^nb^n=\varphi(a)\varphi(b)</span>, because <span class="mx">G</span> is abelian.</div>
+  <b>Kernel</b><div><span class="mx">\operatorname{Ker}\varphi=\{a\in G\mid a^n=e\}</span>. Let <span class="mx">a\in\operatorname{Ker}\varphi</span>. Then <span class="mx">a^n=e</span> gives <span class="mx">o(a)\mid n</span> (1.4), and Lagrange gives <span class="mx">o(a)\mid|G|</span>.</div>
+  <b>One-one</b><div><span class="mx">o(a)\mid\gcd(|G|,n)=1</span>, so <span class="mx">o(a)=1</span> and <span class="mx">a=e</span>. Thus <span class="mx">\operatorname{Ker}\varphi=\{e\}</span> and <span class="mx">\varphi</span> is one-one by the theorem above.</div>
+  <b>Onto</b><div><span class="mx">G</span> is finite and <span class="mx">\varphi:G\to G</span> is one-one, so <span class="mx">|\varphi(G)|=|G|</span> and <span class="mx">\varphi(G)=G</span>.</div></div>
+  Hence <span class="mx">\varphi</span> is an isomorphism of <span class="mx">G</span> onto itself (an <span class="hl">automorphism</span>, 1.10.3). <span class="qed">∎</span>
+  <p class="trn">İki varsayım da iş görüyor. Değişmelilik <span class="mx">(ab)^n=a^nb^n</span> için lazım. Sonluluk örtenlik için lazım: sonlu bir kümeden kendisine birebir fonksiyon örtendir, ama sonsuz grupta bu bozulur (<span class="mx">\Z</span>'de <span class="mx">x\mapsto3x</span> birebir, örten değil). Örnek: <span class="mx">\Z_{10}</span>'da <span class="mx">x\mapsto3x</span> bir otomorfizma, çünkü <span class="mx">\gcd(10,3)=1</span>.</p></div>
 
   <div class="box def"><span class="lab">Definition (lecture) — natural homomorphism</span> Let <span class="mx">H\trianglelefteq G</span>. The homomorphism
   <span class="mx d">\pi:G\to G/H,\qquad \pi(a)=aH</span>
@@ -250,6 +276,15 @@
   <tr><td><span class="mx">\Z</span> vs <span class="mx">\Q</span></td><td><span class="mx">\Z</span> cyclic, <span class="mx">\Q</span> not</td></tr>
   <tr><td><span class="mx">\Z_5</span> vs <span class="mx">\Z_6</span></td><td>different orders, no bijection at all</td></tr></table>
   <p class="trn">İzomorf olduğunu göstermek için bir fonksiyon kurmak gerekir. İzomorf <b>olmadığını</b> göstermek için korunan bir özelliğin bozulduğunu göstermek yeterli: mertebe, değişmelilik, devirlilik, belli mertebeli eleman sayısı, torsiyon.</p></div>
+
+  <div class="box ex"><span class="lab">Example (lecture) — is <span class="mx">(\Q,+)\simeq(\Q/\Z,+)</span>?</span> Determine whether <span class="mx">\Q\simeq\Q/\Z</span>.
+  <div class="steps"><b><span class="mx">\Q/\Z</span></b><div><span class="mx">\Z\trianglelefteq\Q</span> (<span class="mx">\Q</span> is abelian), and <span class="mx">\Q/\Z=\{r+\Z\mid r\in\Q\}</span> with identity <span class="mx">0+\Z=\Z</span>.</div>
+  <b>An element</b><div><span class="mx">\big(\tfrac12+\Z\big)+\big(\tfrac12+\Z\big)=1+\Z=\Z</span>, so <span class="mx">o\big(\tfrac12+\Z\big)=2</span>: an element of finite order.</div>
+  <b>Every element</b><div>Write <span class="mx">r=\tfrac pq</span> with <span class="mx">q&gt;0</span>. Then <span class="mx">q\big(\tfrac pq+\Z\big)=p+\Z=\Z</span>, so <span class="mx">o(r+\Z)\mid q</span> is finite. <span class="mx">\Q/\Z</span> is a <b>torsion</b> group.</div>
+  <b>In <span class="mx">\Q</span></b><div>If <span class="mx">r\ne0</span> and <span class="mx">n\ge1</span>, then <span class="mx">nr\ne0</span>. Every non-identity element has infinite order: <span class="mx">\Q</span> is <b>torsion free</b>.</div>
+  <b>Conclude</b><div>An isomorphism preserves orders, (3)–(4). So <span class="mx">\Q\not\simeq\Q/\Z</span>.</div></div>
+  <b>Answer:</b> No. <span class="qed">∎</span>
+  <p class="trn">İzomorfizma olsaydı <span class="mx">\tfrac12+\Z</span>'yi <span class="mx">\Q</span>'da mertebesi 2 olan bir elemana götürmesi gerekirdi; <span class="mx">\Q</span>'da böyle eleman yok. Not: doğal homomorfizma <span class="mx">\Q\to\Q/\Z</span>, <span class="mx">r\mapsto r+\Z</span> örten ama birebir değil (çekirdeği <span class="mx">\Z</span>). Yani <span class="mx">\Q/\Z</span>, <span class="mx">\Q</span>'nun homomorfik görüntüsü, ama ona izomorf değil.</p></div>
 
   <div class="box prac"><span class="lab">Practice — isomorphisms</span>
   <div class="pq"><span class="no">I1.</span>Is <span class="mx">\Z_4\simeq\Z_2\times\Z_2</span>? <span class="lv e">Easy</span>
