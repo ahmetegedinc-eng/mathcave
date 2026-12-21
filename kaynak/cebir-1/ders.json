@@ -315,6 +315,13 @@
       "gizli": false
     },
     {
+      "id": "vize2-gercek",
+      "bolum": "vizeler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-21"
+    },
+    {
       "id": "vize-1",
       "bolum": "vizeler",
       "sinav": "1v",
