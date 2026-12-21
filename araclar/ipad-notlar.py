@@ -62,14 +62,23 @@ def oku(yol):
 
 
 def duz(t):
+    t = re.sub(r"<br\s*/?>", " ", t)
     t = re.sub(r"<small\b.*?</small>", "", t, flags=re.S)
     t = re.sub(r"<span class=\"mx[^\"]*\">(.*?)</span>", r"\1", t, flags=re.S)
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", t))).strip()
 
 
 def baslik(parca, sid):
-    m = re.search(r"<h2\b[^>]*>(.*?)</h2>", parca, re.S) or re.search(r"<h1\b[^>]*>(.*?)</h1>", parca, re.S)
-    return duz(m.group(1)) if m else sid
+    m = (re.search(r"<h2\b[^>]*>(.*?)</h2>", parca, re.S) or re.search(r"<h1\b[^>]*>(.*?)</h1>", parca, re.S)
+         or re.search(r"<h3 class=\"ch\"[^>]*>(.*?)</h3>", parca, re.S))  # Cebir konu sayfaları: başlık h3.ch
+    ad = duz(re.sub(r'<span class="msupsub">', "\x01", m.group(1))) if m else sid
+    # önceden işlenmiş KaTeX alt indisi (Cebir 1.8 "A_n") → Unicode alt indis; görünmez boşlukları at
+    ad = re.sub("\x01(\\w)", lambda k: k.group(1).translate(str.maketrans("0123456789aeiklmnoprstx", "₀₁₂₃₄₅₆₇₈₉ₐₑᵢₖₗₘₙₒₚᵣₛₜₓ")), ad)
+    ad = re.sub("[\x01\u200b]", "", ad)
+    t = re.search(r'<div class="tab">(.*?)</div>', parca, re.S)
+    if ad == "Notları" and t:  # Cebir kapağı: ders adı sekme yazısında ("Cebir 1 · Algebra I")
+        ad = duz(t.group(1)).split(" · ")[0] + " Notları"
+    return ad
 
 
 def ders_adi(klasor):
