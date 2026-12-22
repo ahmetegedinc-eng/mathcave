@@ -272,7 +272,10 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     return `<div class="cubuk" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(oran * 100)}" ${etiket ? `aria-label="${kacis(etiket)}"` : ""}><span style="width:${Math.max(0, Math.min(100, oran * 100))}%"></span></div>`;
   }
 
-  function dersKarti(d) {
+  // Sondaki rakam ("Matematik Analiz 1") tek başına alt satıra düşmesin.
+  const adBolunmez = (ad) => kacis(ad).replace(/ (\d+)$/, "&nbsp;$1");
+
+  function dersKarti(d, donemli) {
     const ozet = d.hazir ? Depo.dersOzeti(d.kod) : null;
     const dz = d.dizin;
     const bilgi = d.hazir
@@ -281,16 +284,15 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     return `
       <article class="kart ${d.hazir ? "" : "yakinda"}">
         <a class="kart-kapak" href="${dersYolu(d)}" aria-label="${kacis(d.ad)}">
-          ${d.kod ? `<span class="kapak-kod">${kacis(d.kod)}</span>` : ""}
-          <span class="kapak-ders">${kacis(d.ad)}</span>
+          ${d.kod ? `<span class="kapak-kod">${kacis(d.kod)}${donemli && d.donem ? " · " + kacis(d.donem) : ""}</span>` : ""}
+          <span class="kapak-ders">${adBolunmez(d.ad)}</span>
           ${d.hazir ? "" : `<span class="kapak-rozet">Yakında</span>`}
         </a>
-        <h3><a href="${dersYolu(d)}">${kacis(d.ad)} Notları</a></h3>
         <p class="kart-bilgi">${kacis(bilgi)}</p>
         ${ozet && ozet.oran > 0 ? `<div class="kart-ilerleme">${ilerlemeCubugu(ozet.oran, "İlerleme")}<span>${yuzde(ozet.oran)}</span></div>` : ""}
         ${d.hazir ? `<div class="kart-alt bolum-butonlari">
           ${BOLUMLER.slice(0, 2).map((b, i) => `<a class="buton ${i ? "ikincil" : ""}" href="${dersYolu(d, b.a)}">${b.ad}</a>`).join("")}
-          ${dz.havuz ? `<a class="buton ikincil" href="#/vize?ders=${d.slug}">Vize oluştur</a>` : ""}
+          ${dz.havuz ? `<a class="buton ikincil" href="#/vize?ders=${d.slug}" title="Vize oluştur">Vize</a>` : ""}
         </div>` : ""}
       </article>`;
   }
@@ -488,9 +490,11 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       $("#ders-gruplari").innerHTML = Object.keys(gruplar).sort().map((s) => `
         <div class="sinif-grup">
           <h3 class="sinif-baslik">${s}. Sınıf</h3>
-          ${DONEMLER.filter((dn) => gruplar[s][dn]).map((dn) => {
+          ${sinifFiltresi === "hazir" || sinifFiltresi === "benim" ? `
+            <div class="donem-grup"><div class="izgara">${DONEMLER.flatMap((dn) => gruplar[s][dn] || []).map((d) => dersKarti(d, true)).join("")}</div></div>`
+          : DONEMLER.filter((dn) => gruplar[s][dn]).map((dn) => {
             const liste = gruplar[s][dn].sort((a, b) => b.hazir - a.hazir);
-            const izgara = `<div class="izgara">${liste.map(dersKarti).join("")}</div>`;
+            const izgara = `<div class="izgara">${liste.map((d) => dersKarti(d)).join("")}</div>`;
             if (dn !== "Seçmeli") return `
             <div class="donem-grup">
               <div class="donem-baslik">${dn} dönemi</div>
@@ -531,7 +535,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     if (!d) return bulunamadi();
     document.title = `${d.ad} — ${AYARLAR.siteAdi}`;
     const terimler = SOZLUK.filter((t) => t[2] === d.kod);
-    const kirinti = `<nav class="kirinti" aria-label="Konum"><a href="#/">Dersler</a><span>›</span><span>${kacis(dersKonumu(d))}</span></nav>`;
+    const kirinti = `<nav class="kirinti" aria-label="Konum"><a href="#/">Dersler</a><span>›</span><span>${kacis(dersKonumu(d))}</span>${d.hazir && d.kod ? `<span class="kod-cip">${kacis(d.kod)}</span>` : ""}</nav>`;
     const terimBolumu = terimler.length ? `
       <h2 class="bolum-baslik">Bu dersin terimleri</h2>
       <div class="terim-serit">${terimler.slice(0, 12).map((t) => `<a class="terim-cip" href="#/sozluk?q=${encodeURIComponent(t[0])}" title="${kacis(t[3])}"><b>${kacis(t[0])}</b><span>${kacis(t[1])}</span></a>`).join("")}</div>
@@ -567,13 +571,13 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     const sayilar = () => ({ notlar: d.dizin.notlar.length, testler: d.dizin.testler.length, vizeler: d.dizin.vizeler.length });
     const sekmeIcerik = (b) => { const n = sayilar()[b.a]; return `${b.ad}${n ? ` <span class="sayi">${n}</span>` : ""}`; };
     app.innerHTML = `
-      <section class="kap ders-ust">
-        ${kirinti}
-        <div class="ders-baslik">
-          <div><span class="kod-cip">${kacis(d.kod)}</span><h1>${kacis(d.ad)} Notları</h1></div>
+      <section class="kap-genis ders-ust ders-ust-dar">
+        <div class="ders-bilgi">
+          ${kirinti}
           <div class="ders-ozet" id="ders-ozet"></div>
         </div>
         <div class="sekme-satir">
+          <h1>${adBolunmez(d.ad)}</h1>
           <div class="sekmeler" role="tablist" aria-label="Bölümler">
             ${NOT_BOLUMLERI.map((b) => `<a class="sekme" role="tab" href="${dersYolu(d, b.a)}" data-bolum="${b.a}">${sekmeIcerik(b)}</a>`).join("")}
           </div>
@@ -2299,11 +2303,13 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       const ad = g.not ? g.not.ad : g.testler.length ? "Testler" : "Örnek vizeler";
       const hedef = g.not ? dersYolu(d, "notlar", g.not.id) : g.testler.length ? dersYolu(d, "testler", g.testler[0].id) : dersYolu(d, "vizeler", g.vizeler[0].id);
       const bitti = g.not && k[g.not.id] && k[g.not.id].c;
+      const zorlukHarfli = g.testler.length > 1 && g.testler.every((t) => t.z) && new Set(g.testler.map((t) => t.z)).size === g.testler.length;
+      const testSirali = zorlukHarfli ? [...g.testler].sort((a, b) => ZORLUK_SIRA[a.z] - ZORLUK_SIRA[b.z]) : g.testler;
       const testler = g.testler.length
-        ? `<span class="bh-testler">${g.testler.map((t, i) => {
+        ? `<span class="bh-testler">${testSirali.map((t, i) => {
             const yapildi = k[t.id] && (k[t.id].n || k[t.id].c);
-            // Sıradan harf (A, B, C…): test id'leri derse göre t10a / k11-e gibi farklı bitiyor.
-            const harf = String.fromCharCode(65 + i);
+            // Kolay/Orta/Zor üçlüsünde zorluğun baş harfi; yoksa sıradan harf (A, B, C…).
+            const harf = zorlukHarfli ? t.z[0] : String.fromCharCode(65 + i);
             return `<a class="bh-test ${ZORLUK_SINIF[t.z] || ""}${yapildi ? " yapildi" : ""}" href="${dersYolu(d, "testler", t.id)}" title="${kacis(t.ad)}${t.z ? " · " + t.z : ""}${yapildi ? " · çözüldü" : ""}">${harf}</a>`;
           }).join("")}</span>`
         : g.not ? `<span class="bh-az">test yakında</span>` : "";
@@ -2319,9 +2325,13 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       </li>`;
     };
     const kisaTarih = (t) => tarihMetni(new Date(t), { day: "numeric", month: "long" });
+    // Hafta numarası derste işlenen konulardan gelir; yalnızca siteye o hafta eklenen sayfalar sayılmaz.
+    const haftadakiler = (bas) => satirlar.filter((r) => r.t >= bas && r.t < bas + 7 * GUN);
+    const haftaNo = (bas) => Math.max(0, ...haftadakiler(bas).map((r) => (r.g.not && r.g.not.i && r.hafta) || 0));
     const haftaBolumu = (bas, ad) => {
-      const rs = satirlar.filter((r) => r.t >= bas && r.t < bas + 7 * GUN);
-      const no = Math.max(0, ...rs.map((r) => r.hafta || 0));
+      const rs = haftadakiler(bas);
+      const onceki = haftaNo(bas - 7 * GUN);
+      const no = haftaNo(bas) || (onceki ? onceki + 1 : 0);
       return `<section class="kap bh-hafta">
         <h2 class="bh-hafta-ad">${ad}${no ? ` <span class="bh-hafta-no">${no}. hafta</span>` : ""}</h2>
         <p class="bh-hafta-alt">${kisaTarih(bas)} – ${kisaTarih(bas + 6 * GUN)}</p>
@@ -2336,7 +2346,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       <section class="kap sayfa-ust">
         <h1>${guncel ? "Bu hafta" : "Son eklenenler"}</h1>
         <p class="alt">${satirlar.length
-          ? `Derste işlenenler, güne göre; altta bir önceki hafta. Harfler konunun testleri: <span class="bh-ornek kolay">yeşil</span> kolay, <span class="bh-ornek orta">sarı</span> orta, <span class="bh-ornek zor">kırmızı</span> zor.`
+          ? `Derste işlenenler, güne göre; altta bir önceki hafta. Harfler konunun testleri: <span class="bh-ornek kolay">K</span> kolay, <span class="bh-ornek orta">O</span> orta, <span class="bh-ornek zor">Z</span> zor.`
           : "Yeni not eklendiğinde o haftanın konuları burada güne göre görünecek."}</p>
       </section>
       ${satirlar.length ? haftaBolumu(bu, guncel ? "Bu hafta" : "Son hafta") + haftaBolumu(once, guncel ? "Geçen hafta" : "Bir önceki hafta") : `

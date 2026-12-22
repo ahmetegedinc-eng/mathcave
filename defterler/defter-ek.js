@@ -191,6 +191,23 @@
     sayfalar.forEach(function (s) { io.observe(s); });
   }
 
+  // Adresteki başlığa git: sayfa çok uzun; tarayıcının yumuşak kaydırması site içindeki çerçevede
+  // yarıda kesilebiliyor. Yükleme bitince doğrudan atla (kullanıcı kaydırmaya başladıysa dokunma).
+  if (location.hash.length > 1 && !yazdir) {
+    var dokundu = false;
+    ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (o) {
+      window.addEventListener(o, function () { dokundu = true; }, { passive: true, once: true });
+    });
+    var hedefeGit = function () {
+      var el = doc.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el && !dokundu) el.scrollIntoView({ block: "start", behavior: "instant" });
+    };
+    window.addEventListener("load", function () {
+      setTimeout(hedefeGit, 0);
+      if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(function () { setTimeout(hedefeGit, 60); });
+    });
+  }
+
   // Kaldığın yer
   if (!sec) {
     var bekle = null;
