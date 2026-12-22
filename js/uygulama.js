@@ -264,6 +264,20 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
   anaMenu.addEventListener("click", (e) => {
     if (e.target.closest("a")) { anaMenu.classList.remove("acik"); menuBtn.setAttribute("aria-expanded", "false"); }
   });
+  // Menü grupları (Çalış, Araçlar): tıklayınca açılır; dışarı tıklama, bağlantı ya da Esc kapatır.
+  const grupDugmeleri = $$(".menu-grup-ad", anaMenu);
+  const gruplariKapat = (haric) => grupDugmeleri.forEach((b) => { if (b !== haric) b.setAttribute("aria-expanded", "false"); });
+  grupDugmeleri.forEach((b) => b.addEventListener("click", () => {
+    gruplariKapat(b);
+    b.setAttribute("aria-expanded", String(b.getAttribute("aria-expanded") !== "true"));
+  }));
+  document.addEventListener("click", (e) => { if (!e.target.closest(".menu-grup-ad")) gruplariKapat(); });
+  document.addEventListener("keydown", (e) => {
+    const acik = e.key === "Escape" && grupDugmeleri.find((b) => b.getAttribute("aria-expanded") === "true");
+    if (acik) { gruplariKapat(); acik.focus(); }
+  });
+  // Defter ayrı bir çerçevede: oraya tıklanınca odak pencereden çıkar.
+  window.addEventListener("blur", () => gruplariKapat());
 
   // ===================================================================
   //  ortak parçalar
@@ -571,7 +585,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     const sayilar = () => ({ notlar: d.dizin.notlar.length, testler: d.dizin.testler.length, vizeler: d.dizin.vizeler.length });
     const sekmeIcerik = (b) => { const n = sayilar()[b.a]; return `${b.ad}${n ? ` <span class="sayi">${n}</span>` : ""}`; };
     app.innerHTML = `
-      <section class="kap-genis ders-ust ders-ust-dar">
+      <section class="kap ders-ust ders-ust-dar">
         <div class="ders-bilgi">
           ${kirinti}
           <div class="ders-ozet" id="ders-ozet"></div>
@@ -996,6 +1010,39 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
         const k = kayit[d.kod] || {};
         for (const t of d.dizin.testler) { const x = k[t.id]; if (x && x.n && x.d / Depo.cevaplanan(x) < 0.6) zayiflar.push({ d, t, x }); }
       }
+      if (!calisilan && !cozulen) {
+        const gt = gununTesti();
+        const son = Depo.oku("mbdn.son", null), sonDers = son && dersKod(son.k);
+        app.innerHTML = `
+          <section class="kap sayfa-ust">
+            <h1>İlerleme</h1>
+            <p class="alt">Çalıştığın bölümler ve test skorların burada birikir. ${kayitYeri()}</p>
+          </section>
+          <section class="kap">
+            <div class="baslangic">
+              <div class="baslangic-ana">
+                <span class="bugun-etiket">Buradan başla</span>
+                <h2>İlk testini çöz</h2>
+                <p>${gt ? `Bugünün testi: <b>${kacis(gt.t.ad)}</b> (${kacis(gt.d.ad)}${gt.t.z ? ", " + gt.t.z.toLocaleLowerCase("tr") : ""}).` : "Bir ders seç ve kısa bir testle başla."} Skorun ve zorlandığın konular bu sayfada görünür.</p>
+                <div class="buton-satir">
+                  ${gt ? `<a class="buton" href="${dersYolu(gt.d, "testler", gt.t.id)}">Teste başla</a>` : ""}
+                  <a class="buton ikincil" href="${sonDers && sonDers.hazir ? dersYolu(sonDers, son.b, son.id) : "#/"}">${sonDers && sonDers.hazir ? "Kaldığın yerden devam et" : "Derslere bak"}</a>
+                </div>
+              </div>
+              <ul class="baslangic-liste">
+                <li><b>Çalıştığın bölümler</b><span>Notların sonundaki “Bu bölümü çalıştım” düğmesine bas; ders çubukları dolsun.</span></li>
+                <li><b>Test başarın</b><span>Doğru oranın ders ders hesaplanır.</span></li>
+                <li><b>Zayıf konular</b><span>%60'ın altında kalan testlerden tek tıkla tekrar denemesi kurulur.</span></li>
+              </ul>
+            </div>
+          </section>
+          <section class="kap">
+            <h2 class="bolum-baslik">Verilerin</h2>
+            ${veriDugmeleri()}
+          </section>`;
+        veriBagla(ciz);
+        return;
+      }
       app.innerHTML = `
         <section class="kap sayfa-ust">
           <h1>İlerleme</h1>
@@ -1038,7 +1085,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
 
   function dersIlerlemesi(d, k) {
     const o = Depo.dersOzeti(d.kod);
-    const satir = (ad, x) => `<div class="ozet-satir"><span>${ad}</span>${ilerlemeCubugu(x.toplam ? x.bitti / x.toplam : 0)}<b>${x.bitti}/${x.toplam}</b></div>`;
+    const satir = (ad, x) => x.toplam ? `<div class="ozet-satir"><span>${ad}</span>${ilerlemeCubugu(x.bitti / x.toplam)}<b>${x.bitti}/${x.toplam}</b></div>` : "";
     const durum = (s) => {
       const x = k[s.id] || {};
       return x.c ? ["bitti", "✓"] : x.g ? ["goruldu", "◐"] : ["yok", "○"];
@@ -1061,8 +1108,8 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
             const baslik = `${t.ad}${t.z ? " · " + t.z : ""}${x.n ? ` · ${x.d}/${Depo.cevaplanan(x)} doğru` : x.c ? " · çalışıldı" : ""}`;
             return `<a class="test-kare ${sinif}" href="${dersYolu(d, "testler", t.id)}" title="${kacis(baslik)}">${kacis(kisaTest(t))}${x.n ? `<small>${x.d}/${Depo.cevaplanan(x)}</small>` : ""}</a>`;
           }).join("")}</div>
-          <h3>Örnek vizeler</h3>
-          <ul class="durum-listesi">${d.dizin.vizeler.map((s) => { const [c, i] = durum(s); return `<li class="${c}"><span class="durum-isaret" aria-hidden="true">${i}</span><a href="${dersYolu(d, "vizeler", s.id)}">${kacis(s.ad)}</a></li>`; }).join("")}</ul>
+          ${d.dizin.vizeler.length ? `<h3>Örnek vizeler</h3>
+          <ul class="durum-listesi">${d.dizin.vizeler.map((s) => { const [c, i] = durum(s); return `<li class="${c}"><span class="durum-isaret" aria-hidden="true">${i}</span><a href="${dersYolu(d, "vizeler", s.id)}">${kacis(s.ad)}</a></li>`; }).join("")}</ul>` : ""}
           <p class="aciklama"><span class="durum-isaret">✓</span> çalışıldı · <span class="durum-isaret">◐</span> göz atıldı · <span class="durum-isaret">○</span> başlanmadı</p>
         </div>
       </details>`;
@@ -1418,8 +1465,8 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       const liste = d.dizin.vizeler;
       $("#vz-hazir").innerHTML = `
         <h2>Hazır vizeler</h2>
-        <p class="alt kucuk-metin">${kacis(d.ad)} için önceden hazırlanmış deneme ve çıkmış vizeler.</p>
-        ${liste.length ? `<ul class="vz-hazir-liste">${liste.map((v) => `<li><a href="#/vize/${d.slug}/hazir/${encodeURIComponent(v.id)}">${kacis(v.ad || v.id)}</a></li>`).join("")}</ul>` : `<p class="soluk">Bu ders için hazır vize yok.</p>`}`;
+        ${liste.length ? `<p class="alt kucuk-metin">${kacis(d.ad)} için önceden hazırlanmış deneme ve çıkmış vizeler.</p>` : ""}
+        ${liste.length ? `<ul class="vz-hazir-liste">${liste.map((v) => `<li><a href="#/vize/${d.slug}/hazir/${encodeURIComponent(v.id)}">${kacis(v.ad || v.id)}</a></li>`).join("")}</ul>` : `<p class="soluk">${kacis(d.ad)} için hazır vize yok ama havuzda <b>${d.dizin.havuz.sorular.length} çözümlü soru</b> var. Konularını seç, vizeni kendin oluştur.</p>`}`;
     };
 
     dersSec.addEventListener("change", konulariCiz);
@@ -1728,7 +1775,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
         </article>`;
       }).join("")}</div>` : `
         <div class="bos-kutu"><div class="bos-simge" aria-hidden="true">✓</div><h2>Hata defterin boş</h2>
-          <p>Testleri çözdükçe yanlış yaptığın sorular burada toplanacak.</p><a class="buton" href="#/pratik">Pratiğe dön</a></div>`;
+          <p>Testlerde yanlış yaptığın sorular kendiliğinden buraya gelir; sonra yalnızca onlardan tekrar yapabilirsin.</p><a class="buton" href="#/pratik">Günün testini çöz</a></div>`;
     };
     // Tekrar quiz'i: test hatalarından (isteğe bağlı tek konudan) karışık birkaç soru.
     // Öncelik: daha çok yanlış yapılan, sonra daha uzun süredir bakılmayan soru.
@@ -2780,6 +2827,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     }
     if (aktif && aktif.yokEt) aktif.yokEt();
     if (palet.open) palet.close();
+    gruplariKapat();
     const sonuc = fn(parametreler, q) || {};
     aktif = { ad, ...sonuc };
     window.scrollTo(0, 0);
@@ -2789,6 +2837,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       const hedef = a.getAttribute("href");
       a.classList.toggle("aktif", hedef === kok || (hedef === "#/" && (kok === "#/" || kok === "#/ders")));
     });
+    grupDugmeleri.forEach((b) => b.classList.toggle("aktif", !!$("a.aktif", b.parentElement)));
   }
   window.addEventListener("hashchange", yonlendir);
   // Hesaptan yeni ilerleme gelince kayıtları gösteren sayfaları yenile (defterlere dokunma).

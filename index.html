@@ -29,7 +29,7 @@
       document.documentElement.setAttribute("data-tema", acik ? "acik" : "koyu");
     })();
   </script>
-  <link rel="stylesheet" href="css/stil.css?v=9fc0ca2e">
+  <link rel="stylesheet" href="css/stil.css?v=1e57d80a">
 </head>
 <body>
   <a class="atla" href="#app">İçeriğe geç</a>
@@ -39,12 +39,22 @@
       <nav id="ana-menu" class="ana-menu" aria-label="Ana menü">
         <a href="#/">Dersler</a>
         <a href="#/bu-hafta">Bu hafta</a>
-        <a href="#/formuller">Formüller</a>
-        <a href="#/sozluk">Sözlük</a>
-        <a href="#/grafik">Grafik</a>
-        <a href="#/pratik">Pratik</a>
-        <a href="#/ispat">İspatı tamamla</a>
-        <a href="#/vize">Vize</a>
+        <div class="menu-grup">
+          <button type="button" class="menu-grup-ad" aria-expanded="false" aria-controls="menu-calis">Çalış<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+          <div class="menu-alt" id="menu-calis">
+            <a href="#/pratik">Pratik</a>
+            <a href="#/ispat">İspatı tamamla</a>
+            <a href="#/vize">Vize oluştur</a>
+          </div>
+        </div>
+        <div class="menu-grup">
+          <button type="button" class="menu-grup-ad" aria-expanded="false" aria-controls="menu-araclar">Araçlar<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button>
+          <div class="menu-alt" id="menu-araclar">
+            <a href="#/formuller">Formüller</a>
+            <a href="#/sozluk">Sözlük</a>
+            <a href="#/grafik">Grafik</a>
+          </div>
+        </div>
         <a href="#/ilerleme">İlerleme</a>
         <a href="#/takvim">Takvim</a>
       </nav>
@@ -94,7 +104,7 @@
   <script src="js/ifade.js?v=919c61d5"></script>
   <script src="js/grafik.js?v=c72c92ee"></script>
   <script src="js/ipad.js?v=5a4c489a"></script>
-  <script src="js/uygulama.js?v=467ed3b9"></script>
+  <script src="js/uygulama.js?v=e2764855"></script>
   <script>
   (function () { // Cloudflare Web Analytics: çerezsiz ziyaretçi sayacı, yalnızca yayındaki sitede
     if (!/(^|\.)mathcave\.org$/.test(location.hostname)) return;
