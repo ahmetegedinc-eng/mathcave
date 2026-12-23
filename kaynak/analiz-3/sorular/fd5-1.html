@@ -1,0 +1,16 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>The equations <span class="mx">x=u^2-v^2,\ y=2uv</span> define <span class="mx">u=u(x,y),\ v=v(x,y)</span> near <span class="mx">(u,v)=(2,1)</span>.</p>
+<p><strong>(a)</strong> Find <span class="mx">\dfrac{D(x,y)}{D(u,v)}</span> and explain why <span class="mx">u(x,y)</span>, <span class="mx">v(x,y)</span> exist.</p><p><strong>(b)</strong> Find <span class="mx">u_x,u_y,v_x,v_y</span> in terms of <span class="mx">u,v</span> and their values at the given point.</p><p><strong>(c)</strong> Show that <span class="mx">\nabla u\cdot\nabla v=0</span> and interpret this for the level curves <span class="mx">u=c_1</span>, <span class="mx">v=c_2</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd5-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İkinci vizenin konusu (Jacobian, ters dönüşüm) ile gradyanın birleşimi. (b)'de iki denklemi <span class="mx">x</span>'e göre türetip <span class="mx">u_x,v_x</span> için 2×2 sistem çöz (ya da ters matris al). (c): gradyan seviye eğrisine dik; gradyanlar dikse eğriler de dik kesişir.</p></div>
+<p><strong>(a)</strong></p>
+<div class="mathblock"><span class="mx d">\frac{D(x,y)}{D(u,v)}=\begin{vmatrix}2u&amp;-2v\\2v&amp;2u\end{vmatrix}=4(u^2+v^2).</span></div><p><strong>(5p)</strong></p>
+<p>At <span class="mx">(2,1)</span> it equals <span class="mx">20\neq0</span> and the partial derivatives are continuous, so the inverse functions exist near the point <span class="mx">(x,y)=(3,4)</span>. <strong>(3p)</strong></p>
+<p><strong>(b)</strong> Differentiate both equations with respect to <span class="mx">x</span>: <span class="mx">\ 1=2uu_x-2vv_x,\ \ 0=2vu_x+2uv_x</span>; with respect to <span class="mx">y</span>: <span class="mx">\ 0=2uu_y-2vv_y,\ \ 1=2vu_y+2uv_y</span>. Cramer with the determinant <span class="mx">4(u^2+v^2)</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}u_x=v_y&amp;=\frac{u}{2(u^2+v^2)},\\ u_y=-v_x&amp;=\frac{v}{2(u^2+v^2)} .\end{aligned}</span></div><p><strong>(8p)</strong></p>
+<p>At <span class="mx">(2,1)</span>: <span class="ans"><span class="mx">u_x=v_y=\frac15,\quad u_y=\frac1{10},\quad v_x=-\frac1{10}</span></span>. <strong>(3p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">\nabla u\cdot\nabla v=u_xv_x+u_yv_y=\dfrac{-uv+vu}{4(u^2+v^2)^2}=0</span>. The gradient is perpendicular to the level curve, so the curves <span class="mx">u=c_1</span> and <span class="mx">v=c_2</span> <strong>meet at right angles</strong>. <strong>(6p)</strong></p></div>
+</div>

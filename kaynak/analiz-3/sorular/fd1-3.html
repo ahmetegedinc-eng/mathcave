@@ -1,0 +1,15 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div>
+<p>The plane <span class="mx">x+y+z=12</span> cuts the paraboloid <span class="mx">z=x^2+y^2</span> in a closed curve <span class="mx">C</span>. Use Lagrange multipliers to find the points of <span class="mx">C</span> <strong>nearest to</strong> and <strong>farthest from</strong> the origin, and give the distances.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd1-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki koşullu Lagrange. <span class="mx">H=f+\lambda g_1+\mu g_2</span>; <span class="mx">x</span> ve <span class="mx">y</span> denklemlerini çıkar, <span class="mx">(x-y)(1+\mu)=0</span> çıkar. <span class="mx">\mu=-1</span> durumunu elemeyi <strong>unutma</strong>: elemeden geçersen eksik çözüm sayılır.</p></div>
+<p><span class="mx">f=x^2+y^2+z^2</span>, <span class="mx">\ H=f+\lambda(x+y+z-12)+\mu(x^2+y^2-z)</span>. <strong>(4p)</strong></p>
+<div class="mathblock"><span class="mx d">\begin{aligned}2x+\lambda+2\mu x&amp;=0\\ 2y+\lambda+2\mu y&amp;=0\\ 2z+\lambda-\mu&amp;=0\end{aligned}</span></div><p><strong>(5p)</strong></p>
+<div class="steps"><b>Subtract</b><div><span class="mx">2(x-y)(1+\mu)=0</span> <strong>(3p)</strong></div>
+<b>Case <span class="mx">\mu=-1</span></b><div><span class="mx">\lambda=0</span>, and <span class="mx">2z+1=0\Rightarrow z=-\frac12&lt;0</span>: impossible because <span class="mx">z=x^2+y^2\ge0</span>. <strong>(3p)</strong></div>
+<b>Case <span class="mx">x=y</span></b><div><span class="mx">z=12-2x</span> and <span class="mx">z=2x^2</span>: <span class="mx">\ x^2+x-6=(x-2)(x+3)=0</span> <strong>(4p)</strong></div>
+<b><span class="mx">x=2</span></b><div><span class="mx">(2,2,8)</span>: <span class="mx">f=4+4+64=72</span></div>
+<b><span class="mx">x=-3</span></b><div><span class="mx">(-3,-3,18)</span>: <span class="mx">f=9+9+324=342</span></div></div><p><span class="mx">C</span> is closed and bounded, so the extreme values exist and are among these two.</p><span class="ansbox">nearest <span class="mx">(2,2,8)</span>, distance <span class="mx">\sqrt{72}=6\sqrt2</span>; <span class="mx">\quad</span> farthest <span class="mx">(-3,-3,18)</span>, distance <span class="mx">\sqrt{342}=3\sqrt{38}</span></span> <strong>(6p)</strong></div>
+</div>

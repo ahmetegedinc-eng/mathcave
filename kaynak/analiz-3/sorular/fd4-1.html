@@ -1,0 +1,15 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">f(x,y)=e^{2x}\ln(1+y)</span>.</p><p><strong>(a)</strong> Find the Maclaurin formula of <span class="mx">f</span> up to the second-order terms.</p><p><strong>(b)</strong> Use it to estimate <span class="mx">f(0.1,\,0.05)</span>.</p><p><strong>(c)</strong> Find <span class="mx">\displaystyle\lim_{(x,y)\to(0,0)}\frac{f(x,y)-y}{\sqrt{x^2+y^2}}</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd4-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Taylor: beş türev, bir tablo. (c) açılımın karşılığını istiyor: <span class="mx">f-y</span>'nin en düşük mertebesi 2; payda birinci mertebe, bu yüzden limit <span class="mx">0</span>. Bunu <span class="mx">\left|2xy-\frac{y^2}2\right|\le\frac32(x^2+y^2)</span> ile temiz bir eşitsizlik olarak yaz.</p></div>
+<p><strong>(a)</strong></p><div class="steps"><b>First</b><div><span class="mx">f_x=2e^{2x}\ln(1+y)\to0,\qquad f_y=\dfrac{e^{2x}}{1+y}\to1</span></div>
+<b>Second</b><div><span class="mx">f_{xx}=4e^{2x}\ln(1+y)\to0,\quad f_{xy}=\dfrac{2e^{2x}}{1+y}\to2,\quad f_{yy}=-\dfrac{e^{2x}}{(1+y)^2}\to-1</span></div>
+<b><span class="mx">f(0,0)</span></b><div><span class="mx">1\cdot\ln1=0</span></div></div><div class="mathblock"><span class="mx d">\begin{aligned}f(x,y)&amp;=0+y+\frac1{2!}\big(0\cdot x^2+2\cdot2xy-y^2\big)+R_2\\&amp;=y+2xy-\frac{y^2}2+R_2 .\end{aligned}</span></div><p><strong>(12p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">f(0.1,0.05)\approx0.05+2(0.1)(0.05)-\frac{0.0025}2=0.05+0.01-0.00125=</span> <span class="ans"><span class="mx">0.05875</span></span>. (True value <span class="mx">\approx0.0596</span>.) <strong>(5p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">f-y=2xy-\frac{y^2}2+R_2</span>. Since <span class="mx">2|xy|\le x^2+y^2</span> and <span class="mx">\frac{y^2}2\le\frac12(x^2+y^2)</span>,</p>
+<div class="mathblock"><span class="mx d">\frac{\left|2xy-\frac{y^2}2\right|}{\sqrt{x^2+y^2}}\le\frac32\sqrt{x^2+y^2}\to0,</span></div>
+<p>and <span class="mx">R_2</span> is of third order, so <span class="mx">\frac{R_2}{\sqrt{x^2+y^2}}\to0</span> too. The limit is <span class="ans"><span class="mx">0</span></span>. <strong>(8p)</strong></p></div>
+</div>

@@ -912,6 +912,59 @@
     "n-cauchy",
     "n-conj"
    ]
+  },
+  {
+   "id": "y-cauchy-k3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-cauchy-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-cauchy-o4",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-cauchy",
+    "n-small"
+   ]
+  },
+  {
+   "id": "y-cauchy-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-cauchy",
+    "n-normal"
+   ]
+  },
+  {
+   "id": "y-cauchy-z4",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-cauchy",
+    "n-conj"
+   ]
   }
  ]
 }

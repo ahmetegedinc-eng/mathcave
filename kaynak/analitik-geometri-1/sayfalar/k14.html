@@ -400,6 +400,58 @@ This line must be $x+y-1=0$, so the coefficients are proportional to $1:1:(-1)$:
 <p class="trn">Merkez orijin; asimptotlar orijinden geçen, eğimi asimptot doğrultusu olan doğrular.</p></div></details></div>
 </div>
 
+<h3 class="ch" id="k14i">13.9 Exam-type examples: asymptotes, diameters, vertices <span class="gun">21 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 12 (lecture) — the asymptotes of $3x^2-10xy+3y^2+x-3y-4=0$</span><div class="steps"><b>Class</b><div>$A=3,\ B=-10,\ C=3$: $\ \Delta=4\cdot3\cdot3-100=-64\lt0$: hyperbola class, two asymptotes.</div>
+<b>Asymptotic directions</b><div>$Cm^2+Bm+A=0$: $\ 3m^2-10m+3=0\iff(3m-1)(m-3)=0\Rightarrow m_1=3,\ m_2=\frac13$</div>
+<b>Derivatives</b><div>$\varphi_x=6x-10y+1,\qquad\varphi_y=-10x+6y-3$</div>
+<b>$m_1=3$</b><div>$\varphi_x+3\varphi_y=(6x-10y+1)+(-30x+18y-9)=-24x+8y-8=0\Rightarrow$ <span class="ans">$y-3x-1=0$</span></div>
+<b>$m_2=\frac13$</b><div>$3\varphi_x+\varphi_y=(18x-30y+3)+(-10x+6y-3)=8x-24y=0\Rightarrow$ <span class="ans">$x-3y=0$</span></div>
+<b>Check 1</b><div>Slopes: $y=3x+1$ has slope $3=m_1$, $\ y=\frac x3$ has slope $\frac13=m_2$ ✓</div>
+<b>Check 2</b><div>$(y-3x-1)(3y-x)=3x^2-10xy+3y^2+x-3y$, exactly the left side without $-4$ ✓. So the conic is $(y-3x-1)(3y-x)=4$.</div></div></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Çok güçlü bir kontrol</span><p>Hiperbolün denklemi ile asimptotlarının çarpımı <b>yalnızca sabit terimde</b> farklıdır: $\varphi(x,y)=(\text{1. asimptot})\cdot(\text{2. asimptot})+\text{sabit}$. Bulduğun iki doğruyu çarp; $x^2,xy,y^2,x,y$ katsayıları tutuyorsa sonuç kesin doğrudur.</p>
+<p>$m=\frac13$ için $\varphi_x+\frac13\varphi_y=0$ yerine $3$ ile çarpıp $3\varphi_x+\varphi_y=0$ yazmak kesirden kurtarır.</p></div>
+<div class="box ex"><span class="lab">Example 13 (lecture) — three questions on $x^2+2xy-y^2+8x+3=0$</span><ol type="a"><li>Find the centre.</li><li>Is there a diameter parallel to the line $x-y+1=0$? If so, find it.</li><li>Find the asymptotes.</li></ol><div class="steps"><b>Data</b><div>$A=1,\ B=2,\ C=-1$; $\quad\varphi_x=2x+2y+8,\qquad\varphi_y=2x-2y$; $\quad\Delta=-4-4=-8\lt0$</div>
+<b>a) Centre</b><div>$\varphi_y=0\Rightarrow x=y$; then $\varphi_x=4x+8=0\Rightarrow x=-2$: <span class="ans">$M=(-2,-2)$</span></div></div><p><b>b)</b> The diameter must have the slope $m'=1$. Put $m'=1$ into the relation between conjugate directions $2Cmm'+B(m+m')+2A=0$:
+$$-2m+2(m+1)+2=0\ \Longrightarrow\ 4=0 .$$
+No <b>finite</b> $m$ satisfies this. That does not mean that there is no diameter: the direction which is left is the <b>vertical</b> one, $m=\infty$. The diameter bisecting the vertical chords is $\varphi_y=0$:
+$$2x-2y=0\ \Longrightarrow\ y=x .$$
+It has slope $1$ and passes through the centre $(-2,-2)$ ✓, so the diameter exists: <span class="ans">$y=x$</span>. (Quick way: every line through the centre is a diameter; $y+2=1\cdot(x+2)\Rightarrow y=x$.)</p>
+<p><b>c)</b> $Cm^2+Bm+A=0$: $\ -m^2+2m+1=0\iff m^2-2m-1=0\Rightarrow m=1\pm\sqrt2$.</p><div class="steps"><b>$m=1+\sqrt2$</b><div>$\varphi_x+m\varphi_y=2x+2y+8+(1+\sqrt2)(2x-2y)=0\Rightarrow$ <span class="ans">$(4+2\sqrt2)x-2\sqrt2\,y+8=0$</span></div>
+<b>$m=1-\sqrt2$</b><div>$2x+2y+8+(1-\sqrt2)(2x-2y)=0\Rightarrow$ <span class="ans">$(4-2\sqrt2)x+2\sqrt2\,y+8=0$</span></div>
+<b>Check</b><div>The centre: $(4+2\sqrt2)(-2)-2\sqrt2(-2)+8=-8-4\sqrt2+4\sqrt2+8=0$ ✓, and the slope is $\frac{4+2\sqrt2}{2\sqrt2}=\sqrt2+1$ ✓</div></div></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — (b) şıkkındaki "$4=0$" ne demek?</span><p>$m$'nin katsayısı sadeleşti, geriye doğru olmayan bir eşitlik kaldı. Eşlenik doğrultu bağıntısı <b>eğimi olan</b> doğrultular için yazılır; düşey doğrultunun eğimi yok, bu yüzden bağıntı onu göremez. Genel kural:</p>
+<ul><li>$m'$ verildiğinde bağıntı $m$ için çözülmüyorsa eşlenik doğrultu <b>düşeydir</b> ve çap $\varphi_y=0$'dır.</li>
+<li>Merkezil konikte ($\Delta\neq0$) <b>her</b> doğrultuda bir çap vardır: merkezden geçen o eğimli doğru.</li>
+<li>Yalnızca parabolde bütün çaplar birbirine paraleldir; orada "bu doğruya paralel çap yok" cevabı gerçekten çıkabilir.</li></ul></div>
+<div class="box ex"><span class="lab">Example 14 (lecture) — parabola with directrix $x+y-1=0$ and focus $F(-1,-2)$</span><ol type="a"><li>Find its equation.</li><li>Find its axis.</li><li>Find its vertex.</li></ol>
+<p><b>a)</b> $P(x,y)$ is on the parabola iff $\ \nm{\vv{PF}}=l\ $ ($e=1$), where $l$ is the distance from $P$ to the directrix:</p><div class="steps"><b>Write</b><div>$\sqrt{(x+1)^2+(y+2)^2}=\dfrac{|x+y-1|}{\sqrt2}$</div>
+<b>Square</b><div>$2\big[(x+1)^2+(y+2)^2\big]=(x+y-1)^2$</div>
+<b>Expand</b><div>$2x^2+4x+2+2y^2+8y+8=x^2+y^2+1+2xy-2x-2y$</div>
+<b>Collect</b><div><span class="ans">$\varphi=x^2-2xy+y^2+6x+10y+9=0$</span></div>
+<b>Check</b><div>$\Delta=4-4=0$ ✓ (parabola class)</div></div><p><b>b)</b> Principal directions ($mm'=-1$): $\ Bm^2+2(A-C)m-B=0$ with $A=C=1,\ B=-2$: $\ -2m^2+2=0\Rightarrow m=\pm1$. The candidates are $\varphi_x+m\varphi_y=0$ with $\varphi_x=2x-2y+6$, $\ \varphi_y=-2x+2y+10$:</p><div class="steps"><b>$m=1$</b><div>$\varphi_x+\varphi_y=16=0$: impossible, no axis (the ideal line).</div>
+<b>$m=-1$</b><div>$\varphi_x-\varphi_y=4x-4y-4=0\Rightarrow$ <span class="ans">$x-y-1=0$</span></div>
+<b>Check</b><div>It passes through the focus: $-1+2-1=0$ ✓ and is perpendicular to the directrix: slopes $1$ and $-1$ ✓</div></div><p><b>c)</b> vertex = axis ∩ parabola. On the axis $x-y=1$, and $\varphi=(x-y)^2+6x+10y+9$:</p><div class="steps"><b>Substitute</b><div>$1+6x+10(x-1)+9=16x=0\Rightarrow x=0,\ y=-1$: <span class="ans">$T=(0,-1)$</span></div>
+<b>Check</b><div>The foot of the perpendicular from $F$ to the directrix is $(1,0)$; the midpoint of $(-1,-2)$ and $(1,0)$ is $(0,-1)$ ✓</div></div></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Aklında tutman gereken üç satır</span><p>Bu bölümdeki bütün sorular tek bağıntıdan çıkıyor: $\ 2Cmm'+B(m+m')+2A=0$.</p><ul>
+<li>$m=m'$ → $Cm^2+Bm+A=0$: <b>asimptot</b> doğrultuları.</li>
+<li>$mm'=-1$ → $Bm^2+2(A-C)m-B=0$: <b>asal</b> doğrultular; eksen $\varphi_x+m\varphi_y=0$.</li>
+<li>Eksen ∩ konik → <b>köşeler</b>.</li></ul>
+<p>Parabolde iki asal doğrultudan biri "$16=0$" gibi bir çelişki verir; o doğrultunun ekseni yoktur, ötekiyle devam et. Doğrultman ve odak verildiğinde en iyi kontrol: eksen odaktan geçer ve doğrultmana diktir; köşe, odak ile doğrultmandaki dik ayağın tam ortasıdır.</p></div>
+<div class="box prac"><span class="lab">Practice — Exam-type questions</span>
+<div class="pq"><span class="no">I1.</span>Find the asymptotes of $\ 2x^2+5xy+2y^2+x-y-4=0$ and check them by multiplying. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$2m^2+5m+2=(2m+1)(m+2)=0$: $m=-2,\ -\frac12$. $\ \varphi_x=4x+5y+1$, $\varphi_y=5x+4y-1$.
+<br>$\varphi_x-2\varphi_y=-6x-3y+3=0\Rightarrow$ <span class="ans">$2x+y-1=0$</span>; $\ 2\varphi_x-\varphi_y=3x+6y+3=0\Rightarrow$ <span class="ans">$x+2y+1=0$</span>. Check: $(2x+y-1)(x+2y+1)=2x^2+5xy+2y^2+x-y-1$ ✓.
+<p class="trn">Çarpım, konikten yalnızca sabit terimde farklı ($-1$ ve $-4$).</p></div></details></div>
+<div class="pq"><span class="no">I2.</span>Find the diameter of $\ x^2+4xy-y^2+2x-6y=0$ which is parallel to $y=2x+5$. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$m'=2$: $\ 2Cmm'+B(m+m')+2A=-4m+4m+8+2=10\neq0$: no finite $m$, so the conjugate direction is vertical and the diameter is $\varphi_y=4x-2y-6=0$: <span class="ans">$y=2x-3$</span>. Check: centre from $2x+4y+2=0,\ 4x-2y-6=0$: $(1,-1)$, and $-1=2-3$ ✓.
+<p class="trn">Örnek 13(b) ile aynı durum. En kısa yol: merkez $(1,-1)$'den eğimi $2$ olan doğru.</p></div></details></div>
+<div class="pq"><span class="no">I3.</span>A parabola has the focus $F(1,1)$ and the directrix $x-y+2=0$. Find its equation, axis and vertex. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$2\big[(x-1)^2+(y-1)^2\big]=(x-y+2)^2\Rightarrow$ <span class="ans">$x^2+2xy+y^2-8x=0$</span>, i.e. $(x+y)^2=8x$.
+<br>$B=2$, $A=C$: $m=\pm1$; $\varphi_x=2x+2y-8$, $\varphi_y=2x+2y$. $m=-1$ gives $-8=0$ (no axis); $m=1$: $4x+4y-8=0\Rightarrow$ <span class="ans">$x+y-2=0$</span>.
+<br>On the axis $4=8x$: <span class="ans">$T=\big(\frac12,\frac32\big)$</span>. Check: the foot of $F$ on the directrix is $(0,2)$, midpoint $\big(\frac12,\frac32\big)$ ✓.
+<p class="trn">Eksen odaktan geçiyor ($1+1-2=0$) ve doğrultmana dik: iki hızlı kontrol.</p></div></details></div>
+</div>
+
 <div class="box tr"><span class="lab">Türkçe özet — 13. konuda bilmen gerekenler</span><ol>
 <li><b>Türevler:</b> $\varphi_x=2Ax+By+D$, $\varphi_y=Bx+2Cy+E$. Her şey bunlardan.</li>
 <li><b>Merkez:</b> $\varphi_x\big|_M=0$, $\varphi_y\big|_M=0$. $\Delta\neq0$ → tek merkez; $\Delta=0$ → merkez yok (parabol) ya da merkezler doğrusu (paralel doğrular).</li>
@@ -410,7 +462,8 @@ This line must be $x+y-1=0$, so the coefficients are proportional to $1:1:(-1)$:
 <li><b>Asal doğrultu:</b> $mm'=-1$ → $Bm^2+2(A-C)m-B=0$. <b>Eksen:</b> $\varphi_x+m\varphi_y=0$ (eksen kendi $m$'sine dik!). Parabolde $m_1=\frac{2C}B$ ekseni verir, $m_2=-\frac{2A}B$ sonsuzdaki doğruyu.</li>
 <li><b>Köşe:</b> eksen ∩ konik. Elips 4, hiperbol 2, parabol 1. Hiperbolde büyük eksen odakları içeren eksen.</li>
 <li><b>Bilinmeyen katsayılı çap sorusu:</b> çapı $\varphi_x+m\varphi_y=0$ diye yaz ($m$: kirişlere paralel doğrunun eğimi), verilen doğruyla katsayıları orantılı yap.</li>
-<li><b>Asimptot doğrultusu:</b> $m=m'$ → $Cm^2+Bm+A=0$; asimptot $\varphi_x+m\varphi_y=0$ (merkezden geçer). Elipste yok, hiperbolde 2, parabolde tek (eksen) doğrultu. $C=0$ ise bir asimptot düşey: $\varphi_y=0$.</li></ol></div>
+<li><b>Asimptot doğrultusu:</b> $m=m'$ → $Cm^2+Bm+A=0$; asimptot $\varphi_x+m\varphi_y=0$ (merkezden geçer). Elipste yok, hiperbolde 2, parabolde tek (eksen) doğrultu. $C=0$ ise bir asimptot düşey: $\varphi_y=0$. Kontrol: iki asimptotun çarpımı $\varphi$'den yalnızca sabit terimde farklı.</li>
+<li><b>$m'$ verilip $m$ bulunamıyorsa</b> eşlenik doğrultu düşeydir: çap $\varphi_y=0$.</li></ol></div>
 <div class="box sum"><span class="lab">Summary of Topic 13</span><ul>
 <li>$\varphi_x=2Ax+By+D$, $\varphi_y=Bx+2Cy+E$, $\Delta=4AC-B^2$.</li>
 <li>Centre: $\varphi_x=\varphi_y=0$; unique iff $\Delta\neq0$.</li>

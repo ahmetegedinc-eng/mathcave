@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div>
+<p>A particle moves along <span class="mx">\vec r(t)=e^t\cos t\,\vec i+e^t\sin t\,\vec j+e^t\,\vec k</span>.</p>
+<p><strong>(a)</strong> Find the velocity, the speed and the acceleration at <span class="mx">t=0</span>.</p><p><strong>(b)</strong> Show that the angle between <span class="mx">\vec r(t)</span> and <span class="mx">\vec v(t)</span> is constant.</p><p><strong>(c)</strong> Show that the curve lies on the cone <span class="mx">g=x^2+y^2-z^2=0</span> and that <span class="mx">\nabla g\cdot\vec v=0</span> along it. What does this mean?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd5-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Türevler çarpım kuralı ile. (b)'de <span class="mx">\cos\theta=\dfrac{\vec r\cdot\vec v}{|\vec r||\vec v|}</span>'yi yaz; <span class="mx">e^{2t}</span>'ler sadeleşince <span class="mx">t</span> kalmıyor. (c): eğri yüzeyin üzerindeyse hızı yüzeye teğet, gradyan ise yüzeye dik.</p></div>
+<p><strong>(a)</strong> <span class="mx">\vec v=e^t(\cos t-\sin t)\,\vec i+e^t(\sin t+\cos t)\,\vec j+e^t\,\vec k</span>, <span class="mx">\quad\vec a=-2e^t\sin t\,\vec i+2e^t\cos t\,\vec j+e^t\,\vec k</span>. At <span class="mx">t=0</span>:</p><span class="ansbox"><span class="mx">\vec v(0)=(1,1,1),\quad|\vec v(0)|=\sqrt3,\quad\vec a(0)=(0,2,1)</span></span> <strong>(9p)</strong>
+<p><strong>(b)</strong></p><div class="steps"><b><span class="mx">\vec r\cdot\vec v</span></b><div><span class="mx">e^{2t}\big(\cos^2t-\cos t\sin t+\sin^2t+\sin t\cos t+1\big)=2e^{2t}</span></div>
+<b><span class="mx">|\vec r|</span></b><div><span class="mx">\sqrt{e^{2t}(1+1)}=\sqrt2\,e^t</span></div>
+<b><span class="mx">|\vec v|</span></b><div><span class="mx">|\vec v|^2=e^{2t}\big((\cos t-\sin t)^2+(\sin t+\cos t)^2+1\big)</span> <span class="mx">=e^{2t}(2+1)</span>, so <span class="mx">|\vec v|=\sqrt3\,e^t</span></div></div><div class="mathblock"><span class="mx d">\cos\theta=\frac{2e^{2t}}{\sqrt2e^t\cdot\sqrt3e^t}=\frac2{\sqrt6}=\frac{\sqrt6}3\quad\text{for every }t .</span></div><p><strong>(9p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">x^2+y^2-z^2=e^{2t}(\cos^2t+\sin^2t)-e^{2t}=0</span> ✓. <span class="mx">\nabla g=(2x,2y,-2z)</span> and differentiating <span class="mx">g(\vec r(t))=0</span> (chain rule) gives <span class="mx">\nabla g\cdot\vec v=0</span>; directly: <span class="mx">2e^{2t}(\cos^2t-\cos t\sin t+\sin^2t+\sin t\cos t-1)=0</span> ✓. The velocity is <strong>tangent to the cone</strong>, the gradient is normal to it. <strong>(7p)</strong></p></div>
+</div>

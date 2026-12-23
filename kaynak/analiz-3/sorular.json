@@ -1172,6 +1172,288 @@
    "konular": [
     "u17"
    ]
+  },
+  {
+   "id": "fgecen-1",
+   "kaynak": "fgecen",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fgecen-2",
+   "kaynak": "fgecen",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "fgecen-3",
+   "kaynak": "fgecen",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fgecen-4",
+   "kaynak": "fgecen",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd1-1",
+   "kaynak": "fd1",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd1-2",
+   "kaynak": "fd1",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "fd1-3",
+   "kaynak": "fd1",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd1-4",
+   "kaynak": "fd1",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd2-1",
+   "kaynak": "fd2",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u3",
+    "u4",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd2-2",
+   "kaynak": "fd2",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "fd2-3",
+   "kaynak": "fd2",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd2-4",
+   "kaynak": "fd2",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd3-1",
+   "kaynak": "fd3",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u9",
+    "u8",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd3-2",
+   "kaynak": "fd3",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd3-3",
+   "kaynak": "fd3",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd3-4",
+   "kaynak": "fd3",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u16",
+    "u8"
+   ]
+  },
+  {
+   "id": "fd4-1",
+   "kaynak": "fd4",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u13",
+    "u2"
+   ]
+  },
+  {
+   "id": "fd4-2",
+   "kaynak": "fd4",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u14",
+    "u15"
+   ]
+  },
+  {
+   "id": "fd4-3",
+   "kaynak": "fd4",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd4-4",
+   "kaynak": "fd4",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd5-1",
+   "kaynak": "fd5",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u10",
+    "u11",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd5-2",
+   "kaynak": "fd5",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd5-3",
+   "kaynak": "fd5",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "fd5-4",
+   "kaynak": "fd5",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17",
+    "u15"
+   ]
+  },
+  {
+   "id": "y-u16-k3",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u16-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u16"
+   ]
+  },
+  {
+   "id": "y-u16-z2",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u16"
+   ]
   }
  ]
 }

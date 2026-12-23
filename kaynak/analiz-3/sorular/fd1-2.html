@@ -1,0 +1,17 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
+<p>At the point <span class="mx">P_0</span> the function <span class="mx">f(x,y)</span> satisfies</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}D_{\vec u}f(P_0)&amp;=2&amp;&amp;\text{for }\ \vec u=\tfrac15(3\vec i+4\vec j),\\ D_{\vec v}f(P_0)&amp;=11&amp;&amp;\text{for }\ \vec v=\tfrac15(4\vec i-3\vec j).\end{aligned}</span></div>
+<p><strong>(a)</strong> Find <span class="mx">\nabla f(P_0)</span>.</p><p><strong>(b)</strong> Find the directional derivative of <span class="mx">f</span> at <span class="mx">P_0</span> in the direction of <span class="mx">\vec w=\vec i+2\vec j</span>. What does the result mean?</p><p><strong>(c)</strong> In which direction does <span class="mx">f</span> <strong>decrease</strong> most rapidly at <span class="mx">P_0</span>, and at what rate?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd1-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki yönlü türev → iki denklem → gradyan. (b)'de sonuç <span class="mx">0</span> çıkıyor; bu "hata yaptım" demek değil: o yön, <span class="mx">P_0</span>'dan geçen <strong>seviye eğrisinin teğet</strong> yönü. (c) en hızlı <em>azalma</em> soruyor: yön <span class="mx">-\nabla f</span>, değer <span class="mx">-|\nabla f|</span>.</p></div>
+<p><strong>(a)</strong> Let <span class="mx">\nabla f(P_0)=a\,\vec i+b\,\vec j</span>. <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span>:</p>
+<div class="steps"><b><span class="mx">\vec u</span></b><div><span class="mx">\frac{3a+4b}5=2\Rightarrow3a+4b=10</span></div>
+<b><span class="mx">\vec v</span></b><div><span class="mx">\frac{4a-3b}5=11\Rightarrow4a-3b=55</span></div>
+<b>Solve</b><div><span class="mx">3\cdot(\text{first})+4\cdot(\text{second})</span>: <span class="mx">25a=30+220=250\Rightarrow a=10</span>; then <span class="mx">4b=10-30\Rightarrow b=-5</span></div></div><span class="ansbox"><span class="mx">\nabla f(P_0)=10\,\vec i-5\,\vec j</span></span> <strong>(11p)</strong>
+<p><strong>(b)</strong> <span class="mx">\frac{\vec w}{|\vec w|}=\frac1{\sqrt5}(\vec i+2\vec j)</span>, so <span class="mx">D_{\vec w}f(P_0)=\frac{10-10}{\sqrt5}=0</span>. <strong>(5p)</strong> The rate of change is zero: <span class="mx">\vec w\perp\nabla f</span>, i.e. <span class="mx">\vec w</span> is the direction of the <strong>tangent to the level curve</strong> of <span class="mx">f</span> through <span class="mx">P_0</span>. <strong>(3p)</strong></p>
+<p><strong>(c)</strong> <span class="mx">D_{\vec u}f=|\nabla f|\cos\theta</span> is smallest for <span class="mx">\theta=\pi</span>: the direction <span class="mx">-\frac{\nabla f}{|\nabla f|}</span>. <span class="mx">|\nabla f|=\sqrt{100+25}=5\sqrt5</span>:</p>
+<span class="ansbox">direction <span class="mx">\dfrac1{\sqrt5}(-2\,\vec i+\vec j)</span>, rate <span class="mx">-5\sqrt5</span></span> <strong>(6p)</strong></div>
+</div>

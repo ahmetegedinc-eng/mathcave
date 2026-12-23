@@ -1,0 +1,17 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">f(x,y)=\begin{cases}\dfrac{x^3+2y^3}{x^2+y^2},&amp;(x,y)\neq(0,0)\\[2pt]0,&amp;(x,y)=(0,0).\end{cases}</span></p>
+<p><strong>(a)</strong> Show with the <span class="mx">\varepsilon</span>–<span class="mx">\delta</span> definition that <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>.</p><p><strong>(b)</strong> Find <span class="mx">f_x(0,0)</span> and <span class="mx">f_y(0,0)</span> by the definition.</p><p><strong>(c)</strong> Find the directional derivative of <span class="mx">f</span> at <span class="mx">(0,0)</span> in the direction <span class="mx">\vec u=\frac1{\sqrt2}(\vec i+\vec j)</span> <strong>by the definition</strong> and compare it with <span class="mx">\nabla f(0,0)\cdot\vec u</span>. Why are they different?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd2-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>"Baştaki konulardan sürpriz" tipi. (a) ve (b) birinci vizenin klasik soruları. (c) onları son konuya bağlıyor: <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span> formülü <strong>kısmi türevler o noktada sürekliyse</strong> geçerli. Parçalı fonksiyonda orijinde formülü kullanma, tanıma dön.</p></div>
+<p><strong>(a)</strong> For <span class="mx">(x,y)\ne(0,0)</span>, using <span class="mx">x^2\le x^2+y^2</span> and <span class="mx">y^2\le x^2+y^2</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}|f(x,y)-0|&amp;\le\frac{x^2}{x^2+y^2}|x|+2\,\frac{y^2}{x^2+y^2}|y|\\&amp;\le|x|+2|y|\le3\sqrt{x^2+y^2}.\end{aligned}</span></div><p><strong>(6p)</strong></p>
+<p>Given <span class="mx">\varepsilon&gt;0</span> choose <span class="mx">\delta=\frac\varepsilon3</span>: if <span class="mx">\sqrt{x^2+y^2}&lt;\delta</span>, then <span class="mx">|f(x,y)-f(0,0)|&lt;3\delta=\varepsilon</span>. So <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>. ∎ <strong>(4p)</strong></p>
+<p><strong>(b)</strong></p>
+<div class="mathblock"><span class="mx d">\begin{aligned}f_x(0,0)&amp;=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=\lim_{h\to0}\frac{h^3/h^2}h=1,\\ f_y(0,0)&amp;=\lim_{k\to0}\frac{f(0,k)-f(0,0)}k=\lim_{k\to0}\frac{2k^3/k^2}k=2 .\end{aligned}</span></div><p><strong>(6p)</strong></p>
+<p><strong>(c)</strong> With <span class="mx">x=y=\frac t{\sqrt2}</span>: numerator <span class="mx">3\cdot\frac{t^3}{2\sqrt2}</span>, denominator <span class="mx">t^2</span>:</p>
+<div class="mathblock"><span class="mx d">D_{\vec u}f(0,0)=\lim_{t\to0}\frac{f\big(\frac t{\sqrt2},\frac t{\sqrt2}\big)-0}{t}=\lim_{t\to0}\frac1t\cdot\frac{3t^3}{2\sqrt2\,t^2}=\frac3{2\sqrt2}.</span></div><p><strong>(5p)</strong></p>
+<p>But <span class="mx">\nabla f(0,0)\cdot\vec u=\frac{1+2}{\sqrt2}=\frac3{\sqrt2}</span>, twice as large. The formula <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span> requires continuous partial derivatives (a differentiable <span class="mx">f</span>); here <span class="mx">f_x,f_y</span> are <strong>not continuous</strong> at <span class="mx">(0,0)</span>, so the formula cannot be used. <strong>(4p)</strong></p></div>
+</div>

@@ -1,0 +1,14 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p>For <span class="mx">\vec F=(x^2y)\,\vec i+(y^2z)\,\vec j+(z^2x)\,\vec k</span> compute <span class="mx">\operatorname{div}\vec F</span>, <span class="mx">\operatorname{rot}\vec F</span> and <span class="mx">\operatorname{rot}(\operatorname{rot}\vec F)</span>, and verify that</p>
+<div class="mathblock"><span class="mx d">\operatorname{rot}(\operatorname{rot}\vec F)=\operatorname{grad}(\operatorname{div}\vec F)-\nabla^2\vec F ,</span></div><p>where <span class="mx">\nabla^2\vec F</span> is taken component by component.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd4-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Yalnızca düzenli hesap. Beş ara sonucu alt alta yaz, en sonda iki tarafı yan yana koy. <span class="mx">\nabla^2\vec F=(\nabla^2F_1,\nabla^2F_2,\nabla^2F_3)</span> bir <strong>vektör</strong>.</p></div>
+<div class="steps"><b><span class="mx">\operatorname{div}\vec F</span></b><div><span class="mx">2xy+2yz+2zx</span> <strong>(4p)</strong></div>
+<b><span class="mx">\operatorname{rot}\vec F</span></b><div><span class="mx">\vec i</span>: <span class="mx">\ \partial_y(z^2x)-\partial_z(y^2z)=0-y^2</span><br><span class="mx">\vec j</span>: <span class="mx">\ \partial_z(x^2y)-\partial_x(z^2x)=0-z^2</span><br><span class="mx">\vec k</span>: <span class="mx">\ \partial_x(y^2z)-\partial_y(x^2y)=0-x^2</span><br><span class="mx">\operatorname{rot}\vec F=(-y^2,\ -z^2,\ -x^2)</span> <strong>(6p)</strong></div>
+<b><span class="mx">\operatorname{rot}(\operatorname{rot}\vec F)</span></b><div><span class="mx">\vec i</span>: <span class="mx">\ \partial_y(-x^2)-\partial_z(-z^2)=2z</span><br><span class="mx">\vec j</span>: <span class="mx">\ \partial_z(-y^2)-\partial_x(-x^2)=2x</span><br><span class="mx">\vec k</span>: <span class="mx">\ \partial_x(-z^2)-\partial_y(-y^2)=2y</span><br><span class="mx">\operatorname{rot}(\operatorname{rot}\vec F)=(2z,\ 2x,\ 2y)</span> <strong>(6p)</strong></div>
+<b><span class="mx">\operatorname{grad}(\operatorname{div}\vec F)</span></b><div><span class="mx">(2y+2z,\ 2x+2z,\ 2x+2y)</span> <strong>(3p)</strong></div>
+<b><span class="mx">\nabla^2\vec F</span></b><div><span class="mx">\nabla^2(x^2y)=2y</span>, <span class="mx">\ \nabla^2(y^2z)=2z</span>, <span class="mx">\ \nabla^2(z^2x)=2x</span>: <span class="mx">\ (2y,2z,2x)</span> <strong>(3p)</strong></div></div><div class="mathblock"><span class="mx d">\begin{aligned}\operatorname{grad}(\operatorname{div}\vec F)-\nabla^2\vec F&amp;=(2z,\ 2x,\ 2y)\\&amp;=\operatorname{rot}(\operatorname{rot}\vec F)\ ✓\end{aligned}</span></div><p><strong>(3p)</strong></p></div>
+</div>

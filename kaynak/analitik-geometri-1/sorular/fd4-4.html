@@ -1,0 +1,9 @@
+<div class="mbdn-soru-metin">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">20 puan</span></div><p>Let $R$ be the rotation of $\R^3$ through the angle $\theta=120^\circ$ about the axis $n=\frac1{\sqrt3}(1,1,1)$.</p><p>(a) [9p] Find the matrix of $R$ with the Rodrigues formula $R=I+\sin\theta\,N+(1-\cos\theta)N^2$.</p><p>(b) [4p] Find the image of $(1,2,3)$.</p><p>(c) [7p] Find the image of the plane $x+2y-z=1$.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="inner"><div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>$120^\circ$ ve $(1,1,1)$ ekseni: sonuç koordinatları döndüren bir permütasyon matrisi. Bunu bilirsen (a)'nın sonucunu anında kontrol edersin ($e_1\to e_2\to e_3\to e_1$). (c)'de eski koordinatları yeniler cinsinden yazıp denkleme koy.</p></div><p><b>(a) — 9 puan.</b></p><div class="steps"><b>$N$</b><div>$\frac1{\sqrt3}\begin{bmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{bmatrix}$ [2p]</div>
+<b>$N^2=nn^t-I$</b><div>$\frac13\begin{bmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{bmatrix}$ [2p]</div>
+<b>Coefficients</b><div>$\sin\theta=\frac{\sqrt3}2,\ 1-\cos\theta=\frac32$</div>
+<b>Sum</b><div>$I+\frac12\begin{bmatrix}0&-1&1\\1&0&-1\\-1&1&0\end{bmatrix}+\frac12\begin{bmatrix}-2&1&1\\1&-2&1\\1&1&-2\end{bmatrix}=$ <span class="ans">$\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$</span> [5p]</div></div><p><b>(b) — 4 puan.</b></p><p>$R(x,y,z)=(z,x,y)$: <span class="ans">$(3,1,2)$</span>; the length $\sqrt{14}$ is unchanged ✓.</p><p><b>(c) — 7 puan.</b></p><p>$(x',y',z')=(z,x,y)$, so $x=y',\ y=z',\ z=x'$ [3p]. Substitute: $\ y'+2z'-x'=1$: <span class="ans">$-x+y+2z=1$</span> [2p]. Check: the normal $(1,2,-1)$ goes to $R(1,2,-1)=(-1,1,2)$ ✓ [2p].</p></div>
+</div>

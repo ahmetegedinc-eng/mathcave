@@ -1,0 +1,13 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
+<p>Find the largest and the smallest value of <span class="mx">f(x,y)=2x^2+3y^2-4x-5</span> on the region <span class="mx">x^2+y^2\le16</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd4-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Kapalı ve sınırlı bölgede iki aşama: <strong>içeride</strong> <span class="mx">\nabla f=\vec0</span>, <strong>sınırda</strong> Lagrange. Sonra bütün adayları tek tabloda karşılaştır; Hessian gerekmez.</p></div>
+<p><strong>Interior.</strong> <span class="mx">f_x=4x-4=0,\ f_y=6y=0\Rightarrow(1,0)</span>, inside since <span class="mx">1&lt;16</span>; <span class="mx">f(1,0)=2-4-5=-7</span>. <strong>(7p)</strong></p>
+<p><strong>Boundary.</strong> <span class="mx">H=f+\lambda(x^2+y^2-16)</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}4x-4+2\lambda x&amp;=0\\ 6y+2\lambda y=2y(3+\lambda)&amp;=0\\ x^2+y^2&amp;=16\end{aligned}</span></div><p><strong>(6p)</strong></p>
+<div class="steps"><b><span class="mx">y=0</span></b><div><span class="mx">x=\pm4</span>: <span class="mx">\ f(4,0)=32-16-5=11,\quad f(-4,0)=32+16-5=43</span> <strong>(4p)</strong></div>
+<b><span class="mx">\lambda=-3</span></b><div><span class="mx">4x-4-6x=0\Rightarrow x=-2</span>, <span class="mx">y^2=12</span>: <span class="mx">\ f(-2,\pm2\sqrt3)=8+36+8-5=47</span> <strong>(5p)</strong></div></div><p>The region is closed and bounded and <span class="mx">f</span> is continuous; compare <span class="mx">-7,\ 11,\ 43,\ 47</span>:</p><span class="ansbox">smallest <span class="mx">-7</span> at <span class="mx">(1,0)</span>; <span class="mx">\quad</span> largest <span class="mx">47</span> at <span class="mx">(-2,\pm2\sqrt3)</span></span> <strong>(3p)</strong></div>
+</div>

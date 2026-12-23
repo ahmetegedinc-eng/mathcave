@@ -467,8 +467,7 @@ $A=1,\ B=k,\ C=1,\ D=1,\ E=k,\ F=-1$.
 <div class="box tr"><span class="lab">Türkçe açıklama — İşaret tablosunu okumak</span><ul>
 <li><b>Önce sınıf:</b> $\Delta=4-k^2$ yalnızca $-2\lt k\lt2$ arasında pozitif. Bu aralıkta elips sınıfı, $k=\pm2$'de parabol sınıfı, dışarıda hiperbol sınıfı.</li>
 <li><b>Sonra bozulma:</b> $\Delta'=2k^2-10$ yalnızca $k=\pm\sqrt5$'te sıfır. Bu değerler hiperbol sınıfının içinde ($|\sqrt5|\gt2$) olduğu için orada konik iki kesişen doğruya dönüşüyor. $k=\pm2$'de $\Delta'=8-10=-2\neq0$, yani gerçek bir parabol.</li>
-<li><b>Elips gerçek mi?</b> $-2\lt k\lt2$ için $k^2\lt4$, dolayısıyla $\Delta'=2k^2-10\lt0$; $A=1\gt0$ olduğundan gerçek elips. $k=0$'da $B=0$ ve $A=C$: çember $\left(x+\frac12\right)^2+y^2=\frac54$.</li>
-<li><b>Tahtadaki not:</b> tahtada "$k=-2$ or $k=1$" yazıyor; $\Delta=4-k^2=0$'ın kökleri $k=\pm2$ olduğundan doğrusu $k=2$.</li></ul></div>
+<li><b>Elips gerçek mi?</b> $-2\lt k\lt2$ için $k^2\lt4$, dolayısıyla $\Delta'=2k^2-10\lt0$; $A=1\gt0$ olduğundan gerçek elips. $k=0$'da $B=0$ ve $A=C$: çember $\left(x+\frac12\right)^2+y^2=\frac54$.</li></ul></div>
 <div class="box prac"><span class="lab">Practice — Conics with a parameter</span>
 <div class="pq"><span class="no">S1.</span>In Example 4, for which $k$ is the conic a circle? Find its centre and radius. <span class="lv e">Easy</span>
 <details class="qs"><summary>Solution</summary><div class="inner">A circle needs $B=0$ and $A=C$: $A=C=1$ always, $B=k=0$. Then $x^2+y^2+x-1=0\Rightarrow\left(x+\frac12\right)^2+y^2=\frac54$: <span class="ans">centre $\left(-\frac12,0\right)$, $r=\frac{\sqrt5}2$</span>.
@@ -487,6 +486,43 @@ so <span class="ans">$k=-2$</span>. Centre: $2x+4y-2=0,\ 4x+2y+2=0\Rightarrow(-1
 <p class="trn">Hiperbol sınıfında $\Delta'=0$ ⇔ ötelemeden sonra sabit terim $F'=0$: "sağ tarafı sıfır olan hiperbol", yani asimptotlarının kendisi.</p></div></details></div>
 </div>
 
+<h3 class="ch" id="k12g">12.7 A family with the parameter in every quadratic term <span class="gun">21 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 5 (lecture) — examine $kx^2+(k+1)xy+(k+1)y^2+2x-y=0$ for all $k\in\R$</span>Here the sign of $A=k$ also changes, so three things must be watched: $\Delta$, $\Delta'$ and (in the ellipse class) the sign of $A$.
+<div class="steps"><b>Coefficients</b><div>$A=k,\quad B=k+1,\quad C=k+1,\quad D=2,\quad E=-1,\quad F=0$</div>
+<b>$\Delta$</b><div>$\Delta=4AC-B^2=4k(k+1)-(k+1)^2=(k+1)\big(4k-(k+1)\big)=(k+1)(3k-1)$. Roots: $\ k=-1,\ k=\frac13$.</div>
+<b>$\Delta'$</b><div>$$\Delta'=\begin{vmatrix}2k&k+1&2\\k+1&2(k+1)&-1\\2&-1&0\end{vmatrix}$$
+Expand along the last row: $\ 2\big[-(k+1)-4(k+1)\big]+1\cdot\big[-2k-2(k+1)\big]$
+$$=-10(k+1)-4k-2=-14k-12=-2(7k+6).$$ Root: $\ k=-\frac67$.</div>
+<b>Order the roots</b><div>$-1\lt-\frac67\lt\frac13$</div></div><table class="left"><tr><th>$k$</th><th>$\Delta$</th><th>$\Delta'$</th><th>conic</th></tr>
+<tr><td>$k\lt-1$</td><td>$+$</td><td>$+$</td><td>ellipse; $A=k\lt0$, so $A\Delta'\lt0$: <b>real ellipse</b></td></tr>
+<tr><td>$k=-1$</td><td>$0$</td><td>$+$</td><td>parabola</td></tr>
+<tr><td>$-1\lt k\lt-\frac67$</td><td>$-$</td><td>$+$</td><td>hyperbola</td></tr>
+<tr><td>$k=-\frac67$</td><td>$-$</td><td>$0$</td><td>two intersecting lines</td></tr>
+<tr><td>$-\frac67\lt k\lt\frac13$</td><td>$-$</td><td>$-$</td><td>hyperbola</td></tr>
+<tr><td>$k=\frac13$</td><td>$0$</td><td>$-$</td><td>parabola</td></tr>
+<tr><td>$k\gt\frac13$</td><td>$+$</td><td>$-$</td><td>real ellipse ($A=k\gt0$)</td></tr></table>
+<p><b>Look at the special values.</b></p><div class="steps"><b>$k=-1$</b><div>$-x^2+2x-y=0\iff y=2x-x^2=1-(x-1)^2$: a parabola with vertex $(1,1)$, opening downwards.</div>
+<b>$k=\frac13$</b><div>Multiply by $3$: $\ x^2+4xy+4y^2+6x-3y=0\iff(x+2y)^2=3y-6x$: a parabola (the quadratic part is a perfect square ✓).</div>
+<b>$k=-\frac67$</b><div>Multiply by $7$: $\ -6x^2+xy+y^2+14x-7y=0$. The quadratic part factors as $(y-2x)(y+3x)$, and the linear part fits: <span class="ans">$(y-2x)(y+3x-7)=0$</span>. The lines $y=2x$ and $y=7-3x$ meet where $2x=7-3x$: at $\big(\frac75,\frac{14}5\big)$, the centre.</div></div><p><b>Check for $k\lt-1$.</b> Since $F=0$, the origin lies on <b>every</b> conic of the family. An imaginary ellipse has no real point at all, so an ellipse of this family can never be imaginary ✓.</p></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — $A$'nın işareti neden önemli?</span><p>$\Delta'$ tablosu "$\Delta'\lt0$ gerçek, $\Delta'\gt0$ sanal elips" kuralını $A\gt0$ iken söyler. $A\lt0$ ise denklemi $-1$ ile çarp: $3\times3$ determinantın işareti değişir ($(-1)^3=-1$). İkisini tek kuralda toplayabilirsin:</p>
+<p><b>Elips sınıfında $A\Delta'\lt0$ → gerçek, $A\Delta'\gt0$ → sanal, $\Delta'=0$ → tek nokta.</b></p>
+<p>Burada $k\lt-1$ için $\Delta'\gt0$ ama $A=k\lt0$; çarpım negatif, elips gerçek. İkinci bir kontrol de ücretsiz: $F=0$ olduğu için $(0,0)$ hep denklemi sağlıyor, yani boş küme olamaz.</p>
+<p><b>Tarif:</b> (1) $\Delta$ ve $\Delta'$'yü çarpanlarına ayır. (2) Bütün kökleri <b>tek</b> sayı doğrusuna diz. (3) Aralıkları ve kökleri ayrı satırlara yaz. (4) Dejenere değerde denklemi gerçekten çarpanlarına ayır; "iki doğru" deyip bırakma.</p></div>
+<div class="box prac"><span class="lab">Practice — Families of conics</span>
+<div class="pq"><span class="no">T1.</span>Which conic of the family in Example 5 passes through $(1,1)$? What is special about this point? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$k+(k+1)+(k+1)+2-1=3k+3=0\Rightarrow$ <span class="ans">$k=-1$</span>: the parabola $y=1-(x-1)^2$, and $(1,1)$ is its vertex.
+<p class="trn">Nokta koniğin üzerindeyse koordinatları denklemi sağlar: tek bilinmeyen $k$.</p></div></details></div>
+<div class="pq"><span class="no">T2.</span>For which $k$ is the conic of Example 5 a rectangular hyperbola? Find its centre. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">Rectangular means $A+C=0$: $\ k+(k+1)=0\Rightarrow$ <span class="ans">$k=-\frac12$</span> (it lies in $\big(-\frac67,\frac13\big)$, so it is a hyperbola ✓). Multiply the equation by $2$: $\ -x^2+xy+y^2+4x-2y=0$. Centre: $-2x+y+4=0$ and $x+2y-2=0\Rightarrow$ <span class="ans">$M=(2,0)$</span>.
+<p class="trn">Eşkenar (dik) hiperbol: asimptotlar dik ⇔ $m_1m_2=\frac AC=-1$ ⇔ $A+C=0$.</p></div></details></div>
+<div class="pq"><span class="no">T3.</span>Examine $\ kx^2-2xy+ky^2+2x+2y=0\ $ for all $k\in\R$. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">$\Delta=4k^2-4=4(k-1)(k+1)$; $\ \Delta'=\begin{vmatrix}2k&-2&2\\-2&2k&2\\2&2&0\end{vmatrix}=-16(k+1)$.
+<br>$k\gt1$: $\Delta\gt0$, $A\Delta'\lt0$: <span class="ans">real ellipse</span>. $\quad k=1$: $\Delta=0$, $\Delta'=-32$: <span class="ans">parabola</span> $(x-y)^2=-2(x+y)$. $\quad-1\lt k\lt1$: $\Delta\lt0$, $\Delta'\neq0$: <span class="ans">hyperbola</span>.
+<br>$k=-1$: $\Delta=\Delta'=0$: $\ -(x+y)^2+2(x+y)=0\Rightarrow$ <span class="ans">the parallel lines $x+y=0$ and $x+y=2$</span>.
+<br>$k\lt-1$: $\Delta\gt0$, $\Delta'\gt0$ but $A=k\lt0$: $A\Delta'\lt0$, <span class="ans">real ellipse</span>.
+<p class="trn">$k\lt-1$ satırı bu sorunun tuzağı: $\Delta'\gt0$ görüp "sanal" yazma, önce $A$'nın işaretine bak. $F=0$ olduğu için orijin her koniğin üzerinde.</p></div></details></div>
+</div>
+
 <div class="box tr"><span class="lab">Türkçe özet — 12. konuda bilmen gerekenler</span><ol>
 <li><b>Genel denklem:</b> $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$. Doğrusal terimler → konik kaymış; $Bxy$ → konik dönmüş.</li>
 <li><b>Öteleme</b> ($x=x'+h,\ y=y'+k$): $A,B,C$ değişmez. Merkez $f_x=0,\ f_y=0$ sisteminden; yeni sabit $F'=f(h,k)=\frac12(Dh+Ek)+F$.</li>
@@ -497,7 +533,7 @@ so <span class="ans">$k=-2$</span>. Centre: $2x+4y-2=0,\ 4x+2y+2=0\Rightarrow(-1
 <li><b>Sınıflandırma:</b> $\Delta=4AC-B^2$: $\gt0$ elips, $=0$ parabol, $\lt0$ hiperbol sınıfı. $\Delta'$ ($2A,2C,2F$ köşegenli determinant) $=0$ ise bozulmuş konik (nokta / doğru çifti).</li>
 <li><b>Özel durumlar:</b> $B=0,\ A=C$ → çember; $A=-C$ → eşkenar hiperbol.</li>
 <li><b>Özdeğer yöntemi:</b> $z^TAz+Bz+a_{33}=0$, $A=\begin{bmatrix}A&amp;B/2\\B/2&amp;C\end{bmatrix}$. Birim özvektörlerle $P=\begin{bmatrix}P_1&amp;P_2\end{bmatrix}$ ($\det P=1$ olacak sırayla), $z=Pz'$ → $\lambda_1x'^2+\lambda_2y'^2+BPz'+a_{33}=0$, sonra kareye tamamla. $\lambda_1\lambda_2=\frac\Delta4$.</li>
-<li><b>Parametreli konik:</b> $\Delta$ ve $\Delta'$ köklerini bir sayı doğrusuna koy, her aralığı ve her kökü ayrı oku.</li></ol></div>
+<li><b>Parametreli konik:</b> $\Delta$ ve $\Delta'$ köklerini bir sayı doğrusuna koy, her aralığı ve her kökü ayrı oku. Elips sınıfında gerçek elips ⇔ $A\Delta'\lt0$ ($A$ da $k$'ye bağlı olabilir).</li></ol></div>
 <div class="box sum"><span class="lab">Summary of Topic 12</span><ul>
 <li>General conic: $Ax^2+Bxy+Cy^2+Dx+Ey+F=0$; linear terms = moved, $Bxy$ = turned.</li>
 <li>Translation $x=x'+h,\ y=y'+k$: $A,B,C$ same; centre from $f_x=f_y=0$ (unique iff $\Delta\neq0$); $F'=f(h,k)$.</li>

@@ -1,0 +1,20 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
+<p>For the unit vectors <span class="mx">\vec u=\dfrac1{\sqrt2}(\vec i+\vec j)</span> and <span class="mx">\vec v=\dfrac1{\sqrt5}(2\vec i-\vec j)</span> the directional derivatives of <span class="mx">f(x,y)</span> at the point <span class="mx">P_0</span> are</p>
+<div class="mathblock"><span class="mx d">D_{\vec u}f\big|_{P_0}=-\sqrt2,\qquad D_{\vec v}f\big|_{P_0}=\sqrt5 .</span></div>
+<p><strong>(a)</strong> Find the directional derivative of <span class="mx">f</span> at <span class="mx">P_0</span> in the direction of <span class="mx">\vec w=\vec i+2\vec j</span>.</p>
+<p><strong>(b)</strong> In which direction does <span class="mx">f</span> increase <strong>most rapidly</strong> at <span class="mx">P_0</span>, and what is the value of the derivative in that direction?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fgecen-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">f</span>'nin kendisi verilmemiş; gerek de yok. Bir noktadaki <strong>bütün</strong> yönlü türevler tek bir vektörden, <span class="mx">\nabla f(P_0)=a\vec i+b\vec j</span>'den gelir: <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span>. Verilen iki yönlü türev, <span class="mx">a</span> ve <span class="mx">b</span> için iki denklem demek. <span class="mx">\nabla f</span> bulununca (a) ve (b) birer satır. Dikkat: <span class="mx">\vec w</span> birim vektör <strong>değil</strong>, önce uzunluğuna böl.</p></div>
+<p><strong>Step 1 — the gradient.</strong> Let <span class="mx">\nabla f(P_0)=a\,\vec i+b\,\vec j</span> and use <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span> (both <span class="mx">\vec u</span> and <span class="mx">\vec v</span> are unit vectors).</p>
+<div class="steps"><b><span class="mx">D_{\vec u}f=-\sqrt2</span></b><div><span class="mx">\dfrac a{\sqrt2}+\dfrac b{\sqrt2}=-\sqrt2\ \Rightarrow\ a+b=-2</span> <strong>(4p)</strong></div>
+<b><span class="mx">D_{\vec v}f=\sqrt5</span></b><div><span class="mx">\dfrac{2a}{\sqrt5}-\dfrac b{\sqrt5}=\sqrt5\ \Rightarrow\ 2a-b=5</span> <strong>(4p)</strong></div>
+<b>Add</b><div><span class="mx">3a=3\ \Rightarrow\ a=1,\ \ b=-2-1=-3</span></div>
+<b>Gradient</b><div><span class="mx">\nabla f(P_0)=\vec i-3\vec j</span> <strong>(3p)</strong></div></div><p><strong>(a)</strong> <span class="mx">|\vec w|=\sqrt{1+4}=\sqrt5</span>, so the unit vector is <span class="mx">\dfrac{\vec w}{|\vec w|}=\dfrac1{\sqrt5}(\vec i+2\vec j)</span> <strong>(3p)</strong> and</p>
+<div class="mathblock"><span class="mx d">D_{\vec w}f\big|_{P_0}=(\vec i-3\vec j)\cdot\frac{\vec i+2\vec j}{\sqrt5}=\frac{1-6}{\sqrt5}=-\frac5{\sqrt5}=-\sqrt5 .</span></div>
+<span class="ansbox"><span class="mx">D_{\vec w}f(P_0)=-\sqrt5</span></span> <strong>(4p)</strong> (<span class="mx">f</span> <em>decreases</em> in this direction.)
+<p><strong>(b)</strong> <span class="mx">D_{\vec u}f=|\nabla f|\cos\theta</span> is largest for <span class="mx">\theta=0</span>, i.e. in the direction of the gradient, and then its value is <span class="mx">|\nabla f|</span>. <strong>(3p)</strong></p>
+<span class="ansbox">direction <span class="mx">\dfrac{\nabla f}{|\nabla f|}=\dfrac1{\sqrt{10}}(\vec i-3\vec j)</span>, value <span class="mx">|\nabla f(P_0)|=\sqrt{1+9}=\sqrt{10}</span></span> <strong>(4p)</strong></div>
+</div>

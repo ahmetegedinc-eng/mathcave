@@ -234,5 +234,36 @@ Fikir: $|G|$ üzerinde tümevarım. Bir $a$ seç: $p\mid o(a)$ ise uygun kuvveti
 - By the induction hypothesis some $bH\in G/H$ has order $p$; so $b^p\in H$ and $b\notin H$.
 - <<$c=b^m$'nin mertebesinin $p$ olduğunu göster :: $c^p=(b^p)^m=e$ because $b^p\in H$ and $|H|=m$. If $c=e$, then $(bH)^m=H$, so $p=o(bH)$ divides $m$: contradiction. So $o(c)=p$.>> ∎`,
 
+  I`MAT2091 n-cauchy cauchy-genel ★★★
+Cauchy's theorem (general case)
+If $G$ is a finite group and a prime $p$ divides $|G|$, then $G$ has an element of order $p$.
+Fikir: $|G|$ üzerinde tümevarım. $p$ ya merkezde olmayan bir elemanın merkezleyenini böler (daha küçük grup) ya da sınıf denkleminden dolayı merkezin mertebesini böler (değişmeli grup).
+- Induction on $|G|$. If $G=Z(G)$, then $G$ is commutative and the abelian case applies. So let $G\ne Z(G)$ and take $a\notin Z(G)$.
+- Then $C(a)\ne G$, because $C(a)=G$ would mean [[$a\in Z(G)$ // $a=e$ // $G$ is cyclic]]. So $|C(a)|<|G|$.
+- *Case 1: $p\mid|C(a)|$ for some $a\notin Z(G)$.* Then [[the induction hypothesis applies to $C(a)$ // $C(a)$ is commutative // $a$ has order $p$ ?? $a$'nın mertebesi hakkında bir şey bilmiyoruz.]], and the element of order $p$ in $C(a)$ is also in $G$.
+- *Case 2: $p\nmid|C(a)|$ for all $a\notin Z(G)$.* Since $|G|=|C(a)|\,[G:C(a)]$ and $p$ is prime, [[$p\mid[G:C(a)]$ // $p\nmid[G:C(a)]$ // $[G:C(a)]=p$]].
+- <<Sınıf denklemiyle bitir :: $|Z(G)|=|G|-\sum_{a\notin Z(G)}[G:C(a)]$; both $|G|$ and every term of the sum are divisible by $p$, so $p\mid|Z(G)|$. $Z(G)$ is commutative, so by the abelian case it has an element of order $p$.>> ∎
+Dikkat: "$p$ asal" yalnızca Durum 2'de ($p\mid xy$, $p\nmid x\Rightarrow p\mid y$) ve değişmeli hâlde kullanılıyor; bileşik sayı için teorem yanlış ($V_4$, 4).`,
+
+  I`MAT2091 n-cauchy lagrange-ters ★★
+Converse of Lagrange for commutative groups
+If $G$ is a finite commutative group with $|G|=n$ and $m\mid n$, then $G$ has a subgroup of order $m$.
+Fikir: $m$'yi bölen bir asal $p$ al, $p$ mertebeli $H$ ile böl, $G/H$'de küçük alt grubu bul, Karşılık Teoremi ile geri kaldır.
+- Induction on $n$; $m=1$ is clear. Let $m>1$ and let $p$ be a prime with $p\mid m$; write $m=pk_1$ and $n=mk_2=$ [[$pk_1k_2$ // $pk_2$ // $k_1k_2$]].
+- By Cauchy there is $H\le G$ with $|H|=p$. $H\trianglelefteq G$ because [[$G$ is commutative // $|H|$ is prime // $[G:H]=2$ ?? İndeks burada $n/p$.]], and $|G/H|=k_1k_2<n$.
+- By the hypothesis the commutative group $G/H$ has a subgroup of order [[$k_1$ // $m$ // $p$]].
+- By the Correspondence Theorem this subgroup is $K/H$ for some [[$K$ with $H\subseteq K\le G$ // $K$ with $K\subseteq H$ // $K$ with $K\cap H=\{e\}$]].
+- <<$|K|$'yı hesapla :: $|K|=[K:H]\,|H|=|K/H|\cdot|H|=k_1p=m$.>> ∎
+Dikkat: Değişmeli şartı şart: $A_4$'ün 6 mertebeli alt grubu yok.`,
+
+  I`MAT2091 n-cauchy p-grup-mertebe ★★
+Finite p-groups have order a power of p
+Let $G\ne\{e\}$ be a finite group. $G$ is a $p$-group if and only if $|G|=p^k$ for some $k\in\Z^+$.
+Fikir: Bir yön Cauchy (başka bir asal bölen olamaz), öteki yön Lagrange.
+- ($\Rightarrow$) Let the order of every element be a power of $p$, and suppose $|G|$ is not a power of $p$. Then there is a prime [[$q\ne p$ with $q\mid|G|$ // $q=p$ with $q\nmid|G|$ // $q$ with $q\mid p$]].
+- <<Çelişkiyi çıkar :: By Cauchy's theorem $G$ has an element of order $q$. Since $q$ is a prime different from $p$, $q$ is not a power of $p$: contradiction.>>
+- So $|G|=p^k$, and $k\ge1$ because [[$G\ne\{e\}$ // $p$ is prime // $G$ is commutative]].
+- ($\Leftarrow$) Let $|G|=p^k$ and $a\in G$. By [[Lagrange // Cauchy // the class equation]] $o(a)\mid p^k$, so $o(a)=p^i$ with $0\le i\le k$. Hence $G$ is a $p$-group. ∎`,
+
   ];
 })();

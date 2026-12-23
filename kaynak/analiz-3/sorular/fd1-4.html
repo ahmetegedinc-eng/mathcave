@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec F=(xz)\,\vec i+(xy)\,\vec j+(yz)\,\vec k</span> and <span class="mx">G=x^2yz</span>. Compute <span class="mx">\nabla\cdot\big(G\,(\nabla\wedge\vec F)\big)</span></p><p><strong>(a)</strong> directly;</p><p><strong>(b)</strong> by using the identity for <span class="mx">\operatorname{div}(f\vec V)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd1-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki yol da istenmiş; ikisi aynı çıkmalı, yani soru kendi kontrolünü içeriyor. (b)'de <span class="mx">\operatorname{div}(\operatorname{rot}\vec F)=0</span> olduğu için formülün bir terimi kendiliğinden düşüyor.</p></div>
+<div class="steps"><b><span class="mx">\nabla\wedge\vec F</span></b><div><span class="mx">\vec i</span>: <span class="mx">\ \partial_y(yz)-\partial_z(xy)=z</span><br><span class="mx">\vec j</span>: <span class="mx">\ \partial_z(xz)-\partial_x(yz)=x</span><br><span class="mx">\vec k</span>: <span class="mx">\ \partial_x(xy)-\partial_y(xz)=y</span><br><span class="mx">\nabla\wedge\vec F=(z,\ x,\ y)</span> <strong>(8p)</strong></div></div><p><strong>(a)</strong> <span class="mx">G(\nabla\wedge\vec F)=(x^2yz^2,\ x^3yz,\ x^2y^2z)</span>. Differentiate: <span class="mx">\partial_x\to2xyz^2,\ \ \partial_y\to x^3z,\ \ \partial_z\to x^2y^2</span>.</p>
+<span class="ansbox"><span class="mx">\nabla\cdot\big(G(\nabla\wedge\vec F)\big)=2xyz^2+x^3z+x^2y^2</span></span> <strong>(8p)</strong>
+<p><strong>(b)</strong> <span class="mx">\operatorname{div}(G\vec V)=G\operatorname{div}\vec V+\operatorname{grad}G\cdot\vec V</span> with <span class="mx">\vec V=\operatorname{rot}\vec F</span>. Since <span class="mx">\operatorname{div}(\operatorname{rot}\vec F)=0</span>, <strong>(4p)</strong> only the second term remains:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}\operatorname{grad}G\cdot\vec V&amp;=(2xyz,\ x^2z,\ x^2y)\cdot(z,\ x,\ y)\\&amp;=2xyz^2+x^3z+x^2y^2\ ✓\end{aligned}</span></div><p><strong>(5p)</strong></p></div>
+</div>

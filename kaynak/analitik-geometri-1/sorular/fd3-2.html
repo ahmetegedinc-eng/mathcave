@@ -1,0 +1,10 @@
+<div class="mbdn-soru-metin">
+<div class="vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div><p>The quadric $\ x^2+y^2+2z^2-2xy-4x-4y-8z+8=0\ $ is given.</p><p>(a) [7p] Determine its class.</p><p>(b) [13p] Reduce it to the standard form.</p><p>(c) [5p] Find its vertex and the direction of its axis in the original coordinates.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="inner"><div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>$|A|=0$ → merkez yok, <b>önce dönme</b>. $\lambda=0$'ın özvektörü hem paraboloidin ekseni hem de birinci dereceden kalan değişkenin yönü. Çift özdeğer $2$ olduğu için yüzey dönel.</p></div><p><b>(a) — 7 puan.</b></p><p>$A=\begin{bmatrix}1&-1&0\\-1&1&0\\0&0&2\end{bmatrix}$: $|A|=2(1-1)=0$ [3p]. $\ C=\begin{bmatrix}1&-1&0&-2\\-1&1&0&-2\\0&0&2&-4\\-2&-2&-4&8\end{bmatrix}$; add row 1 to row 2: $(0,0,0,-4)$, expand: $|C|=-4\begin{vmatrix}1&-1&0\\0&0&2\\-2&-2&-4\end{vmatrix}=-4\cdot8=-32\neq0$ [3p]: <span class="ans">paraboloid class</span> [1p].</p><p><b>(b) — 13 puan.</b></p><div class="steps"><b>Eigenvalues</b><div>$0$: $\frac1{\sqrt2}(1,1,0)$; $\quad2$: $\frac1{\sqrt2}(-1,1,0)$ and $(0,0,1)$; $|P|=\frac12(1+1)=1$ ✓ [5p]</div>
+<b>Linear part</b><div>$BP=(-4,-4,-8)P=\big(-\frac8{\sqrt2},\ 0,\ -8\big)=(-4\sqrt2,\ 0,\ -8)$ [3p]</div>
+<b>Rotated</b><div>$2y^{\prime2}+2z^{\prime2}-4\sqrt2\,x^{\prime}-8z^{\prime}+8=0$</div>
+<b>Square</b><div>$2(z^{\prime2}-4z^{\prime})=2(z^{\prime}-2)^2-8$: $\ 2y^{\prime2}+2(z^{\prime}-2)^2=4\sqrt2\,x^{\prime}$ [3p]</div>
+<b>Result</b><div><span class="ans">$y^{\prime\prime2}+z^{\prime\prime2}=2\sqrt2\,x^{\prime\prime}$</span>, a circular (elliptic) paraboloid [2p]</div></div><p><b>(c) — 5 puan.</b></p><p>Vertex: $x^{\prime}=0,\ y^{\prime}=0,\ z^{\prime}=2\Rightarrow$ <span class="ans">$(0,0,2)$</span> (check: $8-16+8=0$ ✓) [3p]. Axis direction: the eigenvector of $\lambda=0$, <span class="ans">$(1,1,0)$</span> [2p].</p></div>
+</div>

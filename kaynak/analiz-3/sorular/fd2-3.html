@@ -1,0 +1,17 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec F=(axy+z^3)\,\vec i+(3x^2+byz)\,\vec j+(cxz^2+y^2)\,\vec k</span>.</p>
+<p><strong>(a)</strong> Find the constants <span class="mx">a,b,c</span> for which <span class="mx">\vec F</span> is irrotational.</p><p><strong>(b)</strong> For these values find the potential <span class="mx">f</span> with <span class="mx">f(1,1,1)=0</span>.</p><p><strong>(c)</strong> Find <span class="mx">\nabla^2f</span> and its value at <span class="mx">(1,0,-1)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd2-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>"Irrotational" = <span class="mx">\operatorname{rot}\vec F=\vec0</span>; bileşenlerin <strong>her</strong> <span class="mx">(x,y,z)</span> için sıfır olması gerektiğinden katsayılar sıfırlanır. (c)'de <span class="mx">\nabla^2f=\operatorname{div}(\operatorname{grad}f)=\operatorname{div}\vec F</span>: <span class="mx">f</span>'yi iki kez türetmene gerek yok.</p></div>
+<p><strong>(a)</strong></p><div class="steps"><b><span class="mx">\vec i</span></b><div><span class="mx">\partial_y(cxz^2+y^2)-\partial_z(3x^2+byz)=2y-by=(2-b)y</span></div>
+<b><span class="mx">\vec j</span></b><div><span class="mx">\partial_z(axy+z^3)-\partial_x(cxz^2+y^2)=3z^2-cz^2=(3-c)z^2</span></div>
+<b><span class="mx">\vec k</span></b><div><span class="mx">\partial_x(3x^2+byz)-\partial_y(axy+z^3)=6x-ax=(6-a)x</span></div></div><p>These vanish for all <span class="mx">x,y,z</span> only if</p><span class="ansbox"><span class="mx">a=6,\quad b=2,\quad c=3</span></span> <strong>(10p)</strong>
+<p><strong>(b)</strong> <span class="mx">\vec F=(6xy+z^3,\ 3x^2+2yz,\ 3xz^2+y^2)</span>.</p><div class="steps"><b><span class="mx">f_x</span></b><div><span class="mx">f=3x^2y+xz^3+h(y,z)</span></div>
+<b><span class="mx">f_y</span></b><div><span class="mx">3x^2+h_y=3x^2+2yz\Rightarrow h=y^2z+g(z)</span></div>
+<b><span class="mx">f_z</span></b><div><span class="mx">3xz^2+y^2+g'(z)=3xz^2+y^2\Rightarrow g=C</span></div>
+<b><span class="mx">f(1,1,1)=0</span></b><div><span class="mx">3+1+1+C=0\Rightarrow C=-5</span></div></div><span class="ansbox"><span class="mx">f=3x^2y+xz^3+y^2z-5</span></span> <strong>(9p)</strong>
+<p><strong>(c)</strong> <span class="mx">\nabla^2f=\operatorname{div}\vec F=6y+2z+6xz</span>; at <span class="mx">(1,0,-1)</span>: <span class="mx">0-2-6=</span> <span class="ans"><span class="mx">-8</span></span>. <strong>(6p)</strong></p></div>
+</div>

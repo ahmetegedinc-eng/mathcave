@@ -1,0 +1,16 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>The equation <span class="mx">z^3+xz+y^2=4</span> defines <span class="mx">z=z(x,y)</span> near the point <span class="mx">P(2,1,1)</span>.</p>
+<p><strong>(a)</strong> Show that such a function exists and find <span class="mx">z_x</span> and <span class="mx">z_y</span> at <span class="mx">(2,1)</span>.</p><p><strong>(b)</strong> Find <span class="mx">z_{xy}</span> at <span class="mx">(2,1)</span>.</p><p><strong>(c)</strong> Write the tangent plane of the surface at <span class="mx">P</span>, and find the direction in the <span class="mx">xy</span>-plane in which <span class="mx">z</span> increases most rapidly at <span class="mx">(2,1)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd3-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Baştaki konulardan (kapalı fonksiyon) + son konudan (gradyan) karışık. <span class="mx">z_{xy}</span> için formül ezberleme: <span class="mx">z_x</span>'in denklemini, yani <span class="mx">z+(3z^2+x)z_x=0</span>'ı <span class="mx">y</span>'ye göre türet; <span class="mx">z</span>'nin de <span class="mx">y</span>'ye bağlı olduğunu unutma.</p></div>
+<p><strong>(a)</strong> <span class="mx">F=z^3+xz+y^2-4</span>. <span class="mx">F(2,1,1)=1+2+1-4=0</span>, the partial derivatives are continuous, and <span class="mx">F_z=3z^2+x=5\neq0</span> at <span class="mx">P</span> ⇒ by the implicit function theorem <span class="mx">z=z(x,y)</span> exists. <strong>(4p)</strong></p>
+<div class="mathblock"><span class="mx d">\begin{aligned}z_x&amp;=-\frac{F_x}{F_z}=-\frac z{3z^2+x}=-\frac15,\\ z_y&amp;=-\frac{F_y}{F_z}=-\frac{2y}{3z^2+x}=-\frac25 .\end{aligned}</span></div><p><strong>(6p)</strong></p>
+<p><strong>(b)</strong> <span class="mx">z+(3z^2+x)z_x=0</span> holds for all <span class="mx">(x,y)</span> near <span class="mx">(2,1)</span>. Differentiate with respect to <span class="mx">y</span>:</p>
+<div class="mathblock"><span class="mx d">z_y+6z\,z_y\,z_x+(3z^2+x)\,z_{xy}=0 .</span></div><p><strong>(4p)</strong></p>
+<p>At the point: <span class="mx">-\frac25+6\cdot1\cdot\big(-\frac25\big)\big(-\frac15\big)+5z_{xy}=0\Rightarrow-\frac25+\frac{12}{25}+5z_{xy}=0</span>, so</p><span class="ansbox"><span class="mx">z_{xy}(2,1)=-\dfrac{2}{125}</span></span> <strong>(4p)</strong>
+<p><strong>(c)</strong> <span class="mx">\nabla F(P)=(z,\ 2y,\ 3z^2+x)=(1,2,5)</span> is normal to the surface: <span class="mx">1(x-2)+2(y-1)+5(z-1)=0</span>,</p><span class="ansbox"><span class="mx">x+2y+5z=9</span></span> <strong>(4p)</strong>
+<p><span class="mx">\nabla z(2,1)=-\frac15\vec i-\frac25\vec j</span>, so <span class="mx">z</span> increases most rapidly in the direction <span class="ans"><span class="mx">-\frac1{\sqrt5}(\vec i+2\vec j)</span></span>, with rate <span class="mx">|\nabla z|=\frac{\sqrt5}5=\frac1{\sqrt5}</span>. <strong>(3p)</strong></p></div>
+</div>

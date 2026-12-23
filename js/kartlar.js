@@ -99,6 +99,10 @@ $t^3\vec i+t^2\vec j$ orijinde düzgün değil: $\vec v(0)=\vec0$, sivri uç.`,
 Gradyan nedir, geometrik anlamı ve çarpım kuralı?
 $$\nabla f=f_x\vec i+f_y\vec j+f_z\vec k,\qquad\nabla(FG)=G\nabla F+F\nabla G$$ En hızlı artış yönü; $f=c$ seviye yüzeyine diktir.
 $r=|\vec r|$ için $\nabla r=\vec r/r$, $\nabla(1/r)=-\vec r/r^3$.`,
+  K`MAT2041 u16 Formül a3-yonlu-turev
+Yönlü türev formülü; en hızlı artış hangi yönde ve ne kadar?
+$$D_{\vec u}f=\nabla f\cdot\vec u,\qquad|\vec u|=1$$ En hızlı artış $\nabla f$ yönünde, değeri $|\nabla f|$; $\vec u\perp\nabla f$ ise değişim $0$.
+Yön vektörünü önce birim yap. İki yönlü türev verilirse $\nabla f=(a,b)$ iki denklemden bulunur.`,
   K`MAT2041 u17 Formül a3-div-rot
 $\operatorname{div}\vec V$ ve $\operatorname{rot}\vec V$ formülleri?
 $$\operatorname{div}\vec V=\frac{\partial V_1}{\partial x}+\frac{\partial V_2}{\partial y}+\frac{\partial V_3}{\partial z},\qquad\operatorname{rot}\vec V=\begin{vmatrix}\vec i&\vec j&\vec k\\\partial_x&\partial_y&\partial_z\\V_1&V_2&V_3\end{vmatrix}$$
@@ -438,6 +442,18 @@ Toplamdaki her terim 1'den büyük ve $|G|$'yi böler.`,
 Cauchy teoremi (değişmeli gruplar) ve ispatın iki durumu?
 $p$ asal, $p\mid|G|$ ise $p$ mertebeli eleman vardır. $o(a)=m$: $p\mid m$ ise $a^{m/p}$; $p\nmid m$ ise $G/\langle a\rangle$'da $o(bH)=p$ ve aranan eleman $b^m$.
 Asal şartı gerekli: $V_4$'te 4 mertebeli eleman yok.`,
+  K`MAT2091 n-cauchy Teorem cb-cauchy-genel
+Genel Cauchy teoreminin ispatındaki iki durum?
+$$|G|=|Z(G)|+\sum_{a\notin Z(G)}[G:C(a)]$$ Bir $a\notin Z(G)$ için $p\mid|C(a)|$ ise $|C(a)|<|G|$ ve tümevarım. Hiçbiri için değilse $p\mid[G:C(a)]$, dolayısıyla $p\mid|Z(G)|$ ve değişmeli hâl.
+$G=Z(G)$ ise doğrudan değişmeli hâl.`,
+  K`MAT2091 n-cauchy Teorem cb-lagrange-ters
+Lagrange teoreminin tersi ne zaman doğru?
+$G$ sonlu ve değişmeli, $m\mid|G|$ ise $m$ mertebeli bir **alt grup** vardır. Genel grupta yalnızca $m$ asalken garanti (Cauchy).
+Karşı örnekler: $A_4$'ün 6 mertebeli alt grubu yok; $V_4$'te 4 mertebeli eleman yok.`,
+  K`MAT2091 n-cauchy Teorem cb-p-grup
+$p$-grup nedir? Sonlu $p$-gruplar için üç sonuç?
+Her elemanının mertebesi $p$'nin kuvveti olan grup. Sonlu $G\ne\{e\}$ için: $G$ $p$-grup $\iff|G|=p^k$; $\ |Z(G)|>1$; $\ |G|=p^2$ ise $G$ değişmeli.
+$p^3$ için değişmelilik yanlış: $D_8$, $Q_8$.`,
   // ---------------------------------------------------------------- Analiz 1
   K`MAT1141 u1 Teorem a1-sup
 $M=\sup A$ olmasının iki şartı nedir?

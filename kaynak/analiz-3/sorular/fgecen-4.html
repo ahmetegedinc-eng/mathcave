@@ -1,0 +1,16 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec F=(xy)\,\vec i+(yz)\,\vec j+(xy)\,\vec k</span> and <span class="mx">G=xyz</span>. Compute</p>
+<div class="mathblock"><span class="mx d">\nabla\cdot\big(\nabla G\wedge(\nabla\wedge\vec F)\big).</span></div></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fgecen-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Uzun ifade gözünü korkutmasın, <strong>içten dışa</strong> oku: önce <span class="mx">\nabla\wedge\vec F</span> (vektör), sonra <span class="mx">\nabla G</span> (vektör), sonra ikisinin vektörel çarpımı (vektör), en son diverjans (skaler). Her ara sonucu ayrı satıra yaz. Sonucun türünü baştan bilmek de bir kontroldür: cevap bir <strong>fonksiyon</strong> olmalı, vektör değil.</p></div>
+<div class="steps"><b><span class="mx">\nabla\wedge\vec F</span></b><div><span class="mx">\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\ \partial_x&amp;\partial_y&amp;\partial_z\\ xy&amp;yz&amp;xy\end{vmatrix}=(x-y)\,\vec i+(0-y)\,\vec j+(0-x)\,\vec k=(x-y,\ -y,\ -x)</span> <strong>(8p)</strong></div>
+<b><span class="mx">\nabla G</span></b><div><span class="mx">(yz,\ xz,\ xy)</span> <strong>(4p)</strong></div></div><div class="mathblock"><span class="mx d">\nabla G\wedge(\nabla\wedge\vec F)=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\ yz&amp;xz&amp;xy\\ x-y&amp;-y&amp;-x\end{vmatrix}</span></div>
+<div class="steps"><b><span class="mx">\vec i</span></b><div><span class="mx">xz\cdot(-x)-xy\cdot(-y)=-x^2z+xy^2</span></div>
+<b><span class="mx">\vec j</span></b><div><span class="mx">xy(x-y)-yz\cdot(-x)=x^2y-xy^2+xyz</span></div>
+<b><span class="mx">\vec k</span></b><div><span class="mx">yz\cdot(-y)-xz(x-y)=-y^2z-x^2z+xyz</span> <strong>(7p)</strong></div>
+<b>Divergence</b><div><span class="mx">\underbrace{(-2xz+y^2)}_{\partial_x}+\underbrace{(x^2-2xy+xz)}_{\partial_y}+\underbrace{(-y^2-x^2+xy)}_{\partial_z}=-xz-xy</span></div></div><span class="ansbox"><span class="mx">\nabla\cdot\big(\nabla G\wedge(\nabla\wedge\vec F)\big)=-x(y+z)</span></span> <strong>(6p)</strong>
+<p><strong>Second way (check).</strong> With <span class="mx">\operatorname{div}(\vec u\wedge\vec V)=\vec V\cdot\operatorname{rot}\vec u-\vec u\cdot\operatorname{rot}\vec V</span>, <span class="mx">\vec u=\nabla G</span>, <span class="mx">\vec V=\nabla\wedge\vec F</span>: <span class="mx">\operatorname{rot}(\nabla G)=\vec0</span>, so the answer is <span class="mx">-\nabla G\cdot\operatorname{rot}(\operatorname{rot}\vec F)</span>. Here <span class="mx">\operatorname{rot}(x-y,-y,-x)=(0,1,1)</span>, hence <span class="mx">-(yz,xz,xy)\cdot(0,1,1)=-xz-xy</span> ✓</p></div>
+</div>

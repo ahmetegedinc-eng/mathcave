@@ -783,6 +783,261 @@
       "konular": [
         "k15"
       ]
+    },
+    {
+      "id": "fd1-1",
+      "kaynak": "fd1",
+      "puan": 30,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k12",
+        "k14"
+      ]
+    },
+    {
+      "id": "fd1-2",
+      "kaynak": "fd1",
+      "puan": 25,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "fd1-3",
+      "kaynak": "fd1",
+      "puan": 25,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k10",
+        "k8"
+      ]
+    },
+    {
+      "id": "fd1-4",
+      "kaynak": "fd1",
+      "puan": 20,
+      "zorluk": "Kolay",
+      "tur": "uygulama",
+      "konular": [
+        "k5",
+        "k10"
+      ]
+    },
+    {
+      "id": "fd2-1",
+      "kaynak": "fd2",
+      "puan": 30,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k14",
+        "k12"
+      ]
+    },
+    {
+      "id": "fd2-2",
+      "kaynak": "fd2",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "fd2-3",
+      "kaynak": "fd2",
+      "puan": 25,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k9",
+        "k10"
+      ]
+    },
+    {
+      "id": "fd2-4",
+      "kaynak": "fd2",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k11",
+        "k14"
+      ]
+    },
+    {
+      "id": "fd3-1",
+      "kaynak": "fd3",
+      "puan": 30,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k12",
+        "k14"
+      ]
+    },
+    {
+      "id": "fd3-2",
+      "kaynak": "fd3",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "fd3-3",
+      "kaynak": "fd3",
+      "puan": 25,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k10",
+        "k8"
+      ]
+    },
+    {
+      "id": "fd3-4",
+      "kaynak": "fd3",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k4",
+        "k5"
+      ]
+    },
+    {
+      "id": "fd4-1",
+      "kaynak": "fd4",
+      "puan": 30,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k14",
+        "k12"
+      ]
+    },
+    {
+      "id": "fd4-2",
+      "kaynak": "fd4",
+      "puan": 30,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "fd4-3",
+      "kaynak": "fd4",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k10",
+        "k8"
+      ]
+    },
+    {
+      "id": "fd4-4",
+      "kaynak": "fd4",
+      "puan": 20,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k6",
+        "k10"
+      ]
+    },
+    {
+      "id": "fd5-1",
+      "kaynak": "fd5",
+      "puan": 25,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k11"
+      ]
+    },
+    {
+      "id": "fd5-2",
+      "kaynak": "fd5",
+      "puan": 30,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k12",
+        "k14"
+      ]
+    },
+    {
+      "id": "fd5-3",
+      "kaynak": "fd5",
+      "puan": 25,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
+    },
+    {
+      "id": "fd5-4",
+      "kaynak": "fd5",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k10",
+        "k5"
+      ]
+    },
+    {
+      "id": "y-k12-z2",
+      "kaynak": "yeni",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k12"
+      ]
+    },
+    {
+      "id": "y-k14-k3",
+      "kaynak": "yeni",
+      "puan": 15,
+      "zorluk": "Kolay",
+      "tur": "uygulama",
+      "konular": [
+        "k14"
+      ]
+    },
+    {
+      "id": "y-k14-z2",
+      "kaynak": "yeni",
+      "puan": 25,
+      "zorluk": "Zor",
+      "tur": "uygulama",
+      "konular": [
+        "k14",
+        "k11"
+      ]
+    },
+    {
+      "id": "y-k15-o3",
+      "kaynak": "yeni",
+      "puan": 20,
+      "zorluk": "Orta",
+      "tur": "uygulama",
+      "konular": [
+        "k15"
+      ]
     }
   ]
 }

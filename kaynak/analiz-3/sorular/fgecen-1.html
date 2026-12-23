@@ -1,0 +1,17 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let the vector field <span class="mx">\vec F=(e^xyz)\,\vec i+(e^xz+2y)\,\vec j+(e^xy+1)\,\vec k</span> be given. Show that <span class="mx">\vec F</span> is <strong>conservative</strong> and find the <strong>potential</strong> of <span class="mx">\vec F</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fgecen-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>"Conservative (korunumlu)" sorusu iki adımlıdır: önce <span class="mx">\operatorname{rot}\vec F=\vec0</span> göster, sonra <span class="mx">\operatorname{grad}f=\vec F</span> olan <span class="mx">f</span>'yi bul. Potansiyeli bulurken bir bileşeni integre et; integral sabiti yerine <strong>diğer iki değişkenin fonksiyonu</strong> gelir. Bu fonksiyonu öteki iki bileşen belirler. Sonunda <span class="mx">f</span>'yi türetip <span class="mx">\vec F</span>'yi geri elde etmek 20 saniyelik bir kontroldür.</p></div>
+<p><strong>Step 1 — conservative.</strong> Write <span class="mx">\vec F=(V_1,V_2,V_3)=(e^xyz,\ e^xz+2y,\ e^xy+1)</span>.</p>
+<div class="mathblock"><span class="mx d">\operatorname{rot}\vec F=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt] \frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}&amp;\frac{\partial}{\partial z}\\[2pt] e^xyz&amp;e^xz+2y&amp;e^xy+1\end{vmatrix}</span></div>
+<div class="steps"><b><span class="mx">\vec i</span></b><div><span class="mx">\dfrac{\partial}{\partial y}(e^xy+1)-\dfrac{\partial}{\partial z}(e^xz+2y)=e^x-e^x=0</span></div>
+<b><span class="mx">\vec j</span></b><div><span class="mx">\dfrac{\partial}{\partial z}(e^xyz)-\dfrac{\partial}{\partial x}(e^xy+1)=e^xy-e^xy=0</span></div>
+<b><span class="mx">\vec k</span></b><div><span class="mx">\dfrac{\partial}{\partial x}(e^xz+2y)-\dfrac{\partial}{\partial y}(e^xyz)=e^xz-e^xz=0</span></div></div><p>So <span class="mx">\operatorname{rot}\vec F=\vec0</span> on all of <span class="mx">\mathbb R^3</span> (no holes), hence <span class="mx">\vec F</span> is conservative: there is <span class="mx">f</span> with <span class="mx">\nabla f=\vec F</span>. <strong>(10p)</strong></p>
+<p><strong>Step 2 — the potential.</strong> We need <span class="mx">f_x=e^xyz,\ f_y=e^xz+2y,\ f_z=e^xy+1</span>.</p>
+<div class="steps"><b>Integrate in <span class="mx">x</span></b><div><span class="mx">f=\displaystyle\int e^xyz\,dx=e^xyz+h(y,z)</span> <strong>(4p)</strong></div>
+<b>Use <span class="mx">f_y</span></b><div><span class="mx">f_y=e^xz+h_y=e^xz+2y\ \Rightarrow\ h_y=2y\ \Rightarrow\ h=y^2+g(z)</span> <strong>(4p)</strong></div>
+<b>Use <span class="mx">f_z</span></b><div><span class="mx">f=e^xyz+y^2+g(z)</span>, so <span class="mx">f_z=e^xy+g'(z)=e^xy+1\ \Rightarrow\ g'(z)=1\ \Rightarrow\ g=z+c</span> <strong>(4p)</strong></div></div><span class="ansbox"><span class="mx">f(x,y,z)=e^xyz+y^2+z+c</span></span><p><strong>Check.</strong> <span class="mx">\nabla f=(e^xyz,\ e^xz+2y,\ e^xy+1)=\vec F</span> ✓ <strong>(3p)</strong></p></div>
+</div>

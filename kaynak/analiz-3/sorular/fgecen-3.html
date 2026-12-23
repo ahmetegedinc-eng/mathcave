@@ -1,0 +1,17 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">C</span> be the curve of intersection of the plane <span class="mx">x+y+2z=2</span> and the paraboloid <span class="mx">z=x^2+y^2</span>. Using <strong>Lagrange multipliers</strong>, find the points of <span class="mx">C</span> that are <strong>nearest to</strong> and <strong>farthest from</strong> the origin.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fgecen-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Uzaklık yerine karesini, <span class="mx">f=x^2+y^2+z^2</span>'yi kullan (karekök türevi zorlaştırır, noktaları değiştirmez). İki koşul var, bu yüzden iki çarpan: <span class="mx">H=f+\lambda g_1+\mu g_2</span>. Kilit hamle: <span class="mx">x</span> ve <span class="mx">y</span> denklemlerini birbirinden <strong>çıkar</strong>; çarpanlara ayrılır ve iki durum verir. Her durumu ayrı ayrı bitir, "olmayan" durumu da nedenini yazarak ele. Puanın önemli kısmı burada.</p></div>
+<p>Minimize/maximize <span class="mx">f=x^2+y^2+z^2</span> (the square of the distance) subject to <span class="mx">g_1=x+y+2z-2=0</span> and <span class="mx">g_2=x^2+y^2-z=0</span>:</p>
+<div class="mathblock"><span class="mx d">H=x^2+y^2+z^2+\lambda(x+y+2z-2)+\mu(x^2+y^2-z)</span></div><p><strong>(4p)</strong></p>
+<div class="mathblock"><span class="mx d">\begin{aligned}H_x&amp;=2x+\lambda+2\mu x=0&amp;&amp;(1)\\ H_y&amp;=2y+\lambda+2\mu y=0&amp;&amp;(2)\\ H_z&amp;=2z+2\lambda-\mu=0&amp;&amp;(3)\\ &amp;x+y+2z=2&amp;&amp;(4)\\ &amp;z=x^2+y^2&amp;&amp;(5)\end{aligned}</span></div><p><strong>(5p)</strong></p>
+<div class="steps"><b>(1) − (2)</b><div><span class="mx">2(x-y)+2\mu(x-y)=2(x-y)(1+\mu)=0</span>: either <span class="mx">\mu=-1</span> or <span class="mx">x=y</span>. <strong>(4p)</strong></div>
+<b>Case <span class="mx">\mu=-1</span></b><div>(1) gives <span class="mx">\lambda=0</span>; then (3): <span class="mx">2z+1=0\Rightarrow z=-\tfrac12</span>. But (5) says <span class="mx">z=x^2+y^2\ge0</span>: <strong>impossible</strong>. <strong>(3p)</strong></div>
+<b>Case <span class="mx">x=y</span></b><div>(4): <span class="mx">2x+2z=2\Rightarrow z=1-x</span>; (5): <span class="mx">z=2x^2</span>. So <span class="mx">2x^2+x-1=(2x-1)(x+1)=0</span>. <strong>(4p)</strong></div>
+<b><span class="mx">x=\tfrac12</span></b><div><span class="mx">P_1\big(\tfrac12,\tfrac12,\tfrac12\big)</span>, <span class="mx">\ f=\tfrac34</span></div>
+<b><span class="mx">x=-1</span></b><div><span class="mx">P_2(-1,-1,2)</span>, <span class="mx">\ f=1+1+4=6</span></div></div><p><span class="mx">C</span> is closed and bounded (an ellipse), so <span class="mx">f</span> has a smallest and a largest value on it, and these are among the candidates. Comparing <span class="mx">\frac34&lt;6</span>:</p>
+<span class="ansbox">nearest: <span class="mx">P_1\big(\tfrac12,\tfrac12,\tfrac12\big)</span>, distance <span class="mx">\tfrac{\sqrt3}2</span>; <span class="mx">\quad</span> farthest: <span class="mx">P_2(-1,-1,2)</span>, distance <span class="mx">\sqrt6</span></span> <strong>(5p)</strong></div>
+</div>
