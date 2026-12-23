@@ -144,6 +144,11 @@ section.sheet h3, section.sheet h4 { display: block !important; width: fit-conte
 .ara + h3, .ara + h4 { margin-top: 3mm !important; }
 section.sheet .tek { display: block !important; width: fit-content !important; break-after: avoid !important; }
 .steps > b, details > summary { break-after: avoid; }
+/* sayfanın altındaki künye satırı tek başına boş bir sayfaya taşmasın */
+section.sheet ~ p { display: none !important; }
+/* kapak: kartlar bölünmesin, tek sayfaya sığsın */
+.toc-grid { gap: 2mm !important; margin-top: 2mm !important; }
+.toc-grid > a { break-inside: avoid; padding: 1.5mm 3mm !important; line-height: 1.35 !important; }
 .ipad-ust { font-family: var(--el); font-size: 12px; color: #8a8fa8; margin: 0 0 3mm; }
 
 /* kâğıt deseni: her sayfada tekrar eden sabit SVG (vektör kalsın diye arka plan resmi değil) */

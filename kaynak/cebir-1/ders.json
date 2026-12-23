@@ -6,7 +6,8 @@
     "çarşamba"
   ],
   "formul": [
-    "bilinmesi"
+    "bilinmesi",
+    "bilinmesi2"
   ],
   "birim": [
     "t-(.+)",
@@ -253,6 +254,13 @@
       "gizli": false
     },
     {
+      "id": "uygulama2",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-23"
+    },
+    {
       "id": "ispatlar",
       "bolum": "notlar",
       "sinav": "1v",
@@ -269,6 +277,13 @@
       "bolum": "notlar",
       "sinav": "1v",
       "gizli": false
+    },
+    {
+      "id": "bilinmesi2",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-23"
     },
     {
       "id": "zor",

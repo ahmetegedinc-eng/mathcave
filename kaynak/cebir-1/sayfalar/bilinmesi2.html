@@ -1,0 +1,79 @@
+<section class="sheet" id="bilinmesi2">
+  <div class="tab">5 · Mutlaka Bilinmesi Gerekenler · final konuları</div>
+  <h2 class="title">Final Öncesi Tek Sayfa<small>1.9–1.14: homomorfizma, izomorfizma, küçük gruplar, grup etkisi, eşlenik sınıfı, Cauchy. Eski konular (1.1–1.8): <a href="#bilinmesi">Sınav Öncesi Tek Sayfa</a>.</small></h2>
+  <div class="box thm"><span class="lab">Nasıl kullan?</span> Her maddeyi kapatıp söylemeyi dene; takıldığının ispatına <a href="#ispatlar">Tüm İspatlar</a> G–L bölümlerinden (P70–P108), hesabına <a href="#uygulama2">A27–A54</a> sorularından bak.</div>
+  <div class="cheat">
+    <div class="box def"><span class="lab">1.9 · Homomorfizma</span><ul>
+    <li><span class="mx">f(ab)=f(a)f(b)</span>; <span class="mx">\ f(e)=e_1</span>, <span class="mx">\ f(a^{-1})=f(a)^{-1}</span>, <span class="mx">\ f(a^n)=f(a)^n</span></li>
+    <li><span class="mx">\operatorname{Ker}f\trianglelefteq G</span>, <span class="mx">\ \operatorname{Im}f\le G_1</span>; <span class="mx">\ f</span> bire bir <span class="mx">\iff\operatorname{Ker}f=\{e\}</span></li>
+    <li><span class="mx">o(f(a))\mid o(a)</span> (<span class="mx">o(a)</span> sonlu); <span class="mx">f</span> bire birse eşit</li>
+    <li><span class="mx">|G|=|\operatorname{Ker}f|\cdot|\operatorname{Im}f|</span>; <span class="mx">\ |\operatorname{Im}f|</span> hem <span class="mx">|G|</span>’yi hem <span class="mx">|G_1|</span>’i böler</li>
+    <li><span class="mx">\Z_m\to\Z_n</span>: <span class="mx">f(\overline1)=x</span>, şart <span class="mx">m\,x=\overline0</span>; tam <span class="mx">\gcd(m,n)</span> tane</li>
+    <li><span class="mx">n</span> mertebeli devirli grup <span class="mx">\simeq\Z_n</span>; sonsuz devirli grup <span class="mx">\simeq\Z</span></li>
+    <li><b>Cayley:</b> her grup bir permütasyon grubuna izomorftur</li></ul></div>
+    <div class="box def"><span class="lab">1.10 · İzomorfizma teoremleri</span><ul>
+    <li><b>Birinci:</b> <span class="mx">G/\operatorname{Ker}f\simeq\operatorname{Im}f</span></li>
+    <li><b>İkinci:</b> <span class="mx">H\le G,\ K\trianglelefteq G</span> ⇒ <span class="mx">H/(H\cap K)\simeq HK/K</span></li>
+    <li><span class="mx">\operatorname{Aut}(\Z_n)\simeq U(\Z_n)</span>, mertebesi <span class="mx">\varphi(n)</span></li>
+    <li><span class="mx">\theta_a(x)=axa^{-1}</span>; <span class="mx">\ \theta_a\theta_b=\theta_{ab}</span>; <span class="mx">\ \theta_a=\mathrm{id}\iff a\in Z(G)</span></li>
+    <li><span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span>, <span class="mx">\ G/Z(G)\simeq\operatorname{Inn}(G)</span></li>
+    <li><span class="mx">N(H)/C(H)\simeq</span> <span class="mx">\operatorname{Aut}(H)</span>’nin bir alt grubu</li></ul></div>
+    <div class="box ex"><span class="lab">1.11 · Küçük gruplar</span><ul>
+    <li>Mertebe <span class="mx">p</span>: <span class="mx">\Z_p</span> <span class="mx">\quad</span> <span class="mx">p^2</span>: değişmeli</li>
+    <li><span class="mx">4</span>: <span class="mx">\Z_4,\ \Z_2\times\Z_2</span> <span class="mx">\quad</span> <span class="mx">6</span>: <span class="mx">\Z_6,\ S_3</span></li>
+    <li><span class="mx">8</span>, değişmeli olmayan: yalnızca <span class="mx">D_8</span> ve <span class="mx">Q_8</span></li>
+    <li><span class="mx">2p</span>: değişmeli ya da <span class="mx">Z(G)=\{e\}</span>; değişmeli değilse <span class="mx">p</span> mertebeli normal alt grubu var</li>
+    <li><span class="mx">D_8</span>: <span class="mx">a^4=b^2=e,\ ba=a^3b</span> ⇒ <span class="mx">ba^k=a^{-k}b</span></li>
+    <li><span class="mx">Q_8</span>: <span class="mx">i^2=j^2=k^2=-1</span>, <span class="mx">ij=k</span>, <span class="mx">ji=-k</span></li></ul></div>
+    <div class="box ex"><span class="lab"><span class="mx">D_8</span> ile <span class="mx">Q_8</span></span><ul>
+    <li><span class="mx">2</span> mertebeli eleman: <span class="mx">D_8</span>’de <span class="mx">5</span>, <span class="mx">Q_8</span>’de <span class="mx">1</span></li>
+    <li><span class="mx">4</span> mertebeli eleman: <span class="mx">D_8</span>’de <span class="mx">2</span>, <span class="mx">Q_8</span>’de <span class="mx">6</span></li>
+    <li>Merkez: <span class="mx">\{e,a^2\}</span> ve <span class="mx">\{1,-1\}</span>; ikisinde de <span class="mx">G/Z(G)\simeq\Z_2\times\Z_2</span></li>
+    <li><span class="mx">Q_8</span>’in <b>her</b> alt grubu normal; <span class="mx">D_8</span>’de <span class="mx">\{e,b\}</span> normal değil</li>
+    <li>Sınıf denklemleri aynı (<span class="mx">8=2+2+2+2</span>) ama <span class="mx">D_8\not\simeq Q_8</span></li></ul></div>
+    <div class="box def"><span class="lab">1.12 · Grup etkileri</span><ul>
+    <li>Etki: <span class="mx">g_1(g_2s)=(g_1g_2)s</span> ve <span class="mx">es=s</span></li>
+    <li>Yörünge <span class="mx">[s]=\{gs\mid g\in G\}</span>; sabitleyici <span class="mx">G_s=\{g\mid gs=s\}\le G</span></li>
+    <li><span class="mx">|[s]|=[G:G_s]</span>; sonluysa <span class="mx">|G|=|[s]|\cdot|G_s|</span></li>
+    <li><span class="mx">|S|=</span> yörünge boylarının toplamı; her boy <span class="mx">|G|</span>’yi böler</li>
+    <li><b>Burnside:</b> yörünge sayısı <span class="mx">=\dfrac1{|G|}\displaystyle\sum_{g\in G}F(g)</span>, <span class="mx">F(g)</span>: <span class="mx">g</span>’nin sabit bıraktığı nokta sayısı</li>
+    <li><b>İndeks testi:</b> <span class="mx">H\neq G</span>, <span class="mx">[G:H]=n</span>, <span class="mx">|G|\nmid n!</span> ⇒ <span class="mx">\{e\}\neq K\trianglelefteq G</span>, <span class="mx">K\subseteq H</span>; <span class="mx">\ |G|/|K|</span> de <span class="mx">n!</span>’i böler</li></ul></div>
+    <div class="box def"><span class="lab">1.13 · Eşlenik sınıfları</span><ul>
+    <li><span class="mx">|\operatorname{Cl}(a)|=[G:C(a)]</span>; <span class="mx">\ \operatorname{Cl}(a)=\{a\}\iff a\in Z(G)</span></li>
+    <li><b>Sınıf denklemi:</b> <span class="mx">|G|=|Z(G)|+\displaystyle\sum[G:C(a)]</span> (merkez dışındaki her sınıftan bir <span class="mx">a</span>)</li>
+    <li>Normal alt grup = eşlenik sınıflarının birleşimi olan alt grup</li>
+    <li><span class="mx">S_n</span>’de eşlenik <span class="mx">\iff</span> aynı devir tipi; <span class="mx">\tau(a\,b\,c)\tau^{-1}=(\tau(a)\,\tau(b)\,\tau(c))</span></li>
+    <li><span class="mx">H</span>’nin eşlenik sayısı <span class="mx">[G:N(H)]</span>; <span class="mx">\ H\trianglelefteq G\iff N(H)=G</span></li>
+    <li><span class="mx">S_3</span>: <span class="mx">6=1+2+3</span>; <span class="mx">\ A_4</span>: <span class="mx">12=1+3+4+4</span>; <span class="mx">\ S_4</span>: <span class="mx">24=1+3+6+6+8</span></li></ul></div>
+    <div class="box thm"><span class="lab">1.14 · Cauchy ve p-grupları</span><ul>
+    <li><span class="mx">p</span> <b>asal</b>, <span class="mx">p\mid|G|</span> ⇒ <span class="mx">p</span> mertebeli eleman var</li>
+    <li><span class="mx">|G|=p^r</span> <span class="mx">(r\ge1)</span> ⇒ <span class="mx">Z(G)\neq\{e\}</span></li>
+    <li><span class="mx">|G|=p^2</span> ⇒ <span class="mx">G</span> değişmeli</li>
+    <li><span class="mx">|G|=p^3</span> ve değişmeli değil ⇒ <span class="mx">|Z(G)|=p</span></li>
+    <li>Değişmeli ve <span class="mx">|G|=pq</span> (<span class="mx">p\neq q</span> asal) ⇒ devirli</li></ul></div>
+    <div class="box thm"><span class="lab">Hesap sorusu şablonları</span><ul>
+    <li><b>Bütün homomorfizmalar:</b> tanım grubu devirliyse üretecin görüntüsünü seç; değilse normal alt gruplardan çekirdeği seç</li>
+    <li><b>Bölüm grubunu tanı:</b> çekirdeği tam o alt grup olan örten <span class="mx">f</span> kur, birinci izomorfizma teoremi</li>
+    <li><b>İzomorf mu?</b> Evet: <span class="mx">f</span> yaz. Hayır: değişmelilik, eleman mertebeleri, devirlilikten birinde fark göster</li>
+    <li><b>Yörünge/sabitleyici:</b> ikisini de listele, <span class="mx">|[s]|\cdot|G_s|=|G|</span> ile kontrol et</li>
+    <li><b>Sınıf denklemi olur mu?</b> <span class="mx">1</span> sayısı <span class="mx">=|Z(G)|</span> ve <span class="mx">|G|</span>’yi böler; her terim <span class="mx">|G|</span>’yi böler; <span class="mx">G/Z(G)</span> devirli çıkıyorsa olamaz</li></ul></div>
+    <div class="box note"><span class="lab">Hazır karşı örnekler</span><ul>
+    <li>Aynı mertebe ama izomorf değil: <span class="mx">\Z_4</span> ve <span class="mx">\Z_2\times\Z_2</span></li>
+    <li>Kendi öz alt grubuna izomorf: <span class="mx">\Z\simeq2\Z</span></li>
+    <li><span class="mx">K\simeq L</span> ama <span class="mx">G/K\not\simeq G/L</span>: <span class="mx">G=\Z_4\times\Z_2</span>, <span class="mx">K=\langle(\overline2,\overline0)\rangle</span>, <span class="mx">L=\langle(\overline0,\overline1)\rangle</span></li>
+    <li>Her alt grubu normal ama değişmeli değil: <span class="mx">Q_8</span></li>
+    <li>Görüntü değişmeli, <span class="mx">G</span> değil: <span class="mx">S_3\to\Z_2</span>, çekirdek <span class="mx">A_3</span></li>
+    <li><span class="mx">\Z_n</span> devirli ama <span class="mx">\operatorname{Aut}(\Z_n)</span> değil: <span class="mx">n=8,\ 12</span></li>
+    <li><span class="mx">|G|=p^3</span> ama değişmeli değil: <span class="mx">D_8,\ Q_8</span></li>
+    <li><span class="mx">4\mid|G|</span> ama <span class="mx">4</span> mertebeli eleman yok: <span class="mx">\Z_2\times\Z_2</span></li>
+    <li>Normallik geçişli değil: <span class="mx">\{e,b\}\trianglelefteq\{e,a^2,b,a^2b\}\trianglelefteq D_8</span></li></ul></div>
+    <div class="box warn"><span class="lab">Sık yapılan hatalar</span><ul>
+    <li><span class="mx">f(\overline1)</span>’i serbestçe seçip iyi tanımlılığı (<span class="mx">m\,x=\overline0</span>) kontrol etmemek</li>
+    <li><span class="mx">o(f(a))=o(a)</span> yazmak (yalnızca böler)</li>
+    <li>İkinci teoremde <b>hangisinin</b> normal olduğunu yazmamak</li>
+    <li><span class="mx">C(a)</span> (eleman eleman) ile <span class="mx">N(H)</span>’yi (küme olarak) karıştırmak</li>
+    <li>İndeks testinde <span class="mx">|G|\mid n!</span> çıkınca “<span class="mx">G</span> basit” demek: test o durumda hiçbir şey söylemez</li>
+    <li>Cauchy’yi asal olmayan bölen için kullanmak</li>
+    <li>Burnside’da birim elemanın sabitlediği noktaları unutmak</li></ul></div>
+  </div>
+</section>
