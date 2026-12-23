@@ -279,6 +279,13 @@
 <p>If <span class="mx">o(x)=p</span>, then <span class="mx">\langle x\rangle</span> is a subgroup of order <span class="mx">p</span>. ∎</p>
 </div></div>
 <p class="trn">İskelet: değişmeli mi? → evetse eski teorem. Değilse merkezde olmayan <span class="mx">a</span>’lara bak: birinin merkezleyicisi <span class="mx">p</span>’ye bölünüyorsa tümevarım, hiçbiri bölünmüyorsa sınıf denklemi ve yine eski teorem.</p></div>
+<div class="box note"><span class="lab">The same proof, the two cases in the other order</span>
+<p>Start from the centre instead of the centralizers. Let <span class="mx">G</span> be nonabelian.</p>
+<ul>
+<li>If <span class="mx">p\mid|Z(G)|</span>: <span class="mx">Z(G)</span> is commutative, so the theorem of 1.14.1 gives the element.</li>
+<li>If <span class="mx">p\nmid|Z(G)|</span>: in <span class="mx">|G|=|Z(G)|+\sum_{a\notin Z(G)}[G:C(a)]</span> the left side is divisible by <span class="mx">p</span> and <span class="mx">|Z(G)|</span> is not, so <span class="mx">p\nmid[G:C(a)]</span> for <b>some</b> <span class="mx">a\notin Z(G)</span>. Since <span class="mx">p\mid|G|=[G:C(a)]\cdot|C(a)|</span>, we get <span class="mx">p\mid|C(a)|</span> and <span class="mx">|C(a)|\lt|G|</span>: use the induction hypothesis.</li>
+</ul>
+<p class="trn">Aynı ispat, yalnızca soru sırası farklı: önce “merkez <span class="mx">p</span>’ye bölünüyor mu?”. Hangisini hatırlıyorsan onu yaz.</p></div>
 <div class="box note"><span class="lab">Details that can be asked</span>
 <ul><li><b>Where is "<span class="mx">p</span> is prime" used?</b> In "<span class="mx">p\mid xy</span> and <span class="mx">p\nmid x\Rightarrow p\mid y</span>". For <span class="mx">4</span> this is false: <span class="mx">4\mid2\cdot2</span>.</li><li><b>Why does each term of the sum have <span class="mx">a\notin Z(G)</span>?</b> <span class="mx">a\in Z(G)\iff[G:C(a)]=1</span>; these terms are collected in <span class="mx">|Z(G)|</span>.</li><li><b>Remark.</b> <span class="mx">Z(G)\subseteq C(a)</span> always, so <span class="mx">p\mid|Z(G)|</span> would imply <span class="mx">p\mid|C(a)|</span>. For a noncommutative <span class="mx">G</span> Case 2 therefore never really occurs; the proof does not need this observation.</li></ul></div>
 <div class="box ex"><span class="lab">Example — the proof in <span class="mx">G=S_3</span></span>

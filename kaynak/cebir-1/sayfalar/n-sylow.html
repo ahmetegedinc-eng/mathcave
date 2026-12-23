@@ -1,0 +1,1085 @@
+<section class="sheet" id="n-sylow">
+  <div class="tab">1 · Ders Notları</div>
+  <h3 class="ch">1.15 Sylow’s Theorems</h3>
+  <p style="color:var(--muted);font-weight:700;margin-top:0">Her bölümden sonra çözümlü alıştırmalar</p>
+
+<div class="box idea"><span class="lab">Idea — three questions about <span class="mx">p</span>-subgroups</span>
+<p>Write <span class="mx">|G|=p^mr</span> with <span class="mx">p</span> prime and <span class="mx">\gcd(p,r)=1</span>. Cauchy’s theorem gives a subgroup of order <span class="mx">p</span>. The Sylow theorems go all the way up to <span class="mx">p^m</span> and answer three questions: do subgroups of order <span class="mx">p^m</span> <b>exist</b>, are they <b>alike</b>, and <b>how many</b> of them are there?</p>
+<table class="t"><tr><th>theorem</th><th>question</th><th>answer</th></tr><tr><td>First</td><td>Do they exist?</td><td>There is a subgroup of order <span class="mx">p^i</span> for every <span class="mx">0\le i\le m</span>.</td></tr><tr><td>Second</td><td>Are they alike?</td><td>Any two Sylow <span class="mx">p</span>-subgroups are conjugate, hence isomorphic.</td></tr><tr><td>Third</td><td>How many?</td><td><span class="mx">n_p=[G:N(P)]</span>, <span class="mx">\ n_p\mid r</span>, <span class="mx">\ n_p\equiv1\pmod{p}</span>.</td></tr></table>
+<p class="trn">Üç teoremin ispatı da <b>tek bir sayma fikrine</b> dayanıyor: bir <span class="mx">p</span>-grubu bir küme üzerine etki ediyorsa, küme ile sabit noktaların sayısı mod <span class="mx">p</span> aynıdır (1.15.1). Kaynaklarda harfler değişebilir: <span class="mx">|G|=p^r\cdot m</span> yazan yerde <span class="mx">r</span> üs, <span class="mx">m</span> kalan çarpandır. Burada üs hep <span class="mx">m</span>, kalan çarpan hep <span class="mx">r</span>.</p></div>
+
+  <h4 class="sec" id="n-sylow-fix">1.15.1 The counting tool: a <span class="mx">p</span>-group acting on a set <span class="gun">23 Aralık</span></h4>
+<div class="box thm"><span class="lab">Note 1 (lecture) — fixed points mod <span class="mx">p</span></span>
+<p>Let <span class="mx">|G|=p^k</span>, <span class="mx">p</span> prime, let <span class="mx">S</span> be a finite <span class="mx">G</span>-set and <span class="mx">S_0=\{x\in S\mid gx=x\ \ \forall g\in G\}</span>. Then <span class="mx d">|S|\equiv|S_0|\pmod{p}.</span></p>
+<p class="trn"><span class="mx">S_0</span>: <b>herkesin</b> yerinden oynatamadığı noktalar.</p></div>
+<div class="box proof"><span class="lab">Proof</span>
+<p class="plan"><span class="mx">S</span>’yi yörüngelerine ayır. Tek elemanlı yörüngeler <span class="mx">S_0</span>’ı verir. Öteki yörüngelerin boyu <span class="mx">p^k</span>’yı böler ve <span class="mx">1</span> değildir; hepsi <span class="mx">p</span>’nin katıdır, mod <span class="mx">p</span> silinirler.</p>
+<div class="steps ayr">
+<b>One-element orbits</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[x]=\{x\}\iff gx=x\ \ \forall g\in G</span></span><span class="zs">definition of the orbit <span class="mx">[x]=\{gx\mid g\in G\}</span></span>
+<span class="zf"><span class="mx">\iff x\in S_0</span></span><span class="zs">definition of <span class="mx">S_0</span></span>
+</div>
+</div>
+
+<b>Split <span class="mx">S</span> into orbits</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S|=|S_0|+\sum_{a\notin S_0}[G:G_a]</span></span><span class="zs">the orbits partition <span class="mx">S</span> and <span class="mx">|[a]|=[G:G_a]</span> (1.12.3); one <span class="mx">a</span> from each orbit with more than one element</span>
+</div>
+</div>
+
+<b>Every term of the sum is a multiple of <span class="mx">p</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[G:G_a]\mid|G|=p^k</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">[G:G_a]\neq1</span></span><span class="zs"><span class="mx">a\notin S_0</span>: the orbit has more than one element</span>
+<span class="zf"><span class="mx">\Rightarrow[G:G_a]=p^j,\ j\ge1</span></span><span class="zs">the divisors of <span class="mx">p^k</span> are <span class="mx">1,p,\dots,p^k</span></span>
+<span class="zf"><span class="mx">\Rightarrow p\mid[G:G_a]</span></span><span class="zs">for every <span class="mx">a\notin S_0</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S|-|S_0|=\sum_{a\notin S_0}[G:G_a]</span> is divisible by <span class="mx">p</span></span><span class="zs">a sum of multiples of <span class="mx">p</span></span>
+</div>
+<p>So <span class="mx">|S|\equiv|S_0|\pmod{p}</span>. ∎</p>
+</div></div>
+<p class="trn">Tanıdık geldiyse sebebi şu: <span class="mx">S=G</span> ve etki eşlenik alma olursa <span class="mx">S_0=Z(G)</span> çıkar ve bu formül <span class="mx">p</span>-grupların merkezi teoreminin ispatıdır (1.14.4).</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — checking the congruence</span>
+<p class="plan">Grubu, kümeyi ve sabit noktaları yaz; iki sayıyı mod <span class="mx">p</span> karşılaştır.</p>
+<p>Let <span class="mx">G=\langle(1\,2)\rangle=\{(1),(1\,2)\}</span> act on <span class="mx">S=\{1,2,3,4\}</span> by <span class="mx">\alpha\cdot x=\alpha(x)</span>.</p>
+<div class="steps ayr">
+<b>Fixed points</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1\,2)\cdot1=2</span>, <span class="mx">\ (1\,2)\cdot2=1</span></span><span class="zs"><span class="mx">1</span> and <span class="mx">2</span> are moved</span>
+<span class="zf"><span class="mx">(1\,2)\cdot3=3</span>, <span class="mx">\ (1\,2)\cdot4=4</span></span><span class="zs"><span class="mx">3</span> and <span class="mx">4</span> are fixed</span>
+<span class="zf"><span class="mx">S_0=\{3,4\}</span></span><span class="zs">fixed by all of <span class="mx">G</span></span>
+</div>
+</div>
+
+<b>Check</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S|=4</span>, <span class="mx">\ |S_0|=2</span>, <span class="mx">\ 4\equiv2\pmod2</span> ✓</span><span class="zs"><span class="mx">|G|=2</span>, so <span class="mx">p=2</span></span>
+</div>
+</div></div></div>
+<div class="box thm"><span class="lab">Note 2 (lecture) — a <span class="mx">p</span>-subgroup acting on its own cosets</span>
+<p>Let <span class="mx">G</span> be a finite group and <span class="mx">H\le G</span> with <span class="mx">|H|=p^k</span>, <span class="mx">p</span> prime. Then <span class="mx d">[G:H]\equiv[N(H):H]\pmod{p}.</span></p></div>
+<div class="box proof"><span class="lab">Proof</span>
+<p class="plan"><span class="mx">H</span>’yi kendi kosetlerinin kümesine soldan etki ettir ve Note 1’i uygula. Bütün iş “hangi kosetler sabit?” sorusunda; cevap: <span class="mx">N(H)</span>’nin içindekiler.</p>
+<div class="steps ayr">
+<b>The action</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">S=\{aH\mid a\in G\}</span>, <span class="mx">\ |S|=[G:H]</span></span><span class="zs">the set of left cosets</span>
+<span class="zf"><span class="mx">h\cdot(aH)=(ha)H</span>, <span class="mx">\ h\in H</span></span><span class="zs"><span class="mx">H</span> acts by left multiplication (1.12.5)</span>
+</div>
+</div>
+
+<b>Which cosets are fixed?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">aH\in S_0\iff(ha)H=aH\ \ \forall h\in H</span></span><span class="zs">definition of <span class="mx">S_0</span></span>
+<span class="zf"><span class="mx">\iff(a^{-1}ha)H=H\ \ \forall h\in H</span></span><span class="zs">multiply on the left by <span class="mx">a^{-1}</span></span>
+<span class="zf"><span class="mx">\iff a^{-1}ha\in H\ \ \forall h\in H</span></span><span class="zs"><span class="mx">xH=H\iff x\in H</span></span>
+<span class="zf"><span class="mx">\iff a^{-1}Ha\subseteq H</span></span><span class="zs">the same statement for the whole set</span>
+<span class="zf"><span class="mx">\iff a^{-1}Ha=H</span></span><span class="zs"><span class="mx">|a^{-1}Ha|=|H|</span> is finite, so inclusion is equality</span>
+<span class="zf"><span class="mx">\iff a\in N(H)</span></span><span class="zs"><span class="mx">N(H)</span> is a subgroup: <span class="mx">a^{-1}\in N(H)\iff a\in N(H)</span></span>
+</div>
+<p class="nd">“<span class="mx">h\cdot aH=aH</span>” kosetler hakkında; onu <span class="mx">H</span>’nin elemanları hakkında bir cümleye çevirmek için <span class="mx">a</span>’yı karşıya geçirdik. Bu hamle 2. Sylow ispatında aynen tekrarlanacak.</p>
+</div>
+
+<b>Count them</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">S_0=\{aH\mid a\in N(H)\}</span></span><span class="zs">exactly the cosets of <span class="mx">H</span> inside <span class="mx">N(H)</span></span>
+<span class="zf"><span class="mx">|S_0|=[N(H):H]</span></span><span class="zs">definition of the index</span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[G:H]=|S|\equiv|S_0|=[N(H):H]\pmod{p}</span></span><span class="zs">Note 1, because <span class="mx">|H|=p^k</span> ∎</span>
+</div>
+</div></div></div>
+<div class="box prac"><span class="lab">Practice — counting mod <span class="mx">p</span></span>
+<div class="pq"><span class="no">Q1.</span>Let <span class="mx">G=\langle(1\,2\,3)\rangle</span> act on <span class="mx">S=\{1,2,3,4,5\}</span> by <span class="mx">\alpha\cdot x=\alpha(x)</span>. Find <span class="mx">S_0</span> and verify <span class="mx">|S|\equiv|S_0|\pmod 3</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">|G|=3</span>, yani <span class="mx">p=3</span>. <span class="mx">(1\,2\,3)</span>’ün oynatmadığı noktaları bul.</p>
+<div class="steps ayr">
+<b>Fixed points</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">1\mapsto2\mapsto3\mapsto1</span></span><span class="zs"><span class="mx">1,2,3</span> are moved</span>
+<span class="zf"><span class="mx">4\mapsto4</span>, <span class="mx">\ 5\mapsto5</span></span><span class="zs">not in the cycle</span>
+<span class="zf"><span class="mx">S_0=\{4,5\}</span></span><span class="zs"></span>
+</div>
+</div>
+
+<b>Check</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S|-|S_0|=5-2=3</span></span><span class="zs">divisible by <span class="mx">3</span> ✓</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">S_0=\{4,5\}</span> and <span class="mx">5\equiv2\pmod3</span></span></p></div></details></div>
+<div class="pq"><span class="no">Q2.</span>A group of order <span class="mx">25</span> acts on a set with <span class="mx">12</span> elements. Show that at least two points are fixed by the whole group. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">25=5^2</span>: Note 1 kullanılabilir. <span class="mx">12</span>’nin mod <span class="mx">5</span> kalanını al.</p>
+<div class="steps ayr">
+<b>Apply Note 1</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S_0|\equiv|S|=12\equiv2\pmod5</span></span><span class="zs"><span class="mx">|G|=5^2</span>, <span class="mx">p=5</span></span>
+<span class="zf"><span class="mx">|S_0|\in\{2,7,12\}</span></span><span class="zs"><span class="mx">0\le|S_0|\le12</span> and remainder <span class="mx">2</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">|S_0|\ge2</span></span></p>
+<p class="nd">Note 1 sabit nokta sayısını tam vermez, yalnızca kalanını verir. <span class="mx">|S_0|=0</span>’ın kalanı <span class="mx">0</span> olduğu için “hiç yok” elenmiş oluyor.</p></div></details></div>
+<div class="pq"><span class="no">Q3.</span>Let <span class="mx">H\le G</span>, <span class="mx">|H|=p^k</span> and <span class="mx">p\mid[G:H]</span>. Show that <span class="mx">N(H)\neq H</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Note 2 bölünebilmeyi <span class="mx">[G:H]</span>’den <span class="mx">[N(H):H]</span>’ye taşır. <span class="mx">p</span>’ye bölünen pozitif sayı <span class="mx">1</span> olamaz.</p>
+<div class="steps ayr">
+<b>Transfer the divisibility</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[N(H):H]\equiv[G:H]\equiv0\pmod{p}</span></span><span class="zs">Note 2, then the hypothesis</span>
+<span class="zf"><span class="mx">[N(H):H]\ge p\gt 1</span></span><span class="zs">a positive multiple of <span class="mx">p</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[N(H):H]\neq1\Rightarrow N(H)\neq H</span></span><span class="zs">index <span class="mx">1</span> would mean equality</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">H\subsetneq N(H)</span></span></p>
+<p class="trn">1. Sylow teoreminin ispatı tam olarak bu cümleyle başlıyor: <span class="mx">H</span>’nin üstünde, <span class="mx">H</span>’yi normal yapan daha büyük bir alt grup var.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-sylow-first">1.15.2 Sylow’s first theorem — existence <span class="gun">23 Aralık</span></h4>
+<div class="box thm"><span class="lab">Sylow’s First Theorem (lecture)</span>
+<p>Let <span class="mx">G</span> be a group of order <span class="mx">p^mr</span>, where <span class="mx">p</span> is prime, <span class="mx">m,r</span> are positive integers and <span class="mx">\gcd(p,r)=1</span>.</p>
+<ul>
+<li><span class="mx">G</span> has a subgroup of order <span class="mx">p^i</span> for every <span class="mx">0\le i\le m</span>.</li>
+<li>If <span class="mx">H\le G</span>, <span class="mx">|H|=p^i</span> and <span class="mx">0\le i\lt m</span>, then there is <span class="mx">K\le G</span> with <span class="mx">|K|=p^{i+1}</span> and <span class="mx">H\trianglelefteq K</span>.</li>
+</ul>
+<p class="trn">İkinci madde birincinin “merdiven” hâli: her <span class="mx">p</span>-alt gruptan bir basamak yukarı çıkılır, <span class="mx">p^m</span>’ye varınca merdiven biter.</p></div>
+<div class="box proof"><span class="lab">Proof (lecture)</span>
+<p class="plan"><span class="mx">1=p^0</span>’dan başla, her seferinde mertebeyi <span class="mx">p</span> katına çıkar. Bir basamak: <span class="mx">H</span>’yi içinde normal yapan <span class="mx">N(H)</span>’ye geç, <span class="mx">N(H)/H</span> bölüm grubunda Cauchy ile <span class="mx">p</span> mertebeli alt grup bul, onu <span class="mx">G</span>’ye geri kaldır.</p>
+<div class="steps ayr">
+<b>Start</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\{e\}</span> has order <span class="mx">p^0=1</span></span><span class="zs">the bottom step</span>
+</div>
+<p>It is enough to prove the second item: starting from <span class="mx">\{e\}</span> and applying it <span class="mx">m</span> times gives subgroups of orders <span class="mx">p,p^2,\dots,p^m</span>.</p>
+</div>
+
+<b><span class="mx">p</span> divides <span class="mx">[G:H]</span></b><div>
+<p>Let <span class="mx">H\le G</span>, <span class="mx">|H|=p^i</span>, <span class="mx">0\le i\lt m</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">[G:H]=\dfrac{p^mr}{p^i}=p^{m-i}r</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">m-i\ge1\Rightarrow p\mid[G:H]</span></span><span class="zs">this is where <span class="mx">i\lt m</span> is used</span>
+</div>
+</div>
+
+<b><span class="mx">p</span> divides <span class="mx">[N(H):H]</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[N(H):H]\equiv[G:H]\equiv0\pmod{p}</span></span><span class="zs">Note 2, because <span class="mx">|H|=p^i</span></span>
+</div>
+<p class="nd">Neden <span class="mx">G</span> yerine <span class="mx">N(H)</span>? Çünkü <span class="mx">H</span>, <span class="mx">G</span>’de normal olmayabilir; o zaman <span class="mx">G/H</span> bir grup değildir. <span class="mx">H\trianglelefteq N(H)</span> ise <b>her zaman</b> doğru.</p>
+</div>
+
+<b>Cauchy in the quotient</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">N(H)/H</span> is a group</span><span class="zs"><span class="mx">H\trianglelefteq N(H)</span></span>
+<span class="zf"><span class="mx">p\mid|N(H)/H|=[N(H):H]</span></span><span class="zs">the previous step</span>
+<span class="zf">there is a subgroup <span class="mx">\overline K\le N(H)/H</span> with <span class="mx">|\overline K|=p</span></span><span class="zs">Cauchy’s theorem (1.14.2)</span>
+</div>
+</div>
+
+<b>Lift it back</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline K=K/H</span> with <span class="mx">H\subseteq K\le N(H)</span></span><span class="zs">Correspondence Theorem</span>
+<span class="zf"><span class="mx">|K|=|K/H|\cdot|H|=p\cdot p^i=p^{i+1}</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">H\trianglelefteq K</span></span><span class="zs"><span class="mx">H\trianglelefteq N(H)</span> and <span class="mx">H\subseteq K\subseteq N(H)</span> ∎</span>
+</div>
+</div></div>
+<p class="trn">Sınavda iskelet: <span class="mx">p\mid[G:H]</span> → <span class="mx">p\mid[N(H):H]</span> → Cauchy → Karşılık Teoremi. Dört ok, dört gerekçe.</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">|G|=72</span></span>
+<p class="plan">Çarpanlara ayır; her asal için üssü sıfırdan en büyüğe kadar yaz.</p>
+<div class="steps ayr">
+<b>Factor</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">72=2^3\cdot3^2</span></span><span class="zs">two primes, <span class="mx">2</span> and <span class="mx">3</span></span>
+</div>
+</div>
+
+<b>Read the theorem for each prime</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">p=2</span>: subgroups of order <span class="mx">1,2,4,8</span></span><span class="zs"><span class="mx">2^0,2^1,2^2,2^3</span></span>
+<span class="zf"><span class="mx">p=3</span>: subgroups of order <span class="mx">1,3,9</span></span><span class="zs"><span class="mx">3^0,3^1,3^2</span></span>
+</div>
+</div>
+
+<b>The staircase</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">H_1\trianglelefteq H_2\trianglelefteq H_3</span>, <span class="mx">\ |H_1|=2,\ |H_2|=4,\ |H_3|=8</span></span><span class="zs">the second item: each step is normal in the <b>next</b> one</span>
+</div>
+<p class="nd">Her basamak bir <b>sonrakinde</b> normal; <span class="mx">G</span>’de normal olduğu söylenmiyor. <span class="mx">6</span>, <span class="mx">12</span>, <span class="mx">18</span> gibi birden çok asallı mertebeler için de teorem hiçbir şey söylemez.</p>
+</div></div></div>
+<div class="box prac"><span class="lab">Practice — the first theorem</span>
+<div class="pq"><span class="no">Q4.</span>For which <span class="mx">d</span> does Sylow’s first theorem guarantee a subgroup of order <span class="mx">d</span> in every group of order <span class="mx">200</span>? <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">200=2^3\cdot5^2</span>. Yalnızca tek asalın kuvvetleri garanti.</p>
+<div class="steps ayr">
+<b>Factor and list</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">200=2^3\cdot5^2</span></span><span class="zs"></span>
+<span class="zf"><span class="mx">p=2</span>: <span class="mx">1,2,4,8</span></span><span class="zs"><span class="mx">2^i</span>, <span class="mx">i\le3</span></span>
+<span class="zf"><span class="mx">p=5</span>: <span class="mx">1,5,25</span></span><span class="zs"><span class="mx">5^i</span>, <span class="mx">i\le2</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">d=1,2,4,8,5,25</span></span></p>
+<p class="trn"><span class="mx">d=10</span> için teorem sessiz. “Garanti yok” demek “alt grup yok” demek değildir; örneğin <span class="mx">\Z_{200}</span>’de <span class="mx">10</span> mertebeli alt grup vardır.</p></div></details></div>
+<div class="pq"><span class="no">Q5.</span>Let <span class="mx">|G|=p^k</span>, <span class="mx">k\ge1</span>. Show that <span class="mx">G</span> has a normal subgroup of order <span class="mx">p^{k-1}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">1. teoremin ikinci maddesini son basamakta kullan: <span class="mx">p^{k-1}</span>’in bir üstü <span class="mx">p^k</span>, yani <span class="mx">G</span>’nin kendisi.</p>
+<div class="steps ayr">
+<b>A subgroup of order <span class="mx">p^{k-1}</span></b><div>
+<div class="zn">
+<span class="zf">there is <span class="mx">H\le G</span> with <span class="mx">|H|=p^{k-1}</span></span><span class="zs">first item, <span class="mx">i=k-1</span> (here <span class="mx">m=k</span>, <span class="mx">r=1</span>)</span>
+</div>
+</div>
+
+<b>One step up</b><div>
+<div class="zn">
+<span class="zf">there is <span class="mx">K\le G</span> with <span class="mx">|K|=p^k</span>, <span class="mx">\ H\trianglelefteq K</span></span><span class="zs">second item</span>
+<span class="zf"><span class="mx">|K|=|G|\Rightarrow K=G</span></span><span class="zs">a subset with as many elements as the finite set <span class="mx">G</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">H\trianglelefteq G</span> and <span class="mx">|H|=p^{k-1}</span></span></p>
+<p class="trn">Sonuç: <span class="mx">k\ge2</span> iken <span class="mx">p^k</span> mertebeli hiçbir grup basit değildir.</p></div></details></div>
+<div class="pq"><span class="no">Q6.</span>In <span class="mx">D_8=\{e,a,a^2,a^3,b,ab,a^2b,a^3b\}</span> (<span class="mx">a^4=b^2=e</span>, <span class="mx">ba=a^3b</span>) start with <span class="mx">H=\{e,b\}</span> and climb the staircase: find <span class="mx">N(H)</span> and a subgroup <span class="mx">K</span> of order <span class="mx">4</span> with <span class="mx">H\trianglelefteq K</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">H</span>’nin tek aşikâr olmayan elemanı <span class="mx">b</span>. <span class="mx">gbg^{-1}\in H</span> olması için <span class="mx">gbg^{-1}=b</span> gerekir (<span class="mx">gbg^{-1}=e</span> olamaz). Yani <span class="mx">N(H)=C(b)</span>.</p>
+<div class="steps ayr">
+<b>Powers of <span class="mx">a</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">aba^{-1}=ab\,a^{3}</span></span><span class="zs"><span class="mx">a^{-1}=a^3</span></span>
+<span class="zf"><span class="mx">ba^3=ab</span></span><span class="zs">from <span class="mx">ba=a^3b</span>: <span class="mx">ba^3=(a^3)^3b=a^9b=ab</span></span>
+<span class="zf"><span class="mx">aba^{-1}=a\cdot ab=a^2b\notin H</span></span><span class="zs">so <span class="mx">a\notin N(H)</span></span>
+<span class="zf"><span class="mx">a^2ba^{-2}=a(aba^{-1})a^{-1}=a(a^2b)a^{-1}=a^2(aba^{-1})=a^2\cdot a^2b=b</span></span><span class="zs">so <span class="mx">a^2\in N(H)</span></span>
+</div>
+</div>
+
+<b><span class="mx">N(H)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">e,a^2,b,a^2b\in N(H)</span></span><span class="zs"><span class="mx">N(H)</span> is a subgroup and contains <span class="mx">a^2</span> and <span class="mx">b</span></span>
+<span class="zf"><span class="mx">|N(H)|</span> divides <span class="mx">8</span>, is at least <span class="mx">4</span>, and is not <span class="mx">8</span></span><span class="zs"><span class="mx">a\notin N(H)</span></span>
+<span class="zf"><span class="mx">N(H)=\{e,a^2,b,a^2b\}</span></span><span class="zs">so <span class="mx">|N(H)|=4</span></span>
+</div>
+</div>
+
+<b><span class="mx">K</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">K=N(H)</span>, <span class="mx">\ |K|=4=2\cdot|H|</span></span><span class="zs"><span class="mx">H\trianglelefteq N(H)</span> always</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">K=N(H)=\{e,a^2,b,a^2b\}</span></span></p>
+<p class="trn">Merdiven: <span class="mx">\{e,b\}\trianglelefteq\{e,a^2,b,a^2b\}\trianglelefteq D_8</span>. Ama <span class="mx">\{e,b\}</span>, <span class="mx">D_8</span>’de normal değil: normallik basamak atlamaz.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-sylow-syl">1.15.3 Sylow <span class="mx">p</span>-subgroups <span class="gun">23 Aralık</span></h4>
+<div class="box def"><span class="lab">Definition (lecture)</span>
+<p>Let <span class="mx">G</span> be a finite group and <span class="mx">p</span> a prime dividing <span class="mx">|G|</span>. A subgroup <span class="mx">P\le G</span> is called a <span class="hl">Sylow <span class="mx">p</span>-subgroup</span> of <span class="mx">G</span> if <span class="mx">P</span> is a <span class="mx">p</span>-subgroup and <span class="mx">P</span> is not contained in any other <span class="mx">p</span>-subgroup of <span class="mx">G</span>, i.e. <span class="mx">P</span> is a <b>maximal</b> <span class="mx">p</span>-subgroup.</p>
+<p class="trn">“Maksimal”: üstüne çıkılacak başka <span class="mx">p</span>-alt grup yok. Tanım boydan söz etmiyor; boyun her zaman <span class="mx">p^m</span> olduğu birazdan ispatlanacak.</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">G=S_3</span></span>
+<p class="plan"><span class="mx">6=2\cdot3</span>. Mertebesi <span class="mx">2</span>’nin kuvveti olan alt grupları ve <span class="mx">3</span>’ün kuvveti olanları yaz, daha büyüğünün içinde olan var mı bak.</p>
+<div class="steps ayr">
+<b><span class="mx">2</span>-subgroups</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">H_1=\{(1),(1\,2)\}</span>, <span class="mx">\ H_2=\{(1),(1\,3)\}</span>, <span class="mx">\ H_3=\{(1),(2\,3)\}</span></span><span class="zs">orders of the elements: <span class="mx">2^0</span> and <span class="mx">2^1</span></span>
+<span class="zf">a larger <span class="mx">2</span>-subgroup would have order <span class="mx">4</span> or more</span><span class="zs">but <span class="mx">4\nmid6</span></span>
+<span class="zf"><span class="mx">H_1,H_2,H_3</span> are Sylow <span class="mx">2</span>-subgroups</span><span class="zs">not contained in another <span class="mx">2</span>-subgroup</span>
+</div>
+</div>
+
+<b><span class="mx">3</span>-subgroups</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">A_3=\{(1),(1\,2\,3),(1\,3\,2)\}</span></span><span class="zs">orders <span class="mx">3^0,3^1,3^1</span></span>
+<span class="zf"><span class="mx">A_3</span> is the only Sylow <span class="mx">3</span>-subgroup</span><span class="zs">every element of order <span class="mx">3</span> in <span class="mx">S_3</span> is already in it</span>
+</div>
+</div></div>
+<p class="trn"><span class="mx">\langle(1\,2\,3)\rangle</span> ile <span class="mx">\langle(1\,3\,2)\rangle</span> <b>aynı</b> alt gruptur; iki tane sayma.</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">G=\Z_8</span></span>
+<p class="plan"><span class="mx">\Z_8</span>’in bütün alt grupları <span class="mx">2</span>-alt grup. Hepsi iç içe; en üstteki Sylow.</p>
+<div class="steps ayr">
+<b>All subgroups</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\langle\overline0\rangle=\{\overline0\}</span></span><span class="zs">order <span class="mx">1</span></span>
+<span class="zf"><span class="mx">\langle\overline4\rangle=\{\overline0,\overline4\}</span></span><span class="zs">order <span class="mx">2</span></span>
+<span class="zf"><span class="mx">\langle\overline2\rangle=\{\overline0,\overline2,\overline4,\overline6\}</span></span><span class="zs">order <span class="mx">4</span>; element orders <span class="mx">1,4,2,4</span></span>
+<span class="zf"><span class="mx">\langle\overline1\rangle=\Z_8</span></span><span class="zs">order <span class="mx">8=2^3</span></span>
+</div>
+</div>
+
+<b>The maximal one</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\langle\overline4\rangle\subset\langle\overline2\rangle\subset\langle\overline1\rangle=\Z_8</span></span><span class="zs">the first two are contained in a larger <span class="mx">2</span>-subgroup</span>
+</div>
+<p>So the only Sylow <span class="mx">2</span>-subgroup of <span class="mx">\Z_8</span> is <span class="mx">\Z_8</span> itself.</p>
+</div></div>
+<p class="trn">Genel: <span class="mx">G</span> zaten bir <span class="mx">p</span>-grupsa tek Sylow <span class="mx">p</span>-alt grubu <span class="mx">G</span>’nin kendisidir.</p></div>
+<div class="box thm"><span class="lab">Theorem (lecture) — the order of a Sylow <span class="mx">p</span>-subgroup</span>
+<p>Let <span class="mx">|G|=p^mr</span>, <span class="mx">\gcd(p,r)=1</span>, <span class="mx">m\ge1</span>.</p>
+<ul>
+<li><span class="mx">G</span> has a Sylow <span class="mx">p</span>-subgroup.</li>
+<li>For <span class="mx">P\le G</span>: <span class="mx">P</span> is a Sylow <span class="mx">p</span>-subgroup <span class="mx">\iff|P|=p^m</span>.</li>
+</ul></div>
+<div class="box proof"><span class="lab">Proof</span>
+<p class="plan">(⇐) <span class="mx">p^m</span>’den büyük <span class="mx">p</span>-alt gruba <span class="mx">|G|</span>’de yer yok. (⇒) Mertebe <span class="mx">p^m</span>’den küçük olsaydı 1. teorem bir basamak daha verirdi; bu, maksimal olmaya aykırı.</p>
+<div class="steps ayr">
+<b>(⇐)</b><div>
+<p>Let <span class="mx">|P|=p^m</span> and let <span class="mx">P\subseteq Q</span>, where <span class="mx">Q</span> is a <span class="mx">p</span>-subgroup.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|Q|=p^j</span> and <span class="mx">p^j\mid p^mr</span></span><span class="zs"><span class="mx">Q</span> is a finite <span class="mx">p</span>-group (1.14.4); Lagrange</span>
+<span class="zf"><span class="mx">j\le m</span></span><span class="zs"><span class="mx">\gcd(p,r)=1</span>: all factors <span class="mx">p</span> are in <span class="mx">p^m</span></span>
+<span class="zf"><span class="mx">p^m=|P|\le|Q|=p^j\le p^m\Rightarrow Q=P</span></span><span class="zs"><span class="mx">P\subseteq Q</span> and equal finite orders</span>
+</div>
+<p><span class="mx">P</span> is not contained in any other <span class="mx">p</span>-subgroup: it is a Sylow <span class="mx">p</span>-subgroup.</p>
+</div>
+
+<b>(⇒)</b><div>
+<p>Let <span class="mx">P</span> be a Sylow <span class="mx">p</span>-subgroup, <span class="mx">|P|=p^i</span>, and suppose <span class="mx">i\lt m</span>.</p>
+<div class="zn">
+<span class="zf">there is <span class="mx">K\le G</span> with <span class="mx">P\subseteq K</span>, <span class="mx">\ |K|=p^{i+1}</span></span><span class="zs">first Sylow theorem, second item</span>
+<span class="zf"><span class="mx">K</span> is a <span class="mx">p</span>-subgroup and <span class="mx">K\neq P</span> ✗</span><span class="zs">but <span class="mx">P</span> is maximal</span>
+</div>
+<p>So <span class="mx">i=m</span>.</p>
+</div>
+
+<b>Existence</b><div>
+<div class="zn">
+<span class="zf">there is <span class="mx">P\le G</span> with <span class="mx">|P|=p^m</span></span><span class="zs">first Sylow theorem, <span class="mx">i=m</span></span>
+<span class="zf"><span class="mx">P</span> is a Sylow <span class="mx">p</span>-subgroup</span><span class="zs">by (⇐) ∎</span>
+</div>
+</div></div>
+<p class="trn">Bundan sonra “Sylow <span class="mx">p</span>-alt grubu” görünce <span class="mx">p^m</span> mertebeli alt grup diye oku. Örnek: <span class="mx">|G|=36=2^2\cdot3^2</span> ise Sylow alt gruplarının mertebeleri <span class="mx">4</span> ve <span class="mx">9</span>.</p></div>
+<div class="box thm"><span class="lab">Theorem (lecture) — conjugates of Sylow subgroups</span>
+<p>Let <span class="mx">G</span> be a finite group and <span class="mx">P\le G</span>.</p>
+<ul>
+<li>If <span class="mx">P</span> is a <span class="mx">p</span>-subgroup, then every conjugate <span class="mx">aPa^{-1}</span> is a <span class="mx">p</span>-subgroup.</li>
+<li>If <span class="mx">P</span> is a Sylow <span class="mx">p</span>-subgroup, then every conjugate <span class="mx">aPa^{-1}</span> is a Sylow <span class="mx">p</span>-subgroup.</li>
+<li>If <span class="mx">P</span> is the <b>only</b> Sylow <span class="mx">p</span>-subgroup of <span class="mx">G</span>, then <span class="mx">P\trianglelefteq G</span>.</li>
+</ul></div>
+<div class="box proof"><span class="lab">Proof (lecture)</span>
+<p class="plan">Eşlenik almak mertebeyi değiştirmez. Mertebe aynıysa “<span class="mx">p</span>-alt grup” ve “Sylow” özellikleri de korunur. Tek Sylow varsa eşleniği de kendisi olmak zorunda.</p>
+<div class="steps ayr">
+<b>Conjugation preserves the order</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\varphi:P\to aPa^{-1}</span>, <span class="mx">\ \varphi(x)=axa^{-1}</span></span><span class="zs">onto by the definition of <span class="mx">aPa^{-1}</span></span>
+<span class="zf"><span class="mx">axa^{-1}=aya^{-1}\Rightarrow x=y</span></span><span class="zs">cancel <span class="mx">a</span> and <span class="mx">a^{-1}</span>: one-one</span>
+<span class="zf"><span class="mx">\varphi(xy)=axya^{-1}=(axa^{-1})(aya^{-1})=\varphi(x)\varphi(y)</span></span><span class="zs">insert <span class="mx">a^{-1}a=e</span></span>
+</div>
+<p>So <span class="mx">P\simeq aPa^{-1}</span> and <span class="mx">|aPa^{-1}|=|P|</span>.</p>
+</div>
+
+<b>First item</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|P|=p^i\Rightarrow|aPa^{-1}|=p^i</span></span><span class="zs">so <span class="mx">aPa^{-1}</span> is a <span class="mx">p</span>-subgroup (1.14.4)</span>
+</div>
+</div>
+
+<b>Second item</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|P|=p^m\Rightarrow|aPa^{-1}|=p^m</span></span><span class="zs">so <span class="mx">aPa^{-1}</span> is a Sylow <span class="mx">p</span>-subgroup (previous theorem)</span>
+</div>
+</div>
+
+<b>Third item</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">aPa^{-1}</span> is a Sylow <span class="mx">p</span>-subgroup for every <span class="mx">a\in G</span></span><span class="zs">second item</span>
+<span class="zf"><span class="mx">aPa^{-1}=P</span> for every <span class="mx">a\in G</span></span><span class="zs">there is only one Sylow <span class="mx">p</span>-subgroup</span>
+<span class="zf"><span class="mx">\Rightarrow P\trianglelefteq G</span></span><span class="zs">definition of a normal subgroup ∎</span>
+</div>
+</div></div>
+<p class="trn">Sınavda en çok kullanılacak satır: <b>tek ⇒ normal</b>. “Basit grup yoktur” sorularının hepsi buraya bağlanır.</p></div>
+<div class="box thm"><span class="lab">Lemma (lecture) — building a <span class="mx">p</span>-group from two pieces</span>
+<p>Let <span class="mx">H\trianglelefteq G</span>. If <span class="mx">H</span> and <span class="mx">G/H</span> are both <span class="mx">p</span>-groups, then <span class="mx">G</span> is a <span class="mx">p</span>-group.</p></div>
+<div class="box proof"><span class="lab">Proof (lecture) — <span class="mx">G</span> may be infinite</span>
+<p class="plan">Sonlu durumda mertebeleri çarpmak yeter. Sonsuz durumda mertebe yok; tek tek elemanlara bak: önce bölüm grubunda <span class="mx">p^i</span>. kuvvet, sonra <span class="mx">H</span> içinde <span class="mx">p^j</span>. kuvvet.</p>
+<div class="steps ayr">
+<b>Finite case</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|H|=p^t</span>, <span class="mx">\ |G/H|=p^k</span></span><span class="zs">finite <span class="mx">p</span>-groups (1.14.4; <span class="mx">1=p^0</span> is allowed)</span>
+<span class="zf"><span class="mx">|G|=|G/H|\cdot|H|=p^{k+t}</span></span><span class="zs">Lagrange, so <span class="mx">G</span> is a <span class="mx">p</span>-group</span>
+</div>
+</div>
+
+<b>General case: go to the quotient</b><div>
+<p>Let <span class="mx">a\in G</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">o(aH)=p^i</span> for some <span class="mx">i\ge0</span></span><span class="zs"><span class="mx">G/H</span> is a <span class="mx">p</span>-group</span>
+<span class="zf"><span class="mx">a^{p^i}H=(aH)^{p^i}=H</span></span><span class="zs"><span class="mx">H</span> is the identity of <span class="mx">G/H</span></span>
+<span class="zf"><span class="mx">a^{p^i}\in H</span></span><span class="zs"><span class="mx">xH=H\iff x\in H</span></span>
+</div>
+</div>
+
+<b>Then use <span class="mx">H</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">o(a^{p^i})=p^j</span> for some <span class="mx">j\ge0</span></span><span class="zs"><span class="mx">H</span> is a <span class="mx">p</span>-group</span>
+<span class="zf"><span class="mx">a^{p^{i+j}}=(a^{p^i})^{p^j}=e</span></span><span class="zs">multiply the exponents</span>
+<span class="zf"><span class="mx">\Rightarrow o(a)\mid p^{i+j}</span></span><span class="zs">so <span class="mx">o(a)</span> is a power of <span class="mx">p</span> ∎</span>
+</div>
+<p class="nd">Tersi de doğru: <span class="mx">G</span> bir <span class="mx">p</span>-grupsa <span class="mx">H</span> ve <span class="mx">G/H</span> de <span class="mx">p</span>-gruptur (1.14 alıştırması). İkisi birleşince “ancak ve ancak” olur.</p>
+</div></div></div>
+<div class="box prac"><span class="lab">Practice — Sylow <span class="mx">p</span>-subgroups</span>
+<div class="pq"><span class="no">Q7.</span>Find all Sylow subgroups of <span class="mx">\Z_{12}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">12=2^2\cdot3</span>: aranan mertebeler <span class="mx">4</span> ve <span class="mx">3</span>. Devirli grupta her bölen için tek alt grup var.</p>
+<div class="steps ayr">
+<b>Orders</b><div>
+<div class="zn">
+<span class="zf">Sylow <span class="mx">2</span>: order <span class="mx">4</span>; <span class="mx">\ </span> Sylow <span class="mx">3</span>: order <span class="mx">3</span></span><span class="zs">the largest powers of <span class="mx">2</span> and <span class="mx">3</span> in <span class="mx">12</span></span>
+</div>
+</div>
+
+<b>The subgroups</b><div>
+<div class="zn">
+<span class="zf">order <span class="mx">4</span>: <span class="mx">\ \langle\overline3\rangle=\{\overline0,\overline3,\overline6,\overline9\}</span></span><span class="zs"><span class="mx">\frac{12}4=3</span></span>
+<span class="zf">order <span class="mx">3</span>: <span class="mx">\ \langle\overline4\rangle=\{\overline0,\overline4,\overline8\}</span></span><span class="zs"><span class="mx">\frac{12}3=4</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">\langle\overline3\rangle</span> (Sylow <span class="mx">2</span>) and <span class="mx">\langle\overline4\rangle</span> (Sylow <span class="mx">3</span>)</span></p>
+<p class="trn"><span class="mx">\langle\overline6\rangle</span> de <span class="mx">2</span>-alt grup ama <span class="mx">\langle\overline3\rangle</span>’ün içinde; maksimal değil.</p></div></details></div>
+<div class="pq"><span class="no">Q8.</span>Find a Sylow <span class="mx">2</span>-subgroup and a Sylow <span class="mx">3</span>-subgroup of <span class="mx">S_4</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">24=2^3\cdot3</span>: <span class="mx">8</span> ve <span class="mx">3</span> mertebeli alt grup arıyoruz. <span class="mx">8</span> için karenin simetrileri: köşeleri <span class="mx">1,2,3,4</span> diye numarala.</p>
+<div class="steps ayr">
+<b>Orders</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S_4|=24=2^3\cdot3</span></span><span class="zs">so orders <span class="mx">8</span> and <span class="mx">3</span></span>
+</div>
+</div>
+
+<b>Order <span class="mx">3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\langle(1\,2\,3)\rangle=\{(1),(1\,2\,3),(1\,3\,2)\}</span></span><span class="zs">a <span class="mx">3</span>-cycle has order <span class="mx">3</span></span>
+</div>
+</div>
+
+<b>Order <span class="mx">8</span></b><div>
+<div class="zn">
+<span class="zf">rotations: <span class="mx">(1),\ (1\,2\,3\,4),\ (1\,3)(2\,4),\ (1\,4\,3\,2)</span></span><span class="zs">the powers of <span class="mx">(1\,2\,3\,4)</span></span>
+<span class="zf">reflections: <span class="mx">(1\,3),\ (2\,4),\ (1\,2)(3\,4),\ (1\,4)(2\,3)</span></span><span class="zs">two diagonals, two midlines</span>
+</div>
+<p>The symmetries of the square form a group; as permutations of the corners they are a subgroup of <span class="mx">S_4</span> with <span class="mx">8</span> elements.</p>
+</div></div>
+<p><span class="ans">the <span class="mx">8</span> permutations above (<span class="mx">\simeq D_8</span>) and <span class="mx">\langle(1\,2\,3)\rangle</span></span></p></div></details></div>
+<div class="pq"><span class="no">Q9.</span>Let <span class="mx">P</span> be a Sylow <span class="mx">p</span>-subgroup of <span class="mx">G</span> and <span class="mx">P\trianglelefteq G</span>. Show that <span class="mx">P</span> contains every element of <span class="mx">G</span> whose order is a power of <span class="mx">p</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">P</span> normal: <span class="mx">G/P</span> bir grup ve mertebesi <span class="mx">r</span>, <span class="mx">p</span> ile aralarında asal. <span class="mx">x</span>’in koseti hem <span class="mx">p</span>’nin kuvvetini hem <span class="mx">r</span>’yi bölen bir mertebeye sahip; tek ihtimal <span class="mx">1</span>.</p>
+<div class="steps ayr">
+<b>Pass to <span class="mx">G/P</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|G/P|=\dfrac{p^mr}{p^m}=r</span></span><span class="zs"><span class="mx">P\trianglelefteq G</span>, <span class="mx">|P|=p^m</span></span>
+</div>
+<p>Let <span class="mx">o(x)=p^i</span>.</p>
+</div>
+
+<b>Squeeze the order of <span class="mx">xP</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(xP)^{p^i}=x^{p^i}P=P\Rightarrow o(xP)\mid p^i</span></span><span class="zs">multiply representatives</span>
+<span class="zf"><span class="mx">o(xP)\mid r</span></span><span class="zs">Lagrange in <span class="mx">G/P</span></span>
+<span class="zf"><span class="mx">o(xP)=1</span></span><span class="zs"><span class="mx">\gcd(p^i,r)=1</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">xP=P\Rightarrow x\in P</span></span><span class="zs"><span class="mx">xH=H\iff x\in H</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">x\in P</span></span></p>
+<p class="trn">Yani normal Sylow <span class="mx">p</span>-alt grubu tam olarak “mertebesi <span class="mx">p</span>’nin kuvveti olan elemanlar” kümesidir.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-sylow-second">1.15.4 Sylow’s second theorem — all Sylow <span class="mx">p</span>-subgroups are conjugate <span class="gun">23 Aralık</span></h4>
+<div class="box thm"><span class="lab">Sylow’s Second Theorem (lecture)</span>
+<p>Let <span class="mx">G</span> be a finite group and <span class="mx">p</span> a prime dividing <span class="mx">|G|</span>. Any two Sylow <span class="mx">p</span>-subgroups <span class="mx">P,Q</span> of <span class="mx">G</span> are conjugate: <span class="mx">Q=g^{-1}Pg</span> for some <span class="mx">g\in G</span>. So they are isomorphic to each other.</p></div>
+<div class="box proof"><span class="lab">Proof (lecture)</span>
+<p class="plan"><span class="mx">P</span>’yi, <span class="mx">Q</span>’nun kosetleri kümesine etki ettir. Koset sayısı <span class="mx">r</span>, <span class="mx">p</span>’ye bölünmüyor; Note 1’den sabit nokta sayısı da <span class="mx">p</span>’ye bölünmez, yani <b>en az bir</b> sabit koset <span class="mx">gQ</span> var. O <span class="mx">g</span>, <span class="mx">P</span>’yi <span class="mx">Q</span>’ya taşır.</p>
+<div class="steps ayr">
+<b>The action</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">S=\{gQ\mid g\in G\}</span>, <span class="mx">\ x\cdot(gQ)=(xg)Q</span> for <span class="mx">x\in P</span></span><span class="zs"><span class="mx">P</span> acts on the left cosets of <span class="mx">Q</span></span>
+<span class="zf"><span class="mx">|S|=[G:Q]=\dfrac{p^mr}{p^m}=r</span></span><span class="zs"><span class="mx">|Q|=p^m</span></span>
+</div>
+</div>
+
+<b>There is a fixed coset</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S_0|\equiv|S|=r\pmod{p}</span></span><span class="zs">Note 1, because <span class="mx">|P|=p^m</span></span>
+<span class="zf"><span class="mx">p\nmid r\Rightarrow p\nmid|S_0|</span></span><span class="zs">the same remainder, and it is not <span class="mx">0</span></span>
+<span class="zf"><span class="mx">|S_0|\neq0</span></span><span class="zs">because <span class="mx">p\mid0</span></span>
+</div>
+<p class="nd">“<span class="mx">p</span> bölmüyor” bilgisinden “boş değil” sonucuna geçiş: <span class="mx">0</span> her sayıya bölünür, demek ki <span class="mx">|S_0|</span> sıfır olamaz.</p>
+</div>
+
+<b>Read what "fixed" means</b><div>
+<p>Take <span class="mx">gQ\in S_0</span>. For every <span class="mx">x\in P</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">(xg)Q=gQ</span></span><span class="zs"><span class="mx">x\cdot(gQ)=gQ</span></span>
+<span class="zf"><span class="mx">(g^{-1}xg)Q=Q</span></span><span class="zs">multiply on the left by <span class="mx">g^{-1}</span></span>
+<span class="zf"><span class="mx">g^{-1}xg\in Q</span></span><span class="zs"><span class="mx">yQ=Q\iff y\in Q</span></span>
+</div>
+<p>So <span class="mx">g^{-1}Pg\subseteq Q</span>.</p>
+</div>
+
+<b>Equality</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|g^{-1}Pg|=|P|=p^m=|Q|</span></span><span class="zs">conjugation preserves the order</span>
+<span class="zf"><span class="mx">g^{-1}Pg=Q</span></span><span class="zs">inclusion of finite sets with equal size</span>
+</div>
+</div>
+
+<b>Isomorphic</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">P\to Q,\ x\mapsto g^{-1}xg</span> is an isomorphism</span><span class="zs">conjugation (1.15.3) ∎</span>
+</div>
+</div></div></div>
+<div class="box thm"><span class="lab">Corollary — one Sylow subgroup <span class="mx">\iff</span> normal</span>
+<p>Let <span class="mx">P</span> be a Sylow <span class="mx">p</span>-subgroup of <span class="mx">G</span> and <span class="mx">n_p</span> the number of Sylow <span class="mx">p</span>-subgroups. Then <span class="mx">n_p=1\iff P\trianglelefteq G</span>.</p></div>
+<div class="box proof"><span class="lab">Proof</span>
+<p class="plan">Bir yön 1.15.3’te var. Öteki yön 2. teorem: bütün Sylow’lar <span class="mx">P</span>’nin eşleniği; <span class="mx">P</span> normalse eşleniği yine <span class="mx">P</span>.</p>
+<div class="steps ayr">
+<b>(⇒)</b><div>
+<p>If <span class="mx">n_p=1</span>, then <span class="mx">P</span> is the only Sylow <span class="mx">p</span>-subgroup, so <span class="mx">P\trianglelefteq G</span> (1.15.3).</p>
+</div>
+
+<b>(⇐)</b><div>
+<p>Let <span class="mx">P\trianglelefteq G</span> and let <span class="mx">Q</span> be a Sylow <span class="mx">p</span>-subgroup.</p>
+<div class="zn">
+<span class="zf"><span class="mx">Q=g^{-1}Pg</span> for some <span class="mx">g\in G</span></span><span class="zs">second Sylow theorem</span>
+<span class="zf"><span class="mx">g^{-1}Pg=P</span></span><span class="zs"><span class="mx">P\trianglelefteq G</span></span>
+<span class="zf"><span class="mx">Q=P</span></span><span class="zs">so there is only one: <span class="mx">n_p=1</span> ∎</span>
+</div>
+</div></div></div>
+<div class="box prac"><span class="lab">Practice — the second theorem</span>
+<div class="pq"><span class="no">Q10.</span>In <span class="mx">S_3</span> find <span class="mx">g</span> with <span class="mx">g^{-1}\{(1),(1\,2)\}g=\{(1),(1\,3)\}</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">(1\,2)</span>’yi <span class="mx">(1\,3)</span>’e taşıyan bir <span class="mx">g</span> lazım: <span class="mx">1</span> kalsın, <span class="mx">2</span> ile <span class="mx">3</span> yer değiştirsin.</p>
+<div class="steps ayr">
+<b>Try <span class="mx">g=(2\,3)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g^{-1}=(2\,3)</span></span><span class="zs">a transposition is its own inverse</span>
+<span class="zf"><span class="mx">(2\,3)(1\,2)(2\,3)</span>: <span class="mx">\ 1\mapsto1\mapsto2\mapsto3</span></span><span class="zs">read from right to left</span>
+<span class="zf"><span class="mx">3\mapsto2\mapsto1\mapsto1</span>, <span class="mx">\ 2\mapsto3\mapsto3\mapsto2</span></span><span class="zs">so <span class="mx">1\leftrightarrow3</span> and <span class="mx">2</span> is fixed</span>
+<span class="zf"><span class="mx">g^{-1}(1\,2)g=(1\,3)</span> ✓</span><span class="zs"></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">g=(2\,3)</span></span></p></div></details></div>
+<div class="pq"><span class="no">Q11.</span><span class="mx">D_8</span> has the subgroups <span class="mx">\{e,a,a^2,a^3\}\simeq\Z_4</span> and <span class="mx">\{e,a^2,b,a^2b\}\simeq V_4</span> of order <span class="mx">4</span>. They are not isomorphic. Why is this not a contradiction to Sylow’s second theorem? <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">2. teorem yalnız <b>Sylow</b> alt grupları için. <span class="mx">4</span>, <span class="mx">8</span>’in içindeki en büyük <span class="mx">2</span>-kuvveti mi?</p>
+<div class="steps ayr">
+<b>What are the Sylow subgroups of <span class="mx">D_8</span>?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|D_8|=8=2^3</span></span><span class="zs">the Sylow <span class="mx">2</span>-subgroups have order <span class="mx">8</span></span>
+<span class="zf">the only one is <span class="mx">D_8</span> itself</span><span class="zs"></span>
+</div>
+</div>
+
+<b>The two subgroups</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">4=2^2\neq2^3</span></span><span class="zs"><span class="mx">2</span>-subgroups, but not maximal</span>
+</div>
+</div></div>
+<p><span class="ans">They are <span class="mx">2</span>-subgroups but not Sylow <span class="mx">2</span>-subgroups, so the theorem says nothing about them.</span></p></div></details></div>
+<div class="pq"><span class="no">Q12.</span>Let <span class="mx">N\trianglelefteq G</span> be a <span class="mx">p</span>-subgroup. Show that <span class="mx">N</span> is contained in <b>every</b> Sylow <span class="mx">p</span>-subgroup of <span class="mx">G</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">N</span> en az bir Sylow’un içindedir (merdiveni çık). 2. teorem o Sylow’u istediğin Sylow’a taşır; <span class="mx">N</span> normal olduğu için taşınırken yerinden oynamaz.</p>
+<div class="steps ayr">
+<b><span class="mx">N</span> lies in some Sylow <span class="mx">p</span>-subgroup</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">N\subseteq P</span> for some <span class="mx">P</span> with <span class="mx">|P|=p^m</span></span><span class="zs">first theorem, second item, repeated until <span class="mx">p^m</span></span>
+</div>
+</div>
+
+<b>Move to an arbitrary one</b><div>
+<p>Let <span class="mx">Q</span> be any Sylow <span class="mx">p</span>-subgroup.</p>
+<div class="zn">
+<span class="zf"><span class="mx">Q=g^{-1}Pg</span> for some <span class="mx">g\in G</span></span><span class="zs">second theorem</span>
+<span class="zf"><span class="mx">N\subseteq P\Rightarrow g^{-1}Ng\subseteq g^{-1}Pg=Q</span></span><span class="zs">conjugate both sides</span>
+<span class="zf"><span class="mx">g^{-1}Ng=N</span></span><span class="zs"><span class="mx">N\trianglelefteq G</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">N\subseteq Q</span> for every Sylow <span class="mx">p</span>-subgroup <span class="mx">Q</span></span></p>
+<p class="trn">Eşdeğer söyleyiş: <span class="mx">N</span>, bütün Sylow <span class="mx">p</span>-alt gruplarının kesişimindedir. <span class="mx">96</span> örneğindeki <span class="mx">H\cap K</span> fikri bununla akraba.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-sylow-third">1.15.5 Sylow’s third theorem — how many? <span class="gun">23 Aralık</span></h4>
+<div class="box thm"><span class="lab">Sylow’s Third Theorem (lecture)</span>
+<p>Let <span class="mx">|G|=p^mr</span>, <span class="mx">p</span> prime, <span class="mx">\gcd(p,r)=1</span>, <span class="mx">m\ge1</span>, and let <span class="mx">n_p</span> be the number of Sylow <span class="mx">p</span>-subgroups of <span class="mx">G</span>. Then</p>
+<ul>
+<li><span class="mx">n_p=[G:N(P)]</span> for any Sylow <span class="mx">p</span>-subgroup <span class="mx">P</span>; hence <span class="mx">n_p\mid[G:P]=r</span> (and so <span class="mx">n_p\mid|G|</span>).</li>
+<li><span class="mx">n_p\equiv1\pmod{p}</span>, i.e. <span class="mx">n_p=1+kp</span> for some integer <span class="mx">k\ge0</span>.</li>
+</ul></div>
+<div class="box proof"><span class="lab">Proof of <span class="mx">n_p=[G:N(P)]</span> and <span class="mx">n_p\mid r</span> (lecture)</span>
+<p class="plan">2. teorem: Sylow <span class="mx">p</span>-alt grupları tam olarak <span class="mx">P</span>’nin eşlenikleri. Eşlenik sayısını 1.13’ten biliyoruz.</p>
+<div class="steps ayr">
+<b>Sylow <span class="mx">p</span>-subgroups = conjugates of <span class="mx">P</span></b><div>
+<div class="zn">
+<span class="zf">every Sylow <span class="mx">p</span>-subgroup is a conjugate of <span class="mx">P</span></span><span class="zs">second theorem</span>
+<span class="zf">every conjugate of <span class="mx">P</span> is a Sylow <span class="mx">p</span>-subgroup</span><span class="zs">1.15.3</span>
+<span class="zf"><span class="mx">n_p=[G:N(P)]</span></span><span class="zs">the number of conjugates of a subgroup (1.13.4)</span>
+</div>
+</div>
+
+<b>Divisibility</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">P\le N(P)\le G</span></span><span class="zs">always</span>
+<span class="zf"><span class="mx">[G:P]=[G:N(P)]\cdot[N(P):P]=n_p\cdot[N(P):P]</span></span><span class="zs">the index is multiplicative</span>
+<span class="zf"><span class="mx">n_p\mid[G:P]=\dfrac{p^mr}{p^m}=r</span> ∎</span><span class="zs"><span class="mx">|P|=p^m</span></span>
+</div>
+</div></div></div>
+<div class="box proof"><span class="lab">Proof of <span class="mx">n_p\equiv1\pmod{p}</span> (lecture)</span>
+<p class="plan"><span class="mx">P</span>’yi bütün Sylow <span class="mx">p</span>-alt gruplarının kümesine eşlenikleme ile etki ettir. Note 1: <span class="mx">n_p\equiv|S_0|</span>. Geriye tek sabit noktanın <span class="mx">P</span>’nin kendisi olduğunu göstermek kalıyor.</p>
+<div class="steps ayr">
+<b>The action</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">S=\{Q\mid Q\text{ is a Sylow }p\text{-subgroup of }G\}</span>, <span class="mx">\ |S|=n_p</span></span><span class="zs">the set we want to count</span>
+<span class="zf"><span class="mx">x\cdot Q=xQx^{-1}</span> for <span class="mx">x\in P</span></span><span class="zs"><span class="mx">xQx^{-1}</span> is again a Sylow <span class="mx">p</span>-subgroup, so it lies in <span class="mx">S</span></span>
+<span class="zf"><span class="mx">n_p=|S|\equiv|S_0|\pmod{p}</span></span><span class="zs">Note 1, because <span class="mx">|P|=p^m</span></span>
+</div>
+</div>
+
+<b><span class="mx">P</span> is fixed</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">xPx^{-1}=P</span> for every <span class="mx">x\in P</span></span><span class="zs"><span class="mx">P</span> is closed under its own operation</span>
+</div>
+<p>So <span class="mx">P\in S_0</span>.</p>
+</div>
+
+<b>Nothing else is fixed</b><div>
+<p>Let <span class="mx">Q\in S_0</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">xQx^{-1}=Q\ \ \forall x\in P\Rightarrow P\subseteq N(Q)</span></span><span class="zs">definition of the normalizer</span>
+<span class="zf"><span class="mx">Q\subseteq N(Q)</span></span><span class="zs">always</span>
+<span class="zf"><span class="mx">|N(Q)|=p^mr'</span> with <span class="mx">r'\mid r</span></span><span class="zs"><span class="mx">Q\le N(Q)\le G</span> and Lagrange</span>
+<span class="zf"><span class="mx">P</span> and <span class="mx">Q</span> are Sylow <span class="mx">p</span>-subgroups of <span class="mx">N(Q)</span></span><span class="zs">both have order <span class="mx">p^m</span></span>
+<span class="zf"><span class="mx">P=gQg^{-1}</span> for some <span class="mx">g\in N(Q)</span></span><span class="zs">second theorem in the group <span class="mx">N(Q)</span></span>
+<span class="zf"><span class="mx">gQg^{-1}=Q</span></span><span class="zs"><span class="mx">g\in N(Q)</span></span>
+<span class="zf"><span class="mx">P=Q</span></span><span class="zs"></span>
+</div>
+<p class="nd">İspatın kilit hamlesi: 2. teoremi <span class="mx">G</span>’de değil <b><span class="mx">N(Q)</span>’da</b> uygulamak. <span class="mx">N(Q)</span>’da <span class="mx">Q</span> normal olduğu için eşlenik almak onu değiştirmez.</p>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">S_0=\{P\}</span>, <span class="mx">\ |S_0|=1</span></span><span class="zs"></span>
+<span class="zf"><span class="mx">n_p\equiv1\pmod{p}</span> ∎</span><span class="zs"><span class="mx">n_p\equiv|S_0|</span></span>
+</div>
+</div></div></div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">S_3</span></span>
+<p class="plan">İki şartı yaz, bölenleri dene; sonra gerçek sayılarla karşılaştır.</p>
+<div class="steps ayr">
+<b><span class="mx">n_3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S_3|=2\cdot3</span>, <span class="mx">\ n_3\mid2</span></span><span class="zs"><span class="mx">r=2</span></span>
+<span class="zf"><span class="mx">n_3\in\{1,2\}</span> and <span class="mx">n_3\equiv1\pmod3</span></span><span class="zs"><span class="mx">2\not\equiv1</span></span>
+<span class="zf"><span class="mx">n_3=1</span></span><span class="zs"><span class="mx">A_3</span> is the only one, so <span class="mx">A_3\trianglelefteq S_3</span> ✓</span>
+</div>
+</div>
+
+<b><span class="mx">n_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_2\mid3</span> and <span class="mx">n_2\equiv1\pmod2\Rightarrow n_2\in\{1,3\}</span></span><span class="zs">both are odd</span>
+<span class="zf">in fact <span class="mx">n_2=3</span></span><span class="zs"><span class="mx">\langle(1\,2)\rangle,\langle(1\,3)\rangle,\langle(2\,3)\rangle</span></span>
+</div>
+</div></div>
+<p class="trn">3. teorem bazen sayıyı tam verir (<span class="mx">n_3</span>), bazen yalnız aday listesi (<span class="mx">n_2</span>). Bölmeyi <span class="mx">|G|</span> ile de yapabilirsin (<span class="mx">n_3\mid6</span>): <span class="mx">n_p\equiv1\pmod{p}</span> şartı <span class="mx">p</span>’ye bölünenleri zaten eler. <span class="mx">r</span> ile yapmak listeyi kısaltır.</p></div>
+<div class="box prac"><span class="lab">Practice — counting Sylow subgroups</span>
+<div class="pq"><span class="no">Q13.</span>Find the possible values of <span class="mx">n_2</span>, <span class="mx">n_3</span>, <span class="mx">n_5</span> for a group of order <span class="mx">60</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">60=2^2\cdot3\cdot5</span>. Her asal için <span class="mx">r</span>’yi yaz, bölenlerini sırala, mod şartıyla ele.</p>
+<div class="steps ayr">
+<b><span class="mx">n_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_2\mid15</span>: <span class="mx">\ 1,3,5,15</span></span><span class="zs">all odd: all are <span class="mx">\equiv1\pmod2</span></span>
+</div>
+</div>
+
+<b><span class="mx">n_3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_3\mid20</span>: <span class="mx">\ 1,2,4,5,10,20</span></span><span class="zs"></span>
+<span class="zf"><span class="mx">\equiv1\pmod3</span>: <span class="mx">\ 1,4,10</span></span><span class="zs"><span class="mx">2,5,20\equiv2</span> are excluded</span>
+</div>
+</div>
+
+<b><span class="mx">n_5</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_5\mid12</span>: <span class="mx">\ 1,2,3,4,6,12</span></span><span class="zs"></span>
+<span class="zf"><span class="mx">\equiv1\pmod5</span>: <span class="mx">\ 1,6</span></span><span class="zs"><span class="mx">2,3,4</span> and <span class="mx">12\equiv2</span> are excluded</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">n_2\in\{1,3,5,15\}</span>, <span class="mx">\ n_3\in\{1,4,10\}</span>, <span class="mx">\ n_5\in\{1,6\}</span></span></p>
+<p class="trn">Basit grup <span class="mx">A_5</span>’in mertebesi <span class="mx">60</span>’tır ve orada <span class="mx">n_2=5</span>, <span class="mx">n_3=10</span>, <span class="mx">n_5=6</span>.</p></div></details></div>
+<div class="pq"><span class="no">Q14.</span>Find <span class="mx">n_2</span> and <span class="mx">n_3</span> for <span class="mx">A_4</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">12=2^2\cdot3</span>. Aday listesini teoremden al, gerçeği eleman sayarak bul.</p>
+<div class="steps ayr">
+<b><span class="mx">n_3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_3\mid4</span>, <span class="mx">\ n_3\equiv1\pmod3\Rightarrow n_3\in\{1,4\}</span></span><span class="zs"><span class="mx">2</span> is excluded</span>
+<span class="zf"><span class="mx">A_4</span> has <span class="mx">8</span> elements of order <span class="mx">3</span></span><span class="zs">the <span class="mx">3</span>-cycles</span>
+<span class="zf">each subgroup of order <span class="mx">3</span> contains <span class="mx">2</span> of them</span><span class="zs">and two different ones share only <span class="mx">(1)</span></span>
+<span class="zf"><span class="mx">n_3=\dfrac82=4</span></span><span class="zs"></span>
+</div>
+</div>
+
+<b><span class="mx">n_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_2\in\{1,3\}</span></span><span class="zs"><span class="mx">n_2\mid3</span>, odd</span>
+<span class="zf">elements that are not <span class="mx">3</span>-cycles: <span class="mx">12-8=4</span></span><span class="zs"><span class="mx">(1)</span>, <span class="mx">(1\,2)(3\,4)</span>, <span class="mx">(1\,3)(2\,4)</span>, <span class="mx">(1\,4)(2\,3)</span></span>
+<span class="zf">a subgroup of order <span class="mx">4</span> contains no <span class="mx">3</span>-cycle</span><span class="zs"><span class="mx">3\nmid4</span></span>
+<span class="zf">so it must be exactly these <span class="mx">4</span> elements: <span class="mx">n_2=1</span></span><span class="zs"><span class="mx">V_4\trianglelefteq A_4</span> ✓</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">n_2=1</span>, <span class="mx">\ n_3=4</span></span></p></div></details></div>
+<div class="pq"><span class="no">Q15.</span>Let <span class="mx">P=\langle(1\,2\,3)\rangle</span> in <span class="mx">S_4</span>. Find <span class="mx">n_3</span> and <span class="mx">|N(P)|</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">n_3</span>’ü say, sonra <span class="mx">n_3=[G:N(P)]</span> eşitliğini <span class="mx">|N(P)|</span> için çöz.</p>
+<div class="steps ayr">
+<b><span class="mx">n_3</span></b><div>
+<div class="zn">
+<span class="zf">number of <span class="mx">3</span>-cycles in <span class="mx">S_4</span>: <span class="mx">\ 4\cdot2=8</span></span><span class="zs">choose the fixed point (<span class="mx">4</span> ways), then two cycles on the other three</span>
+<span class="zf"><span class="mx">n_3=\dfrac82=4</span></span><span class="zs">each subgroup of order <span class="mx">3</span> has two of them</span>
+<span class="zf">check: <span class="mx">4\mid8</span> and <span class="mx">4\equiv1\pmod3</span> ✓</span><span class="zs"><span class="mx">24=3\cdot8</span>, <span class="mx">r=8</span></span>
+</div>
+</div>
+
+<b><span class="mx">|N(P)|</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">4=[S_4:N(P)]=\dfrac{24}{|N(P)|}</span></span><span class="zs">third theorem</span>
+<span class="zf"><span class="mx">|N(P)|=6</span></span><span class="zs">it is the copy of <span class="mx">S_3</span> that fixes <span class="mx">4</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">n_3=4</span>, <span class="mx">\ |N(P)|=6</span></span></p></div></details></div>
+<div class="pq"><span class="no">Q16.</span>Let <span class="mx">P</span> be a Sylow <span class="mx">p</span>-subgroup of <span class="mx">G</span>. Show that <span class="mx">N(N(P))=N(P)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">K=N(P)</span> yaz. <span class="mx">P</span>, <span class="mx">K</span>’de normal olduğu için <span class="mx">K</span>’nin <b>tek</b> Sylow <span class="mx">p</span>-alt grubu. <span class="mx">K</span>’yi sabit tutan <span class="mx">g</span>, onun tek Sylow’unu da sabit tutar.</p>
+<div class="steps ayr">
+<b><span class="mx">P</span> is the only Sylow <span class="mx">p</span>-subgroup of <span class="mx">K=N(P)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">P\trianglelefteq K</span></span><span class="zs">definition of <span class="mx">N(P)</span></span>
+<span class="zf"><span class="mx">|K|=p^mr'</span>, <span class="mx">r'\mid r</span>, so <span class="mx">P</span> is a Sylow <span class="mx">p</span>-subgroup of <span class="mx">K</span></span><span class="zs"><span class="mx">P\le K\le G</span></span>
+<span class="zf"><span class="mx">P</span> is the only one in <span class="mx">K</span></span><span class="zs">corollary in 1.15.4</span>
+</div>
+</div>
+
+<b>Let <span class="mx">g\in N(K)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">gPg^{-1}\subseteq gKg^{-1}=K</span></span><span class="zs"><span class="mx">P\subseteq K</span> and <span class="mx">g\in N(K)</span></span>
+<span class="zf"><span class="mx">gPg^{-1}</span> is a Sylow <span class="mx">p</span>-subgroup of <span class="mx">K</span></span><span class="zs">it has order <span class="mx">p^m</span></span>
+<span class="zf"><span class="mx">gPg^{-1}=P</span></span><span class="zs">there is only one</span>
+<span class="zf"><span class="mx">\Rightarrow g\in N(P)=K</span></span><span class="zs">so <span class="mx">N(K)\subseteq K</span></span>
+</div>
+</div>
+
+<b>The other inclusion</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">K\subseteq N(K)</span></span><span class="zs">always</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">N(N(P))=N(P)</span></span></p>
+<p class="trn">Note 2 ile karşılaştır: <span class="mx">p^m</span>’den küçük <span class="mx">p</span>-alt gruplarda normalleyen <b>büyür</b>; Sylow’da ise <span class="mx">N(P)</span>’den sonra artık büyümez.</p></div></details></div>
+</div>
+
+  <h4 class="sec" id="n-sylow-simple">1.15.6 Applications: "there is no simple group of order …" <span class="gun">23 Aralık</span></h4>
+<div class="box note"><span class="lab">The method</span>
+<ul><li><b>1.</b> Factor <span class="mx">|G|</span> and list the possible <span class="mx">n_p</span> for each prime (start with the largest prime: few divisors, a strong condition).</li><li><b>2.</b> If some <span class="mx">n_p</span> must be <span class="mx">1</span>, that Sylow subgroup is normal. Its order is neither <span class="mx">1</span> nor <span class="mx">|G|</span>, so <span class="mx">G</span> is not simple.</li><li><b>3.</b> If no <span class="mx">n_p</span> is forced to be <span class="mx">1</span>, assume all <span class="mx">n_p\gt 1</span> and look for a contradiction: <b>count elements</b> (Sylow subgroups of prime order), or <b>study <span class="mx">H\cap K</span></b>, or use the <b>index theorem</b> (1.12.5).</li></ul>
+<p class="trn">Son cümleyi unutma: “normal” yetmez, <b>aşikâr olmayan</b> normal alt grup demelisin (<span class="mx">\{e\}\neq P\neq G</span>).</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — no simple group of order <span class="mx">10</span></span>
+<p class="plan"><span class="mx">10=2\cdot5</span>. Büyük asala bak: <span class="mx">n_5\mid2</span>.</p>
+<div class="steps ayr">
+<b><span class="mx">n_5</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_5\mid2\Rightarrow n_5\in\{1,2\}</span></span><span class="zs"><span class="mx">r=2</span></span>
+<span class="zf"><span class="mx">n_5\equiv1\pmod5\Rightarrow n_5=1</span></span><span class="zs"><span class="mx">2\not\equiv1</span></span>
+</div>
+</div>
+
+<b><span class="mx">n_2</span> (not needed)</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_2\mid5</span> and <span class="mx">n_2\equiv1\pmod2\Rightarrow n_2\in\{1,5\}</span></span><span class="zs">undecided</span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf">the only Sylow <span class="mx">5</span>-subgroup <span class="mx">P</span> is normal</span><span class="zs">one Sylow ⇒ normal</span>
+<span class="zf"><span class="mx">|P|=5</span>, <span class="mx">\ \{e\}\neq P\neq G</span></span><span class="zs"><span class="mx">1\lt5\lt10</span></span>
+</div>
+<p><span class="mx">G</span> is not simple. ∎</p>
+</div></div></div>
+<div class="box ex"><span class="lab">Example (lecture) — no simple group of order <span class="mx">40</span></span>
+<p class="plan"><span class="mx">40=2^3\cdot5</span>. Yine <span class="mx">n_5</span>.</p>
+<div class="steps ayr">
+<b><span class="mx">n_5</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_5\mid8\Rightarrow n_5\in\{1,2,4,8\}</span></span><span class="zs"><span class="mx">r=8</span></span>
+<span class="zf"><span class="mx">n_5\equiv1\pmod5\Rightarrow n_5=1</span></span><span class="zs"><span class="mx">8\equiv3</span>; <span class="mx">2,4\not\equiv1</span></span>
+</div>
+</div>
+
+<b><span class="mx">n_2</span> (not needed)</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_2\mid5</span> and <span class="mx">n_2\equiv1\pmod2\Rightarrow n_2\in\{1,5\}</span></span><span class="zs">undecided</span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf">the Sylow <span class="mx">5</span>-subgroup is normal, of order <span class="mx">5</span></span><span class="zs"><span class="mx">1\lt5\lt40</span></span>
+</div>
+<p><span class="mx">G</span> is not simple. ∎</p>
+</div></div></div>
+<div class="box ex"><span class="lab">Example (lecture) — orders <span class="mx">15</span> and <span class="mx">45</span></span>
+<p class="plan">İkisinde de <b>bütün</b> Sylow alt grupları tek çıkıyor.</p>
+<div class="steps ayr">
+<b><span class="mx">|G|=15=3\cdot5</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_3\mid5</span>, <span class="mx">\ n_3\equiv1\pmod3\Rightarrow n_3=1</span></span><span class="zs"><span class="mx">5\equiv2\pmod3</span></span>
+<span class="zf"><span class="mx">n_5\mid3</span>, <span class="mx">\ n_5\equiv1\pmod5\Rightarrow n_5=1</span></span><span class="zs"><span class="mx">3\not\equiv1\pmod5</span></span>
+<span class="zf">the Sylow <span class="mx">3</span>- and <span class="mx">5</span>-subgroups are normal</span><span class="zs">so <span class="mx">G</span> is not simple</span>
+</div>
+</div>
+
+<b><span class="mx">|G|=45=3^2\cdot5</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_3\mid5</span>, <span class="mx">\ n_3\equiv1\pmod3\Rightarrow n_3=1</span></span><span class="zs">a normal subgroup of order <span class="mx">9</span></span>
+<span class="zf"><span class="mx">n_5\mid9</span>, <span class="mx">\ n_5\equiv1\pmod5\Rightarrow n_5=1</span></span><span class="zs"><span class="mx">3\equiv3</span>, <span class="mx">9\equiv4</span></span>
+</div>
+<p><span class="mx">G</span> is not simple in either case. ∎</p>
+</div></div>
+<p class="trn">Daha fazlası da doğru: <span class="mx">15</span> mertebeli her grup devirli, <span class="mx">45</span> mertebeli her grup değişmeli. İkisi de aşağıdaki alıştırmalarda.</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — no simple group of order <span class="mx">56</span>: counting elements</span>
+<p class="plan"><span class="mx">56=2^3\cdot7</span>. <span class="mx">n_7\in\{1,8\}</span>, <span class="mx">n_2\in\{1,7\}</span>: hiçbiri zorunlu <span class="mx">1</span> değil. İkisi birden <span class="mx">1</span>’den büyük olsun; elemanlar <span class="mx">56</span>’ya sığmaz.</p>
+<div class="steps ayr">
+<b>The possibilities</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_7\mid8</span>, <span class="mx">\ n_7\equiv1\pmod7\Rightarrow n_7\in\{1,8\}</span></span><span class="zs"><span class="mx">2,4</span> are excluded</span>
+<span class="zf"><span class="mx">n_2\mid7</span>, <span class="mx">\ n_2\equiv1\pmod2\Rightarrow n_2\in\{1,7\}</span></span><span class="zs">both odd</span>
+</div>
+<p>If <span class="mx">n_7=1</span> or <span class="mx">n_2=1</span>, there is a nontrivial normal Sylow subgroup and we are done. Suppose <span class="mx">n_7=8</span> and <span class="mx">n_2=7</span>.</p>
+</div>
+
+<b>Two Sylow <span class="mx">7</span>-subgroups meet only in <span class="mx">e</span></b><div>
+<p>Let <span class="mx">P_1,\dots,P_8</span> be the Sylow <span class="mx">7</span>-subgroups, <span class="mx">|P_i|=7</span>, and <span class="mx">i\neq j</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">P_i\cap P_j\le P_i\Rightarrow|P_i\cap P_j|\in\{1,7\}</span></span><span class="zs">Lagrange, <span class="mx">7</span> is prime</span>
+<span class="zf"><span class="mx">|P_i\cap P_j|=7\Rightarrow P_i=P_j</span> ✗</span><span class="zs">so <span class="mx">|P_i\cap P_j|=1</span></span>
+</div>
+</div>
+
+<b>Elements of the <span class="mx">P_i</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|P_1\cup\dots\cup P_8|=8\cdot6+1=49</span></span><span class="zs"><span class="mx">6</span> nonidentity elements in each, and <span class="mx">e</span> once</span>
+<span class="zf"><span class="mx">48</span> elements of order <span class="mx">7</span></span><span class="zs">the nonidentity elements of a group of order <span class="mx">7</span></span>
+</div>
+</div>
+
+<b>Elements of the Sylow <span class="mx">2</span>-subgroups</b><div>
+<p>Let <span class="mx">Q_1\neq Q_2</span> be Sylow <span class="mx">2</span>-subgroups, <span class="mx">|Q_1|=|Q_2|=8</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|Q_1\cap Q_2|\le4</span></span><span class="zs">a proper divisor of <span class="mx">8</span></span>
+<span class="zf"><span class="mx">|Q_1\cup Q_2|\ge8+8-4=12</span></span><span class="zs"><span class="mx">|A\cup B|=|A|+|B|-|A\cap B|</span></span>
+<span class="zf"><span class="mx">Q_i\cap P_j=\{e\}</span></span><span class="zs">the order divides both <span class="mx">8</span> and <span class="mx">7</span></span>
+</div>
+</div>
+
+<b>Too many elements</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">49+12-1=60\gt 56</span> ✗</span><span class="zs"><span class="mx">e</span> was counted twice</span>
+</div>
+<p>So <span class="mx">n_7=1</span> or <span class="mx">n_2=1</span>, and <span class="mx">G</span> is not simple. ∎</p>
+</div></div>
+<p class="trn">Kısa yol: <span class="mx">n_7=8</span> ise mertebesi <span class="mx">7</span> olan <span class="mx">48</span> eleman var, geriye <span class="mx">8</span> eleman kalır. <span class="mx">8</span> elemanlı her <span class="mx">Q</span> bu <span class="mx">8</span> elemanın içinde olmak zorunda; o hâlde <span class="mx">Q</span> tek, <span class="mx">n_2=1</span>.</p></div>
+<div class="box warn"><span class="lab">When is counting safe?</span>
+<p>“İki farklı Sylow yalnız <span class="mx">e</span>’de kesişir” cümlesi mertebe <b>asal</b> iken (<span class="mx">|P|=p</span>) doğrudur. <span class="mx">|P|=p^2,p^3,\dots</span> ise kesişim daha büyük olabilir; <span class="mx">n_2=7</span>, <span class="mx">|Q|=8</span> iken “<span class="mx">7\cdot7=49</span> eleman” yazmak yanlıştır. Yukarıda bu yüzden yalnız <span class="mx">|Q_1\cup Q_2|\ge12</span> kullanıldı.</p></div>
+<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">|G|=96</span>: a normal subgroup of order <span class="mx">16</span> or <span class="mx">32</span></span>
+<p class="plan"><span class="mx">96=2^5\cdot3</span>, <span class="mx">n_2\in\{1,3\}</span>. <span class="mx">1</span> ise biter. <span class="mx">3</span> ise iki Sylow alt grubunun kesişimi çok büyük olmak zorunda (<span class="mx">16</span>); kesişimin normalleyeni de o kadar büyür ki <span class="mx">G</span>’nin tamamı olur.</p>
+<div class="steps ayr">
+<b><span class="mx">n_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_2\mid3</span>, <span class="mx">\ n_2\equiv1\pmod2\Rightarrow n_2\in\{1,3\}</span></span><span class="zs"><span class="mx">96=2^5\cdot3</span>, <span class="mx">r=3</span></span>
+<span class="zf"><span class="mx">n_2=1</span>: the Sylow <span class="mx">2</span>-subgroup is normal, of order <span class="mx">32</span></span><span class="zs">done in this case</span>
+</div>
+</div>
+
+<b><span class="mx">n_2=3</span>: the order of <span class="mx">H\cap K</span></b><div>
+<p>Let <span class="mx">H\neq K</span> be two Sylow <span class="mx">2</span>-subgroups, <span class="mx">|H|=|K|=32</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|H\cap K|\in\{1,2,4,8,16\}</span></span><span class="zs">it divides <span class="mx">32</span>; <span class="mx">32</span> would give <span class="mx">H=K</span></span>
+<span class="zf"><span class="mx">|HK|=\dfrac{|H||K|}{|H\cap K|}=\dfrac{32\cdot32}{|H\cap K|}\le96</span></span><span class="zs"><span class="mx">HK\subseteq G</span></span>
+<span class="zf"><span class="mx">|H\cap K|\ge\dfrac{32\cdot32}{96}=\dfrac{32}3\gt 8</span></span><span class="zs">solve the inequality</span>
+<span class="zf"><span class="mx">|H\cap K|=16</span></span><span class="zs">the only value in the list greater than <span class="mx">8</span></span>
+</div>
+<p class="nd"><span class="mx">HK</span> alt grup olmak zorunda değil; formül kümenin eleman sayısını veriyor ve küme <span class="mx">G</span>’ye sığmak zorunda. Tek kullandığımız bu.</p>
+</div>
+
+<b><span class="mx">H\cap K</span> is normal in <span class="mx">H</span> and in <span class="mx">K</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[H:H\cap K]=[K:H\cap K]=\dfrac{32}{16}=2</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">H\cap K\trianglelefteq H</span>, <span class="mx">\ H\cap K\trianglelefteq K</span></span><span class="zs">index <span class="mx">2</span> ⇒ normal (1.6)</span>
+<span class="zf"><span class="mx">H\subseteq N(H\cap K)</span>, <span class="mx">\ K\subseteq N(H\cap K)</span></span><span class="zs">definition of the normalizer</span>
+</div>
+</div>
+
+<b>The normalizer is everything</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">HK\subseteq N(H\cap K)</span></span><span class="zs"><span class="mx">N(H\cap K)</span> is a subgroup, closed under products</span>
+<span class="zf"><span class="mx">|N(H\cap K)|\ge|HK|=\dfrac{32\cdot32}{16}=64</span></span><span class="zs">the formula again</span>
+<span class="zf"><span class="mx">|N(H\cap K)|\mid96</span> and <span class="mx">\ge64\Rightarrow|N(H\cap K)|=96</span></span><span class="zs">the next divisor below <span class="mx">96</span> is <span class="mx">48</span></span>
+<span class="zf"><span class="mx">N(H\cap K)=G\Rightarrow H\cap K\trianglelefteq G</span></span><span class="zs">a normal subgroup of order <span class="mx">16</span> ∎</span>
+</div>
+</div></div>
+<p class="trn">Beş eski araç: Lagrange, <span class="mx">|HK|</span> formülü, indeks <span class="mx">2</span>, normalleyen, bölen listesi. Yeni olan yalnız <span class="mx">n_2\in\{1,3\}</span>.</p></div>
+<div class="box prac"><span class="lab">Practice — using all three theorems</span>
+<div class="pq"><span class="no">Q17.</span>Show that there is no simple group of order <span class="mx">42</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">42=2\cdot3\cdot7</span>. En büyük asal: <span class="mx">n_7\mid6</span>.</p>
+<div class="steps ayr">
+<b><span class="mx">n_7</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_7\mid6\Rightarrow n_7\in\{1,2,3,6\}</span></span><span class="zs"><span class="mx">r=6</span></span>
+<span class="zf"><span class="mx">n_7\equiv1\pmod7\Rightarrow n_7=1</span></span><span class="zs">all the others are less than <span class="mx">7</span> and not <span class="mx">1</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf">the Sylow <span class="mx">7</span>-subgroup is normal, <span class="mx">1\lt7\lt42</span></span><span class="zs">one Sylow ⇒ normal</span>
+</div>
+</div></div>
+<p><span class="ans">not simple</span></p></div></details></div>
+<div class="pq"><span class="no">Q18.</span>Show that every group of order <span class="mx">15</span> is cyclic. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İki Sylow da normal ve kesişimleri <span class="mx">\{e\}</span>. O zaman birinin elemanı ötekiyle değişir. Mertebeleri <span class="mx">3</span> ve <span class="mx">5</span> olan, değişen iki elemanın çarpımının mertebesi <span class="mx">15</span>’tir.</p>
+<div class="steps ayr">
+<b>Two normal subgroups</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_3=n_5=1</span></span><span class="zs">the lecture example</span>
+<span class="zf"><span class="mx">P=\langle a\rangle</span>, <span class="mx">|P|=3</span>; <span class="mx">\ Q=\langle b\rangle</span>, <span class="mx">|Q|=5</span>; both normal</span><span class="zs">prime order ⇒ cyclic</span>
+<span class="zf"><span class="mx">|P\cap Q|</span> divides <span class="mx">3</span> and <span class="mx">5\Rightarrow P\cap Q=\{e\}</span></span><span class="zs">Lagrange</span>
+</div>
+</div>
+
+<b><span class="mx">ab=ba</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">aba^{-1}b^{-1}=(aba^{-1})b^{-1}\in Q</span></span><span class="zs"><span class="mx">Q\trianglelefteq G</span>, so <span class="mx">aba^{-1}\in Q</span></span>
+<span class="zf"><span class="mx">aba^{-1}b^{-1}=a(ba^{-1}b^{-1})\in P</span></span><span class="zs"><span class="mx">P\trianglelefteq G</span>, so <span class="mx">ba^{-1}b^{-1}\in P</span></span>
+<span class="zf"><span class="mx">aba^{-1}b^{-1}\in P\cap Q=\{e\}\Rightarrow ab=ba</span></span><span class="zs">multiply on the right by <span class="mx">b</span>, then by <span class="mx">a</span></span>
+</div>
+</div>
+
+<b>The order of <span class="mx">ab</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(ab)^{15}=a^{15}b^{15}=e</span></span><span class="zs"><span class="mx">a</span> and <span class="mx">b</span> commute: <span class="mx">o(ab)\mid15</span></span>
+<span class="zf"><span class="mx">(ab)^3=a^3b^3=b^3\neq e</span></span><span class="zs"><span class="mx">o(b)=5\nmid3</span>: so <span class="mx">o(ab)\ne1,3</span></span>
+<span class="zf"><span class="mx">(ab)^5=a^5b^5=a^2\neq e</span></span><span class="zs"><span class="mx">o(a)=3\nmid2</span>: so <span class="mx">o(ab)\ne5</span></span>
+<span class="zf"><span class="mx">o(ab)=15=|G|</span></span><span class="zs">the only divisor left</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">G=\langle ab\rangle\simeq\Z_{15}</span></span></p>
+<p class="nd">Aynı elemana iki farklı parantezle bakmak, normallikten değişme elde etmenin standart yolu.</p></div></details></div>
+<div class="pq"><span class="no">Q19.</span>Let <span class="mx">|G|=pq</span> with primes <span class="mx">p\lt q</span>. Show that <span class="mx">G</span> is not simple. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Büyük asala bak: <span class="mx">n_q\mid p</span> ve <span class="mx">p\lt q</span>.</p>
+<div class="steps ayr">
+<b><span class="mx">n_q</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_q\mid p\Rightarrow n_q\in\{1,p\}</span></span><span class="zs"><span class="mx">p</span> is prime</span>
+<span class="zf"><span class="mx">n_q=p\Rightarrow p\equiv1\pmod q</span></span><span class="zs">third theorem</span>
+<span class="zf"><span class="mx">1\lt p\lt q\Rightarrow q\nmid p-1</span> ✗</span><span class="zs"><span class="mx">0\lt p-1\lt q</span></span>
+<span class="zf"><span class="mx">n_q=1</span></span><span class="zs"></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf">the Sylow <span class="mx">q</span>-subgroup is normal, <span class="mx">1\lt q\lt pq</span></span><span class="zs">one Sylow ⇒ normal</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">G</span> has a normal subgroup of order <span class="mx">q</span></span></p>
+<p class="trn"><span class="mx">10</span>, <span class="mx">15</span>, <span class="mx">35</span>, <span class="mx">77</span>… hepsi bir anda. Dikkat: buradan devirli olduğu <b>çıkmaz</b>; <span class="mx">|S_3|=2\cdot3</span> ama <span class="mx">S_3</span> devirli değil.</p></div></details></div>
+<div class="pq"><span class="no">Q20.</span>Show that there is no simple group of order <span class="mx">30</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">n_5\in\{1,6\}</span>, <span class="mx">n_3\in\{1,10\}</span>. İkisi de <span class="mx">1</span>’den büyükse elemanlar <span class="mx">30</span>’a sığmaz. Mertebeler asal: sayma güvenli.</p>
+<div class="steps ayr">
+<b>The possibilities</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_5\mid6</span>, <span class="mx">\ \equiv1\pmod5</span>: <span class="mx">\ 1,6</span></span><span class="zs"><span class="mx">2,3</span> are excluded</span>
+<span class="zf"><span class="mx">n_3\mid10</span>, <span class="mx">\ \equiv1\pmod3</span>: <span class="mx">\ 1,10</span></span><span class="zs"><span class="mx">2,5\equiv2</span> are excluded</span>
+</div>
+</div>
+
+<b>Suppose <span class="mx">G</span> is simple</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_5=6</span> and <span class="mx">n_3=10</span></span><span class="zs">a unique Sylow subgroup would be normal</span>
+<span class="zf"><span class="mx">6\cdot(5-1)=24</span> elements of order <span class="mx">5</span></span><span class="zs">different subgroups of prime order meet only in <span class="mx">e</span></span>
+<span class="zf"><span class="mx">10\cdot(3-1)=20</span> elements of order <span class="mx">3</span></span><span class="zs">the same reason</span>
+<span class="zf"><span class="mx">24+20=44\gt 30</span> ✗</span><span class="zs">an element has only one order</span>
+</div>
+</div></div>
+<p><span class="ans">not simple</span></p></div></details></div>
+<div class="pq"><span class="no">Q21.</span>Let <span class="mx">|G|=48</span>. Show that <span class="mx">G</span> has a normal subgroup of order <span class="mx">8</span> or <span class="mx">16</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">96</span> örneğinin aynısı, sayılar yarıya iniyor.</p>
+<div class="steps ayr">
+<b><span class="mx">n_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">48=2^4\cdot3</span>, <span class="mx">\ n_2\in\{1,3\}</span></span><span class="zs"><span class="mx">n_2\mid3</span>, odd</span>
+<span class="zf"><span class="mx">n_2=1</span>: a normal subgroup of order <span class="mx">16</span></span><span class="zs">done</span>
+</div>
+</div>
+
+<b><span class="mx">n_2=3</span></b><div>
+<p>Let <span class="mx">H\neq K</span>, <span class="mx">|H|=|K|=16</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\dfrac{16\cdot16}{|H\cap K|}\le48\Rightarrow|H\cap K|\ge\dfrac{16}3\gt 4</span></span><span class="zs"><span class="mx">HK\subseteq G</span></span>
+<span class="zf"><span class="mx">|H\cap K|\mid16</span>, <span class="mx">\neq16\Rightarrow|H\cap K|=8</span></span><span class="zs">the only divisor left</span>
+</div>
+</div>
+
+<b>The normalizer</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[H:H\cap K]=[K:H\cap K]=2</span></span><span class="zs">so <span class="mx">H\cap K</span> is normal in <span class="mx">H</span> and in <span class="mx">K</span></span>
+<span class="zf"><span class="mx">HK\subseteq N(H\cap K)</span>, <span class="mx">\ |HK|=\dfrac{16\cdot16}8=32</span></span><span class="zs"></span>
+<span class="zf"><span class="mx">|N(H\cap K)|\mid48</span> and <span class="mx">\ge32\Rightarrow N(H\cap K)=G</span></span><span class="zs">the next divisor below <span class="mx">48</span> is <span class="mx">24</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">H\cap K\trianglelefteq G</span>, of order <span class="mx">8</span></span></p></div></details></div>
+<div class="pq"><span class="no">Q22.</span>Show that there is no simple group of order <span class="mx">36</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">36=2^2\cdot3^2</span>, <span class="mx">n_3\in\{1,4\}</span>. <span class="mx">|P|=9</span> asal değil, eleman sayma güvenli değil. İndeks <span class="mx">4</span> küçük: kosetlere etki (1.12.5).</p>
+<div class="steps ayr">
+<b>A subgroup of index <span class="mx">4</span></b><div>
+<div class="zn">
+<span class="zf">there is <span class="mx">P\le G</span> with <span class="mx">|P|=9</span></span><span class="zs">first theorem</span>
+<span class="zf"><span class="mx">[G:P]=\dfrac{36}9=4</span></span><span class="zs">Lagrange</span>
+</div>
+</div>
+
+<b>The action on the <span class="mx">4</span> cosets</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\psi:G\to S_4</span>, <span class="mx">\ \operatorname{Ker}\psi\subseteq P</span></span><span class="zs">1.12.5</span>
+<span class="zf"><span class="mx">\operatorname{Ker}\psi=\{e\}\Rightarrow G\simeq\psi(G)\le S_4\Rightarrow36\mid24</span> ✗</span><span class="zs">first isomorphism theorem and Lagrange</span>
+<span class="zf"><span class="mx">\operatorname{Ker}\psi\neq\{e\}</span></span><span class="zs">and it is always normal</span>
+<span class="zf"><span class="mx">\operatorname{Ker}\psi\subseteq P\neq G</span></span><span class="zs">so it is a proper subgroup</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">\operatorname{Ker}\psi</span> is a nontrivial proper normal subgroup</span></p></div></details></div>
+<div class="pq"><span class="no">Q23.</span>Show that every group of order <span class="mx">45</span> is abelian. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İki Sylow da normal, kesişimleri <span class="mx">\{e\}</span>, çarpımları <span class="mx">G</span>. <span class="mx">9=3^2</span> mertebeli olan <span class="mx">p^2</span> teoreminden değişmeli, <span class="mx">5</span> mertebeli olan devirli; aralarında da değişiyorlar.</p>
+<div class="steps ayr">
+<b>The two normal subgroups</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n_3=n_5=1</span></span><span class="zs">the lecture example</span>
+<span class="zf"><span class="mx">P\trianglelefteq G</span>, <span class="mx">|P|=9</span>; <span class="mx">\ Q\trianglelefteq G</span>, <span class="mx">|Q|=5</span>; <span class="mx">\ P\cap Q=\{e\}</span></span><span class="zs"><span class="mx">\gcd(9,5)=1</span></span>
+<span class="zf"><span class="mx">|PQ|=\dfrac{9\cdot5}1=45\Rightarrow PQ=G</span></span><span class="zs">the product formula</span>
+</div>
+</div>
+
+<b>Everything commutes</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">P</span> is abelian</span><span class="zs"><span class="mx">|P|=3^2</span> (1.14.4)</span>
+<span class="zf"><span class="mx">Q</span> is abelian</span><span class="zs">prime order ⇒ cyclic</span>
+<span class="zf"><span class="mx">xy=yx</span> for <span class="mx">x\in P</span>, <span class="mx">y\in Q</span></span><span class="zs"><span class="mx">xyx^{-1}y^{-1}\in P\cap Q=\{e\}</span>, as for order <span class="mx">15</span></span>
+</div>
+</div>
+
+<b>Two arbitrary elements</b><div>
+<p>Let <span class="mx">g=xy</span>, <span class="mx">g'=x'y'</span> with <span class="mx">x,x'\in P</span> and <span class="mx">y,y'\in Q</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">gg'=xy\,x'y'=xx'\,yy'</span></span><span class="zs"><span class="mx">y</span> and <span class="mx">x'</span> commute</span>
+<span class="zf dv"><span class="mx">=x'x\,y'y</span></span><span class="zs"><span class="mx">P</span> and <span class="mx">Q</span> are abelian</span>
+<span class="zf dv"><span class="mx">=x'y'\,xy=g'g</span></span><span class="zs"><span class="mx">x</span> and <span class="mx">y'</span> commute</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">G</span> is abelian</span></p></div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 1.15</span>
+<ul><li><b>Araç:</b> <span class="mx">p</span>-grubu <span class="mx">S</span>’ye etki ediyorsa <span class="mx">|S|\equiv|S_0|\pmod{p}</span>. Kosetlere uygulanınca <span class="mx">[G:H]\equiv[N(H):H]\pmod{p}</span>.</li><li><b>Sylow <span class="mx">p</span>-alt grubu:</b> maksimal <span class="mx">p</span>-alt grup; <span class="mx">|G|=p^mr</span>, <span class="mx">\gcd(p,r)=1</span> ise tam olarak <span class="mx">p^m</span> mertebeli alt gruplar.</li><li><b>1. teorem (var):</b> her <span class="mx">0\le i\le m</span> için <span class="mx">p^i</span> mertebeli alt grup; her basamak bir sonrakinde normal. İspat: <span class="mx">N(H)/H</span>’de Cauchy.</li><li><b>2. teorem (eşlenik):</b> iki Sylow <span class="mx">p</span>-alt grubu eşlenik, dolayısıyla izomorf. İspat: <span class="mx">P</span>’yi <span class="mx">Q</span>’nun kosetlerine etki ettir, sabit koset bul.</li><li><b>3. teorem (kaç tane):</b> <span class="mx">n_p=[G:N(P)]\mid r</span> ve <span class="mx">n_p\equiv1\pmod{p}</span>. İspat: <span class="mx">P</span>’yi Sylow’lara eşlenikleme ile etki ettir, tek sabit nokta <span class="mx">P</span>.</li><li><b>Tek ⟺ normal:</b> <span class="mx">n_p=1\iff P\trianglelefteq G</span>.</li><li><b>“Basit değil” tarifi:</b> <span class="mx">n_p</span> listele → biri <span class="mx">1</span> ise bitti → değilse eleman say (asal mertebe), kesişime bak (<span class="mx">96</span>, <span class="mx">48</span>) ya da indeks teoremi (<span class="mx">36</span>).</li></ul></div>
+</section>

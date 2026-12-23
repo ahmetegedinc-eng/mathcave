@@ -265,5 +265,59 @@ Fikir: Bir yön Cauchy (başka bir asal bölen olamaz), öteki yön Lagrange.
 - So $|G|=p^k$, and $k\ge1$ because [[$G\ne\{e\}$ // $p$ is prime // $G$ is commutative]].
 - ($\Leftarrow$) Let $|G|=p^k$ and $a\in G$. By [[Lagrange // Cauchy // the class equation]] $o(a)\mid p^k$, so $o(a)=p^i$ with $0\le i\le k$. Hence $G$ is a $p$-group. ∎`,
 
+  I`MAT2091 n-sylow sylow-bir ★★★
+Sylow's first theorem
+Let $|G|=p^mr$ with $p$ prime and $\gcd(p,r)=1$. If $H\le G$, $|H|=p^i$ and $i<m$, then there is $K\le G$ with $|K|=p^{i+1}$ and $H\trianglelefteq K$. Hence $G$ has a subgroup of order $p^i$ for all $0\le i\le m$.
+Fikir: $H$'yi içinde normal yapan $N(H)$'ye geç, $N(H)/H$'de Cauchy ile $p$ mertebeli alt grup bul, Karşılık Teoremi ile geri kaldır.
+- $[G:H]=p^{m-i}r$, and $i<m$, so [[$p\mid[G:H]$ // $p\nmid[G:H]$ // $[G:H]=p$]].
+- Since $H$ is a $p$-subgroup, $[G:H]\equiv$ [[$[N(H):H]$ // $[G:N(H)]$ // $|N(H)|$]] $\pmod p$. So $p\mid[N(H):H]$.
+- $N(H)/H$ is a group because [[$H\trianglelefteq N(H)$ // $H\trianglelefteq G$ ?? $H$, $G$'de normal olmak zorunda değil; bu yüzden $N(H)$'ye geçtik. // $G$ is abelian]].
+- By [[Cauchy's theorem // Lagrange's theorem // the second Sylow theorem]] $N(H)/H$ has a subgroup of order $p$; by the Correspondence Theorem it is $K/H$ with $H\subseteq K\le N(H)$.
+- <<$|K|$'yı ve $H\trianglelefteq K$'yı göster :: $|K|=|K/H|\cdot|H|=p\cdot p^i=p^{i+1}$, and $H\trianglelefteq K$ because $H\trianglelefteq N(H)$ and $K\subseteq N(H)$.>>
+- Starting from $\{e\}$ and repeating this $m$ times gives subgroups of orders $1,p,\dots,p^m$. ∎
+Dikkat: $H$ yalnız bir sonraki basamakta normal; $G$'de normal olduğu söylenmiyor.`,
+
+  I`MAT2091 n-sylow tek-normal ★★★
+A unique Sylow subgroup is normal
+Let $P$ be a Sylow $p$-subgroup of the finite group $G$. Then $P$ is the only Sylow $p$-subgroup of $G$ if and only if $P\trianglelefteq G$.
+Fikir: Eşlenik almak mertebeyi değiştirmez, yani eşlenik yine Sylow'dur. Öteki yön ikinci Sylow teoremi.
+- ($\Rightarrow$) Let $a\in G$. The map $x\mapsto axa^{-1}$ is a bijection $P\to aPa^{-1}$, so [[$|aPa^{-1}|=|P|$ // $aPa^{-1}=P$ ?? Bu, ispatlamak istediğimiz şey. // $|aPa^{-1}|=1$]].
+- Hence $aPa^{-1}$ is [[a Sylow $p$-subgroup of $G$ // a normal subgroup of $G$ // contained in $Z(G)$]].
+- <<Bu yönü bitir :: There is only one Sylow $p$-subgroup, so $aPa^{-1}=P$ for every $a\in G$. Hence $P\trianglelefteq G$.>>
+- ($\Leftarrow$) Let $P\trianglelefteq G$ and let $Q$ be a Sylow $p$-subgroup. By [[the second Sylow theorem // Cauchy's theorem // Lagrange's theorem]] $Q=g^{-1}Pg$ for some $g\in G$.
+- Since $P$ is normal, $g^{-1}Pg=$ [[$P$ // $G$ // $\{e\}$]], so $Q=P$. ∎`,
+
+  I`MAT2091 n-sylow sylow-iki ★★★
+Sylow's second theorem
+Any two Sylow $p$-subgroups $P,Q$ of a finite group $G$ are conjugate.
+Fikir: $P$'yi $Q$'nun sol kosetlerine etki ettir. Koset sayısı $p$'ye bölünmediği için sabit bir koset $gQ$ vardır; o $g$, $P$'yi $Q$'ya taşır.
+- Let $|G|=p^mr$, $\gcd(p,r)=1$. $P$ acts on $S=\{gQ\mid g\in G\}$ by $x\cdot gQ=(xg)Q$, and $|S|=[G:Q]=$ [[$r$ // $p^m$ // $p^mr$]].
+- $P$ is a $p$-group, so $|S|\equiv|S_0|\pmod p$, where $S_0$ is [[the set of cosets fixed by every $x\in P$ // the set of all cosets // the orbit of $Q$]].
+- Since $p\nmid r$, we get $p\nmid|S_0|$, hence [[$S_0\ne\varnothing$ // $|S_0|=1$ ?? Yalnızca sıfır olmadığını biliyoruz. // $S_0=S$]].
+- Take $gQ\in S_0$. For all $x\in P$: $(xg)Q=gQ$, so $(g^{-1}xg)Q=Q$, i.e. [[$g^{-1}xg\in Q$ // $gxg^{-1}\in Q$ // $xg\in Q$]].
+- <<Eşitliği göster :: So $g^{-1}Pg\subseteq Q$. Since $|g^{-1}Pg|=|P|=p^m=|Q|$, we have $g^{-1}Pg=Q$: $P$ and $Q$ are conjugate.>> ∎`,
+
+  I`MAT2091 n-sylow sylow-uc ★★
+Sylow's third theorem
+Let $|G|=p^mr$, $\gcd(p,r)=1$, and let $n_p$ be the number of Sylow $p$-subgroups of $G$. Then $n_p\mid r$ and $n_p\equiv1\pmod p$.
+Fikir: Birinci kısım eşlenik sayısı formülü. İkinci kısım: $P$, Sylow'lar kümesine eşlenikleme ile etki eder ve tek sabit nokta $P$'dir.
+- By the second theorem the Sylow $p$-subgroups are exactly the conjugates of $P$, so $n_p=$ [[$[G:N(P)]$ // $[G:P]$ // $|N(P)|$]].
+- $P\le N(P)\le G$ gives $r=[G:P]=[G:N(P)]\cdot[N(P):P]$, hence [[$n_p\mid r$ // $r\mid n_p$ // $n_p=r$]].
+- Let $P$ act on the set $S$ of all Sylow $p$-subgroups by $x\cdot Q=xQx^{-1}$. Then $n_p=|S|\equiv|S_0|\pmod p$, and [[$P\in S_0$ // $S_0=\varnothing$ // $S_0=S$]].
+- Let $Q\in S_0$. Then $xQx^{-1}=Q$ for all $x\in P$, so [[$P\subseteq N(Q)$ // $Q\subseteq N(P)$ // $P\subseteq Q$]], and $P,Q$ are both Sylow $p$-subgroups of $N(Q)$.
+- <<$P=Q$ olduğunu göster :: By the second theorem in $N(Q)$, $P=gQg^{-1}$ for some $g\in N(Q)$. But $gQg^{-1}=Q$ for $g\in N(Q)$. So $P=Q$.>>
+- Hence $S_0=\{P\}$ and $n_p\equiv1\pmod p$. ∎`,
+
+  I`MAT2091 n-sylow mertebe-96 ★★★
+Groups of order 96
+Let $|G|=96$. Then $G$ has a normal subgroup of order $16$ or $32$.
+Fikir: $n_2\in\{1,3\}$. $3$ ise iki Sylow'un kesişimi 16 elemanlı olmak zorunda ve normalleyeni $G$'nin tamamı.
+- $96=2^5\cdot3$, so $n_2\mid3$ and $n_2\equiv1\pmod2$: [[$n_2\in\{1,3\}$ // $n_2=1$ // $n_2\in\{1,2,3\}$]]. If $n_2=1$, the Sylow $2$-subgroup is normal, of order $32$.
+- Let $n_2=3$ and let $H\ne K$ be Sylow $2$-subgroups. Then $|H\cap K|\in$ [[$\{1,2,4,8,16\}$ // $\{1,2,4,8,16,32\}$ ?? 32 olsaydı $H=K$ olurdu. // $\{1\}$]].
+- $|HK|=\dfrac{32\cdot32}{|H\cap K|}\le96$ gives [[$|H\cap K|=16$ // $|H\cap K|=8$ // $|H\cap K|\le8$]].
+- Then $[H:H\cap K]=[K:H\cap K]=2$, so [[$H\cap K$ is normal in $H$ and in $K$ // $H$ and $K$ are normal in $G$ // $H\cap K=\{e\}$]].
+- <<Normalleyenle bitir :: So $H,K\subseteq N(H\cap K)$ and $HK\subseteq N(H\cap K)$, hence $|N(H\cap K)|\ge\frac{32\cdot32}{16}=64$. It divides $96$, so $N(H\cap K)=G$ and $H\cap K\trianglelefteq G$ has order $16$.>> ∎
+Dikkat: $|HK|$ formülü $HK$ alt grup olmasa da geçerli.`,
+
   ];
 })();

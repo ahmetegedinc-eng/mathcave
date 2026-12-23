@@ -153,6 +153,15 @@
       "eklendi": "2026-12-19"
     },
     {
+      "id": "n-sylow",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "hafta": 13,
+      "islendi": "2026-12-23",
+      "eklendi": "2026-12-23"
+    },
+    {
       "id": "t-groups",
       "bolum": "testler",
       "sinav": "1v",
@@ -249,6 +258,13 @@
       "sinav": "2v",
       "gizli": false,
       "eklendi": "2026-12-19"
+    },
+    {
+      "id": "t-sylow",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2026-12-23"
     },
     {
       "id": "uygulama",

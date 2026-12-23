@@ -133,6 +133,8 @@ const SOZLUK = [
   ["Merkez", "Center", "MAT2091", "Bütün elemanlarla değişen elemanlar, Z(G)."],
   ["Merkezleyen", "Centralizer", "MAT2091", "a ile değişen elemanlar, C(a)."],
   ["Eşlenik", "Conjugate", "MAT2091", "a'nın eşleniği gag⁻¹."],
+  ["Normalleyen", "Normalizer", "MAT2091", "gHg⁻¹ = H olan g'lerin alt grubu, N(H); H bunun içinde normaldir."],
+  ["Sylow p-alt grubu", "Sylow p-subgroup", "MAT2091", "Maksimal p-alt grup; |G| = pᵐr, p ∤ r ise mertebesi tam pᵐ olan alt grup."],
   ["Homomorfizma", "Homomorphism", "MAT2091", "φ(ab) = φ(a)φ(b) özelliğini sağlayan dönüşüm."],
   ["İzomorfizma", "Isomorphism", "MAT2091", "Birebir örten homomorfizma; G ≅ H."],
   ["Çekirdek", "Kernel", "MAT2091", "Birim elemana giden elemanlar, Ker φ; her zaman normal alt gruptur."],

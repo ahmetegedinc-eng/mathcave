@@ -55,6 +55,10 @@
   {
    "id": "n-cauchy",
    "ad": "1.14 Cauchy teoremi & p-gruplar"
+  },
+  {
+   "id": "n-sylow",
+   "ad": "1.15 Sylow teoremleri"
   }
  ],
  "sorular": [
@@ -964,6 +968,123 @@
    "konular": [
     "n-cauchy",
     "n-conj"
+   ]
+  },
+  {
+   "id": "y-sylow-k1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-sylow"
+   ]
+  },
+  {
+   "id": "y-sylow-k2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "n-sylow"
+   ]
+  },
+  {
+   "id": "y-sylow-k3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "n-sylow"
+   ]
+  },
+  {
+   "id": "y-sylow-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-sylow",
+    "n-normal"
+   ]
+  },
+  {
+   "id": "y-sylow-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-sylow"
+   ]
+  },
+  {
+   "id": "y-sylow-o3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-sylow",
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-sylow-o4",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "n-sylow",
+    "n-cyclic"
+   ]
+  },
+  {
+   "id": "y-sylow-z1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "n-sylow",
+    "n-normal"
+   ]
+  },
+  {
+   "id": "y-sylow-z2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "n-sylow",
+    "n-act"
+   ]
+  },
+  {
+   "id": "y-sylow-z3",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "n-sylow",
+    "n-cauchy"
+   ]
+  },
+  {
+   "id": "y-sylow-dy",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "teorik",
+   "konular": [
+    "n-sylow",
+    "n-cauchy"
    ]
   }
  ]

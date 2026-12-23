@@ -1,6 +1,6 @@
 <section class="sheet" id="bilinmesi2">
   <div class="tab">5 · Mutlaka Bilinmesi Gerekenler · final konuları</div>
-  <h2 class="title">Final Öncesi Tek Sayfa<small>1.9–1.14: homomorfizma, izomorfizma, küçük gruplar, grup etkisi, eşlenik sınıfı, Cauchy. Eski konular (1.1–1.8): <a href="#bilinmesi">Sınav Öncesi Tek Sayfa</a>.</small></h2>
+  <h2 class="title">Final Öncesi Tek Sayfa<small>1.9–1.15: homomorfizma, izomorfizma, küçük gruplar, grup etkisi, eşlenik sınıfı, Cauchy, Sylow. Eski konular (1.1–1.8): <a href="#bilinmesi">Sınav Öncesi Tek Sayfa</a>.</small></h2>
   <div class="box thm"><span class="lab">Nasıl kullan?</span> Her maddeyi kapatıp söylemeyi dene; takıldığının ispatına <a href="#ispatlar">Tüm İspatlar</a> G–L bölümlerinden (P70–P108), hesabına <a href="#uygulama2">A27–A54</a> sorularından bak.</div>
   <div class="cheat">
     <div class="box def"><span class="lab">1.9 · Homomorfizma</span><ul>
@@ -51,6 +51,13 @@
     <li><span class="mx">|G|=p^2</span> ⇒ <span class="mx">G</span> değişmeli</li>
     <li><span class="mx">|G|=p^3</span> ve değişmeli değil ⇒ <span class="mx">|Z(G)|=p</span></li>
     <li>Değişmeli ve <span class="mx">|G|=pq</span> (<span class="mx">p\neq q</span> asal) ⇒ devirli</li><li><b>Değişmeli grupta Lagrange’ın tersi:</b> <span class="mx">m\mid|G|</span> ⇒ <span class="mx">m</span> mertebeli <b>alt grup</b> var. Genelde yanlış: <span class="mx">A_4</span>, <span class="mx">m=6</span>.</li><li><b><span class="mx">p</span>-grup:</b> her elemanın mertebesi <span class="mx">p</span>’nin kuvveti; sonlu <span class="mx">G\ne\{e\}</span> için <span class="mx">\iff|G|=p^k</span>.</li></ul></div>
+    <div class="box thm"><span class="lab">1.15 · Sylow teoremleri (<span class="mx">|G|=p^mr</span>, <span class="mx">\gcd(p,r)=1</span>)</span><ul>
+    <li><span class="mx">p</span>-grubu <span class="mx">S</span>’ye etki ediyorsa <span class="mx">|S|\equiv|S_0|\pmod{p}</span>; buradan <span class="mx">[G:H]\equiv[N(H):H]\pmod{p}</span> (<span class="mx">H</span> <span class="mx">p</span>-alt grup)</li>
+    <li>Sylow <span class="mx">p</span>-alt grubu = maksimal <span class="mx">p</span>-alt grup = <span class="mx">p^m</span> mertebeli alt grup</li>
+    <li><b>1.</b> Her <span class="mx">0\le i\le m</span> için <span class="mx">p^i</span> mertebeli alt grup var; <span class="mx">p^i</span>’lik olan bir <span class="mx">p^{i+1}</span>’lik içinde normal</li>
+    <li><b>2.</b> Sylow <span class="mx">p</span>-alt grupları birbirinin eşleniği (izomorf)</li>
+    <li><b>3.</b> <span class="mx">n_p=[G:N(P)]\mid r</span> ve <span class="mx">n_p\equiv1\pmod{p}</span></li>
+    <li><span class="mx">n_p=1\iff P\trianglelefteq G</span>. “Basit değil” sorusu: <span class="mx">n_p</span>’leri listele → <span class="mx">1</span> çıkan var mı → yoksa eleman say (<span class="mx">30,56</span>), <span class="mx">H\cap K</span>’ye bak (<span class="mx">48,96</span>) ya da indeks teoremi (<span class="mx">36</span>)</li></ul></div>
     <div class="box thm"><span class="lab">Hesap sorusu şablonları</span><ul>
     <li><b>Bütün homomorfizmalar:</b> tanım grubu devirliyse üretecin görüntüsünü seç; değilse normal alt gruplardan çekirdeği seç</li>
     <li><b>Bölüm grubunu tanı:</b> çekirdeği tam o alt grup olan örten <span class="mx">f</span> kur, birinci izomorfizma teoremi</li>
@@ -74,6 +81,8 @@
     <li><span class="mx">C(a)</span> (eleman eleman) ile <span class="mx">N(H)</span>’yi (küme olarak) karıştırmak</li>
     <li>İndeks testinde <span class="mx">|G|\mid n!</span> çıkınca “<span class="mx">G</span> basit” demek: test o durumda hiçbir şey söylemez</li>
     <li>Cauchy’yi asal olmayan bölen için kullanmak</li>
+    <li><span class="mx">|P|</span> asal değilken “farklı Sylow’lar yalnız <span class="mx">e</span>’de kesişir” deyip eleman saymak</li>
+    <li><span class="mx">n_p</span>’nin iki şartından birini unutmak (<span class="mx">n_p\mid r</span> <b>ve</b> <span class="mx">n_p\equiv1\pmod{p}</span>)</li>
     <li>Burnside’da birim elemanın sabitlediği noktaları unutmak</li></ul></div>
   </div>
 </section>

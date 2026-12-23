@@ -454,6 +454,22 @@ Karşı örnekler: $A_4$'ün 6 mertebeli alt grubu yok; $V_4$'te 4 mertebeli ele
 $p$-grup nedir? Sonlu $p$-gruplar için üç sonuç?
 Her elemanının mertebesi $p$'nin kuvveti olan grup. Sonlu $G\ne\{e\}$ için: $G$ $p$-grup $\iff|G|=p^k$; $\ |Z(G)|>1$; $\ |G|=p^2$ ise $G$ değişmeli.
 $p^3$ için değişmelilik yanlış: $D_8$, $Q_8$.`,
+  K`MAT2091 n-sylow Teorem cb-sabit-nokta
+$|G|=p^k$ olan grup $S$'ye etki ediyorsa $|S|$ ile sabit noktaların sayısı $|S_0|$ arasındaki bağıntı?
+$$|S|\equiv|S_0|\pmod p$$ Boyu 1'den büyük her yörüngenin boyu $p$'nin katı.
+Kosetlere uygulanınca: $[G:H]\equiv[N(H):H]\pmod p$, $|H|=p^k$.`,
+  K`MAT2091 n-sylow Teorem cb-sylow-12
+$|G|=p^mr$, $\gcd(p,r)=1$. Birinci ve ikinci Sylow teoremleri?
+1: Her $0\le i\le m$ için $p^i$ mertebeli alt grup var ve $i<m$ ise $p^{i+1}$ mertebeli bir alt grubun içinde normal. 2: Herhangi iki Sylow $p$-alt grubu eşlenik, dolayısıyla izomorf.
+Sylow $p$-alt grubu $\iff$ mertebesi $p^m$.`,
+  K`MAT2091 n-sylow Teorem cb-sylow-3
+Üçüncü Sylow teoremi: $n_p$ hangi şartları sağlar?
+$$n_p=[G:N(P)],\qquad n_p\mid r,\qquad n_p\equiv1\pmod p$$
+$n_p=1\iff P\trianglelefteq G$. Örnek: $|G|=40$ ise $n_5\mid8$ ve $n_5\equiv1\pmod5$, yani $n_5=1$.`,
+  K`MAT2091 n-sylow Teorem cb-basit-degil
+"Mertebesi $n$ olan basit grup yoktur" sorusunun üç yolu?
+Bir $n_p$ zorunlu olarak 1 ise o Sylow normal. Değilse eleman say (Sylow'lar asal mertebeliyse yalnız $e$'de kesişirler) ya da $|HK|=\dfrac{|H||K|}{|H\cap K|}\le|G|$ ile kesişimi büyüt.
+30 ve 56: sayma. 48 ve 96: kesişim. 36: indeks teoremi.`,
   // ---------------------------------------------------------------- Analiz 1
   K`MAT1141 u1 Teorem a1-sup
 $M=\sup A$ olmasının iki şartı nedir?
