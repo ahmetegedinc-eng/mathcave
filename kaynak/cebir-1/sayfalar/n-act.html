@@ -103,18 +103,71 @@
 
   <div class="box prac"><span class="lab">Practice — is it an action?</span>
   <div class="pq"><span class="no">Q1.</span>Show that <span class="mx">n\cdot x=x+n</span> defines an action of the group <span class="mx">(\Z,+)</span> on <span class="mx">\R</span>. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>①</b><div><span class="mx">m\cdot(n\cdot x)=m\cdot(x+n)=x+n+m=(m+n)\cdot x</span>. (The group operation of <span class="mx">\Z</span> is <span class="mx">+</span>, so "<span class="mx">g_1g_2</span>" means <span class="mx">m+n</span>.)</div>
-  <b>②</b><div>The identity of <span class="mx">\Z</span> is <span class="mx">0</span>: <span class="mx">0\cdot x=x+0=x</span>.</div></div>
-  <span class="ans">it is an action</span>
-  <p class="trn">Toplamsal grupta "çarpım" toplama demek; birim eleman 0.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Etki için iki şart: ① uyumluluk, ② birim. Tuzak notasyonda: grup <span class="mx">(\Z,+)</span>, yani “<span class="mx">g_1g_2</span>” burada <span class="mx">m+n</span>, birim de <span class="mx">0</span>.</p>
+<div class="steps ayr">
+<b>① Compatibility</b><div>
+<p>Let <span class="mx">m,n\in\Z</span>, <span class="mx">x\in\R</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">m\cdot(n\cdot x)=m\cdot(x+n)</span></span><span class="zs">definition, inside first</span>
+<span class="zf dv"><span class="mx">=(x+n)+m</span></span><span class="zs">definition for the point <span class="mx">x+n</span></span>
+<span class="zf dv"><span class="mx">=x+(m+n)</span></span><span class="zs">addition in <span class="mx">\R</span> is associative and commutative</span>
+<span class="zf dv"><span class="mx">=(m+n)\cdot x</span> ✓</span><span class="zs">definition, read backwards</span>
+</div>
+</div>
+
+<b>② Identity</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">0\cdot x=x+0=x</span> ✓</span><span class="zs">the identity of <span class="mx">(\Z,+)</span> is <span class="mx">0</span></span>
+</div>
+<p>Also <span class="mx">x+n\in\R</span>, so the result stays in <span class="mx">\R</span>.</p>
+</div></div>
+<p><span class="ans">it is an action</span></p></div></details></div>
   <div class="pq"><span class="no">Q2.</span>Let <span class="mx">G</span> be a group. Does <span class="mx">g\cdot x=xg</span> define a left action of <span class="mx">G</span> on <span class="mx">G</span>? What about <span class="mx">g\cdot x=xg^{-1}</span>? <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">xg</span></b><div><span class="mx">g_1\cdot(g_2\cdot x)=g_1\cdot(xg_2)=xg_2g_1</span>, but <span class="mx">(g_1g_2)\cdot x=xg_1g_2</span>. These agree for all <span class="mx">x</span> only if <span class="mx">g_2g_1=g_1g_2</span>. In <span class="mx">S_3</span>: <span class="mx">(1\,2)(1\,3)=(1\,3\,2)\ne(1\,2\,3)=(1\,3)(1\,2)</span>, so ① fails. Not a left action unless <span class="mx">G</span> is abelian.</div>
-  <b><span class="mx">xg^{-1}</span></b><div><span class="mx">g_1\cdot(g_2\cdot x)=xg_2^{-1}g_1^{-1}=x(g_1g_2)^{-1}=(g_1g_2)\cdot x</span> ✓; <span class="mx">e\cdot x=xe^{-1}=x</span> ✓. A left action.</div></div>
-  <span class="ans"><span class="mx">xg</span>: no (in general); <span class="mx">xg^{-1}</span>: yes</span>
-  <p class="trn">Sağdan çarpma sırayı ters çeviriyor; tersini alınca sıra yeniden düzeliyor. Bir şartın sağlanmadığını göstermek için somut bir karşı örnek (burada <span class="mx">S_3</span>) yaz.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">①’i her ikisinde de aç ve <span class="mx">g_1,g_2</span>’nin <b>hangi sırada</b> çıktığına bak. Sağdan çarpmak sırayı ters çeviriyor.</p>
+<div class="steps ayr">
+<b><span class="mx">g\cdot x=xg</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g_1\cdot(g_2\cdot x)=g_1\cdot(xg_2)=xg_2g_1</span></span><span class="zs">the new factor goes to the right end</span>
+<span class="zf"><span class="mx">(g_1g_2)\cdot x=xg_1g_2</span></span><span class="zs">definition for <span class="mx">g_1g_2</span></span>
+</div>
+<p>Equal for all <span class="mx">x</span> only if <span class="mx">g_2g_1=g_1g_2</span>. In <span class="mx">S_3</span> take <span class="mx">g_1=(1\,3)</span>, <span class="mx">g_2=(1\,2)</span>, <span class="mx">x=e</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">g_2g_1=(1\,2)(1\,3)=(1\,3\,2)</span></span><span class="zs">right to left</span>
+<span class="zf"><span class="mx">g_1g_2=(1\,3)(1\,2)=(1\,2\,3)</span></span><span class="zs">different, so ① fails ✗</span>
+</div>
+<p>Not a left action, unless <span class="mx">G</span> is abelian.</p>
+</div>
+
+<b><span class="mx">g\cdot x=xg^{-1}</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g_1\cdot(g_2\cdot x)=xg_2^{-1}g_1^{-1}</span></span><span class="zs">as above, with inverses</span>
+<span class="zf dv"><span class="mx">=x(g_1g_2)^{-1}=(g_1g_2)\cdot x</span> ✓</span><span class="zs"><span class="mx">(g_1g_2)^{-1}=g_2^{-1}g_1^{-1}</span></span>
+<span class="zf"><span class="mx">e\cdot x=xe^{-1}=x</span> ✓</span><span class="zs">②</span>
+</div>
+<p>A left action.</p>
+</div></div>
+<p><span class="ans"><span class="mx">xg</span>: no (in general); <span class="mx">\ xg^{-1}</span>: yes</span></p>
+<p class="nd">Sağdan çarpma sırayı bir kez, ters alma bir kez daha ters çeviriyor; iki ters bir düz.</p></div></details></div>
   <div class="pq"><span class="no">Q3.</span>In Example 3 with <span class="mx">G=S_3</span>, <span class="mx">H=A_3=\{(1),(1\,2\,3),(1\,3\,2)\}</span>, compute <span class="mx">(1\,2)\cdot(1\,2\,3)</span>. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">(1\,2)\cdot(1\,2\,3)=(1\,2)(1\,2\,3)(1\,2)^{-1}=(1\,2)(1\,2\,3)(1\,2)</span>. Right to left: <span class="mx">1\to2\to3\to3</span>, <span class="mx">3\to3\to1\to2</span>, <span class="mx">2\to1\to2\to1</span>. So the result is <span class="mx">1\mapsto3,\ 3\mapsto2,\ 2\mapsto1</span>: <span class="ans"><span class="mx">(1\,3\,2)\in A_3</span></span>
-  <p class="trn">Kısa yol: <span class="mx">\tau(a\,b\,c)\tau^{-1}=(\tau(a)\,\tau(b)\,\tau(c))=(2\,1\,3)=(1\,3\,2)</span>. Sonuç yine <span class="mx">A_3</span>'te; normallik bunu garanti ediyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Etki <span class="mx">g\cdot h=ghg^{-1}</span>. Eşlenik formülü: devrin içindeki sayılara <span class="mx">g</span>’yi uygula.</p>
+<div class="steps ayr">
+<b>With the formula</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1\,2)\cdot(1\,2\,3)=(1\,2)(1\,2\,3)(1\,2)^{-1}</span></span><span class="zs">definition of the action</span>
+<span class="zf dv"><span class="mx">=(2\,1\,3)</span></span><span class="zs">apply <span class="mx">(1\,2)</span> to <span class="mx">1,2,3</span>: <span class="mx">1\to2</span>, <span class="mx">2\to1</span>, <span class="mx">3\to3</span></span>
+<span class="zf dv"><span class="mx">=(1\,3\,2)</span></span><span class="zs">the same cycle, written from <span class="mx">1</span></span>
+</div>
+</div>
+
+<b>Check by multiplying (right to left)</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">1\to2\to3\to3</span></span><span class="zs"><span class="mx">(1\,2)</span>, then <span class="mx">(1\,2\,3)</span>, then <span class="mx">(1\,2)</span></span>
+<span class="zf"><span class="mx">3\to3\to1\to2</span></span><span class="zs"><span class="mx">3\mapsto2</span></span>
+<span class="zf"><span class="mx">2\to1\to2\to1</span></span><span class="zs"><span class="mx">2\mapsto1</span>: the cycle <span class="mx">(1\,3\,2)</span> ✓</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">(1\,3\,2)\in A_3</span></span></p>
+<p class="trn">Sonuç yine <span class="mx">A_3</span>’te; <span class="mx">A_3</span>’ün normal olması bunu garanti ediyor.</p></div></details></div>
   </div>
 
   <!-- ============================================================ 1.12.2 -->
@@ -195,18 +248,72 @@
 
   <div class="box prac"><span class="lab">Practice — orbits</span>
   <div class="pq"><span class="no">Q4.</span>Let <span class="mx">G=\langle(1\,2\,3)\rangle\le S_5</span> act on <span class="mx">S=\{1,2,3,4,5\}</span> by <span class="mx">\sigma\cdot s=\sigma(s)</span>. Find all orbits. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">G=\{(1),(1\,2\,3),(1\,3\,2)\}</span>. <span class="mx">[1]=\{1,(1\,2\,3)(1),(1\,3\,2)(1)\}=\{1,2,3\}</span>; 4 and 5 are fixed by every element. <span class="ans"><span class="mx">\{1,2,3\},\ \{4\},\ \{5\}</span></span>
-  <p class="trn">Devirli bir permütasyon grubunun yörüngeleri, üretecin ayrık devirleri (ve sabit noktalar).</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Yörünge <span class="mx">[s]=\{\sigma(s)\mid\sigma\in G\}</span>: <span class="mx">s</span>’nin gidebildiği yerler. Listelenmemiş bir noktadan başlayıp devam et.</p>
+<p><span class="mx">G=\{(1),(1\,2\,3),(1\,3\,2)\}</span>.</p>
+<div class="steps ayr">
+<b>Orbit of <span class="mx">1</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1)(1)=1</span>, <span class="mx">\ (1\,2\,3)(1)=2</span>, <span class="mx">\ (1\,3\,2)(1)=3</span></span><span class="zs">apply all three elements</span>
+</div>
+<p>So <span class="mx">[1]=\{1,2,3\}</span>, and <span class="mx">[2]=[3]=[1]</span>.</p>
+</div>
+
+<b>Orbits of <span class="mx">4</span> and <span class="mx">5</span></b><div>
+<p>No element of <span class="mx">G</span> contains <span class="mx">4</span> or <span class="mx">5</span> in a cycle, so they are fixed: <span class="mx">[4]=\{4\}</span>, <span class="mx">[5]=\{5\}</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\{1,2,3\}</span>, <span class="mx">\{4\}</span>, <span class="mx">\{5\}</span></span></p>
+<p class="trn">Kısa yol: tek bir <span class="mx">\sigma</span> ile üretilen grubun yörüngeleri, <span class="mx">\sigma</span>’nın ayrık devirleri ve sabit noktalarıdır.</p></div></details></div>
   <div class="pq"><span class="no">Q5.</span>For the action <span class="mx">n\cdot x=x+n</span> of <span class="mx">\Z</span> on <span class="mx">\R</span> (Q1), describe the orbit of <span class="mx">x=\tfrac12</span>. When is <span class="mx">[a]=[b]</span>? <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">[\tfrac12]=\{\tfrac12+n\mid n\in\Z\}=\{\dots,-\tfrac12,\tfrac12,\tfrac32,\dots\}</span>. <span class="mx">[a]=[b]\iff b=a+n</span> for some <span class="mx">n\in\Z</span> <span class="ans"><span class="mx">\iff a-b\in\Z</span></span>
-  <p class="trn">Her yörünge <span class="mx">[0,1)</span> aralığından tam bir eleman içerir; yörüngeler "kesirli kısım"a göre ayrılıyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Yörünge: <span class="mx">x</span>’e bütün tam sayıları ekle. <span class="mx">[a]=[b]</span> ⟺ <span class="mx">b</span>, <span class="mx">a</span>’nın yörüngesinde.</p>
+<div class="steps ayr">
+<b>The orbit of <span class="mx">\tfrac12</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[\tfrac12]=\{n\cdot\tfrac12\mid n\in\Z\}=\{\tfrac12+n\mid n\in\Z\}</span></span><span class="zs">definition of the orbit</span>
+<span class="zf dv"><span class="mx">=\{\dots,-\tfrac12,\tfrac12,\tfrac32,\dots\}</span></span><span class="zs"><span class="mx">n=-1,0,1</span></span>
+</div>
+</div>
+
+<b>When is <span class="mx">[a]=[b]</span>?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[a]=[b]\iff b\in[a]</span></span><span class="zs">orbits are equal or disjoint</span>
+<span class="zf dv"><span class="mx">\iff b=a+n</span> for some <span class="mx">n\in\Z</span></span><span class="zs">definition of the orbit</span>
+<span class="zf dv"><span class="mx">\iff b-a\in\Z</span></span><span class="zs">solve for <span class="mx">n</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">[a]=[b]\iff a-b\in\Z</span></span></p>
+<p class="trn">Her yörünge <span class="mx">[0,1)</span> aralığından tam bir sayı içerir: yörüngeler “kesirli kısma” göre ayrılıyor.</p></div></details></div>
   <div class="pq"><span class="no">Q6.</span>Let <span class="mx">S_3</span> act on itself by conjugation (Example 3 with <span class="mx">H=S_3</span>). Find the orbits. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Rule</b><div><span class="mx">\tau\sigma\tau^{-1}</span> has the same cycle type as <span class="mx">\sigma</span>: <span class="mx">\tau(a\,b)\tau^{-1}=(\tau(a)\,\tau(b))</span>, <span class="mx">\tau(a\,b\,c)\tau^{-1}=(\tau(a)\,\tau(b)\,\tau(c))</span>.</div>
-  <b><span class="mx">(1)</span></b><div><span class="mx">\tau(1)\tau^{-1}=(1)</span>: orbit <span class="mx">\{(1)\}</span>.</div>
-  <b>Transpositions</b><div><span class="mx">(1\,3)(1\,2)(1\,3)=(3\,2)</span>, <span class="mx">(2\,3)(1\,2)(2\,3)=(1\,3)</span>: orbit <span class="mx">\{(1\,2),(1\,3),(2\,3)\}</span>.</div>
-  <b>3-cycles</b><div>Q3: <span class="mx">(1\,2)(1\,2\,3)(1\,2)=(1\,3\,2)</span>: orbit <span class="mx">\{(1\,2\,3),(1\,3\,2)\}</span>.</div></div>
-  <span class="ans"><span class="mx">\{(1)\},\ \{(1\,2),(1\,3),(2\,3)\},\ \{(1\,2\,3),(1\,3\,2)\}</span></span>
-  <p class="trn">Eşlenik etkisinin yörüngelerine <b>eşlenik sınıfları</b> denir. Sayılar <span class="mx">1+3+2=6=|S_3|</span>: yörüngeler kümeyi parçalıyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Eşlenik almak devir tipini korur; o hâlde bir yörüngede farklı tipler bulunamaz. Her tip için hepsinin tek yörüngede olup olmadığını kontrol et.</p>
+<div class="steps ayr">
+<b>The rule</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\tau(a\,b)\tau^{-1}=(\tau(a)\,\tau(b))</span></span><span class="zs">a transposition stays a transposition</span>
+<span class="zf"><span class="mx">\tau(a\,b\,c)\tau^{-1}=(\tau(a)\,\tau(b)\,\tau(c))</span></span><span class="zs">a 3-cycle stays a 3-cycle</span>
+</div>
+</div>
+
+<b>Orbit of <span class="mx">(1)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\tau(1)\tau^{-1}=\tau\tau^{-1}=(1)</span></span><span class="zs">orbit <span class="mx">\{(1)\}</span></span>
+</div>
+</div>
+
+<b>Orbit of <span class="mx">(1\,2)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\tau=(1\,3)</span>: <span class="mx">(3\,2)=(2\,3)</span></span><span class="zs"><span class="mx">1\to3</span>, <span class="mx">2\to2</span></span>
+<span class="zf"><span class="mx">\tau=(2\,3)</span>: <span class="mx">(1\,3)</span></span><span class="zs"><span class="mx">1\to1</span>, <span class="mx">2\to3</span></span>
+</div>
+<p>So all three transpositions are in one orbit.</p>
+</div>
+
+<b>Orbit of <span class="mx">(1\,2\,3)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\tau=(1\,2)</span>: <span class="mx">(2\,1\,3)=(1\,3\,2)</span></span><span class="zs">Q3</span>
+</div>
+<p>So both 3-cycles are in one orbit.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\{(1)\}</span>, <span class="mx">\{(1\,2),(1\,3),(2\,3)\}</span>, <span class="mx">\{(1\,2\,3),(1\,3\,2)\}</span></span></p>
+<p class="trn">Bu yörüngelere <b>eşlenik sınıfları</b> denir. <span class="mx">1+3+2=6=|S_3|</span> ✓: yörüngeler kümeyi parçalıyor.</p></div></details></div>
   </div>
 
   <!-- ============================================================ 1.12.3 -->
@@ -335,18 +442,59 @@
 
   <div class="box prac"><span class="lab">Practice — stabilizers and orbit–stabilizer</span>
   <div class="pq"><span class="no">Q7.</span><span class="mx">S_4</span> acts on <span class="mx">\{1,2,3,4\}</span> by <span class="mx">\sigma\cdot s=\sigma(s)</span>. Find <span class="mx">|G_4|</span> using the theorem, then describe <span class="mx">G_4</span>. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner">There is one orbit (any point can be sent to any point by a transposition), so <span class="mx">|[4]|=4</span>. <span class="mx">|G_4|=\dfrac{|S_4|}{|[4]|}=\dfrac{24}4=6</span>. <span class="mx">G_4</span> consists of the permutations of <span class="mx">\{1,2,3\}</span> (fixing 4): <span class="ans"><span class="mx">G_4\simeq S_3</span>, <span class="mx">|G_4|=6</span></span>
-  <p class="trn">Sabitleyiciyi tek tek saymadan teorem verdi; sonra yapısını tanıdık.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">|[a]|\cdot|G_a|=|G|</span>. Yörüngeyi bulmak kolay; sabitleyicinin mertebesi bölmeyle çıkar.</p>
+<div class="steps ayr">
+<b>The orbit of <span class="mx">4</span></b><div>
+<p><span class="mx">4</span> can be sent to any <span class="mx">s\neq4</span> by <span class="mx">(4\,s)</span>, and to itself by <span class="mx">(1)</span>. So <span class="mx">[4]=\{1,2,3,4\}</span>, <span class="mx">|[4]|=4</span>.</p>
+</div>
+
+<b>The theorem</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|G_4|=\dfrac{|S_4|}{|[4]|}=\dfrac{24}4=6</span></span><span class="zs">orbit–stabilizer</span>
+</div>
+</div>
+
+<b>Describe <span class="mx">G_4</span></b><div>
+<p><span class="mx">G_4=\{\sigma\mid\sigma(4)=4\}</span>: only <span class="mx">1,2,3</span> may move, in any way. These are the <span class="mx">3!=6</span> permutations of <span class="mx">\{1,2,3\}</span> ✓.</p>
+</div></div>
+<p><span class="ans"><span class="mx">G_4\simeq S_3</span>, <span class="mx">\ |G_4|=6</span></span></p></div></details></div>
   <div class="pq"><span class="no">Q8.</span>In the conjugation action of <span class="mx">S_3</span> on itself, find the stabilizer of <span class="mx">(1\,2)</span> and verify the theorem. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Stabilizer</b><div><span class="mx">G_{(1\,2)}=\{\tau\mid\tau(1\,2)\tau^{-1}=(1\,2)\}=\{\tau\mid(\tau(1)\,\tau(2))=(1\,2)\}</span>: <span class="mx">\tau</span> must map <span class="mx">\{1,2\}</span> to itself, so <span class="mx">\tau\in\{(1),(1\,2)\}</span>.</div>
-  <b>Check</b><div>Orbit (Q6): <span class="mx">\{(1\,2),(1\,3),(2\,3)\}</span>, 3 elements. <span class="mx">[S_3:G_{(1\,2)}]=6/2=3</span> ✓</div></div>
-  <span class="ans"><span class="mx">G_{(1\,2)}=\{(1),(1\,2)\}</span></span>
-  <p class="trn">Eşlenik etkisinde sabitleyici = <span class="mx">x</span> ile değişen elemanlar (<span class="mx">\tau x\tau^{-1}=x\iff\tau x=x\tau</span>); buna <span class="mx">x</span>'in merkezleyicisi denir.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Sabitleyici: <span class="mx">(1\,2)</span>’yi yerinde tutan <span class="mx">\tau</span>’lar. Eşlenik formülü bunu <span class="mx">\{1,2\}</span> kümesi hakkında bir şarta çeviriyor.</p>
+<div class="steps ayr">
+<b>The stabilizer</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\tau(1\,2)\tau^{-1}=(1\,2)\iff(\tau(1)\,\tau(2))=(1\,2)</span></span><span class="zs">conjugation formula</span>
+<span class="zf dv"><span class="mx">\iff\{\tau(1),\tau(2)\}=\{1,2\}</span></span><span class="zs"><span class="mx">(1\,2)=(2\,1)</span>: the order does not matter</span>
+</div>
+<p>Then <span class="mx">\tau(3)=3</span>, so <span class="mx">\tau=(1)</span> or <span class="mx">\tau=(1\,2)</span>.</p>
+</div>
+
+<b>Verify the theorem</b><div>
+<div class="zn">
+<span class="zf">orbit: <span class="mx">\{(1\,2),(1\,3),(2\,3)\}</span></span><span class="zs">Q6: <span class="mx">3</span> elements</span>
+<span class="zf"><span class="mx">[S_3:G_{(1\,2)}]=\dfrac62=3</span> ✓</span><span class="zs">index of the stabilizer</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">G_{(1\,2)}=\{(1),(1\,2)\}</span></span></p>
+<p class="nd">Eşlenik etkisinde sabitleyici = <span class="mx">x</span> ile yer değiştirenler: <span class="mx">\tau x\tau^{-1}=x\iff\tau x=x\tau</span>. Buna <span class="mx">x</span>’in merkezleyicisi <span class="mx">C(x)</span> denir (1.13).</p></div></details></div>
   <div class="pq"><span class="no">Q9.</span>A group <span class="mx">G</span> of order 12 acts on a set <span class="mx">S</span>. Can an orbit have 5 elements? Can a point <span class="mx">a</span> have <span class="mx">|G_a|=4</span> and <span class="mx">|[a]|=4</span>? <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Orbit of size 5</b><div><span class="mx">|[a]|=[G:G_a]=12/|G_a|</span> divides 12; <span class="mx">5\nmid12</span>. No.</div>
-  <b><span class="mx">|G_a|=4,\ |[a]|=4</span></b><div>Then <span class="mx">|G|=|[a]|\cdot|G_a|=16\ne12</span>. No.</div></div>
-  <span class="ans">no and no</span>
-  <p class="trn">Olası yörünge büyüklükleri: 12'nin bölenleri, 1, 2, 3, 4, 6, 12. Ve her zaman <span class="mx">|[a]|\cdot|G_a|=|G|</span>.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Tek araç: <span class="mx">|[a]|\cdot|G_a|=|G|=12</span>.</p>
+<div class="steps ayr">
+<b>An orbit with 5 elements?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|[a]|=[G:G_a]=\dfrac{12}{|G_a|}</span></span><span class="zs">so <span class="mx">|[a]|</span> divides <span class="mx">12</span></span>
+</div>
+<p><span class="mx">5\nmid12</span>: no.</p>
+</div>
+
+<b><span class="mx">|G_a|=4</span> and <span class="mx">|[a]|=4</span>?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|[a]|\cdot|G_a|=4\cdot4=16\neq12</span></span><span class="zs">contradicts the theorem</span>
+</div>
+<p>No. (With <span class="mx">|G_a|=4</span> the orbit must have <span class="mx">12/4=3</span> elements.)</p>
+</div></div>
+<p><span class="ans">no and no</span></p>
+<p class="trn">Mümkün yörünge büyüklükleri: <span class="mx">12</span>’nin bölenleri <span class="mx">1,2,3,4,6,12</span>.</p></div></details></div>
   </div>
 
   <!-- ============================================================ 1.12.4 -->
@@ -424,17 +572,66 @@
 
   <div class="box prac"><span class="lab">Practice — counting and the homomorphism</span>
   <div class="pq"><span class="no">Q10.</span>Let <span class="mx">G=\langle(1\,2)(3\,4)\rangle</span> act on <span class="mx">S=\{1,2,3,4,5\}</span>. Find the orbits, a set <span class="mx">A</span> of representatives and check <span class="mx">|S|=\sum_{a\in A}[G:G_a]</span>. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">G=\{(1),(1\,2)(3\,4)\}</span>. Orbits <span class="mx">\{1,2\},\{3,4\},\{5\}</span>; <span class="mx">A=\{1,3,5\}</span>. <span class="mx">G_1=G_3=\{(1)\}</span>, <span class="mx">G_5=G</span>: <span class="ans"><span class="mx">5=2+2+1</span></span>
-  <p class="trn">Her yörüngenin büyüklüğü <span class="mx">|G|=2</span>'yi böler: 1 ya da 2.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Yörüngeleri bul, her birinden bir temsilci al, sabitleyicisinin indeksini hesapla, topla.</p>
+<p><span class="mx">G=\{(1),\sigma\}</span>, <span class="mx">\sigma=(1\,2)(3\,4)</span> (<span class="mx">\sigma^2=(1)</span>).</p>
+<div class="steps ayr">
+<b>Orbits</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">1\leftrightarrow2</span>, <span class="mx">\ 3\leftrightarrow4</span>, <span class="mx">\ 5\to5</span></span><span class="zs">the cycles of <span class="mx">\sigma</span></span>
+</div>
+<p>So the orbits are <span class="mx">\{1,2\},\{3,4\},\{5\}</span>. Take <span class="mx">A=\{1,3,5\}</span>.</p>
+</div>
+
+<b>Stabilizers</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G_1=G_3=\{(1)\}</span></span><span class="zs"><span class="mx">\sigma</span> moves <span class="mx">1</span> and <span class="mx">3</span>; index <span class="mx">2/1=2</span></span>
+<span class="zf"><span class="mx">G_5=G</span></span><span class="zs"><span class="mx">\sigma</span> fixes <span class="mx">5</span>; index <span class="mx">2/2=1</span></span>
+</div>
+</div>
+
+<b>Check</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\sum_{a\in A}[G:G_a]=2+2+1=5=|S|</span> ✓</span><span class="zs">the counting formula</span>
+</div>
+</div></div>
+<p><span class="ans">orbits <span class="mx">\{1,2\},\{3,4\},\{5\}</span>; <span class="mx">\ 5=2+2+1</span></span></p></div></details></div>
   <div class="pq"><span class="no">Q11.</span>For the conjugation action of a group <span class="mx">G</span> on itself, find <span class="mx">\operatorname{Ker}\varphi</span>. What is it for <span class="mx">G=S_3</span>? <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">g\in\operatorname{Ker}\varphi\iff\tau_g=\mathrm{id}\iff gxg^{-1}=x\ \forall x\iff gx=xg\ \forall x\iff g\in Z(G)</span>. <span class="ans"><span class="mx">\operatorname{Ker}\varphi=Z(G)</span></span>; for <span class="mx">S_3</span>, <span class="mx">Z(S_3)=\{(1)\}</span>, so <span class="mx">\varphi</span> is 1-1.
-  <p class="trn">Birinci izomorfizma teoremiyle: <span class="mx">G/Z(G)\simeq\varphi(G)=\operatorname{Inn}(G)</span> (1.10). Etki konusu önceki konulara böyle bağlanıyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\operatorname{Ker}\varphi</span>: bütün noktaları sabitleyen grup elemanları. Eşlenik etkisinde bu “herkesle değişen” demek.</p>
+<div class="steps ayr">
+<b>Unfold</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g\in\operatorname{Ker}\varphi\iff g\cdot x=x</span> for all <span class="mx">x\in G</span></span><span class="zs"><span class="mx">\varphi(g)</span> is the identity map</span>
+<span class="zf dv"><span class="mx">\iff gxg^{-1}=x</span> for all <span class="mx">x</span></span><span class="zs">definition of the action</span>
+<span class="zf dv"><span class="mx">\iff gx=xg</span> for all <span class="mx">x</span></span><span class="zs">multiply by <span class="mx">g</span> on the right</span>
+<span class="zf dv"><span class="mx">\iff g\in Z(G)</span></span><span class="zs">definition of the center</span>
+</div>
+</div>
+
+<b><span class="mx">G=S_3</span></b><div>
+<p><span class="mx">Z(S_3)=\{(1)\}</span>: <span class="mx">(1\,2)</span> and <span class="mx">(1\,3)</span> do not commute with each other, <span class="mx">(2\,3)</span> does not commute with <span class="mx">(1\,2)</span>, and the 3-cycles do not commute with <span class="mx">(1\,2)</span> (Q3). So the kernel is trivial and <span class="mx">\varphi</span> is 1-1.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\operatorname{Ker}\varphi=Z(G)</span>; for <span class="mx">S_3</span>: <span class="mx">\{(1)\}</span></span></p>
+<p class="trn">F.I.T. ile <span class="mx">G/Z(G)\simeq\varphi(G)=\operatorname{Inn}(G)</span>: 1.10’daki sonuç, etki diliyle.</p></div></details></div>
   <div class="pq"><span class="no">Q12.</span>A group <span class="mx">G</span> of order 9 acts on a set <span class="mx">S</span> with 8 elements. Show that the action has at least two fixed points (points <span class="mx">a</span> with <span class="mx">[a]=\{a\}</span>). <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Orbit sizes</b><div><span class="mx">|[a]|=[G:G_a]</span> divides 9: it is 1, 3 or 9. Size 9 is impossible since <span class="mx">|S|=8</span>.</div>
-  <b>Count</b><div>Let <span class="mx">f</span> be the number of fixed points and <span class="mx">t</span> the number of orbits of size 3: <span class="mx">8=f+3t</span>.</div>
-  <b>Mod 3</b><div><span class="mx">f\equiv8\equiv2\pmod3</span>, so <span class="mx">f\in\{2,5,8\}</span>.</div></div>
-  <span class="ans">at least 2 fixed points</span>
-  <p class="trn">Genel fikir: <span class="mx">p</span>-grubu (mertebesi <span class="mx">p^n</span>) bir küme üzerinde etkirse, sabit nokta sayısı <span class="mx">\equiv|S|\pmod p</span>. Sayma formülü + yörünge büyüklüklerinin <span class="mx">|G|</span>'yi bölmesi.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Yörünge büyüklükleri <span class="mx">9</span>’u böler: <span class="mx">1,3,9</span>. <span class="mx">8</span> elemanı bunlara dağıt; mod <span class="mx">3</span> bak: büyüklüğü 3 olanlar sıfır katkı yapar.</p>
+<div class="steps ayr">
+<b>Possible orbit sizes</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|[a]|=[G:G_a]</span> divides <span class="mx">9</span></span><span class="zs">so <span class="mx">1</span>, <span class="mx">3</span> or <span class="mx">9</span></span>
+<span class="zf"><span class="mx">9\gt 8=|S|</span></span><span class="zs">so <span class="mx">9</span> is impossible</span>
+</div>
+</div>
+
+<b>Count</b><div>
+<p>Let <span class="mx">f</span> be the number of orbits of size <span class="mx">1</span> (fixed points) and <span class="mx">t</span> the number of orbits of size <span class="mx">3</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">8=f+3t</span></span><span class="zs">the orbits partition <span class="mx">S</span></span>
+<span class="zf"><span class="mx">f=8-3t\equiv8\equiv2\pmod3</span></span><span class="zs"><span class="mx">3t\equiv0</span></span>
+</div>
+<p>So <span class="mx">f\in\{2,5,8\}</span>; in particular <span class="mx">f\ge2</span>. ∎</p>
+<p class="nd"><span class="mx">f=0</span> ve <span class="mx">f=1</span> elendi, çünkü kalan <span class="mx">2</span> olmalı. “Mod <span class="mx">p</span> say” fikri 1.14’teki Cauchy ispatının da kalbi.</p>
+</div></div>
+<p class="trn">Genel: <span class="mx">p</span>-grubu bir <span class="mx">S</span> kümesine etkirse, sabit nokta sayısı <span class="mx">\equiv|S|\pmod p</span>.</p></div></details></div>
   </div>
 
   <!-- ============================================================ 1.12.5 -->
@@ -626,20 +823,81 @@
 <p class="trn">“<span class="mx">H</span> normaldir” ispatlamanın yeni bir yolu: eşleniklerle uğraşmadan yalnızca mertebelerle.</p></div>
 <div class="box prac"><span class="lab">Practice — the index test</span>
 <div class="pq"><span class="no">Q13.</span><span class="mx">|G|=36</span> and <span class="mx">G</span> has a subgroup of order <span class="mx">9</span>. Show that <span class="mx">G</span> is not simple. <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Index</b><div><span class="mx">36/9=4</span>, <span class="mx">\ 4!=24</span></div>
-<b>Test</b><div><span class="mx">36\nmid24</span>, so Corollary 2 gives a nontrivial normal subgroup.</div></div><span class="ans"><span class="mx">G</span> is not simple</span>
-<p class="trn"><span class="mx">36&gt;24</span> olduğu için bölmesi zaten imkânsız: <span class="mx">|G|&gt;n!</span> ise test her zaman çalışır.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Sonuç 2 (indeks testi): <span class="mx">[G:H]=n</span> ve <span class="mx">|G|\nmid n!</span> ise <span class="mx">G</span>’nin aşikâr olmayan bir normal alt grubu var.</p>
+<div class="steps ayr">
+<b>Index</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n=[G:H]=\dfrac{36}9=4</span>, <span class="mx">\ n!=24</span></span><span class="zs">Lagrange</span>
+</div>
+</div>
+
+<b>Test</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">36\nmid24</span></span><span class="zs"><span class="mx">36\gt 24</span>, a larger number cannot divide a smaller one</span>
+</div>
+<p>By Corollary 2, <span class="mx">G</span> has a normal subgroup <span class="mx">K</span> with <span class="mx">\{e\}\neq K\subseteq H</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">K\neq G</span>, since <span class="mx">|K|\le9\lt 36</span>. So <span class="mx">K</span> is a proper nontrivial normal subgroup: <span class="mx">G</span> is not simple. ∎</p>
+<p class="nd">Neden işliyor: <span class="mx">G</span>, 4 kosete etkir ve <span class="mx">\psi:G\to S_4</span> verir. 36 eleman 24 elemanlı gruba birebir sığmaz, demek çekirdek <span class="mx">\{e\}</span> değil.</p>
+</div></div></div></details></div>
 <div class="pq"><span class="no">Q14.</span><span class="mx">|G|=99</span> and <span class="mx">H\le G</span> with <span class="mx">|H|=11</span>. Show that <span class="mx">H\trianglelefteq G</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Index</b><div><span class="mx">99/11=9</span></div>
-<b><span class="mx">n!</span></b><div><span class="mx">9!=1\cdot2\cdots9</span> has no factor <span class="mx">11</span>, so <span class="mx">99\nmid9!</span></div>
-<b>Kernel</b><div><span class="mx">\{e\}\ne K\subseteq H</span>, <span class="mx">|K|</span> divides <span class="mx">11\Rightarrow K=H</span></div></div><span class="ans"><span class="mx">H=K\trianglelefteq G</span></span>
-<p class="trn"><span class="mx">9!</span>’i hesaplamaya gerek yok: asal <span class="mx">11</span>, <span class="mx">9!</span>’in çarpanları arasında olamaz.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Kosetlere etkinin çekirdeği <span class="mx">K\subseteq H</span>. <span class="mx">|H|=11</span> asal olduğu için <span class="mx">K=\{e\}</span> ya da <span class="mx">K=H</span>. Test <span class="mx">\{e\}</span>’yi eler.</p>
+<div class="steps ayr">
+<b>Index</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n=[G:H]=\dfrac{99}{11}=9</span></span><span class="zs">Lagrange</span>
+</div>
+</div>
+
+<b>Test: does <span class="mx">99</span> divide <span class="mx">9!</span>?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">99=9\cdot11</span> and <span class="mx">11</span> is prime</span><span class="zs">if <span class="mx">99\mid9!</span>, then <span class="mx">11\mid1\cdot2\cdots9</span></span>
+<span class="zf"><span class="mx">11</span> divides none of <span class="mx">1,2,\dots,9</span></span><span class="zs">so <span class="mx">99\nmid9!</span> (Euclid’s lemma)</span>
+</div>
+<p>So the kernel <span class="mx">K</span> is not <span class="mx">\{e\}</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\{e\}\neq K\le H</span>, <span class="mx">|K|</span> divides <span class="mx">11\Rightarrow|K|=11</span></span><span class="zs">Lagrange, <span class="mx">11</span> prime</span>
+<span class="zf"><span class="mx">K=H</span></span><span class="zs">same number of elements</span>
+</div>
+<p>A kernel is normal, so <span class="mx">H=K\trianglelefteq G</span>. ∎</p>
+<p class="nd"><span class="mx">9!</span>’i hesaplamaya gerek yok: asal <span class="mx">11</span>, <span class="mx">9!</span>’in çarpanları arasında olamaz.</p>
+</div></div></div></details></div>
 <div class="pq"><span class="no">Q15.</span>Let <span class="mx">p</span> be the smallest prime dividing <span class="mx">|G|</span> and let <span class="mx">[G:H]=p</span>. Show that <span class="mx">H\trianglelefteq G</span>. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Kernel</b><div><span class="mx">K=\operatorname{Ker}\psi\subseteq H</span>; put <span class="mx">k=[H:K]</span>. Then <span class="mx">[G:K]=[G:H][H:K]=pk</span>.</div>
-<b>Divides</b><div><span class="mx">pk\mid p!\Rightarrow k\mid(p-1)!</span></div>
-<b>Primes of <span class="mx">k</span></b><div>Every prime factor of <span class="mx">(p-1)!</span> is <span class="mx">&lt;p</span>; but <span class="mx">k</span> divides <span class="mx">|G|</span>, whose prime factors are all <span class="mx">\ge p</span>. So <span class="mx">k=1</span>.</div>
-<b>Conclude</b><div><span class="mx">H=K\trianglelefteq G</span></div></div><span class="ans"><span class="mx">H\trianglelefteq G</span></span>
-<p class="trn"><span class="mx">p=2</span> için "indeksi 2 olan alt grup normaldir" teoremi çıkıyor; bu onun genellemesi.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">G</span> sol kosetlere etkisin, <span class="mx">K</span> çekirdek olsun: <span class="mx">K\subseteq H</span>. Hedef <span class="mx">K=H</span>, yani <span class="mx">k=[H:K]=1</span>. <span class="mx">k</span>’nin asal çarpanları hem <span class="mx">\lt p</span> hem <span class="mx">\ge p</span> olmalı; böyle asal yok.</p>
+<div class="steps ayr">
+<b>Set up</b><div>
+<p><span class="mx">G</span> acts on the <span class="mx">p</span> left cosets of <span class="mx">H</span>: <span class="mx">\psi:G\to S_p</span>, <span class="mx">K=\operatorname{Ker}\psi\subseteq H</span>. Put <span class="mx">k=[H:K]</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">[G:K]=[G:H]\,[H:K]=p\,k</span></span><span class="zs">indices multiply</span>
+</div>
+</div>
+
+<b><span class="mx">k</span> divides <span class="mx">(p-1)!</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G/K\simeq\psi(G)\le S_p</span></span><span class="zs">F.I.T.</span>
+<span class="zf"><span class="mx">pk\mid p!=p\,(p-1)!</span></span><span class="zs">Lagrange in <span class="mx">S_p</span></span>
+<span class="zf"><span class="mx">k\mid(p-1)!</span></span><span class="zs">cancel <span class="mx">p</span></span>
+</div>
+</div>
+
+<b>The prime factors of <span class="mx">k</span></b><div>
+<p>Suppose a prime <span class="mx">q</span> divides <span class="mx">k</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">q\mid(p-1)!\Rightarrow q\le p-1\lt p</span></span><span class="zs"><span class="mx">q</span> divides one of <span class="mx">1,\dots,p-1</span></span>
+<span class="zf"><span class="mx">q\mid k\mid|G|\Rightarrow q\ge p</span></span><span class="zs"><span class="mx">p</span> is the smallest prime dividing <span class="mx">|G|</span></span>
+</div>
+<p>Contradiction ✗. So <span class="mx">k</span> has no prime factor: <span class="mx">k=1</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">[H:K]=1\Rightarrow H=K=\operatorname{Ker}\psi\trianglelefteq G</span>. ∎</p>
+</div></div>
+<p class="trn"><span class="mx">p=2</span> alırsan “indeksi 2 olan alt grup normaldir” teoremi çıkar; bu onun genellemesi.</p></div></details></div>
 </div>
   <!-- ============================================================ 1.12.6 -->
   <h4 class="sec" id="n-act-burn">1.12.6 Fixed elements and Burnside’s theorem <span class="gun">15 Aralık</span></h4>
@@ -744,18 +1002,67 @@
 <p class="trn">Kontrol: 0 siyah (1), 1 siyah (1), 2 siyah (komşu ya da karşılıklı: 2), 3 siyah (1), 4 siyah (1) ⇒ 6 ✓. Kural: bir dönmenin sabitlediği boyama sayısı = (renk sayısı)<span class="mx">^{\text{devir sayısı}}</span>.</p></div>
 <div class="box prac"><span class="lab">Practice — Burnside</span>
 <div class="pq"><span class="no">Q16.</span>Use Burnside to count the orbits of <span class="mx">G=\langle(1\,2\,3)(4\,5)\rangle</span> on <span class="mx">\{1,2,3,4,5,6\}</span>. <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Elements</b><div><span class="mx">(1)</span>: <span class="mx">F=6</span>; <span class="mx">\ (1\,2\,3)(4\,5)</span>: <span class="mx">1</span>; <span class="mx">\ (1\,3\,2)</span>: <span class="mx">3</span>; <span class="mx">\ (4\,5)</span>: <span class="mx">4</span>; <span class="mx">\ (1\,2\,3)</span>: <span class="mx">3</span>; <span class="mx">\ (1\,3\,2)(4\,5)</span>: <span class="mx">1</span></div>
-<b>Average</b><div><span class="mx">\dfrac{6+1+3+4+3+1}6=\dfrac{18}6=3</span></div></div><span class="ans">3 orbits: <span class="mx">\{1,2,3\},\{4,5\},\{6\}</span></span>
-<p class="trn"><span class="mx">F(\sigma)</span> = <span class="mx">\sigma</span>’nın ayrık devir yazılışında görünmeyen sayıların adedi.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Burnside: yörünge sayısı = sabit nokta sayılarının ortalaması. Grubun 6 elemanını yaz, her birinin kaç sayıyı sabitlediğini say.</p>
+<div class="steps ayr">
+<b>The elements</b><div>
+<p>Let <span class="mx">\sigma=(1\,2\,3)(4\,5)</span>: order <span class="mx">\operatorname{lcm}(3,2)=6</span>. Its powers:</p>
+<div class="zn">
+<span class="zf"><span class="mx">\sigma^0=(1)</span></span><span class="zs">fixes <span class="mx">1,\dots,6</span>: <span class="mx">F=6</span></span>
+<span class="zf"><span class="mx">\sigma^1=(1\,2\,3)(4\,5)</span></span><span class="zs">fixes <span class="mx">6</span>: <span class="mx">F=1</span></span>
+<span class="zf"><span class="mx">\sigma^2=(1\,3\,2)</span></span><span class="zs">fixes <span class="mx">4,5,6</span>: <span class="mx">F=3</span></span>
+<span class="zf"><span class="mx">\sigma^3=(4\,5)</span></span><span class="zs">fixes <span class="mx">1,2,3,6</span>: <span class="mx">F=4</span></span>
+<span class="zf"><span class="mx">\sigma^4=(1\,2\,3)</span></span><span class="zs">fixes <span class="mx">4,5,6</span>: <span class="mx">F=3</span></span>
+<span class="zf"><span class="mx">\sigma^5=(1\,3\,2)(4\,5)</span></span><span class="zs">fixes <span class="mx">6</span>: <span class="mx">F=1</span></span>
+</div>
+<p class="nd">Ayrık devirler değişmeli, kuvveti ayrı ayrı al: <span class="mx">(1\,2\,3)</span> üçte bir, <span class="mx">(4\,5)</span> ikide bir yok oluyor.</p>
+</div>
+
+<b>Average</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\dfrac{6+1+3+4+3+1}6=\dfrac{18}6=3</span></span><span class="zs">Burnside</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">3</span> orbits: <span class="mx">\{1,2,3\},\{4,5\},\{6\}</span></span></p></div></details></div>
 <div class="pq"><span class="no">Q17.</span>How many different necklaces with 3 beads can be made with 3 colours, if rotations are considered the same? <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Group</b><div><span class="mx">G=\{e,\rho,\rho^2\}</span>, <span class="mx">|S|=3^3=27</span></div>
-<b>Fixed</b><div><span class="mx">F(e)=27</span>, <span class="mx">\ F(\rho)=F(\rho^2)=3</span> (all beads equal)</div>
-<b>Burnside</b><div><span class="mx">\dfrac{27+3+3}3=11</span></div></div><span class="ans">11</span>
-<p class="trn"><span class="mx">27/3=9</span> demek yanlış olurdu: tek renkli kolyelerin yörüngesi 3 değil 1 elemanlı.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Boyama sayısı <span class="mx">27</span>; döndürünce aynı olanları tek sayacağız = yörünge sayısı. Burnside: her dönme için değişmeyen boyamaları say.</p>
+<div class="steps ayr">
+<b>Set up</b><div>
+<p><span class="mx">S</span> = all colourings of <span class="mx">3</span> beads: <span class="mx">|S|=3^3=27</span>. <span class="mx">G=\{e,\rho,\rho^2\}</span>, <span class="mx">\rho</span> = rotation by one bead.</p>
+</div>
+
+<b>Fixed colourings</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">F(e)=27</span></span><span class="zs">nothing changes</span>
+<span class="zf"><span class="mx">F(\rho)=3</span></span><span class="zs">bead 1 = bead 2 = bead 3: only one colour, <span class="mx">3</span> choices</span>
+<span class="zf"><span class="mx">F(\rho^2)=3</span></span><span class="zs">the same condition</span>
+</div>
+</div>
+
+<b>Burnside</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\dfrac{27+3+3}3=\dfrac{33}3=11</span></span><span class="zs">average over <span class="mx">|G|=3</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">11</span></span></p>
+<p class="nd"><span class="mx">27/3=9</span> demek yanlış: tek renkli 3 kolyenin yörüngesi 3 değil 1 elemanlı. Kontrol: <span class="mx">3</span> tek renkli <span class="mx">+\ \dfrac{24}3=8</span> diğerleri <span class="mx">=11</span> ✓.</p></div></details></div>
 <div class="pq"><span class="no">Q18.</span>Let a finite group <span class="mx">G</span> act on a finite set <span class="mx">S</span>, <span class="mx">|S|\ge2</span>, with only one orbit. Show that some <span class="mx">g\in G</span> fixes no element of <span class="mx">S</span>. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Burnside</b><div><span class="mx">1=\dfrac1{|G|}\sum F(g)\Rightarrow\sum_{g\in G}F(g)=|G|</span></div>
-<b>Suppose not</b><div>If <span class="mx">F(g)\ge1</span> for all <span class="mx">g</span>, then, since <span class="mx">F(e)=|S|\ge2</span>, <span class="mx">\sum F(g)\ge2+(|G|-1)=|G|+1</span>: contradiction.</div></div><span class="ans">some <span class="mx">F(g)=0</span></span>
-<p class="trn">Ortalama 1 ve bir değer (<span class="mx">F(e)</span>) 1’den büyükse, başka bir değer 1’den küçük, yani 0 olmalı.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Tek yörünge var, yani Burnside ortalaması <span class="mx">1</span>. Birimin değeri <span class="mx">F(e)=|S|\ge2</span>, ortalamanın üstünde. O hâlde biri ortalamanın altında, yani <span class="mx">0</span>.</p>
+<div class="steps ayr">
+<b>Burnside with one orbit</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">1=\dfrac1{|G|}\sum_{g\in G}F(g)</span></span><span class="zs">the number of orbits is <span class="mx">1</span></span>
+<span class="zf"><span class="mx">\sum_{g\in G}F(g)=|G|</span></span><span class="zs">multiply by <span class="mx">|G|</span></span>
+</div>
+</div>
+
+<b>Suppose every <span class="mx">g</span> fixes something</b><div>
+<p>Then <span class="mx">F(g)\ge1</span> for all <span class="mx">g</span>, and <span class="mx">F(e)=|S|\ge2</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\sum_{g\in G}F(g)\ge2+(|G|-1)\cdot1</span></span><span class="zs"><span class="mx">e</span> gives at least <span class="mx">2</span>, the other <span class="mx">|G|-1</span> at least <span class="mx">1</span> each</span>
+<span class="zf dv"><span class="mx">=|G|+1\gt |G|</span> ✗</span><span class="zs">contradiction</span>
+</div>
+<p>So <span class="mx">F(g)=0</span> for some <span class="mx">g\in G</span>: this <span class="mx">g</span> fixes no element of <span class="mx">S</span>. ∎</p>
+</div></div></div></details></div>
 </div>
 
   <div class="box tr"><span class="lab">Türkçe özet — 1.12</span>

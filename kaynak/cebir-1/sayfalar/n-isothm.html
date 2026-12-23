@@ -264,23 +264,82 @@
 
   <div class="box prac"><span class="lab">Practice — first isomorphism theorem</span>
   <div class="pq"><span class="no">F1.</span>Use the exponential map to identify the quotient: what is <span class="mx">\R/\{0\}</span>? And using <span class="mx">f:\Z_{12}\to\Z_{12}</span>, <span class="mx">\overline x\mapsto\overline{3x}</span> (kernel <span class="mx">\langle\overline4\rangle</span>), what is <span class="mx">\Z_{12}/\langle\overline4\rangle</span>? <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>First</b><div><span class="mx">e^x:\R\to\R^+</span> is onto with kernel <span class="mx">\{0\}</span>, so <span class="mx">\R/\{0\}\simeq\R^+</span> (of course <span class="mx">\R/\{0\}\simeq\R</span> too).</div>
-  <b>Second</b><div>image <span class="mx">\langle\overline3\rangle=\{\overline0,\overline3,\overline6,\overline9\}</span>, cyclic of order 4.</div></div>
-  <span class="ans"><span class="mx">\Z_{12}/\langle\overline4\rangle\simeq\langle\overline3\rangle\simeq\Z_4</span></span>
-  <p class="trn">Görüntü <span class="mx">\Z_{12}</span>'nin tamamı değil; teorem <span class="mx">f(G)</span> ile konuşuyor, <span class="mx">G_1</span> ile değil.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">F.I.T.: <span class="mx">G/\operatorname{Ker}f\simeq f(G)</span>. Her fonksiyon için çekirdeği ve görüntüyü bul, yerine yaz.</p>
+<div class="steps ayr">
+<b><span class="mx">\R/\{0\}</span></b><div>
+<p><span class="mx">f:(\R,+)\to(\R^+,\cdot)</span>, <span class="mx">f(x)=e^x</span> is a homomorphism.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\operatorname{Ker}f=\{x\mid e^x=1\}=\{0\}</span></span><span class="zs">the identity of <span class="mx">\R^+</span> is <span class="mx">1</span></span>
+<span class="zf"><span class="mx">f(\R)=\R^+</span></span><span class="zs">onto: <span class="mx">y=e^{\ln y}</span></span>
+<span class="zf"><span class="mx">\R/\{0\}\simeq\R^+</span></span><span class="zs">F.I.T.</span>
+</div>
+<p>Dividing by <span class="mx">\{0\}</span> changes nothing, so <span class="mx">\R/\{0\}\simeq\R</span> too; hence <span class="mx">\R\simeq\R^+</span>.</p>
+</div>
+
+<b><span class="mx">\Z_{12}/\langle\overline4\rangle</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\operatorname{Ker}f=\langle\overline4\rangle</span></span><span class="zs">1.9, K2: <span class="mx">12\mid3x\iff4\mid x</span></span>
+<span class="zf"><span class="mx">f(\Z_{12})=\{\overline0,\overline3,\overline6,\overline9\}=\langle\overline3\rangle</span></span><span class="zs">the values of <span class="mx">\overline{3x}</span></span>
+<span class="zf"><span class="mx">\Z_{12}/\langle\overline4\rangle\simeq\langle\overline3\rangle\simeq\Z_4</span></span><span class="zs">F.I.T.; cyclic of order <span class="mx">4</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">\R/\{0\}\simeq\R^+</span>, <span class="mx">\ \Z_{12}/\langle\overline4\rangle\simeq\Z_4</span></span></p>
+<p class="nd">Görüntü <span class="mx">\Z_{12}</span>’nin tamamı değil. Teorem <b>görüntü</b> <span class="mx">f(G)</span> ile konuşuyor, hedef <span class="mx">G_1</span> ile değil.</p></div></details></div>
   <div class="pq"><span class="no">F2.</span>Show that <span class="mx">(\Z\times\Z)/\langle(1,1)\rangle\simeq\Z</span>. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Guess a map</b><div><span class="mx">f(a,b)=a-b</span>. It kills <span class="mx">(1,1)</span>.</div>
-  <b>Hom.</b><div><span class="mx">f\big((a,b)+(c,d)\big)=(a+c)-(b+d)=f(a,b)+f(c,d)</span></div>
-  <b>Onto</b><div><span class="mx">n=f(n,0)</span></div>
-  <b>Kernel</b><div><span class="mx">a-b=0\iff(a,b)=(a,a)=a(1,1)</span>, so <span class="mx">\operatorname{Ker}f=\langle(1,1)\rangle</span>.</div></div>
-  <span class="ans">by F.I.T., <span class="mx">(\Z\times\Z)/\langle(1,1)\rangle\simeq\Z</span></span>
-  <p class="trn">Asıl iş, bölmek istediğin alt grubu tam olarak öldüren bir homomorfizma tahmin etmek. Burada “koordinat farkı” <span class="mx">(1,1)</span>'in katlarını sıfıra gönderiyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Bölüm izomorfizması sorularının kalıbı: böldüğün alt grubu <b>tam olarak</b> birime gönderen örten bir homomorfizma bul, F.I.T. uygula. Burada <span class="mx">(1,1)</span>’i <span class="mx">0</span>’a gönderen en basit fonksiyon: koordinat farkı.</p>
+<div class="steps ayr">
+<b>Guess</b><div>
+<p><span class="mx">f:\Z\times\Z\to\Z</span>, <span class="mx">f(a,b)=a-b</span>. Then <span class="mx">f(1,1)=0</span> ✓.</p>
+</div>
+
+<b>Homomorphism</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f((a,b)+(c,d))=f(a+c,\ b+d)</span></span><span class="zs">add coordinatewise</span>
+<span class="zf dv"><span class="mx">=(a+c)-(b+d)</span></span><span class="zs">definition of <span class="mx">f</span></span>
+<span class="zf dv"><span class="mx">=(a-b)+(c-d)</span></span><span class="zs">rearrange</span>
+<span class="zf dv"><span class="mx">=f(a,b)+f(c,d)</span></span><span class="zs">definition of <span class="mx">f</span></span>
+</div>
+</div>
+
+<b>Onto</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n=f(n,0)</span> for every <span class="mx">n\in\Z</span></span><span class="zs"><span class="mx">n-0=n</span></span>
+</div>
+</div>
+
+<b>Kernel</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(a,b)=0\iff a=b</span></span><span class="zs"><span class="mx">a-b=0</span></span>
+<span class="zf dv"><span class="mx">\iff(a,b)=(a,a)=a(1,1)</span></span><span class="zs">a multiple of <span class="mx">(1,1)</span></span>
+</div>
+<p>So <span class="mx">\operatorname{Ker}f=\langle(1,1)\rangle</span>.</p>
+</div>
+
+<b>Apply the theorem</b><div>
+<p><span class="mx">(\Z\times\Z)/\operatorname{Ker}f\simeq f(\Z\times\Z)</span>, i.e. <span class="mx">(\Z\times\Z)/\langle(1,1)\rangle\simeq\Z</span>. ∎</p>
+<p class="nd">Alt grubun normal olduğunu ayrıca göstermeye gerek yok: çekirdek olduğu için otomatik normal.</p>
+</div></div></div></details></div>
   <div class="pq"><span class="no">F3.</span>Let <span class="mx">|G|=15</span> and <span class="mx">f:G\to\Z_{10}</span> a homomorphism. Show that <span class="mx">|f(G)|\in\{1,5\}</span>. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>F.I.T.</b><div><span class="mx">|f(G)|=|G|/|\operatorname{Ker}f|</span> divides 15.</div>
-  <b>Lagrange in <span class="mx">\Z_{10}</span></b><div><span class="mx">f(G)\le\Z_{10}</span>, so <span class="mx">|f(G)|</span> divides 10.</div>
-  <b>Both</b><div><span class="mx">|f(G)|\mid\gcd(15,10)=5</span>.</div></div>
-  <span class="ans"><span class="mx">|f(G)|=1</span> or <span class="mx">5</span></span>
-  <p class="trn">Görüntünün mertebesi iki taraftan sıkışır: hem kaynağın mertebesini (F.I.T.), hem hedefin mertebesini (Lagrange) bölmeli.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">|f(G)|</span>’yi iki taraftan sıkıştır: kaynak yüzünden <span class="mx">15</span>’i, hedef yüzünden <span class="mx">10</span>’u bölmeli.</p>
+<div class="steps ayr">
+<b>From the source</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G/\operatorname{Ker}f\simeq f(G)</span></span><span class="zs">F.I.T.</span>
+<span class="zf"><span class="mx">|f(G)|=\dfrac{15}{|\operatorname{Ker}f|}</span></span><span class="zs">so <span class="mx">|f(G)|</span> divides <span class="mx">15</span></span>
+</div>
+</div>
+
+<b>From the target</b><div>
+<p><span class="mx">f(G)\le\Z_{10}</span>, so <span class="mx">|f(G)|</span> divides <span class="mx">10</span> (Lagrange).</p>
+</div>
+
+<b>Together</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|f(G)|\mid\gcd(15,10)=5</span></span><span class="zs">divides both</span>
+</div>
+<p><span class="mx">5</span> is prime, so <span class="mx">|f(G)|=1</span> or <span class="mx">5</span>. ∎</p>
+<p class="nd"><span class="mx">1</span> ise <span class="mx">f</span> aşikâr homomorfizma, <span class="mx">5</span> ise <span class="mx">|\operatorname{Ker}f|=3</span>.</p>
+</div></div></div></details></div>
   </div>
 
   <!-- ============================================================ 1.10.2 -->
@@ -384,20 +443,83 @@
 
   <div class="box prac"><span class="lab">Practice — second isomorphism theorem</span>
   <div class="pq"><span class="no">S1.</span>In <span class="mx">\Z</span>, take <span class="mx">H=6\Z</span>, <span class="mx">K=10\Z</span>. Find <span class="mx">H\cap K</span>, <span class="mx">H+K</span> and the isomorphism the theorem gives. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">H\cap K=30\Z</span> (lcm), <span class="mx">H+K=2\Z</span> (gcd). <span class="ans"><span class="mx">6\Z/30\Z\simeq2\Z/10\Z</span></span>, both of order 5, so both <span class="mx">\simeq\Z_5</span>.
-  <p class="trn">Genel kural: <span class="mx">m\Z\cap n\Z=\operatorname{lcm}(m,n)\Z</span>, <span class="mx">m\Z+n\Z=\gcd(m,n)\Z</span>.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\Z</span>’de kural: kesişim <span class="mx">\operatorname{lcm}</span>, toplam <span class="mx">\gcd</span>. Sonra teoremde yerine koy: <span class="mx">H/(H\cap K)\simeq HK/K</span> (toplamsal grupta <span class="mx">HK</span> yerine <span class="mx">H+K</span>).</p>
+<div class="steps ayr">
+<b>Intersection</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">x\in6\Z\cap10\Z\iff6\mid x</span> and <span class="mx">10\mid x</span></span><span class="zs">in both</span>
+<span class="zf dv"><span class="mx">\iff30\mid x</span></span><span class="zs"><span class="mx">\operatorname{lcm}(6,10)=30</span></span>
+</div>
+<p>So <span class="mx">H\cap K=30\Z</span>.</p>
+</div>
+
+<b>Sum</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">6m+10n=2(3m+5n)\in2\Z</span></span><span class="zs">so <span class="mx">H+K\subseteq2\Z</span></span>
+<span class="zf"><span class="mx">2=6\cdot2+10\cdot(-1)\in H+K</span></span><span class="zs">so <span class="mx">2\Z\subseteq H+K</span></span>
+</div>
+<p>So <span class="mx">H+K=2\Z</span>, and <span class="mx">2=\gcd(6,10)</span>.</p>
+</div>
+
+<b>The theorem</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">H/(H\cap K)\simeq(H+K)/K</span></span><span class="zs">second isomorphism theorem, <span class="mx">K\trianglelefteq\Z</span></span>
+<span class="zf"><span class="mx">6\Z/30\Z\simeq2\Z/10\Z</span></span><span class="zs">put in the groups</span>
+</div>
+<p>Check the orders: <span class="mx">30/6=5</span> and <span class="mx">10/2=5</span> ✓. Both are <span class="mx">\simeq\Z_5</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">H\cap K=30\Z</span>, <span class="mx">\ H+K=2\Z</span>, <span class="mx">\ 6\Z/30\Z\simeq2\Z/10\Z</span></span></p>
+<p class="trn">Genel: <span class="mx">m\Z\cap n\Z=\operatorname{lcm}(m,n)\Z</span>, <span class="mx">\ m\Z+n\Z=\gcd(m,n)\Z</span>.</p></div></details></div>
   <div class="pq"><span class="no">S2.</span>In <span class="mx">S_4</span>, take <span class="mx">H=S_3=\{\sigma\in S_4\mid\sigma(4)=4\}</span> and <span class="mx">K=V_4\trianglelefteq S_4</span>. Show <span class="mx">H\cap K=\{e\}</span> and deduce <span class="mx">HK=S_4</span>. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Intersection</b><div>Every non-identity element of <span class="mx">V_4</span> moves 4, so none lies in <span class="mx">H</span>: <span class="mx">H\cap K=\{e\}</span>.</div>
-  <b>Count</b><div><span class="mx">|HK|=|H||K|/|H\cap K|=6\cdot4/1=24=|S_4|</span>.</div>
-  <b>Theorem</b><div><span class="mx">S_3\simeq S_3/\{e\}\simeq S_4/V_4</span>.</div></div>
-  <span class="ans"><span class="mx">HK=S_4</span> and <span class="mx">S_4/V_4\simeq S_3</span></span>
-  <p class="trn">İkinci izomorfizma teoremi zor bir bölüm grubunu (<span class="mx">S_4/V_4</span>) tanıdık bir gruba (<span class="mx">S_3</span>) çevirdi.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">H</span> = “4’ü sabitleyenler”, <span class="mx">V_4</span>’ün birim dışındaki elemanları 4’ü oynatıyor. Kesişim <span class="mx">\{e\}</span>; sonra eleman say.</p>
+<div class="steps ayr">
+<b>Intersection</b><div>
+<p><span class="mx">V_4=\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}</span>. In each non-identity element <span class="mx">4</span> occurs in a cycle, so <span class="mx">4</span> moves: none of them is in <span class="mx">H</span>. So <span class="mx">H\cap K=\{e\}</span>.</p>
+</div>
+
+<b>Count</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|HK|=\dfrac{|H||K|}{|H\cap K|}=\dfrac{6\cdot4}1=24</span></span><span class="zs">1.5; <span class="mx">|H|=3!=6</span></span>
+<span class="zf"><span class="mx">HK\subseteq S_4</span> and <span class="mx">|S_4|=24\Rightarrow HK=S_4</span></span><span class="zs">a subset with all 24 elements</span>
+</div>
+</div>
+
+<b>The theorem (<span class="mx">K\trianglelefteq S_4</span>)</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">H/(H\cap K)\simeq HK/K</span></span><span class="zs">second isomorphism theorem</span>
+<span class="zf"><span class="mx">S_3\simeq S_3/\{e\}\simeq S_4/V_4</span></span><span class="zs">put in the groups</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">HK=S_4</span> and <span class="mx">S_4/V_4\simeq S_3</span></span></p>
+<p class="nd">Teorem zor bir bölüm grubunu (<span class="mx">S_4/V_4</span>) tanıdık bir gruba (<span class="mx">S_3</span>) çevirdi, tablo yazmadan.</p></div></details></div>
   <div class="pq"><span class="no">S3.</span>Let <span class="mx">K\trianglelefteq G</span> with <span class="mx">[G:K]=p</span> prime, and <span class="mx">H\le G</span> with <span class="mx">H\not\subseteq K</span>. Prove <span class="mx">HK=G</span> and <span class="mx">[H:H\cap K]=p</span>. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Between</b><div><span class="mx">K\le HK\le G</span>, so <span class="mx">HK/K\le G/K</span>, a group of prime order <span class="mx">p</span>.</div>
-  <b>Lagrange</b><div><span class="mx">|HK/K|\in\{1,p\}</span>. It is not 1, since some <span class="mx">h\in H\setminus K</span> gives <span class="mx">hK\ne K</span>.</div>
-  <b>So</b><div><span class="mx">|HK/K|=p=|G/K|</span>, hence <span class="mx">HK=G</span>.</div>
-  <b>Theorem</b><div><span class="mx">H/(H\cap K)\simeq HK/K=G/K</span>, so <span class="mx">[H:H\cap K]=p</span>.</div></div>
-  <p class="trn">Örnek: <span class="mx">G=S_n</span>, <span class="mx">K=A_n</span> (<span class="mx">p=2</span>). Tek permütasyon içeren her <span class="mx">H</span> alt grubunun tam yarısı çift permütasyondur.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">HK/K</span>, mertebesi asal <span class="mx">p</span> olan <span class="mx">G/K</span>’nin alt grubu: ya aşikâr ya hepsi. <span class="mx">H\not\subseteq K</span> aşikâr olmayı engelliyor.</p>
+<div class="steps ayr">
+<b><span class="mx">HK/K</span> is a subgroup of <span class="mx">G/K</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">K\trianglelefteq G\Rightarrow HK\le G</span></span><span class="zs">one normal factor is enough</span>
+<span class="zf"><span class="mx">K\le HK\le G\Rightarrow HK/K\le G/K</span></span><span class="zs">the cosets of <span class="mx">K</span> inside <span class="mx">HK</span></span>
+</div>
+</div>
+
+<b>Its order</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|G/K|=p\Rightarrow|HK/K|\in\{1,p\}</span></span><span class="zs">Lagrange, <span class="mx">p</span> prime</span>
+<span class="zf">there is <span class="mx">h\in H</span>, <span class="mx">h\notin K</span></span><span class="zs"><span class="mx">H\not\subseteq K</span></span>
+<span class="zf"><span class="mx">hK\neq K</span> and <span class="mx">hK\in HK/K</span></span><span class="zs">so <span class="mx">|HK/K|\neq1</span></span>
+</div>
+<p>Hence <span class="mx">|HK/K|=p</span> and <span class="mx">HK/K=G/K</span>, i.e. <span class="mx">HK=G</span>.</p>
+<p class="nd"><span class="mx">HK/K=G/K</span> demek “<span class="mx">K</span>’nin bütün kosetleri <span class="mx">HK</span>’nin içinde” demek; kosetlerin birleşimi <span class="mx">G</span> olduğu için <span class="mx">HK=G</span>.</p>
+</div>
+
+<b>The index</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">H/(H\cap K)\simeq HK/K=G/K</span></span><span class="zs">second isomorphism theorem</span>
+<span class="zf"><span class="mx">[H:H\cap K]=|G/K|=p</span></span><span class="zs">isomorphic groups have equal order</span>
+</div>
+<p>∎</p>
+</div></div>
+<p class="trn">Örnek: <span class="mx">G=S_n</span>, <span class="mx">K=A_n</span>, <span class="mx">p=2</span>. Tek permütasyon içeren her <span class="mx">H\le S_n</span>’nin elemanlarının <b>tam yarısı</b> çift permütasyondur.</p></div></details></div>
   </div>
 
   <!-- ============================================================ 1.10.3 -->
@@ -583,22 +705,75 @@
 
   <div class="box prac"><span class="lab">Practice — automorphisms</span>
   <div class="pq"><span class="no">A1.</span>Find <span class="mx">\operatorname{Aut}(\Z_5)</span>. How many elements does it have? <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Determined by <span class="mx">\overline1</span></b><div>A homomorphism of the cyclic group <span class="mx">\Z_5</span> is <span class="mx">\overline k\mapsto k\cdot\alpha(\overline1)</span>.</div>
-  <b>Generators</b><div>An automorphism sends the generator <span class="mx">\overline1</span> to a generator: <span class="mx">\overline1,\overline2,\overline3,\overline4</span> (order 5).</div>
-  <b>Each works</b><div><span class="mx">\overline x\mapsto\overline{mx}</span> (<span class="mx">m=1,2,3,4</span>) is a homomorphism, one-one since its kernel is <span class="mx">\{\overline0\}</span>, hence onto (finite set).</div></div>
-  <span class="ans">4 automorphisms: <span class="mx">\overline x\mapsto\overline{mx}</span>, <span class="mx">m\in\{1,2,3,4\}</span></span>
-  <p class="trn">Genel olarak <span class="mx">|\operatorname{Aut}(\Z_n)|</span>, <span class="mx">\Z_n</span>'in üreteç sayısıdır: <span class="mx">n</span> ile aralarında asal sayıların sayısı.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Devirli grupta otomorfizma, <span class="mx">\overline1</span>’in gittiği yerle belirlidir ve üreteci üretece götürmek zorundadır. O hâlde üreteçleri say.</p>
+<div class="steps ayr">
+<b>Determined by <span class="mx">\alpha(\overline1)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\alpha(\overline k)=k\,\alpha(\overline1)</span></span><span class="zs"><span class="mx">\overline k=\overline1+\cdots+\overline1</span></span>
+</div>
+<p>Write <span class="mx">\alpha(\overline1)=\overline m</span>; then <span class="mx">\alpha(\overline x)=\overline{mx}</span>.</p>
+</div>
+
+<b>Which <span class="mx">m</span> are possible?</b><div>
+<p>An automorphism sends a generator to a generator. The generators of <span class="mx">\Z_5</span> are <span class="mx">\overline1,\overline2,\overline3,\overline4</span> (<span class="mx">5</span> is prime). So <span class="mx">m\in\{1,2,3,4\}</span>.</p>
+</div>
+
+<b>Each of them works</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline{m(x+y)}=\overline{mx}+\overline{my}</span></span><span class="zs">homomorphism</span>
+<span class="zf"><span class="mx">\overline{mx}=\overline0\Rightarrow5\mid mx\Rightarrow5\mid x</span></span><span class="zs"><span class="mx">5\nmid m</span>, <span class="mx">5</span> prime: the kernel is <span class="mx">\{\overline0\}</span>, one-one</span>
+<span class="zf">one-one <span class="mx">\Rightarrow</span> onto</span><span class="zs"><span class="mx">\Z_5\to\Z_5</span>, a finite set</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">4</span> automorphisms: <span class="mx">\overline x\mapsto\overline{mx}</span>, <span class="mx">m\in\{1,2,3,4\}</span></span></p>
+<p class="trn">Genel: <span class="mx">|\operatorname{Aut}(\Z_n)|=\varphi(n)</span>, yani <span class="mx">n</span> ile aralarında asal olanların sayısı.</p></div></details></div>
   <div class="pq"><span class="no">A2.</span>In <span class="mx">S_3</span>, let <span class="mx">H=A_3=\langle(1\,2\,3)\rangle</span>. Find <span class="mx">N(H)</span> and <span class="mx">C(H)</span>, and check the theorem. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">N(H)</span></b><div><span class="mx">A_3\trianglelefteq S_3</span> (index 2), so <span class="mx">N(H)=S_3</span>.</div>
-  <b><span class="mx">C(H)</span></b><div><span class="mx">A_3</span> is commutative, so <span class="mx">A_3\subseteq C(H)</span>. A transposition does not commute with <span class="mx">(1\,2\,3)</span>: <span class="mx">(1\,2)(1\,2\,3)(1\,2)^{-1}=(1\,3\,2)</span>. So <span class="mx">C(H)=A_3</span>.</div>
-  <b>Theorem</b><div><span class="mx">N(H)/C(H)=S_3/A_3\simeq\Z_2</span> embeds in <span class="mx">\operatorname{Aut}(A_3)\simeq\operatorname{Aut}(\Z_3)=\{\mathrm{id},x\mapsto-x\}\simeq\Z_2</span>.</div></div>
-  <span class="ans"><span class="mx">N(H)=S_3</span>, <span class="mx">C(H)=A_3</span></span>
-  <p class="trn">Burada gömme aslında örten: transpozisyonla eşlenik almak <span class="mx">A_3</span>'ün tek aşikâr olmayan otomorfizmasını (<span class="mx">b\mapsto b^2</span>) veriyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">N(H)</span>: <span class="mx">H</span>’yi küme olarak yerinde tutanlar. <span class="mx">C(H)</span>: <span class="mx">H</span>’nin <b>her elemanıyla</b> değişenler. İkincisi daha sıkı, o yüzden <span class="mx">C(H)\subseteq N(H)</span>.</p>
+<div class="steps ayr">
+<b><span class="mx">N(H)</span></b><div>
+<p><span class="mx">[S_3:A_3]=2</span>, so <span class="mx">A_3\trianglelefteq S_3</span> and <span class="mx">N(A_3)=S_3</span>.</p>
+</div>
+
+<b><span class="mx">C(H)</span></b><div>
+<p><span class="mx">A_3</span> is cyclic, hence commutative: <span class="mx">A_3\subseteq C(H)</span>. Is a transposition in <span class="mx">C(H)</span>?</p>
+<div class="zn">
+<span class="zf"><span class="mx">(1\,2)(1\,2\,3)(1\,2)^{-1}=(2\,1\,3)=(1\,3\,2)</span></span><span class="zs">apply <span class="mx">(1\,2)</span> to the entries</span>
+<span class="zf dv"><span class="mx">\neq(1\,2\,3)</span></span><span class="zs">so <span class="mx">(1\,2)</span> does not commute with <span class="mx">(1\,2\,3)</span></span>
+</div>
+<p>So <span class="mx">C(H)\neq S_3</span>. <span class="mx">A_3\subseteq C(H)\subsetneq S_3</span> and <span class="mx">|C(H)|\mid6</span> give <span class="mx">|C(H)|=3</span>, <span class="mx">C(H)=A_3</span>.</p>
+</div>
+
+<b>Check the theorem</b><div>
+<p>It says: <span class="mx">N(H)/C(H)</span> is isomorphic to a subgroup of <span class="mx">\operatorname{Aut}(H)</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">N(H)/C(H)=S_3/A_3\simeq\Z_2</span></span><span class="zs">order <span class="mx">6/3=2</span></span>
+<span class="zf"><span class="mx">\operatorname{Aut}(A_3)\simeq\operatorname{Aut}(\Z_3)=\{\mathrm{id},\ x\mapsto-x\}\simeq\Z_2</span></span><span class="zs">two generators in <span class="mx">\Z_3</span> ✓</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">N(H)=S_3</span>, <span class="mx">\ C(H)=A_3</span></span></p>
+<p class="trn">Burada gömme aslında örten: transpozisyonla eşlenik almak <span class="mx">A_3</span>’ün birim dışındaki tek otomorfizmasını (<span class="mx">b\mapsto b^2</span>) veriyor.</p></div></details></div>
   <div class="pq"><span class="no">A3.</span>Prove: if <span class="mx">\operatorname{Inn}(G)</span> is cyclic, then <span class="mx">G</span> is commutative (so <span class="mx">\operatorname{Inn}(G)</span> is trivial). <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Corollary</b><div><span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span>, so <span class="mx">G/Z(G)</span> is cyclic (1.9.4, (5)).</div>
-  <b>Recall (1.7)</b><div>If <span class="mx">G/Z(G)</span> is cyclic, then <span class="mx">G</span> is commutative.</div>
-  <b>Then</b><div><span class="mx">Z(G)=G</span> and <span class="mx">\operatorname{Inn}(G)\simeq G/G</span> is trivial.</div></div>
-  <p class="trn">1.7'deki “<span class="mx">G/Z(G)</span> devirli ⇒ <span class="mx">G</span> değişmeli” teoreminin otomorfizma diliyle söylenişi. 1.11'de 2p mertebeli grupları incelerken aynı teoremi kullanacağız.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\operatorname{Inn}(G)</span> bilgisini <span class="mx">G/Z(G)</span> bilgisine çevir (sonuç teoremi). “<span class="mx">G/Z(G)</span> devirli ⇒ <span class="mx">G</span> değişmeli” (1.7) gerisini yapar.</p>
+<div class="steps ayr">
+<b>Translate</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span></span><span class="zs">corollary in 1.10</span>
+<span class="zf"><span class="mx">\operatorname{Inn}(G)</span> cyclic <span class="mx">\Rightarrow G/Z(G)</span> cyclic</span><span class="zs">an isomorphism preserves “cyclic”</span>
+</div>
+</div>
+
+<b>Use 1.7</b><div>
+<p><span class="mx">G/Z(G)</span> cyclic <span class="mx">\Rightarrow G</span> commutative.</p>
+<p>(Reminder: <span class="mx">G/Z=\langle gZ\rangle</span> gives <span class="mx">a=g^mz_1</span>, <span class="mx">b=g^nz_2</span> with <span class="mx">z_1,z_2\in Z</span>, so <span class="mx">ab=g^{m+n}z_1z_2=ba</span>.)</p>
+</div>
+
+<b>Then <span class="mx">\operatorname{Inn}(G)</span> is trivial</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G</span> commutative <span class="mx">\Rightarrow\theta_a(b)=aba^{-1}=b</span> for all <span class="mx">a,b</span></span><span class="zs">every <span class="mx">\theta_a</span> is the identity map</span>
+</div>
+<p>So <span class="mx">\operatorname{Inn}(G)=\{\mathrm{id}\}</span>. ∎</p>
+<p class="nd">Sonuç: <span class="mx">\operatorname{Inn}(G)</span> hiçbir zaman aşikâr olmayan devirli bir grup olamaz; örneğin <span class="mx">\operatorname{Inn}(G)\simeq\Z_2</span> imkânsız.</p>
+</div></div></div></details></div>
   </div>
 
   <!-- ============================================================ 1.10.4 -->
@@ -788,34 +963,111 @@
 <p class="trn"><span class="mx">a</span> ve <span class="mx">-a</span> aynı iç otomorfizmayı veriyor çünkü farkları merkezde (<span class="mx">-1\in Z</span>). Bu yüzden 8 eleman yalnızca 4 farklı eşlenik alma veriyor.</p></div>
   <div class="box prac"><span class="lab">Practice — inner automorphisms</span>
   <div class="pq"><span class="no">A4.</span>In <span class="mx">Q_8</span>, compute <span class="mx">\theta_j(i)</span> and <span class="mx">\theta_j(k)</span>. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Inverse</b><div><span class="mx">j^{-1}=-j</span>, since <span class="mx">j(-j)=-j^2=1</span>.</div>
-  <b><span class="mx">\theta_j(i)</span></b><div><span class="mx">=j\,i\,(-j)=(ji)(-j)=(-k)(-j)=kj=-i</span>.</div>
-  <b><span class="mx">\theta_j(k)</span></b><div><span class="mx">=j\,k\,(-j)=(jk)(-j)=i(-j)=-ij=-k</span>.</div></div>
-  <span class="ans"><span class="mx">\theta_j(i)=-i,\ \theta_j(k)=-k</span></span>
-  <p class="trn">Kurallar: <span class="mx">ij=k,\ jk=i,\ ki=j</span> (döngüsel sıra), ters sırada eksi işaret.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\theta_j(x)=jxj^{-1}</span>. Önce <span class="mx">j^{-1}</span>, sonra soldan sağa çarp. Kurallar: <span class="mx">ij=k</span>, <span class="mx">jk=i</span>, <span class="mx">ki=j</span>; ters sırada eksi.</p>
+<div class="steps ayr">
+<b>The inverse of <span class="mx">j</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">j(-j)=-j^2=-(-1)=1\Rightarrow j^{-1}=-j</span></span><span class="zs"><span class="mx">j^2=-1</span></span>
+</div>
+</div>
+
+<b><span class="mx">\theta_j(i)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\theta_j(i)=j\,i\,(-j)=(ji)(-j)</span></span><span class="zs">definition</span>
+<span class="zf dv"><span class="mx">=(-k)(-j)=kj</span></span><span class="zs"><span class="mx">ji=-k</span> (reverse of <span class="mx">ij=k</span>)</span>
+<span class="zf dv"><span class="mx">=-i</span></span><span class="zs"><span class="mx">kj=-i</span> (reverse of <span class="mx">jk=i</span>)</span>
+</div>
+</div>
+
+<b><span class="mx">\theta_j(k)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\theta_j(k)=j\,k\,(-j)=(jk)(-j)</span></span><span class="zs">definition</span>
+<span class="zf dv"><span class="mx">=i(-j)=-ij=-k</span></span><span class="zs"><span class="mx">jk=i</span>, <span class="mx">ij=k</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">\theta_j(i)=-i,\ \theta_j(k)=-k</span></span></p>
+<p class="trn">Kontrol: <span class="mx">\theta_j</span> homomorfizma, <span class="mx">\theta_j(i)\theta_j(j)=(-i)j=-k=\theta_j(k)</span> ✓.</p></div></details></div>
   <div class="pq"><span class="no">A5.</span>Show: <span class="mx">\theta_a=\mathrm{id}_G\iff a\in Z(G)</span>. <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Unfold</b><div><span class="mx">\theta_a=\mathrm{id}\iff aga^{-1}=g\ \ \forall g\in G</span>.</div>
-  <b>Multiply by <span class="mx">a</span> on the right</b><div><span class="mx">\iff ag=ga\ \ \forall g\in G\iff a\in Z(G)</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Bu, <span class="mx">a\mapsto\theta_a</span> homomorfizmasının çekirdeğinin <span class="mx">Z(G)</span> olduğunu söylüyor; sonuç teoreminin kalbi bu.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İki tarafı da “her <span class="mx">g</span> için” cümlesine aç; aradaki tek adım sağdan <span class="mx">a</span> ile çarpmak.</p>
+<div class="steps ayr">
+<b>Unfold</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\theta_a=\mathrm{id}_G\iff\theta_a(g)=g</span> for all <span class="mx">g\in G</span></span><span class="zs">two maps are equal iff they agree everywhere</span>
+<span class="zf dv"><span class="mx">\iff aga^{-1}=g</span> for all <span class="mx">g\in G</span></span><span class="zs">definition of <span class="mx">\theta_a</span></span>
+<span class="zf dv"><span class="mx">\iff ag=ga</span> for all <span class="mx">g\in G</span></span><span class="zs">multiply by <span class="mx">a</span> on the right (reversible)</span>
+<span class="zf dv"><span class="mx">\iff a\in Z(G)</span></span><span class="zs">definition of the center</span>
+</div>
+<p>∎</p>
+<p class="nd">Bu, <span class="mx">a\mapsto\theta_a</span> homomorfizmasının çekirdeğinin <span class="mx">Z(G)</span> olduğunu söylüyor. F.I.T. ile <span class="mx">G/Z(G)\simeq\operatorname{Inn}(G)</span> buradan çıkıyor.</p>
+</div></div></div></details></div>
   <div class="pq"><span class="no">A6.</span>Find <span class="mx">\operatorname{Inn}(D_8)</span> up to isomorphism. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Center</b><div><span class="mx">Z(D_8)=\{e,a^2\}</span> (1.11.2, D2).</div>
-  <b>Quotient</b><div><span class="mx">|D_8/Z|=4</span>, cosets <span class="mx">Z,\ aZ,\ bZ,\ abZ</span>.</div>
-  <b>Squares</b><div><span class="mx">(aZ)^2=a^2Z=Z</span>; <span class="mx">(bZ)^2=b^2Z=Z</span>; <span class="mx">(abZ)^2=(ab)^2Z=Z</span>, since <span class="mx">ba=a^3b</span> gives <span class="mx">(ab)^2=a(ba)b=a\,a^3b\,b=a^4b^2=e</span>.</div>
-  <b>Conclude</b><div>Every non-identity element has order 2 ⇒ <span class="mx">V_4</span>.</div></div>
-  <span class="ans"><span class="mx">\operatorname{Inn}(D_8)\simeq V_4</span></span>
-  <p class="trn">İlginç: <span class="mx">D_8</span> ile <span class="mx">Q_8</span> izomorf değil ama iç otomorfizma grupları aynı (<span class="mx">V_4</span>).</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\operatorname{Inn}(D_8)\simeq D_8/Z(D_8)</span>. Bölüm 4 elemanlı: <span class="mx">\Z_4</span> ya da <span class="mx">V_4</span>. Kosetlerin karelerine bakmak karar verdirir.</p>
+<div class="steps ayr">
+<b>The center</b><div>
+<p><span class="mx">Z=Z(D_8)=\{e,a^2\}</span> (1.11.2, D2), so <span class="mx">|D_8/Z|=\dfrac82=4</span>, with cosets <span class="mx">Z,\ aZ,\ bZ,\ abZ</span>.</p>
+</div>
+
+<b>Square each coset</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(aZ)^2=a^2Z=Z</span></span><span class="zs"><span class="mx">a^2\in Z</span></span>
+<span class="zf"><span class="mx">(bZ)^2=b^2Z=Z</span></span><span class="zs"><span class="mx">b^2=e</span></span>
+<span class="zf"><span class="mx">(ab)^2=a(ba)b=a(a^3b)b</span></span><span class="zs"><span class="mx">ba=a^3b</span></span>
+<span class="zf dv"><span class="mx">=a^4b^2=e</span></span><span class="zs">so <span class="mx">(abZ)^2=Z</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<p>No element of order <span class="mx">4</span>, so the group of order <span class="mx">4</span> is not cyclic: it is <span class="mx">V_4</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\operatorname{Inn}(D_8)\simeq V_4</span></span></p>
+<p class="nd">Kısa yol: <span class="mx">D_8</span> değişmeli değil, o hâlde <span class="mx">D_8/Z</span> devirli olamaz (1.7). 4 elemanlı ve devirli değilse <span class="mx">V_4</span>.</p>
+<p class="trn"><span class="mx">\operatorname{Inn}(Q_8)</span> da <span class="mx">V_4</span>; iç otomorfizma grupları aynı, ama <span class="mx">D_8\not\simeq Q_8</span>.</p></div></details></div>
   <div class="pq"><span class="no">A7.</span>Find <span class="mx">|\operatorname{Inn}(S_4)|</span> and <span class="mx">|\operatorname{Inn}(\Z_{12})|</span>. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Formula</b><div><span class="mx">\operatorname{Inn}(G)\simeq G/Z(G)\Rightarrow|\operatorname{Inn}(G)|=[G:Z(G)]</span>.</div>
-  <b><span class="mx">S_4</span></b><div><span class="mx">Z(S_4)=\{(1)\}</span>: a non-identity permutation moves some <span class="mx">i</span> to <span class="mx">j\ne i</span>, and does not commute with a suitable transposition. So <span class="mx">|\operatorname{Inn}(S_4)|=24</span>.</div>
-  <b><span class="mx">\Z_{12}</span></b><div>commutative: <span class="mx">Z=\Z_{12}</span>, <span class="mx">|\operatorname{Inn}|=1</span>.</div></div>
-  <span class="ans"><span class="mx">24</span> and <span class="mx">1</span></span>
-  <p class="trn">Değişmeli grupta eşlenik almak hiçbir şeyi değiştirmez: tek iç otomorfizma birim.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\operatorname{Inn}(G)\simeq G/Z(G)</span> olduğundan <span class="mx">|\operatorname{Inn}(G)|=[G:Z(G)]</span>. İş merkezi bulmaya kalıyor.</p>
+<div class="steps ayr">
+<b><span class="mx">S_4</span>: the center is trivial</b><div>
+<p>Let <span class="mx">\sigma\neq(1)</span>: <span class="mx">\sigma(i)=j\neq i</span> for some <span class="mx">i</span>. Choose <span class="mx">k\neq i,j</span> and <span class="mx">g=(j\,k)</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">(g\sigma)(i)=g(j)=k</span></span><span class="zs">first <span class="mx">\sigma</span>, then <span class="mx">g</span></span>
+<span class="zf"><span class="mx">(\sigma g)(i)=\sigma(i)=j</span></span><span class="zs"><span class="mx">g</span> fixes <span class="mx">i</span></span>
+</div>
+<p><span class="mx">k\neq j</span>, so <span class="mx">g\sigma\neq\sigma g</span> and <span class="mx">\sigma\notin Z(S_4)</span>. Hence <span class="mx">Z(S_4)=\{(1)\}</span> and</p>
+<div class="zn">
+<span class="zf"><span class="mx">|\operatorname{Inn}(S_4)|=\dfrac{24}1=24</span></span><span class="zs">the formula</span>
+</div>
+</div>
+
+<b><span class="mx">\Z_{12}</span></b><div>
+<p>Commutative, so <span class="mx">Z(\Z_{12})=\Z_{12}</span> and <span class="mx">|\operatorname{Inn}(\Z_{12})|=\dfrac{12}{12}=1</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">24</span> and <span class="mx">1</span></span></p>
+<p class="trn">Değişmeli grupta eşlenik almak hiçbir şeyi değiştirmez: tek iç otomorfizma birim fonksiyon.</p></div></details></div>
   <div class="pq"><span class="no">A8.</span>Let <span class="mx">\alpha\in\operatorname{Aut}(S_3)</span> be <span class="mx">\alpha=\theta_{(1\,2)}</span> and <span class="mx">a=(1\,2\,3)</span>. Check (iv): <span class="mx">\alpha\circ\theta_a\circ\alpha^{-1}=\theta_{\alpha(a)}</span> by computing <span class="mx">\alpha(a)</span>. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">\alpha(a)</span></b><div><span class="mx">(1\,2)(1\,2\,3)(1\,2)^{-1}=(1\,2)(1\,2\,3)(1\,2)</span>. Right to left: <span class="mx">1\to2\to3\to3</span>, <span class="mx">3\to3\to1\to2</span>, <span class="mx">2\to1\to2\to1</span>: <span class="mx">(1\,3\,2)</span>.</div>
-  <b>Left side</b><div>By (ii) and (iii): <span class="mx">\theta_{(1\,2)}\circ\theta_a\circ\theta_{(1\,2)}^{-1}=\theta_{(1\,2)}\circ\theta_a\circ\theta_{(1\,2)}=\theta_{(1\,2)a(1\,2)}=\theta_{(1\,3\,2)}</span>.</div>
-  <b>Right side</b><div><span class="mx">\theta_{\alpha(a)}=\theta_{(1\,3\,2)}</span> ✓</div></div>
-  <span class="ans">both sides equal <span class="mx">\theta_{(1\,3\,2)}</span></span>
-  <p class="trn">Eşlenik alırken döngüdeki sayıların adı değişir: <span class="mx">(1\,2)</span> ile eşlenik, döngüde 1 ile 2'yi yer değiştirir: <span class="mx">(1\,2\,3)\to(2\,1\,3)=(1\,3\,2)</span>.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İki tarafı ayrı ayrı bir <span class="mx">\theta_{?}</span> olarak yaz. Araçlar: <span class="mx">\theta_x\circ\theta_y=\theta_{xy}</span> ve <span class="mx">\theta_x^{-1}=\theta_{x^{-1}}</span>.</p>
+<div class="steps ayr">
+<b><span class="mx">\alpha(a)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\alpha(a)=(1\,2)(1\,2\,3)(1\,2)^{-1}</span></span><span class="zs"><span class="mx">\alpha=\theta_{(1\,2)}</span></span>
+<span class="zf dv"><span class="mx">=(2\,1\,3)=(1\,3\,2)</span></span><span class="zs">apply <span class="mx">(1\,2)</span> to the entries; start from <span class="mx">1</span></span>
+</div>
+</div>
+
+<b>Left side</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\alpha\theta_a\alpha^{-1}=\theta_{(1\,2)}\theta_a\theta_{(1\,2)}^{-1}</span></span><span class="zs"><span class="mx">\alpha=\theta_{(1\,2)}</span></span>
+<span class="zf dv"><span class="mx">=\theta_{(1\,2)}\theta_a\theta_{(1\,2)}</span></span><span class="zs"><span class="mx">\theta_x^{-1}=\theta_{x^{-1}}</span> and <span class="mx">(1\,2)^{-1}=(1\,2)</span></span>
+<span class="zf dv"><span class="mx">=\theta_{(1\,2)a(1\,2)}</span></span><span class="zs"><span class="mx">\theta_x\theta_y=\theta_{xy}</span>, twice</span>
+<span class="zf dv"><span class="mx">=\theta_{(1\,3\,2)}</span></span><span class="zs">the product computed above</span>
+</div>
+</div>
+
+<b>Right side</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\theta_{\alpha(a)}=\theta_{(1\,3\,2)}</span> ✓</span><span class="zs"><span class="mx">\alpha(a)=(1\,3\,2)</span></span>
+</div>
+</div></div>
+<p><span class="ans">both sides equal <span class="mx">\theta_{(1\,3\,2)}</span></span></p>
+<p class="nd">(iv), <span class="mx">\operatorname{Inn}(G)\trianglelefteq\operatorname{Aut}(G)</span> ispatının tek satırı: iç otomorfizmanın eşleniği yine bir iç otomorfizma.</p></div></details></div>
   </div>
 
   <div class="box tr"><span class="lab">Türkçe özet — 1.10</span>

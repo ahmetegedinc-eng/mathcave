@@ -141,25 +141,112 @@
 
   <div class="box prac"><span class="lab">Practice — definition and kinds</span>
   <div class="pq"><span class="no">H1.</span>Which of these are homomorphisms <span class="mx">(\Z,+)\to(\Z,+)</span>? (a) <span class="mx">f(a)=3a</span> (b) <span class="mx">g(a)=a+3</span> (c) <span class="mx">h(a)=a^2</span> <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>(a)</b><div><span class="mx">f(a+b)=3a+3b=f(a)+f(b)</span> ✓</div>
-  <b>(b)</b><div><span class="mx">g(0+0)=3</span>, <span class="mx">g(0)+g(0)=6</span> ✗</div>
-  <b>(c)</b><div><span class="mx">h(1+1)=4</span>, <span class="mx">h(1)+h(1)=2</span> ✗</div></div>
-  <span class="ans">only (a)</span>
-  <p class="trn">“Değil” demek için tek bir karşı örnek yeter, “evet” demek için ise keyfi <span class="mx">a,b</span> ile genel hesap gerekir.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İşlem iki tarafta da toplama. Her fonksiyon için tek soru: <span class="mx">f(a+b)=f(a)+f(b)</span> mi? “Evet” için keyfî <span class="mx">a,b</span>, “hayır” için tek bir sayı örneği.</p>
+<div class="steps ayr">
+<b>(a) <span class="mx">f(a)=3a</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(a+b)=3(a+b)</span></span><span class="zs">definition of <span class="mx">f</span>, applied to <span class="mx">a+b</span></span>
+<span class="zf dv"><span class="mx">=3a+3b</span></span><span class="zs">distribute</span>
+<span class="zf dv"><span class="mx">=f(a)+f(b)</span> ✓</span><span class="zs">definition of <span class="mx">f</span>, read backwards</span>
+</div>
+</div>
+
+<b>(b) <span class="mx">g(a)=a+3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g(0+0)=g(0)=3</span></span><span class="zs">left side</span>
+<span class="zf"><span class="mx">g(0)+g(0)=3+3=6</span></span><span class="zs">right side: <span class="mx">3\neq6</span> ✗</span>
+</div>
+<p class="nd">Hızlı test: homomorfizma birimi birime götürür. <span class="mx">g(0)=3\neq0</span>, daha baştan elendi.</p>
+</div>
+
+<b>(c) <span class="mx">h(a)=a^2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">h(1+1)=2^2=4</span></span><span class="zs">left side</span>
+<span class="zf"><span class="mx">h(1)+h(1)=1+1=2</span></span><span class="zs">right side: <span class="mx">4\neq2</span> ✗</span>
+</div>
+<p class="nd"><span class="mx">h(0)=0</span> olduğu için hızlı test burada yetmedi. <span class="mx">f(e)=e_1</span> gerekli bir koşul, yeterli değil.</p>
+</div></div>
+<p><span class="ans">only (a)</span></p></div></details></div>
   <div class="pq"><span class="no">H2.</span>Let <span class="mx">n\in\Z</span> be fixed and <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=a^n</span>. Show that <span class="mx">f</span> is a homomorphism. For which <span class="mx">n</span> is it a monomorphism? <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Homomorphism</b><div><span class="mx">f(ab)=(ab)^n=a^nb^n=f(a)f(b)</span>, using that <span class="mx">\R^*</span> is commutative.</div>
-  <b><span class="mx">n</span> even</b><div><span class="mx">f(-1)=1=f(1)</span>, not one-one (also <span class="mx">n=0</span>).</div>
-  <b><span class="mx">n</span> odd</b><div><span class="mx">a\mapsto a^n</span> is strictly increasing on <span class="mx">\R</span>, so one-one.</div></div>
-  <span class="ans">homomorphism for every <span class="mx">n</span>; monomorphism ⇔ <span class="mx">n</span> odd</span>
-  <p class="trn"><span class="mx">(ab)^n=a^nb^n</span> eşitliği değişmeli grupta doğru. Değişmeli olmayan grupta genelde yanlış, o yüzden <span class="mx">a\mapsto a^n</span> her grupta homomorfizma olmayabilir.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Önce tanımı aç: <span class="mx">(ab)^n=a^nb^n</span> mi? Sonra birebirlik: <span class="mx">a^n=1</span> denkleminin <span class="mx">1</span>’den başka çözümü var mı (çekirdek)?</p>
+<div class="steps ayr">
+<b>Homomorphism</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(ab)=(ab)^n</span></span><span class="zs">definition of <span class="mx">f</span></span>
+<span class="zf dv"><span class="mx">=a^nb^n</span></span><span class="zs"><span class="mx">\R^*</span> is commutative: collect the <span class="mx">a</span>’s and the <span class="mx">b</span>’s</span>
+<span class="zf dv"><span class="mx">=f(a)f(b)</span></span><span class="zs">definition of <span class="mx">f</span></span>
+</div>
+<p>This works for every <span class="mx">n\in\Z</span>.</p>
+</div>
+
+<b><span class="mx">n</span> even: not one-one</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(-1)=(-1)^n=1=f(1)</span></span><span class="zs">two different elements with the same image</span>
+</div>
+<p>(<span class="mx">n=0</span> is even too: then <span class="mx">f(a)=1</span> for all <span class="mx">a</span>.)</p>
+</div>
+
+<b><span class="mx">n</span> odd: one-one</b><div>
+<p>Find the kernel: <span class="mx">a^n=1</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|a|^n=|a^n|=1\Rightarrow|a|=1</span></span><span class="zs"><span class="mx">n\neq0</span>, and <span class="mx">|a|\gt 0</span></span>
+<span class="zf"><span class="mx">a=-1</span> is excluded: <span class="mx">(-1)^n=-1\neq1</span></span><span class="zs"><span class="mx">n</span> is odd</span>
+</div>
+<p>So <span class="mx">a=1</span>, <span class="mx">\operatorname{Ker}f=\{1\}</span>, and <span class="mx">f</span> is one-one (1.9.3).</p>
+</div></div>
+<p><span class="ans">homomorphism for every <span class="mx">n</span>; monomorphism <span class="mx">\iff n</span> odd</span></p>
+<p class="trn"><span class="mx">(ab)^n=a^nb^n</span> değişmeli grupta doğru, değişmeli olmayanda genelde yanlış. O yüzden <span class="mx">a\mapsto a^n</span> her grupta homomorfizma değildir.</p></div></details></div>
   <div class="pq"><span class="no">H3.</span>Let <span class="mx">G</span> be a group and <span class="mx">f:G\to G</span>, <span class="mx">f(a)=a^{-1}</span>. Prove: <span class="mx">f</span> is a homomorphism <span class="mx">\iff</span> <span class="mx">G</span> is commutative. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Two sides</b><div><span class="mx">f(ab)=(ab)^{-1}=b^{-1}a^{-1}</span> and <span class="mx">f(a)f(b)=a^{-1}b^{-1}</span>.</div>
-  <b>(⇐)</b><div>If <span class="mx">G</span> is commutative, <span class="mx">b^{-1}a^{-1}=a^{-1}b^{-1}</span>, so <span class="mx">f(ab)=f(a)f(b)</span>.</div>
-  <b>(⇒)</b><div>For all <span class="mx">a,b</span>: <span class="mx">b^{-1}a^{-1}=a^{-1}b^{-1}</span>. Take inverses: <span class="mx">ab=ba</span>.</div></div>
-  <p class="trn">Tersini almak sırayı değiştirir: <span class="mx">(ab)^{-1}=b^{-1}a^{-1}</span>. Sıranın önemli olmaması tam olarak değişmelilik demek. <span class="mx">S_3</span>'te <span class="mx">a=(1\,2)</span>, <span class="mx">b=(1\,3)</span> ile eşitlik bozulur.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İki tarafı ayrı ayrı hesapla: <span class="mx">f(ab)</span> ve <span class="mx">f(a)f(b)</span>. Aralarındaki tek fark <b>sıra</b>. Sıranın önemsiz olması = değişmelilik.</p>
+<div class="steps ayr">
+<b>Compute both sides</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(ab)=(ab)^{-1}=b^{-1}a^{-1}</span></span><span class="zs">the inverse of a product: the order is reversed</span>
+<span class="zf"><span class="mx">f(a)f(b)=a^{-1}b^{-1}</span></span><span class="zs">definition of <span class="mx">f</span></span>
+</div>
+</div>
+
+<b>(⇐) Let <span class="mx">G</span> be commutative</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">b^{-1}a^{-1}=a^{-1}b^{-1}</span></span><span class="zs">any two elements commute</span>
+</div>
+<p>So <span class="mx">f(ab)=f(a)f(b)</span>: <span class="mx">f</span> is a homomorphism.</p>
+</div>
+
+<b>(⇒) Let <span class="mx">f</span> be a homomorphism</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">b^{-1}a^{-1}=a^{-1}b^{-1}</span> for all <span class="mx">a,b</span></span><span class="zs"><span class="mx">f(ab)=f(a)f(b)</span></span>
+<span class="zf"><span class="mx">(b^{-1}a^{-1})^{-1}=(a^{-1}b^{-1})^{-1}</span></span><span class="zs">take the inverse of both sides</span>
+<span class="zf"><span class="mx">ab=ba</span></span><span class="zs"><span class="mx">(xy)^{-1}=y^{-1}x^{-1}</span> and <span class="mx">(a^{-1})^{-1}=a</span></span>
+</div>
+<p>So <span class="mx">G</span> is commutative. ∎</p>
+<p class="nd">Bilgi <span class="mx">a^{-1},b^{-1}</span> hakkında, istediğimiz <span class="mx">a,b</span> hakkında. Tersleri yok etmenin yolu iki tarafın tersini almak.</p>
+</div></div>
+<p class="trn"><span class="mx">S_3</span>’te <span class="mx">a=(1\,2)</span>, <span class="mx">b=(1\,3)</span> ile eşitlik bozulur; orada <span class="mx">f</span> homomorfizma değil.</p></div></details></div>
   <div class="pq"><span class="no">H4.</span>Show that <span class="mx">(\Z,+)\simeq(2\Z,+)</span>: a group can be isomorphic to a proper subgroup of itself. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">f:\Z\to2\Z</span>, <span class="mx">f(a)=2a</span>. Homomorphism: <span class="mx">2(a+b)=2a+2b</span>. One-one: <span class="mx">2a=2b\Rightarrow a=b</span>. Onto: every element of <span class="mx">2\Z</span> is <span class="mx">2k=f(k)</span>. <span class="ans">isomorphism</span>
-  <p class="trn">Sonsuz gruplarda bu olabilir. Sonlu bir grup kendi öz alt grubuna izomorf olamaz, çünkü izomorfizma birebir ve örten olduğundan eleman sayısı aynı olmalı.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İzomorfizma göstermek dört iş: fonksiyonu yaz, homomorfizma, birebir, örten. <span class="mx">\Z</span>’den çiftlere en doğal fonksiyon “2 ile çarp”.</p>
+<div class="steps ayr">
+<b>The map</b><div>
+<p><span class="mx">f:\Z\to2\Z</span>, <span class="mx">f(a)=2a</span>. The value <span class="mx">2a</span> is even, so it is in <span class="mx">2\Z</span> ✓.</p>
+</div>
+
+<b>Homomorphism</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(a+b)=2(a+b)=2a+2b=f(a)+f(b)</span></span><span class="zs">distribute</span>
+</div>
+</div>
+
+<b>One-one</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(a)=f(b)\Rightarrow2a=2b\Rightarrow a=b</span></span><span class="zs">divide by <span class="mx">2</span></span>
+</div>
+</div>
+
+<b>Onto</b><div>
+<p>Let <span class="mx">y\in2\Z</span>. <span class="mx">y=2k</span> for some <span class="mx">k\in\Z</span>, so <span class="mx">y=f(k)</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">f(a)=2a</span> is an isomorphism, so <span class="mx">\Z\simeq2\Z</span></span></p>
+<p class="trn">Bu yalnızca sonsuz gruplarda olabilir. Sonlu bir grup öz alt grubuna izomorf olamaz: izomorfizma eleman sayısını korur.</p></div></details></div>
   </div>
 
   <!-- ============================================================ 1.9.2 -->
@@ -415,20 +502,85 @@
 
   <div class="box prac"><span class="lab">Practice — properties</span>
   <div class="pq"><span class="no">P1.</span><span class="mx">f:G\to G_1</span> is a homomorphism and <span class="mx">o(a)=10</span>. Which values are possible for <span class="mx">o(f(a))</span>: <span class="mx">1,2,4,5,10</span>? <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner">By (6), <span class="mx">o(f(a))\mid10</span>. <span class="ans"><span class="mx">1,2,5,10</span> (not <span class="mx">4</span>)</span>
-  <p class="trn"><span class="mx">1</span> de mümkün: aşikâr homomorfizmada her elemanın görüntüsü birimdir.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">1.9.2’deki (6): <span class="mx">o(f(a))\mid o(a)</span>. Bölenleri işaretle.</p>
+<div class="steps ayr">
+<b>Why the order divides <span class="mx">10</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(a)^{10}=f(a^{10})=f(e)=e_1</span></span><span class="zs"><span class="mx">a^{10}=e</span></span>
+<span class="zf"><span class="mx">\Rightarrow o(f(a))\mid10</span></span><span class="zs">1.1: <span class="mx">x^m=e\Rightarrow o(x)\mid m</span></span>
+</div>
+</div>
+
+<b>Check the list</b><div>
+<p>Divisors of <span class="mx">10</span>: <span class="mx">1,2,5,10</span>. But <span class="mx">4\nmid10</span>.</p>
+</div>
+
+<b>All four really occur</b><div>
+<p>For <span class="mx">f:\Z_{10}\to\Z_{10}</span>, <span class="mx">f(\overline x)=\overline{mx}</span> and <span class="mx">a=\overline1</span>, <span class="mx">f(a)=\overline m</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">m=0,5,2,1</span> give <span class="mx">o(\overline m)=1,2,5,10</span></span><span class="zs"><span class="mx">o(\overline m)=10/\gcd(10,m)</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">1,2,5,10</span> (not <span class="mx">4</span>)</span></p></div></details></div>
   <div class="pq"><span class="no">P2.</span>How many homomorphisms <span class="mx">f:\Z_6\to\Z_4</span> are there? <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Determined by <span class="mx">f(\overline1)</span></b><div><span class="mx">\Z_6=\langle\overline1\rangle</span>, so <span class="mx">f(\overline k)=k\cdot x</span> where <span class="mx">x=f(\overline1)\in\Z_4</span>.</div>
-  <b>Order condition</b><div><span class="mx">o(x)\mid6</span> by (6) and <span class="mx">o(x)\mid4</span> by Lagrange in <span class="mx">\Z_4</span>, so <span class="mx">o(x)\in\{1,2\}</span>, i.e. <span class="mx">x\in\{\overline0,\overline2\}</span>.</div>
-  <b>Well-defined</b><div><span class="mx">\overline k=\overline l</span> in <span class="mx">\Z_6</span> means <span class="mx">6\mid k-l</span>; then <span class="mx">kx-lx=(k-l)x=0</span> in <span class="mx">\Z_4</span> because <span class="mx">6x=0</span> for <span class="mx">x=\overline0,\overline2</span>. Hom: <span class="mx">(k+l)x=kx+lx</span>.</div></div>
-  <span class="ans">2 homomorphisms: <span class="mx">\overline k\mapsto\overline0</span> and <span class="mx">\overline k\mapsto\overline{2k}</span></span>
-  <p class="trn">Devirli gruptan homomorfizma saymak: üretecin görüntüsünü seç, mertebesi hem kaynaktaki mertebeyi hem de hedef grubun mertebesini bölmeli.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Devirli gruptan çıkan homomorfizma, <b>üretecin görüntüsüyle</b> tamamen belirlidir. O hâlde soru: <span class="mx">f(\overline1)=x</span> için <span class="mx">\Z_4</span>’te kaç uygun seçim var?</p>
+<div class="steps ayr">
+<b>Everything is determined by <span class="mx">x=f(\overline1)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(\overline k)=f(\overline1+\cdots+\overline1)=k\,x</span></span><span class="zs"><span class="mx">k</span> terms; <span class="mx">f</span> is a homomorphism</span>
+</div>
+</div>
+
+<b>Which <span class="mx">x\in\Z_4</span> are allowed?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">o(x)\mid o(\overline1)=6</span></span><span class="zs">the order of the image divides the order</span>
+<span class="zf"><span class="mx">o(x)\mid4</span></span><span class="zs">Lagrange in <span class="mx">\Z_4</span></span>
+<span class="zf"><span class="mx">\Rightarrow o(x)\mid\gcd(6,4)=2</span></span><span class="zs">both conditions</span>
+<span class="zf"><span class="mx">\Rightarrow x\in\{\overline0,\overline2\}</span></span><span class="zs">the elements of <span class="mx">\Z_4</span> of order <span class="mx">1</span> or <span class="mx">2</span></span>
+</div>
+<p class="nd">Bu yalnızca <b>gerekli</b> koşul: en fazla iki aday. İkisinin de gerçekten çalıştığını göstermemiz lazım.</p>
+</div>
+
+<b>Both choices work</b><div>
+<p>Well-defined: let <span class="mx">\overline k=\overline l</span> in <span class="mx">\Z_6</span>, i.e. <span class="mx">6\mid k-l</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">kx-lx=(k-l)x=\overline0</span></span><span class="zs"><span class="mx">6x=\overline0</span> for <span class="mx">x=\overline0,\overline2</span> (<span class="mx">6\cdot2=12\equiv0</span> mod <span class="mx">4</span>)</span>
+</div>
+<p>Homomorphism:</p>
+<div class="zn">
+<span class="zf"><span class="mx">f(\overline k+\overline l)=(k+l)x=kx+lx=f(\overline k)+f(\overline l)</span></span><span class="zs">rules for multiples</span>
+</div>
+</div></div>
+<p><span class="ans">2 homomorphisms: <span class="mx">\overline k\mapsto\overline0</span> and <span class="mx">\overline k\mapsto\overline{2k}</span></span></p>
+<p class="trn">Genel sonuç: <span class="mx">\Z_n\to\Z_m</span> homomorfizmalarının sayısı <span class="mx">\gcd(n,m)</span>’dir. Burada <span class="mx">\gcd(6,4)=2</span> ✓.</p></div></details></div>
   <div class="pq"><span class="no">P3.</span>Let <span class="mx">f:G\to G_1</span> be an <b>epimorphism</b> and <span class="mx">H\trianglelefteq G</span>. Prove that <span class="mx">f(H)\trianglelefteq G_1</span>. Show by an example that “onto” is needed. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Subgroup</b><div><span class="mx">f(H)\le G_1</span> by (3).</div>
-  <b>Take</b><div><span class="mx">y\in G_1</span>, <span class="mx">x\in f(H)</span>. Since <span class="mx">f</span> is onto, <span class="mx">y=f(g)</span>; also <span class="mx">x=f(h)</span>, <span class="mx">h\in H</span>.</div>
-  <b>Conjugate</b><div><span class="mx">yxy^{-1}=f(g)f(h)f(g)^{-1}=f(ghg^{-1})\in f(H)</span>, because <span class="mx">ghg^{-1}\in H</span>.</div>
-  <b>Counterexample</b><div><span class="mx">H=G=\langle(1\,2)\rangle</span>, <span class="mx">f</span> = inclusion into <span class="mx">S_3</span>. <span class="mx">H\trianglelefteq G</span>, but <span class="mx">\langle(1\,2)\rangle</span> is not normal in <span class="mx">S_3</span>.</div></div>
-  <p class="trn">Örtenlik, <span class="mx">G_1</span>'in her elemanını <span class="mx">f(g)</span> diye yazabilmek için lazım. Örten değilse görüntü dışındaki elemanlarla eşlenik almayı kontrol edemeyiz.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Normallik için <span class="mx">y\in G_1</span>, <span class="mx">x\in f(H)</span> al, <span class="mx">yxy^{-1}\in f(H)</span> göster. <span class="mx">y</span>’yi <span class="mx">f(g)</span> diye yazabilirsek hesap <span class="mx">G</span>’ye taşınır ve <span class="mx">H</span>’nin normalliği işi bitirir. <span class="mx">y=f(g)</span> yazabilmek = örtenlik.</p>
+<div class="steps ayr">
+<b>Set up</b><div>
+<p><span class="mx">f(H)\le G_1</span> (1.9.2, (3)). Let <span class="mx">y\in G_1</span>, <span class="mx">x\in f(H)</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">y=f(g)</span> for some <span class="mx">g\in G</span></span><span class="zs"><span class="mx">f</span> is onto</span>
+<span class="zf"><span class="mx">x=f(h)</span> for some <span class="mx">h\in H</span></span><span class="zs">meaning of <span class="mx">x\in f(H)</span></span>
+</div>
+</div>
+
+<b>Conjugate</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">yxy^{-1}=f(g)f(h)f(g)^{-1}</span></span><span class="zs">substitute</span>
+<span class="zf dv"><span class="mx">=f(g)f(h)f(g^{-1})</span></span><span class="zs"><span class="mx">f(g)^{-1}=f(g^{-1})</span></span>
+<span class="zf dv"><span class="mx">=f(ghg^{-1})</span></span><span class="zs"><span class="mx">f</span> is a homomorphism</span>
+<span class="zf dv"><span class="mx">\in f(H)</span></span><span class="zs"><span class="mx">ghg^{-1}\in H</span>, since <span class="mx">H\trianglelefteq G</span></span>
+</div>
+<p>So <span class="mx">f(H)\trianglelefteq G_1</span>. ∎</p>
+</div>
+
+<b>Without “onto” it fails</b><div>
+<p>Let <span class="mx">G=H=\langle(1\,2)\rangle</span>, <span class="mx">G_1=S_3</span>, <span class="mx">f(x)=x</span> (inclusion). <span class="mx">H\trianglelefteq G</span> (it is all of <span class="mx">G</span>), but</p>
+<div class="zn">
+<span class="zf"><span class="mx">(1\,3)(1\,2)(1\,3)^{-1}=(2\,3)\notin f(H)</span></span><span class="zs">so <span class="mx">f(H)</span> is not normal in <span class="mx">S_3</span></span>
+</div>
+<p class="nd">Karşı örnekte bozan eleman <span class="mx">(1\,3)</span>, görüntünün <b>dışında</b>. İspatta “<span class="mx">y=f(g)</span>” diyemediğimiz elemanlar tam bunlar.</p>
+</div></div></div></details></div>
   </div>
 
   <!-- ============================================================ 1.9.3 -->
@@ -628,21 +780,84 @@
 
   <div class="box prac"><span class="lab">Practice — kernels</span>
   <div class="pq"><span class="no">K1.</span>Find the kernel of <span class="mx">f:(\R^*,\cdot)\to(\R^*,\cdot)</span>, <span class="mx">f(a)=|a|</span>. Is <span class="mx">f</span> one-one? <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner">The identity of <span class="mx">(\R^*,\cdot)</span> is <span class="mx">1</span>: <span class="mx">|a|=1\iff a=\pm1</span>. <span class="ans"><span class="mx">\operatorname{Ker}f=\{1,-1\}</span>, not one-one</span>
-  <p class="trn">Çarpma grubunda birim <span class="mx">0</span> değil <span class="mx">1</span>. Çekirdek iki elemanlı olduğu için <span class="mx">f</span> her görüntüyü tam iki elemandan alıyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Çekirdek: görüntüsü hedefin <b>birimi</b> olanlar. Hedef çarpma grubu, birimi <span class="mx">1</span>.</p>
+<div class="steps ayr">
+<b>Solve <span class="mx">f(a)=1</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|a|=1\iff a=1</span> or <span class="mx">a=-1</span></span><span class="zs">two numbers have absolute value <span class="mx">1</span></span>
+</div>
+<p>So <span class="mx">\operatorname{Ker}f=\{1,-1\}</span>.</p>
+</div>
+
+<b>One-one?</b><div>
+<p><span class="mx">f</span> is one-one iff <span class="mx">\operatorname{Ker}f=\{1\}</span> (1.9.3). Here the kernel has two elements: not one-one. Directly: <span class="mx">f(2)=2=f(-2)</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\operatorname{Ker}f=\{1,-1\}</span>, not one-one</span></p>
+<p class="trn">Çekirdek 2 elemanlı olduğu için her görüntü tam iki elemandan geliyor: <span class="mx">f(a)=f(-a)</span>.</p></div></details></div>
   <div class="pq"><span class="no">K2.</span><span class="mx">f:\Z_{12}\to\Z_{12}</span>, <span class="mx">f(\overline x)=\overline{3x}</span>. Show <span class="mx">f</span> is a homomorphism; find <span class="mx">\operatorname{Ker}f</span> and <span class="mx">f(\Z_{12})</span>. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Well-defined</b><div><span class="mx">12\mid x-y\Rightarrow12\mid3x-3y</span></div>
-  <b>Hom.</b><div><span class="mx">\overline{3(x+y)}=\overline{3x}+\overline{3y}</span></div>
-  <b>Kernel</b><div><span class="mx">12\mid3x\iff4\mid x</span>: <span class="mx">\{\overline0,\overline4,\overline8\}</span></div>
-  <b>Image</b><div><span class="mx">\{\overline0,\overline3,\overline6,\overline9\}</span></div></div>
-  <span class="ans"><span class="mx">\operatorname{Ker}f=\langle\overline4\rangle</span>, <span class="mx">f(\Z_{12})=\langle\overline3\rangle</span></span>
-  <p class="trn">Dikkat: <span class="mx">3\cdot4=12</span>, yani <span class="mx">|\operatorname{Ker}f|\cdot|f(G)|=|G|</span>. Bu tesadüf değil, 1.10'daki birinci izomorfizma teoreminin sonucu.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\Z_{12}</span>’nin elemanları sınıflar olduğu için önce “iyi tanımlı mı?” sorusu var. Sonra homomorfizma, sonra <span class="mx">\overline{3x}=\overline0</span> denklemi ve değerlerin listesi.</p>
+<div class="steps ayr">
+<b>Well-defined</b><div>
+<p>Let <span class="mx">\overline x=\overline y</span>, i.e. <span class="mx">12\mid x-y</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">12\mid3(x-y)=3x-3y\Rightarrow\overline{3x}=\overline{3y}</span></span><span class="zs">a multiple of a multiple of <span class="mx">12</span></span>
+</div>
+</div>
+
+<b>Homomorphism</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(\overline x+\overline y)=\overline{3(x+y)}=\overline{3x}+\overline{3y}</span></span><span class="zs">distribute</span>
+<span class="zf dv"><span class="mx">=f(\overline x)+f(\overline y)</span></span><span class="zs">definition of <span class="mx">f</span></span>
+</div>
+</div>
+
+<b>Kernel</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline{3x}=\overline0\iff12\mid3x</span></span><span class="zs">meaning of <span class="mx">\overline0</span> in <span class="mx">\Z_{12}</span></span>
+<span class="zf dv"><span class="mx">\iff4\mid x</span></span><span class="zs"><span class="mx">3x=12t\iff x=4t</span></span>
+</div>
+<p>So <span class="mx">\operatorname{Ker}f=\{\overline0,\overline4,\overline8\}=\langle\overline4\rangle</span>.</p>
+</div>
+
+<b>Image</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">x=0,1,2,3</span>: <span class="mx">\ \overline0,\overline3,\overline6,\overline9</span></span><span class="zs"><span class="mx">x=4</span> gives <span class="mx">\overline{12}=\overline0</span>: the values repeat</span>
+</div>
+<p>So <span class="mx">f(\Z_{12})=\langle\overline3\rangle</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\operatorname{Ker}f=\langle\overline4\rangle</span>, <span class="mx">\ f(\Z_{12})=\langle\overline3\rangle</span></span></p>
+<p class="trn"><span class="mx">|\operatorname{Ker}f|\cdot|f(G)|=3\cdot4=12=|G|</span>. Tesadüf değil: 1.10’daki birinci izomorfizma teoremi.</p></div></details></div>
   <div class="pq"><span class="no">K3.</span>Let <span class="mx">\operatorname{sgn}:S_n\to(\{1,-1\},\cdot)</span>, <span class="mx">\operatorname{sgn}\sigma=1</span> if <span class="mx">\sigma</span> is even and <span class="mx">-1</span> if odd (<span class="mx">n\ge2</span>). Show it is an epimorphism, find its kernel, and deduce <span class="mx">A_n\trianglelefteq S_n</span>. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Hom.</b><div>If <span class="mx">\sigma</span> is a product of <span class="mx">r</span> transpositions and <span class="mx">\tau</span> of <span class="mx">s</span>, then <span class="mx">\sigma\tau</span> is a product of <span class="mx">r+s</span>, so <span class="mx">\operatorname{sgn}(\sigma\tau)=(-1)^{r+s}=(-1)^r(-1)^s</span>.</div>
-  <b>Onto</b><div><span class="mx">\operatorname{sgn}(e)=1</span>, <span class="mx">\operatorname{sgn}(1\,2)=-1</span>.</div>
-  <b>Kernel</b><div>even permutations: <span class="mx">\operatorname{Ker}\operatorname{sgn}=A_n</span>.</div>
-  <b>Conclude</b><div>A kernel is normal, so <span class="mx">A_n\trianglelefteq S_n</span>.</div></div>
-  <p class="trn">Normal olduğunu göstermenin en kısa yolu çoğu zaman “bu bir homomorfizmanın çekirdeği” demektir: eşlenik hesabına gerek kalmaz.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İşareti transpozisyon sayısıyla yaz: <span class="mx">\operatorname{sgn}\sigma=(-1)^r</span>. Çarpınca sayılar toplanır. Sonra “çekirdek her zaman normaldir” cümlesi işi bitirir.</p>
+<div class="steps ayr">
+<b>A formula for sgn</b><div>
+<p>If <span class="mx">\sigma</span> is a product of <span class="mx">r</span> transpositions, then <span class="mx">\operatorname{sgn}\sigma=(-1)^r</span>: <span class="mx">r</span> even gives <span class="mx">1</span>, <span class="mx">r</span> odd gives <span class="mx">-1</span>. (Even/odd does not depend on how we write <span class="mx">\sigma</span>, 1.2.)</p>
+</div>
+
+<b>Homomorphism</b><div>
+<p>Let <span class="mx">\sigma</span> be a product of <span class="mx">r</span> and <span class="mx">\tau</span> of <span class="mx">s</span> transpositions. Writing them one after the other, <span class="mx">\sigma\tau</span> is a product of <span class="mx">r+s</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\operatorname{sgn}(\sigma\tau)=(-1)^{r+s}</span></span><span class="zs">the formula</span>
+<span class="zf dv"><span class="mx">=(-1)^r(-1)^s=\operatorname{sgn}\sigma\cdot\operatorname{sgn}\tau</span></span><span class="zs">rule of exponents</span>
+</div>
+</div>
+
+<b>Onto</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\operatorname{sgn}(1)=1</span>, <span class="mx">\ \operatorname{sgn}(1\,2)=-1</span></span><span class="zs"><span class="mx">n\ge2</span>, so <span class="mx">(1\,2)</span> exists; both values occur</span>
+</div>
+</div>
+
+<b>Kernel</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\operatorname{Ker}\operatorname{sgn}=\{\sigma\mid\operatorname{sgn}\sigma=1\}=A_n</span></span><span class="zs">the even permutations</span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<p>The kernel of a homomorphism is a normal subgroup (1.9.3), so <span class="mx">A_n\trianglelefteq S_n</span>. ∎</p>
+<p class="nd">Normal olduğunu göstermenin en kısa yolu çoğu zaman “bu bir homomorfizmanın çekirdeği” demektir; eşlenik hesabı gerekmez.</p>
+</div></div></div></details></div>
   </div>
 
   <!-- ============================================================ 1.9.4 -->
@@ -821,20 +1036,73 @@
 
   <div class="box prac"><span class="lab">Practice — isomorphisms</span>
   <div class="pq"><span class="no">I1.</span>Is <span class="mx">\Z_4\simeq\Z_2\times\Z_2</span>? <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner">In <span class="mx">\Z_2\times\Z_2</span> every element satisfies <span class="mx">x+x=0</span>, so all non-identity elements have order 2. In <span class="mx">\Z_4</span>, <span class="mx">o(\overline1)=4</span>. Orders are preserved, (3). <span class="ans">No</span>
-  <p class="trn">İkisi de 4 elemanlı ve değişmeli, ama eleman mertebeleri farklı.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İzomorfizma eleman mertebelerini korur. Birinde olup diğerinde olmayan bir mertebe bul.</p>
+<div class="steps ayr">
+<b>In <span class="mx">\Z_4</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline1,\overline2,\overline3,\overline4=\overline0</span></span><span class="zs"><span class="mx">o(\overline1)=4</span></span>
+</div>
+</div>
+
+<b>In <span class="mx">\Z_2\times\Z_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(a,b)+(a,b)=(2a,2b)=(\overline0,\overline0)</span></span><span class="zs"><span class="mx">2a=\overline0</span> for every <span class="mx">a\in\Z_2</span></span>
+</div>
+<p>So every element has order <span class="mx">1</span> or <span class="mx">2</span>; there is none of order <span class="mx">4</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p>An isomorphism <span class="mx">f</span> would give <span class="mx">o(f(\overline1))=4</span> in <span class="mx">\Z_2\times\Z_2</span>: impossible.</p>
+</div></div>
+<p><span class="ans">No</span></p>
+<p class="trn">İkisi de 4 elemanlı ve değişmeli; ayıran tek şey eleman mertebeleri.</p></div></details></div>
   <div class="pq"><span class="no">I2.</span>Show that <span class="mx">(\Q,+)\not\simeq(\Z,+)</span>. <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Plan</b><div><span class="mx">\Z=\langle1\rangle</span> is cyclic. By (5) it is enough to show <span class="mx">\Q</span> is not cyclic.</div>
-  <b>Suppose</b><div><span class="mx">\Q=\langle r\rangle</span>, <span class="mx">r\ne0</span>. Then every rational is <span class="mx">kr</span>, <span class="mx">k\in\Z</span>.</div>
-  <b>Contradiction</b><div><span class="mx">\tfrac r2=kr\Rightarrow k=\tfrac12\notin\Z</span>.</div></div>
-  <span class="ans"><span class="mx">\Q</span> is not cyclic, so <span class="mx">\Q\not\simeq\Z</span></span>
-  <p class="trn">Toplamsal grupta <span class="mx">\langle r\rangle=\{kr\mid k\in\Z\}</span>, yani “kuvvet” burada katı demek.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\Z</span> devirli. İzomorfizma devirliliği korur; o hâlde <span class="mx">\Q</span>’nun devirli <b>olmadığını</b> göstermek yeter. Çelişki: üretecin yarısı üretilemez.</p>
+<div class="steps ayr">
+<b>What to show</b><div>
+<p>If <span class="mx">\Q\simeq\Z</span>, then <span class="mx">\Q</span> would be cyclic (1.9.4, (5)). We show it is not.</p>
+</div>
+
+<b>Suppose <span class="mx">\Q=\langle r\rangle</span></b><div>
+<p><span class="mx">r\neq0</span>, since <span class="mx">\langle0\rangle=\{0\}</span>. In an additive group <span class="mx">\langle r\rangle=\{kr\mid k\in\Z\}</span>, so every rational number is <span class="mx">kr</span> with <span class="mx">k\in\Z</span>.</p>
+</div>
+
+<b>Contradiction</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\tfrac r2\in\Q\Rightarrow\tfrac r2=kr</span> for some <span class="mx">k\in\Z</span></span><span class="zs"><span class="mx">r</span> generates everything</span>
+<span class="zf"><span class="mx">k=\tfrac12\notin\Z</span> ✗</span><span class="zs">divide by <span class="mx">r\neq0</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">\Q</span> is not cyclic, so <span class="mx">\Q\not\simeq\Z</span></span></p></div></details></div>
   <div class="pq"><span class="no">I3.</span>Show that <span class="mx">(\R^*,\cdot)\not\simeq(\R,+)</span>, although <span class="mx">(\R^+,\cdot)\simeq(\R,+)</span>. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>In <span class="mx">\R^*</span></b><div><span class="mx">(-1)^2=1</span>, so <span class="mx">o(-1)=2</span>.</div>
-  <b>In <span class="mx">\R</span></b><div><span class="mx">nx=0</span> with <span class="mx">n\ge1</span> forces <span class="mx">x=0</span>: every non-identity element has infinite order.</div>
-  <b>Conclude</b><div>An isomorphism would send <span class="mx">-1</span> to an element of order 2 in <span class="mx">\R</span>, by (3). There is none.</div>
-  <b><span class="mx">\R^+</span></b><div><span class="mx">\ln:\R^+\to\R</span> is the inverse of the isomorphism <span class="mx">e^x</span> from Example 3, and is an isomorphism by (1).</div></div>
-  <p class="trn"><span class="mx">\R^+</span>'da <span class="mx">-1</span> yok, sorun çıkaran eleman ortadan kalkınca izomorfizma kurulabiliyor.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\R^*</span>’da <span class="mx">-1</span>’in mertebesi <span class="mx">2</span>. <span class="mx">\R</span>’de (toplama) böyle bir eleman var mı? Yoksa izomorfizma olamaz.</p>
+<div class="steps ayr">
+<b>In <span class="mx">(\R^*,\cdot)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(-1)^1\neq1</span>, <span class="mx">\ (-1)^2=1</span></span><span class="zs"><span class="mx">o(-1)=2</span></span>
+</div>
+</div>
+
+<b>In <span class="mx">(\R,+)</span></b><div>
+<p>An element <span class="mx">x</span> of order <span class="mx">2</span> would satisfy</p>
+<div class="zn">
+<span class="zf"><span class="mx">x+x=0\Rightarrow2x=0\Rightarrow x=0</span></span><span class="zs">but <span class="mx">o(0)=1</span>, not <span class="mx">2</span></span>
+</div>
+<p>So there is no element of order <span class="mx">2</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p>An isomorphism <span class="mx">f:\R^*\to\R</span> would give <span class="mx">o(f(-1))=o(-1)=2</span> ✗. So <span class="mx">(\R^*,\cdot)\not\simeq(\R,+)</span>.</p>
+</div>
+
+<b><span class="mx">(\R^+,\cdot)\simeq(\R,+)</span></b><div>
+<p>Example 3: <span class="mx">e^x:(\R,+)\to(\R^+,\cdot)</span> is a homomorphism. It is one-one and onto, with inverse <span class="mx">\ln</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\ln(ab)=\ln a+\ln b</span></span><span class="zs">so <span class="mx">\ln:\R^+\to\R</span> is an isomorphism</span>
+</div>
+<p>∎</p>
+<p class="nd">Sorun çıkaran eleman <span class="mx">-1</span> idi. <span class="mx">\R^+</span>’da <span class="mx">-1</span> yok; engel ortadan kalkınca izomorfizma kurulabiliyor.</p>
+</div></div></div></details></div>
   </div>
 
   <!-- ============================================================ 1.9.5 -->
@@ -1008,20 +1276,72 @@
 
   <div class="box prac"><span class="lab">Practice — cyclic groups and Cayley</span>
   <div class="pq"><span class="no">Y1.</span>The subgroup <span class="mx">\langle\overline3\rangle</span> of <span class="mx">\Z_{12}</span> and the subgroup <span class="mx">\langle(1\,2\,3\,4)\rangle</span> of <span class="mx">S_4</span>: are they isomorphic? <span class="lv e">Easy</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><span class="mx">\langle\overline3\rangle=\{\overline0,\overline3,\overline6,\overline9\}</span> is cyclic of order 4; <span class="mx">(1\,2\,3\,4)</span> has order 4, so its subgroup is cyclic of order 4. Both are <span class="mx">\simeq\Z_4</span>. <span class="ans">Yes</span>
-  <p class="trn">Devirli iki grubu karşılaştırırken sadece mertebelerine bak.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">İkisi de devirli. Devirli grupları karşılaştırırken yalnızca mertebeye bak.</p>
+<div class="steps ayr">
+<b><span class="mx">\langle\overline3\rangle\le\Z_{12}</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">o(\overline3)=\dfrac{12}{\gcd(12,3)}=4</span></span><span class="zs">the subgroup is <span class="mx">\{\overline0,\overline3,\overline6,\overline9\}</span></span>
+</div>
+</div>
+
+<b><span class="mx">\langle(1\,2\,3\,4)\rangle\le S_4</span></b><div>
+<p>A 4-cycle has order <span class="mx">4</span>, so the subgroup has <span class="mx">4</span> elements.</p>
+</div>
+
+<b>Compare</b><div>
+<p>A cyclic group of order <span class="mx">n</span> is isomorphic to <span class="mx">\Z_n</span>. So both are <span class="mx">\simeq\Z_4</span>, hence isomorphic to each other. An explicit isomorphism: <span class="mx">\overline{3k}\mapsto(1\,2\,3\,4)^k</span>.</p>
+</div></div>
+<p><span class="ans">Yes</span></p></div></details></div>
   <div class="pq"><span class="no">Y2.</span>Write the Cayley permutations <span class="mx">\varphi_{\overline a}</span> of <span class="mx">\Z_4</span> (as permutations of <span class="mx">\{\overline0,\overline1,\overline2,\overline3\}</span>). Which subgroup of <span class="mx">S_4</span> do you get (with <span class="mx">\overline k\leftrightarrow k+1</span>)? <span class="lv m">Medium</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">\varphi_{\overline1}</span></b><div><span class="mx">\overline0\to\overline1\to\overline2\to\overline3\to\overline0</span>: <span class="mx">(1\,2\,3\,4)</span></div>
-  <b><span class="mx">\varphi_{\overline2}</span></b><div><span class="mx">\overline0\leftrightarrow\overline2</span>, <span class="mx">\overline1\leftrightarrow\overline3</span>: <span class="mx">(1\,3)(2\,4)</span></div>
-  <b><span class="mx">\varphi_{\overline3}</span></b><div><span class="mx">(1\,4\,3\,2)</span>, and <span class="mx">\varphi_{\overline0}=(1)</span></div></div>
-  <span class="ans"><span class="mx">\langle(1\,2\,3\,4)\rangle\le S_4</span></span>
-  <p class="trn"><span class="mx">\varphi_{\overline2}=\varphi_{\overline1}\circ\varphi_{\overline1}</span>, beklendiği gibi <span class="mx">(1\,2\,3\,4)^2=(1\,3)(2\,4)</span>.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">\varphi_{\overline a}(\overline x)=\overline a+\overline x</span>: “<span class="mx">a</span> ekle”. Her <span class="mx">a</span> için dört elemanın nereye gittiğini yaz, sonra <span class="mx">\overline k\leftrightarrow k+1</span> ile <span class="mx">1,2,3,4</span>’e çevir.</p>
+<div class="steps ayr">
+<b><span class="mx">\varphi_{\overline0}</span>: add <span class="mx">0</span></b><div>
+<p>Nothing moves: <span class="mx">(1)</span>.</p>
+</div>
+
+<b><span class="mx">\varphi_{\overline1}</span>: add <span class="mx">1</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline0\to\overline1\to\overline2\to\overline3\to\overline0</span></span><span class="zs"><span class="mx">3+1=4\equiv0</span></span>
+<span class="zf"><span class="mx">1\to2\to3\to4\to1</span></span><span class="zs">rename <span class="mx">\overline k</span> as <span class="mx">k+1</span>: <span class="mx">(1\,2\,3\,4)</span></span>
+</div>
+</div>
+
+<b><span class="mx">\varphi_{\overline2}</span>: add <span class="mx">2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline0\to\overline2\to\overline0</span>, <span class="mx">\ \overline1\to\overline3\to\overline1</span></span><span class="zs">renamed: <span class="mx">(1\,3)(2\,4)</span></span>
+</div>
+</div>
+
+<b><span class="mx">\varphi_{\overline3}</span>: add <span class="mx">3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\overline0\to\overline3\to\overline2\to\overline1\to\overline0</span></span><span class="zs">renamed: <span class="mx">(1\,4\,3\,2)</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">\langle(1\,2\,3\,4)\rangle\le S_4</span></span></p>
+<p class="trn">Kontrol: <span class="mx">\varphi_{\overline2}=\varphi_{\overline1}\circ\varphi_{\overline1}</span> olmalı; gerçekten <span class="mx">(1\,2\,3\,4)^2=(1\,3)(2\,4)</span> ✓.</p></div></details></div>
   <div class="pq"><span class="no">Y3.</span>Show that an infinite cyclic group has exactly two generators. <span class="lv h">Hard</span>
-  <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Transfer</b><div><span class="mx">G\simeq\Z</span> by the theorem, and an isomorphism sends generators to generators (proof of (5) in 1.9.4). So count generators of <span class="mx">\Z</span>.</div>
-  <b>In <span class="mx">\Z</span></b><div><span class="mx">\langle m\rangle=m\Z</span>, which equals <span class="mx">\Z</span> iff <span class="mx">1\in m\Z</span> iff <span class="mx">m=\pm1</span>.</div>
-  <b>Back in <span class="mx">G=\langle a\rangle</span></b><div>the generators are <span class="mx">a</span> and <span class="mx">a^{-1}</span>.</div></div>
-  <span class="ans">exactly <span class="mx">a</span> and <span class="mx">a^{-1}</span></span>
-  <p class="trn">İzomorfizma yapısal her şeyi taşıdığı için soruyu en kolay modelde (<span class="mx">\Z</span>) çözüp geri getirdik.</p></div></details></div>
+  <details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Sonsuz devirli her grup <span class="mx">\Z</span>’ye izomorf ve izomorfizma üreteçleri üreteçlere taşır. O hâlde soruyu <span class="mx">\Z</span>’de çöz, geri taşı.</p>
+<div class="steps ayr">
+<b>Transfer to <span class="mx">\Z</span></b><div>
+<p><span class="mx">G=\langle a\rangle</span> is infinite cyclic, so <span class="mx">f:\Z\to G</span>, <span class="mx">f(k)=a^k</span> is an isomorphism. It sends generators to generators and so does <span class="mx">f^{-1}</span>: <span class="mx">G</span> and <span class="mx">\Z</span> have the same number of generators.</p>
+</div>
+
+<b>Generators of <span class="mx">\Z</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\langle m\rangle=m\Z=\Z\Rightarrow1\in m\Z</span></span><span class="zs"><span class="mx">1</span> must be produced</span>
+<span class="zf"><span class="mx">1=mk</span> with <span class="mx">m,k\in\Z\Rightarrow m=\pm1</span></span><span class="zs">the only integers with an integer inverse</span>
+</div>
+<p>Conversely <span class="mx">\langle1\rangle=\langle-1\rangle=\Z</span>.</p>
+</div>
+
+<b>Back to <span class="mx">G</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">f(1)=a</span>, <span class="mx">\ f(-1)=a^{-1}</span></span><span class="zs">the images of the two generators</span>
+</div>
+<p>They are different: <span class="mx">a=a^{-1}</span> would give <span class="mx">a^2=e</span>, but <span class="mx">G</span> is infinite.</p>
+</div></div>
+<p><span class="ans">exactly <span class="mx">a</span> and <span class="mx">a^{-1}</span></span></p>
+<p class="nd">İzomorfizmanın gücü: soruyu en kolay modelde çözüp sonucu geri getiriyoruz.</p></div></details></div>
   </div>
 
   <div class="box tr"><span class="lab">Türkçe özet — 1.9</span>

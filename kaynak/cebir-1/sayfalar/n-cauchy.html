@@ -146,20 +146,71 @@
 <p class="trn">Genel: <span class="mx">G</span> değişmeli, <span class="mx">|G|=pq</span> (<span class="mx">p\neq q</span> asal) ise <span class="mx">G</span> devirlidir. Değişmeli değilse yanlış: <span class="mx">|S_3|=6=2\cdot3</span> ama <span class="mx">S_3</span> devirli değil.</p></div>
 <div class="box prac"><span class="lab">Practice — Cauchy’s theorem</span>
 <div class="pq"><span class="no">Q1.</span>Find all elements of order <span class="mx">5</span> in <span class="mx">\Z_{20}</span>. <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>One element</b><div><span class="mx">20/5=4</span>: <span class="mx">o(\overline4)=5</span></div>
-<b>All</b><div>the generators of <span class="mx">\langle\overline4\rangle=\{\overline0,\overline4,\overline8,\overline{12},\overline{16}\}</span> except <span class="mx">\overline0</span></div></div><span class="ans"><span class="mx">\overline4,\overline8,\overline{12},\overline{16}</span></span>
-<p class="trn">Asal mertebeli grupta birim dışındaki her eleman üreteçtir.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Devirli grupta mertebesi <span class="mx">5</span> olanlar, 5 mertebeli <b>tek</b> alt grubun üreteçleridir. O alt grubu bul, <span class="mx">\overline0</span>’ı at.</p>
+<div class="steps ayr">
+<b>The subgroup of order <span class="mx">5</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\dfrac{20}5=4</span>: <span class="mx">\ \langle\overline4\rangle=\{\overline0,\overline4,\overline8,\overline{12},\overline{16}\}</span></span><span class="zs">for each divisor exactly one subgroup (1.4)</span>
+</div>
+</div>
+
+<b>Its elements</b><div>
+<p>An element of order <span class="mx">5</span> generates a subgroup of order <span class="mx">5</span>, so it lies in <span class="mx">\langle\overline4\rangle</span>. Conversely, <span class="mx">5</span> is prime, so every element of <span class="mx">\langle\overline4\rangle</span> except <span class="mx">\overline0</span> has order <span class="mx">5</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">\overline4,\overline8,\overline{12},\overline{16}</span></span></p>
+<p class="trn">Formülle kontrol: <span class="mx">o(\overline8)=\dfrac{20}{\gcd(20,8)}=\dfrac{20}4=5</span> ✓.</p></div></details></div>
 <div class="pq"><span class="no">Q2.</span>Show by an example that "<span class="mx">p</span> prime" cannot be dropped in Cauchy’s theorem. <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="ans"><span class="mx">V_4</span>: <span class="mx">4\mid4</span>, but every nonidentity element has order <span class="mx">2</span></span> (<span class="mx">\Z_2\times\Z_2</span> is abelian and has no element of order <span class="mx">4</span>).
-<p class="trn">Başka örnek: <span class="mx">\Z_3\times\Z_3</span>’te mertebesi 9 olan eleman yok.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Asal olmayan bir <span class="mx">m</span> ve mertebesi <span class="mx">m</span>’ye bölünen ama <span class="mx">m</span> mertebeli elemanı olmayan bir grup bul. En küçüğü <span class="mx">m=4</span>.</p>
+<div class="steps ayr">
+<b>The example</b><div>
+<p><span class="mx">G=V_4=\Z_2\times\Z_2</span>, <span class="mx">m=4</span>. Then <span class="mx">4\mid|G|=4</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">2(x,y)=(2x,2y)=(\overline0,\overline0)</span></span><span class="zs">so every element has order <span class="mx">1</span> or <span class="mx">2</span></span>
+</div>
+<p>No element has order <span class="mx">4</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">V_4</span> with <span class="mx">m=4</span></span></p>
+<p class="trn">Başka örnek: <span class="mx">\Z_3\times\Z_3</span>’te 9 mertebeli eleman yok; <span class="mx">S_3</span>’te 6 mertebeli eleman yok.</p></div></details></div>
 <div class="pq"><span class="no">Q3.</span>Show that an abelian group of order <span class="mx">12</span> has an element of order <span class="mx">6</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Cauchy</b><div><span class="mx">o(x)=2</span>, <span class="mx">o(y)=3</span> for some <span class="mx">x,y</span>.</div>
-<b><span class="mx">xy</span></b><div><span class="mx">(xy)^6=x^6y^6=e</span>; <span class="mx">\ (xy)^2=y^2\ne e</span>; <span class="mx">\ (xy)^3=x^3y^3=x\ne e</span>.</div></div><span class="ans"><span class="mx">o(xy)=6</span></span>
-<p class="trn"><span class="mx">A_4</span> de 12 mertebeli ama değişmeli değil; onda 6 mertebeli eleman yoktur.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Cauchy, <span class="mx">2</span> ve <span class="mx">3</span> için birer eleman veriyor. Değişmeli grupta bunların çarpımının mertebesi <span class="mx">2\cdot3=6</span>; bunu göstermek için <span class="mx">6</span>’nın bölenlerini ele.</p>
+<div class="steps ayr">
+<b>Cauchy</b><div>
+<p><span class="mx">12=2^2\cdot3</span>, so there are <span class="mx">x,y\in G</span> with <span class="mx">o(x)=2</span>, <span class="mx">o(y)=3</span>.</p>
+</div>
+
+<b><span class="mx">(xy)^6=e</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(xy)^6=x^6y^6</span></span><span class="zs"><span class="mx">G</span> is abelian</span>
+<span class="zf dv"><span class="mx">=(x^2)^3(y^3)^2=e</span></span><span class="zs"><span class="mx">x^2=e</span>, <span class="mx">y^3=e</span></span>
+</div>
+<p>So <span class="mx">o(xy)\mid6</span>: it is <span class="mx">1,2,3</span> or <span class="mx">6</span>.</p>
+</div>
+
+<b>Exclude <span class="mx">1,2,3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(xy)^2=x^2y^2=y^2\neq e</span></span><span class="zs"><span class="mx">o(y)=3</span>; so not <span class="mx">2</span> (and not <span class="mx">1</span>)</span>
+<span class="zf"><span class="mx">(xy)^3=x^3y^3=x\neq e</span></span><span class="zs"><span class="mx">x^3=x</span>, <span class="mx">y^3=e</span>; so not <span class="mx">3</span></span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">o(xy)=6</span></span></p>
+<p class="nd"><span class="mx">1</span>’i ayrıca elemeye gerek yok: <span class="mx">xy=e</span> olsaydı <span class="mx">(xy)^2=e</span> olurdu.</p>
+<p class="trn"><span class="mx">A_4</span> de 12 mertebeli ama değişmeli değil; onda 6 mertebeli eleman yok.</p></div></details></div>
 <div class="pq"><span class="no">Q4.</span>Let <span class="mx">G</span> be a finite abelian group in which the order of every element is a power of the prime <span class="mx">p</span>. Show that <span class="mx">|G|</span> is a power of <span class="mx">p</span>. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Suppose not</b><div>Then a prime <span class="mx">q\ne p</span> divides <span class="mx">|G|</span>.</div>
-<b>Cauchy</b><div><span class="mx">G</span> has an element of order <span class="mx">q</span>, which is not a power of <span class="mx">p</span>: contradiction.</div></div><span class="ans"><span class="mx">|G|=p^r</span></span>
-<p class="trn">Bu tür gruplara <span class="mx">p</span>-grubu denir (1.14.4).</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Çelişki: <span class="mx">|G|</span>’nin <span class="mx">p</span>’den başka bir asal böleni <span class="mx">q</span> olsun. Cauchy <span class="mx">q</span> mertebeli eleman verir; bu, hipotezi bozar.</p>
+<div class="steps ayr">
+<b>Suppose not</b><div>
+<p>If <span class="mx">|G|</span> is not a power of <span class="mx">p</span>, then some prime <span class="mx">q\neq p</span> divides <span class="mx">|G|</span>.</p>
+</div>
+
+<b>Cauchy for <span class="mx">q</span></b><div>
+<p>There is <span class="mx">a\in G</span> with <span class="mx">o(a)=q</span>. By hypothesis <span class="mx">o(a)</span> is a power of <span class="mx">p</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">q=p^s</span> for some <span class="mx">s\ge0</span></span><span class="zs">hypothesis</span>
+<span class="zf"><span class="mx">s=0</span> gives <span class="mx">q=1</span>; <span class="mx">\ s\ge1</span> gives <span class="mx">p\mid q\Rightarrow p=q</span></span><span class="zs">both impossible ✗</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">|G|=p^r</span> for some <span class="mx">r\ge0</span></span></p>
+<p class="trn">Tersi de doğru (Lagrange). Bu gruplara <span class="mx">p</span>-grubu denir (1.14.4).</p></div></details></div>
 </div>
 
   <h4 class="sec" id="n-cauchy-gen">1.14.2 Cauchy’s theorem for arbitrary finite groups <span class="gun">22 Aralık</span></h4>
@@ -255,17 +306,66 @@
 <p class="trn">Durum 1 için <b>bir tane</b> uygun <span class="mx">a</span> yeter; ilk denediğin <span class="mx">a</span> olmazsa başka sınıftan birini dene.</p></div>
 <div class="box prac"><span class="lab">Practice — general Cauchy</span>
 <div class="pq"><span class="no">Q5.</span>Let <span class="mx">|G|=60</span>. For which primes <span class="mx">p</span> does <span class="mx">G</span> certainly have an element of order <span class="mx">p</span>? Must <span class="mx">G</span> have an element of order <span class="mx">6</span>? <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="ans"><span class="mx">p=2,3,5</span></span>, since <span class="mx">60=2^2\cdot3\cdot5</span>. <span class="ans">No</span>: <span class="mx">6</span> is not prime. In <span class="mx">A_5</span> (<span class="mx">|A_5|=60</span>) the orders are only <span class="mx">1,2,3,5</span>.
-<p class="trn">Mertebe 2 ve mertebe 3 eleman olması, çarpımlarının mertebesinin 6 olmasını gerektirmez; bunun için değişmeleri gerekir.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Cauchy yalnızca <b>asallar</b> için garanti verir. <span class="mx">60</span>’ı çarpanlarına ayır; <span class="mx">6</span> için karşı örnek ara.</p>
+<div class="steps ayr">
+<b>Primes</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">60=2^2\cdot3\cdot5</span></span><span class="zs">the primes dividing <span class="mx">60</span> are <span class="mx">2,3,5</span></span>
+</div>
+<p>Cauchy: elements of order <span class="mx">2</span>, <span class="mx">3</span> and <span class="mx">5</span> exist in every group of order <span class="mx">60</span>.</p>
+</div>
+
+<b>Order <span class="mx">6</span></b><div>
+<p>Not guaranteed. In <span class="mx">A_5</span> (<span class="mx">|A_5|=60</span>) the even cycle types are</p>
+<div class="zn">
+<span class="zf"><span class="mx">(1)</span>, <span class="mx">\ (a\,b)(c\,d)</span>, <span class="mx">\ (a\,b\,c)</span>, <span class="mx">\ (a\,b\,c\,d\,e)</span></span><span class="zs">orders <span class="mx">1,2,3,5</span></span>
+</div>
+<p>so there is no element of order <span class="mx">6</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">p=2,3,5</span>; <span class="mx">\ </span> order <span class="mx">6</span>: not necessarily</span></p>
+<p class="nd">2 ve 3 mertebeli elemanların çarpımının 6 mertebeli olması için <b>değişmeleri</b> gerekir. <span class="mx">A_5</span>’te böyle bir çift yok.</p></div></details></div>
 <div class="pq"><span class="no">Q6.</span>Let <span class="mx">p</span> be an odd prime and <span class="mx">|G|=2p</span>. Show that <span class="mx">G</span> has a normal subgroup of order <span class="mx">p</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Cauchy</b><div><span class="mx">p\mid2p</span>: there is <span class="mx">a</span> with <span class="mx">o(a)=p</span>; <span class="mx">H=\langle a\rangle</span>, <span class="mx">|H|=p</span>.</div>
-<b>Index</b><div><span class="mx">[G:H]=\frac{2p}p=2</span>.</div></div><span class="ans">A subgroup of index 2 is normal: <span class="mx">H\trianglelefteq G</span></span>
-<p class="trn">Yani <span class="mx">2p</span> mertebeli grup basit değildir. Kalıp: Cauchy alt grubu verir, indeks normalliği verir.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Kalıp: Cauchy alt grubu verir, indeks normalliği verir.</p>
+<div class="steps ayr">
+<b>The subgroup</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">p\mid2p\Rightarrow</span> there is <span class="mx">a\in G</span> with <span class="mx">o(a)=p</span></span><span class="zs">Cauchy, <span class="mx">p</span> prime</span>
+</div>
+<p>Let <span class="mx">H=\langle a\rangle</span>: <span class="mx">|H|=o(a)=p</span>.</p>
+</div>
+
+<b>Normal</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[G:H]=\dfrac{2p}p=2</span></span><span class="zs">Lagrange</span>
+</div>
+<p>A subgroup of index <span class="mx">2</span> is normal (1.6.5).</p>
+</div></div>
+<p><span class="ans"><span class="mx">H=\langle a\rangle\trianglelefteq G</span>, <span class="mx">\ |H|=p</span></span></p>
+<p class="trn">Yani <span class="mx">2p</span> mertebeli grup basit değildir (<span class="mx">1\lt p\lt 2p</span>).</p></div></details></div>
 <div class="pq"><span class="no">Q7.</span>Let <span class="mx">p\lt q</span> be primes and <span class="mx">|G|=pq</span>. Show that <span class="mx">G</span> has exactly one subgroup of order <span class="mx">q</span>, and that it is normal. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Exists</b><div>Cauchy for <span class="mx">q</span>: a subgroup <span class="mx">H</span> with <span class="mx">|H|=q</span>.</div>
-<b>Only one</b><div>Suppose <span class="mx">K\ne H</span>, <span class="mx">|K|=q</span>. <span class="mx">H\cap K</span> is a proper subgroup of <span class="mx">H</span>, <span class="mx">|H|</span> is prime, so <span class="mx">H\cap K=\{e\}</span> and <span class="mx">|HK|=\frac{|H||K|}{|H\cap K|}=q^2\gt pq=|G|</span>: contradiction.</div>
-<b>Normal</b><div>For <span class="mx">g\in G</span>, <span class="mx">gHg^{-1}</span> is a subgroup of order <span class="mx">q</span>, so <span class="mx">gHg^{-1}=H</span>.</div></div><span class="ans"><span class="mx">H</span> is the unique subgroup of order <span class="mx">q</span>, <span class="mx">H\trianglelefteq G</span></span>
-<p class="trn">"O mertebede tek alt grup ⇒ normal" çok kullanılan bir cümle. Sonuç: <span class="mx">pq</span> mertebeli grup basit olamaz.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Üç iş: var (Cauchy), tek (iki tane olsa <span class="mx">HK</span> gruba sığmaz), normal (tek olduğu için eşleniği kendisi).</p>
+<div class="steps ayr">
+<b>Existence</b><div>
+<p><span class="mx">q\mid pq</span> and <span class="mx">q</span> is prime: Cauchy gives <span class="mx">a</span> with <span class="mx">o(a)=q</span>. Let <span class="mx">H=\langle a\rangle</span>, <span class="mx">|H|=q</span>.</p>
+</div>
+
+<b>Uniqueness</b><div>
+<p>Suppose <span class="mx">K\le G</span>, <span class="mx">|K|=q</span>, <span class="mx">K\neq H</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|H\cap K|\in\{1,q\}</span></span><span class="zs">Lagrange, <span class="mx">q</span> prime</span>
+<span class="zf"><span class="mx">|H\cap K|=q\Rightarrow H=K</span> ✗</span><span class="zs">so <span class="mx">|H\cap K|=1</span></span>
+<span class="zf"><span class="mx">|HK|=\dfrac{q\cdot q}1=q^2</span></span><span class="zs">1.5</span>
+<span class="zf"><span class="mx">q^2\gt pq=|G|</span> ✗</span><span class="zs"><span class="mx">q\gt p</span>; but <span class="mx">HK\subseteq G</span></span>
+</div>
+<p>So <span class="mx">H</span> is the only subgroup of order <span class="mx">q</span>.</p>
+</div>
+
+<b>Normality</b><div>
+<p>Let <span class="mx">g\in G</span>. <span class="mx">gHg^{-1}</span> is a subgroup with <span class="mx">|gHg^{-1}|=|H|=q</span> (1.6.2). There is only one such subgroup, so <span class="mx">gHg^{-1}=H</span>.</p>
+</div></div>
+<p><span class="ans"><span class="mx">H</span> is the unique subgroup of order <span class="mx">q</span>, and <span class="mx">H\trianglelefteq G</span></span></p>
+<p class="nd">“O mertebede tek alt grup ⇒ normal” çok kullanılan bir cümle. Küçük asal <span class="mx">p</span> için aynı ispat çalışmaz: <span class="mx">p^2\gt pq</span> olmaz.</p>
+<p class="trn">Sonuç: <span class="mx">pq</span> mertebeli grup basit değildir.</p></div></details></div>
 </div>
   <h4 class="sec" id="n-cauchy-lag">1.14.3 The converse of Lagrange for commutative groups <span class="gun">22 Aralık</span></h4>
 <div class="box thm"><span class="lab">Theorem (lecture)</span>
@@ -354,18 +454,66 @@
 <p class="trn"><span class="mx">K</span>’nin birim dışındaki üç elemanı da 2 mertebeli: <span class="mx">K\simeq V_4</span>. Bu grupta 4 mertebeli eleman yok ama 4 mertebeli alt grup var; tablodaki 2. ve 3. satırın farkı.</p></div>
 <div class="box prac"><span class="lab">Practice — subgroups of a given order</span>
 <div class="pq"><span class="no">Q8.</span>Let <span class="mx">G</span> be a commutative group of order <span class="mx">100</span>. For which numbers <span class="mx">m</span> does <span class="mx">G</span> have a subgroup of order <span class="mx">m</span>? <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><span class="ans">exactly the divisors: <span class="mx">1,2,4,5,10,20,25,50,100</span></span> (Lagrange: only divisors; the theorem: all of them).
-<p class="trn">Değişmeli grupta Lagrange ile bu teorem birlikte "ancak ve ancak" verir.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Lagrange “yalnızca bölenler”, bu bölümün teoremi “değişmeli grupta bütün bölenler” der. Birlikte: tam olarak bölenler.</p>
+<div class="steps ayr">
+<b>Only divisors</b><div>
+<p><span class="mx">H\le G\Rightarrow|H|\mid100</span> (Lagrange).</p>
+</div>
+
+<b>All divisors</b><div>
+<p><span class="mx">G</span> is commutative, so for every <span class="mx">m\mid100</span> there is a subgroup of order <span class="mx">m</span> (converse of Lagrange, 1.14).</p>
+</div>
+
+<b>List</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">100=2^2\cdot5^2</span></span><span class="zs">divisors: <span class="mx">2^i5^j</span> with <span class="mx">0\le i,j\le2</span>, so <span class="mx">3\cdot3=9</span> of them</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">1,2,4,5,10,20,25,50,100</span></span></p></div></details></div>
 <div class="pq"><span class="no">Q9.</span>Let <span class="mx">G</span> be a commutative group of order <span class="mx">36</span> without elements of order <span class="mx">4</span>. Show that <span class="mx">G</span> has a subgroup isomorphic to <span class="mx">V_4</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Subgroup</b><div><span class="mx">4\mid36</span>: there is <span class="mx">K\le G</span> with <span class="mx">|K|=4</span>.</div>
-<b>Type</b><div>A group of order <span class="mx">4</span> is isomorphic to <span class="mx">\Z_4</span> or <span class="mx">V_4</span> (1.11). <span class="mx">\Z_4</span> has an element of order <span class="mx">4</span>, excluded.</div></div><span class="ans"><span class="mx">K\simeq V_4</span></span>
-<p class="trn">Mertebeyi teoremden, yapıyı küçük gruplar sınıflandırmasından alıyoruz.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">4 mertebeli alt grubun varlığını teoremden, yapısını sınıflandırmadan al.</p>
+<div class="steps ayr">
+<b>A subgroup of order <span class="mx">4</span></b><div>
+<p><span class="mx">4\mid36</span> and <span class="mx">G</span> is commutative, so there is <span class="mx">K\le G</span> with <span class="mx">|K|=4</span> (converse of Lagrange).</p>
+</div>
+
+<b>Its type</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">K\simeq\Z_4</span> or <span class="mx">K\simeq V_4</span></span><span class="zs">groups of order <span class="mx">4</span> (1.11)</span>
+<span class="zf"><span class="mx">K\simeq\Z_4\Rightarrow K</span> has an element of order <span class="mx">4</span> ✗</span><span class="zs"><span class="mx">G</span> has none</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">K\simeq V_4</span></span></p></div></details></div>
 <div class="pq"><span class="no">Q10.</span>Show that <span class="mx">A_4</span> has no subgroup of order <span class="mx">6</span>. Which step of the proof above fails for <span class="mx">A_4</span> and <span class="mx">m=6</span>? <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Suppose</b><div><span class="mx">K\le A_4</span>, <span class="mx">|K|=6</span>. Then <span class="mx">[A_4:K]=2</span>, so <span class="mx">K\trianglelefteq A_4</span> and <span class="mx">|A_4/K|=2</span>.</div>
-<b>Squares</b><div><span class="mx">(xK)^2=K</span>, so <span class="mx">x^2\in K</span> for all <span class="mx">x\in A_4</span>.</div>
-<b>3-cycles</b><div>A 3-cycle <span class="mx">\alpha</span> is a square: <span class="mx">\alpha=\alpha^4=(\alpha^2)^2</span>. So all <span class="mx">8</span> three-cycles are in <span class="mx">K</span>: <span class="mx">8\gt 6</span>, contradiction.</div>
-<b>The step</b><div><span class="mx">p=2</span> or <span class="mx">3</span>: the subgroups of order <span class="mx">2</span> and <span class="mx">3</span> of <span class="mx">A_4</span> are <b>not normal</b>, so <span class="mx">G/H</span> does not exist.</div></div><span class="ans">no subgroup of order <span class="mx">6</span>; "<span class="mx">H\trianglelefteq G</span>" fails</span>
-<p class="trn">Karşı örneği yazarken yalnızca "<span class="mx">A_4</span>" deme; neden 6 mertebeli alt grubu olmadığını bu üç satırla göster.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">|K|=6</span> olsa indeksi 2, dolayısıyla normal olurdu. Bölümde her elemanın karesi birim; bu, bütün 3-devirleri <span class="mx">K</span>’ye sokar ama 3-devir sayısı 8.</p>
+<div class="steps ayr">
+<b>Suppose <span class="mx">K\le A_4</span>, <span class="mx">|K|=6</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[A_4:K]=\dfrac{12}6=2\Rightarrow K\trianglelefteq A_4</span></span><span class="zs">index <span class="mx">2</span></span>
+</div>
+<p>So <span class="mx">A_4/K</span> is a group with <span class="mx">2</span> elements.</p>
+</div>
+
+<b>All squares are in <span class="mx">K</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(xK)^2=K</span> for every <span class="mx">x\in A_4</span></span><span class="zs">Lagrange in a group of order <span class="mx">2</span></span>
+<span class="zf"><span class="mx">\Rightarrow x^2K=K\Rightarrow x^2\in K</span></span><span class="zs">coset equality</span>
+</div>
+</div>
+
+<b>Every 3-cycle is a square</b><div>
+<p>Let <span class="mx">\alpha</span> be a 3-cycle.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\alpha=\alpha\cdot\alpha^3=\alpha^4=(\alpha^2)^2</span></span><span class="zs"><span class="mx">\alpha^3=e</span></span>
+</div>
+<p>So <span class="mx">\alpha\in K</span>. There are <span class="mx">\binom43\cdot2=8</span> three-cycles, but <span class="mx">|K|=6</span> ✗.</p>
+</div>
+
+<b>Which step of the proof fails?</b><div>
+<p>The proof for commutative groups takes a subgroup <span class="mx">H</span> of prime order <span class="mx">p</span> and works in <span class="mx">G/H</span>. In <span class="mx">A_4</span> the subgroups of order <span class="mx">2</span> and <span class="mx">3</span> are <b>not normal</b>, so <span class="mx">A_4/H</span> is not a group.</p>
+</div></div>
+<p><span class="ans">no subgroup of order <span class="mx">6</span>; “<span class="mx">H\trianglelefteq G</span>” fails</span></p>
+<p class="nd">Karşı örneği yazarken yalnızca “<span class="mx">A_4</span>” deme; neden 6 mertebeli alt grubu olmadığını bu adımlarla göster.</p></div></details></div>
 </div>
   <h4 class="sec" id="n-cauchy-p">1.14.4 p-groups <span class="gun">22 Aralık</span></h4>
 <div class="box def"><span class="lab">Definition (lecture) — <span class="mx">p</span>-group</span>
@@ -491,21 +639,90 @@
 <p class="trn">4, 9, 25, 49 mertebeli bütün gruplar değişmeli. Devirli olmak zorunda değiller: <span class="mx">\Z_p\times\Z_p</span>. <span class="mx">p^3</span> için yanlış: <span class="mx">D_8</span>, <span class="mx">Q_8</span>.</p></div>
 <div class="box prac"><span class="lab">Practice — p-groups</span>
 <div class="pq"><span class="no">Q11.</span>Which of the following are <span class="mx">p</span>-groups for some <span class="mx">p</span>: <span class="mx">\ Q_8</span>, <span class="mx">\ \Z_9\times\Z_3</span>, <span class="mx">\ S_4</span>, <span class="mx">\ \Z_{12}</span>, <span class="mx">\ V_4\times\Z_4</span>? <span class="lv e">Easy</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Orders</b><div><span class="mx">8=2^3,\ \ 27=3^3,\ \ 24=2^3\cdot3,\ \ 12=2^2\cdot3,\ \ 16=2^4</span></div></div><span class="ans"><span class="mx">Q_8</span> (2-group), <span class="mx">\Z_9\times\Z_3</span> (3-group), <span class="mx">V_4\times\Z_4</span> (2-group)</span>
-<p class="trn">Sonlu grupta tek bakışta karar: mertebe tek bir asalın kuvveti mi?</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Sonlu grupta <span class="mx">p</span>-grubu ⟺ mertebesi tek bir asalın kuvveti. Mertebeleri çarpanlarına ayır.</p>
+<div class="steps ayr">
+<b>Factor the orders</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|Q_8|=8=2^3</span> ✓</span><span class="zs">a <span class="mx">2</span>-group</span>
+<span class="zf"><span class="mx">|\Z_9\times\Z_3|=27=3^3</span> ✓</span><span class="zs">a <span class="mx">3</span>-group</span>
+<span class="zf"><span class="mx">|S_4|=24=2^3\cdot3</span> ✗</span><span class="zs">two primes: it has elements of order <span class="mx">2</span> and of order <span class="mx">3</span></span>
+<span class="zf"><span class="mx">|\Z_{12}|=12=2^2\cdot3</span> ✗</span><span class="zs">two primes</span>
+<span class="zf"><span class="mx">|V_4\times\Z_4|=16=2^4</span> ✓</span><span class="zs">a <span class="mx">2</span>-group</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">Q_8</span>, <span class="mx">\ \Z_9\times\Z_3</span>, <span class="mx">\ V_4\times\Z_4</span></span></p></div></details></div>
 <div class="pq"><span class="no">Q12.</span>Let <span class="mx">G</span> be a finite <span class="mx">p</span>-group and <span class="mx">N\trianglelefteq G</span>. Show that <span class="mx">N</span> and <span class="mx">G/N</span> are <span class="mx">p</span>-groups. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b><span class="mx">N</span></b><div>The order of an element of <span class="mx">N</span> is its order in <span class="mx">G</span>: a power of <span class="mx">p</span>.</div>
-<b><span class="mx">G/N</span></b><div>Let <span class="mx">o(a)=p^i</span>. Then <span class="mx">(aN)^{p^i}=a^{p^i}N=N</span>, so <span class="mx">o(aN)\mid p^i</span>: a power of <span class="mx">p</span>.</div></div><span class="ans">both are <span class="mx">p</span>-groups</span>
-<p class="trn">Mertebelerle de olur: <span class="mx">|N|</span> ve <span class="mx">|G/N|</span>, <span class="mx">p^k</span>’yi böler. Elemanlı ispat sonsuz gruplarda da geçerli.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">Tanım: her elemanın mertebesi <span class="mx">p</span>’nin kuvveti. <span class="mx">N</span> için mertebe değişmez; <span class="mx">G/N</span> için <span class="mx">a^{p^i}=e</span> eşitliğini kosete taşı.</p>
+<div class="steps ayr">
+<b><span class="mx">N</span></b><div>
+<p>Let <span class="mx">x\in N</span>. The order of <span class="mx">x</span> is the same whether we compute in <span class="mx">N</span> or in <span class="mx">G</span>, and in <span class="mx">G</span> it is a power of <span class="mx">p</span>.</p>
+</div>
+
+<b><span class="mx">G/N</span></b><div>
+<p>Let <span class="mx">aN\in G/N</span> and <span class="mx">o(a)=p^i</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">(aN)^{p^i}=a^{p^i}N=eN=N</span></span><span class="zs">multiply representatives</span>
+<span class="zf"><span class="mx">\Rightarrow o(aN)\mid p^i</span></span><span class="zs">1.1: <span class="mx">x^m=e\Rightarrow o(x)\mid m</span></span>
+</div>
+<p>A divisor of <span class="mx">p^i</span> is again a power of <span class="mx">p</span>.</p>
+</div></div>
+<p><span class="ans">both are <span class="mx">p</span>-groups</span></p>
+<p class="trn">Mertebelerle de olur: <span class="mx">|N|</span> ve <span class="mx">|G/N|</span>, <span class="mx">|G|=p^k</span>’yı böler. Elemanlı ispat sonsuz gruplarda da geçerli.</p></div></details></div>
 <div class="pq"><span class="no">Q13.</span>Let <span class="mx">|G|=p^3</span> and let <span class="mx">G</span> be noncommutative. Show that <span class="mx">|Z(G)|=p</span>. <span class="lv m">Medium</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Possible</b><div><span class="mx">|Z(G)|\in\{1,p,p^2,p^3\}</span>. <span class="mx">1</span>: excluded by the theorem; <span class="mx">p^3</span>: <span class="mx">G</span> would be commutative.</div>
-<b>Not <span class="mx">p^2</span></b><div><span class="mx">|G/Z(G)|=p</span> would be prime, <span class="mx">G/Z(G)</span> cyclic, <span class="mx">G</span> commutative: contradiction.</div></div><span class="ans"><span class="mx">|Z(G)|=p</span></span>
-<p class="trn"><span class="mx">D_8</span> ve <span class="mx">Q_8</span> için <span class="mx">|Z|=2</span> ✓. İspat, sonuçtaki <span class="mx">p^2</span> ispatının aynısı.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan"><span class="mx">|Z(G)|</span>, <span class="mx">p^3</span>’ü böler: <span class="mx">1,p,p^2,p^3</span>. Üçünü ele, <span class="mx">p</span> kalsın.</p>
+<div class="steps ayr">
+<b>The candidates</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|Z(G)|\in\{1,p,p^2,p^3\}</span></span><span class="zs">Lagrange, <span class="mx">Z(G)\le G</span></span>
+</div>
+</div>
+
+<b>Exclude <span class="mx">1</span></b><div>
+<p><span class="mx">G</span> is a finite <span class="mx">p</span>-group, so <span class="mx">Z(G)\neq\{e\}</span> (theorem in 1.14.4).</p>
+</div>
+
+<b>Exclude <span class="mx">p^3</span></b><div>
+<p>Then <span class="mx">Z(G)=G</span> and <span class="mx">G</span> would be commutative ✗.</p>
+</div>
+
+<b>Exclude <span class="mx">p^2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|G/Z(G)|=\dfrac{p^3}{p^2}=p</span></span><span class="zs">a group of prime order</span>
+<span class="zf"><span class="mx">\Rightarrow G/Z(G)</span> cyclic <span class="mx">\Rightarrow G</span> commutative ✗</span><span class="zs">1.5, then 1.7</span>
+</div>
+</div></div>
+<p><span class="ans"><span class="mx">|Z(G)|=p</span></span></p>
+<p class="trn"><span class="mx">D_8</span> ve <span class="mx">Q_8</span> için <span class="mx">|Z|=2</span> ✓ (<span class="mx">p=2</span>).</p></div></details></div>
 <div class="pq"><span class="no">Q14.</span>Let <span class="mx">G</span> be a finite <span class="mx">p</span>-group and <span class="mx">\{e\}\ne N\trianglelefteq G</span>. Show that <span class="mx">N\cap Z(G)\ne\{e\}</span>. <span class="lv h">Hard</span>
-<details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Classes</b><div><span class="mx">N</span> is normal, so with <span class="mx">a</span> it contains the whole class <span class="mx">\operatorname{Cl}(a)</span>: <span class="mx">N</span> is a disjoint union of conjugacy classes of <span class="mx">G</span>.</div>
-<b>Count</b><div><span class="mx">|N|=|N\cap Z(G)|+\sum[G:C(a)]</span>, the sum over the classes with more than one element inside <span class="mx">N</span>; each of these terms is divisible by <span class="mx">p</span>.</div>
-<b>Conclude</b><div><span class="mx">|N|=p^i</span> with <span class="mx">i\ge1</span>, so <span class="mx">p\mid|N\cap Z(G)|</span>; this number is <span class="mx">\ge1</span>, hence <span class="mx">\ge p</span>.</div></div><span class="ans"><span class="mx">N\cap Z(G)\ne\{e\}</span></span>
-<p class="trn"><span class="mx">N=G</span> alırsan <span class="mx">|Z(G)|\gt 1</span> teoremini geri alırsın. Sınıf denklemini bir alt gruba uygulama fikri iyi bir ispat sorusu.</p></div></details></div>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="plan">“<span class="mx">Z(G)\neq\{e\}</span>” ispatını <span class="mx">G</span> yerine <span class="mx">N</span> üzerinde yap. <span class="mx">N</span> normal olduğu için sınıfları bölmeden içerir; tek elemanlı sınıflar tam olarak <span class="mx">N\cap Z(G)</span>’yi verir. Sonra mod <span class="mx">p</span> say.</p>
+<div class="steps ayr">
+<b><span class="mx">N</span> is a union of conjugacy classes</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">a\in N\Rightarrow gag^{-1}\in N</span> for all <span class="mx">g\in G</span></span><span class="zs"><span class="mx">N\trianglelefteq G</span></span>
+</div>
+<p>So <span class="mx">N</span> contains with <span class="mx">a</span> the whole class <span class="mx">\operatorname{Cl}(a)</span>, and <span class="mx">N</span> is a disjoint union of classes of <span class="mx">G</span>.</p>
+</div>
+
+<b>Count</b><div>
+<p>Classes with one element: <span class="mx">\operatorname{Cl}(a)=\{a\}\iff a\in Z(G)</span>. Inside <span class="mx">N</span> these are the elements of <span class="mx">N\cap Z(G)</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|N|=|N\cap Z(G)|+\sum[G:C(a)]</span></span><span class="zs">the sum runs over the classes in <span class="mx">N</span> with more than one element</span>
+</div>
+</div>
+
+<b>Mod <span class="mx">p</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[G:C(a)]\gt 1</span> divides <span class="mx">|G|=p^k\Rightarrow p\mid[G:C(a)]</span></span><span class="zs">a power of <span class="mx">p</span> greater than <span class="mx">1</span></span>
+<span class="zf"><span class="mx">|N|=p^i</span>, <span class="mx">i\ge1\Rightarrow p\mid|N|</span></span><span class="zs">Lagrange and <span class="mx">N\neq\{e\}</span></span>
+<span class="zf"><span class="mx">\Rightarrow p\mid|N\cap Z(G)|</span></span><span class="zs">the difference of two multiples of <span class="mx">p</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">e\in N\cap Z(G)</span>, so <span class="mx">|N\cap Z(G)|\ge1</span>. A positive multiple of <span class="mx">p</span> is <span class="mx">\ge p\gt 1</span>. ∎</p>
+<p class="nd"><span class="mx">|N\cap Z(G)|</span>’nin sıfır olmadığını <span class="mx">e</span> sayesinde biliyoruz; yoksa “<span class="mx">p</span> böler” tek başına yetmezdi (<span class="mx">0</span> da bölünür).</p>
+</div></div>
+<p class="trn"><span class="mx">N=G</span> alırsan <span class="mx">|Z(G)|\gt 1</span> teoremini geri alırsın.</p></div></details></div>
 </div>
 <div class="box tr"><span class="lab">Türkçe özet — 1.14</span>
 <ul><li><b>Cauchy:</b> <span class="mx">p</span> asal, <span class="mx">p\mid|G|</span> ⇒ mertebesi <span class="mx">p</span> olan eleman ve <span class="mx">p</span> mertebeli alt grup var. Önce değişmeli hâl, sonra genel hâl.</li><li><b>Değişmeli ispat:</b> <span class="mx">o(a)=m</span>. <span class="mx">p\mid m</span> ise <span class="mx">a^{m/p}</span>; <span class="mx">p\nmid m</span> ise <span class="mx">G/\langle a\rangle</span>’da <span class="mx">o(bH)=p</span> bul, aranan eleman <span class="mx">b^m</span>.</li><li><b>Genel ispat:</b> bir <span class="mx">a\notin Z(G)</span> için <span class="mx">p\mid|C(a)|</span> ise tümevarım; hiçbiri için değilse sınıf denkleminden <span class="mx">p\mid|Z(G)|</span>, sonra değişmeli hâl.</li><li><b>Lagrange’ın tersi:</b> değişmeli grupta her <span class="mx">m\mid|G|</span> için <span class="mx">m</span> mertebeli <b>alt grup</b> var (Cauchy + <span class="mx">G/H</span> + Karşılık Teoremi). Genelde yanlış: <span class="mx">A_4</span>, <span class="mx">m=6</span>.</li><li><b><span class="mx">p</span>-grup:</b> her elemanın mertebesi <span class="mx">p</span>’nin kuvveti; sonlu ve <span class="mx">\ne\{e\}</span> ise <span class="mx">\iff|G|=p^k</span>.</li><li><b>Merkez:</b> aşikâr olmayan sonlu <span class="mx">p</span>-grupta <span class="mx">|Z(G)|\gt 1</span>. <b>Sonuç:</b> <span class="mx">|G|=p^2</span> ⇒ değişmeli.</li></ul></div>
