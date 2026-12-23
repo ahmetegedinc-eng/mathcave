@@ -11,31 +11,138 @@
 <div class="box thm"><span class="lab">Theorem (lecture) — Cauchy, abelian case</span>
 <p>Let <span class="mx">G</span> be a finite <b>commutative</b> group of order <span class="mx">n</span> and let <span class="mx">p</span> be a prime such that <span class="mx">p\mid n</span>. Then <span class="mx">G</span> has an element of order <span class="mx">p</span> and a subgroup of order <span class="mx">p</span>.</p></div>
 <div class="box proof"><span class="lab">Proof — induction on <span class="mx">|G|</span> (lecture)</span>
-<div class="steps"><b>Base</b><div><span class="mx">|G|=2</span>: then <span class="mx">p=2</span>, and the nonidentity element of <span class="mx">G</span> has order <span class="mx">2</span>.</div>
-<b>Hypothesis</b><div>Suppose the theorem is true for all commutative groups of order <span class="mx">k</span>, <span class="mx">2\le k&lt;n</span> (and every prime dividing <span class="mx">k</span>).</div>
-<b>Choose <span class="mx">a</span></b><div>Let <span class="mx">|G|=n</span>, take <span class="mx">e\ne a\in G</span> and let <span class="mx">o(a)=m&gt;1</span>. Either <span class="mx">p\mid m</span> or <span class="mx">p\nmid m</span>.</div>
-<b>Case 1: <span class="mx">p\mid m</span></b><div><span class="mx">m=pt</span> for some <span class="mx">t\in\Z^+</span>. Then <span class="mx">e=a^m=(a^t)^p</span>, so <span class="mx">o(a^t)\mid p</span>: <span class="mx">o(a^t)=1</span> or <span class="mx">p</span>. Since <span class="mx">0&lt;t&lt;m</span>, <span class="mx">a^t\ne e</span>. Hence <span class="mx">o(a^t)=p</span>.</div>
-<b>Case 2: <span class="mx">p\nmid m</span></b><div>Let <span class="mx">H=\langle a\rangle</span>, <span class="mx">|H|=m</span>. <span class="mx">G</span> is commutative, so <span class="mx">H\trianglelefteq G</span> and <span class="mx">G/H</span> is a commutative group.</div>
-<b><span class="mx">p</span> divides <span class="mx">|G/H|</span></b><div><span class="mx">|G|=|H|\,[G:H]</span>, i.e. <span class="mx">n=m\,|G/H|</span>; <span class="mx">p\mid n</span>, <span class="mx">p\nmid m</span> and <span class="mx">p</span> is prime, so <span class="mx">p\mid|G/H|</span>.</div>
-<b>Use the hypothesis</b><div><span class="mx">|G/H|=n/m&lt;n</span>, so <span class="mx">G/H</span> has an element of order <span class="mx">p</span>, say <span class="mx">bH</span>: <span class="mx">o(bH)=p</span>.</div>
-<b>Back to <span class="mx">G</span></b><div><span class="mx">(bH)^p=H\Rightarrow b^pH=H\Rightarrow b^p\in H</span>. Since <span class="mx">|H|=m</span>: <span class="mx">(b^p)^m=e</span>, i.e. <span class="mx">(b^m)^p=e</span>. So <span class="mx">o(b^m)=1</span> or <span class="mx">p</span>.</div>
-<b><span class="mx">b^m\ne e</span></b><div>If <span class="mx">b^m=e</span>, then <span class="mx">(bH)^m=b^mH=H</span>, so <span class="mx">o(bH)=p</span> divides <span class="mx">m</span>: contradiction to <span class="mx">p\nmid m</span>. Hence <span class="mx">o(b^m)=p</span>.</div>
-<b>Subgroup</b><div>If <span class="mx">x</span> has order <span class="mx">p</span>, then <span class="mx">\langle x\rangle</span> is a subgroup of order <span class="mx">p</span>. <span class="qed">∎</span></div></div><p class="trn">İspatın iskeleti: (1) bir eleman seç, mertebesi <span class="mx">p</span>’ye bölünüyorsa uygun kuvvetini al; (2) bölünmüyorsa <span class="mx">\langle a\rangle</span>’yı "böl at", küçülen grupta tümevarımla <span class="mx">p</span> mertebeli <span class="mx">bH</span>’yi bul; (3) <span class="mx">b</span>’yi <span class="mx">m</span>. kuvvetine yükselterek <span class="mx">G</span>’ye geri taşı. Değişmelilik iki yerde lazım: <span class="mx">H</span>’nin normal olması ve <span class="mx">G/H</span>’nin yine değişmeli olması (hipotezi uygulayabilmek için).</p>
+<p class="plan"><b>Tümevarım</b> (grubun mertebesi üzerinden): teoremin daha küçük bütün değişmeli gruplar için doğru olduğunu varsay. Rastgele bir <span class="mx">a\neq e</span> al. Mertebesi <span class="mx">p</span>’ye bölünüyorsa uygun kuvveti cevap. Bölünmüyorsa <span class="mx">\langle a\rangle</span>’yı “böl at”: <span class="mx">G/\langle a\rangle</span> daha küçük ve hâlâ <span class="mx">p</span>’ye bölünüyor; orada mertebesi <span class="mx">p</span> olan <span class="mx">bH</span>’yi bul, sonra <span class="mx">b</span>’den <span class="mx">G</span>’de bir eleman üret.</p>
+<div class="steps ayr">
+<b>Base</b><div>
+<p><span class="mx">|G|=2</span>. Then <span class="mx">p=2</span>, and the nonidentity element <span class="mx">x</span> of <span class="mx">G</span> has <span class="mx">o(x)\mid2</span>, <span class="mx">o(x)\neq1</span>, so <span class="mx">o(x)=2</span>.</p>
 </div>
+
+<b>Induction hypothesis</b><div>
+<p>Let <span class="mx">|G|=n\gt 2</span>, and suppose the theorem is true for all commutative groups of order <span class="mx">k</span> with <span class="mx">2\le k\lt n</span> and every prime dividing <span class="mx">k</span>.</p>
+<p class="nd">Hipotez <b>daha küçük</b> gruplar için. İspatın bir yerinde mutlaka mertebesi <span class="mx">n</span>’den küçük, değişmeli, <span class="mx">p</span>’ye bölünen bir grup üretmeliyiz; o grup <span class="mx">G/H</span> olacak.</p>
+</div>
+
+<b>Choose <span class="mx">a</span></b><div>
+<p>Take any <span class="mx">a\in G</span>, <span class="mx">a\neq e</span>, and let <span class="mx">o(a)=m\gt 1</span>. Either <span class="mx">p\mid m</span> or <span class="mx">p\nmid m</span>.</p>
+</div>
+
+<b>Case 1: <span class="mx">p\mid m</span></b><div>
+<p>Write <span class="mx">m=pt</span>, <span class="mx">t\in\Z^+</span>. Claim: <span class="mx">o(a^t)=p</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">(a^t)^p=a^{tp}=a^m=e</span></span><span class="zs">so <span class="mx">o(a^t)\mid p</span></span>
+<span class="zf"><span class="mx">o(a^t)\in\{1,p\}</span></span><span class="zs"><span class="mx">p</span> is prime</span>
+<span class="zf"><span class="mx">a^t\neq e</span></span><span class="zs"><span class="mx">0\lt t\lt m</span>, and <span class="mx">m</span> is the <b>smallest</b> positive exponent giving <span class="mx">e</span></span>
+</div>
+<p>So <span class="mx">o(a^t)=p</span> and we are done.</p>
+<p class="nd"><span class="mx">a^m=e</span>’yi biliyoruz; <span class="mx">p</span>. kuvveti <span class="mx">e</span> olan bir eleman istiyoruz. <span class="mx">m=p\cdot t</span> yazınca üssü paylaştırmak yetiyor: <span class="mx">(a^t)^p</span>.</p>
+</div>
+
+<b>Case 2: <span class="mx">p\nmid m</span> — the quotient</b><div>
+<p>Let <span class="mx">H=\langle a\rangle</span>, <span class="mx">|H|=m</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">H\trianglelefteq G</span></span><span class="zs">every subgroup of a commutative group is normal</span>
+<span class="zf"><span class="mx">G/H</span> is commutative</span><span class="zs"><span class="mx">xH\cdot yH=xyH=yxH=yH\cdot xH</span></span>
+<span class="zf"><span class="mx">|G/H|=\dfrac nm\lt n</span></span><span class="zs">because <span class="mx">m\gt 1</span></span>
+</div>
+</div>
+
+<b><span class="mx">p</span> divides <span class="mx">|G/H|</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n=m\cdot|G/H|</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">p\mid n</span>, so <span class="mx">p\mid m\cdot|G/H|</span></span><span class="zs">given</span>
+<span class="zf"><span class="mx">p\nmid m\Rightarrow p\mid|G/H|</span></span><span class="zs"><span class="mx">p</span> is prime: it divides one of the factors</span>
+</div>
+<p class="nd">Asallık burada şart. <span class="mx">p</span> asal olmasaydı (<span class="mx">4\mid2\cdot6</span> gibi) çarpımı bölüp çarpanların hiçbirini bölmeyebilirdi.</p>
+</div>
+
+<b>Use the hypothesis</b><div>
+<p><span class="mx">G/H</span> is a commutative group of order less than <span class="mx">n</span>, and <span class="mx">p\mid|G/H|</span>. So <span class="mx">G/H</span> has an element <span class="mx">bH</span> with <span class="mx">o(bH)=p</span>.</p>
+</div>
+
+<b>Back to <span class="mx">G</span>: a candidate</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(bH)^p=H</span></span><span class="zs"><span class="mx">H</span> is the identity of <span class="mx">G/H</span></span>
+<span class="zf"><span class="mx">b^pH=H\Rightarrow b^p\in H</span></span><span class="zs"><span class="mx">xH=H\iff x\in H</span></span>
+<span class="zf"><span class="mx">(b^p)^m=e</span></span><span class="zs"><span class="mx">|H|=m</span>: every element of <span class="mx">H</span> has <span class="mx">m</span>-th power <span class="mx">e</span></span>
+<span class="zf"><span class="mx">(b^m)^p=b^{mp}=(b^p)^m=e</span></span><span class="zs">exchange the exponents</span>
+</div>
+<p>So <span class="mx">o(b^m)\mid p</span>, i.e. <span class="mx">o(b^m)=1</span> or <span class="mx">p</span>. The candidate is <span class="mx">b^m</span>.</p>
+<p class="nd"><span class="mx">b</span>’nin kendisi olmayabilir: yalnızca <span class="mx">b^p\in H</span> biliyoruz, <span class="mx">b^p=e</span> değil. <span class="mx">m</span>. kuvveti almak <span class="mx">H</span>’den gelen fazlalığı siliyor.</p>
+</div>
+
+<b><span class="mx">b^m\neq e</span></b><div>
+<p>Suppose <span class="mx">b^m=e</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">(bH)^m=b^mH=eH=H</span></span><span class="zs">compute in <span class="mx">G/H</span></span>
+<span class="zf"><span class="mx">\Rightarrow o(bH)=p\mid m</span> ✗</span><span class="zs">but we are in the case <span class="mx">p\nmid m</span></span>
+</div>
+<p>So <span class="mx">b^m\neq e</span> and <span class="mx">o(b^m)=p</span>.</p>
+</div>
+
+<b>Subgroup</b><div>
+<p>If <span class="mx">o(x)=p</span>, then <span class="mx">\langle x\rangle</span> is a subgroup of order <span class="mx">p</span>. ∎</p>
+</div></div>
+<p class="trn">Değişmelilik iki yerde lazım: <span class="mx">H</span>’nin normal olması ve <span class="mx">G/H</span>’nin yine değişmeli olması (hipotezi uygulayabilmek için).</p></div>
 <div class="box note"><span class="lab">Two details that are often asked</span>
 <ul><li><b>Why is <span class="mx">a^t\ne e</span>?</b> <span class="mx">o(a)=m</span> is the <i>smallest</i> positive exponent giving <span class="mx">e</span>, and <span class="mx">0&lt;t&lt;m</span> because <span class="mx">p\ge2</span>.</li><li><b>Why not simply take <span class="mx">b</span>?</b> <span class="mx">b^p\in H</span> only; <span class="mx">b^p</span> need not be <span class="mx">e</span>. Raising to the power <span class="mx">m=|H|</span> kills everything in <span class="mx">H</span>.</li></ul></div>
 <div class="box ex"><span class="lab">Example — following the proof in <span class="mx">G=\Z_{12}</span>, <span class="mx">p=3</span></span>
-<div class="steps"><b>Choose <span class="mx">a</span></b><div><span class="mx">a=\overline6</span>: <span class="mx">m=o(\overline6)=2</span>, and <span class="mx">3\nmid2</span>: Case 2.</div>
-<b><span class="mx">H</span></b><div><span class="mx">H=\langle\overline6\rangle=\{\overline0,\overline6\}</span>, <span class="mx">|G/H|=6</span>, <span class="mx">3\mid6</span>.</div>
-<b><span class="mx">bH</span></b><div><span class="mx">b=\overline2</span>: <span class="mx">\ \overline2\notin H,\ \overline4\notin H,\ \overline6\in H</span>, so <span class="mx">o(\overline2+H)=3</span>.</div>
-<b><span class="mx">b^m</span></b><div>In additive notation <span class="mx">mb=2\cdot\overline2=\overline4</span>.</div>
-<b>Check</b><div><span class="mx">\overline4+\overline4+\overline4=\overline{12}=\overline0</span>: <span class="mx">o(\overline4)=3</span> ✓, subgroup <span class="mx">\{\overline0,\overline4,\overline8\}</span>.</div></div>
-<p class="trn">Not: <span class="mx">b=\overline2</span>’nin kendi mertebesi <span class="mx">6</span>, yani <span class="mx">3</span> değil; <span class="mx">m</span>. kuvveti almak gerçekten gerekliydi. <span class="mx">a=\overline1</span> seçseydik (<span class="mx">m=12</span>, <span class="mx">3\mid12</span>) Durum 1 hemen <span class="mx">\overline{12/3}=\overline4</span>’ü verirdi.</p></div>
+<p class="plan">İspattaki harflerin yerine sayı koyuyoruz. Grup toplamsal: “<span class="mx">b</span>’nin <span class="mx">m</span>. kuvveti” burada <span class="mx">m\,b</span> demek.</p>
+<div class="steps ayr">
+<b>Choose <span class="mx">a</span></b><div>
+<p><span class="mx">a=\overline6</span>: <span class="mx">\ \overline6+\overline6=\overline{12}=\overline0</span>, so <span class="mx">m=o(\overline6)=2</span>. <span class="mx">3\nmid2</span>: we are in Case 2.</p>
+</div>
+
+<b><span class="mx">H</span> and <span class="mx">G/H</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">H=\langle\overline6\rangle=\{\overline0,\overline6\}</span></span><span class="zs"><span class="mx">|H|=m=2</span></span>
+<span class="zf"><span class="mx">|G/H|=\dfrac{12}2=6</span>, <span class="mx">\ 3\mid6</span></span><span class="zs">as the proof promises</span>
+</div>
+</div>
+
+<b>An element <span class="mx">bH</span> of order 3 in <span class="mx">G/H</span></b><div>
+<p>Try <span class="mx">b=\overline2</span>. We look for the first multiple of <span class="mx">\overline2</span> that lies in <span class="mx">H</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">1\cdot\overline2=\overline2\notin H</span>, <span class="mx">\ 2\cdot\overline2=\overline4\notin H</span></span><span class="zs">not yet the identity of <span class="mx">G/H</span></span>
+<span class="zf"><span class="mx">3\cdot\overline2=\overline6\in H</span></span><span class="zs">so <span class="mx">o(\overline2+H)=3</span> ✓</span>
+</div>
+</div>
+
+<b>Back to <span class="mx">G</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">b^m</span> is here <span class="mx">m\,b=2\cdot\overline2=\overline4</span></span><span class="zs">additive notation</span>
+<span class="zf"><span class="mx">\overline4\neq\overline0</span>, <span class="mx">\ \overline8\neq\overline0</span>, <span class="mx">\ 3\cdot\overline4=\overline{12}=\overline0</span></span><span class="zs">so <span class="mx">o(\overline4)=3</span> ✓</span>
+</div>
+<p>The subgroup of order 3 is <span class="mx">\langle\overline4\rangle=\{\overline0,\overline4,\overline8\}</span>.</p>
+</div></div>
+<p class="trn"><span class="mx">b=\overline2</span>’nin kendi mertebesi <span class="mx">6</span>, yani <span class="mx">3</span> değil; <span class="mx">m</span>. kuvveti almak gerçekten gerekliydi. <span class="mx">a=\overline1</span> seçseydik (<span class="mx">m=12</span>, <span class="mx">3\mid12</span>) Durum 1 hemen <span class="mx">\overline{12/3}=\overline4</span>’ü verirdi.</p></div>
 <div class="box ex"><span class="lab">Example — every abelian group of order 15 is cyclic</span>
-<div class="steps"><b>Cauchy</b><div><span class="mx">3\mid15</span> and <span class="mx">5\mid15</span>: there are <span class="mx">x,y\in G</span> with <span class="mx">o(x)=3,\ o(y)=5</span>.</div>
-<b>Product</b><div><span class="mx">G</span> is commutative: <span class="mx">(xy)^{15}=x^{15}y^{15}=e</span>, so <span class="mx">o(xy)\mid15</span>.</div>
-<b>Not 1, 3, 5</b><div><span class="mx">xy=e\Rightarrow y=x^{-1}</span> has order 3, no. <span class="mx">(xy)^3=x^3y^3=y^3\ne e</span>; <span class="mx">\ (xy)^5=x^5y^5=x^2\ne e</span>.</div>
-<b>Conclude</b><div><span class="mx">o(xy)=15=|G|</span>, so <span class="mx">G=\langle xy\rangle\simeq\Z_{15}</span>.</div></div>
+<p class="plan"><span class="mx">15=3\cdot5</span>. Cauchy iki eleman verir: mertebeleri <span class="mx">3</span> ve <span class="mx">5</span>. Değişmeli grupta çarpımlarının mertebesi <span class="mx">15</span> olur; <span class="mx">15</span> elemanlı grupta mertebesi <span class="mx">15</span> olan eleman üreteçtir.</p>
+<p>Let <span class="mx">G</span> be abelian, <span class="mx">|G|=15</span>.</p>
+<div class="steps ayr">
+<b>Cauchy</b><div>
+<p><span class="mx">3\mid15</span> and <span class="mx">5\mid15</span>, both prime: there are <span class="mx">x,y\in G</span> with <span class="mx">o(x)=3</span>, <span class="mx">o(y)=5</span>.</p>
+</div>
+
+<b><span class="mx">o(xy)\mid15</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(xy)^{15}=x^{15}y^{15}</span></span><span class="zs"><span class="mx">G</span> is commutative</span>
+<span class="zf dv"><span class="mx">=(x^3)^5(y^5)^3=e</span></span><span class="zs"><span class="mx">x^3=e</span>, <span class="mx">y^5=e</span></span>
+</div>
+<p>So <span class="mx">o(xy)\in\{1,3,5,15\}</span>.</p>
+</div>
+
+<b>Exclude 1, 3, 5</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">xy=e\Rightarrow y=x^{-1}</span>, <span class="mx">\ o(y)=o(x)=3</span> ✗</span><span class="zs">but <span class="mx">o(y)=5</span></span>
+<span class="zf"><span class="mx">(xy)^3=x^3y^3=y^3\neq e</span></span><span class="zs"><span class="mx">o(y)=5\nmid3</span>, so the order is not 3</span>
+<span class="zf"><span class="mx">(xy)^5=x^5y^5=x^5=x^2\neq e</span></span><span class="zs"><span class="mx">x^5=x^3x^2</span> and <span class="mx">o(x)=3\nmid2</span>, so not 5</span>
+</div>
+<p class="nd">Mertebenin tam <span class="mx">15</span> olduğunu göstermek için <span class="mx">15</span>’in küçük bölenlerini tek tek elemek yeter.</p>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">o(xy)=15=|G|</span>, so <span class="mx">G=\langle xy\rangle\simeq\Z_{15}</span>. ∎</p>
+</div></div>
 <p class="trn">Genel: <span class="mx">G</span> değişmeli, <span class="mx">|G|=pq</span> (<span class="mx">p\neq q</span> asal) ise <span class="mx">G</span> devirlidir. Değişmeli değilse yanlış: <span class="mx">|S_3|=6=2\cdot3</span> ama <span class="mx">S_3</span> devirli değil.</p></div>
 <div class="box prac"><span class="lab">Practice — Cauchy’s theorem</span>
 <div class="pq"><span class="no">Q1.</span>Find all elements of order <span class="mx">5</span> in <span class="mx">\Z_{20}</span>. <span class="lv e">Easy</span>
@@ -62,22 +169,90 @@
 <div class="box thm"><span class="lab">Cauchy’s Theorem (lecture, general)</span>
 <p>Let <span class="mx">G</span> be a finite group with <span class="mx">|G|=n</span> and let <span class="mx">p</span> be a prime such that <span class="mx">p\mid n</span>. Then <span class="mx">G</span> has an element of order <span class="mx">p</span> and a subgroup of order <span class="mx">p</span>.</p></div>
 <div class="box proof"><span class="lab">Proof — induction on <span class="mx">|G|</span> with the class equation (lecture)</span>
-<div class="steps"><b>Base</b><div><span class="mx">|G|=2</span>: then <span class="mx">p=2</span> and the nonidentity element has order <span class="mx">2</span>.</div>
-<b>Hypothesis</b><div>Suppose the theorem is true for all groups of order <span class="mx">k</span> with <span class="mx">2\le k\lt n</span>, and let <span class="mx">|G|=n</span>.</div>
-<b>If <span class="mx">G=Z(G)</span></b><div><span class="mx">G</span> is commutative, and the previous theorem (1.14.1) gives the element.</div>
-<b>If <span class="mx">G\ne Z(G)</span></b><div>There are elements <span class="mx">a\notin Z(G)</span>. For each of them <span class="mx">C(a)\ne G</span>: if <span class="mx">C(a)=G</span>, then <span class="mx">a</span> commutes with every element, i.e. <span class="mx">a\in Z(G)</span>. So <span class="mx">|C(a)|\lt |G|</span>.</div>
-<b>Two tools</b><div><span class="mx d">|G|=|Z(G)|+\sum_{a\notin Z(G)}[G:C(a)],\qquad|G|=|C(a)|\,[G:C(a)]</span> (one <span class="mx">a</span> from each class with more than one element).</div>
-<b>Case 1: <span class="mx">p\mid|C(a)|</span> for some <span class="mx">a\notin Z(G)</span></b><div><span class="mx">C(a)</span> is a group with <span class="mx">|C(a)|\lt n</span> and <span class="mx">p\mid|C(a)|</span>. By the hypothesis <span class="mx">C(a)</span> has an element of order <span class="mx">p</span>; it is also an element of <span class="mx">G</span>, with the same order.</div>
-<b>Case 2: <span class="mx">p\nmid|C(a)|</span> for all <span class="mx">a\notin Z(G)</span></b><div><span class="mx">p</span> divides <span class="mx">|G|=|C(a)|\,[G:C(a)]</span>, <span class="mx">p</span> is prime and <span class="mx">p\nmid|C(a)|</span>, so <span class="mx">p\mid[G:C(a)]</span> for every term of the sum.</div>
-<b>The centre</b><div><span class="mx">|Z(G)|=|G|-\sum[G:C(a)]</span>: both numbers on the right are divisible by <span class="mx">p</span>, so <span class="mx">p\mid|Z(G)|</span>. <span class="mx">Z(G)</span> is <b>commutative</b>, so by the previous theorem it has an element of order <span class="mx">p</span>.</div>
-<b>Subgroup</b><div>If <span class="mx">o(x)=p</span>, then <span class="mx">\langle x\rangle</span> is a subgroup of order <span class="mx">p</span>. <span class="qed">∎</span></div></div>
-<p class="trn">İskelet: değişmeli mi? → evetse eski teorem. Değilse merkezde olmayan <span class="mx">a</span>’lara bak: birinin merkezleyeni <span class="mx">p</span>’ye bölünüyorsa <b>tümevarım</b>, hiçbiri bölünmüyorsa <b>sınıf denklemi</b> <span class="mx">p\mid|Z(G)|</span> verir ve yine eski teorem. Tümevarım hipotezini <span class="mx">C(a)</span>’ya uygulayabilmemizin tek sebebi <span class="mx">|C(a)|\lt |G|</span> olması; bunu yazmayı unutma.</p></div>
+<p class="plan">Değişmeli hâli bildiğimiz için yalnızca <b>değişmeli olmayan</b> <span class="mx">G</span> ile uğraşacağız. Merkezde olmayan <span class="mx">a</span>’ların merkezleyicileri <span class="mx">C(a)</span> daha küçük gruplar: birinin mertebesi <span class="mx">p</span>’ye bölünüyorsa hipotez yeter. Hiçbiri bölünmüyorsa sınıf denklemi <span class="mx">p\mid|Z(G)|</span> verir; <span class="mx">Z(G)</span> değişmeli, eski teorem uygulanır.</p>
+<div class="steps ayr">
+<b>Base</b><div>
+<p><span class="mx">|G|=2</span>: then <span class="mx">p=2</span> and the nonidentity element has order <span class="mx">2</span>.</p>
+</div>
+
+<b>Induction hypothesis</b><div>
+<p>Let <span class="mx">|G|=n</span>, and suppose the theorem is true for all groups of order <span class="mx">k</span> with <span class="mx">2\le k\lt n</span>.</p>
+</div>
+
+<b>If <span class="mx">G=Z(G)</span></b><div>
+<p><span class="mx">G</span> is commutative, and the theorem of 1.14.1 gives the element.</p>
+</div>
+
+<b>If <span class="mx">G\neq Z(G)</span>: the centralizers are smaller</b><div>
+<p>Let <span class="mx">a\notin Z(G)</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">C(a)=G\Rightarrow ga=ag\ \forall g\in G\Rightarrow a\in Z(G)</span> ✗</span><span class="zs">so <span class="mx">C(a)\neq G</span></span>
+<span class="zf"><span class="mx">\Rightarrow|C(a)|\lt |G|=n</span></span><span class="zs"><span class="mx">C(a)</span> is a proper subgroup of a finite group</span>
+</div>
+<p class="nd">Tümevarım hipotezini <span class="mx">C(a)</span>’ya uygulayabilmemizin tek sebebi bu eşitsizlik. Sınavda yazmayı unutma.</p>
+</div>
+
+<b>Two tools</b><div>
+<p><span class="mx d">|G|=|Z(G)|+\sum_{a\notin Z(G)}[G:C(a)]</span></p>
+<p><span class="mx d">|G|=|C(a)|\cdot[G:C(a)]</span></p>
+<p>The first is the class equation (one <span class="mx">a</span> from each class with more than one element), the second is Lagrange.</p>
+</div>
+
+<b>Case 1: <span class="mx">p\mid|C(a)|</span> for some <span class="mx">a\notin Z(G)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">C(a)</span> is a group, <span class="mx">|C(a)|\lt n</span>, <span class="mx">\ p\mid|C(a)|</span></span><span class="zs">the hypothesis applies to <span class="mx">C(a)</span></span>
+<span class="zf">there is <span class="mx">x\in C(a)</span> with <span class="mx">o(x)=p</span></span><span class="zs">hypothesis</span>
+<span class="zf"><span class="mx">x\in G</span> and its order is the same</span><span class="zs"><span class="mx">C(a)\le G</span>, the same operation</span>
+</div>
+</div>
+
+<b>Case 2: <span class="mx">p\nmid|C(a)|</span> for every <span class="mx">a\notin Z(G)</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">p\mid|G|=|C(a)|\cdot[G:C(a)]</span></span><span class="zs">given and Lagrange</span>
+<span class="zf"><span class="mx">p\nmid|C(a)|\Rightarrow p\mid[G:C(a)]</span></span><span class="zs"><span class="mx">p</span> is prime</span>
+</div>
+<p>This holds for <b>every</b> term of the sum in the class equation, so <span class="mx">p</span> divides the whole sum.</p>
+<p class="nd">İki durum birbirinin tam zıddı: “en az biri” ve “hiçbiri”. Durum 2’de bilgi her <span class="mx">a</span> için geçerli olduğu için toplamın tamamı hakkında konuşabiliyoruz.</p>
+</div>
+
+<b>Case 2: the centre</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|Z(G)|=|G|-\sum_{a\notin Z(G)}[G:C(a)]</span></span><span class="zs">class equation solved for <span class="mx">|Z(G)|</span></span>
+<span class="zf"><span class="mx">p\mid|G|</span> and <span class="mx">p\mid\sum\Rightarrow p\mid|Z(G)|</span></span><span class="zs">a difference of multiples of <span class="mx">p</span></span>
+<span class="zf"><span class="mx">Z(G)</span> is commutative</span><span class="zs">its elements commute with everything</span>
+</div>
+<p>By the theorem of 1.14.1, <span class="mx">Z(G)</span> has an element of order <span class="mx">p</span>, and it lies in <span class="mx">G</span>.</p>
+</div>
+
+<b>Subgroup</b><div>
+<p>If <span class="mx">o(x)=p</span>, then <span class="mx">\langle x\rangle</span> is a subgroup of order <span class="mx">p</span>. ∎</p>
+</div></div>
+<p class="trn">İskelet: değişmeli mi? → evetse eski teorem. Değilse merkezde olmayan <span class="mx">a</span>’lara bak: birinin merkezleyicisi <span class="mx">p</span>’ye bölünüyorsa tümevarım, hiçbiri bölünmüyorsa sınıf denklemi ve yine eski teorem.</p></div>
 <div class="box note"><span class="lab">Details that can be asked</span>
 <ul><li><b>Where is "<span class="mx">p</span> is prime" used?</b> In "<span class="mx">p\mid xy</span> and <span class="mx">p\nmid x\Rightarrow p\mid y</span>". For <span class="mx">4</span> this is false: <span class="mx">4\mid2\cdot2</span>.</li><li><b>Why does each term of the sum have <span class="mx">a\notin Z(G)</span>?</b> <span class="mx">a\in Z(G)\iff[G:C(a)]=1</span>; these terms are collected in <span class="mx">|Z(G)|</span>.</li><li><b>Remark.</b> <span class="mx">Z(G)\subseteq C(a)</span> always, so <span class="mx">p\mid|Z(G)|</span> would imply <span class="mx">p\mid|C(a)|</span>. For a noncommutative <span class="mx">G</span> Case 2 therefore never really occurs; the proof does not need this observation.</li></ul></div>
 <div class="box ex"><span class="lab">Example — the proof in <span class="mx">G=S_3</span></span>
-<div class="steps"><b>Centre</b><div><span class="mx">Z(S_3)=\{(1)\}</span>, so <span class="mx">S_3\ne Z(S_3)</span>; class equation <span class="mx">6=1+3+2</span>.</div>
-<b><span class="mx">p=2</span></b><div><span class="mx">a=(1\,2)</span>: <span class="mx">C(a)=\{(1),(1\,2)\}</span>, <span class="mx">\ 2\mid|C(a)|</span>: Case 1. The element is <span class="mx">(1\,2)</span>.</div>
-<b><span class="mx">p=3</span></b><div><span class="mx">a=(1\,2)</span> gives <span class="mx">3\nmid2</span>, but <span class="mx">a=(1\,2\,3)</span> gives <span class="mx">C(a)=\{(1),(1\,2\,3),(1\,3\,2)\}</span>, <span class="mx">3\mid3</span>: Case 1 again. The element is <span class="mx">(1\,2\,3)</span>.</div></div><p class="trn">Durum 1 için <b>bir tane</b> uygun <span class="mx">a</span> yeter; ilk denediğin <span class="mx">a</span> olmazsa başka sınıftan birini dene.</p></div>
+<p class="plan">İspatın hangi durumunun çalıştığını görmek için <span class="mx">S_3</span>’te merkez dışı <span class="mx">a</span>’ların <span class="mx">|C(a)|</span>’larına bak.</p>
+<div class="steps ayr">
+<b>Centre</b><div>
+<p><span class="mx">Z(S_3)=\{(1)\}\neq S_3</span>. Class equation: <span class="mx">6=1+3+2</span>.</p>
+</div>
+
+<b><span class="mx">p=2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">a=(1\,2)</span>: <span class="mx">C(a)=\{(1),(1\,2)\}</span></span><span class="zs">computed in 1.13</span>
+<span class="zf"><span class="mx">2\mid|C(a)|=2</span></span><span class="zs">Case 1</span>
+</div>
+<p><span class="mx">C(a)</span> has the element <span class="mx">(1\,2)</span> of order <span class="mx">2</span>.</p>
+</div>
+
+<b><span class="mx">p=3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">a=(1\,2)</span>: <span class="mx">3\nmid2</span></span><span class="zs">this <span class="mx">a</span> does not help</span>
+<span class="zf"><span class="mx">a=(1\,2\,3)</span>: <span class="mx">C(a)=\{(1),(1\,2\,3),(1\,3\,2)\}</span>, <span class="mx">\ 3\mid3</span></span><span class="zs">Case 1 again</span>
+</div>
+<p><span class="mx">C(a)</span> has the element <span class="mx">(1\,2\,3)</span> of order <span class="mx">3</span>.</p>
+</div></div>
+<p class="trn">Durum 1 için <b>bir tane</b> uygun <span class="mx">a</span> yeter; ilk denediğin <span class="mx">a</span> olmazsa başka sınıftan birini dene.</p></div>
 <div class="box prac"><span class="lab">Practice — general Cauchy</span>
 <div class="pq"><span class="no">Q5.</span>Let <span class="mx">|G|=60</span>. For which primes <span class="mx">p</span> does <span class="mx">G</span> certainly have an element of order <span class="mx">p</span>? Must <span class="mx">G</span> have an element of order <span class="mx">6</span>? <span class="lv e">Easy</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><span class="ans"><span class="mx">p=2,3,5</span></span>, since <span class="mx">60=2^2\cdot3\cdot5</span>. <span class="ans">No</span>: <span class="mx">6</span> is not prime. In <span class="mx">A_5</span> (<span class="mx">|A_5|=60</span>) the orders are only <span class="mx">1,2,3,5</span>.
@@ -96,22 +271,87 @@
 <div class="box thm"><span class="lab">Theorem (lecture)</span>
 <p>Let <span class="mx">G</span> be a finite <b>commutative</b> group with <span class="mx">|G|=n</span> and let <span class="mx">m\mid n</span>, <span class="mx">m\in\Z^+</span>. Then <span class="mx">G</span> has a subgroup of order <span class="mx">m</span>.</p></div>
 <div class="box proof"><span class="lab">Proof — induction on <span class="mx">|G|</span> (lecture)</span>
-<div class="steps"><b>Trivial cases</b><div><span class="mx">m=1</span>: <span class="mx">\{e\}</span>. <span class="mx">\ n=2</span>: the divisors are <span class="mx">1,2</span>, the subgroups <span class="mx">\{e\}</span> and <span class="mx">G</span>.</div>
-<b>Hypothesis</b><div>Suppose the theorem holds for all commutative groups of order less than <span class="mx">n</span>. Let <span class="mx">|G|=n</span> and <span class="mx">m\mid n</span>, <span class="mx">m\gt 1</span>.</div>
-<b>A prime</b><div>Take a prime <span class="mx">p</span> with <span class="mx">p\mid m</span>: <span class="mx">\ m=pk_1</span>. Also <span class="mx">m\mid n</span>: <span class="mx">\ n=mk_2=pk_1k_2</span>.</div>
-<b>Cauchy</b><div><span class="mx">p\mid n</span>, so <span class="mx">G</span> has a subgroup <span class="mx">H</span> with <span class="mx">|H|=p</span>. <span class="mx">G</span> is commutative, so <span class="mx">H\trianglelefteq G</span> and <span class="mx">G/H</span> is a commutative group.</div>
-<b>Go down</b><div><span class="mx">|G/H|=\frac{|G|}{|H|}=\frac np=k_1k_2\lt n</span>, and <span class="mx">k_1\mid k_1k_2</span>. By the hypothesis <span class="mx">G/H</span> has a subgroup of order <span class="mx">k_1</span>.</div>
-<b>Correspondence Theorem</b><div>Every subgroup of <span class="mx">G/H</span> has the form <span class="mx">K/H</span> with <span class="mx">H\subseteq K\le G</span>. So there is such a <span class="mx">K</span> with <span class="mx">|K/H|=k_1</span>.</div>
-<b>Go back up</b><div><span class="mx">|K|=[K:H]\,|H|=k_1p=m</span>. <span class="qed">∎</span></div></div>
-<p class="trn">"Böl – küçük grupta bul – geri kaldır" yöntemi: Cauchy’nin değişmeli ispatıyla aynı fikir. Geri kaldırma adımı Karşılık Teoremi’dir (<span class="mx">G/H</span>’nin alt grupları ↔ <span class="mx">G</span>’nin <span class="mx">H</span>’yi içeren alt grupları). Değişmelilik iki kez kullanılıyor: <span class="mx">H</span>’nin normal olması ve <span class="mx">G/H</span>’nin yine değişmeli olması.</p></div>
+<p class="plan">“Böl – küçük grupta bul – geri kaldır”. <span class="mx">m</span>’nin bir asal böleni <span class="mx">p</span> için Cauchy <span class="mx">p</span> elemanlı <span class="mx">H</span> verir. <span class="mx">G/H</span> daha küçük; orada <span class="mx">m/p</span> elemanlı alt grup bul (tümevarım), Karşılık Teoremi ile <span class="mx">G</span>’ye taşı. Taşınınca eleman sayısı <span class="mx">p</span> ile çarpılır ve <span class="mx">m</span> çıkar.</p>
+<div class="steps ayr">
+<b>Trivial cases</b><div>
+<p><span class="mx">m=1</span>: the subgroup <span class="mx">\{e\}</span>. <span class="mx">n=2</span>: the divisors are <span class="mx">1,2</span> and the subgroups are <span class="mx">\{e\}</span>, <span class="mx">G</span>.</p>
+</div>
+
+<b>Induction hypothesis</b><div>
+<p>Suppose the theorem holds for all commutative groups of order less than <span class="mx">n</span>. Let <span class="mx">|G|=n</span>, <span class="mx">m\mid n</span>, <span class="mx">m\gt 1</span>.</p>
+</div>
+
+<b>A prime divisor of <span class="mx">m</span></b><div>
+<p><span class="mx">m\gt 1</span>, so some prime <span class="mx">p</span> divides <span class="mx">m</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">m=pk_1</span></span><span class="zs"><span class="mx">p\mid m</span></span>
+<span class="zf"><span class="mx">n=mk_2=pk_1k_2</span></span><span class="zs"><span class="mx">m\mid n</span></span>
+</div>
+</div>
+
+<b>Cauchy</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">p\mid n\Rightarrow</span> there is <span class="mx">H\le G</span> with <span class="mx">|H|=p</span></span><span class="zs">Cauchy’s theorem</span>
+<span class="zf"><span class="mx">H\trianglelefteq G</span>, <span class="mx">\ G/H</span> is commutative</span><span class="zs"><span class="mx">G</span> is commutative</span>
+</div>
+</div>
+
+<b>Go down to <span class="mx">G/H</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|G/H|=\dfrac np=k_1k_2\lt n</span></span><span class="zs">Lagrange, <span class="mx">p\ge2</span></span>
+<span class="zf"><span class="mx">k_1\mid k_1k_2=|G/H|</span></span><span class="zs">so <span class="mx">k_1</span> is an allowed order in <span class="mx">G/H</span></span>
+</div>
+<p>By the hypothesis <span class="mx">G/H</span> has a subgroup of order <span class="mx">k_1</span>.</p>
+<p class="nd">Neden <span class="mx">m</span> değil de <span class="mx">k_1</span> arıyoruz? Geri taşırken eleman sayısı <span class="mx">|H|=p</span> katına çıkacak: <span class="mx">k_1\cdot p=m</span>. Bu yüzden aşağıda <span class="mx">m/p</span> aramak gerekiyor.</p>
+</div>
+
+<b>Correspondence Theorem</b><div>
+<p>Every subgroup of <span class="mx">G/H</span> has the form <span class="mx">K/H</span> with <span class="mx">H\subseteq K\le G</span>. So there is <span class="mx">K\le G</span> with <span class="mx">|K/H|=k_1</span>.</p>
+</div>
+
+<b>Go back up</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|K|=|K/H|\cdot|H|</span></span><span class="zs">Lagrange in <span class="mx">K</span></span>
+<span class="zf dv"><span class="mx">=k_1p=m</span></span><span class="zs">the order we wanted</span>
+</div>
+<p>∎</p>
+</div></div>
+<p class="trn">Değişmelilik iki kez kullanılıyor: <span class="mx">H</span>’nin normal olması ve <span class="mx">G/H</span>’nin yine değişmeli olması.</p></div>
 <div class="box warn"><span class="lab">Three statements that must not be confused</span>
 <table class="t"><tr><th>statement</th><th>commutative <span class="mx">G</span></th><th>arbitrary <span class="mx">G</span></th></tr><tr><td><span class="mx">p</span> prime, <span class="mx">p\mid|G|</span> ⇒ <b>element</b> of order <span class="mx">p</span></td><td>true</td><td>true</td></tr><tr><td><span class="mx">m\mid|G|</span> ⇒ <b>subgroup</b> of order <span class="mx">m</span></td><td>true</td><td>false: <span class="mx">A_4</span>, <span class="mx">m=6</span></td></tr><tr><td><span class="mx">m\mid|G|</span> ⇒ <b>element</b> of order <span class="mx">m</span></td><td>false: <span class="mx">V_4</span>, <span class="mx">m=4</span></td><td>false</td></tr></table>
 <p class="trn">D/Y sorularının en sevdiği yer burası: "eleman mı, alt grup mu", "asal mı, herhangi bir bölen mi", "değişmeli mi". Üç sözcüğü tek tek kontrol et.</p></div>
 <div class="box ex"><span class="lab">Example — a subgroup of order 4 in <span class="mx">G=\Z_2\times\Z_6</span>, following the proof</span>
-<div class="steps"><b>Data</b><div><span class="mx">n=12</span>, <span class="mx">m=4=2\cdot2</span>: <span class="mx">p=2</span>, <span class="mx">k_1=2</span>, <span class="mx">k_2=3</span>.</div>
-<b><span class="mx">H</span></b><div><span class="mx">H=\langle(\overline1,\overline0)\rangle=\{(\overline0,\overline0),(\overline1,\overline0)\}</span>, <span class="mx">|H|=2</span>.</div>
-<b><span class="mx">G/H</span></b><div><span class="mx">|G/H|=6</span>. An element of order <span class="mx">2</span>: <span class="mx">x=(\overline0,\overline3)+H</span>, because <span class="mx">2(\overline0,\overline3)=(\overline0,\overline0)\in H</span> and <span class="mx">(\overline0,\overline3)\notin H</span>.</div>
-<b><span class="mx">K</span></b><div><span class="mx">K=H\cup\big((\overline0,\overline3)+H\big)=\{(\overline0,\overline0),(\overline1,\overline0),(\overline0,\overline3),(\overline1,\overline3)\}</span>, <span class="mx">|K|=4=m</span> ✓</div></div><p class="trn"><span class="mx">K</span>’nin birim dışındaki üç elemanı da 2 mertebeli: <span class="mx">K\simeq V_4</span>. Bu grupta 4 mertebeli <b>eleman</b> yok ama 4 mertebeli <b>alt grup</b> var; tablodaki 2. ve 3. satırın farkı.</p></div>
+<p class="plan">Bir önceki ispatı adım adım sayılarla yürüt: <span class="mx">p</span> seç → <span class="mx">H</span> → <span class="mx">G/H</span>’de <span class="mx">k_1</span> elemanlı alt grup → geri kaldır.</p>
+<div class="steps ayr">
+<b>Data</b><div>
+<p><span class="mx">n=|\Z_2\times\Z_6|=12</span>, <span class="mx">\ m=4=2\cdot2</span>. So <span class="mx">p=2</span>, <span class="mx">k_1=2</span>, <span class="mx">k_2=\dfrac{12}4=3</span>.</p>
+</div>
+
+<b><span class="mx">H</span> of order <span class="mx">p=2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">2(\overline1,\overline0)=(\overline2,\overline0)=(\overline0,\overline0)</span></span><span class="zs">so <span class="mx">(\overline1,\overline0)</span> has order 2</span>
+</div>
+<p><span class="mx">H=\langle(\overline1,\overline0)\rangle=\{(\overline0,\overline0),(\overline1,\overline0)\}</span>.</p>
+</div>
+
+<b>A subgroup of order <span class="mx">k_1=2</span> in <span class="mx">G/H</span></b><div>
+<p><span class="mx">|G/H|=\dfrac{12}2=6</span>. We need <span class="mx">x</span> with <span class="mx">x\notin H</span> and <span class="mx">2x\in H</span>. Take <span class="mx">x=(\overline0,\overline3)</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">(\overline0,\overline3)\notin H</span></span><span class="zs">its second component is not <span class="mx">\overline0</span></span>
+<span class="zf"><span class="mx">2(\overline0,\overline3)=(\overline0,\overline6)=(\overline0,\overline0)\in H</span></span><span class="zs"><span class="mx">\overline6=\overline0</span> in <span class="mx">\Z_6</span></span>
+</div>
+<p>So <span class="mx">o(x+H)=2</span>, and <span class="mx">\{H,\ x+H\}</span> is a subgroup of order 2 in <span class="mx">G/H</span>.</p>
+</div>
+
+<b>Lift it: <span class="mx">K</span></b><div>
+<p><span class="mx">K</span> consists of all elements of the cosets in this subgroup:</p>
+<div class="zn">
+<span class="zf"><span class="mx">K=H\cup(x+H)</span></span><span class="zs">the union of the two cosets</span>
+<span class="zf dv"><span class="mx">=\{(\overline0,\overline0),(\overline1,\overline0),(\overline0,\overline3),(\overline1,\overline3)\}</span></span><span class="zs">add <span class="mx">x</span> to each element of <span class="mx">H</span></span>
+</div>
+<p><span class="mx">|K|=2\cdot2=4=m</span> ✓</p>
+</div></div>
+<p class="trn"><span class="mx">K</span>’nin birim dışındaki üç elemanı da 2 mertebeli: <span class="mx">K\simeq V_4</span>. Bu grupta 4 mertebeli eleman yok ama 4 mertebeli alt grup var; tablodaki 2. ve 3. satırın farkı.</p></div>
 <div class="box prac"><span class="lab">Practice — subgroups of a given order</span>
 <div class="pq"><span class="no">Q8.</span>Let <span class="mx">G</span> be a commutative group of order <span class="mx">100</span>. For which numbers <span class="mx">m</span> does <span class="mx">G</span> have a subgroup of order <span class="mx">m</span>? <span class="lv e">Easy</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><span class="ans">exactly the divisors: <span class="mx">1,2,4,5,10,20,25,50,100</span></span> (Lagrange: only divisors; the theorem: all of them).
@@ -132,31 +372,123 @@
 <p>Let <span class="mx">G</span> be a group and <span class="mx">p</span> a prime. <span class="mx">G</span> is called a <span class="hl"><span class="mx">p</span>-group</span> if the order of <b>each element</b> of <span class="mx">G</span> is a power of <span class="mx">p</span>. A subgroup <span class="mx">H</span> is called a <span class="hl"><span class="mx">p</span>-subgroup</span> if <span class="mx">H</span> is a <span class="mx">p</span>-group.</p>
 <p class="trn">Birim elemanın mertebesi <span class="mx">1=p^0</span>; o da kuvvet sayılıyor. Tanım elemanların mertebesiyle veriliyor, grubun mertebesiyle değil; sonlu gruplarda ikisinin aynı şey olduğunu bir sonraki teorem söylüyor.</p></div>
 <div class="box ex"><span class="lab">Examples (lecture)</span>
-<div class="steps"><b><span class="mx">\Z_2\times\Z_2</span></b><div><span class="mx">(\overline0,\overline0)</span> has order <span class="mx">1=2^0</span>; <span class="mx">(\overline0,\overline1),(\overline1,\overline0),(\overline1,\overline1)</span> have order <span class="mx">2=2^1</span>: a <span class="ans">2-group</span></div>
-<b><span class="mx">S_3</span></b><div>The orders are <span class="mx">1,2,3</span>: not a <span class="mx">p</span>-group for any <span class="mx">p</span>.</div>
-<b><span class="mx">\{(1),(1\,2)\}\le S_3</span></b><div>a <span class="ans">2-subgroup</span></div>
-<b><span class="mx">\{(1),(1\,2\,3),(1\,3\,2)\}\le S_3</span></b><div>orders <span class="mx">1,3,3</span>: a <span class="ans">3-subgroup</span></div></div><p class="trn"><span class="mx">p</span>-grup olmayan bir grubun <span class="mx">p</span>-alt grupları olabilir; Cauchy’ye göre <span class="mx">|G|</span>’yi bölen her asal için en az bir tane aşikâr olmayan <span class="mx">p</span>-alt grup vardır.</p></div>
+<p class="plan"><span class="mx">p</span>-grup mu diye sorulunca elemanların mertebelerini listele; hepsi <b>aynı</b> asalın kuvveti mi bak (<span class="mx">1=p^0</span> her asal için sayılır).</p>
+<div class="steps ayr">
+<b><span class="mx">\Z_2\times\Z_2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">o((\overline0,\overline0))=1=2^0</span></span><span class="zs">the identity</span>
+<span class="zf"><span class="mx">(\overline0,\overline1),(\overline1,\overline0),(\overline1,\overline1)</span> have order <span class="mx">2=2^1</span></span><span class="zs"><span class="mx">2x=0</span> for all <span class="mx">x</span></span>
+</div>
+<p>So it is a 2-group.</p>
+</div>
+
+<b><span class="mx">S_3</span></b><div>
+<p>The orders are <span class="mx">1,2,3</span>. <span class="mx">2</span> is not a power of <span class="mx">3</span> and <span class="mx">3</span> is not a power of <span class="mx">2</span>: <span class="mx">S_3</span> is not a <span class="mx">p</span>-group for any <span class="mx">p</span>.</p>
+</div>
+
+<b><span class="mx">\{(1),(1\,2)\}\le S_3</span></b><div>
+<p>Orders <span class="mx">1,2</span>: a 2-subgroup.</p>
+</div>
+
+<b><span class="mx">\{(1),(1\,2\,3),(1\,3\,2)\}\le S_3</span></b><div>
+<p>Orders <span class="mx">1,3,3</span>: a 3-subgroup.</p>
+</div></div>
+<p class="trn"><span class="mx">p</span>-grup olmayan bir grubun <span class="mx">p</span>-alt grupları olabilir; Cauchy’ye göre <span class="mx">|G|</span>’yi bölen her asal için en az bir tane aşikâr olmayan <span class="mx">p</span>-alt grup vardır.</p></div>
 <div class="box thm"><span class="lab">Theorem (lecture) — order of a <span class="mx">p</span>-group</span>
 <p>Let <span class="mx">G</span> be a finite group, <span class="mx">G\ne\{e\}</span>. Then <span class="mx">G</span> is a <span class="mx">p</span>-group <span class="mx">\iff|G|=p^k</span> for some <span class="mx">k\in\Z^+</span>.</p></div>
 <div class="box proof"><span class="lab">Proof</span>
-<div class="steps"><b>(<span class="mx">\Rightarrow</span>)</b><div>Let <span class="mx">G</span> be a <span class="mx">p</span>-group and suppose that <span class="mx">|G|</span> is not a power of <span class="mx">p</span>. Then there is a prime <span class="mx">q\ne p</span> with <span class="mx">q\mid|G|</span>.</div>
-<b>Cauchy</b><div><span class="mx">G</span> has an element of order <span class="mx">q</span>. But every order is a power of <span class="mx">p</span>, and <span class="mx">q</span> is not: contradiction. So <span class="mx">|G|=p^k</span>, and <span class="mx">k\ge1</span> because <span class="mx">G\ne\{e\}</span>.</div>
-<b>(<span class="mx">\Leftarrow</span>)</b><div>Let <span class="mx">|G|=p^k</span> and <span class="mx">a\in G</span>. By Lagrange <span class="mx">o(a)\mid p^k</span>, so <span class="mx">o(a)=p^i</span> with <span class="mx">0\le i\le k</span>. Hence <span class="mx">G</span> is a <span class="mx">p</span>-group. <span class="qed">∎</span></div></div><p class="trn">Zor yön Cauchy, kolay yön Lagrange. Çelişki cümlesini açık yaz: "<span class="mx">q</span> asal ve <span class="mx">q\ne p</span> olduğundan <span class="mx">q</span>, <span class="mx">p</span>’nin kuvveti değildir."</p></div>
+<p class="plan">Tanım elemanların mertebesiyle, teorem grubun mertebesiyle konuşuyor. (⇒) gruba bilgi taşımak için <b>Cauchy</b> (asal bölen ⇒ o mertebede eleman), (⇐) elemana bilgi taşımak için <b>Lagrange</b> (eleman mertebesi grubun mertebesini böler).</p>
+<div class="steps ayr">
+<b>(⇒) Suppose the contrary</b><div>
+<p>Let <span class="mx">G</span> be a <span class="mx">p</span>-group and suppose <span class="mx">|G|</span> is not a power of <span class="mx">p</span>. Since <span class="mx">|G|\gt 1</span>, its prime factorization contains a prime <span class="mx">q\neq p</span>: <span class="mx">\ q\mid|G|</span>.</p>
+<p class="nd"><span class="mx">|G|</span>’nin asal çarpanlarının hepsi <span class="mx">p</span> olsaydı <span class="mx">|G|=p^k</span> olurdu. Olmadığına göre başka bir asal çarpan var.</p>
+</div>
+
+<b>(⇒) Cauchy</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">q\mid|G|\Rightarrow</span> there is <span class="mx">x\in G</span> with <span class="mx">o(x)=q</span></span><span class="zs">Cauchy’s theorem</span>
+<span class="zf"><span class="mx">G</span> is a <span class="mx">p</span>-group <span class="mx">\Rightarrow o(x)=p^i</span></span><span class="zs">definition</span>
+<span class="zf"><span class="mx">q=p^i</span> ✗</span><span class="zs"><span class="mx">q</span> is a prime different from <span class="mx">p</span>, so it is not a power of <span class="mx">p</span></span>
+</div>
+<p>So <span class="mx">|G|=p^k</span>, and <span class="mx">k\ge1</span> because <span class="mx">G\neq\{e\}</span>.</p>
+</div>
+
+<b>(⇐)</b><div>
+<p>Let <span class="mx">|G|=p^k</span> and <span class="mx">a\in G</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">o(a)\mid p^k</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">\Rightarrow o(a)=p^i</span>, <span class="mx">\ 0\le i\le k</span></span><span class="zs">the only divisors of <span class="mx">p^k</span> are the powers of <span class="mx">p</span></span>
+</div>
+<p>This holds for every <span class="mx">a</span>, so <span class="mx">G</span> is a <span class="mx">p</span>-group. ∎</p>
+</div></div>
+<p class="trn">Zor yön Cauchy, kolay yön Lagrange. Çelişki cümlesini açık yaz: “<span class="mx">q</span> asal ve <span class="mx">q\neq p</span> olduğundan <span class="mx">q</span>, <span class="mx">p</span>’nin kuvveti değildir.”</p></div>
 <div class="box thm"><span class="lab">Theorem (lecture) — the centre of a <span class="mx">p</span>-group</span>
 <p>Let <span class="mx">G</span> be a finite <span class="mx">p</span>-group, <span class="mx">G\ne\{e\}</span>. Then <span class="mx">|Z(G)|\gt 1</span>.</p></div>
 <div class="box proof"><span class="lab">Proof — class equation</span>
-<div class="steps"><b>Order</b><div>By the theorem above <span class="mx">|G|=p^k</span>, <span class="mx">k\ge1</span>.</div>
-<b>If <span class="mx">G=Z(G)</span></b><div><span class="mx">|Z(G)|=p^k\gt 1</span>. ✓</div>
-<b>If <span class="mx">G\ne Z(G)</span></b><div>For <span class="mx">a\notin Z(G)</span>: <span class="mx">C(a)\ne G</span>, so <span class="mx">[G:C(a)]\gt 1</span>; and <span class="mx">[G:C(a)]</span> divides <span class="mx">|G|=p^k</span>. Hence <span class="mx">[G:C(a)]=p^i</span> with <span class="mx">i\ge1</span>, so <span class="mx">p\mid[G:C(a)]</span>.</div>
-<b>Class equation</b><div><span class="mx">|Z(G)|=|G|-\sum_{a\notin Z(G)}[G:C(a)]</span> is divisible by <span class="mx">p</span>.</div>
-<b>Conclude</b><div><span class="mx">e\in Z(G)</span> gives <span class="mx">|Z(G)|\ge1</span>, and <span class="mx">p\mid|Z(G)|</span>, so <span class="mx">|Z(G)|\ge p\gt 1</span>. <span class="qed">∎</span></div></div><p class="trn">Örnek: <span class="mx">|D_8|=|Q_8|=2^3</span> ve ikisinin merkezi 2 elemanlı ✓. <span class="mx">S_3</span> (<span class="mx">6</span> asal kuvveti değil) merkezi aşikâr. Son satırdaki <span class="mx">|Z(G)|\ge1</span> gerekli: <span class="mx">0</span> da <span class="mx">p</span>’ye bölünür!</p></div>
+<p class="plan"><span class="mx">|Z(G)|\gt 1</span> göstermek için <span class="mx">p\mid|Z(G)|</span> göstermek yeter: <span class="mx">|Z(G)|\ge1</span> olduğundan <span class="mx">p</span>’nin katı olan en küçük değer <span class="mx">p</span>’dir. Merkezin mertebesini veren tek formülümüz <b>sınıf denklemi</b>.</p>
+<div class="steps ayr">
+<b>Order of <span class="mx">G</span></b><div>
+<p>By the theorem above <span class="mx">|G|=p^k</span>, <span class="mx">k\ge1</span>.</p>
+</div>
+
+<b>If <span class="mx">G=Z(G)</span></b><div>
+<p><span class="mx">|Z(G)|=p^k\gt 1</span> ✓.</p>
+</div>
+
+<b>If <span class="mx">G\neq Z(G)</span>: every index is divisible by <span class="mx">p</span></b><div>
+<p>Let <span class="mx">a\notin Z(G)</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">C(a)\neq G\Rightarrow[G:C(a)]\gt 1</span></span><span class="zs"><span class="mx">a</span> does not commute with everything</span>
+<span class="zf"><span class="mx">[G:C(a)]\mid|G|=p^k</span></span><span class="zs">Lagrange: <span class="mx">|G|=|C(a)|[G:C(a)]</span></span>
+<span class="zf"><span class="mx">\Rightarrow[G:C(a)]=p^i</span> with <span class="mx">i\ge1</span></span><span class="zs">a divisor of <span class="mx">p^k</span> greater than 1</span>
+<span class="zf"><span class="mx">\Rightarrow p\mid[G:C(a)]</span></span><span class="zs">at least one factor <span class="mx">p</span></span>
+</div>
+<p class="nd"><span class="mx">p</span>-grup olma şartı burada iş görüyor: <span class="mx">p^k</span>’nın <span class="mx">1</span>’den büyük her böleni <span class="mx">p</span>’ye bölünür. <span class="mx">S_3</span>’te indeksler <span class="mx">3</span> ve <span class="mx">2</span>; ortak bir asal yok, ispat çalışmaz.</p>
+</div>
+
+<b>Class equation</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|Z(G)|=|G|-\sum_{a\notin Z(G)}[G:C(a)]</span></span><span class="zs">solve for <span class="mx">|Z(G)|</span></span>
+<span class="zf"><span class="mx">p\mid|G|</span>, <span class="mx">\ p\mid</span> every term <span class="mx">\ \Rightarrow p\mid|Z(G)|</span></span><span class="zs">a difference of multiples of <span class="mx">p</span></span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">e\in Z(G)\Rightarrow|Z(G)|\ge1</span></span><span class="zs">so <span class="mx">|Z(G)|\neq0</span></span>
+<span class="zf"><span class="mx">p\mid|Z(G)|\Rightarrow|Z(G)|\ge p\gt 1</span></span><span class="zs">a positive multiple of <span class="mx">p</span></span>
+</div>
+<p>∎</p>
+</div></div>
+<p class="trn">Son adımdaki <span class="mx">|Z(G)|\ge1</span> gerekli: <span class="mx">0</span> da <span class="mx">p</span>’ye bölünür! Örnek: <span class="mx">|D_8|=|Q_8|=2^3</span> ve ikisinin merkezi 2 elemanlı ✓. <span class="mx">S_3</span> (<span class="mx">6</span> asal kuvveti değil) merkezi aşikâr.</p></div>
 <div class="box thm"><span class="lab">Corollary (lecture)</span>
 <p>Let <span class="mx">p</span> be a prime and <span class="mx">|G|=p^2</span>. Then <span class="mx">G</span> is commutative.</p></div>
 <div class="box proof"><span class="lab">Proof</span>
-<div class="steps"><b>Possible orders</b><div><span class="mx">Z(G)\le G</span>: by Lagrange <span class="mx">|Z(G)|\in\{1,p,p^2\}</span>.</div>
-<b>Not <span class="mx">1</span></b><div><span class="mx">G</span> is a nontrivial <span class="mx">p</span>-group, so <span class="mx">|Z(G)|\gt 1</span>.</div>
-<b>Not <span class="mx">p</span></b><div>If <span class="mx">|Z(G)|=p</span>, then <span class="mx">|G/Z(G)|=\frac{p^2}p=p</span> is prime, so <span class="mx">G/Z(G)</span> is cyclic. But "<span class="mx">G/Z(G)</span> cyclic <span class="mx">\Rightarrow G</span> commutative", so <span class="mx">Z(G)=G</span> and <span class="mx">|Z(G)|=p^2\ne p</span>: contradiction.</div>
-<b>So</b><div><span class="mx">|Z(G)|=p^2=|G|</span>, i.e. <span class="mx">Z(G)=G</span>: <span class="mx">G</span> is commutative. <span class="qed">∎</span></div></div><p class="trn">4, 9, 25, 49 mertebeli bütün gruplar değişmeli. Devirli olmak zorunda değiller: <span class="mx">\Z_p\times\Z_p</span>. <span class="mx">p^3</span> için yanlış: <span class="mx">D_8</span>, <span class="mx">Q_8</span>.</p></div>
+<p class="plan"><span class="mx">G</span> değişmeli <span class="mx">\iff Z(G)=G\iff|Z(G)|=p^2</span>. O hâlde <span class="mx">|Z(G)|</span>’nin olabileceği değerleri yaz ve <span class="mx">p^2</span> dışındakileri ele. <span class="mx">1</span>’i bir önceki teorem, <span class="mx">p</span>’yi “<span class="mx">G/Z(G)</span> devirli ⇒ <span class="mx">G</span> değişmeli” eler.</p>
+<div class="steps ayr">
+<b>Possible orders</b><div>
+<p><span class="mx">Z(G)\le G</span>, so <span class="mx">|Z(G)|\mid p^2</span>: <span class="mx">\ |Z(G)|\in\{1,p,p^2\}</span>.</p>
+</div>
+
+<b>Not <span class="mx">1</span></b><div>
+<p><span class="mx">|G|=p^2</span>, so <span class="mx">G</span> is a <span class="mx">p</span>-group with <span class="mx">G\neq\{e\}</span>, and <span class="mx">|Z(G)|\gt 1</span> by the theorem above.</p>
+</div>
+
+<b>Not <span class="mx">p</span></b><div>
+<p>Suppose <span class="mx">|Z(G)|=p</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">|G/Z(G)|=\dfrac{p^2}p=p</span></span><span class="zs">Lagrange</span>
+<span class="zf"><span class="mx">G/Z(G)</span> is cyclic</span><span class="zs">prime order (1.5)</span>
+<span class="zf"><span class="mx">\Rightarrow G</span> is commutative</span><span class="zs">1.7: <span class="mx">G/Z(G)</span> cyclic ⇒ <span class="mx">G</span> commutative</span>
+<span class="zf"><span class="mx">\Rightarrow Z(G)=G</span>, <span class="mx">\ |Z(G)|=p^2\neq p</span> ✗</span><span class="zs">contradiction to <span class="mx">|Z(G)|=p</span></span>
+</div>
+<p class="nd">“<span class="mx">G/Z(G)</span> devirli ise <span class="mx">G</span> değişmeli” teoremi burada kendi varsayımıyla çelişki üretiyor: merkez <span class="mx">p</span> elemanlıysa değişmeli çıkıyor, değişmeliyse merkez <span class="mx">p^2</span> elemanlı.</p>
+</div>
+
+<b>So</b><div>
+<p><span class="mx">|Z(G)|=p^2=|G|</span>, i.e. <span class="mx">Z(G)=G</span> and <span class="mx">G</span> is commutative. ∎</p>
+</div></div>
+<p class="trn">4, 9, 25, 49 mertebeli bütün gruplar değişmeli. Devirli olmak zorunda değiller: <span class="mx">\Z_p\times\Z_p</span>. <span class="mx">p^3</span> için yanlış: <span class="mx">D_8</span>, <span class="mx">Q_8</span>.</p></div>
 <div class="box prac"><span class="lab">Practice — p-groups</span>
 <div class="pq"><span class="no">Q11.</span>Which of the following are <span class="mx">p</span>-groups for some <span class="mx">p</span>: <span class="mx">\ Q_8</span>, <span class="mx">\ \Z_9\times\Z_3</span>, <span class="mx">\ S_4</span>, <span class="mx">\ \Z_{12}</span>, <span class="mx">\ V_4\times\Z_4</span>? <span class="lv e">Easy</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Orders</b><div><span class="mx">8=2^3,\ \ 27=3^3,\ \ 24=2^3\cdot3,\ \ 12=2^2\cdot3,\ \ 16=2^4</span></div></div><span class="ans"><span class="mx">Q_8</span> (2-group), <span class="mx">\Z_9\times\Z_3</span> (3-group), <span class="mx">V_4\times\Z_4</span> (2-group)</span>

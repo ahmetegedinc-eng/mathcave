@@ -163,6 +163,19 @@ mjx-container[display="true"]{margin:8px 0 !important}
 .steps{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:8px 0;align-items:baseline}
 .steps>b{color:var(--muted);font-size:14px;white-space:nowrap}
 .steps>div{min-width:0;overflow-x:auto}
+.steps.ayr{grid-template-columns:minmax(0,1fr);gap:0;counter-reset:ad;margin:10px 0}
+.steps.ayr>b{counter-increment:ad;white-space:normal;font-size:16px;color:inherit;margin-top:8px}
+.steps.ayr>b::before{content:counter(ad);display:inline-block;min-width:22px;height:22px;line-height:22px;margin-right:8px;border-radius:99px;background:#5b4db1;color:#fff;font-size:12.5px;font-weight:800;text-align:center}
+.steps.ayr>div{margin:2px 0 6px 10px;padding:0 0 4px 19px;border-left:2px solid #d9d3ee}
+.steps.ayr>div>p{margin:5px 0}
+.zn{display:grid;grid-template-columns:fit-content(64%) minmax(0,1fr);gap:4px 16px;margin:7px 0;align-items:baseline}
+.zf{min-width:0;overflow-x:auto;overflow-y:hidden;padding:1px 0}.zf.dv{padding-left:1.5em}
+.zs{color:var(--muted);font-size:14.5px;line-height:1.45}.zs:not(:empty)::before{content:"← "}
+p.nd,p.plan{border-radius:10px;padding:7px 12px;margin:8px 0!important;font-size:15.5px}
+p.nd{background:#eaf2fd}p.plan{background:#f0ecfb}
+p.nd::before,p.plan::before{display:inline-block;color:#fff;font-weight:800;font-size:11px;padding:0 7px;border-radius:5px;margin-right:7px;vertical-align:1px}
+p.nd::before{content:"Neden?";background:#2f6fd0}p.plan::before{content:"Plan";background:#5b4db1}
+@media (max-width:640px){.zn{grid-template-columns:minmax(0,1fr);gap:0}.zs{padding-left:1.5em;margin-bottom:6px}.steps.ayr>div{margin-left:4px;padding-left:12px}}
 span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px;padding:1px 10px;font-size:inherit}
 .gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:6px;font-family:Nunito,sans-serif}
 @media (max-width:980px){

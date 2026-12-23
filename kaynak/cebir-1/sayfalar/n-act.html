@@ -19,25 +19,81 @@
   <p class="trn">İki şart var: (1) önce <span class="mx">g_2</span> sonra <span class="mx">g_1</span> ile hareket ettirmek, tek seferde <span class="mx">g_1g_2</span> ile hareket ettirmekle aynı; (2) birim eleman hiçbir noktayı oynatmıyor. Dikkat: <span class="mx">g\cdot x</span> bir <b>noktadır</b> (<span class="mx">S</span>'nin elemanı), grup elemanı değil. Etki olduğunu göstermek için her soruda bu iki şartı tek tek kontrol et; ayrıca <span class="mx">g\cdot x</span>'in gerçekten <span class="mx">S</span>'de olduğunu (iyi tanımlılık) unutma.</p>
 
   <div class="box ex"><span class="lab">Example 1 (lecture) — all permutations of a set</span>
-  <p>Let <span class="mx">G=A(S)</span> be the set of all permutations of <span class="mx">S</span> (a group under composition). Define
-  <span class="mx d">G\times S\to S,\qquad (\sigma,x)\mapsto\sigma(x).</span></p>
-  <div class="steps"><b>① Compatibility</b><div>Let <span class="mx">\sigma_1,\sigma_2\in G</span>, <span class="mx">x\in S</span>. <span class="mx">\sigma_1\cdot(\sigma_2\cdot x)=\sigma_1\cdot\big(\sigma_2(x)\big)=\sigma_1\big(\sigma_2(x)\big)=(\sigma_1\circ\sigma_2)(x)=(\sigma_1\sigma_2)\cdot x</span>.</div>
-  <b>② Identity</b><div>The identity of <span class="mx">G</span> is the identity permutation: <span class="mx">\mathrm{id}\cdot x=\mathrm{id}(x)=x</span>.</div>
-  <b>Conclude</b><div>So <span class="mx">G</span> acts on <span class="mx">S</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Şart (1) burada bileşkenin tanımından başka bir şey değil. Grup işlemi bileşke olduğu için <span class="mx">\sigma_1\sigma_2=\sigma_1\circ\sigma_2</span> (sağdan sola: önce <span class="mx">\sigma_2</span>).</p></div>
+<p class="plan">Etki olduğunu göstermek için iki şart: ① <span class="mx">g_1\cdot(g_2\cdot x)=(g_1g_2)\cdot x</span>, ② <span class="mx">e\cdot x=x</span>. Önce “nokta” kim, “grup elemanı” kim ayır: burada grup elemanları <b>fonksiyon</b> (<span class="mx">\sigma</span>), noktalar <span class="mx">S</span>’nin elemanları (<span class="mx">x</span>).</p>
+<p>Let <span class="mx">G=A(S)</span> be the set of all permutations of <span class="mx">S</span>, a group under composition. Define</p>
+<p><span class="mx d">G\times S\to S,\qquad(\sigma,x)\mapsto\sigma\cdot x=\sigma(x).</span></p>
+<div class="steps ayr">
+<b>The result is in <span class="mx">S</span></b><div>
+<p><span class="mx">\sigma:S\to S</span>, so <span class="mx">\sigma(x)\in S</span>. ✓</p>
+</div>
+
+<b>① Compatibility</b><div>
+<p>Let <span class="mx">\sigma_1,\sigma_2\in G</span> and <span class="mx">x\in S</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\sigma_1\cdot(\sigma_2\cdot x)=\sigma_1\cdot(\sigma_2(x))</span></span><span class="zs">definition of the action, inside first</span>
+<span class="zf dv"><span class="mx">=\sigma_1(\sigma_2(x))</span></span><span class="zs">definition again, for the point <span class="mx">\sigma_2(x)</span></span>
+<span class="zf dv"><span class="mx">=(\sigma_1\circ\sigma_2)(x)</span></span><span class="zs">this is what composition means</span>
+<span class="zf dv"><span class="mx">=(\sigma_1\sigma_2)\cdot x</span></span><span class="zs">the product in <span class="mx">G</span> is <span class="mx">\circ</span></span>
+</div>
+<p class="nd">Hesap her zaman içeriden başlar: önce <span class="mx">\sigma_2\cdot x</span> bir <b>nokta</b> verir, sonra <span class="mx">\sigma_1</span> o noktaya uygulanır.</p>
+</div>
+
+<b>② Identity</b><div>
+<p>The identity of <span class="mx">G</span> is the map <span class="mx">\mathrm{id}</span>: <span class="mx">\ \mathrm{id}\cdot x=\mathrm{id}(x)=x</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p>Both conditions hold, so <span class="mx">G</span> acts on <span class="mx">S</span>. ∎</p>
+</div></div>
+<p class="trn">Şart ① burada bileşkenin tanımından başka bir şey değil. <span class="mx">\sigma_1\sigma_2=\sigma_1\circ\sigma_2</span>: sağdan sola, önce <span class="mx">\sigma_2</span>.</p></div>
 
   <div class="box ex"><span class="lab">Example 2 (lecture) — <span class="mx">S_3</span> on <span class="mx">\{1,2,3\}</span></span>
-  <p><span class="mx">G=S_3</span>, <span class="mx">S=\{1,2,3\}</span>, <span class="mx">S_3\times S\to S</span>, <span class="mx">(\sigma,s)\mapsto\sigma(s)</span> (a special case of Example 1). For instance, if we take <span class="mx">\sigma=(1\,2\,3)</span> and <span class="mx">s=2</span>: <span class="mx">\sigma\cdot s=\sigma(2)=3</span>.</p>
-  <p class="trn"><span class="mx">(1\,2\,3)</span> devri <span class="mx">1\to2\to3\to1</span> götürür; 2'nin görüntüsü 3.</p></div>
+<p class="plan">Örnek 1’in özel hâli: <span class="mx">S=\{1,2,3\}</span> alınca <span class="mx">A(S)=S_3</span>. Etki “permütasyonu sayıya uygula”.</p>
+<p><span class="mx">G=S_3</span>, <span class="mx">S=\{1,2,3\}</span>, <span class="mx">\ (\sigma,s)\mapsto\sigma(s)</span>.</p>
+<div class="steps ayr">
+<b>One value</b><div>
+<p>Take <span class="mx">\sigma=(1\,2\,3)</span> and <span class="mx">s=2</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\sigma\cdot s=\sigma(2)</span></span><span class="zs">definition of the action</span>
+<span class="zf dv"><span class="mx">=3</span></span><span class="zs">the cycle sends <span class="mx">1\to2</span>, <span class="mx">2\to3</span>, <span class="mx">3\to1</span></span>
+</div>
+</div>
+
+<b>The other points</b><div>
+<p><span class="mx">\sigma\cdot1=2</span>, <span class="mx">\ \sigma\cdot3=1</span>. And <span class="mx">(1\,2)\cdot3=3</span>: a point may stay where it is.</p>
+</div></div></div>
 
   <div class="box ex"><span class="lab">Example 3 (lecture) — conjugation on a normal subgroup</span>
-  <p>Let <span class="mx">G</span> be a group and <span class="mx">H</span> a normal subgroup of <span class="mx">G</span>. Define
-  <span class="mx d">G\times H\to H,\qquad (g,h)\mapsto ghg^{-1}\qquad(g\cdot h=ghg^{-1}).</span></p>
-  <div class="steps"><b>Well defined</b><div><span class="mx">H\trianglelefteq G</span>, so <span class="mx">ghg^{-1}\in H</span>: the result is really a point of <span class="mx">H</span>.</div>
-  <b>① Compatibility</b><div>Let <span class="mx">g_1,g_2\in G</span>, <span class="mx">h\in H</span>. <span class="mx">g_1\cdot(g_2\cdot h)=g_1\cdot(g_2hg_2^{-1})=g_1(g_2hg_2^{-1})g_1^{-1}=(g_1g_2)\,h\,(g_1g_2)^{-1}=(g_1g_2)\cdot h</span>, using <span class="mx">g_2^{-1}g_1^{-1}=(g_1g_2)^{-1}</span>.</div>
-  <b>② Identity</b><div>For <span class="mx">h\in H</span>: <span class="mx">e\cdot h=ehe^{-1}=h</span>.</div>
-  <b>Conclude</b><div>So <span class="mx">G</span> acts on <span class="mx">H</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Normallik burada iyi tanımlılık için gerekiyor: <span class="mx">H</span> normal olmasaydı <span class="mx">ghg^{-1}</span> <span class="mx">H</span>'nin dışına çıkabilirdi. <span class="mx">H=G</span> alınırsa (her grup kendinin normal alt grubu) <span class="mx">G</span>'nin kendi üzerine <b>eşlenik etkisi</b> çıkar.</p></div>
+<p class="plan">Bu sefer noktalar da grup elemanı: <span class="mx">S=H</span>. Üç iş: (0) sonuç gerçekten <span class="mx">H</span>’de mi, ① uyumluluk, ② birim. (0) atlanmamalı; normalliğin kullanıldığı tek yer orası.</p>
+<p>Let <span class="mx">H\trianglelefteq G</span>. Define <span class="mx">G\times H\to H</span>, <span class="mx">\ g\cdot h=ghg^{-1}</span>.</p>
+<div class="steps ayr">
+<b>The result is in <span class="mx">H</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g\in G,\ h\in H\Rightarrow ghg^{-1}\in H</span></span><span class="zs"><span class="mx">H\trianglelefteq G</span></span>
+</div>
+<p class="nd">Etki <span class="mx">G\times S\to S</span> biçiminde olmalı; noktayı yine <span class="mx">S</span>’ye götürmeli. <span class="mx">H</span> normal olmasaydı <span class="mx">ghg^{-1}</span>, <span class="mx">H</span>’nin dışına çıkabilirdi.</p>
+</div>
+
+<b>① Compatibility</b><div>
+<p>Let <span class="mx">g_1,g_2\in G</span>, <span class="mx">h\in H</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">g_1\cdot(g_2\cdot h)=g_1\cdot(g_2hg_2^{-1})</span></span><span class="zs">definition, inside first</span>
+<span class="zf dv"><span class="mx">=g_1(g_2hg_2^{-1})g_1^{-1}</span></span><span class="zs">definition for the point <span class="mx">g_2hg_2^{-1}</span></span>
+<span class="zf dv"><span class="mx">=(g_1g_2)\,h\,(g_2^{-1}g_1^{-1})</span></span><span class="zs">associativity</span>
+<span class="zf dv"><span class="mx">=(g_1g_2)\,h\,(g_1g_2)^{-1}</span></span><span class="zs"><span class="mx">(g_1g_2)^{-1}=g_2^{-1}g_1^{-1}</span></span>
+<span class="zf dv"><span class="mx">=(g_1g_2)\cdot h</span></span><span class="zs">definition, read backwards</span>
+</div>
+<p class="nd">Hedef ifade <span class="mx">(g_1g_2)h(g_1g_2)^{-1}</span>. Sağda oluşan <span class="mx">g_2^{-1}g_1^{-1}</span> tam da <span class="mx">(g_1g_2)^{-1}</span>; ters alınca sıranın değişmesi burada işimize yarıyor.</p>
+</div>
+
+<b>② Identity</b><div>
+<p><span class="mx">e\cdot h=ehe^{-1}=h</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">G</span> acts on <span class="mx">H</span>. ∎</p>
+</div></div>
+<p class="trn"><span class="mx">H=G</span> alınırsa (her grup kendinin normal alt grubu) <span class="mx">G</span>’nin kendi üzerine eşlenik etkisi çıkar. 1.13’ün tamamı bu etkiyle ilgili.</p></div>
 
   <div class="box note"><span class="lab">More examples <span class="pill">Kitaptan ek</span></span>
   <ul><li><b>Left multiplication:</b> <span class="mx">G</span> acts on <span class="mx">S=G</span> by <span class="mx">g\cdot x=gx</span> (associativity gives ①, <span class="mx">ex=x</span> gives ②).</li>
@@ -67,27 +123,75 @@
   <span class="mx d">a\sim b\iff ga=b\ \text{ for some } g\in G.</span>
   Then <span class="mx">\sim</span> is an equivalence relation on <span class="mx">S</span>.</div>
   <div class="box proof"><span class="lab">Proof</span>
-  <div class="steps"><b>① Reflexive</b><div><span class="mx">ea=a</span>, where <span class="mx">e</span> is the identity of <span class="mx">G</span>. So <span class="mx">a\sim a</span>.</div>
-  <b>② Symmetric</b><div>Let <span class="mx">a\sim b</span>. Then <span class="mx">ga=b</span> for some <span class="mx">g\in G</span>. Act by <span class="mx">g^{-1}</span>: <span class="mx">g^{-1}(ga)=g^{-1}b</span>; the left side is <span class="mx">(g^{-1}g)a=ea=a</span>. So <span class="mx">a=g^{-1}b</span> with <span class="mx">g^{-1}\in G</span>, i.e. <span class="mx">b\sim a</span>.</div>
-  <b>③ Transitive</b><div>Suppose <span class="mx">a\sim b</span> and <span class="mx">b\sim c</span>: <span class="mx">g_1a=b</span> for some <span class="mx">g_1\in G</span> and <span class="mx">g_2b=c</span> for some <span class="mx">g_2\in G</span>. Then
-  <span class="mx d">c=g_2b=g_2(g_1a)=(g_2g_1)a,\qquad g_2g_1\in G,</span>
-  so <span class="mx">a\sim c</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Her adımda etkinin bir şartı kullanılıyor: yansımada (2) şartı, simetride ve geçişmede (1) şartı. Grup aksiyomları da (ters eleman, kapalılık) burada devreye giriyor: <span class="mx">g^{-1}\in G</span>, <span class="mx">g_2g_1\in G</span>.</p></div>
+<p class="plan">Denklik bağıntısı = yansıma + simetri + geçişme. <span class="mx">a\sim b</span>’yi gördüğün her yerde tanımı aç: “bir <span class="mx">g\in G</span> var, <span class="mx">ga=b</span>”. Göstermek istediğinde de aynısını yap: uygun <span class="mx">g</span>’yi <b>bul</b>.</p>
+<div class="steps ayr">
+<b>Reflexive: <span class="mx">a\sim a</span></b><div>
+<p>We need some <span class="mx">g\in G</span> with <span class="mx">ga=a</span>. Take <span class="mx">g=e</span>: <span class="mx">ea=a</span> by condition ② of an action.</p>
+</div>
+
+<b>Symmetric: <span class="mx">a\sim b\Rightarrow b\sim a</span></b><div>
+<p>Let <span class="mx">a\sim b</span>: <span class="mx">ga=b</span> for some <span class="mx">g\in G</span>. We need an element that takes <span class="mx">b</span> back to <span class="mx">a</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">g^{-1}b=g^{-1}(ga)</span></span><span class="zs">put <span class="mx">b=ga</span></span>
+<span class="zf dv"><span class="mx">=(g^{-1}g)a</span></span><span class="zs">condition ①</span>
+<span class="zf dv"><span class="mx">=ea=a</span></span><span class="zs">inverse, then condition ②</span>
+</div>
+<p>So <span class="mx">g^{-1}b=a</span> with <span class="mx">g^{-1}\in G</span>, i.e. <span class="mx">b\sim a</span>.</p>
+<p class="nd"><span class="mx">g</span>, <span class="mx">a</span>’yı <span class="mx">b</span>’ye götürüyorsa geri getiren aday <span class="mx">g^{-1}</span>’dir. <span class="mx">G</span> grup olduğu için <span class="mx">g^{-1}</span> elimizde var.</p>
+</div>
+
+<b>Transitive: <span class="mx">a\sim b</span>, <span class="mx">b\sim c\Rightarrow a\sim c</span></b><div>
+<p>Let <span class="mx">g_1a=b</span> and <span class="mx">g_2b=c</span> with <span class="mx">g_1,g_2\in G</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">c=g_2b=g_2(g_1a)</span></span><span class="zs">put <span class="mx">b=g_1a</span></span>
+<span class="zf dv"><span class="mx">=(g_2g_1)a</span></span><span class="zs">condition ①</span>
+</div>
+<p><span class="mx">g_2g_1\in G</span>, so <span class="mx">a\sim c</span>. ∎</p>
+<p class="nd"><span class="mx">a</span>’dan <span class="mx">c</span>’ye gitmek için önce <span class="mx">g_1</span>, sonra <span class="mx">g_2</span> uygulanıyor; bileşkede sonra uygulanan <b>sola</b> yazılır: <span class="mx">g_2g_1</span>.</p>
+</div></div>
+<p class="trn">Yansımada ② şartı, simetri ve geçişmede ① şartı kullanıldı. Grup aksiyomları da devrede: birim, ters eleman, kapalılık.</p></div>
 
   <div class="box def"><span class="lab">Definition (lecture)</span> Let <span class="mx">G</span> be a group and <span class="mx">S</span> a <span class="mx">G</span>-set. The equivalence classes determined by <span class="mx">\sim</span> are called the <span class="hl">orbits of <span class="mx">G</span> on <span class="mx">S</span></span>. For <span class="mx">a\in S</span>, the class containing <span class="mx">a</span> is denoted <span class="mx">[a]</span>:
   <span class="mx d">[a]=\{b\in S\mid a\sim b\}=\{b\in S\mid ga=b\ \text{for some } g\in G\}=\{ga\mid g\in G\}.</span></div>
   <p class="trn">Yörünge <span class="mx">[a]</span>: <span class="mx">a</span>'nın grubun elemanlarıyla gidebildiği bütün noktalar. Denklik sınıfı olduğu için yörüngeler <span class="mx">S</span>'yi <b>ayrık parçalara böler</b>: iki yörünge ya aynıdır ya hiç ortak elemanı yoktur. Bir yörüngeyi bulmak için <span class="mx">a</span>'ya grubun her elemanını uygula ve çıkanları topla.</p>
 
   <div class="box ex"><span class="lab">Example (lecture) — orbits of <span class="mx">S_3</span> on <span class="mx">\{1,2,3\}</span></span>
-  <div class="steps"><b><span class="mx">[1]</span></b><div><span class="mx">[1]=\{b\in S\mid g\cdot1=b,\ \exists g\in G\}=\{\sigma\cdot1\mid\sigma\in S_3\}=\{\sigma(1)\mid\sigma\in S_3\}=\{1,2,3\}</span> (<span class="mx">(1)</span> sends 1 to 1, <span class="mx">(1\,2)</span> to 2, <span class="mx">(1\,3)</span> to 3).</div>
-  <b>Others</b><div><span class="mx">[2]=\{1,2,3\}</span>, <span class="mx">[3]=\{1,2,3\}</span>: there is only one orbit.</div></div>
-  <p class="trn">Tek yörünge varsa (her nokta her noktaya gidebiliyorsa) etkiye <b>geçişli (transitive)</b> denir <span class="pill">Kitaptan ek</span>.</p></div>
+<p class="plan"><span class="mx">[a]=\{ga\mid g\in G\}</span>: <span class="mx">a</span>’ya grubun bütün elemanlarını uygula, vardığın noktaları topla.</p>
+<div class="steps ayr">
+<b><span class="mx">[1]</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1)\cdot1=1</span>, <span class="mx">\ (1\,2)\cdot1=2</span>, <span class="mx">\ (1\,3)\cdot1=3</span></span><span class="zs">three permutations are enough</span>
+</div>
+<p>So <span class="mx">1,2,3\in[1]</span>, and <span class="mx">[1]\subseteq S=\{1,2,3\}</span>. Hence <span class="mx">[1]=\{1,2,3\}</span>.</p>
+<p class="nd">Altı permütasyonun hepsini denemeye gerek yok: <span class="mx">S</span>’nin bütün noktalarına ulaştığımız anda yörünge tamamlandı.</p>
+</div>
+
+<b><span class="mx">[2]</span> and <span class="mx">[3]</span></b><div>
+<p><span class="mx">2,3\in[1]</span> and orbits are equivalence classes, so <span class="mx">[2]=[1]</span> and <span class="mx">[3]=[1]</span>. There is only one orbit.</p>
+</div></div>
+<p class="trn">Tek yörünge varsa (her nokta her noktaya gidebiliyorsa) etkiye geçişli (transitive) denir <span class="pill">Kitaptan ek</span>.</p></div>
 
   <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">G=\{(1),(1\,2)\}\le S_3</span> on <span class="mx">S=\{1,2,3\}</span></span>
-  <div class="steps"><b><span class="mx">[3]</span></b><div><span class="mx">(1)\cdot3=3</span>, <span class="mx">(1\,2)\cdot3=3</span>: <span class="mx">[3]=\{3\}</span>.</div>
-  <b><span class="mx">[2]</span></b><div><span class="mx">(1)\cdot2=2</span>, <span class="mx">(1\,2)\cdot2=1</span>: <span class="mx">[2]=\{1,2\}</span>, and <span class="mx">[1]=\{1,2\}</span> too.</div>
-  <b>Partition</b><div><span class="mx">S=\{3\}\cup\{1,2\}=\{1,2,3\}</span>.</div></div>
-  <p class="trn">Grup küçülünce yörüngeler de küçülüyor: <span class="mx">(1\,2)</span> 3'e hiç dokunmadığı için 3 tek başına bir yörünge.</p></div>
+<p class="plan">Aynı tarif, ama grup yalnızca iki elemanlı. Her noktaya <span class="mx">(1)</span> ve <span class="mx">(1\,2)</span> uygula.</p>
+<div class="steps ayr">
+<b><span class="mx">[3]</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1)\cdot3=3</span>, <span class="mx">\ (1\,2)\cdot3=3</span></span><span class="zs"><span class="mx">(1\,2)</span> does not move <span class="mx">3</span></span>
+</div>
+<p>So <span class="mx">[3]=\{3\}</span>.</p>
+</div>
+
+<b><span class="mx">[2]</span> and <span class="mx">[1]</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1)\cdot2=2</span>, <span class="mx">\ (1\,2)\cdot2=1</span></span><span class="zs"><span class="mx">2</span> goes to <span class="mx">2</span> and <span class="mx">1</span></span>
+</div>
+<p>So <span class="mx">[2]=\{1,2\}</span>. Since <span class="mx">1\in[2]</span>, also <span class="mx">[1]=\{1,2\}</span>.</p>
+</div>
+
+<b>Partition</b><div>
+<p><span class="mx">S=\{3\}\cup\{1,2\}</span>: the orbits are disjoint and cover <span class="mx">S</span>, as for every equivalence relation. ✓</p>
+</div></div>
+<p class="trn">Grup küçülünce yörüngeler de küçülüyor: <span class="mx">(1\,2)</span>, <span class="mx">3</span>’e hiç dokunmadığı için <span class="mx">3</span> tek başına bir yörünge.</p></div>
 
   <div class="box prac"><span class="lab">Practice — orbits</span>
   <div class="pq"><span class="no">Q4.</span>Let <span class="mx">G=\langle(1\,2\,3)\rangle\le S_5</span> act on <span class="mx">S=\{1,2,3,4,5\}</span> by <span class="mx">\sigma\cdot s=\sigma(s)</span>. Find all orbits. <span class="lv e">Easy</span>
@@ -111,39 +215,123 @@
   <span class="mx d">G_a=\{g\in G\mid ga=a\}.</span>
   <span class="mx">G_a</span> is a subgroup of <span class="mx">G</span>, called the <span class="hl">stabilizer group</span> or <span class="hl">isotropy group</span> of <span class="mx">a</span>.</div>
   <div class="box proof"><span class="lab">Proof that <span class="mx">G_a\le G</span></span>
-  <div class="steps"><b>Nonempty</b><div><span class="mx">ea=a</span>, so <span class="mx">e\in G_a</span>: <span class="mx">\emptyset\ne G_a\subseteq G</span>.</div>
-  <b>Inverse</b><div>Let <span class="mx">g_1,g_2\in G_a</span>: <span class="mx">g_1a=a</span>, <span class="mx">g_2a=a</span>. From <span class="mx">g_2a=a</span>: <span class="mx">g_2^{-1}(g_2a)=g_2^{-1}a\Rightarrow a=g_2^{-1}a</span>.</div>
-  <b>One-step test</b><div><span class="mx">(g_1g_2^{-1})a=g_1(g_2^{-1}a)=g_1a=a</span> (the first equality because <span class="mx">S</span> is a <span class="mx">G</span>-set).</div>
-  <b>Conclude</b><div>Then <span class="mx">g_1g_2^{-1}\in G_a</span>, so <span class="mx">G_a\le G</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Tek adım alt grup testi: boş değil ve <span class="mx">g_1,g_2\in H\Rightarrow g_1g_2^{-1}\in H</span>. Asıl iş <span class="mx">g_2^{-1}</span>'in de <span class="mx">a</span>'yı sabitlediğini göstermek.</p></div>
+<p class="plan">Tek adımlı alt grup testi: boş değil ve <span class="mx">g_1,g_2\in G_a\Rightarrow g_1g_2^{-1}\in G_a</span>. “<span class="mx">g\in G_a</span>” = “<span class="mx">ga=a</span>”. Asıl iş, <span class="mx">g_2</span> <span class="mx">a</span>’yı sabitliyorsa <span class="mx">g_2^{-1}</span>’in de sabitlediğini görmek.</p>
+<div class="steps ayr">
+<b>Nonempty</b><div>
+<p><span class="mx">ea=a</span> by condition ②, so <span class="mx">e\in G_a</span>.</p>
+</div>
+
+<b><span class="mx">g_2^{-1}</span> also fixes <span class="mx">a</span></b><div>
+<p>Let <span class="mx">g_1,g_2\in G_a</span>, i.e. <span class="mx">g_1a=a</span> and <span class="mx">g_2a=a</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">g_2^{-1}(g_2a)=g_2^{-1}a</span></span><span class="zs">act by <span class="mx">g_2^{-1}</span> on both sides of <span class="mx">g_2a=a</span></span>
+<span class="zf"><span class="mx">(g_2^{-1}g_2)a=g_2^{-1}a</span></span><span class="zs">condition ① on the left side</span>
+<span class="zf"><span class="mx">a=g_2^{-1}a</span></span><span class="zs"><span class="mx">g_2^{-1}g_2=e</span> and <span class="mx">ea=a</span></span>
+</div>
+<p class="nd"><span class="mx">g_2a=a</span>’yı “<span class="mx">g_2</span>’yi sadeleştirerek” kullanamayız, çünkü <span class="mx">a</span> grup elemanı değil bir <b>nokta</b>. Yapabileceğimiz tek şey iki tarafa bir grup elemanı uygulamak.</p>
+</div>
+
+<b>The product</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(g_1g_2^{-1})a=g_1(g_2^{-1}a)</span></span><span class="zs">condition ①</span>
+<span class="zf dv"><span class="mx">=g_1a</span></span><span class="zs"><span class="mx">g_2^{-1}a=a</span>, just shown</span>
+<span class="zf dv"><span class="mx">=a</span></span><span class="zs"><span class="mx">g_1\in G_a</span></span>
+</div>
+<p>So <span class="mx">g_1g_2^{-1}\in G_a</span>, and <span class="mx">G_a\le G</span>. ∎</p>
+</div></div></div>
 
   <div class="box ex"><span class="lab">Example (lecture) — stabilizers in <span class="mx">S_3</span> acting on <span class="mx">\{1,2,3\}</span></span>
-  <div class="steps"><b><span class="mx">a=1</span></b><div><span class="mx">G_1=\{g\in S_3\mid g(1)=1\}=\{(1),(2\,3)\}</span>.</div>
-  <b><span class="mx">b=2</span></b><div><span class="mx">G_2=\{g\in S_3\mid g(2)=2\}=\{(1),(1\,3)\}</span>. (Note <span class="mx">(1\,3)=(3\,1)</span>: both send <span class="mx">1\mapsto3,\ 3\mapsto1,\ 2\mapsto2</span>.)</div>
-  <b><span class="mx">c=3</span></b><div><span class="mx">G_3=\{g\in S_3\mid g(3)=3\}=\{(1),(1\,2)\}</span>.</div></div>
-  <p class="trn">Bir noktayı sabitleyen permütasyonlar o noktayı içermeyen devirlerden oluşur. Üç sabitleyici farklı ama hepsi 2 elemanlı: aynı yörüngedeki noktaların sabitleyicileri eşleniktir, dolayısıyla aynı boyuttadır <span class="pill">Kitaptan ek</span>.</p></div>
+<p class="plan"><span class="mx">G_a=\{g\mid g(a)=a\}</span>. <span class="mx">S_3</span>’ün altı elemanını dolaş, <span class="mx">a</span>’yı yerinde bırakanları seç. Kısa yol: bir devir, içinde <b>geçmeyen</b> sayıları sabitler.</p>
+<div class="steps ayr">
+<b><span class="mx">a=1</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">(1)</span> and <span class="mx">(2\,3)</span> fix <span class="mx">1</span></span><span class="zs"><span class="mx">1</span> does not occur in them</span>
+<span class="zf"><span class="mx">(1\,2),(1\,3),(1\,2\,3),(1\,3\,2)</span> do not</span><span class="zs">they send <span class="mx">1</span> to <span class="mx">2</span> or <span class="mx">3</span></span>
+</div>
+<p>So <span class="mx">G_1=\{(1),(2\,3)\}</span>.</p>
+</div>
+
+<b><span class="mx">a=2</span></b><div>
+<p><span class="mx">2</span> does not occur in <span class="mx">(1)</span> and <span class="mx">(1\,3)</span>: <span class="mx">\ G_2=\{(1),(1\,3)\}</span>.</p>
+</div>
+
+<b><span class="mx">a=3</span></b><div>
+<p><span class="mx">3</span> does not occur in <span class="mx">(1)</span> and <span class="mx">(1\,2)</span>: <span class="mx">\ G_3=\{(1),(1\,2)\}</span>.</p>
+</div></div>
+<p class="trn">Üç sabitleyici farklı ama hepsi 2 elemanlı: aynı yörüngedeki noktaların sabitleyicileri eşleniktir, dolayısıyla aynı boyuttadır <span class="pill">Kitaptan ek</span>.</p></div>
 
   <div class="box note"><span class="lab">Recall (lecture)</span> For <span class="mx">H\le G</span>: <span class="mx">aH=bH\iff b^{-1}a\in H</span>. The index <span class="mx">[G:H]</span> is the number of left cosets; if <span class="mx">G</span> is finite, <span class="mx">[G:H]=|G|/|H|</span> (Lagrange).</div>
 
   <div class="box thm"><span class="lab">Theorem (lecture) — Orbit–Stabilizer Theorem</span> Let <span class="mx">G</span> be a group and <span class="mx">S</span> a <span class="mx">G</span>-set. Then for all <span class="mx">a\in S</span>,
   <span class="mx d">[G:G_a]=\big|[a]\big|.</span></div>
   <div class="box proof"><span class="lab">Proof</span>
-  <div class="steps"><b>Set-up</b><div>Let <span class="mx">\mathcal L=\{gG_a\mid g\in G\}</span> be the set of all left cosets of <span class="mx">G_a</span> in <span class="mx">G</span>, and <span class="mx">[a]=\{b\in S\mid a\sim b\}=\{ga\mid g\in G\}</span>. Define
-  <span class="mx d">\varphi:\mathcal L\to[a],\qquad gG_a\mapsto ga.</span></div>
-  <b>Well defined</b><div>Let <span class="mx">g_1G_a,\ g_2G_a\in\mathcal L</span> with <span class="mx">g_1G_a=g_2G_a</span>. Then <span class="mx">g_2^{-1}g_1\in G_a</span>, so <span class="mx">(g_2^{-1}g_1)a=a</span>, i.e. <span class="mx">g_2^{-1}(g_1a)=a</span>. Act by <span class="mx">g_2</span>: <span class="mx">g_1a=g_2a</span>, i.e. <span class="mx">\varphi(g_1G_a)=\varphi(g_2G_a)</span>. So <span class="mx">\varphi</span> is well defined.</div>
-  <b>1-1</b><div><span class="mx">\varphi(g_1G_a)=\varphi(g_2G_a)\Rightarrow g_1a=g_2a\Rightarrow g_2^{-1}g_1a=a\Rightarrow g_2^{-1}g_1\in G_a\Rightarrow g_1G_a=g_2G_a</span>.</div>
-  <b>Onto</b><div>For all <span class="mx">b\in[a]</span> there exists <span class="mx">g\in G</span> with <span class="mx">b=ga=\varphi(gG_a)</span>. So <span class="mx">\varphi</span> is onto.</div>
-  <b>Conclude</b><div><span class="mx">\varphi</span> is a bijection, so the number of elements of <span class="mx">\mathcal L</span> and of <span class="mx">[a]</span> are equal. Thus <span class="mx">[G:G_a]=\big|[a]\big|</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Fikir: <span class="mx">a</span>'yı aynı yere götüren elemanlar tam olarak aynı kosette. Yani "kosetler" ile "gidilen noktalar" birebir eşleşiyor. İyi tanımlılık ve birebirlik aynı zincirin iki yönü: <span class="mx">g_1G_a=g_2G_a\iff g_2^{-1}g_1\in G_a\iff g_1a=g_2a</span>. Sınavda bu ispat sık sorulur; dört adımı (tanım, iyi tanımlı, 1-1, örten) ayrı ayrı yaz.</p></div>
+<p class="plan"><b>Hedef bir sayı eşitliği:</b> koset sayısı <span class="mx">=</span> yörüngedeki nokta sayısı. İki kümenin eleman sayısının eşit olduğunu göstermenin yolu aralarında <b>bijeksiyon</b> kurmak. <span class="mx">a</span>’yı aynı yere götüren elemanlar aynı kosette yaşıyor; o hâlde kosete “vardığı noktayı” eşle: <span class="mx">gG_a\mapsto ga</span>.</p>
+<div class="steps ayr">
+<b>Set-up</b><div>
+<p>Let <span class="mx">\mathcal L=\{gG_a\mid g\in G\}</span> be the set of left cosets of <span class="mx">G_a</span>; so <span class="mx">|\mathcal L|=[G:G_a]</span>. And <span class="mx">[a]=\{ga\mid g\in G\}</span>. Define</p>
+<p><span class="mx d">\varphi:\mathcal L\to[a],\qquad\varphi(gG_a)=ga.</span></p>
+<p class="nd"><span class="mx">\mathcal L</span> yalnızca bir küme; <span class="mx">G_a</span> normal olmak zorunda değil, bu yüzden homomorfizmadan söz etmiyoruz. Bize sadece bijeksiyon lazım.</p>
+</div>
+
+<b>Well defined</b><div>
+<p>Let <span class="mx">g_1G_a=g_2G_a</span>. We must show <span class="mx">g_1a=g_2a</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">g_2^{-1}g_1\in G_a</span></span><span class="zs">equality of cosets (1.5)</span>
+<span class="zf"><span class="mx">(g_2^{-1}g_1)a=a</span></span><span class="zs">definition of the stabilizer</span>
+<span class="zf"><span class="mx">g_2^{-1}(g_1a)=a</span></span><span class="zs">condition ①</span>
+<span class="zf"><span class="mx">g_1a=g_2a</span></span><span class="zs">act by <span class="mx">g_2</span> on both sides</span>
+</div>
+<p>So <span class="mx">\varphi(g_1G_a)=\varphi(g_2G_a)</span>.</p>
+<p class="nd">Tanım kosetin temsilcisini (<span class="mx">g</span>’yi) kullanıyor; başka temsilci seçilince aynı noktaya varıldığını göstermek zorundayız.</p>
+</div>
+
+<b>One-one</b><div>
+<p>Let <span class="mx">\varphi(g_1G_a)=\varphi(g_2G_a)</span>, i.e. <span class="mx">g_1a=g_2a</span>. We must show <span class="mx">g_1G_a=g_2G_a</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">g_2^{-1}(g_1a)=g_2^{-1}(g_2a)</span></span><span class="zs">act by <span class="mx">g_2^{-1}</span></span>
+<span class="zf"><span class="mx">(g_2^{-1}g_1)a=ea=a</span></span><span class="zs">condition ① on both sides, then ②</span>
+<span class="zf"><span class="mx">g_2^{-1}g_1\in G_a</span></span><span class="zs">definition of the stabilizer</span>
+<span class="zf"><span class="mx">g_1G_a=g_2G_a</span></span><span class="zs">equality of cosets</span>
+</div>
+<p class="nd">Bir önceki adımın aynı satırları, tersten. İkisini tek zincir hâlinde de yazabilirsin: <span class="mx">g_1G_a=g_2G_a\iff g_2^{-1}g_1\in G_a\iff g_1a=g_2a</span>.</p>
+</div>
+
+<b>Onto</b><div>
+<p>Let <span class="mx">b\in[a]</span>. Then <span class="mx">b=ga</span> for some <span class="mx">g\in G</span>, so <span class="mx">b=\varphi(gG_a)</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">\varphi</span> is a bijection, so <span class="mx">\mathcal L</span> and <span class="mx">[a]</span> have the same number of elements: <span class="mx">[G:G_a]=\big|[a]\big|</span>. ∎</p>
+</div></div>
+<p class="trn">Sınavda bu ispat sık sorulur; dört adımı (tanım, iyi tanımlı, 1-1, örten) ayrı ayrı yaz. 1.13’te aynı ispat iki kez daha, yalnızca harfler değişerek karşına çıkacak.</p></div>
 
   <div class="box thm"><span class="lab">Corollary — finite groups</span> If <span class="mx">G</span> is finite, then <span class="mx">\big|[a]\big|=\dfrac{|G|}{|G_a|}</span>; in particular the size of every orbit divides <span class="mx">|G|</span>, and <span class="mx">|G|=\big|[a]\big|\cdot|G_a|</span>.</div>
   <p class="trn">Lagrange ile birleştirince: yörünge büyüklüğü × sabitleyici büyüklüğü = grubun mertebesi. Hesap sorularında üçünden ikisini bulup üçüncüyü kontrol etmek için kullan.</p>
 
   <div class="box ex"><span class="lab">Example (lecture) — checking the theorem</span>
-  <div class="steps"><b><span class="mx">S_3</span> on <span class="mx">\{1,2,3\}</span></b><div><span class="mx">[G:G_1]=\dfrac{|G|}{|G_1|}=\dfrac62=3=\big|[1]\big|</span> ✓</div>
-  <b><span class="mx">G=\{(1),(1\,2)\}</span>, <span class="mx">a=3</span></b><div><span class="mx">G_3=\{\sigma\in G\mid\sigma(3)=3\}=\{(1),(1\,2)\}=G</span>, <span class="mx">[3]=\{3\}</span>: <span class="mx">[G:G_3]=\tfrac22=1=\big|[3]\big|</span> ✓</div>
-  <b><span class="mx">b=2</span></b><div><span class="mx">G_2=\{\sigma\in G\mid\sigma(2)=2\}=\{(1)\}</span>, <span class="mx">[2]=\{1,2\}</span>: <span class="mx">[G:G_2]=\tfrac21=2=\big|[2]\big|</span> ✓</div></div>
-  <p class="trn">Büyük sabitleyici ⇔ küçük yörünge. Herkes tarafından sabitlenen nokta (3 gibi) tek elemanlı yörünge oluşturur; buna <b>sabit nokta</b> denir.</p></div>
+<p class="plan">Her satırda üç şeyi bul: <span class="mx">|G|</span>, <span class="mx">|G_a|</span>, <span class="mx">\big|[a]\big|</span>. Sonra <span class="mx">\dfrac{|G|}{|G_a|}=\big|[a]\big|</span> mı diye bak.</p>
+<div class="steps ayr">
+<b><span class="mx">S_3</span> on <span class="mx">\{1,2,3\}</span>, point <span class="mx">1</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[S_3:G_1]=\dfrac62=3</span></span><span class="zs"><span class="mx">G_1=\{(1),(2\,3)\}</span></span>
+<span class="zf"><span class="mx">\big|[1]\big|=|\{1,2,3\}|=3</span> ✓</span><span class="zs">the orbit found above</span>
+</div>
+</div>
+
+<b><span class="mx">G=\{(1),(1\,2)\}</span>, point <span class="mx">3</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G_3=\{(1),(1\,2)\}=G</span></span><span class="zs">both elements fix <span class="mx">3</span></span>
+<span class="zf"><span class="mx">[G:G_3]=\dfrac22=1=\big|\{3\}\big|</span> ✓</span><span class="zs"><span class="mx">[3]=\{3\}</span></span>
+</div>
+</div>
+
+<b><span class="mx">G=\{(1),(1\,2)\}</span>, point <span class="mx">2</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G_2=\{(1)\}</span></span><span class="zs"><span class="mx">(1\,2)</span> moves <span class="mx">2</span></span>
+<span class="zf"><span class="mx">[G:G_2]=\dfrac21=2=\big|\{1,2\}\big|</span> ✓</span><span class="zs"><span class="mx">[2]=\{1,2\}</span></span>
+</div>
+</div></div>
+<p class="trn">Büyük sabitleyici ⇔ küçük yörünge. Herkes tarafından sabitlenen nokta (<span class="mx">3</span> gibi) tek elemanlı yörünge oluşturur; buna sabit nokta denir.</p></div>
 
   <div class="box prac"><span class="lab">Practice — stabilizers and orbit–stabilizer</span>
   <div class="pq"><span class="no">Q7.</span><span class="mx">S_4</span> acts on <span class="mx">\{1,2,3,4\}</span> by <span class="mx">\sigma\cdot s=\sigma(s)</span>. Find <span class="mx">|G_4|</span> using the theorem, then describe <span class="mx">G_4</span>. <span class="lv e">Easy</span>
@@ -167,21 +355,72 @@
   <span class="mx d">|S|=\sum_{a\in A}[G:G_a],</span>
   where <span class="mx">A</span> is a subset of <span class="mx">S</span> containing exactly one element from each orbit.</div>
   <div class="box proof"><span class="lab">Proof</span>
-  <div class="steps"><b>Partition</b><div><span class="mx">S=\bigcup_{a\in A}[a]</span> (<span class="mx">S</span> is partitioned into orbits, and each orbit is counted once because <span class="mx">A</span> has one element from each).</div>
-  <b>Count</b><div>The union is disjoint, so <span class="mx">|S|=\Big|\bigcup_{a\in A}[a]\Big|=\sum_{a\in A}\big|[a]\big|</span>.</div>
-  <b>Orbit–stabilizer</b><div><span class="mx">\big|[a]\big|=[G:G_a]</span>, so <span class="mx">|S|=\sum_{a\in A}[G:G_a]</span>. <span class="qed">∎</span></div></div>
-  <p class="trn"><span class="mx">A</span>'ya "temsilciler kümesi" denir: her yörüngeden tam bir eleman. Formül, kümenin eleman sayısını yörüngelerin büyüklüklerinin toplamı olarak yazıyor. Eşlenik etkisine uygulanınca ünlü <b>sınıf denklemi</b> çıkar (1.13).</p></div>
+<p class="plan"><span class="mx">S</span>’nin elemanlarını <b>yörünge yörünge</b> say. Yörüngeler denklik sınıfları olduğu için <span class="mx">S</span>’yi örtüşmeden parçalar; her parçanın boyutunu orbit–stabilizer verir.</p>
+<div class="steps ayr">
+<b>Partition</b><div>
+<p><span class="mx">\sim</span> is an equivalence relation on <span class="mx">S</span> (1.12.2), so its classes, the orbits, are pairwise disjoint and cover <span class="mx">S</span>. <span class="mx">A</span> has exactly one element from each orbit, so</p>
+<p><span class="mx d">S=\bigcup_{a\in A}[a]\qquad\text{(disjoint union).}</span></p>
+<p class="nd">Neden <span class="mx">a\in S</span> değil de <span class="mx">a\in A</span>? <span class="mx">S</span>’nin her elemanı için <span class="mx">[a]</span> yazsaydık aynı yörüngeyi defalarca sayardık. Örneğin <span class="mx">[1]=[2]</span> ise ikisini birden saymak yanlış olur.</p>
+</div>
+
+<b>Count</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">|S|=\sum_{a\in A}\big|[a]\big|</span></span><span class="zs">for disjoint finite sets the sizes add up</span>
+</div>
+</div>
+
+<b>Orbit–stabilizer</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\big|[a]\big|=[G:G_a]</span></span><span class="zs">the theorem above, for each <span class="mx">a\in A</span></span>
+<span class="zf"><span class="mx">|S|=\sum_{a\in A}[G:G_a]</span></span><span class="zs">substitute</span>
+</div>
+<p>∎</p>
+</div></div>
+<p class="trn"><span class="mx">A</span>’ya “temsilciler kümesi” denir. Formül eşlenik etkisine uygulanınca ünlü <b>sınıf denklemi</b> çıkar (1.13).</p></div>
 
   <div class="box ex"><span class="lab">Example — <span class="mx">G=\{(1),(1\,2)\}</span> on <span class="mx">\{1,2,3\}</span></span>
-  <p>Orbits <span class="mx">\{3\}</span>, <span class="mx">\{1,2\}</span>; take <span class="mx">A=\{3,2\}</span>: <span class="mx">|S|=[G:G_3]+[G:G_2]=1+2=3</span> ✓</p>
-  <p class="trn">Temsilci olarak 2 yerine 1 de seçilebilirdi: <span class="mx">[G:G_1]=2</span>, sonuç değişmez.</p></div>
+<p class="plan">Yörüngeleri bul, her birinden bir temsilci seç, indeksleri topla.</p>
+<div class="steps ayr">
+<b>Representatives</b><div>
+<p>The orbits are <span class="mx">\{3\}</span> and <span class="mx">\{1,2\}</span>. Take <span class="mx">A=\{3,2\}</span>.</p>
+</div>
+
+<b>Sum</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">[G:G_3]+[G:G_2]=\dfrac22+\dfrac21</span></span><span class="zs"><span class="mx">G_3=G</span>, <span class="mx">\ G_2=\{(1)\}</span></span>
+<span class="zf dv"><span class="mx">=1+2=3=|S|</span> ✓</span><span class="zs">as the theorem says</span>
+</div>
+</div></div>
+<p class="trn">Temsilci olarak <span class="mx">2</span> yerine <span class="mx">1</span> de seçilebilirdi: <span class="mx">[G:G_1]=2</span>, sonuç değişmez.</p></div>
 
   <div class="box thm"><span class="lab">Theorem (lecture)</span> Let <span class="mx">G</span> be a group and <span class="mx">S</span> a <span class="mx">G</span>-set. The left action of <span class="mx">G</span> on <span class="mx">S</span> induces a homomorphism from <span class="mx">G</span> into <span class="mx">A(S)</span>, where <span class="mx">A(S)</span> is the set of all permutations of <span class="mx">S</span>:
   <span class="mx d">\begin{gathered}\tau_g:S\to S,\quad\tau_g(a)=g\cdot a\quad(\tau_g\text{ is 1-1 and onto}),\\ \varphi:G\to A(S),\quad g\mapsto\tau_g\ \ (\varphi(g)=\tau_g).\end{gathered}</span></div>
   <div class="box proof"><span class="lab">Sketch of the proof</span>
-  <div class="steps"><b><span class="mx">\tau_g\in A(S)</span></b><div><span class="mx">\tau_{g^{-1}}(\tau_g(a))=g^{-1}(ga)=(g^{-1}g)a=a</span>, and similarly <span class="mx">\tau_g\tau_{g^{-1}}=\mathrm{id}</span>. So <span class="mx">\tau_g</span> has an inverse: it is 1-1 and onto, a permutation of <span class="mx">S</span>.</div>
-  <b>Homomorphism</b><div><span class="mx">\varphi(g_1g_2)(a)=(g_1g_2)a=g_1(g_2a)=\tau_{g_1}\big(\tau_{g_2}(a)\big)=(\varphi(g_1)\circ\varphi(g_2))(a)</span> for all <span class="mx">a</span>, so <span class="mx">\varphi(g_1g_2)=\varphi(g_1)\varphi(g_2)</span>. <span class="qed">∎</span></div></div>
-  <p class="trn">Her grup elemanı <span class="mx">S</span> üzerinde bir permütasyon belirliyor; etkinin (1) şartı tam olarak <span class="mx">\varphi</span>'nin homomorfizma olması demek. <span class="mx">\varphi</span> örten olmak zorunda değil: <span class="mx">G=\{(1),(1\,2)\}</span>'nin görüntüsü 2 elemanlı, <span class="mx">A(\{1,2,3\})=S_3</span> ise 6 elemanlı. Çekirdek: <span class="mx">\operatorname{Ker}\varphi=\{g\mid ga=a\ \forall a\}=\bigcap_{a\in S}G_a</span>. Sol çarpma etkisinde (<span class="mx">S=G</span>) <span class="mx">\varphi</span> birebirdir: bu Cayley teoremi (1.9).</p></div>
+<p class="plan">İki parça: (A) her <span class="mx">g</span> için <span class="mx">\tau_g</span> gerçekten bir <b>permütasyon</b>, yani <span class="mx">\varphi</span>’nin değerleri <span class="mx">A(S)</span>’de; (B) <span class="mx">\varphi</span> homomorfizma.</p>
+<div class="steps ayr">
+<b>(A) <span class="mx">\tau_g\in A(S)</span></b><div>
+<p>Let <span class="mx">a\in S</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\tau_{g^{-1}}(\tau_g(a))=g^{-1}(ga)</span></span><span class="zs">definition of <span class="mx">\tau</span></span>
+<span class="zf dv"><span class="mx">=(g^{-1}g)a=ea=a</span></span><span class="zs">conditions ① and ②</span>
+<span class="zf"><span class="mx">\tau_g(\tau_{g^{-1}}(a))=g(g^{-1}a)=(gg^{-1})a=a</span></span><span class="zs">the other order</span>
+</div>
+<p>So <span class="mx">\tau_{g^{-1}}</span> is the inverse map of <span class="mx">\tau_g</span>. A map with an inverse is 1-1 and onto, so <span class="mx">\tau_g</span> is a permutation of <span class="mx">S</span>.</p>
+<p class="nd">Bire-bir ve örtenliği ayrı ayrı göstermek yerine tersini gösterdik. <span class="mx">g</span> ile ittiğimizi <span class="mx">g^{-1}</span> ile geri çekiyoruz.</p>
+</div>
+
+<b>(B) <span class="mx">\varphi</span> is a homomorphism</b><div>
+<p>Let <span class="mx">g_1,g_2\in G</span>. <span class="mx">\varphi(g_1g_2)</span> and <span class="mx">\varphi(g_1)\circ\varphi(g_2)</span> are maps, so we compare them at every <span class="mx">a\in S</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\varphi(g_1g_2)(a)=\tau_{g_1g_2}(a)=(g_1g_2)a</span></span><span class="zs">definitions</span>
+<span class="zf dv"><span class="mx">=g_1(g_2a)</span></span><span class="zs">condition ①</span>
+<span class="zf dv"><span class="mx">=\tau_{g_1}(\tau_{g_2}(a))</span></span><span class="zs">definition of <span class="mx">\tau</span>, twice</span>
+<span class="zf dv"><span class="mx">=(\varphi(g_1)\circ\varphi(g_2))(a)</span></span><span class="zs">composition</span>
+</div>
+<p>So <span class="mx">\varphi(g_1g_2)=\varphi(g_1)\circ\varphi(g_2)</span>. ∎</p>
+<p class="nd">Etkinin ① şartı ile “<span class="mx">\varphi</span> homomorfizma” cümlesi aynı şeyin iki yazılışı.</p>
+</div></div>
+<p class="trn"><span class="mx">\varphi</span> örten olmak zorunda değil: <span class="mx">G=\{(1),(1\,2)\}</span>’nin görüntüsü 2 elemanlı, <span class="mx">A(\{1,2,3\})=S_3</span> ise 6 elemanlı. Çekirdek: <span class="mx">\operatorname{Ker}\varphi=\{g\mid ga=a\ \forall a\}=\bigcap_{a\in S}G_a</span>. Sol çarpma etkisinde (<span class="mx">S=G</span>) <span class="mx">\varphi</span> bire-birdir: bu Cayley teoremi (1.9).</p></div>
 
   <div class="box prac"><span class="lab">Practice — counting and the homomorphism</span>
   <div class="pq"><span class="no">Q10.</span>Let <span class="mx">G=\langle(1\,2)(3\,4)\rangle</span> act on <span class="mx">S=\{1,2,3,4,5\}</span>. Find the orbits, a set <span class="mx">A</span> of representatives and check <span class="mx">|S|=\sum_{a\in A}[G:G_a]</span>. <span class="lv e">Easy</span>
@@ -201,47 +440,190 @@
   <!-- ============================================================ 1.12.5 -->
   <h4 class="sec" id="n-act-cos">1.12.5 The action on cosets and two corollaries <span class="gun">15 Aralık</span> <span class="gun">16 Aralık</span></h4>
 <div class="box proof"><span class="lab">The theorem of 1.12.4 once more, with every step of the proof</span>
-<div class="steps"><b>Set-up</b><div><span class="mx">S</span> is a <span class="mx">G</span>-set. For <span class="mx">g\in G</span> define <span class="mx">\varphi_g:S\to S,\ \varphi_g(x)=g\cdot x</span> (the <span class="mx">\tau_g</span> of 1.12.4).</div>
-<b><span class="mx">\varphi_g</span> well defined</b><div><span class="mx">x=y\Rightarrow g\cdot x=g\cdot y\Rightarrow\varphi_g(x)=\varphi_g(y)</span>.</div>
-<b><span class="mx">\varphi_g</span> is 1-1</b><div><span class="mx">\varphi_g(x)=\varphi_g(y)\Rightarrow g\cdot x=g\cdot y\Rightarrow g^{-1}\cdot(g\cdot x)=g^{-1}\cdot(g\cdot y)\Rightarrow(g^{-1}g)\cdot x=(g^{-1}g)\cdot y\Rightarrow e\cdot x=e\cdot y\Rightarrow x=y</span>.</div>
-<b><span class="mx">\varphi_g</span> is onto</b><div>Let <span class="mx">x\in S</span>. We need <span class="mx">y\in S</span> with <span class="mx">g\cdot y=x</span>. Choose <span class="mx">y=g^{-1}\cdot x\in S</span>: <span class="mx">\varphi_g(g^{-1}\cdot x)=g\cdot(g^{-1}\cdot x)=(gg^{-1})\cdot x=e\cdot x=x</span>.</div>
-<b>So</b><div><span class="mx">\varphi_g\in A(S)</span>, and we can define <span class="mx">\psi:G\to A(S),\ \psi(g)=\varphi_g</span>.</div>
-<b><span class="mx">\psi</span> well defined</b><div><span class="mx">g_1=g_2\Rightarrow g_1\cdot x=g_2\cdot x\ \ \forall x\in S\Rightarrow\varphi_{g_1}=\varphi_{g_2}\Rightarrow\psi(g_1)=\psi(g_2)</span>.</div>
-<b><span class="mx">\psi</span> homomorphism</b><div>For all <span class="mx">x\in S</span>: <span class="mx">\varphi_{g_1g_2}(x)=(g_1g_2)\cdot x=g_1\cdot(g_2\cdot x)=g_1\cdot\varphi_{g_2}(x)=\varphi_{g_1}(\varphi_{g_2}(x))=(\varphi_{g_1}\circ\varphi_{g_2})(x)</span>. So <span class="mx">\psi(g_1g_2)=\psi(g_1)\circ\psi(g_2)</span>. <span class="qed">∎</span></div></div><p class="trn">Sınavda bu teorem sorulursa beş parçayı da yaz: <span class="mx">\varphi_g</span> iyi tanımlı, 1-1, örten; <span class="mx">\psi</span> iyi tanımlı, homomorfizma. 1-1 ve örtenlikte kullanılan tek fikir: <span class="mx">g^{-1}</span> ile geri dön.</p>
+<p class="plan">Bir önceki ispatın hiçbir şey atlanmamış hâli. Beş parça var: <span class="mx">\varphi_g</span> iyi tanımlı, 1-1, örten (yani <span class="mx">\varphi_g\in A(S)</span>); sonra <span class="mx">\psi</span> iyi tanımlı, homomorfizma. İki harfi karıştırma: <span class="mx">\varphi_g</span> <b>noktaları</b> hareket ettirir, <span class="mx">\psi</span> <b>grup elemanını</b> <span class="mx">\varphi_g</span>’ye götürür.</p>
+<p>Let <span class="mx">S</span> be a <span class="mx">G</span>-set. For <span class="mx">g\in G</span> define <span class="mx">\varphi_g:S\to S</span>, <span class="mx">\varphi_g(x)=g\cdot x</span> (the <span class="mx">\tau_g</span> of 1.12.4).</p>
+<div class="steps ayr">
+<b><span class="mx">\varphi_g</span> is well defined</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">x=y\Rightarrow g\cdot x=g\cdot y\Rightarrow\varphi_g(x)=\varphi_g(y)</span></span><span class="zs">the action is a function: equal points give equal results</span>
 </div>
+</div>
+
+<b><span class="mx">\varphi_g</span> is 1-1</b><div>
+<p>Let <span class="mx">\varphi_g(x)=\varphi_g(y)</span>, i.e. <span class="mx">g\cdot x=g\cdot y</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">g^{-1}\cdot(g\cdot x)=g^{-1}\cdot(g\cdot y)</span></span><span class="zs">act by <span class="mx">g^{-1}</span> on both sides</span>
+<span class="zf"><span class="mx">(g^{-1}g)\cdot x=(g^{-1}g)\cdot y</span></span><span class="zs">condition ①</span>
+<span class="zf"><span class="mx">e\cdot x=e\cdot y\Rightarrow x=y</span></span><span class="zs">inverse, then condition ②</span>
+</div>
+<p class="nd"><span class="mx">x</span> ve <span class="mx">y</span> nokta oldukları için <span class="mx">g</span>’yi “silemeyiz”; <span class="mx">g^{-1}</span> uygulayıp ① ve ② ile yok ediyoruz.</p>
+</div>
+
+<b><span class="mx">\varphi_g</span> is onto</b><div>
+<p>Let <span class="mx">x\in S</span>. We need <span class="mx">y\in S</span> with <span class="mx">g\cdot y=x</span>. Choose <span class="mx">y=g^{-1}\cdot x\in S</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\varphi_g(g^{-1}\cdot x)=g\cdot(g^{-1}\cdot x)</span></span><span class="zs">definition</span>
+<span class="zf dv"><span class="mx">=(gg^{-1})\cdot x=e\cdot x=x</span></span><span class="zs">conditions ① and ②</span>
+</div>
+<p class="nd"><span class="mx">y</span>’yi nereden bulduk? <span class="mx">g\cdot y=x</span> denkleminin iki tarafına <span class="mx">g^{-1}</span> uygula: <span class="mx">y=g^{-1}\cdot x</span>.</p>
+</div>
+
+<b>Define <span class="mx">\psi</span></b><div>
+<p>So <span class="mx">\varphi_g\in A(S)</span> for every <span class="mx">g</span>, and we may define <span class="mx">\psi:G\to A(S)</span>, <span class="mx">\psi(g)=\varphi_g</span>.</p>
+</div>
+
+<b><span class="mx">\psi</span> is well defined</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g_1=g_2\Rightarrow g_1\cdot x=g_2\cdot x\ \ \forall x\in S</span></span><span class="zs">the same element acts in the same way</span>
+<span class="zf dv"><span class="mx">\Rightarrow\varphi_{g_1}=\varphi_{g_2}</span>, i.e. <span class="mx">\psi(g_1)=\psi(g_2)</span></span><span class="zs">two maps that agree at every point are equal</span>
+</div>
+</div>
+
+<b><span class="mx">\psi</span> is a homomorphism</b><div>
+<p>For all <span class="mx">x\in S</span>:</p>
+<div class="zn">
+<span class="zf"><span class="mx">\varphi_{g_1g_2}(x)=(g_1g_2)\cdot x</span></span><span class="zs">definition</span>
+<span class="zf dv"><span class="mx">=g_1\cdot(g_2\cdot x)</span></span><span class="zs">condition ①</span>
+<span class="zf dv"><span class="mx">=\varphi_{g_1}(\varphi_{g_2}(x))=(\varphi_{g_1}\circ\varphi_{g_2})(x)</span></span><span class="zs">definition, composition</span>
+</div>
+<p>So <span class="mx">\psi(g_1g_2)=\varphi_{g_1g_2}=\varphi_{g_1}\circ\varphi_{g_2}=\psi(g_1)\circ\psi(g_2)</span>. ∎</p>
+</div></div>
+<p class="trn">Sınavda bu teorem sorulursa beş parçayı da yaz. 1-1 ve örtenlikte kullanılan tek fikir: <span class="mx">g^{-1}</span> ile geri dön.</p></div>
 <div class="box note"><span class="lab">Why is this useful? (lecture)</span>
 <p>By the first isomorphism theorem <span class="mx">G/\operatorname{Ker}\psi\simeq</span> a subgroup of <span class="mx">A(S)</span>. If for example <span class="mx">|S|=5</span>, then <span class="mx">|A(S)|=5!</span> and <span class="mx d">\frac{|G|}{|\operatorname{Ker}\psi|}\ \Big|\ 5!</span> So a small <span class="mx">G</span>-set forces a big kernel, and a kernel is always a <b>normal subgroup</b>.</p></div>
 <p class="trn">Plan: <span class="mx">G</span>’nin küçük bir <span class="mx">S</span> kümesi üzerine etkisini bul ⇒ çekirdek büyük olmak zorunda ⇒ <span class="mx">G</span>’nin aşikâr olmayan bir normal alt grubu var. Küçük küme olarak en doğal aday: bir <span class="mx">H</span> alt grubunun <b>sol kosetleri</b>.</p>
 <div class="box thm"><span class="lab">Corollary 1 (lecture)</span>
 <p>Let <span class="mx">G</span> be a group, <span class="mx">H\le G</span> and <span class="mx">S=\{aH\mid a\in G\}</span> the set of all left cosets of <span class="mx">H</span> in <span class="mx">G</span>. Then there is a homomorphism <span class="mx">\psi</span> from <span class="mx">G</span> into <span class="mx">A(S)</span> such that <span class="mx d">\operatorname{Ker}\psi\subseteq H.</span></p></div>
 <div class="box proof"><span class="lab">Proof</span>
-<div class="steps"><b>Action</b><div>Define <span class="mx">G\times S\to S,\ (g,aH)\mapsto(ga)H</span>. Well defined: <span class="mx">aH=bH\Rightarrow b^{-1}a\in H\Rightarrow(gb)^{-1}(ga)=b^{-1}g^{-1}ga=b^{-1}a\in H\Rightarrow(ga)H=(gb)H</span>. Axioms: <span class="mx">g_1\cdot(g_2\cdot aH)=(g_1g_2a)H=(g_1g_2)\cdot aH</span> and <span class="mx">e\cdot aH=aH</span>. So <span class="mx">S</span> is a <span class="mx">G</span>-set.</div>
-<b>Homomorphism</b><div>By the theorem, <span class="mx">\psi:G\to A(S),\ g\mapsto\varphi_g</span> with <span class="mx">\varphi_g(aH)=(ga)H</span> is a homomorphism.</div>
-<b>Kernel</b><div><span class="mx">\operatorname{Ker}\psi=\{g\in G\mid\varphi_g=\mathrm{id}\}=\{g\in G\mid gaH=aH\ \ \forall a\in G\}</span>.</div>
-<b><span class="mx">\subseteq H</span></b><div>Let <span class="mx">g\in\operatorname{Ker}\psi</span>. Then <span class="mx">gaH=aH</span> for <b>all</b> <span class="mx">aH\in S</span>; choose <span class="mx">a=e</span>: <span class="mx">gH=H\Rightarrow g\in H</span>. Thus <span class="mx">\operatorname{Ker}\psi\subseteq H</span>. <span class="qed">∎</span></div></div><p class="trn">Son adım önemli: eşitlik her koset için doğru olduğundan en kolayını, <span class="mx">H</span>’nin kendisini seçtik. Çekirdek genellikle <span class="mx">H</span>’den küçüktür; tam olarak <span class="mx">\operatorname{Ker}\psi=\bigcap_{a\in G}aHa^{-1}</span> (<span class="mx">H</span>’nin içindeki en büyük normal alt grup).</p>
+<p class="plan">Homomorfizmayı sıfırdan kurmuyoruz: <span class="mx">G</span>’yi kosetler kümesi <span class="mx">S</span> üzerine “soldan çarparak” etki ettir, bir önceki teorem <span class="mx">\psi</span>’yi verir. Geriye yalnızca çekirdeğin <span class="mx">H</span>’nin içinde olduğunu görmek kalır.</p>
+<p>Let <span class="mx">S=\{aH\mid a\in G\}</span> and define <span class="mx">G\times S\to S</span>, <span class="mx">\ g\cdot aH=(ga)H</span>.</p>
+<div class="steps ayr">
+<b>The action is well defined</b><div>
+<p>Let <span class="mx">aH=bH</span>. We must show <span class="mx">(ga)H=(gb)H</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">b^{-1}a\in H</span></span><span class="zs">equality of cosets</span>
+<span class="zf"><span class="mx">(gb)^{-1}(ga)=b^{-1}g^{-1}ga</span></span><span class="zs"><span class="mx">(gb)^{-1}=b^{-1}g^{-1}</span></span>
+<span class="zf dv"><span class="mx">=b^{-1}a\in H</span></span><span class="zs"><span class="mx">g^{-1}g=e</span></span>
+<span class="zf"><span class="mx">\Rightarrow(ga)H=(gb)H</span></span><span class="zs">equality of cosets, read backwards</span>
 </div>
+<p class="nd">Noktalar koset, kosetlerin birden çok adı var; bu yüzden iyi tanımlılık şart. Ortadaki <span class="mx">g^{-1}g</span>’nin yok olması işi bitiriyor.</p>
+</div>
+
+<b>It is an action</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">g_1\cdot(g_2\cdot aH)=g_1\cdot(g_2a)H=(g_1g_2a)H</span></span><span class="zs">definition twice</span>
+<span class="zf dv"><span class="mx">=(g_1g_2)\cdot aH</span></span><span class="zs">condition ①</span>
+<span class="zf"><span class="mx">e\cdot aH=(ea)H=aH</span></span><span class="zs">condition ②</span>
+</div>
+</div>
+
+<b>The homomorphism</b><div>
+<p>By the theorem above, <span class="mx">\psi:G\to A(S)</span>, <span class="mx">\psi(g)=\varphi_g</span> with <span class="mx">\varphi_g(aH)=(ga)H</span>, is a homomorphism.</p>
+</div>
+
+<b>The kernel</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\operatorname{Ker}\psi=\{g\in G\mid\varphi_g=\mathrm{id}_S\}</span></span><span class="zs">the identity of <span class="mx">A(S)</span> is <span class="mx">\mathrm{id}_S</span></span>
+<span class="zf dv"><span class="mx">=\{g\in G\mid gaH=aH\ \ \forall a\in G\}</span></span><span class="zs"><span class="mx">g</span> leaves <b>every</b> coset in place</span>
+</div>
+</div>
+
+<b><span class="mx">\operatorname{Ker}\psi\subseteq H</span></b><div>
+<p>Let <span class="mx">g\in\operatorname{Ker}\psi</span>. Then <span class="mx">gaH=aH</span> for all <span class="mx">a\in G</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">a=e</span>: <span class="mx">\ gH=H</span></span><span class="zs">use the condition for the coset <span class="mx">H</span> only</span>
+<span class="zf dv"><span class="mx">\Rightarrow g\in H</span></span><span class="zs"><span class="mx">gH=H\iff g\in H</span></span>
+</div>
+<p>Thus <span class="mx">\operatorname{Ker}\psi\subseteq H</span>. ∎</p>
+<p class="nd">Eşitlik her koset için doğru; bize en çok bilgi vereni seçme hakkımız var. <span class="mx">a=e</span> alınca <span class="mx">H</span>’nin kendisi kalıyor.</p>
+</div></div>
+<p class="trn">Çekirdek genellikle <span class="mx">H</span>’den küçüktür; tam olarak <span class="mx">\operatorname{Ker}\psi=\bigcap_{a\in G}aHa^{-1}</span> (<span class="mx">H</span>’nin içindeki en büyük normal alt grup).</p></div>
 <div class="box thm"><span class="lab">Corollary 2 (lecture) — the index test</span>
 <p>Let <span class="mx">G</span> be a finite group and <span class="mx">H</span> a <b>proper</b> subgroup with <span class="mx">[G:H]=n</span> such that <span class="mx">|G|\nmid n!</span>. Then <span class="mx">G</span> has a nontrivial normal subgroup <span class="mx">K</span>, <span class="mx">\{e\}\ne K\ne G</span> (and <span class="mx">K\subseteq H</span>). In particular <span class="mx">G</span> is <b>not simple</b>.</p></div>
 <div class="box proof"><span class="lab">Proof</span>
-<div class="steps"><b>Set</b><div>Let <span class="mx">S</span> be the set of left cosets of <span class="mx">H</span>: <span class="mx">|S|=[G:H]=n</span>, so <span class="mx">|A(S)|=n!</span>.</div>
-<b>Corollary 1</b><div>There is a homomorphism <span class="mx">\psi:G\to A(S)</span> with <span class="mx">\operatorname{Ker}\psi\subseteq H</span>.</div>
-<b>First isomorphism theorem</b><div><span class="mx">G/\operatorname{Ker}\psi\simeq</span> a subgroup of <span class="mx">A(S)</span>. By Lagrange <span class="mx d">\Big|G/\operatorname{Ker}\psi\Big|=\frac{|G|}{|\operatorname{Ker}\psi|}\ \text{ divides }\ n!</span></div>
-<b><span class="mx">\operatorname{Ker}\psi\ne\{e\}</span></b><div>If <span class="mx">|\operatorname{Ker}\psi|=1</span>, then <span class="mx">|G|</span> divides <span class="mx">n!</span>: contradiction. So <span class="mx">|\operatorname{Ker}\psi|&gt;1</span>.</div>
-<b><span class="mx">\operatorname{Ker}\psi\ne G</span></b><div><span class="mx">\operatorname{Ker}\psi\subseteq H\subsetneq G</span>.</div>
-<b>Conclude</b><div><span class="mx">K=\operatorname{Ker}\psi\trianglelefteq G</span> is the required subgroup. <span class="qed">∎</span></div></div><p class="trn">"Nontrivial": ne <span class="mx">\{e\}</span> ne <span class="mx">G</span>. <span class="mx">H\neq G</span> şartı <span class="mx">K\neq G</span> için gerekiyor. Test tek yönlü: <span class="mx">|G|\mid n!</span> çıkarsa hiçbir şey söylemez (ör. <span class="mx">A_5</span>, <span class="mx">n=5</span>: <span class="mx">60\mid120</span> ve <span class="mx">A_5</span> basittir).</p>
+<p class="plan">Normal alt grup adayımız hazır: Sonuç 1’deki <span class="mx">\operatorname{Ker}\psi</span>. Çekirdek olduğu için normal. İki şey kaldı: <span class="mx">\neq\{e\}</span> (bunu <span class="mx">|G|\nmid n!</span> verecek) ve <span class="mx">\neq G</span> (bunu <span class="mx">\operatorname{Ker}\psi\subseteq H\neq G</span> verecek).</p>
+<div class="steps ayr">
+<b>The set</b><div>
+<p>Let <span class="mx">S</span> be the set of left cosets of <span class="mx">H</span>. <span class="mx">|S|=[G:H]=n</span>, so <span class="mx">|A(S)|=n!</span>.</p>
+<p class="nd"><span class="mx">n</span> elemanlı bir kümenin permütasyon sayısı <span class="mx">n!</span>. Teoremdeki <span class="mx">n!</span> buradan geliyor.</p>
 </div>
+
+<b>The homomorphism</b><div>
+<p>By Corollary 1 there is a homomorphism <span class="mx">\psi:G\to A(S)</span> with <span class="mx">\operatorname{Ker}\psi\subseteq H</span>.</p>
+</div>
+
+<b>Its image divides <span class="mx">n!</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">G/\operatorname{Ker}\psi\simeq\psi(G)\le A(S)</span></span><span class="zs">first isomorphism theorem</span>
+<span class="zf"><span class="mx">|\psi(G)|</span> divides <span class="mx">|A(S)|=n!</span></span><span class="zs">Lagrange in <span class="mx">A(S)</span></span>
+<span class="zf"><span class="mx">\dfrac{|G|}{|\operatorname{Ker}\psi|}</span> divides <span class="mx">n!</span></span><span class="zs"><span class="mx">|G/\operatorname{Ker}\psi|=|G|/|\operatorname{Ker}\psi|</span></span>
+</div>
+</div>
+
+<b><span class="mx">\operatorname{Ker}\psi\neq\{e\}</span></b><div>
+<p>Suppose <span class="mx">|\operatorname{Ker}\psi|=1</span>. Then <span class="mx">\dfrac{|G|}1=|G|</span> divides <span class="mx">n!</span>. This contradicts <span class="mx">|G|\nmid n!</span> ✗.</p>
+<p class="nd">Varsayım tam burada kullanıldı. <span class="mx">|G|</span>, <span class="mx">n!</span>’i bölmediği için <span class="mx">\psi</span> bire-bir olamaz; mutlaka bir şeyler birime çöküyor.</p>
+</div>
+
+<b><span class="mx">\operatorname{Ker}\psi\neq G</span></b><div>
+<p><span class="mx">\operatorname{Ker}\psi\subseteq H</span> and <span class="mx">H\neq G</span> (<span class="mx">H</span> is a proper subgroup).</p>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">K=\operatorname{Ker}\psi</span> is normal (it is a kernel), <span class="mx">K\neq\{e\}</span>, <span class="mx">K\neq G</span> and <span class="mx">K\subseteq H</span>. So <span class="mx">G</span> is not simple. ∎</p>
+</div></div>
+<p class="trn">Test tek yönlü: <span class="mx">|G|\mid n!</span> çıkarsa hiçbir şey söylemez (ör. <span class="mx">A_5</span>, <span class="mx">n=5</span>: <span class="mx">60\mid120</span> ve <span class="mx">A_5</span> basittir).</p></div>
 <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">|G|=70</span>, <span class="mx">|H|=14</span></span>
+<p class="plan">Bu tip soruda reçete: indeksi bul → <span class="mx">n!</span>’i hesapla → <span class="mx">|G|\nmid n!</span> olduğunu göster → Sonuç 2’yi uygula.</p>
 <p>Let <span class="mx">|G|=70</span> and suppose <span class="mx">G</span> has a subgroup <span class="mx">H</span> of order <span class="mx">14</span>. Show that <span class="mx">G</span> has a nontrivial normal subgroup.</p>
-<div class="steps"><b>Index</b><div><span class="mx">[G:H]=\dfrac{70}{14}=5</span></div>
-<b><span class="mx">n!</span></b><div><span class="mx">5!=120</span> and <span class="mx">70\nmid120</span> (because <span class="mx">7\nmid120</span>).</div>
-<b>Corollary 2</b><div><span class="mx">G</span> has a nontrivial normal subgroup <span class="mx">K\subseteq H</span>. <span class="qed">∎</span></div></div>
+<div class="steps ayr">
+<b>Index</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n=[G:H]=\dfrac{|G|}{|H|}=\dfrac{70}{14}=5</span></span><span class="zs">Lagrange</span>
+</div>
+<p><span class="mx">n\neq1</span>, so <span class="mx">H</span> is a proper subgroup.</p>
+</div>
+
+<b>Does <span class="mx">|G|</span> divide <span class="mx">n!</span>?</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">5!=120=2^3\cdot3\cdot5</span></span><span class="zs">factor it</span>
+<span class="zf"><span class="mx">70=2\cdot5\cdot7</span></span><span class="zs">contains the prime <span class="mx">7</span></span>
+<span class="zf"><span class="mx">7\nmid120\Rightarrow70\nmid120</span></span><span class="zs">a divisor of <span class="mx">120</span> cannot contain <span class="mx">7</span></span>
+</div>
+<p class="nd"><span class="mx">n!</span>’in içinde <span class="mx">n</span>’den büyük asal bulunmaz. <span class="mx">|G|</span>’de <span class="mx">n</span>’den büyük bir asal çarpan görürsen <span class="mx">|G|\nmid n!</span> hemen çıkar.</p>
+</div>
+
+<b>Conclude</b><div>
+<p>By Corollary 2, <span class="mx">G</span> has a normal subgroup <span class="mx">K</span> with <span class="mx">\{e\}\neq K\neq G</span>, and <span class="mx">K\subseteq H</span>. ∎</p>
+</div></div>
 <p class="trn">Bir adım daha: <span class="mx">\dfrac{70}{|K|}</span> sayısı <span class="mx">120</span>’yi bölmeli, <span class="mx">7\nmid120</span> olduğundan <span class="mx">7\mid|K|</span>. Ayrıca <span class="mx">|K|</span>, <span class="mx">|H|=14</span>’ü böler: <span class="mx">|K|=7</span> ya da <span class="mx">14</span>.</p></div>
 <div class="box ex"><span class="lab">Example (lecture) — <span class="mx">|H|=11</span>, <span class="mx">[G:H]=4</span> ⇒ <span class="mx">H\trianglelefteq G</span></span>
-<div class="steps"><b>Order</b><div><span class="mx">|G|=|H|\,[G:H]=11\cdot4=44</span></div>
-<b>Corollary 2</b><div><span class="mx">4!=24</span> and <span class="mx">44\nmid24</span>, so <span class="mx">K=\operatorname{Ker}\psi\ne\{e\}</span> and <span class="mx">K\subseteq H</span>.</div>
-<b><span class="mx">|H|</span> is prime</b><div><span class="mx">K\le H</span>, so <span class="mx">|K|</span> divides <span class="mx">11</span>; <span class="mx">|K|&gt;1\Rightarrow|K|=11=|H|</span>.</div>
-<b>Conclude</b><div><span class="mx">K=H</span>, and <span class="mx">K</span> is a kernel, hence normal: <span class="mx">H\trianglelefteq G</span>. <span class="qed">∎</span></div></div>
-<p class="trn">Sonuç 2 yalnızca "bir normal alt grup var" diyor; burada <span class="mx">H</span>’nin mertebesi asal olduğu için o alt grup <span class="mx">H</span>’nin kendisi olmak zorunda. Bu, "<span class="mx">H</span> normaldir" ispatlamanın yeni bir yolu: eşleniklerle uğraşmadan yalnızca mertebelerle.</p></div>
+<p class="plan">Sonuç 2 yalnızca “<span class="mx">H</span>’nin içinde aşikâr olmayan bir normal <span class="mx">K</span> var” der. <span class="mx">|H|</span> <b>asal</b> olduğu için <span class="mx">H</span>’nin içinde aşikâr olmayan tek alt grup <span class="mx">H</span>’nin kendisidir; o hâlde <span class="mx">K=H</span>.</p>
+<div class="steps ayr">
+<b>Order of <span class="mx">G</span></b><div>
+<p><span class="mx">|G|=|H|\,[G:H]=11\cdot4=44</span>.</p>
+</div>
+
+<b>Corollary 2</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">n=4</span>, <span class="mx">\ n!=24</span></span><span class="zs">the index is <span class="mx">4</span></span>
+<span class="zf"><span class="mx">44\nmid24</span></span><span class="zs"><span class="mx">44\gt 24</span></span>
+</div>
+<p>So there is <span class="mx">K=\operatorname{Ker}\psi\trianglelefteq G</span> with <span class="mx">K\neq\{e\}</span> and <span class="mx">K\subseteq H</span>.</p>
+</div>
+
+<b><span class="mx">|K|</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">K\le H\Rightarrow|K|\mid11</span></span><span class="zs">Lagrange in <span class="mx">H</span></span>
+<span class="zf"><span class="mx">|K|\in\{1,11\}</span>, and <span class="mx">|K|\neq1</span></span><span class="zs"><span class="mx">11</span> is prime; <span class="mx">K\neq\{e\}</span></span>
+<span class="zf"><span class="mx">\Rightarrow|K|=11=|H|</span></span><span class="zs">the only possibility</span>
+</div>
+</div>
+
+<b>Conclude</b><div>
+<p><span class="mx">K\subseteq H</span> and <span class="mx">|K|=|H|</span> (finite) give <span class="mx">K=H</span>. <span class="mx">K</span> is normal, so <span class="mx">H\trianglelefteq G</span>. ∎</p>
+</div></div>
+<p class="trn">“<span class="mx">H</span> normaldir” ispatlamanın yeni bir yolu: eşleniklerle uğraşmadan yalnızca mertebelerle.</p></div>
 <div class="box prac"><span class="lab">Practice — the index test</span>
 <div class="pq"><span class="no">Q13.</span><span class="mx">|G|=36</span> and <span class="mx">G</span> has a subgroup of order <span class="mx">9</span>. Show that <span class="mx">G</span> is not simple. <span class="lv e">Easy</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Index</b><div><span class="mx">36/9=4</span>, <span class="mx">\ 4!=24</span></div>
@@ -268,26 +650,98 @@
 <p>Let <span class="mx">G</span> be a finite group and <span class="mx">S</span> a finite nonempty <span class="mx">G</span>-set. Then the number of orbits of <span class="mx">G</span> on <span class="mx">S</span> is <span class="mx d">k=\frac1{|G|}\sum_{g\in G}F(g).</span></p></div>
 <p class="trn">Sözle: <b>yörünge sayısı = sabit nokta sayılarının ortalaması</b>. Yörüngeleri tek tek bulmadan sayılarını verir; büyük kümelerde (boyama problemleri) çok işe yarar.</p>
 <div class="box proof"><span class="lab">Proof (lecture) — count the set <span class="mx">T</span> in two ways</span>
-<div class="steps"><b>The set <span class="mx">T</span></b><div>Let <span class="mx">T=\{(g,a)\in G\times S\mid ga=a\}</span>.</div>
-<b>Count by <span class="mx">g</span></b><div>For a fixed <span class="mx">g</span> there are <span class="mx">F(g)</span> pairs <span class="mx">(g,a)</span> in <span class="mx">T</span>: <span class="mx">\ |T|=\sum_{g\in G}F(g)</span>.</div>
-<b>Count by <span class="mx">a</span></b><div>For a fixed <span class="mx">a</span> there are <span class="mx">|G_a|</span> pairs, where <span class="mx">G_a=\{g\in G\mid ga=a\}</span>: <span class="mx">\ |T|=\sum_{a\in S}|G_a|</span>.</div>
-<b>Same orbit</b><div>Suppose <span class="mx">a,b</span> are in the same orbit. Then <span class="mx">[G:G_b]=|[b]|=|[a]|=[G:G_a]</span>, so <span class="mx">\dfrac{|G|}{|G_b|}=\dfrac{|G|}{|G_a|}</span> and <span class="mx">|G_a|=|G_b|</span>.</div>
-<b>Group by orbits</b><div>Let <span class="mx">[a_1],\dots,[a_k]</span> be the distinct orbits. In each orbit all stabilizers have the same order: <span class="mx d">\sum_{a\in S}|G_a|=\big|[a_1]\big|\,|G_{a_1}|+\cdots+\big|[a_k]\big|\,|G_{a_k}|.</span></div>
-<b>Orbit–stabilizer</b><div><span class="mx">\big|[a_i]\big|=[G:G_{a_i}]=\dfrac{|G|}{|G_{a_i}|}</span>, so every term is <span class="mx">\dfrac{|G|}{|G_{a_i}|}\,|G_{a_i}|=|G|</span>.</div>
-<b>Conclude</b><div><span class="mx">\displaystyle\sum_{g\in G}F(g)=\underbrace{|G|+\cdots+|G|}_{k}=k\,|G|</span>, i.e. <span class="mx">k=\dfrac1{|G|}\displaystyle\sum_{g\in G}F(g)</span>. <span class="qed">∎</span></div></div><p class="trn">İspatın özü bir tabloyu iki şekilde toplamak: satır satır (<span class="mx">g</span>’ye göre) ya da sütun sütun (<span class="mx">a</span>’ya göre). Aşağıdaki örnekte tablo açıkça yazılı.</p>
+<p class="plan"><b>Çifte sayım:</b> aynı kümeyi iki farklı yoldan say, sonuçları eşitle. Küme: “<span class="mx">g</span>, <span class="mx">a</span>’yı sabitler” olan bütün <span class="mx">(g,a)</span> ikilileri. <span class="mx">g</span>’ye göre sayınca <span class="mx">\sum F(g)</span>, <span class="mx">a</span>’ya göre sayınca <span class="mx">\sum|G_a|</span> çıkar. İkincisini orbit–stabilizer ile <span class="mx">k|G|</span>’ye çevireceğiz.</p>
+<div class="steps ayr">
+<b>The set <span class="mx">T</span></b><div>
+<p>Let <span class="mx">T=\{(g,a)\in G\times S\mid ga=a\}</span>. <span class="mx">G</span> and <span class="mx">S</span> are finite, so <span class="mx">T</span> is finite.</p>
 </div>
+
+<b>Count by <span class="mx">g</span> (rows)</b><div>
+<p>Fix <span class="mx">g</span>. The pairs <span class="mx">(g,a)\in T</span> correspond to the points fixed by <span class="mx">g</span>: there are <span class="mx">F(g)</span> of them. Hence</p>
+<p><span class="mx d">|T|=\sum_{g\in G}F(g).</span></p>
+</div>
+
+<b>Count by <span class="mx">a</span> (columns)</b><div>
+<p>Fix <span class="mx">a</span>. The pairs <span class="mx">(g,a)\in T</span> correspond to the elements <span class="mx">g</span> with <span class="mx">ga=a</span>, i.e. <span class="mx">g\in G_a</span>: there are <span class="mx">|G_a|</span> of them. Hence</p>
+<p><span class="mx d">|T|=\sum_{a\in S}|G_a|.</span></p>
+<p class="nd">Bir tablo düşün: satırlar <span class="mx">g</span>, sütunlar <span class="mx">a</span>, <span class="mx">ga=a</span> olan kutuda ✓. Satır satır da sütun sütun da toplasan ✓ sayısı aynı.</p>
+</div>
+
+<b>In one orbit all stabilizers have the same order</b><div>
+<p>Let <span class="mx">[a]=[b]</span>.</p>
+<div class="zn">
+<span class="zf"><span class="mx">\dfrac{|G|}{|G_a|}=\big|[a]\big|=\big|[b]\big|=\dfrac{|G|}{|G_b|}</span></span><span class="zs">orbit–stabilizer, twice</span>
+<span class="zf"><span class="mx">\Rightarrow|G_a|=|G_b|</span></span><span class="zs"><span class="mx">|G|\neq0</span></span>
+</div>
+</div>
+
+<b>Group the sum by orbits</b><div>
+<p>Let <span class="mx">[a_1],\dots,[a_k]</span> be the distinct orbits. In the orbit <span class="mx">[a_i]</span> there are <span class="mx">\big|[a_i]\big|</span> points, and each contributes <span class="mx">|G_{a_i}|</span>:</p>
+<p><span class="mx d">\sum_{a\in S}|G_a|=\sum_{i=1}^{k}\big|[a_i]\big|\,|G_{a_i}|.</span></p>
+<p class="nd"><span class="mx">k</span> yörünge sayısı, yani aradığımız sayı. Toplamı yörüngelere göre gruplamak <span class="mx">k</span>’yı formüle sokuyor.</p>
+</div>
+
+<b>Every orbit contributes <span class="mx">|G|</span></b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\big|[a_i]\big|\,|G_{a_i}|=\dfrac{|G|}{|G_{a_i}|}\cdot|G_{a_i}|=|G|</span></span><span class="zs">orbit–stabilizer for <span class="mx">a_i</span></span>
+</div>
+<p>So <span class="mx">\sum_{a\in S}|G_a|=\underbrace{|G|+\cdots+|G|}_{k}=k\,|G|</span>.</p>
+</div>
+
+<b>Conclude</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">\sum_{g\in G}F(g)=|T|=k\,|G|</span></span><span class="zs">the two counts are equal</span>
+<span class="zf"><span class="mx">k=\dfrac1{|G|}\sum_{g\in G}F(g)</span></span><span class="zs">divide by <span class="mx">|G|</span></span>
+</div>
+<p>∎</p>
+</div></div>
+<p class="trn">Sözle: yörünge sayısı = sabit nokta sayılarının ortalaması. Aşağıdaki örnekte tablo açıkça yazılı.</p></div>
 <div class="box ex"><span class="lab">Example — the table for <span class="mx">S_3</span> on <span class="mx">\{1,2,3\}</span></span>
+<p class="plan">Çifte sayımı gerçek tabloda gör: satır toplamları <span class="mx">F(g)</span>, sütun toplamları <span class="mx">|G_a|</span>.</p>
 <p>A tick means <span class="mx">ga=a</span>, i.e. <span class="mx">(g,a)\in T</span>:</p>
 <table><tr><th><span class="mx">g</span></th><th><span class="mx">a=1</span></th><th><span class="mx">a=2</span></th><th><span class="mx">a=3</span></th><th><span class="mx">F(g)</span></th></tr><tr><td><span class="mx">(1)</span></td><td>✓</td><td>✓</td><td>✓</td><td>3</td></tr><tr><td><span class="mx">(1\,2)</span></td><td></td><td></td><td>✓</td><td>1</td></tr><tr><td><span class="mx">(1\,3)</span></td><td></td><td>✓</td><td></td><td>1</td></tr><tr><td><span class="mx">(2\,3)</span></td><td>✓</td><td></td><td></td><td>1</td></tr><tr><td><span class="mx">(1\,2\,3)</span></td><td></td><td></td><td></td><td>0</td></tr><tr><td><span class="mx">(1\,3\,2)</span></td><td></td><td></td><td></td><td>0</td></tr><tr><td><span class="mx">|G_a|</span></td><td>2</td><td>2</td><td>2</td><td><b>6</b></td></tr></table>
-<p><span class="mx">|T|=3+1+1+1+0+0=6</span> (rows) <span class="mx">=2+2+2</span> (columns). Number of orbits: <span class="mx">\dfrac{6}{6}=1</span> ✓ (1.12.2).</p>
+<div class="steps ayr">
+<b>Rows</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">F((1))=3</span></span><span class="zs">the identity fixes every point</span>
+<span class="zf"><span class="mx">F((1\,2))=1</span></span><span class="zs">it fixes only <span class="mx">3</span>; similarly <span class="mx">(1\,3)</span> fixes <span class="mx">2</span>, <span class="mx">(2\,3)</span> fixes <span class="mx">1</span></span>
+<span class="zf"><span class="mx">F((1\,2\,3))=F((1\,3\,2))=0</span></span><span class="zs">a 3-cycle moves every point</span>
+</div>
+<p>Sum: <span class="mx">3+1+1+1+0+0=6</span>.</p>
+</div>
+
+<b>Columns</b><div>
+<p>Every column has two ticks, <span class="mx">|G_1|=|G_2|=|G_3|=2</span>. Sum: <span class="mx">2+2+2=6</span> ✓, the same number.</p>
+</div>
+
+<b>Number of orbits</b><div>
+<p><span class="mx">k=\dfrac{6}{|S_3|}=\dfrac66=1</span> ✓ (1.12.2).</p>
+</div></div>
 <p class="trn"><span class="mx">G=\{(1),(1\,2)\}</span> için yalnızca ilk iki satır kalır: <span class="mx">\dfrac{3+1}2=2</span> yörünge, <span class="mx">\{1,2\}</span> ve <span class="mx">\{3\}</span> ✓.</p></div>
 <div class="box ex"><span class="lab">Example — colouring the corners of a square with two colours <span class="pill">Kitaptan ek</span></span>
-<p>Each of the 4 corners is black or white: <span class="mx">|S|=2^4=16</span> colourings. Two colourings are "the same" if a rotation carries one to the other. <span class="mx">G=\{e,\rho,\rho^2,\rho^3\}</span> (rotations by <span class="mx">0^\circ,90^\circ,180^\circ,270^\circ</span>) acts on <span class="mx">S</span>; the number of different colourings is the number of orbits.</p>
-<div class="steps"><b><span class="mx">F(e)</span></b><div>All colourings: <span class="mx">16</span></div>
-<b><span class="mx">F(\rho)=F(\rho^3)</span></b><div>All four corners must have the same colour: <span class="mx">2</span></div>
-<b><span class="mx">F(\rho^2)</span></b><div>Opposite corners have the same colour: <span class="mx">2^2=4</span></div>
-<b>Burnside</b><div><span class="mx">k=\dfrac{16+2+4+2}4=\dfrac{24}4=6</span></div></div>
-<p class="trn">Kontrol: 0 siyah (1), 1 siyah (1), 2 siyah (komşu ya da karşılıklı: 2), 3 siyah (1), 4 siyah (1) ⇒ 6 ✓. Kural: bir dönmenin sabitlediği boyama sayısı = (renk sayısı)<span class="mx">^{\text{köşe permütasyonundaki devir sayısı}}</span>.</p></div>
+<p class="plan">“Döndürünce aynı olanları bir say” = <b>yörüngeleri say</b>. Reçete: grubu yaz, her <span class="mx">g</span> için <span class="mx">F(g)</span>’yi bul, ortalamasını al. <span class="mx">F(g)</span> için soru hep aynı: “boyama <span class="mx">g</span>’den sonra değişmiyorsa hangi köşeler aynı renk olmak zorunda?”</p>
+<p>Each of the 4 corners is black or white: <span class="mx">|S|=2^4=16</span> colourings. Two colourings are “the same” if a rotation carries one to the other. <span class="mx">G=\{e,\rho,\rho^2,\rho^3\}</span> (rotations by <span class="mx">0^\circ,90^\circ,180^\circ,270^\circ</span>) acts on <span class="mx">S</span>; the number of different colourings is the number of orbits.</p>
+<div class="steps ayr">
+<b><span class="mx">F(e)</span></b><div>
+<p><span class="mx">e</span> changes nothing, so all colourings are fixed: <span class="mx">F(e)=16</span>.</p>
+</div>
+
+<b><span class="mx">F(\rho)</span> and <span class="mx">F(\rho^3)</span></b><div>
+<p><span class="mx">\rho</span> sends corner <span class="mx">1\to2\to3\to4\to1</span>. If the colouring does not change, corner 2 has the colour of corner 1, corner 3 that of corner 2, and so on. All four corners have the same colour: all black or all white. <span class="mx">F(\rho)=F(\rho^3)=2</span>.</p>
+<p class="nd">Köşeler tek bir devir oluşturuyor. Aynı devirdeki köşeler aynı renk olmak zorunda; her devir için <span class="mx">2</span> seçenek var: <span class="mx">2^1</span>.</p>
+</div>
+
+<b><span class="mx">F(\rho^2)</span></b><div>
+<p><span class="mx">\rho^2</span> swaps <span class="mx">1\leftrightarrow3</span> and <span class="mx">2\leftrightarrow4</span>. So corners 1, 3 have one colour and corners 2, 4 have one colour: <span class="mx">2\cdot2=4</span> colourings.</p>
+</div>
+
+<b>Burnside</b><div>
+<div class="zn">
+<span class="zf"><span class="mx">k=\dfrac{F(e)+F(\rho)+F(\rho^2)+F(\rho^3)}{|G|}</span></span><span class="zs">the theorem</span>
+<span class="zf dv"><span class="mx">=\dfrac{16+2+4+2}4=\dfrac{24}4=6</span></span><span class="zs">substitute</span>
+</div>
+</div></div>
+<p class="trn">Kontrol: 0 siyah (1), 1 siyah (1), 2 siyah (komşu ya da karşılıklı: 2), 3 siyah (1), 4 siyah (1) ⇒ 6 ✓. Kural: bir dönmenin sabitlediği boyama sayısı = (renk sayısı)<span class="mx">^{\text{devir sayısı}}</span>.</p></div>
 <div class="box prac"><span class="lab">Practice — Burnside</span>
 <div class="pq"><span class="no">Q16.</span>Use Burnside to count the orbits of <span class="mx">G=\langle(1\,2\,3)(4\,5)\rangle</span> on <span class="mx">\{1,2,3,4,5,6\}</span>. <span class="lv e">Easy</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>Elements</b><div><span class="mx">(1)</span>: <span class="mx">F=6</span>; <span class="mx">\ (1\,2\,3)(4\,5)</span>: <span class="mx">1</span>; <span class="mx">\ (1\,3\,2)</span>: <span class="mx">3</span>; <span class="mx">\ (4\,5)</span>: <span class="mx">4</span>; <span class="mx">\ (1\,2\,3)</span>: <span class="mx">3</span>; <span class="mx">\ (1\,3\,2)(4\,5)</span>: <span class="mx">1</span></div>

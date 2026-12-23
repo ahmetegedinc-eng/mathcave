@@ -125,6 +125,14 @@ details > .inner, details > div.inner { border-left: 2px solid rgba(30, 122, 70,
 /* adımlar */
 .steps { background: none !important; border: 0 !important; }
 .steps > b { color: var(--kirmizi) !important; background: none !important; font-family: var(--baslik) !important; font-weight: 400 !important; }
+/* ayrıntılı ispat: Plan, numaralı adımlar, gerekçeli eşitlik satırları, Neden? */
+.steps.ayr > b::before { background: none !important; color: var(--kirmizi) !important; border: 1.4px solid currentColor; line-height: 19px !important; height: 19px !important; min-width: 19px !important; }
+.steps.ayr > div { border-left: 1.5px solid rgba(29, 47, 111, .22) !important; }
+.zs { color: var(--kursun) !important; }
+.zn, p.nd, p.plan { break-inside: avoid; }
+p.nd, p.plan { background: none !important; padding: 0 0 0 3mm !important; font-style: normal !important; }
+p.nd { color: #2458a8 !important; border-left: 3px solid rgba(47, 111, 208, .5) !important; }
+p.plan { color: var(--mor) !important; border-left: 3px solid rgba(107, 63, 160, .5) !important; }
 .mathblock, .katex-display { background: none !important; border: 0 !important; }
 table { border-collapse: collapse !important; background: rgba(255, 255, 255, .5) !important; }
 th, td { border: 1.3px solid rgba(29, 47, 111, .55) !important; background: none !important; color: var(--murekkep) !important; }
@@ -136,6 +144,7 @@ a { color: inherit !important; text-decoration: none !important; }
 code { font-family: "Menlo", monospace; font-size: 13px; background: rgba(0, 0, 0, .05); }
 /* sayfa bölünmeleri */
 .box:not(.prac):not(.proof), .pq, .mathblock, h3 + p { break-inside: avoid; }
+.box:has(.steps.ayr) { break-inside: auto; }
 /* Başlık, kutu etiketi ve adım adı sayfa sonunda tek başına kalmasın. break-after yalnızca blok öğelerde çalışır;
    defterin stilinde bunlar inline-block olduğu için bloğa çevrilir. .tek sınıfını ipad-notlar.py'deki betik ekler. */
 section.sheet h3, section.sheet h4 { display: block !important; width: fit-content !important; break-after: avoid !important; break-inside: avoid; }

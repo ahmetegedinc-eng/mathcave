@@ -101,6 +101,9 @@ python3 araclar/defter-hazirla.py
    ("30 Kasım dersi", "(lecture, 24 Kasım)", "2 Aralık'ta…" yok; gerekirse "önceki derste" de). `defter-ek.js` gün etiketlerini
    yalnızca bu hafta ve geçen hafta için gösterir, eskileri gizler. Çıkmış sınavların tarihleri (sınavın kimliği) kalabilir.
    Konu sayfası biçimi: ana metin İngilizce, her adımın altında Türkçe (`.box.tr` ya da `p.trn`); fikir kutusu `.box.idea`;
+   Cebir 1'de ispat ve örnekler ayrıntılı adım biçimindedir (örnek: `n-hom.html`): `p.plan` (Türkçe hedef + strateji), sonra
+   `div.steps.ayr` içinde başlıklı adımlar; her eşitlik satırı `div.zn` (`span.zf` formül, `span.zs` "← gerekçe"), adımın
+   nedeni `p.nd` (Türkçe "Neden?"); ara cebir atlanmaz. 1.1–1.5 ve 1.9–1.14 böyle; 1.6–1.8 henüz eski kısa biçimde.
    her bölümden sonra `.box.prac` içinde `.pq` soruları (`.lv e|m|h` rozeti, `details.qs` çözüm). `.q` sınıfını kullanma (hata defteri).
 4. `menu.html`'e bağlantıları ekle (aynı sınıflarla: ör. Analiz 3'te `l0` konu, `l1` alt başlık, `l2 te|tm|th` testler).
 5. Aracı çalıştır, uyarıları gider, siteyi önizlemede aç ve yeni sayfaları ders sayfasında aç.
