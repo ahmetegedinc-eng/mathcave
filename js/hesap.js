@@ -3,7 +3,7 @@
  *
  * js/ayarlar.js → AYARLAR.hesap.supabaseUrl / anonKey boşsa hiçbir şey yüklenmez ve site
  * eskisi gibi yalnızca bu tarayıcıda kayıt tutar. Doluysa:
- *   - e-posta + şifre ile kayıt / giriş / şifre sıfırlama,
+ *   - kullanıcı adı + şifre ile kayıt / giriş (e-posta istenmez), şifre değiştirme, hesap silme,
  *   - aşağıdaki localStorage kayıtları kullanıcının "ilerleme" satırına kopyalanır,
  *   - her kaydın son değişme zamanı tutulur; iki cihaz arasında en son değişen kazanır,
  *   - ilk girişte bu tarayıcıdaki hesapsız ilerleme hesaptakiyle birleştirilir (hiçbir şey kaybolmaz),
@@ -115,7 +115,14 @@ const Hesap = (() => {
   // ---- durum ----
   const ayar = (typeof AYARLAR !== "undefined" && AYARLAR.hesap) || {};
   const kurulu = !!(ayar.supabaseUrl && ayar.anonKey);
+  // Hesap sistemi kapalıyken eski oturumun tarayıcıdaki kopyası (e-posta ve anahtar içerir) silinir.
+  if (!kurulu) ["mbdn.oturum", "mbdn.senkron"].forEach((k) => { try { localStorage.removeItem(k); } catch (e) {} });
   const durum = { kurulu, hazir: !kurulu, kullanici: null, sonSenkron: null, hata: "", sifreYenile: false, esitleniyor: false };
+  const ALAN = "@kullanici.mathcave.org";
+  const kullaniciOku = (u) => {
+    const e = u.email || "", yeni = e.endsWith(ALAN);
+    return { id: u.id, ad: yeni ? e.slice(0, -ALAN.length) : ((u.user_metadata || {}).takma_ad || "").trim() || e, eskiEposta: yeni ? "" : e };
+  };
   const dinleyiciler = new Set();
   const bildir = () => dinleyiciler.forEach((f) => { try { f(durum); } catch (e) {} });
 
@@ -153,11 +160,13 @@ const Hesap = (() => {
   });
 
   const MESAJLAR = [
+    [/could not find the function/i, "Bu işlem sunucuda henüz kurulmamış. Site yöneticisine yaz."],
+    [/duplicate key/i, "Bu kullanıcı adı alınmış. Başka bir ad dene."],
     [/permission denied for table/i, "sunucuda tablo izinleri eksik (site yöneticisi kurulum SQL'ini çalıştırmalı). İlerlemen bu tarayıcıda güvende."],
-    [/invalid login credentials/i, "E-posta ya da şifre yanlış."],
-    [/already registered|already been registered/i, "Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene."],
+    [/invalid login credentials/i, "Kullanıcı adı ya da şifre yanlış."],
+    [/already registered|already been registered/i, "Bu kullanıcı adı alınmış. Başka bir ad dene."],
     [/email not confirmed/i, "E-postanı henüz onaylamadın. Gelen kutundaki onay bağlantısına tıkla."],
-    [/password should be at least|weak password/i, "Şifre en az 6 karakter olmalı."],
+    [/password should be at least|weak password/i, "Bu şifre çok zayıf; en az 8 karakterlik başka bir şifre dene."],
     [/same.*password|different from the old/i, "Yeni şifre eskisinden farklı olmalı."],
     [/rate limit|too many|security purposes/i, "Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene."],
     [/invalid.*email|unable to validate email/i, "Geçerli bir e-posta adresi yaz."],
@@ -244,7 +253,7 @@ const Hesap = (() => {
 
   async function oturumAcildi(kullanici) {
     if (durum.kullanici && durum.kullanici.id === kullanici.id) return;
-    durum.kullanici = { id: kullanici.id, email: kullanici.email, takmaAd: takmaAdOku(kullanici) };
+    durum.kullanici = kullaniciOku(kullanici);
     durum.esitleniyor = true; bildir();
     try {
       if (meta.uid !== kullanici.id) await ilkGiris(); else await cek();
@@ -288,38 +297,59 @@ const Hesap = (() => {
     } catch (e) { return { ok: false, mesaj: turkce(e) }; }
   };
 
-  // Takma ad Supabase'de kullanıcının kendi bilgisinde (user_metadata.takma_ad) durur.
-  const takmaAdOku = (k) => ((k && k.user_metadata && k.user_metadata.takma_ad) || "").trim();
-  const takmaAdDuzelt = (ad) => String(ad || "").replace(/\s+/g, " ").trim();
-  function takmaAdHatasi(ad) {
-    if (ad.length < 2) return "Takma ad en az 2 karakter olmalı.";
-    if (ad.length > 24) return "Takma ad en fazla 24 karakter olabilir.";
+  // Kullanıcı adı: Supabase e-posta biçiminde bir kimlik istediği için "ad@kullanici.mathcave.org"
+  // olarak gönderilir. Bu adres gerçek değildir, posta almaz; kullanıcıdan e-posta istenmez.
+  // Eski e-postalı hesaplar e-postalarıyla girebilir ve hesap sayfasından kullanıcı adına geçer.
+  const adDuzelt = (ad) => String(ad || "").trim().toLowerCase();
+  function adHatasi(ad) {
+    if (ad.length < 3 || ad.length > 20) return "Kullanıcı adı 3–20 karakter olmalı.";
+    if (!/^[a-z][a-z0-9_]*$/.test(ad)) return "Kullanıcı adı harfle başlamalı; yalnızca a–z, rakam ve _ kullanılabilir (ç, ğ, ı, ö, ş, ü olmaz).";
     return "";
   }
-  const giris = (email, sifre) => sonucu(() => istemci.auth.signInWithPassword({ email, password: sifre }));
-  async function kayit(email, sifre, takmaAd) {
-    const ad = takmaAdDuzelt(takmaAd), sorun = takmaAdHatasi(ad);
+  const sifreHatasi = (sifre) => (String(sifre || "").length < 8 ? "Şifre en az 8 karakter olmalı." : "");
+  const kimlik = (ad) => (String(ad).includes("@") ? String(ad).trim() : adDuzelt(ad) + ALAN);
+
+  const giris = (ad, sifre) => sonucu(() => istemci.auth.signInWithPassword({ email: kimlik(ad), password: sifre }));
+  async function kayit(hamAd, sifre) {
+    const ad = adDuzelt(hamAd), sorun = adHatasi(ad) || sifreHatasi(sifre);
     if (sorun) return { ok: false, mesaj: sorun };
-    const r = await sonucu(() => istemci.auth.signUp({ email, password: sifre, options: { emailRedirectTo: yonlendirmeAdresi(), data: { takma_ad: ad } } }));
+    const r = await sonucu(() => istemci.auth.signUp({ email: ad + ALAN, password: sifre }));
     if (!r.ok) return r;
-    // E-posta onayı açıksa oturum hemen açılmaz; onay bağlantısı bekler.
-    // Aynı e-posta zaten kayıtlıysa Supabase hata vermez ama boş "identities" döner.
-    const u = r.data && r.data.user;
-    if (u && Array.isArray(u.identities) && u.identities.length === 0) return { ok: false, mesaj: "Bu e-posta ile zaten bir hesap var. Giriş yapmayı dene." };
-    return { ok: true, onayGerekli: !(r.data && r.data.session) };
+    // Panelde "Confirm email" açılırsa oturum gelmez: kullanıcı adıyla kayıt için o ayar kapalı olmalı.
+    if (!(r.data && r.data.session)) return { ok: false, mesaj: "Bu kullanıcı adı alınmış ya da kayıt şu an kapalı. Başka bir ad dene." };
+    return { ok: true };
+  }
+  // Eski e-postalı hesap: e-posta silinir, yerine kullanıcı adı gelir. Şifre ve ilerleme aynı kalır.
+  async function kullaniciAdinaGec(hamAd) {
+    const ad = adDuzelt(hamAd), sorun = adHatasi(ad);
+    if (sorun) return { ok: false, mesaj: sorun };
+    // Supabase e-posta değişikliğinde onay postası ister; bu yüzden veritabanı işlevi değiştirir.
+    const r = await sonucu(() => istemci.rpc("kullanici_adina_gec", { ad }));
+    if (!r.ok) return r;
+    durum.kullanici = { ...durum.kullanici, ad, eskiEposta: "" }; bildir();
+    await istemci.auth.refreshSession().catch(() => {}); // oturumdaki eski e-posta da silinsin
+    return { ok: true };
   }
   const sifreSifirla = (email) => sonucu(() => istemci.auth.resetPasswordForEmail(email, { redirectTo: yonlendirmeAdresi() }));
   async function yeniSifre(sifre) {
+    const sorun = sifreHatasi(sifre);
+    if (sorun) return { ok: false, mesaj: sorun };
     const r = await sonucu(() => istemci.auth.updateUser({ password: sifre }));
     if (r.ok) { durum.sifreYenile = false; bildir(); }
     return r;
   }
-  async function takmaAdDegistir(takmaAd) {
-    const ad = takmaAdDuzelt(takmaAd), sorun = takmaAdHatasi(ad);
-    if (sorun) return { ok: false, mesaj: sorun };
-    const r = await sonucu(() => istemci.auth.updateUser({ data: { takma_ad: ad } }));
-    if (r.ok && durum.kullanici) { durum.kullanici = { ...durum.kullanici, takmaAd: ad }; bildir(); }
-    return r;
+  // Hesabı ve sunucudaki kaydı kalıcı siler (supabase-kurulum.sql → hesabimi_sil).
+  // Bu tarayıcıdaki ilerleme kalır; artık hiçbir hesaba bağlı değildir.
+  async function hesabiSil() {
+    if (!istemci || !durum.kullanici) return { ok: false, mesaj: "Önce giriş yap." };
+    clearTimeout(gonderId);
+    const r = await sonucu(() => istemci.rpc("hesabimi_sil"));
+    if (!r.ok) return r;
+    durum.kullanici = null; durum.sonSenkron = null; durum.sifreYenile = false; durum.hata = "";
+    meta = { zaman: {}, anlik: {} }; ls.koy("mbdn.senkron", null);
+    await istemci.auth.signOut({ scope: "local" }).catch(() => {});
+    tara(); bildir();
+    return { ok: true };
   }
   async function cikis() {
     if (!istemci || !durum.kullanici) return { ok: true };
@@ -358,7 +388,7 @@ const Hesap = (() => {
   return {
     durum: () => durum,
     dinle: (f) => { dinleyiciler.add(f); return () => dinleyiciler.delete(f); },
-    giris, kayit, cikis, sifreSifirla, yeniSifre, takmaAdDegistir, simdiEsitle, birlestir,
+    giris, kayit, cikis, sifreSifirla, yeniSifre, kullaniciAdinaGec, hesabiSil, simdiEsitle, birlestir,
   };
 })();
 if (typeof module !== "undefined") module.exports = Hesap;

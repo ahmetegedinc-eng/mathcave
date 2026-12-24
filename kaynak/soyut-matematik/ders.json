@@ -280,35 +280,35 @@
       "id": "v2021",
       "bolum": "vizeler",
       "sinav": "1v",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-12-06"
     },
     {
       "id": "v2024",
       "bolum": "vizeler",
       "sinav": "1v",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-12-06"
     },
     {
       "id": "f2022",
       "bolum": "vizeler",
       "sinav": "final",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-12-06"
     },
     {
       "id": "f2023",
       "bolum": "vizeler",
       "sinav": "final",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-12-06"
     },
     {
       "id": "f2025",
       "bolum": "vizeler",
       "sinav": "final",
-      "gizli": false,
+      "gizli": true,
       "eklendi": "2026-12-06"
     },
     {

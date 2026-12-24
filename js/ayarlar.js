@@ -24,13 +24,21 @@ const AYARLAR = {
     web3formsKey: "",
   },
 
-  // Hesap sistemi (Supabase — ücretsiz). Kurulum: README.md → "Hesap sistemi".
+  // Gizlilik sayfasında (#/gizlilik) ve alt bilgide görünen iletişim bilgisi (isteğe bağlı).
+  // Herkes görür: kişisel e-postan yerine ayrı bir adres yaz.
+  iletisim: {
+    ad: "",
+    eposta: "",
+  },
+
+  // Hesap sistemi (Supabase). 24 Aralık 2026'da KVKK nedeniyle KAPATILDI: kişisel veri sunucuda
+  // tutulmasın diye ilerleme yalnızca tarayıcıda saklanır. Yeniden açmadan önce README → "Hesap sistemi".
   // Boş kaldığı sürece "Giriş" düğmesi görünmez ve ilerleme yalnızca tarayıcıda saklanır.
   // anonKey gizli bir anahtar DEĞİLDİR (Supabase'in "anon public" / "publishable" anahtarı);
   // veriyi koruyan şey araclar/supabase-kurulum.sql'deki güvenlik kurallarıdır.
   // "service_role" / "secret" anahtarını ASLA buraya yazma.
   hesap: {
-    supabaseUrl: "https://epmqxlmsmmnravvoolrf.supabase.co", // ör. "https://abcdefgh.supabase.co"
-    anonKey: "sb_publishable_J6EDsUPsWaU2T4cLbCeUMw_qnVhSo7a",
+    supabaseUrl: "", // ör. "https://abcdefgh.supabase.co"
+    anonKey: "",
   },
 };

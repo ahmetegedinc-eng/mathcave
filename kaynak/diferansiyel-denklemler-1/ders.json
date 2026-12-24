@@ -428,25 +428,25 @@
       "id": "p2016",
       "bolum": "vizeler",
       "sinav": "1v",
-      "gizli": false
+      "gizli": true
     },
     {
       "id": "p2016y",
       "bolum": "vizeler",
       "sinav": "1v",
-      "gizli": false
+      "gizli": true
     },
     {
       "id": "p2017",
       "bolum": "vizeler",
       "sinav": "1v",
-      "gizli": false
+      "gizli": true
     },
     {
       "id": "pkm",
       "bolum": "vizeler",
       "sinav": "1v",
-      "gizli": false
+      "gizli": true
     },
     {
       "id": "d1",

@@ -152,6 +152,10 @@ Değerler boş olduğu sürece ders sayfalarında yorumlar yerine bilgi kutusu g
 
 ## Hesap sistemi (Supabase)
 
+> **24 Aralık 2026'dan beri kapalı.** Kişisel veri sunucuda tutulmasın diye `js/ayarlar.js` içindeki
+> `hesap` alanı boş bırakıldı; ilerleme yalnızca tarayıcıda durur. Yeniden açmak, gizlilik sayfasına
+> aydınlatma metni eklemeyi ve yurt dışına aktarım (KVKK m. 9) yükümlülüklerini yeniden gerektirir.
+
 Giriş yapan herkesin ilerlemesi (çalışılan bölümler, test skorları, sınav takvimi, vize
 geçmişi, çıkan sorular) kendi hesabına kaydedilir; başka bir cihazda giriş yapınca kaldığı yerden
 devam eder. Giriş isteğe bağlıdır: hesapsız kullanım eskisi gibi tarayıcıda çalışır. İlk girişte o
@@ -166,15 +170,20 @@ Kurulum (bir kez, ücretsiz):
 3. **Authentication → URL Configuration**:
    - *Site URL*: sitenin yayındaki adresi (henüz yoksa `http://localhost:8000`).
    - *Redirect URLs*: `http://localhost:8000/**` ve yayındaki adres + `/**`.
-   Onay ve şifre sıfırlama e-postalarındaki bağlantılar bu adreslere döner.
-4. **Authentication → Sign In / Providers → Email**: e-posta onayı açık kalabilir (önerilir).
-   Ücretsiz planda Supabase'in kendi e-posta servisi saatte birkaç e-postayla sınırlıdır;
-   kalabalık bir sınıf için **Authentication → Emails → SMTP** altında kendi e-posta
-   servisini bağla ya da onayı kapat.
+   Yalnızca eski e-postalı hesapların şifre sıfırlama bağlantısı bu adreslere döner.
+4. **Authentication → Sign In / Providers → Email**: sağlayıcı açık, **Confirm email kapalı**
+   olmalı. Kayıt kullanıcı adıyla yapılır; Supabase'e `ad@kullanici.mathcave.org` biçiminde, gerçek
+   olmayan bir kimlik gider. Onay açılırsa kimse kayıt olamaz.
 5. **Project Settings → API** (ya da **Connect**): *Project URL* ve **anon / publishable**
    anahtarını `js/ayarlar.js` içindeki `hesap` alanına yaz.
    **`service_role` / secret anahtarını asla siteye koyma** — o anahtar bütün kuralları aşar.
    anon anahtarının sitede görünmesi normaldir; güvenliği 2. adımdaki kurallar sağlar.
+
+6. `js/ayarlar.js` → `iletisim`: gizlilik sayfasında (`#/gizlilik`) görünecek ad ve iletişim adresi.
+
+Şifreler e-posta olmadığı için sıfırlanamaz; giriş yapılıysa hesap sayfasından değiştirilebilir. Eski e-postalı
+hesaplar aynı sayfadan kullanıcı adına geçer (`kullanici_adina_gec`), herkes hesabını silebilir (`hesabimi_sil`).
+İki işlev de `supabase-kurulum.sql` içindedir; dosya değişince SQL Editor'de yeniden çalıştırılmalıdır.
 
 Arkadaşlarının kullanabilmesi için sitenin yayında olması gerekir (bkz. **Yayınlamak**).
 Ücretsiz Supabase projeleri bir hafta hiç kullanılmazsa duraklatılır; panelden tek tıkla açılır.

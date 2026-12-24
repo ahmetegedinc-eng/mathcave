@@ -158,9 +158,14 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 - Pomodoro (`#/pomodoro`, `js/uygulama.js`): sayaç durumu `mbdn.pomodoro` (eşitlenmez), tamamlanan turlar `mbdn.odak` (eşitlenir).
 - Kullanıcı yerel yönetim panelini `python3 araclar/yonet.py` ile açar (http://localhost:8000/yonetim);
   panel yalnızca ders.json'daki `bolum`, `sinav`, `gizli` alanlarını değiştirir.
-- Hesap sistemi: `js/hesap.js` (Supabase, README → "Hesap sistemi"). Eşitlenen anahtarlar
+- Hesap sistemi (şimdilik kapalı): `js/hesap.js` (Supabase, README → "Hesap sistemi"). Eşitlenen anahtarlar
   `Hesap` içindeki `ANAHTARLAR` listesindedir; yeni bir `mbdn.*` kaydı eklenirse oraya ve
   `birlestir()`'e de eklenmeli. `js/ayarlar.js`'e yalnızca anon/publishable anahtar yazılır,
   service_role anahtarı asla. Tablo değişirse `araclar/supabase-kurulum.sql` güncellenir.
-  Takma ad Supabase'de kullanıcı bilgisinde (`user_metadata.takma_ad`, 2–24 karakter) durur; tablo gerekmez.
+  **Hesap sistemi 24 Aralık 2026'da KVKK nedeniyle kapatıldı** (`js/ayarlar.js` → `hesap` boş): ilerleme yalnızca tarayıcıda,
+  cihazlar arası geçiş yedek dosyasıyla. Kullanıcıdan açıkça istenmeden yeniden açma; açılırsa aydınlatma ve yurt dışı aktarım yeniden gerekir.
+  Kod duruyor (kullanıcı adı + şifre, e-postasız). Toplanan veri ya da dış hizmet değişirse `#/gizlilik` (`js/uygulama.js` → `gizlilik()`) da güncellenir.
+- **Çıkmış sınavlar gizli** (telif, 24 Aralık 2026): `p2016`, `p2016y`, `p2017`, `pkm`, `fgecen`, `vize-analiz`, `vize2-gercek`, Soyut `vYYYY`/`fYYYY`
+  ve havuzdaki soruları `"gizli": true`. Hak sahibinden izin gelmeden açma; yeni gerçek sınav eklemeden önce kullanıcıya sor.
+  Menü bağlantılarını araç gizler; sayfa içi bağlantı elle eklenir.
 - Proje git ile takip edilir. Anlamlı her güncellemeden sonra kullanıcıya commit önermek iyi olur.

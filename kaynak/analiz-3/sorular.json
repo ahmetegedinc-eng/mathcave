@@ -1181,7 +1181,8 @@
    "tur": "uygulama",
    "konular": [
     "u17"
-   ]
+   ],
+   "gizli": true
   },
   {
    "id": "fgecen-2",
@@ -1191,7 +1192,8 @@
    "tur": "uygulama",
    "konular": [
     "u16"
-   ]
+   ],
+   "gizli": true
   },
   {
    "id": "fgecen-3",
@@ -1201,7 +1203,8 @@
    "tur": "uygulama",
    "konular": [
     "u15"
-   ]
+   ],
+   "gizli": true
   },
   {
    "id": "fgecen-4",
@@ -1212,7 +1215,8 @@
    "konular": [
     "u17",
     "u16"
-   ]
+   ],
+   "gizli": true
   },
   {
    "id": "fd1-1",

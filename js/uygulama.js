@@ -1465,7 +1465,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       const liste = d.dizin.vizeler;
       $("#vz-hazir").innerHTML = `
         <h2>Hazır vizeler</h2>
-        ${liste.length ? `<p class="alt kucuk-metin">${kacis(d.ad)} için önceden hazırlanmış deneme ve çıkmış vizeler.</p>` : ""}
+        ${liste.length ? `<p class="alt kucuk-metin">${kacis(d.ad)} için önceden hazırlanmış deneme sınavları.</p>` : ""}
         ${liste.length ? `<ul class="vz-hazir-liste">${liste.map((v) => `<li><a href="#/vize/${d.slug}/hazir/${encodeURIComponent(v.id)}">${kacis(v.ad || v.id)}</a></li>`).join("")}</ul>` : `<p class="soluk">${kacis(d.ad)} için hazır vize yok ama havuzda <b>${d.dizin.havuz.sorular.length} çözümlü soru</b> var. Konularını seç, vizeni kendin oluştur.</p>`}`;
     };
 
@@ -1592,7 +1592,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
   // ---- Hesap ----------------------------------------------------------------
   function hesapSayfasi() {
     document.title = `Hesap — ${AYARLAR.siteAdi}`;
-    let mod = "giris", bilgi = "", hata = "", bekliyor = false;
+    let mod = "giris", silOnay = false, bilgi = "", hata = "", bekliyor = false;
     const zamanMetni = (t) => {
       if (!t) return "henüz kaydedilmedi";
       const fark = Date.now() - t;
@@ -1607,27 +1607,30 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       const h = Hesap.durum();
       let govde;
       if (!h.kurulu) {
-        govde = `<div class="panel"><h2>Hesap sistemi henüz açık değil</h2>
-          <p class="alt">İlerlemen şu an yalnızca bu tarayıcıda saklanıyor. Site yöneticisi hesap sistemini kurduğunda buradan giriş yapabileceksin.</p></div>`;
+        govde = `<div class="panel"><h2>Hesap sistemi kapatıldı</h2>
+          <p class="alt">Kişisel veri sunucuda tutulmasın diye hesaplar kaldırıldı. İlerlemen, test sonuçların ve ayarların yalnızca bu tarayıcıda saklanır; bize gelmez.</p>
+          <p class="alt">Başka bir cihaza geçmek için <a href="#/ayarlar">Ayarlar → Verilerim</a> bölümünden yedeği indir, diğer cihazda aynı yerden yükle.</p></div>`;
       } else if (!h.hazir) {
         govde = `<div class="panel"><p class="alt">Yükleniyor…</p></div>`;
-      } else if (h.sifreYenile && h.kullanici) {
+      } else if ((h.sifreYenile || mod === "sifre") && h.kullanici) {
         govde = `<form class="panel hesap-formu" id="hesap-formu" data-islem="yeni">
           <h2>Yeni şifreni belirle</h2>
-          ${alan("h-sifre", "Yeni şifre <small>(en az 6 karakter)</small>", "password", "new-password", 'minlength="6"')}
-          ${alan("h-sifre2", "Yeni şifre (tekrar)", "password", "new-password", 'minlength="6"')}
+          ${alan("h-sifre", "Yeni şifre <small>(en az 8 karakter)</small>", "password", "new-password", 'minlength="8"')}
+          ${alan("h-sifre2", "Yeni şifre (tekrar)", "password", "new-password", 'minlength="8"')}
           <button class="buton" type="submit" ${bekliyor ? "disabled" : ""}>Şifreyi kaydet</button>
+          ${h.sifreYenile ? "" : `<button class="buton ikincil" type="button" data-mod="giris">Vazgeç</button>`}
           <p class="form-hata" role="alert">${kacis(hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p></form>`;
       } else if (h.kullanici) {
         govde = `<div class="panel">
           <h2>Hesabım</h2>
-          <p class="hesap-eposta">${kacis(h.kullanici.takmaAd || h.kullanici.email)}</p>
-          ${h.kullanici.takmaAd ? `<p class="kucuk-metin soluk hesap-alt-eposta">${kacis(h.kullanici.email)}</p>` : ""}
-          <form class="hesap-takma" id="takma-formu">
-            <label class="alan"><span>${h.kullanici.takmaAd ? "Takma adını değiştir" : "Bir takma ad belirle"}</span>
-              <input class="secim" id="h-takma" type="text" autocomplete="nickname" minlength="2" maxlength="24" required value="${kacis(h.kullanici.takmaAd || "")}"></label>
-            <button class="buton ikincil kucuk" type="submit" ${bekliyor ? "disabled" : ""}>Kaydet</button>
-          </form>
+          <p class="hesap-eposta">${kacis(h.kullanici.ad)}</p>
+          ${h.kullanici.eskiEposta ? `
+          <p class="hesap-aciklama">Artık e-posta tutmuyoruz. Bir kullanıcı adı seç; hesabındaki e-posta (${kacis(h.kullanici.eskiEposta)}) silinsin. Şifren ve ilerlemen aynı kalır.</p>
+          <form class="hesap-takma" id="ad-formu">
+            <label class="alan"><span>Kullanıcı adı <small>(3–20 karakter; a–z, rakam, _)</small></span>
+              <input class="secim" id="h-yeni-ad" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="20" required></label>
+            <button class="buton kucuk" type="submit" ${bekliyor ? "disabled" : ""}>E-postamı sil</button>
+          </form>` : ""}
           <p class="form-hata" role="alert">${kacis(hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p>
           <div class="hesap-bolum">
             <div class="hesap-durum ${h.hata ? "sorun" : h.sonSenkron ? "tamam" : ""}" role="status">
@@ -1639,7 +1642,15 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
           </div>
           <div class="hesap-bolum">
             <button class="buton tehlike kucuk" id="h-cikis" type="button" ${bekliyor ? "disabled" : ""}>Çıkış yap</button>
+            <button class="buton ikincil kucuk" type="button" data-mod="sifre" ${bekliyor ? "disabled" : ""}>Şifremi değiştir</button>
             <p class="hesap-aciklama">Çıkış yapınca ilerlemen hesabında kalır, bu tarayıcıdaki kopyası silinir.</p>
+          </div>
+          <div class="hesap-bolum">
+            ${silOnay ? `<p class="hesap-aciklama"><b>Emin misin?</b> Hesabın ve sunucudaki bütün kayıtların kalıcı olarak silinir, geri alınamaz. Bu tarayıcıdaki ilerlemen kalır.</p>
+            <div class="buton-satir"><button class="buton tehlike kucuk" id="h-sil" type="button" ${bekliyor ? "disabled" : ""}>Evet, kalıcı olarak sil</button>
+            <button class="buton ikincil kucuk" id="h-sil-vazgec" type="button">Vazgeç</button></div>`
+            : `<button class="buton ikincil kucuk" id="h-sil-sor" type="button" ${bekliyor ? "disabled" : ""}>Hesabımı sil</button>
+            <p class="hesap-aciklama">Hangi verilerin tutulduğunu <a href="#/gizlilik">gizlilik sayfasında</a> görebilirsin.</p>`}
           </div></div>`;
       } else {
         const sekme = (m, ad) => `<button type="button" class="filtre" role="tab" data-mod="${m}" aria-selected="${mod === m}">${ad}</button>`;
@@ -1647,26 +1658,25 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
         govde = `<form class="panel hesap-formu" id="hesap-formu" data-islem="${mod}">
           ${mod === "unuttum" ? "" : `<div class="secim-satir hesap-sekmeler" role="tablist">${sekme("giris", "Giriş yap")}${sekme("kayit", "Hesap oluştur")}</div>`}
           <h2>${baslik}</h2>
-          ${mod === "unuttum" ? `<p class="alt kucuk-metin">E-posta adresini yaz; şifreni yenilemen için bir bağlantı gönderelim.</p>` : ""}
-          ${mod === "kayit" ? alan("h-takma", "Takma ad <small>(2–24 karakter)</small>", "text", "nickname", 'minlength="2" maxlength="24"') : ""}
-          ${alan("h-eposta", "E-posta", "email", "email")}
-          ${mod === "unuttum" ? "" : alan("h-sifre", mod === "kayit" ? "Şifre <small>(en az 6 karakter)</small>" : "Şifre", "password", mod === "kayit" ? "new-password" : "current-password", 'minlength="6"')}
+          ${mod === "unuttum" ? `<p class="alt kucuk-metin">Bu yalnızca eskiden e-postayla açılmış hesaplar için çalışır: adresini yaz, şifreni yenilemen için bir bağlantı gönderelim. Kullanıcı adıyla açılan hesaplarda e-posta tutulmadığından şifre sıfırlanamaz.</p>` : ""}
+          ${mod === "unuttum" ? alan("h-ad", "E-posta", "email", "email")
+            : alan("h-ad", mod === "kayit" ? "Kullanıcı adı <small>(3–20 karakter; a–z, rakam, _)</small>" : "Kullanıcı adı <small>(eski hesapsa e-posta)</small>", "text", "username", `autocapitalize="none" spellcheck="false"${mod === "kayit" ? ' minlength="3" maxlength="20"' : ""}`)}
+          ${mod === "unuttum" ? "" : alan("h-sifre", mod === "kayit" ? "Şifre <small>(en az 8 karakter)</small>" : "Şifre", "password", mod === "kayit" ? "new-password" : "current-password", mod === "kayit" ? 'minlength="8"' : "")}
           <button class="buton" type="submit" ${bekliyor ? "disabled" : ""}>${bekliyor ? "Bekle…" : { giris: "Giriş yap", kayit: "Hesap oluştur", unuttum: "Bağlantı gönder" }[mod]}</button>
-          ${mod === "kayit" ? `<p class="hesap-aciklama">E-postan yalnızca giriş ve şifre sıfırlama için kullanılır; reklam ya da bülten gönderilmez, kimseyle paylaşılmaz. Hesabında yalnızca sitedeki ilerlemen saklanır ve onu senden başkası göremez.</p>` : ""}
+          ${mod === "kayit" ? `<p class="hesap-aciklama">E-posta istemiyoruz; gerçek adını yazman da gerekmez. <b>Şifreni unutursan hesabın kurtarılamaz</b>, bir yere not et. Hesabında kullanıcı adın ve sitedeki kayıtların tutulur; diğer kullanıcılar bunları göremez. Ayrıntılar: <a href="#/gizlilik">gizlilik ve aydınlatma metni</a>.</p>` : ""}
           <p class="form-hata" role="alert">${kacis(hata || h.hata)}</p><p class="form-bilgi" role="status">${kacis(bilgi)}</p>
           <div class="kucuk-baglar">${mod === "giris" ? `<button type="button" class="bag-buton" data-mod="unuttum">Şifremi unuttum</button>` : mod === "unuttum" ? `<button type="button" class="bag-buton" data-mod="giris">← Girişe dön</button>` : ""}</div>
         </form>`;
       }
-      const eposta = $("#h-eposta") && $("#h-eposta").value;
-      const takma = !h.kullanici && $("#h-takma") && $("#h-takma").value;
+      const yazilanAd = $("#h-ad") && $("#h-ad").value, yeniAd = $("#h-yeni-ad") && $("#h-yeni-ad").value;
       app.innerHTML = `
         <section class="kap sayfa-ust">
           <h1>Hesap</h1>
           <p class="alt">Hesap açmak isteğe bağlı: giriş yapmadan da her şeyi kullanabilirsin. Hesap, ilerlemeni kaybetmemen ve başka cihazlarda devam etmen için.</p>
         </section>
         <section class="kap hesap-izgara">${govde}</section>`;
-      if (eposta && $("#h-eposta")) $("#h-eposta").value = eposta;
-      if (takma && $("#h-takma")) $("#h-takma").value = takma;
+      if (yazilanAd && $("#h-ad")) $("#h-ad").value = yazilanAd;
+      if (yeniAd && $("#h-yeni-ad")) $("#h-yeni-ad").value = yeniAd;
     };
 
     const isle = async (fn) => {
@@ -1683,33 +1693,35 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
       const m = e.target.closest("[data-mod]");
       if (m) { mod = m.dataset.mod; hata = ""; bilgi = ""; ciz(); return; }
       if (e.target.closest("#h-esitle")) isle(() => Hesap.simdiEsitle()).then((r) => { if (r && r.ok) { bilgi = ""; ciz(); } });
+      if (e.target.closest("#h-sil-sor")) { silOnay = true; ciz(); return; }
+      if (e.target.closest("#h-sil-vazgec")) { silOnay = false; ciz(); return; }
+      if (e.target.closest("#h-sil")) isle(() => Hesap.hesabiSil()).then((r) => { silOnay = false; if (r && r.ok) { mod = "giris"; bilgi = "Hesabın ve sunucudaki kayıtların silindi. Bu tarayıcıdaki ilerlemen duruyor."; } ciz(); });
       if (e.target.closest("#h-cikis")) isle(() => Hesap.cikis()).then((r) => { if (r && r.ok) { mod = "giris"; bilgi = "Çıkış yaptın."; ciz(); } });
     }
     async function gonder(e) {
-      if (e.target.closest("#takma-formu")) {
+      if (e.target.closest("#ad-formu")) {
         e.preventDefault();
-        const yeniAd = $("#h-takma").value;
-        const r = await isle(() => Hesap.takmaAdDegistir(yeniAd));
-        if (r.ok) { bilgi = "Takma adın kaydedildi."; ciz(); }
+        const yeniAd = $("#h-yeni-ad").value;
+        const r = await isle(() => Hesap.kullaniciAdinaGec(yeniAd));
+        if (r.ok) { bilgi = "E-postan silindi. Bundan sonra kullanıcı adınla giriş yap."; ciz(); }
         return;
       }
       const f = e.target.closest("#hesap-formu");
       if (!f) return;
       e.preventDefault();
       const islem = f.dataset.islem;
-      const eposta = ($("#h-eposta") || {}).value, sifre = ($("#h-sifre") || {}).value;
-      const takmaAd = ($("#h-takma") || {}).value;
+      const ad = (($("#h-ad") || {}).value || "").trim(), sifre = ($("#h-sifre") || {}).value;
       if (islem === "yeni") {
         if (sifre !== $("#h-sifre2").value) { hata = "İki şifre aynı değil."; ciz(); return; }
         const r = await isle(() => Hesap.yeniSifre(sifre));
-        if (r.ok) { bilgi = "Şifren değiştirildi."; ciz(); }
+        if (r.ok) { mod = "giris"; bilgi = "Şifren değiştirildi."; ciz(); }
       } else if (islem === "giris") {
-        await isle(() => Hesap.giris(eposta.trim(), sifre));
+        await isle(() => Hesap.giris(ad, sifre));
       } else if (islem === "kayit") {
-        const r = await isle(() => Hesap.kayit(eposta.trim(), sifre, takmaAd));
-        if (r.ok && r.onayGerekli) { mod = "giris"; bilgi = `${eposta.trim()} adresine bir onay bağlantısı gönderdik. Bağlantıya tıkladıktan sonra giriş yapabilirsin.`; ciz(); }
+        const r = await isle(() => Hesap.kayit(ad, sifre));
+        if (r.ok) { mod = "giris"; ciz(); }
       } else if (islem === "unuttum") {
-        const r = await isle(() => Hesap.sifreSifirla(eposta.trim()));
+        const r = await isle(() => Hesap.sifreSifirla(ad));
         if (r.ok) { bilgi = "Bu adrese kayıtlı bir hesap varsa şifre yenileme bağlantısı gönderildi. Gelen kutunu (ve gereksiz klasörünü) kontrol et."; ciz(); }
       }
     }
@@ -2404,11 +2416,43 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     return {};
   }
 
+  // ---------------- gizlilik ve aydınlatma ----------------
+  // Hangi verinin nerede durduğu + içerik kaldırma. Toplanan veri ya da dış hizmet değişirse burası da güncellenmeli.
+  const ILETISIM = AYARLAR.iletisim || {};
+  const iletisimBagi = (metin) => (ILETISIM.eposta ? `<a href="mailto:${kacis(ILETISIM.eposta)}">${kacis(metin || ILETISIM.eposta)}</a>` : "");
+  function gizlilik() {
+    document.title = `Gizlilik — ${AYARLAR.siteAdi}`;
+    app.innerHTML = `
+      <section class="kap sayfa-ust">
+        <h1>Gizlilik ve içerik kaldırma</h1>
+        <p class="alt">Bu site hesap açtırmaz ve senden kişisel bilgi istemez. Aşağıda hangi verinin nerede durduğu yazıyor.</p>
+      </section>
+      <section class="kap metin-sayfasi">
+        <h2>Site hakkında</h2>
+        <p>MathCave bir öğrencinin yürüttüğü, ücretsiz ve reklamsız bir ders notu sitesidir; bir üniversitenin resmî sayfası değildir.${ILETISIM.ad ? ` Siteyi yürüten: ${kacis(ILETISIM.ad)}.` : ""}${ILETISIM.eposta ? ` İletişim: ${iletisimBagi()}.` : ""}</p>
+        <h2>İlerlemen ve ayarların</h2>
+        <p>İlerlemen, test sonuçların, hata defterin, kartların, kalem çizimlerin, sınav takvimin ve ayarların <b>yalnızca kendi tarayıcında</b> saklanır; bize ya da başka bir sunucuya gönderilmez. Tarayıcı verilerini silersen bunlar da silinir. <a href="#/ayarlar">Ayarlar</a> sayfasından yedeğini indirebilir, başka cihaza yükleyebilir ya da hepsini silebilirsin.</p>
+        <h2>Sayfayı açarken kullanılan hizmetler</h2>
+        <p>Site aşağıdaki hizmetlerle çalışır. Sayfa açılırken tarayıcın bunlara bağlanır; bu sırada IP adresin ve tarayıcı bilgin bu hizmetlere ulaşır. Hizmetler yurt dışındadır.</p>
+        <ul>
+          <li><b>GitHub Pages:</b> sitenin barındırılması.</li>
+          <li><b>Google Fonts</b> ve <b>jsDelivr:</b> yazı tipleri ve formül gösterimi için kod dosyaları.</li>
+          <li><b>Cloudflare Web Analytics:</b> hangi sayfanın kaç kez açıldığını gösteren, çerez kullanmayan sayaç. Seni tanımlayan bir bilgi kaydetmez.</li>
+          ${bildirimAcik() ? `<li><b>Web3Forms:</b> “Hata bildir” formunu doldurursan yazdıkların, tarayıcı bilgin ve istersen eklediğin e-posta, bildirimi bize iletmek için.</li>` : ""}
+        </ul>
+        <p>Çerez kullanılmaz.</p>
+        <h2 id="icerik">İçerik kaldırma</h2>
+        <p>Notlar öğrenci notlarıdır. Sana ait olduğunu düşündüğün bir içerik varsa sayfanın adını${ILETISIM.eposta ? ` ${iletisimBagi()} adresine` : ""} yaz; incelenir ve hak sahibi istiyorsa kaldırılır.</p>
+        <p class="alt">Son güncelleme: 24 Aralık 2026</p>
+      </section>`;
+  }
+
   // ---------------- hata bildirimi ----------------
   // Form Web3Forms'a gider, oradan site sahibine e-posta olarak ulaşır (AYARLAR.bildirim).
   function bildirimAcik() { return !!((AYARLAR.bildirim || {}).web3formsKey || "").trim(); }
   // Anahtar yokken alt bilgideki "bana yaz" düz metin kalır; varsa forma bağlanır.
   if (bildirimAcik() && $("#bildir-bag")) $("#bildir-bag").outerHTML = `<a href="#/bildir">bildir</a>`;
+  else if (ILETISIM.eposta && $("#bildir-bag")) $("#bildir-bag").innerHTML = iletisimBagi("bana yaz");
   function bildir(_, q) {
     document.title = `Hata bildir — ${AYARLAR.siteAdi}`;
     const anahtar = ((AYARLAR.bildirim || {}).web3formsKey || "").trim();
@@ -2442,7 +2486,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
           <label class="alan"><span>Açıklama</span>
             <textarea class="secim" id="b-mesaj" rows="6" maxlength="4000" required placeholder="Ne yanlış, doğrusu ne olmalı?"></textarea></label>
           <label class="alan"><span>Sana dönüş yapılsın istersen e-posta <small>(isteğe bağlı)</small></span>
-            <input class="secim" id="b-eposta" type="email" maxlength="120" autocomplete="email" value="${kacis(h.kullanici ? h.kullanici.email || "" : "")}"></label>
+            <input class="secim" id="b-eposta" type="email" maxlength="120" autocomplete="email"></label>
           <input type="checkbox" id="b-bot" tabindex="-1" autocomplete="off" hidden>
           <button class="buton" type="submit" ${anahtar ? "" : "disabled"}>Gönder</button>
           <p class="form-hata" role="alert">${anahtar ? "" : "Bildirim formu henüz kurulmadı."}</p><p class="form-bilgi" role="status"></p>
@@ -2471,7 +2515,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
         Yer: $("#b-yer").value.trim() || "—",
         Açıklama: mesaj,
         Bağlantı: d0 && d === d0 && b0 ? location.origin + location.pathname + dersYolu(d0, b0, q.get("s") || undefined) : "—",
-        Gönderen: h.kullanici ? h.kullanici.takmaAd || "hesaplı kullanıcı" : "anonim",
+        Gönderen: h.kullanici ? h.kullanici.ad : "anonim",
         Cihaz: navigator.userAgent.slice(0, 160),
       };
       if (eposta) veri.email = eposta;
@@ -2763,7 +2807,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
         </section>
         <section class="kap ayar-bolum">
           <h2 class="bolum-baslik">Verilerim</h2>
-          <p class="alt">${h.kurulu ? (h.kullanici ? `Hesabınla giriş yaptın (${kacis(h.kullanici.takmaAd || h.kullanici.email)}). Ayarların da hesabına kaydedilir. <a href="#/hesap">Hesabım →</a>` : `Hesap açarsan ilerlemen ve ayarların telefonla bilgisayar arasında eşitlenir. <a href="#/hesap">Giriş yap / hesap aç →</a>`) : ""}
+          <p class="alt">${h.kurulu ? (h.kullanici ? `Hesabınla giriş yaptın (${kacis(h.kullanici.ad)}). Ayarların da hesabına kaydedilir. <a href="#/hesap">Hesabım →</a>` : `Hesap açarsan ilerlemen ve ayarların telefonla bilgisayar arasında eşitlenir. <a href="#/hesap">Giriş yap / hesap aç →</a>`) : ""}
           Yedek dosyası; ilerlemeni, sınav takvimini, hata defterini, kartlarını, pomodoro kayıtlarını ve ayarlarını içerir.</p>
           ${veriDugmeleri()}
         </section>`;
@@ -2806,6 +2850,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
     ["ayarlar", /^\/ayarlar\/?$/, ayarlarSayfasi],
     ["pomodoro", /^\/pomodoro\/?$/, pomodoroSayfasi],
     ["bu-hafta", /^\/bu-hafta\/?$/, buHafta],
+    ["gizlilik", /^\/gizlilik\/?$/, gizlilik],
     ["bildir", /^\/bildir\/?$/, bildir],
     ["hatalar", /^\/pratik\/hatalar\/?$/, hataDefteri],
     ["kartlar", /^\/pratik\/kartlar\/?$/, kartlarSayfasi],
@@ -2849,9 +2894,8 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
   const hesapDugmesi = (h) => {
     const b = $("#hesap-dugme");
     b.hidden = !h.kurulu;
-    b.textContent = h.kullanici ? (h.kullanici.takmaAd || "Hesabım") : "Giriş";
-    b.title = h.kullanici ? "Hesabım" : "";
-    b.title = h.kullanici ? h.kullanici.email : "Giriş yap ya da hesap oluştur";
+    b.textContent = h.kullanici ? h.kullanici.ad : "Giriş";
+    b.title = h.kullanici ? "Hesabım" : "Giriş yap ya da hesap oluştur";
     b.classList.toggle("girildi", !!h.kullanici);
     $("#kayit-notu").textContent = h.kullanici ? "İlerlemen hesabına kaydediliyor." : "İlerlemen ve sınav takvimin yalnızca bu tarayıcıda saklanır.";
   };

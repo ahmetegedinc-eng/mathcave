@@ -240,6 +240,10 @@ def hazirla(d, dizin):
         bilgiler[p["id"]] = dict(id=p["id"], ad=sayfa_basligi(parca), parca=parca)
 
     menu = oku(os.path.join(kaynak, "menu.html")).strip()
+    # Gizli sayfaların menü bağlantıları da çıkar; "gizli" kaldırılınca kendiliğinden geri gelir.
+    for p in d["sayfalar"]:
+        if p.get("gizli"):
+            menu = re.sub(r'[ \t]*<a\b[^>]*href="#%s"[^>]*>.*?</a>\n?' % re.escape(p["id"]), "", menu, flags=re.S)
     ust = oku(os.path.join(kaynak, "ust.html"))
     if "<!--MENU-->" not in ust:
         uyar(f"{d['kod']}: ust.html içinde <!--MENU--> işareti yok")

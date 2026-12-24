@@ -36,3 +36,44 @@ grant select, insert, update, delete on table public.ilerleme to authenticated;
 -- Kötüye kullanıma karşı: bir kullanıcının kaydı 1 MB'ı geçemez.
 alter table public.ilerleme drop constraint if exists ilerleme_boyut;
 alter table public.ilerleme add constraint ilerleme_boyut check (pg_column_size(veri) < 1000000);
+
+-- Hesap silme: giriş yapmış kullanıcı YALNIZCA kendi hesabını siler; ilerleme satırı
+-- "on delete cascade" ile birlikte gider. Hesap sayfasındaki "Hesabımı sil" bunu çağırır.
+create or replace function public.hesabimi_sil()
+returns void
+language sql
+security definer
+set search_path = ''
+as $$
+  delete from auth.users where id = (select auth.uid());
+$$;
+revoke all on function public.hesabimi_sil() from public, anon;
+grant execute on function public.hesabimi_sil() to authenticated;
+
+-- Eski e-postalı hesaplar için: giriş yapmış kullanıcı kendi e-postasını siler, yerine kullanıcı adı
+-- gelir ("ad@kullanici.mathcave.org"; bu adres gerçek değildir). Şifre ve ilerleme aynı kalır.
+create or replace function public.kullanici_adina_gec(ad text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  kim  uuid := auth.uid();
+  yeni text := ad || '@kullanici.mathcave.org';
+begin
+  if kim is null then raise exception 'giris gerekli'; end if;
+  if ad is null or ad !~ '^[a-z][a-z0-9_]{2,19}$' then raise exception 'gecersiz kullanici adi'; end if;
+  update auth.users
+     set email = yeni,
+         raw_user_meta_data = coalesce(raw_user_meta_data, '{}'::jsonb) - 'takma_ad' - 'email',
+         updated_at = now()
+   where id = kim;
+  update auth.identities
+     set identity_data = jsonb_set(coalesce(identity_data, '{}'::jsonb), '{email}', to_jsonb(yeni)),
+         updated_at = now()
+   where user_id = kim and provider = 'email';
+end;
+$$;
+revoke all on function public.kullanici_adina_gec(text) from public, anon;
+grant execute on function public.kullanici_adina_gec(text) to authenticated;

@@ -156,7 +156,11 @@ kbd {
 .hesap-izgara > * { max-width: 520px; }
 .hesap-sekmeler { margin-bottom: 14px; }
 .hesap-eposta { font-weight: 600; font-size: var(--b4); margin: -4px 0 10px; word-break: break-all; }
-.hesap-alt-eposta { margin: -6px 0 12px; word-break: break-all; }
+.metin-sayfasi { line-height: 1.65; }
+.metin-sayfasi > * { max-width: 760px; }
+.metin-sayfasi h2 { margin: 28px 0 8px; font-size: var(--b5); }
+.metin-sayfasi li { margin: 0 0 8px; }
+.metin-sayfasi a { color: var(--vurgu); }
 .hesap-takma { display: flex; align-items: flex-end; gap: 8px; margin: 0 0 14px; }
 .hesap-takma .alan { flex: 1; margin: 0; }
 .hesap-buton { display: inline-block; line-height: 34px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
