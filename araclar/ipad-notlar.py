@@ -40,6 +40,12 @@ window.addEventListener('load',function(){
     try{katex.render(el.textContent,el,{displayMode:el.classList.contains('d'),throwOnError:false,strict:false,
       macros:{"\\\\lt":"<","\\\\gt":">","\\\\R":"\\\\mathbb{R}","\\\\Z":"\\\\mathbb{Z}","\\\\Q":"\\\\mathbb{Q}","\\\\N":"\\\\mathbb{N}","\\\\C":"\\\\mathbb{C}"}});}catch(e){}
   });
+  // sayfa genişliğine sığmayan blok formülleri küçült (kesilmesin; en az %55)
+  document.querySelectorAll('.katex-display').forEach(function(d){
+    var k=d.firstElementChild;if(!k)return;
+    var w=d.clientWidth,s=k.scrollWidth;
+    if(w>0&&s>w+1)d.style.fontSize=Math.max(55,Math.floor(w/s*100))+'%';
+  });
 });
 </script>"""
 
