@@ -456,8 +456,11 @@
       "bolum": "notlar",
       "sinav": "2v",
       "gizli": false,
-      "hafta": 12,
-      "islendi": "2026-12-18",
+      "hafta": 13,
+      "islendi": [
+        "2026-12-18",
+        "2026-12-23"
+      ],
       "eklendi": "2026-12-19"
     },
     {
