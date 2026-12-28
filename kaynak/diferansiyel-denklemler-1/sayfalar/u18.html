@@ -1,0 +1,178 @@
+<section class="sheet" id="u18"><div class="tab ">Unit 18 · Konu Anlatımı</div><h2 class="title">18. Solving Initial Value Problems by the Laplace Transform<small>Laplace dönüşümü ile başlangıç değer problemi · birinci ve ikinci mertebe · kısmi kesirler · sağ tarafı sıfır olmayan denklemler · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>In Topics 15–17 we built two tools: the transform <span class="mx">\mathcal L</span> and its inverse <span class="mx">\mathcal L^{-1}</span>. Now we use them for the purpose they were made for: <strong>solving differential equations</strong>. A differential equation for <span class="mx">y(t)</span> becomes an <strong>algebraic</strong> equation for <span class="mx">Y(s)</span>.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Şimdiye kadar başlangıç değer problemlerini şöyle çözdük: <span class="mx">y_c</span>'yi bul, <span class="mx">y_p</span>'yi bul, topla, <strong>en sonda</strong> başlangıç koşullarından <span class="mx">c_1,c_2</span>'yi hesapla.</p>
+<p>Laplace yönteminde <span class="mx">c_1,c_2</span> hiç ortaya çıkmaz. Başlangıç koşulları <strong>ilk satırda</strong> denkleme girer, <span class="mx">y_p</span> için ayrı bir tahmin de gerekmez. Bedeli şu: sonda kısmi kesirlere ayırma yapmamız gerekir.</p>
+</div>
+
+<h3 class="ch" id="u18-yol">18.1 The method <span class="gun">25 Aralık</span></h3>
+<div class="box def"><span class="lab">Notation and the two formulas we need</span>
+<p>Let <span class="mx">Y(s)=\mathcal L\{y(t)\}</span> (capital letter for the transform). From Topic 16:</p>
+<div class="mathblock"><span class="mx d">\mathcal L\{y'\}=sY(s)-y(0),\qquad \mathcal L\{y''\}=s^2Y(s)-s\,y(0)-y'(0).</span></div></div>
+<div class="box idea"><span class="lab">Recipe — an IVP in four steps</span>
+<ol><li><strong>Transform</strong> both sides of the equation (use linearity).</li>
+<li><strong>Insert the initial values</strong> and solve the algebraic equation for <span class="mx">Y(s)</span>.</li>
+<li><strong>Prepare <span class="mx">Y(s)</span></strong>: partial fractions, or complete the square.</li>
+<li><strong>Invert</strong>: <span class="mx">y(t)=\mathcal L^{-1}\{Y(s)\}</span>. Then check <span class="mx">y(0)</span> (and <span class="mx">y'(0)</span>).</li></ol></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Yöntemin haritası</span>
+<table class="t"><tr><th></th><th><span class="mx">t</span> dünyası</th><th><span class="mx">s</span> dünyası</th></tr>
+<tr><td>Soru</td><td>diferansiyel denklem + başlangıç koşulları</td><td><span class="mx">Y(s)</span> için cebirsel denklem</td></tr>
+<tr><td>İşlem</td><td>türev</td><td><span class="mx">s</span> ile çarpma</td></tr>
+<tr><td>Cevap</td><td><span class="mx">y(t)</span></td><td><span class="mx">Y(s)</span></td></tr></table>
+<p><span class="mx">t\to s</span> geçişi <span class="mx">\mathcal L</span> ile, dönüş <span class="mx">\mathcal L^{-1}</span> ile. Başlangıç koşulları <strong><span class="mx">t=0</span>'da</strong> verilmiş olmalı; formüllerde <span class="mx">y(0)</span> ve <span class="mx">y'(0)</span> var.</p>
+</div>
+
+<h3 class="ch" id="u18-bir">18.2 First-order equations <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">\dfrac{dy}{dt}-2y=e^{5t}</span>, <span class="mx">\ t&gt;0</span>, <span class="mx">\ y(0)=3</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform both sides.</strong> Let <span class="mx">Y(s)=\mathcal L\{y(t)\}</span>. By linearity
+<div class="mathblock"><span class="mx d">\mathcal L\{y'\}-2\,\mathcal L\{y\}=\mathcal L\{e^{5t}\}\ \Longrightarrow\ \big(sY(s)-y(0)\big)-2Y(s)=\frac1{s-5}.</span></div></div>
+<b>Adım 2</b><div><strong>Insert <span class="mx">y(0)=3</span> and solve for <span class="mx">Y</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}(s-2)Y(s)-3&amp;=\frac1{s-5}\\ (s-2)Y(s)&amp;=\frac1{s-5}+3=\frac{1+3(s-5)}{s-5}=\frac{3s-14}{s-5}\\ Y(s)&amp;=\frac{3s-14}{(s-5)(s-2)}\end{aligned}</span></div></div>
+<b>Adım 3</b><div><strong>Partial fractions: set up.</strong> The denominator has two different linear factors, so
+<div class="mathblock"><span class="mx d">\begin{gathered}\frac{3s-14}{(s-5)(s-2)}=\frac A{s-5}+\frac B{s-2}\\ 3s-14=A(s-2)+B(s-5).\end{gathered}</span></div></div>
+<b>Adım 4</b><div><strong>Partial fractions: find <span class="mx">A</span> and <span class="mx">B</span>.</strong> This is true for every <span class="mx">s</span>, so choose the values that kill one term:
+<div class="mathblock"><span class="mx d">\begin{aligned}s=5:&amp;\quad 15-14=3A\ \Rightarrow\ A=\tfrac13\\ s=2:&amp;\quad 6-14=-3B\ \Rightarrow\ -8=-3B\ \Rightarrow\ B=\tfrac83\end{aligned}</span></div>
+<p>(Comparing coefficients gives the same: <span class="mx">A+B=3</span> and <span class="mx">2A+5B=14</span>.)</p></div>
+<b>Adım 5</b><div><strong>Invert.</strong>
+<div class="mathblock"><span class="mx d">y(t)=\frac13\,\mathcal L^{-1}\Big\{\frac1{s-5}\Big\}+\frac83\,\mathcal L^{-1}\Big\{\frac1{s-2}\Big\}=\frac13e^{5t}+\frac83e^{2t}.</span></div></div>
+<b>Adım 6</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac13+\frac83=3</span> ✓. <span class="mx">\ y'-2y=\frac53e^{5t}+\frac{16}3e^{2t}-\frac23e^{5t}-\frac{16}3e^{2t}=e^{5t}</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=\dfrac13e^{5t}+\dfrac83e^{2t}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Cevabın hangi parçası nereden geldi?</span>
+<p><span class="mx">\frac13e^{5t}</span> sağ taraftaki <span class="mx">e^{5t}</span>'den gelir, yani <span class="mx">y_p</span>'dir. <span class="mx">\frac83e^{2t}</span> ise homojen denklemin çözümüdür (<span class="mx">m-2=0</span>) ve <span class="mx">c=\frac83</span> kendiliğinden bulunmuştur.</p>
+<p>Paydaya bakınca da görülür: <span class="mx">(s-2)</span> çarpanı denklemin <strong>sol tarafından</strong>, <span class="mx">(s-5)</span> çarpanı <strong>sağ tarafından</strong> geliyor.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — first order</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">y'-4y=8</span>, <span class="mx">y(0)=1</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)-4Y=\dfrac8s</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-4)Y=1+\dfrac8s=\dfrac{s+8}s</span>, so <span class="mx">Y=\dfrac{s+8}{s(s-4)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">s+8=A(s-4)+Bs</span>. At <span class="mx">s=0</span>: <span class="mx">8=-4A</span>, <span class="mx">A=-2</span>. At <span class="mx">s=4</span>: <span class="mx">12=4B</span>, <span class="mx">B=3</span>.</div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=-\dfrac2s+\dfrac3{s-4}</span> gives <span class="mx">y=-2+3e^{4t}</span>. Check: <span class="mx">y(0)=1</span> ✓</div></div><p class="ansbox"><span class="mx">y=3e^{4t}-2</span></p>
+</div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">y'+y=te^{-t}</span>, <span class="mx">y(0)=2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">\mathcal L\{te^{-t}\}=\dfrac1{(s+1)^2}</span>, so <span class="mx">(sY-2)+Y=\dfrac1{(s+1)^2}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s+1)Y=2+\dfrac1{(s+1)^2}\ \Rightarrow\ Y=\dfrac2{s+1}+\dfrac1{(s+1)^3}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> No partial fractions are needed. <span class="mx">\dfrac1{(s+1)^3}\to e^{-t}\dfrac{t^2}{2!}</span></div></div><p class="ansbox"><span class="mx">y=e^{-t}\left(2+\dfrac{t^2}2\right)</span></p><p class="trn">Paydalar zaten <span class="mx">(s+1)</span>'in kuvvetleri: ortak paydada <strong>toplama</strong>, işi uzatırsın.</p>
+</div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y'+2y=10\sin t</span>, <span class="mx">y(0)=0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">sY+2Y=\dfrac{10}{s^2+1}\ \Rightarrow\ Y=\dfrac{10}{(s+2)(s^2+1)}</span></div>
+<b>Adım 2</b><div><strong>Partial fractions.</strong> <span class="mx">s^2+1</span> has no real roots, so its numerator is <span class="mx">Bs+C</span>:
+<div class="mathblock"><span class="mx d">10=A(s^2+1)+(Bs+C)(s+2).</span></div>
+<p>At <span class="mx">s=-2</span>: <span class="mx">10=5A</span>, <span class="mx">A=2</span>. Coefficient of <span class="mx">s^2</span>: <span class="mx">0=A+B</span>, <span class="mx">B=-2</span>. Constant term: <span class="mx">10=A+2C</span>, <span class="mx">C=4</span>.</p></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac2{s+2}-\dfrac{2s}{s^2+1}+\dfrac4{s^2+1}</span>. Check of the answer: <span class="mx">y(0)=2-2+0=0</span> ✓</div></div><p class="ansbox"><span class="mx">y=2e^{-2t}-2\cos t+4\sin t</span></p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u18-iki">18.3 Second-order homogeneous equations <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 2 (lecture) — solve <span class="mx">y''-y'-2y=0</span>, <span class="mx">\ y(0)=1</span>, <span class="mx">\ y'(0)=0</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong>
+<div class="mathblock"><span class="mx d">\mathcal L\{y''\}-\mathcal L\{y'\}-2\mathcal L\{y\}=0</span></div>
+<div class="mathblock"><span class="mx d">\big[s^2Y-s\,y(0)-y'(0)\big]-\big[sY-y(0)\big]-2Y=0 .</span></div></div>
+<b>Adım 2</b><div><strong>Insert the initial values.</strong> <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=0</span>:
+<div class="mathblock"><span class="mx d">s^2Y-s-0-sY+1-2Y=0 .</span></div>
+<p>The minus sign before the second bracket turns <span class="mx">-y(0)</span> into <span class="mx">+y(0)=+1</span>.</p></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">Y</span>.</strong>
+<div class="mathblock"><span class="mx d">(s^2-s-2)Y=s-1\ \Longrightarrow\ Y=\frac{s-1}{s^2-s-2}=\frac{s-1}{(s-2)(s+1)}.</span></div></div>
+<b>Adım 4</b><div><strong>Partial fractions.</strong>
+<div class="mathblock"><span class="mx d">\frac{s-1}{(s-2)(s+1)}=\frac A{s-2}+\frac B{s+1}\ \Longrightarrow\ s-1=A(s+1)+B(s-2)</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}s=2:&amp;\quad 1=3A\ \Rightarrow\ A=\tfrac13\\ s=-1:&amp;\quad -2=-3B\ \Rightarrow\ B=\tfrac23\end{aligned}</span></div></div>
+<b>Adım 5</b><div><strong>Invert.</strong>
+<div class="mathblock"><span class="mx d">y(t)=\mathcal L^{-1}\Big\{\frac{1/3}{s-2}\Big\}+\mathcal L^{-1}\Big\{\frac{2/3}{s+1}\Big\}=\frac13e^{2t}+\frac23e^{-t}.</span></div></div>
+<b>Adım 6</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac13+\frac23=1</span> ✓; <span class="mx">\ y'(0)=\frac23-\frac23=0</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=\dfrac13e^{2t}+\dfrac23e^{-t}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Paydada karakteristik denklem var</span>
+<p><span class="mx">Y</span>'nin paydası <span class="mx">s^2-s-2</span>; karakteristik denklem de <span class="mx">m^2-m-2=0</span>. Bu tesadüf değil: homojen denklemde <span class="mx">Y</span>'nin paydası sadeleştirmeden önce <strong>her zaman</strong> karakteristik polinomdur.</p>
+<p>İşine yarar: <span class="mx">Y</span>'yi bulunca paydayı karakteristik polinomla karşılaştır. Farklıysa 1. adımda hata var.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — second order, homogeneous</span>
+<div class="pq"><span class="no">B1.</span>Solve <span class="mx">y''-5y'+6y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=4</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-4)-5(sY-1)+6Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s^2-5s+6)Y=s+4-5=s-1</span>, so <span class="mx">Y=\dfrac{s-1}{(s-2)(s-3)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">s-1=A(s-3)+B(s-2)</span>. At <span class="mx">s=2</span>: <span class="mx">1=-A</span>, <span class="mx">A=-1</span>. At <span class="mx">s=3</span>: <span class="mx">2=B</span>.</div>
+<b>Adım 4</b><div><strong>Invert and check.</strong> <span class="mx">y=-e^{2t}+2e^{3t}</span>; <span class="mx">\ y(0)=1</span> ✓, <span class="mx">\ y'(0)=-2+6=4</span> ✓</div></div><p class="ansbox"><span class="mx">y=2e^{3t}-e^{2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B2.</span>Solve <span class="mx">y''+6y'+9y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-2s+1)+6(sY-2)+9Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s+3)^2Y=2s-1+12=2s+11</span></div>
+<b>Adım 3</b><div><strong>Write the numerator with <span class="mx">s+3</span>.</strong> <span class="mx">2s+11=2(s+3)+5</span>, so <span class="mx">Y=\dfrac2{s+3}+\dfrac5{(s+3)^2}</span></div>
+<b>Adım 4</b><div><strong>Invert and check.</strong> <span class="mx">y=2e^{-3t}+5te^{-3t}</span>; <span class="mx">\ y'(0)=-6+5=-1</span> ✓</div></div><p class="ansbox"><span class="mx">y=e^{-3t}(2+5t)</span></p><p class="trn">Çift kökte <span class="mx">(s+3)^2</span> çıkar; bu da <span class="mx">te^{-3t}</span> terimini verir. <span class="mx">s=(s+3)-3</span> yazmak, kısmi kesirlerden daha hızlıdır.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u18-sag">18.4 Nonhomogeneous equations <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 3 (lecture) — solve <span class="mx">y''-6y'+9y=t^2e^{3t}</span>, <span class="mx">\ y(0)=2</span>, <span class="mx">\ y'(0)=6</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform the right-hand side.</strong> <span class="mx">\mathcal L\{t^2\}=\dfrac{2!}{s^3}</span>, and multiplying by <span class="mx">e^{3t}</span> shifts <span class="mx">s\to s-3</span>:
+<div class="mathblock"><span class="mx d">\mathcal L\{t^2e^{3t}\}=\frac{2!}{(s-3)^3}=\frac2{(s-3)^3}.</span></div>
+<p>Second way: <span class="mx">\mathcal L\{t^2f\}=F''(s)</span> with <span class="mx">F(s)=(s-3)^{-1}</span>: <span class="mx">\ F'=-(s-3)^{-2}</span>, <span class="mx">\ F''=2(s-3)^{-3}</span> ✓</p></div>
+<b>Adım 2</b><div><strong>Transform the equation.</strong>
+<div class="mathblock"><span class="mx d">\big[s^2Y-s\,y(0)-y'(0)\big]-6\big[sY-y(0)\big]+9Y=\frac2{(s-3)^3}</span></div>
+<p>With <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=6</span>:</p>
+<div class="mathblock"><span class="mx d">s^2Y-2s-6-6sY+12+9Y=\frac2{(s-3)^3}.</span></div></div>
+<b>Adım 3</b><div><strong>Collect the <span class="mx">Y</span> terms.</strong> <span class="mx">-6+12=+6</span> stays on the left; move <span class="mx">-2s+6</span> to the right:
+<div class="mathblock"><span class="mx d">(s^2-6s+9)Y=\frac2{(s-3)^3}+2s-6 .</span></div>
+<div class="mathblock"><span class="mx d">(s-3)^2Y=\frac2{(s-3)^3}+2(s-3).</span></div></div>
+<b>Adım 4</b><div><strong>Divide by <span class="mx">(s-3)^2</span>.</strong>
+<div class="mathblock"><span class="mx d">Y=\frac2{(s-3)^5}+\frac{2(s-3)}{(s-3)^2}=\frac2{(s-3)^5}+\frac2{s-3}.</span></div>
+<p>No partial fractions are needed: every term is already a power of <span class="mx">s-3</span>.</p></div>
+<b>Adım 5</b><div><strong>Invert.</strong> Use <span class="mx">\mathcal L^{-1}\Big\{\dfrac1{(s-a)^{n+1}}\Big\}=e^{at}\dfrac{t^n}{n!}</span> with <span class="mx">a=3</span>, <span class="mx">n+1=5</span>, <span class="mx">n=4</span>:
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\Big\{\frac2{(s-3)^5}\Big\}=\frac2{4!}t^4e^{3t}=\frac{t^4}{12}e^{3t},\qquad \mathcal L^{-1}\Big\{\frac2{s-3}\Big\}=2e^{3t}.</span></div></div>
+<b>Adım 6</b><div><strong>Check.</strong> <span class="mx">y(0)=2</span> ✓. <span class="mx">\ y'=\Big(\dfrac{t^3}3+3\Big(\dfrac{t^4}{12}+2\Big)\Big)e^{3t}</span>, so <span class="mx">y'(0)=6</span> ✓. For <span class="mx">y=ue^{3t}</span> the left side is <span class="mx">u''e^{3t}</span>; here <span class="mx">u''=\Big(\dfrac{t^4}{12}\Big)''=t^2</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=\left(\dfrac{t^4}{12}+2\right)e^{3t}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — UC ile karşılaştır</span>
+<p>UC yönteminde: <span class="mx">m=3</span> çift kök, sağ taraf <span class="mx">t^2e^{3t}</span>. UC kümesi <span class="mx">\{t^2e^{3t},te^{3t},e^{3t}\}</span> iki kez çakıştığı için <span class="mx">t^2</span> ile çarpılır, <span class="mx">y_p=(At^4+Bt^3+Ct^2)e^{3t}</span> iki kez türevlenir... Laplace'ta bunların hiçbiri yok; çakışma, paydadaki üssün <span class="mx">3+2=5</span> olmasıyla kendiliğinden hallediliyor.</p>
+</div>
+<div class="box ex"><span class="lab">Example 4 (extra) — solve <span class="mx">y''+y=2e^t</span>, <span class="mx">\ y(0)=1</span>, <span class="mx">\ y'(0)=2</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong>
+<div class="mathblock"><span class="mx d">(s^2Y-s-2)+Y=\frac2{s-1}\ \Longrightarrow\ (s^2+1)Y=\frac2{s-1}+s+2 .</span></div></div>
+<b>Adım 2</b><div><strong>Divide by <span class="mx">s^2+1</span>.</strong>
+<div class="mathblock"><span class="mx d">Y=\frac2{(s-1)(s^2+1)}+\frac{s+2}{s^2+1}.</span></div>
+<p>Only the first fraction needs partial fractions.</p></div>
+<b>Adım 3</b><div><strong>Partial fractions with a quadratic factor.</strong> <span class="mx">s^2+1</span> does not factor, so its numerator is <span class="mx">Bs+C</span>:
+<div class="mathblock"><span class="mx d">\begin{gathered}\frac2{(s-1)(s^2+1)}=\frac A{s-1}+\frac{Bs+C}{s^2+1}\\ 2=A(s^2+1)+(Bs+C)(s-1).\end{gathered}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}s=1:&amp;\quad 2=2A\ \Rightarrow\ A=1\\ s^2:&amp;\quad 0=A+B\ \Rightarrow\ B=-1\\ \text{constant}:&amp;\quad 2=A-C\ \Rightarrow\ C=-1\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Combine.</strong>
+<div class="mathblock"><span class="mx d">Y=\frac1{s-1}+\frac{-s-1}{s^2+1}+\frac{s+2}{s^2+1}=\frac1{s-1}+\frac1{s^2+1}.</span></div></div>
+<b>Adım 5</b><div><strong>Invert and check.</strong> <span class="mx">y=e^t+\sin t</span>. <span class="mx">\ y(0)=1</span> ✓, <span class="mx">\ y'(0)=1+1=2</span> ✓, <span class="mx">\ y''+y=(e^t-\sin t)+(e^t+\sin t)=2e^t</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=e^t+\sin t</span></p>
+</div>
+<div class="box note"><span class="lab">Which form for the partial fractions?</span>
+<table class="t"><tr><th>Factor in the denominator</th><th>Terms to write</th><th>Gives in <span class="mx">t</span></th></tr>
+<tr><td><span class="mx">s-a</span></td><td><span class="mx">\dfrac A{s-a}</span></td><td><span class="mx">e^{at}</span></td></tr>
+<tr><td><span class="mx">(s-a)^2</span></td><td><span class="mx">\dfrac A{s-a}+\dfrac B{(s-a)^2}</span></td><td><span class="mx">e^{at},\ te^{at}</span></td></tr>
+<tr><td><span class="mx">s^2+b^2</span></td><td><span class="mx">\dfrac{Bs+C}{s^2+b^2}</span></td><td><span class="mx">\cos bt,\ \sin bt</span></td></tr>
+<tr><td><span class="mx">(s-a)^2+b^2</span></td><td><span class="mx">\dfrac{B(s-a)+C}{(s-a)^2+b^2}</span></td><td><span class="mx">e^{at}\cos bt,\ e^{at}\sin bt</span></td></tr></table></div>
+<div class="box warn"><span class="lab">Common mistakes</span>
+<ul><li><span class="mx">\mathcal L\{y''\}=s^2Y-y(0)-sy'(0)</span> ✗ Correct: <span class="mx">s^2Y-s\,y(0)-y'(0)</span>. The power of <span class="mx">s</span> <strong>decreases</strong>: <span class="mx">s^2Y</span>, <span class="mx">s\,y(0)</span>, <span class="mx">y'(0)</span>.</li>
+<li><span class="mx">-6\mathcal L\{y'\}=-6sY-6y(0)</span> ✗ Correct: <span class="mx">-6sY+6y(0)</span>. Always write the bracket first.</li>
+<li>Forgetting the numerator <span class="mx">Bs+C</span> over <span class="mx">s^2+b^2</span> and writing only <span class="mx">C</span>.</li>
+<li><span class="mx">\mathcal L^{-1}\Big\{\dfrac2{(s-3)^5}\Big\}=2t^4e^{3t}</span> ✗ Divide by <span class="mx">4!</span>.</li></ul></div>
+<div class="box prac"><span class="lab">Practice — nonhomogeneous equations</span>
+<div class="pq"><span class="no">C1.</span>Solve <span class="mx">y''-4y'+4y=6te^{2t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-1)-4sY+4Y=\dfrac6{(s-2)^2}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-2)^2Y=1+\dfrac6{(s-2)^2}\ \Rightarrow\ Y=\dfrac1{(s-2)^2}+\dfrac6{(s-2)^4}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">\dfrac1{(s-2)^2}\to te^{2t}</span>, <span class="mx">\quad\dfrac6{(s-2)^4}\to 6\cdot\dfrac{t^3}{3!}e^{2t}=t^3e^{2t}</span></div></div><p class="ansbox"><span class="mx">y=(t+t^3)e^{2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">C2.</span>Solve <span class="mx">y''+4y=3\sin t</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=3</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2+4)Y=3+\dfrac3{s^2+1}\ \Rightarrow\ Y=\dfrac3{s^2+4}+\dfrac3{(s^2+1)(s^2+4)}</span></div>
+<b>Adım 2</b><div><strong>Split the product.</strong> The difference of the two factors is <span class="mx">(s^2+4)-(s^2+1)=3</span>, so <span class="mx">\dfrac3{(s^2+1)(s^2+4)}=\dfrac1{s^2+1}-\dfrac1{s^2+4}</span>.</div>
+<b>Adım 3</b><div><strong>Combine.</strong> <span class="mx">Y=\dfrac1{s^2+1}+\dfrac2{s^2+4}</span></div>
+<b>Adım 4</b><div><strong>Invert and check.</strong> <span class="mx">y=\sin t+\sin2t</span>; <span class="mx">\ y'(0)=1+2=3</span> ✓</div></div><p class="ansbox"><span class="mx">y=\sin t+\sin2t</span></p>
+</div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 18. konuda bilmen gerekenler</span>
+<ol><li><strong>Dört adım:</strong> dönüştür → başlangıç değerlerini koy, <span class="mx">Y</span>'yi çek → kısmi kesir / tam kare → ters dönüşüm.</li>
+<li><span class="mx">\mathcal L\{y'\}=sY-y(0)</span>, <span class="mx">\ \mathcal L\{y''\}=s^2Y-sy(0)-y'(0)</span>. Önündeki katsayı <strong>bütün parantezi</strong> çarpar.</li>
+<li>Homojen denklemde <span class="mx">Y</span>'nin paydası karakteristik polinomdur: hızlı kontrol.</li>
+<li>Payda yalnızca <span class="mx">(s-a)</span>'nın kuvvetleriyse ortak paydada toplama; doğrudan ters dönüştür.</li>
+<li>Çarpanlara ayrılmayan <span class="mx">s^2+b^2</span>'nin payı <span class="mx">Bs+C</span>'dir.</li>
+<li>Sonda <span class="mx">y(0)</span> ve <span class="mx">y'(0)</span>'ı kontrol et; on saniye sürer, çoğu hatayı yakalar.</li></ol></div>
+</section>

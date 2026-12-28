@@ -215,6 +215,14 @@ $$\mathcal L\{e^{at}f(t)\}=F(s-a),\qquad \mathcal L\{t^nf(t)\}=(-1)^n\frac{d^nF}
 Temel ters Laplace formülleri?
 $$\mathcal L^{-1}\Big\{\frac1{(s-a)^{n+1}}\Big\}=e^{at}\frac{t^n}{n!},\qquad \mathcal L^{-1}\Big\{\frac1{s^2+a^2}\Big\}=\frac1a\sin at$$ $\frac s{s^2+a^2}\to\cos at$, $\frac1{s^2-a^2}\to\frac1a\sinh at$, $\frac s{s^2-a^2}\to\cosh at$.
 Payda çarpanlara ayrılmıyorsa tam kareye tamamla, payı da $(s-a)$ cinsinden yaz.`,
+  K`MAT2171 u18 Formül dd-laplace-ivp
+Laplace ile başlangıç değer problemi: adımlar ve $y''+by'+cy=g$ için $Y(s)$?
+Dönüştür → $y(0),y'(0)$'ı koy → $Y$'yi çek → kısmi kesir → ters dönüşüm. $$Y(s)=\frac{(s+b)\,y(0)+y'(0)+G(s)}{s^2+bs+c}$$
+Payda karakteristik polinomdur. $s^2+b^2$ çarpanının payı $Bs+C$ olur.`,
+  K`MAT2171 u19 Teorem dd-sistem-determinant
+$L_1x+L_2y=g_1$, $L_3x+L_4y=g_2$ sistemi determinant yöntemiyle nasıl çözülür?
+$$\begin{vmatrix}L_1&L_2\\L_3&L_4\end{vmatrix}x=\begin{vmatrix}g_1&L_2\\g_2&L_4\end{vmatrix},\qquad \begin{vmatrix}L_1&L_2\\L_3&L_4\end{vmatrix}y=\begin{vmatrix}L_1&g_1\\L_3&g_2\end{vmatrix}$$
+Katsayılar sabit olmalı; operatör $g$'ye uygulanır: $(D-1)(-1)=1$. Keyfî sabit sayısı = $\Delta$'nın mertebesi.`,
   K`MAT2171 u10 Formül dd-integraller
 $\int\sec x\,dx$, $\int\tan x\,dx$, $\int\cot x\,dx$?
 $$\int\sec x\,dx=\ln|\sec x+\tan x|,\quad\int\tan x\,dx=-\ln|\cos x|,\quad\int\cot x\,dx=\ln|\sin x|$$`,

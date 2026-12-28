@@ -30,26 +30,28 @@
 </div>
 <p class="trn">Önceki derste fonksiyonlara <span class="mx">u_1,u_2</span>, sonraki derste <span class="mx">v_1,v_2</span> dendi; ikisi aynı şey. Aşağıda her örnek kendi gösterimini koruyor.</p>
 <div class="box ex"><span class="lab">Example 1 (lecture) — find the general solution of <span class="mx">\dfrac{d^2y}{dx^2}+y=\tan x</span></span>
-<p><span class="mx">y(x)=y_c+y_p=u(x)+v(x)</span>.</p>
-<p><strong>Complementary solution.</strong> <span class="mx">u''+u=0\Rightarrow m^2+1=0\Rightarrow m_{1,2}=\pm i</span>, so</p>
-<div class="mathblock"><span class="mx d">y_c(x)=u(x)=c_1\cos x+c_2\sin x .</span></div>
-<p><strong>Particular solution.</strong> <span class="mx">\tan x</span> is <strong>not</strong> a UC function, so we must use the variation of parameters method. Assume</p>
-<div class="mathblock"><span class="mx d">v(x)=v_1(x)\cos x+v_2(x)\sin x .</span></div>
-<p>By the method, <span class="mx">v_1',v_2'</span> satisfy the system</p>
-<div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+y_2v_2'=0\\ y_1'v_1'+y_2'v_2'=f(x)\end{cases}\quad\Longrightarrow\quad\begin{cases}\cos x\,v_1'+\sin x\,v_2'=0\\ -\sin x\,v_1'+\cos x\,v_2'=\tan x\end{cases}\quad\Longleftrightarrow\quad\begin{bmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{bmatrix}\begin{bmatrix}v_1'\\v_2'\end{bmatrix}=\begin{bmatrix}0\\\tan x\end{bmatrix}</span></div>
-<p><strong>Cramer solution.</strong> The determinant of the coefficient matrix is <span class="mx">\cos^2x+\sin^2x=1</span>.</p>
-<div class="mathblock"><span class="mx d">v_1'=\frac{\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}}{1}=-\sin x\tan x,\qquad v_2'=\frac{\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}}{1}=\sin x .</span></div>
+<div class="steps"><b>Adım 1</b><div><strong>Complementary solution.</strong> The general solution has the form <span class="mx">y=y_c+y_p=u(x)+v(x)</span>. Solve <span class="mx">u''+u=0</span>:
+<div class="mathblock"><span class="mx d">m^2+1=0\ \Rightarrow\ m_{1,2}=\pm i\ \Rightarrow\ y_c(x)=c_1\cos x+c_2\sin x .</span></div></div>
+<b>Adım 2</b><div><strong>Why variation of parameters?</strong> <span class="mx">\tan x</span> is <strong>not</strong> a UC function: its derivatives <span class="mx">\sec^2x,\ 2\sec^2x\tan x,\dots</span> never close up into a finite set. So assume
+<div class="mathblock"><span class="mx d">y_p(x)=v_1(x)\cos x+v_2(x)\sin x .</span></div></div>
+<b>Adım 3</b><div><strong>The system for <span class="mx">v_1',v_2'</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+y_2v_2'=0\\ y_1'v_1'+y_2'v_2'=f(x)\end{cases}\ \Longrightarrow\ \begin{cases}\cos x\,v_1'+\sin x\,v_2'=0\\ -\sin x\,v_1'+\cos x\,v_2'=\tan x\end{cases}\ \Longleftrightarrow\ \begin{bmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{bmatrix}\begin{bmatrix}v_1'\\v_2'\end{bmatrix}=\begin{bmatrix}0\\\tan x\end{bmatrix}</span></div></div>
+<b>Adım 4</b><div><strong>Wronskian and Cramer's rule.</strong>
+<div class="mathblock"><span class="mx d">W=\begin{vmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{vmatrix}=\cos^2x+\sin^2x=1 .</span></div>
+<div class="mathblock"><span class="mx d">v_1'=\frac1W\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}=-\sin x\tan x=-\frac{\sin^2x}{\cos x}=-\frac{1-\cos^2x}{\cos x}=-\sec x+\cos x,</span></div>
+<div class="mathblock"><span class="mx d">v_2'=\frac1W\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}=\cos x\tan x=\sin x .</span></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Determinantlar nasıl açıldı?</span><p>Cramer'de <span class="mx">v_1'</span> için <strong>birinci sütunu</strong>, <span class="mx">v_2'</span> için <strong>ikinci sütunu</strong> sağ taraf <span class="mx">\binom{0}{\tan x}</span> ile değiştiriyoruz:</p>
 <ul>
-<li><span class="mx">v_1'=\begin{vmatrix}0&\sin x\\\tan x&\cos x\end{vmatrix}=0\cdot\cos x-\sin x\cdot\tan x=-\sin x\tan x</span></li>
-<li><span class="mx">v_2'=\begin{vmatrix}\cos x&0\\-\sin x&\tan x\end{vmatrix}=\cos x\tan x-0=\cos x\cdot\frac{\sin x}{\cos x}=\sin x</span></li>
+<li><span class="mx">\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}=0\cdot\cos x-\sin x\cdot\tan x=-\sin x\tan x</span></li>
+<li><span class="mx">\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}=\cos x\tan x-0=\cos x\cdot\frac{\sin x}{\cos x}=\sin x</span></li>
 </ul>
-<p>Payda (Wronskian) 1 olduğu için bölmeye gerek kalmadı. <span class="mx">\sin x\tan x</span>'i integre etmek için <span class="mx">\sin^2x=1-\cos^2x</span> yazıp kesri ikiye ayırıyoruz.</p></div>
-<p>Integrate. Since <span class="mx">\sin x\tan x=\dfrac{\sin^2x}{\cos x}=\dfrac{1-\cos^2x}{\cos x}=\sec x-\cos x</span>,</p>
-<div class="mathblock"><span class="mx d">v_1=-\int(\sec x-\cos x)\,dx=-\ln|\sec x+\tan x|+\sin x,\qquad v_2=\int\sin x\,dx=-\cos x .</span></div>
-<div class="mathblock"><span class="mx d">v(x)=\big(\sin x-\ln|\sec x+\tan x|\big)\cos x-\cos x\sin x=-\cos x\,\ln|\sec x+\tan x| .</span></div>
+<p>Payda (Wronskian) 1 olduğu için bölmeye gerek kalmadı. <span class="mx">\sin x\tan x</span>'i integre etmek için <span class="mx">\sin^2x=1-\cos^2x</span> yazıp kesri ikiye ayırıyoruz.</p></div></div>
+<b>Adım 5</b><div><strong>Integrate</strong> (no integration constants needed: they would only reproduce <span class="mx">y_c</span>):
+<div class="mathblock"><span class="mx d">v_1=\int(-\sec x+\cos x)\,dx=-\ln|\sec x+\tan x|+\sin x,\qquad v_2=\int\sin x\,dx=-\cos x .</span></div></div>
+<b>Adım 6</b><div><strong>Build <span class="mx">y_p</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p&amp;=\big(-\ln|\sec x+\tan x|+\sin x\big)\cos x+(-\cos x)\sin x\\&amp;=-\cos x\ln|\sec x+\tan x|+\sin x\cos x-\cos x\sin x=-\cos x\ln|\sec x+\tan x| .\end{aligned}</span></div></div></div>
 <span class="ansbox"><span class="mx">y(x)=c_1\cos x+c_2\sin x-\cos x\,\ln|\sec x+\tan x|</span></span>
-<p>(In the notebook the answer is left as <span class="mx">c_1\cos x+c_2\sin x+(\sin x-\ln|\sec x+\tan x|)\cos x-\cos x\sin x</span>; the two <span class="mx">\sin x\cos x</span> terms cancel.)</p>
+<p class="trn"><span class="mx">\sin x\cos x</span> terimleri birbirini götürüyor; cevabı sadeleştirmeden bırakma. <span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span> formülünü ezbere bil, bu soru tipinde hep çıkıyor.</p>
 </div>
 <div class="box warn"><span class="lab">Watch out</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span> — memorize it, it appears in almost every <span class="mx">\tan x</span>/<span class="mx">\sec x</span> problem. The right side <span class="mx">f(x)</span> in the second equation of the system is the right side <strong>after</strong> the leading coefficient is made 1.</p>
@@ -155,23 +157,28 @@
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p>İkinci mertebede iki bilinmeyen <span class="mx">v_1',v_2'</span> vardı; <span class="mx">n</span>. mertebede <span class="mx">n</span> bilinmeyen var. Sistemin katsayı matrisi her zaman <strong>Wronskian matrisi</strong>: ilk satır fonksiyonlar, sonraki satırlar türevleri. Sağ taraf <strong>son satır hariç hep 0</strong>, son satırda <span class="mx">f(x)/a_0(x)</span>. Cramer ile her <span class="mx">v_k'</span> bir determinant bölümü; payda hep aynı <span class="mx">W</span>. Üstel çözümlerde <span class="mx">e^{x},e^{2x},e^{3x}</span> gibi çarpanları sütunlardan dışarı al, geriye sayılardan oluşan küçük bir determinant kalır (Vandermonde).</p>
 </div>
-<div class="box ex"><span class="lab">Example 5 (lecture) — solve <span class="mx">y'''-6y''+11y'-6y=e^x</span></span>
-<p><strong><span class="mx">y_c</span>:</strong> <span class="mx">m^3-6m^2+11m-6=(m-1)(m-2)(m-3)=0</span>, so <span class="mx">y_c=c_1e^x+c_2e^{2x}+c_3e^{3x}</span>.</p>
-<p><strong><span class="mx">y_p</span>:</strong> assume <span class="mx">v(x)=v_1e^x+v_2e^{2x}+v_3e^{3x}</span>. The system is</p>
-<div class="mathblock"><span class="mx d">\begin{cases}e^xv_1'+e^{2x}v_2'+e^{3x}v_3'=0\\ e^xv_1'+2e^{2x}v_2'+3e^{3x}v_3'=0\\ e^xv_1'+4e^{2x}v_2'+9e^{3x}v_3'=e^x\end{cases}</span></div>
-<p>Wronskian: take <span class="mx">e^x,e^{2x},e^{3x}</span> out of the columns:</p>
-<div class="mathblock"><span class="mx d">W=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\,(2-1)(3-1)(3-2)=2e^{6x}.</span></div>
-<div class="mathblock"><span class="mx d">v_1'=\frac{\begin{vmatrix}0&amp;e^{2x}&amp;e^{3x}\\0&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}}{2e^{6x}}=\frac{e^x\cdot(3e^{5x}-2e^{5x})}{2e^{6x}}=\frac12\ \Rightarrow\ v_1=\frac x2 .</span></div>
-<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">3\times3</span> determinantlar nasıl açılıyor?</span><p><strong>Wronskian:</strong> Her sütunda ortak bir üstel çarpan var (1. sütunda <span class="mx">e^x</span>, 2.'de <span class="mx">e^{2x}</span>, 3.'te <span class="mx">e^{3x}</span>). Bir sütundaki ortak çarpan determinantın dışına çıkar; çarpanların çarpımı <span class="mx">e^{x+2x+3x}=e^{6x}</span>. İçeride kalan <span class="mx">\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}</span> biçiminde bir <strong>Vandermonde</strong> determinantı ve değeri <span class="mx">(b-a)(c-a)(c-b)</span>. Burada <span class="mx">a=1,b=2,c=3</span>: <span class="mx">(1)(2)(1)=2</span>.</p>
+<div class="box ex"><span class="lab">Example 5 (lecture) — solve <span class="mx">y'''-6y''+11y'-6y=e^x</span> by variation of parameters</span>
+<div class="steps"><b>Adım 1</b><div><strong>Complementary solution.</strong>
+<div class="mathblock"><span class="mx d">m^3-6m^2+11m-6=(m-1)(m-2)(m-3)=0\ \Rightarrow\ y_c=c_1e^x+c_2e^{2x}+c_3e^{3x}.</span></div>
+(<span class="mx">m=1</span> is a root since <span class="mx">1-6+11-6=0</span>; dividing by <span class="mx">m-1</span> leaves <span class="mx">m^2-5m+6=(m-2)(m-3)</span>.)</div>
+<b>Adım 2</b><div><strong>The system.</strong> Assume <span class="mx">y_p=v_1e^x+v_2e^{2x}+v_3e^{3x}</span>. For third order the first two equations are <span class="mx">0</span> and the last one carries <span class="mx">f=e^x</span>:
+<div class="mathblock"><span class="mx d">\begin{cases}e^xv_1'+e^{2x}v_2'+e^{3x}v_3'=0\\ e^xv_1'+2e^{2x}v_2'+3e^{3x}v_3'=0\\ e^xv_1'+4e^{2x}v_2'+9e^{3x}v_3'=e^x\end{cases}</span></div></div>
+<b>Adım 3</b><div><strong>Wronskian.</strong> Take <span class="mx">e^x,e^{2x},e^{3x}</span> out of the columns and expand along the first row:
+<div class="mathblock"><span class="mx d">W=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\big[1(18-12)-1(9-3)+1(4-2)\big]=e^{6x}(6-6+2)=2e^{6x}.</span></div></div>
+<b>Adım 4</b><div><strong>Cramer's rule.</strong> Replace column <span class="mx">k</span> by <span class="mx">(0,0,e^x)^T</span> and expand along that column:
+<div class="mathblock"><span class="mx d">W_1=\begin{vmatrix}0&amp;e^{2x}&amp;e^{3x}\\0&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}=e^x\begin{vmatrix}e^{2x}&amp;e^{3x}\\2e^{2x}&amp;3e^{3x}\end{vmatrix}=e^x(3e^{5x}-2e^{5x})=e^{6x},</span></div>
+<div class="mathblock"><span class="mx d">W_2=\begin{vmatrix}e^x&amp;0&amp;e^{3x}\\e^x&amp;0&amp;3e^{3x}\\e^x&amp;e^x&amp;9e^{3x}\end{vmatrix}=-e^x\begin{vmatrix}e^x&amp;e^{3x}\\e^x&amp;3e^{3x}\end{vmatrix}=-e^x(3e^{4x}-e^{4x})=-2e^{5x},</span></div>
+<div class="mathblock"><span class="mx d">W_3=\begin{vmatrix}e^x&amp;e^{2x}&amp;0\\e^x&amp;2e^{2x}&amp;0\\e^x&amp;4e^{2x}&amp;e^x\end{vmatrix}=e^x\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=e^x(2e^{3x}-e^{3x})=e^{4x}.</span></div>
+<div class="mathblock"><span class="mx d">v_1'=\frac{W_1}W=\frac{e^{6x}}{2e^{6x}}=\frac12,\qquad v_2'=\frac{W_2}W=\frac{-2e^{5x}}{2e^{6x}}=-e^{-x},\qquad v_3'=\frac{W_3}W=\frac{e^{4x}}{2e^{6x}}=\frac12e^{-2x}.</span></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">3\times3</span> determinantlar nasıl açılıyor?</span><p><strong>Wronskian:</strong> Her sütunda ortak bir üstel çarpan var (1. sütunda <span class="mx">e^x</span>, 2.'de <span class="mx">e^{2x}</span>, 3.'te <span class="mx">e^{3x}</span>). Bir sütundaki ortak çarpan determinantın dışına çıkar; çarpanların çarpımı <span class="mx">e^{x+2x+3x}=e^{6x}</span>. İçeride kalan <span class="mx">\begin{vmatrix}1&amp;1&amp;1\\a&amp;b&amp;c\\a^2&amp;b^2&amp;c^2\end{vmatrix}</span> biçiminde bir <strong>Vandermonde</strong> determinantı ve değeri <span class="mx">(b-a)(c-a)(c-b)</span>. Burada <span class="mx">a=1,b=2,c=3</span>: <span class="mx">(1)(2)(1)=2</span>; birinci satıra göre açınca da aynı sonuç çıkıyor.</p>
 <p><strong><span class="mx">W_k</span>'lar:</strong> Değiştirilen sütun <span class="mx">(0,0,e^x)^T</span> olduğundan determinantı <strong>o sütuna göre</strong> açmak en kolayı: yalnızca son satırdaki <span class="mx">e^x</span> kalır. O elemanın işareti satranç tahtası düzeninden gelir:</p>
-<div class="mathblock"><span class="mx d">\begin{matrix}+&-&+\\-&+&-\\+&-&+\end{matrix}\qquad\Rightarrow\qquad (3,1):+,\quad(3,2):-,\quad(3,3):+ .</span></div>
-<p>Örneğin <span class="mx">v_1'</span>: <span class="mx">e^x\cdot(+1)\cdot\begin{vmatrix}e^{2x}&e^{3x}\\2e^{2x}&3e^{3x}\end{vmatrix}=e^x(3e^{5x}-2e^{5x})=e^{6x}</span>, bölü <span class="mx">2e^{6x}</span> eşittir <span class="mx">\frac12</span>. <span class="mx">v_2'</span>'de aynı eleman <strong>eksi</strong> işaretle gelir, bu yüzden <span class="mx">v_2'</span> negatif çıkıyor.</p></div>
-<p>The notebook stops here ("at home"). The other two:</p>
-<div class="mathblock"><span class="mx d">v_2'=\frac{\begin{vmatrix}e^x&amp;0&amp;e^{3x}\\e^x&amp;0&amp;3e^{3x}\\e^x&amp;e^x&amp;9e^{3x}\end{vmatrix}}{2e^{6x}}=\frac{-e^x(3e^{4x}-e^{4x})}{2e^{6x}}=-e^{-x}\ \Rightarrow\ v_2=e^{-x},</span></div>
-<div class="mathblock"><span class="mx d">v_3'=\frac{\begin{vmatrix}e^x&amp;e^{2x}&amp;0\\e^x&amp;2e^{2x}&amp;0\\e^x&amp;4e^{2x}&amp;e^x\end{vmatrix}}{2e^{6x}}=\frac{e^x(2e^{3x}-e^{3x})}{2e^{6x}}=\frac12e^{-2x}\ \Rightarrow\ v_3=-\frac14e^{-2x}.</span></div>
-<p>Integrals (no constants needed): <span class="mx">\int\frac12dx=\frac x2</span>, <span class="mx">\int-e^{-x}dx=e^{-x}</span>, <span class="mx">\int\frac12e^{-2x}dx=-\frac14e^{-2x}</span>. Now multiply each <span class="mx">v_k</span> by its <span class="mx">y_k</span> and add:</p>
-<div class="mathblock"><span class="mx d">v=\frac x2e^x+e^{-x}e^{2x}-\frac14e^{-2x}e^{3x}=\frac x2e^x+\frac34e^x .</span></div>
-<p><span class="mx">\frac34e^x</span> is a multiple of <span class="mx">y_1=e^x</span>, so it is absorbed into <span class="mx">c_1</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{matrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{matrix}\qquad\Rightarrow\qquad (3,1):+,\quad(3,2):-,\quad(3,3):+ .</span></div>
+<p>Bu yüzden <span class="mx">W_2</span>'de eleman <strong>eksi</strong> işaretle geliyor ve <span class="mx">v_2'</span> negatif çıkıyor.</p></div></div>
+<b>Adım 5</b><div><strong>Integrate</strong> (no constants needed):
+<div class="mathblock"><span class="mx d">v_1=\int\frac12\,dx=\frac x2,\qquad v_2=\int(-e^{-x})\,dx=e^{-x},\qquad v_3=\int\frac12e^{-2x}\,dx=-\frac14e^{-2x}.</span></div></div>
+<b>Adım 6</b><div><strong>Build <span class="mx">y_p</span>.</strong> Multiply each <span class="mx">v_k</span> by its <span class="mx">y_k</span> and add:
+<div class="mathblock"><span class="mx d">y_p=\frac x2e^x+e^{-x}e^{2x}-\frac14e^{-2x}e^{3x}=\frac12xe^x+e^x-\frac14e^x=\frac12xe^x+\frac34e^x .</span></div>
+<span class="mx">\frac34e^x</span> is a multiple of <span class="mx">y_1=e^x</span>, so it is absorbed into <span class="mx">c_1e^x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+c_3e^{3x}+\dfrac x2e^x</span></span>
 <p><strong>Check with UC:</strong> <span class="mx">e^x</span> overlaps <span class="mx">y_c</span>, so <span class="mx">y_p=Axe^x</span>; substituting gives <span class="mx">2A=1</span>, the same <span class="mx">A=\frac12</span>.</p>
 </div>

@@ -1,0 +1,230 @@
+<section class="sheet" id="uyg3"><div class="tab tv">Derste Çözülenler</div><h2 class="title">Exercises for the Final<small>Final alıştırmaları · Lagrange, Jacobian ispatları, potansiyel fonksiyon, ortalama değer teoremi · 9 soru, adım adım</small></h2>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu sayfada ne var?</span>
+<p>Derste final için çözülen dokuz soru. Hepsi önceki konulardan geliyor:</p>
+<table class="t"><tr><th>Soru</th><th>Konu</th><th>Kullanılan araç</th></tr>
+<tr><td>1–3</td><td><a href="#u15-three">15.3</a></td><td>Lagrange, tek koşul (üç değişken)</td></tr>
+<tr><td>4</td><td><a href="#u15-more">15.4</a></td><td>Lagrange, iki koşul</td></tr>
+<tr><td>5–6</td><td><a href="#u9">9</a>, <a href="#u10-def">10</a>, <a href="#u11">11</a></td><td>zincir kuralı + Cramer + Jacobian</td></tr>
+<tr><td>7</td><td><a href="#u10-inv">10.2</a></td><td>ters dönüşümün Jacobian'ı</td></tr>
+<tr><td>8</td><td><a href="#u17-id">17.4</a></td><td>gradyandan potansiyele</td></tr>
+<tr><td>9</td><td><a href="#u4-mvt">4</a></td><td>iki değişkenli ortalama değer teoremi</td></tr></table>
+<p>Önce soruyu kâğıda kendin çöz, sonra adımlarla karşılaştır. 5. ve 6. sorular "Show that" tipidir: sonucu değil, <strong>yolu</strong> yazman gerekir.</p>
+</div>
+
+<h3 class="ch" id="uyg3-lag">1 · Lagrange multipliers: one constraint <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">1 — Evaluate the minimum distance of the point <span class="mx">P_0(3,-6,4)</span> to the paraboloid <span class="mx">z=x^2+y^2</span></span>
+<div class="steps alt"><b>Adım 1 — Choose what to minimize</b><div><p>Let <span class="mx">P(x,y,z)</span> be a point of the paraboloid. The distance is</p>
+<div class="mathblock"><span class="mx d">d=|P_0P|=\sqrt{(x-3)^2+(y+6)^2+(z-4)^2}.</span></div>
+<p>The square root makes the derivatives messy. Since <span class="mx">d\ge0</span>, <span class="mx">d</span> is smallest exactly where <span class="mx">d^2</span> is smallest, so we take</p>
+<div class="mathblock"><span class="mx d">f(x,y,z)=d^2=(x-3)^2+(y+6)^2+(z-4)^2 .</span></div></div>
+<b>Adım 2 — Write the constraint as <span class="mx">g=0</span></b><div><p>The point must lie on <span class="mx">z=x^2+y^2</span>:</p>
+<div class="mathblock"><span class="mx d">g(x,y,z)=x^2+y^2-z=0 .</span></div>
+<p>(<span class="mx">g=z-x^2-y^2</span> works as well; only the sign of <span class="mx">\lambda</span> changes.)</p></div>
+<b>Adım 3 — Lagrange function and its four equations</b><div><div class="mathblock"><span class="mx d">H(x,y,z,\lambda)=(x-3)^2+(y+6)^2+(z-4)^2+\lambda(x^2+y^2-z)</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}H_x&amp;=2(x-3)+2\lambda x=0 &amp;&amp;\Rightarrow\ \lambda=\frac{3-x}{x}=\frac3x-1\\ H_y&amp;=2(y+6)+2\lambda y=0 &amp;&amp;\Rightarrow\ \lambda=\frac{-6-y}{y}=-\frac6y-1\\ H_z&amp;=2(z-4)-\lambda=0 &amp;&amp;\Rightarrow\ \lambda=2(z-4)\\ H_\lambda&amp;=x^2+y^2-z=0\end{aligned}</span></div>
+<p>Dividing by <span class="mx">x</span> and <span class="mx">y</span> is allowed: <span class="mx">x=0</span> would give <span class="mx">H_x=-6\ne0</span>, and <span class="mx">y=0</span> would give <span class="mx">H_y=12\ne0</span>.</p></div>
+<b>Adım 4 — Express <span class="mx">y</span> and <span class="mx">z</span> in terms of <span class="mx">x</span></b><div><p>Equate the first two values of <span class="mx">\lambda</span>:</p>
+<div class="mathblock"><span class="mx d">\frac3x-1=-\frac6y-1\ \Rightarrow\ \frac3x=-\frac6y\ \Rightarrow\ 3y=-6x\ \Rightarrow\ y=-2x .</span></div>
+<p>Equate the first and the third:</p>
+<div class="mathblock"><span class="mx d">\frac3x-1=2z-8\ \Rightarrow\ 2z=7+\frac3x\ \Rightarrow\ z=\frac72+\frac3{2x}.</span></div></div>
+<b>Adım 5 — Put them into the constraint</b><div><div class="mathblock"><span class="mx d">\begin{aligned}x^2+(-2x)^2-\frac72-\frac3{2x}&amp;=0\\ 5x^2-\frac72-\frac3{2x}&amp;=0\qquad\big|\cdot 2x\\ 10x^3-7x-3&amp;=0 .\end{aligned}</span></div>
+<p>Try the divisors of the constant term: <span class="mx">x=1</span> gives <span class="mx">10-7-3=0</span> ✓. Divide by <span class="mx">x-1</span>:</p>
+<div class="mathblock"><span class="mx d">10x^3-7x-3=(x-1)(10x^2+10x+3).</span></div>
+<p>The quadratic has discriminant <span class="mx">10^2-4\cdot10\cdot3=-20&lt;0</span>, so <span class="mx">x=1</span> is the only real root.</p></div>
+<b>Adım 6 — The point and the distance</b><div><p><span class="mx">x=1</span>, <span class="mx">\ y=-2</span>, <span class="mx">\ z=\frac72+\frac32=5</span>, so <span class="mx">P(1,-2,5)</span>. Check: <span class="mx">1^2+(-2)^2=5</span> ✓.</p>
+<div class="mathblock"><span class="mx d">d_{\min}=\sqrt{(1-3)^2+(-2+6)^2+(5-4)^2}=\sqrt{4+16+1}=\sqrt{21}</span></div></div>
+<b>Adım 7 — Why is it a minimum?</b><div><p>The paraboloid is closed and unbounded: far away the distance grows without bound, so a nearest point exists. It must satisfy the four equations, and they have only one solution.</p></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{P(1,-2,5),\qquad d_{\min}=\sqrt{21}}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu soruda puan kaybettiren yerler</span>
+<ul>
+<li><strong>Kökle türev alma.</strong> <span class="mx">d</span> yerine <span class="mx">d^2</span>'yi minimize et; sonunda kökü geri koymayı unutma (<span class="mx">21</span> değil <span class="mx">\sqrt{21}</span>).</li>
+<li><strong><span class="mx">\lambda</span>'yı bulman gerekmez.</strong> Üç denklemden <span class="mx">\lambda</span>'yı çekip eşitlemek, onu yok etmenin en hızlı yoludur.</li>
+<li><strong><span class="mx">(-2x)^2=4x^2</span></strong>, <span class="mx">4x</span> değil. Toplam <span class="mx">5x^2</span> olur.</li>
+<li><strong>Geometrik kontrol:</strong> <span class="mx">\overrightarrow{PP_0}=(2,-4,-1)</span>, yüzeyin normali <span class="mx">\nabla g=(2x,2y,-1)=(2,-4,-1)</span>. İkisi paralel: en kısa yol yüzeye dik iner ✓.</li></ul>
+</div>
+<div class="box ex"><span class="lab">2 — Find the minimum distance of the point <span class="mx">P_0(1,1,2)</span> to the plane <span class="mx">x+2y+z=3</span></span>
+<div class="steps alt"><b>Adım 1 — Set up</b><div><p>Again minimize <span class="mx">d^2</span>, now with the plane as the constraint:</p>
+<div class="mathblock"><span class="mx d">f=(x-1)^2+(y-1)^2+(z-2)^2,\qquad g=x+2y+z-3=0,</span></div>
+<div class="mathblock"><span class="mx d">H=(x-1)^2+(y-1)^2+(z-2)^2+\lambda(x+2y+z-3).</span></div></div>
+<b>Adım 2 — The equations; solve each one for its variable</b><div><div class="mathblock"><span class="mx d">\begin{aligned}H_x&amp;=2(x-1)+\lambda=0 &amp;&amp;\Rightarrow\ x=1-\frac\lambda2\\ H_y&amp;=2(y-1)+2\lambda=0 &amp;&amp;\Rightarrow\ y=1-\lambda\\ H_z&amp;=2(z-2)+\lambda=0 &amp;&amp;\Rightarrow\ z=2-\frac\lambda2\end{aligned}</span></div>
+<p>Here every equation is linear, so it is easiest to write <span class="mx">x,y,z</span> in terms of <span class="mx">\lambda</span>.</p></div>
+<b>Adım 3 — Find <span class="mx">\lambda</span> from the plane</b><div><div class="mathblock"><span class="mx d">\Big(1-\frac\lambda2\Big)+2(1-\lambda)+\Big(2-\frac\lambda2\Big)=3\ \Rightarrow\ 5-3\lambda=3\ \Rightarrow\ \lambda=\frac23 .</span></div></div>
+<b>Adım 4 — The nearest point</b><div><div class="mathblock"><span class="mx d">x=1-\frac13=\frac23,\qquad y=1-\frac23=\frac13,\qquad z=2-\frac13=\frac53 .</span></div>
+<p>Check in the plane: <span class="mx">\frac23+\frac23+\frac53=\frac93=3</span> ✓.</p></div>
+<b>Adım 5 — The distance</b><div><div class="mathblock"><span class="mx d">d_{\min}=\sqrt{\Big(-\frac13\Big)^2+\Big(-\frac23\Big)^2+\Big(-\frac13\Big)^2}=\sqrt{\frac{1+4+1}{9}}=\frac{\sqrt6}3</span></div></div>
+<b>Adım 6 — Second way (check)</b><div><p>The point–plane distance formula of analytic geometry:</p>
+<div class="mathblock"><span class="mx d">\frac{|1+2\cdot1+2-3|}{\sqrt{1^2+2^2+1^2}}=\frac2{\sqrt6}=\frac{2\sqrt6}6=\frac{\sqrt6}3\ ✓</span></div></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{P\left(\frac23,\frac13,\frac53\right),\qquad d_{\min}=\dfrac{\sqrt6}3}</span></p>
+</div>
+<div class="box ex"><span class="lab">3 — Find the rectangular prism with surface area <span class="mx">a^2</span> and maximal volume</span>
+<div class="steps alt"><b>Adım 1 — Name the edges, write <span class="mx">f</span> and <span class="mx">g</span></b><div><p>Let the edges be <span class="mx">x,y,z&gt;0</span>. The volume is <span class="mx">f=xyz</span>. There are two faces of each kind, so the surface area is <span class="mx">2xy+2yz+2xz=a^2</span>:</p>
+<div class="mathblock"><span class="mx d">g(x,y,z)=2(xy+yz+xz)-a^2=0 .</span></div></div>
+<b>Adım 2 — Lagrange function and equations</b><div><div class="mathblock"><span class="mx d">H=xyz+\lambda(2xy+2yz+2xz-a^2)</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}H_x&amp;=yz+2\lambda(y+z)=0 &amp;&amp;\Rightarrow\ -2\lambda=\frac{yz}{y+z}\\ H_y&amp;=xz+2\lambda(x+z)=0 &amp;&amp;\Rightarrow\ -2\lambda=\frac{xz}{x+z}\\ H_z&amp;=xy+2\lambda(x+y)=0 &amp;&amp;\Rightarrow\ -2\lambda=\frac{xy}{x+y}\\ H_\lambda&amp;=2xy+2yz+2xz-a^2=0\end{aligned}</span></div></div>
+<b>Adım 3 — First and third: <span class="mx">x=z</span></b><div><div class="mathblock"><span class="mx d">\frac{yz}{y+z}=\frac{xy}{x+y}\ \overset{\div y}\Longrightarrow\ \frac z{y+z}=\frac x{x+y}</span></div>
+<div class="mathblock"><span class="mx d">\begin{gathered}z(x+y)=x(y+z)\ \Rightarrow\ xz+yz=xy+xz\\ \Rightarrow\ yz=xy\ \Rightarrow\ z=x .\end{gathered}</span></div></div>
+<b>Adım 4 — Third and second: <span class="mx">y=z</span></b><div><div class="mathblock"><span class="mx d">\frac{xy}{x+y}=\frac{xz}{x+z}\ \overset{\div x}\Longrightarrow\ y(x+z)=z(x+y)\ \Rightarrow\ xy=xz\ \Rightarrow\ y=z .</span></div>
+<p>So <span class="mx">x=y=z</span>: the box is a <strong>cube</strong>. (We may divide by <span class="mx">x</span> and <span class="mx">y</span> because edges are positive.)</p></div>
+<b>Adım 5 — Use the constraint</b><div><div class="mathblock"><span class="mx d">\begin{gathered}2x^2+2x^2+2x^2=6x^2=a^2\\ x^2=\frac{a^2}6\ \Rightarrow\ x=y=z=\frac a{\sqrt6}\quad(a&gt;0).\end{gathered}</span></div></div>
+<b>Adım 6 — The volume</b><div><div class="mathblock"><span class="mx d">V_{\max}=x^3=\Big(\frac a{\sqrt6}\Big)^3=\frac{a^3}{6\sqrt6}.</span></div></div>
+<b>Adım 7 — Why is it a maximum?</b><div><p>By the arithmetic–geometric mean inequality for the three numbers <span class="mx">xy,\ yz,\ xz</span>, whose sum is <span class="mx">\frac{a^2}2</span>:</p>
+<div class="mathblock"><span class="mx d">V^2=(xy)(yz)(xz)\le\Big(\frac{xy+yz+xz}3\Big)^3=\Big(\frac{a^2}6\Big)^3\ \Rightarrow\ V\le\frac{a^3}{6\sqrt6}.</span></div>
+<p>Our cube reaches this bound, so it really is the maximum.</p></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{x=y=z=\dfrac a{\sqrt6},\qquad V_{\max}=\dfrac{a^3}{6\sqrt6}}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Simetrik sorularda strateji</span>
+<p>Üç denklem de aynı biçimdeyse <span class="mx">\lambda</span>'yı <strong>her denklemden çekip ikişer ikişer eşitle</strong>; değişkenlerin eşit olduğu hemen çıkar. <span class="mx">\lambda</span>'nın değerini hesaplamana gerek yok.</p>
+<p>"Simetrik, o hâlde <span class="mx">x=y=z</span>" yazıp geçme; eşitliği cebirle göster. Bölme yaparken böldüğün şeyin neden sıfır olmadığını da yaz (burada: kenar uzunluğu pozitif).</p>
+</div>
+
+<h3 class="ch" id="uyg3-lag2">2 · Lagrange multipliers: two constraints <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">4 — Find the maximum and minimum points of <span class="mx">f(x,y,z)=x+2y+z</span> on the intersection curve of the plane <span class="mx">x-y+z=2</span> and the cylinder <span class="mx">x^2+y^2=1</span></span>
+<div class="steps alt"><b>Adım 1 — Two constraints, two multipliers</b><div><p>The curve lies on both surfaces, so there are two conditions:</p>
+<div class="mathblock"><span class="mx d">g=x-y+z-2=0,\qquad h=x^2+y^2-1=0 .</span></div>
+<p>Each constraint gets its own multiplier:</p>
+<div class="mathblock"><span class="mx d">H=x+2y+z+\lambda(x-y+z-2)+\alpha(x^2+y^2-1).</span></div></div>
+<b>Adım 2 — Five equations</b><div><div class="mathblock"><span class="mx d">\begin{aligned}H_x&amp;=1+\lambda+2\alpha x=0\\ H_y&amp;=2-\lambda+2\alpha y=0\\ H_z&amp;=1+\lambda=0\\ H_\lambda&amp;=x-y+z-2=0\\ H_\alpha&amp;=x^2+y^2-1=0\end{aligned}</span></div></div>
+<b>Adım 3 — Start with the simplest equation</b><div><p><span class="mx">H_z=0</span> contains only <span class="mx">\lambda</span>: <span class="mx">\ \lambda=-1</span>. Put it into the first two:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}H_x:&amp;\quad 1-1+2\alpha x=0\ \Rightarrow\ \alpha x=0\\ H_y:&amp;\quad 2+1+2\alpha y=0\ \Rightarrow\ 2\alpha y=-3 .\end{aligned}</span></div></div>
+<b>Adım 4 — Which factor is zero?</b><div><p>From <span class="mx">\alpha x=0</span>, either <span class="mx">\alpha=0</span> or <span class="mx">x=0</span>. If <span class="mx">\alpha=0</span>, the second equation would say <span class="mx">0=-3</span>, impossible. So <span class="mx">\alpha\ne0</span> and</p>
+<div class="mathblock"><span class="mx d">x=0 .</span></div></div>
+<b>Adım 5 — Find <span class="mx">y</span> and <span class="mx">z</span></b><div><p>Cylinder: <span class="mx">0+y^2=1\Rightarrow y=\pm1</span>. Plane: <span class="mx">z=2-x+y=2+y</span>.</p>
+<div class="mathblock"><span class="mx d">y=1\Rightarrow z=3:\ P_1(0,1,3),\qquad y=-1\Rightarrow z=1:\ P_2(0,-1,1).</span></div></div>
+<b>Adım 6 — Compare the values</b><div><div class="mathblock"><span class="mx d">f(P_1)=0+2\cdot1+3=5,\qquad f(P_2)=0+2\cdot(-1)+1=-1 .</span></div>
+<p>The curve (an ellipse) is closed and bounded and <span class="mx">f</span> is continuous, so <span class="mx">f</span> has a maximum and a minimum on it; they must be among these two points.</p></div>
+<b>Adım 7 — Check without multipliers</b><div><p>On the plane <span class="mx">z=2-x+y</span>, so <span class="mx">f=x+2y+(2-x+y)=2+3y</span>. On the cylinder <span class="mx">-1\le y\le1</span>, hence <span class="mx">-1\le f\le5</span> ✓.</p></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{\max f=5\ \text{ at }P_1(0,1,3),\qquad \min f=-1\ \text{ at }P_2(0,-1,1)}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — İki koşullu soruların mantığı</span>
+<p>Bilinmeyen sayısı beş (<span class="mx">x,y,z,\lambda,\alpha</span>), denklem sayısı da beş. <strong>En az bilinmeyen içeren denklemden başla.</strong></p>
+<p>En sık hata: <span class="mx">2\alpha x=0</span>'dan doğrudan <span class="mx">x=0</span> yazmak. Önce <span class="mx">\alpha=0</span> durumunu ele al ve neden olamayacağını bir cümleyle söyle.</p>
+</div>
+
+<h3 class="ch" id="uyg3-jac">3 · Proofs with Jacobians <span class="gun">25 Aralık</span></h3>
+<div class="box tr"><span class="lab">Türkçe açıklama — İki ispatta da aynı plan</span>
+<ol><li>Verilen denklemleri <strong>bağımsız değişkenlere göre türevle</strong> (zincir kuralı).</li>
+<li>Elde edilen denklemlere, aranan türevler bilinmeyen olan <strong>lineer bir sistem</strong> gözüyle bak.</li>
+<li>Sistemi <strong>Cramer</strong> ile çöz; çıkan <span class="mx">2\times2</span> determinantları Jacobian olarak yaz.</li>
+<li>Bulduğunu kalan denkleme koy ve sadeleştir.</li></ol>
+<p>Gereken iki determinant kuralı: iki satır ya da sütun yer değişirse işaret değişir, yani <span class="mx">\frac{D(z,y)}{D(u,v)}=-\frac{D(y,z)}{D(u,v)}</span>; bir sütunun ortak çarpanı dışarı çıkar.</p>
+</div>
+<div class="box ex"><span class="lab">5 — <span class="mx">F(x,y,z)=0</span> is given such that <span class="mx">x=x(u,v)</span>, <span class="mx">y=y(u,v)</span>, <span class="mx">z=z(u,v)</span>. Show that <span class="mx">\dfrac{D(y,z)}{D(u,v)}dx+\dfrac{D(z,x)}{D(u,v)}dy+\dfrac{D(x,y)}{D(u,v)}dz=0</span> for <span class="mx">F_z\ne0</span></span>
+<div class="steps alt"><b>Adım 1 — Total differential of <span class="mx">F</span></b><div><p><span class="mx">F(x,y,z)=0</span> is constant, so its total differential is zero:</p>
+<div class="mathblock"><span class="mx d">F_x\,dx+F_y\,dy+F_z\,dz=0.\qquad(1)</span></div>
+<p>The target has the same shape, with Jacobians instead of <span class="mx">F_x,F_y,F_z</span>. So we must show that <span class="mx">F_x</span> and <span class="mx">F_y</span> can be written with Jacobians times <span class="mx">F_z</span>.</p></div>
+<b>Adım 2 — Differentiate <span class="mx">F</span> with respect to <span class="mx">u</span> and <span class="mx">v</span></b><div><p><span class="mx">F\big(x(u,v),y(u,v),z(u,v)\big)=0</span> for all <span class="mx">(u,v)</span>. Chain rule:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}F_x\,x_u+F_y\,y_u+F_z\,z_u&amp;=0\\ F_x\,x_v+F_y\,y_v+F_z\,z_v&amp;=0\end{aligned}</span></div></div>
+<b>Adım 3 — A linear system for <span class="mx">F_x</span> and <span class="mx">F_y</span></b><div><p>Move the <span class="mx">F_z</span> terms to the right:</p>
+<div class="mathblock"><span class="mx d">\begin{cases}x_u\,F_x+y_u\,F_y=-F_z\,z_u\\ x_v\,F_x+y_v\,F_y=-F_z\,z_v\end{cases}</span></div>
+<p>The determinant of the coefficients is <span class="mx">\begin{vmatrix}x_u&amp;y_u\\x_v&amp;y_v\end{vmatrix}=\dfrac{D(x,y)}{D(u,v)}</span>. We assume it is not zero.</p></div>
+<b>Adım 4 — Cramer for <span class="mx">F_x</span></b><div><p>Replace the first column by the right-hand side and take out <span class="mx">-F_z</span>:</p>
+<div class="mathblock"><span class="mx d">F_x=\frac{\begin{vmatrix}-F_zz_u&amp;y_u\\-F_zz_v&amp;y_v\end{vmatrix}}{\dfrac{D(x,y)}{D(u,v)}}=-F_z\,\frac{\begin{vmatrix}z_u&amp;y_u\\z_v&amp;y_v\end{vmatrix}}{\dfrac{D(x,y)}{D(u,v)}}=-F_z\,\frac{\dfrac{D(z,y)}{D(u,v)}}{\dfrac{D(x,y)}{D(u,v)}}</span></div>
+<p>Interchanging the columns changes the sign, <span class="mx">\frac{D(z,y)}{D(u,v)}=-\frac{D(y,z)}{D(u,v)}</span>:</p>
+<div class="mathblock"><span class="mx d">F_x=F_z\,\frac{\dfrac{D(y,z)}{D(u,v)}}{\dfrac{D(x,y)}{D(u,v)}}.\qquad(2)</span></div></div>
+<b>Adım 5 — Cramer for <span class="mx">F_y</span></b><div><p>Replace the second column:</p>
+<div class="mathblock"><span class="mx d">F_y=\frac{\begin{vmatrix}x_u&amp;-F_zz_u\\x_v&amp;-F_zz_v\end{vmatrix}}{\dfrac{D(x,y)}{D(u,v)}}=-F_z\,\frac{\dfrac{D(x,z)}{D(u,v)}}{\dfrac{D(x,y)}{D(u,v)}}=F_z\,\frac{\dfrac{D(z,x)}{D(u,v)}}{\dfrac{D(x,y)}{D(u,v)}}.\qquad(3)</span></div></div>
+<b>Adım 6 — Substitute (2) and (3) into (1)</b><div><div class="mathblock"><span class="mx d">F_z\,\frac{\dfrac{D(y,z)}{D(u,v)}}{\dfrac{D(x,y)}{D(u,v)}}\,dx+F_z\,\frac{\dfrac{D(z,x)}{D(u,v)}}{\dfrac{D(x,y)}{D(u,v)}}\,dy+F_z\,dz=0 .</span></div></div>
+<b>Adım 7 — Simplify</b><div><p>Since <span class="mx">F_z\ne0</span>, divide by <span class="mx">F_z</span>; then multiply by <span class="mx">\dfrac{D(x,y)}{D(u,v)}</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{D(y,z)}{D(u,v)}\,dx+\frac{D(z,x)}{D(u,v)}\,dy+\frac{D(x,y)}{D(u,v)}\,dz=0.\qquad\blacksquare</span></div></div></div>
+</div>
+<div class="box note"><span class="lab">Remark — what the three Jacobians mean</span>
+<p>Let <span class="mx">\vec r(u,v)=(x,y,z)</span> be the surface. Then</p>
+<div class="mathblock"><span class="mx d">\vec r_u\wedge\vec r_v=\Big(\frac{D(y,z)}{D(u,v)},\ \frac{D(z,x)}{D(u,v)},\ \frac{D(x,y)}{D(u,v)}\Big)</span></div>
+<p>is a normal vector of the surface, and <span class="mx">d\vec r=(dx,dy,dz)=\vec r_u\,du+\vec r_v\,dv</span> is tangent to it. The statement says <span class="mx">(\vec r_u\wedge\vec r_v)\cdot d\vec r=0</span>: normal <span class="mx">\perp</span> tangent.</p>
+<p>This also covers the case <span class="mx">\frac{D(x,y)}{D(u,v)}=0</span> that Cramer's rule leaves out: a triple product with a repeated vector is always zero.</p><p class="trn">Sıra döngüseldir: <span class="mx">(y,z)\to(z,x)\to(x,y)</span>. İkinci terimde <span class="mx">D(x,z)</span> değil <span class="mx">D(z,x)</span> yazıldığına dikkat et; vektörel çarpımdaki ortadaki eksi işareti buradan gelir.</p></div>
+<div class="box ex"><span class="lab">6 — <span class="mx">f(x,u,v)=0</span>, <span class="mx">g(y,u,v)=0</span>, <span class="mx">h(z,u,v)=0</span> with <span class="mx">u=u(x,y)</span>, <span class="mx">v=v(x,y)</span>, <span class="mx">z=z(x,y)</span>, and <span class="mx">x,y</span> independent. Show that <span class="mx">\dfrac{\partial z}{\partial x}=\dfrac{\;\dfrac{\partial f}{\partial x}\;}{\dfrac{\partial h}{\partial z}}\cdot\dfrac{D(h,g)}{D(u,v)}\cdot\dfrac{D(u,v)}{D(f,g)}</span></span>
+<div class="steps alt"><b>Adım 1 — Who depends on what?</b><div><p><span class="mx">x</span> and <span class="mx">y</span> are independent, so <span class="mx">\frac{\partial y}{\partial x}=0</span>. The functions <span class="mx">u,v,z</span> depend on <span class="mx">x</span> and <span class="mx">y</span>. We want <span class="mx">z_x</span>, so we differentiate all three equations with respect to <span class="mx">x</span> (<span class="mx">y</span> fixed).</p></div>
+<b>Adım 2 — Differentiate <span class="mx">f,g,h</span> with respect to <span class="mx">x</span></b><div><div class="mathblock"><span class="mx d">\begin{aligned}f_x+f_u\,u_x+f_v\,v_x&amp;=0 &amp;&amp;(1)\\ g_u\,u_x+g_v\,v_x&amp;=0 &amp;&amp;(2)\\ h_z\,z_x+h_u\,u_x+h_v\,v_x&amp;=0 &amp;&amp;(3)\end{aligned}</span></div>
+<p>In (2) there is no first term, because <span class="mx">g</span> contains <span class="mx">y</span>, not <span class="mx">x</span>, and <span class="mx">\frac{\partial y}{\partial x}=0</span>. In (1) the term is <span class="mx">f_x\cdot\frac{\partial x}{\partial x}=f_x</span>.</p></div>
+<b>Adım 3 — A system for <span class="mx">u_x</span> and <span class="mx">v_x</span></b><div><p>(1) and (2) contain only the unknowns <span class="mx">u_x,v_x</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{cases}f_u\,u_x+f_v\,v_x=-f_x\\ g_u\,u_x+g_v\,v_x=0\end{cases}\qquad J=\begin{vmatrix}f_u&amp;f_v\\g_u&amp;g_v\end{vmatrix}=\frac{D(f,g)}{D(u,v)}\ne0 .</span></div></div>
+<b>Adım 4 — Cramer's rule</b><div><div class="mathblock"><span class="mx d">u_x=\frac1J\begin{vmatrix}-f_x&amp;f_v\\0&amp;g_v\end{vmatrix}=\frac{-f_x\,g_v}J,\qquad v_x=\frac1J\begin{vmatrix}f_u&amp;-f_x\\g_u&amp;0\end{vmatrix}=\frac{f_x\,g_u}J .</span></div>
+<p>(Second determinant: <span class="mx">f_u\cdot0-(-f_x)g_u=f_x\,g_u</span>.)</p></div>
+<b>Adım 5 — Substitute into (3)</b><div><div class="mathblock"><span class="mx d">h_z\,z_x+h_u\cdot\frac{-f_x\,g_v}J+h_v\cdot\frac{f_x\,g_u}J=0</span></div>
+<p>Multiply by <span class="mx">J</span> and move the last two terms to the right:</p>
+<div class="mathblock"><span class="mx d">h_z\,z_x\,J=h_u\,f_x\,g_v-h_v\,f_x\,g_u=f_x\,(h_u\,g_v-h_v\,g_u).</span></div></div>
+<b>Adım 6 — Recognize the Jacobian</b><div><div class="mathblock"><span class="mx d">h_u\,g_v-h_v\,g_u=\begin{vmatrix}h_u&amp;h_v\\g_u&amp;g_v\end{vmatrix}=\frac{D(h,g)}{D(u,v)}</span></div>
+<div class="mathblock"><span class="mx d">h_z\,z_x\,\frac{D(f,g)}{D(u,v)}=f_x\,\frac{D(h,g)}{D(u,v)} .</span></div></div>
+<b>Adım 7 — Solve for <span class="mx">z_x</span></b><div><p>With <span class="mx">h_z\ne0</span> and <span class="mx">\dfrac{D(f,g)}{D(u,v)}\ne0</span>, and using <span class="mx">1\Big/\dfrac{D(f,g)}{D(u,v)}=\dfrac{D(u,v)}{D(f,g)}</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{\partial z}{\partial x}=\frac{f_x}{h_z}\cdot\frac{D(h,g)}{D(u,v)}\cdot\frac{D(u,v)}{D(f,g)}.\qquad\blacksquare</span></div></div></div>
+</div>
+<div class="box ex"><span class="lab">Check of 6 with a concrete example: <span class="mx">f=u+v-x</span>, <span class="mx">g=u-v-y</span>, <span class="mx">h=uv-z</span></span>
+<div class="steps alt"><b>Adım 1 — Directly</b><div><p><span class="mx">u+v=x</span> and <span class="mx">u-v=y</span> give <span class="mx">u=\frac{x+y}2</span>, <span class="mx">v=\frac{x-y}2</span>, so</p>
+<div class="mathblock"><span class="mx d">z=uv=\frac{x^2-y^2}4\ \Rightarrow\ \frac{\partial z}{\partial x}=\frac x2 .</span></div></div>
+<b>Adım 2 — With the formula</b><div><p><span class="mx">f_x=-1</span>, <span class="mx">\ h_z=-1</span>,</p>
+<div class="mathblock"><span class="mx d">\frac{D(h,g)}{D(u,v)}=\begin{vmatrix}v&amp;u\\1&amp;-1\end{vmatrix}=-(u+v)=-x,</span></div>
+<div class="mathblock"><span class="mx d">\frac{D(f,g)}{D(u,v)}=\begin{vmatrix}1&amp;1\\1&amp;-1\end{vmatrix}=-2,</span></div>
+<div class="mathblock"><span class="mx d">\frac{\partial z}{\partial x}=\frac{-1}{-1}\cdot(-x)\cdot\frac1{-2}=\frac x2\ ✓</span></div></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — 6. soruda dikkat edilecekler</span>
+<ul><li><strong>Önce bağımsız değişkenleri yaz.</strong> "<span class="mx">x,y</span> ind." bilgisi <span class="mx">\frac{\partial y}{\partial x}=0</span> demektir; (2)'de türevin neden tek başına <span class="mx">g_y</span> içermediğini bu açıklar.</li>
+<li><strong>Jacobian'da satır sırası:</strong> <span class="mx">\frac{D(h,g)}{D(u,v)}</span>'de üst satır <span class="mx">h</span>, alt satır <span class="mx">g</span>. Ters yazarsan işaret değişir.</li>
+<li><strong>Koşulları söyle:</strong> <span class="mx">h_z\ne0</span> ve <span class="mx">\frac{D(f,g)}{D(u,v)}\ne0</span>. Bölme yaptığın her yerde bir koşul vardır.</li>
+<li><span class="mx">\frac{\partial z}{\partial y}</span> sorulsaydı aynı yolda <span class="mx">y</span>'ye göre türev alırdın; bu kez (1)'in sağ tarafı <span class="mx">0</span>, (2)'ninki <span class="mx">-g_y</span> olurdu.</li></ul>
+</div>
+
+<h3 class="ch" id="uyg3-inv">4 · The Jacobian of an inverse mapping <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">7 — <span class="mx">x+y^2-u=0</span>, <span class="mx">\ y+z^2-v^2=0</span>, <span class="mx">\ z+u^2-w=0</span> are given. Evaluate <span class="mx">\dfrac{D(x,y,z)}{D(u,v,w)}</span></span>
+<div class="steps alt"><b>Adım 1 — Which direction is easy?</b><div><p>We need derivatives of <span class="mx">x,y,z</span> with respect to <span class="mx">u,v,w</span>. Solving for <span class="mx">x,y,z</span> is hard, but solving for <span class="mx">u,v,w</span> is immediate. So compute the opposite Jacobian and use <span class="mx">J\cdot K=1</span>:</p>
+<div class="mathblock"><span class="mx d">\frac{D(x,y,z)}{D(u,v,w)}=\frac1{\;\dfrac{D(u,v,w)}{D(x,y,z)}\;}.</span></div></div>
+<b>Adım 2 — Solve for <span class="mx">u,v,w</span></b><div><div class="mathblock"><span class="mx d">\begin{gathered}u=x+y^2,\qquad v=\sqrt{y+z^2}\ (v&gt;0),\\ w=z+u^2=z+(x+y^2)^2 .\end{gathered}</span></div>
+<p>In <span class="mx">w</span> we must replace <span class="mx">u</span> by <span class="mx">x+y^2</span>; otherwise the partial derivatives would be wrong.</p></div>
+<b>Adım 3 — Partial derivatives</b><div><div class="mathblock"><span class="mx d">\begin{aligned}u_x&amp;=1, &amp; u_y&amp;=2y, &amp; u_z&amp;=0\\ v_x&amp;=0, &amp; v_y&amp;=\frac1{2\sqrt{y+z^2}}, &amp; v_z&amp;=\frac z{\sqrt{y+z^2}}\\ w_x&amp;=2(x+y^2), &amp; w_y&amp;=2(x+y^2)\cdot2y, &amp; w_z&amp;=1\end{aligned}</span></div></div>
+<b>Adım 4 — Expand the determinant along the first row</b><div><p>Write <span class="mx">R=\sqrt{y+z^2}</span> for short:</p>
+<div class="mathblock"><span class="mx d">\frac{D(u,v,w)}{D(x,y,z)}=\begin{vmatrix}1&amp;2y&amp;0\\[2pt]0&amp;\frac1{2R}&amp;\frac zR\\[2pt]2(x+y^2)&amp;4y(x+y^2)&amp;1\end{vmatrix}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}&amp;=1\cdot\Big(\frac1{2R}-\frac zR\cdot4y(x+y^2)\Big)-2y\Big(0-\frac zR\cdot2(x+y^2)\Big)+0\\ &amp;=\frac1{2R}-\frac{4yz(x+y^2)}R+\frac{4yz(x+y^2)}R=\frac1{2R}.\end{aligned}</span></div></div>
+<b>Adım 5 — Take the reciprocal</b><div><div class="mathblock"><span class="mx d">\frac{D(x,y,z)}{D(u,v,w)}=2R=2\sqrt{y+z^2}\;(=2v).</span></div></div>
+<b>Adım 6 — Second way: the implicit formula</b><div><p>With <span class="mx">F=x+y^2-u</span>, <span class="mx">G=y+z^2-v^2</span>, <span class="mx">H=z+u^2-w</span> and three unknowns, <span class="mx">\ \dfrac{D(x,y,z)}{D(u,v,w)}=(-1)^3\,\dfrac{D(F,G,H)/D(u,v,w)}{D(F,G,H)/D(x,y,z)}</span>. Both determinants are triangular:</p>
+<div class="mathblock"><span class="mx d">\frac{D(F,G,H)}{D(u,v,w)}=\begin{vmatrix}-1&amp;0&amp;0\\0&amp;-2v&amp;0\\2u&amp;0&amp;-1\end{vmatrix}=-2v,</span></div>
+<div class="mathblock"><span class="mx d">\frac{D(F,G,H)}{D(x,y,z)}=\begin{vmatrix}1&amp;2y&amp;0\\0&amp;1&amp;2z\\0&amp;0&amp;1\end{vmatrix}=1 .</span></div>
+<p>So the answer is <span class="mx">(-1)^3\cdot\dfrac{-2v}1=2v</span> ✓. No square roots are needed, and it is also valid for <span class="mx">v&lt;0</span>.</p></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{\dfrac{D(x,y,z)}{D(u,v,w)}=2\sqrt{y+z^2}=2v}</span></p>
+</div>
+
+<h3 class="ch" id="uyg3-pot">5 · Finding a scalar function from its gradient <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">8 — Find the scalar function <span class="mx">\varphi</span> such that <span class="mx">\vec F=\nabla\varphi</span>, where <span class="mx">\vec F=(y^2-2xyz^3)\vec i+(3+2xy-x^2z^3)\vec j+(6z^3-3x^2yz^2)\vec k</span></span>
+<div class="steps alt"><b>Adım 1 — Compare components</b><div><p><span class="mx">\nabla\varphi=\varphi_x\vec i+\varphi_y\vec j+\varphi_z\vec k=\vec F</span> gives three equations:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}\varphi_x&amp;=y^2-2xyz^3 &amp;&amp;(1)\\ \varphi_y&amp;=3+2xy-x^2z^3 &amp;&amp;(2)\\ \varphi_z&amp;=6z^3-3x^2yz^2 &amp;&amp;(3)\end{aligned}</span></div></div>
+<b>Adım 2 — Does <span class="mx">\varphi</span> exist?</b><div><p>It exists if <span class="mx">\operatorname{rot}\vec F=\vec0</span>, i.e. the mixed derivatives agree. With <span class="mx">\vec F=(P,Q,R)</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}P_y&amp;=2y-2xz^3=Q_x\ ✓\\ P_z&amp;=-6xyz^2=R_x\ ✓\\ Q_z&amp;=-3x^2z^2=R_y\ ✓\end{aligned}</span></div></div>
+<b>Adım 3 — Integrate (1) with respect to <span class="mx">x</span></b><div><p>Hold <span class="mx">y,z</span> constant. The "constant" of integration may depend on them:</p>
+<div class="mathblock"><span class="mx d">\varphi=\int(y^2-2xyz^3)\,dx=xy^2-x^2yz^3+h(y,z).</span></div></div>
+<b>Adım 4 — Use (2) to find <span class="mx">h</span> up to a function of <span class="mx">z</span></b><div><p>Differentiate with respect to <span class="mx">y</span> and compare with (2):</p>
+<div class="mathblock"><span class="mx d">\begin{gathered}2xy-x^2z^3+h_y=3+2xy-x^2z^3\\ \Rightarrow\ h_y=3\ \Rightarrow\ h(y,z)=3y+g(z).\end{gathered}</span></div></div>
+<b>Adım 5 — Use (3) to find <span class="mx">g</span></b><div><p>Now <span class="mx">\varphi=xy^2-x^2yz^3+3y+g(z)</span>. Differentiate with respect to <span class="mx">z</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{gathered}-3x^2yz^2+g'(z)=6z^3-3x^2yz^2\\ \Rightarrow\ g'(z)=6z^3\ \Rightarrow\ g(z)=\frac{6z^4}4+C=\frac32z^4+C .\end{gathered}</span></div></div>
+<b>Adım 6 — Check</b><div><p><span class="mx">\varphi_x=y^2-2xyz^3</span> ✓, <span class="mx">\ \varphi_y=2xy-x^2z^3+3</span> ✓, <span class="mx">\ \varphi_z=-3x^2yz^2+6z^3</span> ✓.</p></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{\varphi(x,y,z)=xy^2-x^2yz^3+3y+\dfrac32z^4+C}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Kendini kontrol etmenin yolu</span>
+<p>2. adımda bulduğun <span class="mx">h_y</span>'nin içinde <span class="mx">x</span> kaldıysa bir yerde hata var demektir: <span class="mx">h</span> yalnızca <span class="mx">y</span> ve <span class="mx">z</span>'ye bağlıdır. Aynı şekilde <span class="mx">g'(z)</span>'de <span class="mx">x</span> ya da <span class="mx">y</span> kalmamalı. Bu, ara adımda işaret hatasını yakalamanın en hızlı yolu.</p>
+</div>
+
+<h3 class="ch" id="uyg3-mvt">6 · Mean Value Theorem for two variables <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">9 — <span class="mx">f(x,y)=x^2+y^2+x^3</span>. Apply the Mean Value Theorem at <span class="mx">P(1,2)</span> and find <span class="mx">\theta_1,\theta_2</span></span>
+<div class="steps alt"><b>Adım 1 — Write the theorem for this point</b><div><p><span class="mx">a=1</span>, <span class="mx">b=2</span>, <span class="mx">\ f_x=2x+3x^2</span>, <span class="mx">\ f_y=2y</span>, <span class="mx">\ f(1,2)=1+4+1=6</span>. For some <span class="mx">\theta_1,\theta_2\in(0,1)</span>,</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}&amp;\underbrace{f(1+\Delta x,2+\Delta y)-f(1,2)}_{(1)}\\ &amp;\quad=\underbrace{f_x(1+\theta_1\Delta x,2)\,\Delta x+f_y(1+\Delta x,2+\theta_2\Delta y)\,\Delta y}_{(2)} .\end{aligned}</span></div>
+<p>(The first argument of <span class="mx">f_y</span> does not matter here, because <span class="mx">f_y=2y</span> contains no <span class="mx">x</span>.)</p></div>
+<b>Adım 2 — Expand the left side (1)</b><div><div class="mathblock"><span class="mx d">\begin{aligned}&amp;(1+\Delta x)^2+(2+\Delta y)^2+(1+\Delta x)^3-6\\ &amp;=1+2\Delta x+(\Delta x)^2+4+4\Delta y+(\Delta y)^2\\ &amp;\quad+1+3\Delta x+3(\Delta x)^2+(\Delta x)^3-6\\ &amp;=5\Delta x+4(\Delta x)^2+(\Delta x)^3+4\Delta y+(\Delta y)^2 .\end{aligned}</span></div></div>
+<b>Adım 3 — Expand the right side (2)</b><div><div class="mathblock"><span class="mx d">\begin{aligned}&amp;\big[2(1+\theta_1\Delta x)+3(1+\theta_1\Delta x)^2\big]\Delta x+2(2+\theta_2\Delta y)\Delta y\\ &amp;=2\Delta x+2\theta_1(\Delta x)^2+3\Delta x+6\theta_1(\Delta x)^2+3\theta_1^2(\Delta x)^3\\ &amp;\quad+4\Delta y+2\theta_2(\Delta y)^2\\ &amp;=5\Delta x+8\theta_1(\Delta x)^2+3\theta_1^2(\Delta x)^3+4\Delta y+2\theta_2(\Delta y)^2 .\end{aligned}</span></div></div>
+<b>Adım 4 — Equate and cancel</b><div><p><span class="mx">5\Delta x</span> and <span class="mx">4\Delta y</span> cancel:</p>
+<div class="mathblock"><span class="mx d">4(\Delta x)^2+(\Delta x)^3+(\Delta y)^2=8\theta_1(\Delta x)^2+3\theta_1^2(\Delta x)^3+2\theta_2(\Delta y)^2 .</span></div></div>
+<b>Adım 5 — Find <span class="mx">\theta_2</span> from the <span class="mx">\Delta y</span> terms</b><div><div class="mathblock"><span class="mx d">(\Delta y)^2=2\theta_2(\Delta y)^2\ \Rightarrow\ \theta_2=\frac12\quad(\Delta y\ne0).</span></div></div>
+<b>Adım 6 — Find <span class="mx">\theta_1</span> from the <span class="mx">\Delta x</span> terms</b><div><p>Divide by <span class="mx">(\Delta x)^2\ne0</span>:</p>
+<div class="mathblock"><span class="mx d">4+\Delta x=8\theta_1+3\theta_1^2\Delta x\ \Rightarrow\ (3\Delta x)\,\theta_1^2+8\theta_1-(4+\Delta x)=0 .</span></div>
+<p>Quadratic formula with <span class="mx">A=3\Delta x</span>, <span class="mx">B=8</span>, <span class="mx">C=-(4+\Delta x)</span>:</p>
+<div class="mathblock"><span class="mx d">\theta_1=\frac{-8+\sqrt{64+12\Delta x(4+\Delta x)}}{6\Delta x}=\frac{-4+\sqrt{16+3\Delta x(4+\Delta x)}}{3\Delta x}.</span></div>
+<p>(We took a factor <span class="mx">\sqrt4=2</span> out of the root and cancelled <span class="mx">2</span>.)</p></div>
+<b>Adım 7 — Why the plus sign?</b><div><p><span class="mx">\theta_1</span> must lie in <span class="mx">(0,1)</span>. For <span class="mx">\Delta x&gt;0</span> the minus sign gives a negative number. A numerical test: <span class="mx">\Delta x=1</span> gives <span class="mx">\theta_1=\dfrac{-4+\sqrt{31}}3\approx0{,}52</span> ✓. As <span class="mx">\Delta x\to0</span>, <span class="mx">\theta_1\to\frac12</span>.</p></div></div>
+<p><strong>Answer.</strong> <span class="mx">\boxed{\theta_1=\dfrac{-4+\sqrt{16+3\Delta x(4+\Delta x)}}{3\Delta x},\qquad \theta_2=\dfrac12}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — sınavda bu dokuz sorudan ne kalmalı?</span>
+<ol><li><strong>Uzaklık</strong> → <span class="mx">d^2</span>'yi minimize et, <span class="mx">\lambda</span>'yı eşitleyerek yok et.</li>
+<li><strong>İki koşul</strong> → iki çarpan; en kısa denklemden başla; <span class="mx">\alpha=0</span> durumunu tartış.</li>
+<li><strong>"Show that" + Jacobian</strong> → türevle, lineer sistem kur, Cramer uygula, yerine koy, bölme koşullarını yaz.</li>
+<li><strong>Ters Jacobian</strong> → kolay yöndeki determinantı hesapla, tersini al.</li>
+<li><strong>Potansiyel</strong> → sırayla <span class="mx">x</span>, <span class="mx">y</span>, <span class="mx">z</span>; "sabit" kalan değişkenlerin fonksiyonudur.</li>
+<li><strong>ODT</strong> → iki tarafı aç, aynı kuvvetleri eşleştir, <span class="mx">(0,1)</span>'deki kökü seç.</li></ol>
+</div>
+</section>

@@ -1,0 +1,51 @@
+<section class="sheet test" id="t18a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 18A · Initial Value Problems by Laplace <span class="lvl m">Orta</span></h2>
+<div class="q " id="t18a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t18a-s1">çözüme git ↓</a></div><p>Solve <span class="mx">y'+4y=e^{-t}</span>, <span class="mx">y(0)=1</span>.</p></div>
+<div class="q " id="t18a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t18a-s2">çözüme git ↓</a></div><p>Solve <span class="mx">y''+y'-6y=0</span>, <span class="mx">y(0)=5</span>, <span class="mx">y'(0)=0</span>.</p></div>
+<div class="q " id="t18a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t18a-s3">çözüme git ↓</a></div><p>Solve <span class="mx">y''+2y'+y=0</span>, <span class="mx">y(0)=3</span>, <span class="mx">y'(0)=-1</span>.</p></div>
+<div class="q " id="t18a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t18a-s4">çözüme git ↓</a></div><p>Solve <span class="mx">y''-2y'+5y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=5</span>.</p></div>
+<div class="q " id="t18a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t18a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y''-3y'+2y=e^{3t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span>.</p></div>
+<div class="q " id="t18a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t18a-s6">çözüme git ↓</a></div><p>Solve <span class="mx">y''+4y=8</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=2</span>.</p></div>
+<div class="q " id="t18a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t18a-s7">çözüme git ↓</a></div><p>Solve <span class="mx">y'-y=2\cos t</span>, <span class="mx">y(0)=1</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 18A · Initial Value Problems by Laplace</summary><div class="inner">
+<div class="sol" id="t18a-s1"><a class="goto" href="#t18a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)+4Y=\dfrac1{s+1}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{s+4}+\dfrac1{(s+1)(s+4)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">1=A(s+4)+B(s+1)</span>: <span class="mx">\ s=-1\Rightarrow A=\frac13</span>, <span class="mx">\ s=-4\Rightarrow B=-\frac13</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac{1/3}{s+1}+\dfrac{1-1/3}{s+4}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac13+\frac23=1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac13e^{-t}+\dfrac23e^{-4t}</span></span></div>
+<div class="sol" id="t18a-s2"><a class="goto" href="#t18a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-5s)+(sY-5)-6Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac{5s+5}{(s-2)(s+3)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">5s+5=A(s+3)+B(s-2)</span>: <span class="mx">\ s=2\Rightarrow15=5A</span>, <span class="mx">A=3</span>; <span class="mx">\ s=-3\Rightarrow-10=-5B</span>, <span class="mx">B=2</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">y=3e^{2t}+2e^{-3t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y(0)=5</span> ✓, <span class="mx">\ y'(0)=6-6=0</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=3e^{2t}+2e^{-3t}</span></span></div>
+<div class="sol" id="t18a-s3"><a class="goto" href="#t18a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-3s+1)+2(sY-3)+Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s+1)^2Y=3s+5</span></div>
+<b>Adım 3</b><div><strong>Numerator with <span class="mx">s+1</span>.</strong> <span class="mx">3s+5=3(s+1)+2\ \Rightarrow\ Y=\dfrac3{s+1}+\dfrac2{(s+1)^2}</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">y=3e^{-t}+2te^{-t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'(0)=-3+2=-1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=(3+2t)e^{-t}</span></span></div>
+<div class="sol" id="t18a-s4"><a class="goto" href="#t18a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-5)-2(sY-1)+5Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac{s+3}{s^2-2s+5}</span></div>
+<b>Adım 3</b><div><strong>Complete the square.</strong> <span class="mx">s^2-2s+5=(s-1)^2+2^2</span> and <span class="mx">s+3=(s-1)+4</span></div>
+<b>Adım 4</b><div><strong>Split.</strong> <span class="mx">Y=\dfrac{s-1}{(s-1)^2+2^2}+2\cdot\dfrac2{(s-1)^2+2^2}</span></div>
+<b>Adım 5</b><div><strong>Invert.</strong> <span class="mx">y=e^t\cos2t+2e^t\sin2t</span>; <span class="mx">\ y'(0)=1+4=5</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=e^t(\cos2t+2\sin2t)</span></span></div>
+<div class="sol" id="t18a-s5"><a class="goto" href="#t18a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2-3s+2)Y=\dfrac1{s-3}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{(s-1)(s-2)(s-3)}=\dfrac A{s-1}+\dfrac B{s-2}+\dfrac C{s-3}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">s=1</span>: <span class="mx">1=A(-1)(-2)</span>, <span class="mx">A=\frac12</span>. <span class="mx">\ s=2</span>: <span class="mx">1=B(1)(-1)</span>, <span class="mx">B=-1</span>. <span class="mx">\ s=3</span>: <span class="mx">1=C(2)(1)</span>, <span class="mx">C=\frac12</span>.</div>
+<b>Adım 4</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac12-1+\frac12=0</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac12e^t-e^{2t}+\dfrac12e^{3t}</span></span></div>
+<div class="sol" id="t18a-s6"><a class="goto" href="#t18a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2+4)Y-2=\dfrac8s</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac8{s(s^2+4)}+\dfrac2{s^2+4}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">8=A(s^2+4)+(Bs+C)s</span>: constant <span class="mx">4A=8</span>, <span class="mx">A=2</span>; <span class="mx">\ s^2</span>: <span class="mx">A+B=0</span>, <span class="mx">B=-2</span>; <span class="mx">\ s</span>: <span class="mx">C=0</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac2s-\dfrac{2s}{s^2+4}+\dfrac2{s^2+4}</span></div></div>
+<span class="ansbox"><span class="mx">y=2-2\cos2t+\sin2t</span></span></div>
+<div class="sol" id="t18a-s7"><a class="goto" href="#t18a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)-Y=\dfrac{2s}{s^2+1}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{s-1}+\dfrac{2s}{(s-1)(s^2+1)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">2s=A(s^2+1)+(Bs+C)(s-1)</span>: <span class="mx">\ s=1\Rightarrow A=1</span>; <span class="mx">\ s^2</span>: <span class="mx">B=-1</span>; constant: <span class="mx">A-C=0</span>, <span class="mx">C=1</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac2{s-1}-\dfrac s{s^2+1}+\dfrac1{s^2+1}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y(0)=2-1=1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=2e^t-\cos t+\sin t</span></span></div>
+</div></details></section>

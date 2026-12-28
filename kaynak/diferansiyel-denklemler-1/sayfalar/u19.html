@@ -1,0 +1,206 @@
+<section class="sheet" id="u19"><div class="tab ">Unit 19 · Konu Anlatımı</div><h2 class="title">19. Systems of Linear Differential Equations<small>Lineer diferansiyel denklem sistemleri · yok etme yöntemi · operatörler ve determinant yöntemi · keyfî sabitlerin sayısı · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>So far there was one unknown function and one equation. Now we consider <strong>two or more</strong> linear differential equations with the same number of unknown functions, all depending on <span class="mx">t</span>. They must be satisfied at the same time.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Lisedeki <span class="mx">\begin{cases}2x+y=5\\x-y=1\end{cases}</span> sistemini nasıl çözdüysek öyle: ya bir bilinmeyeni <strong>yok ederiz</strong> ya da <strong>Cramer</strong> (determinant) kullanırız. Tek fark: bilinmeyenler sayı değil fonksiyon, katsayılar arasında da türev var.</p>
+<p>Hedef her zaman aynı: <strong>tek bilinmeyenli</strong> bir denklem elde etmek. Onu 9 ve 10. konulardaki yöntemlerle (<span class="mx">y_c+y_p</span>) zaten çözebiliyoruz.</p>
+</div>
+
+<h3 class="ch" id="u19-tanim">19.1 What is a system? <span class="gun">25 Aralık</span></h3>
+<div class="box def"><span class="lab">Linear system of differential equations</span>
+<p>Examples with unknown functions <span class="mx">x(t),y(t)</span> and <span class="mx">x(t),y(t),z(t)</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{cases}\dfrac{d^2y}{dt^2}+x=e^t\\[4pt]\dfrac{d^2x}{dt^2}+3y=\sin t\end{cases}\qquad\qquad\begin{cases}x'-2y'+z=4\\3x'+y'-z'=2\\x'+y'+z'=1\end{cases}</span></div>
+<p>A <strong>solution</strong> is a set of functions, e.g. a pair <span class="mx">\big(x(t),y(t)\big)</span>, which satisfies <strong>all</strong> equations of the system on an interval.</p><p class="trn">Bağımsız değişken burada <span class="mx">t</span>; <span class="mx">x</span> ve <span class="mx">y</span> ikisi de bilinmeyen fonksiyon. <span class="mx">x'</span> her zaman <span class="mx">\frac{dx}{dt}</span> demek.</p></div>
+
+<h3 class="ch" id="u19-yok">19.2 The elimination method <span class="gun">25 Aralık</span></h3>
+<div class="box idea"><span class="lab">Recipe — elimination</span>
+<ol><li>Multiply and/or <strong>differentiate</strong> the equations so that one unknown cancels.</li>
+<li>Solve the remaining equation for the other unknown (<span class="mx">x=x_c+x_p</span>).</li>
+<li>Find the eliminated unknown by <strong>substituting</strong> into an original equation. This gives no new constants.</li></ol></div>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">\ y'-2x=0,\quad x'-3y=0</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Plan: eliminate <span class="mx">y</span>.</strong> The first equation contains <span class="mx">y'</span>, the second contains <span class="mx">y</span>. If we differentiate the second one, both contain <span class="mx">y'</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}3\,/\quad y'-2x&amp;=0 &amp;&amp;\Rightarrow &amp; 3y'-6x&amp;=0\\ \tfrac d{dt}\,/\quad x'-3y&amp;=0 &amp;&amp;\Rightarrow &amp; x''-3y'&amp;=0\end{aligned}</span></div></div>
+<b>Adım 2</b><div><strong>Add.</strong> <span class="mx">3y'</span> cancels: <span class="mx">\quad x''-6x=0 .</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m^2-6=0\Rightarrow m=\pm\sqrt6</span>:
+<div class="mathblock"><span class="mx d">x(t)=c_1e^{\sqrt6\,t}+c_2e^{-\sqrt6\,t}.</span></div></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span> — short way (substitution).</strong> The second equation gives <span class="mx">y</span> directly, <span class="mx">y=\frac13x'</span>:
+<div class="mathblock"><span class="mx d">y(t)=\frac13\big(\sqrt6\,c_1e^{\sqrt6\,t}-\sqrt6\,c_2e^{-\sqrt6\,t}\big)=\frac{\sqrt6}3c_1e^{\sqrt6\,t}-\frac{\sqrt6}3c_2e^{-\sqrt6\,t}.</span></div></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'=\frac{\sqrt6\sqrt6}3\big(c_1e^{\sqrt6\,t}+c_2e^{-\sqrt6\,t}\big)=2x</span> ✓</div></div>
+<p class="ansbox"><span class="mx">x=c_1e^{\sqrt6\,t}+c_2e^{-\sqrt6\,t},\qquad y=\dfrac{\sqrt6}3\left(c_1e^{\sqrt6\,t}-c_2e^{-\sqrt6\,t}\right)</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 1, second way — elimination again for <span class="mx">y</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">x</span>.</strong> Differentiate the first equation, multiply the second by <span class="mx">2</span>, and add:
+<div class="mathblock"><span class="mx d">\begin{aligned}y''-2x'&amp;=0\\ 2x'-6y&amp;=0\end{aligned}\ \Longrightarrow\ y''-6y=0\ \Longrightarrow\ y=c_3e^{\sqrt6\,t}+c_4e^{-\sqrt6\,t}.</span></div></div>
+<b>Adım 2</b><div><strong>Four constants are too many.</strong> We solved two second-order equations separately, so <span class="mx">c_1,\dots,c_4</span> appeared. They are not independent: <span class="mx">x</span> and <span class="mx">y</span> must satisfy the <strong>original</strong> system. Substitute into <span class="mx">y'-2x=0</span>:
+<div class="mathblock"><span class="mx d">\big(\sqrt6\,c_3-2c_1\big)e^{\sqrt6\,t}+\big(-\sqrt6\,c_4-2c_2\big)e^{-\sqrt6\,t}=0 .</span></div></div>
+<b>Adım 3</b><div><strong>Relate the constants.</strong> The two exponentials are linearly independent, so both brackets are zero:
+<div class="mathblock"><span class="mx d">c_3=\frac2{\sqrt6}c_1=\frac{\sqrt6}3c_1,\qquad c_4=-\frac2{\sqrt6}c_2=-\frac{\sqrt6}3c_2 .</span></div>
+<p>The same answer as before ✓</p></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Hangi yolu seçmeliyim?</span>
+<p>Neredeyse her zaman <strong>kısa yolu</strong>: birini bul, ötekini denklemden çek. İkinci yolda fazladan sabit çıkar ve onları bağlamayı unutmak çok kolaydır; unutursan yazdığın "çözüm" sistemi sağlamaz.</p>
+<p><span class="mx">\frac2{\sqrt6}=\frac{2\sqrt6}6=\frac{\sqrt6}3</span>: paydayı rasyonel yaptık.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture) — solve <span class="mx">\ \dfrac{dx}{dt}=-2x+y,\quad \dfrac{dy}{dt}=-3x+2y+2\sin t</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Differentiate the first equation.</strong>
+<div class="mathblock"><span class="mx d">x''=-2x'+y' .</span></div>
+<p>Now replace <span class="mx">y'</span> by the second equation:</p>
+<div class="mathblock"><span class="mx d">x''=-2x'-3x+2y+2\sin t .</span></div></div>
+<b>Adım 2</b><div><strong>Eliminate <span class="mx">y</span>.</strong> From the first equation <span class="mx">y=x'+2x</span>, so <span class="mx">2y=2x'+4x</span>:
+<div class="mathblock"><span class="mx d">\begin{gathered}x''=-2x'-3x+(2x'+4x)+2\sin t=x+2\sin t\\ x''-x=2\sin t .\end{gathered}</span></div></div>
+<b>Adım 3</b><div><strong>Complementary solution.</strong> <span class="mx">m^2-1=0\Rightarrow m=\pm1</span>: <span class="mx">\quad x_c=c_1e^t+c_2e^{-t}</span>.</div>
+<b>Adım 4</b><div><strong>Particular solution (UC).</strong> UC set of <span class="mx">\sin t</span>: <span class="mx">\{\sin t,\cos t\}</span>, no overlap with <span class="mx">x_c</span>. Let <span class="mx">x_p=a\sin t+b\cos t</span>. Then <span class="mx">x_p''=-a\sin t-b\cos t</span> and
+<div class="mathblock"><span class="mx d">x_p''-x_p=-2a\sin t-2b\cos t=2\sin t\ \Rightarrow\ a=-1,\ b=0 .</span></div>
+<p>So <span class="mx">x_p=-\sin t</span> and</p>
+<div class="mathblock"><span class="mx d">x(t)=c_1e^t+c_2e^{-t}-\sin t .</span></div></div>
+<b>Adım 5</b><div><strong>Find <span class="mx">y</span> from the first equation.</strong> <span class="mx">y=x'+2x</span>, with <span class="mx">x'=c_1e^t-c_2e^{-t}-\cos t</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}y&amp;=c_1e^t-c_2e^{-t}-\cos t+2c_1e^t+2c_2e^{-t}-2\sin t\\ &amp;=3c_1e^t+c_2e^{-t}-\cos t-2\sin t .\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>Check in the second equation.</strong> <span class="mx">y'=3c_1e^t-c_2e^{-t}+\sin t-2\cos t</span>, and
+<div class="mathblock"><span class="mx d">-3x+2y+2\sin t=3c_1e^t-c_2e^{-t}+(3-4+2)\sin t-2\cos t\ ✓</span></div></div></div>
+<p class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}-\sin t,\qquad y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></p>
+</div>
+<p class="trn"><span class="mx">x''-x=2\sin t</span> denkleminde birinci türev olmadığı için <span class="mx">\cos t</span> hiç oluşmaz; <span class="mx">x_p=a\sin t</span> demek de yeterdi. Emin değilsen her zaman ikisini de yaz: <span class="mx">b=0</span> çıkar, kayıp olmaz.</p>
+<div class="box ex"><span class="lab">Example 3 (at home) — solve <span class="mx">\ x'-y'-y=-e^t,\quad y'+x-y=0</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Which unknown is easier to eliminate?</strong> In the second equation <span class="mx">x</span> appears without a derivative: <span class="mx">x=y-y'</span>. So eliminate <span class="mx">x</span>. Differentiate:
+<div class="mathblock"><span class="mx d">x'=y'-y''\ \Longrightarrow\ x'-y'=-y'' .</span></div></div>
+<b>Adım 2</b><div><strong>Substitute into the first equation.</strong>
+<div class="mathblock"><span class="mx d">(x'-y')-y=-e^t\ \Rightarrow\ -y''-y=-e^t\ \Rightarrow\ y''+y=e^t .</span></div></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">y</span>.</strong> <span class="mx">m^2+1=0\Rightarrow m=\pm i</span>: <span class="mx">\ y_c=c_1\cos t+c_2\sin t</span>. UC: <span class="mx">y_p=Ae^t</span> gives <span class="mx">Ae^t+Ae^t=e^t</span>, <span class="mx">A=\frac12</span>:
+<div class="mathblock"><span class="mx d">y=c_1\cos t+c_2\sin t+\frac12e^t .</span></div></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">x=y-y'</span>.</strong> <span class="mx">y'=-c_1\sin t+c_2\cos t+\frac12e^t</span>, so
+<div class="mathblock"><span class="mx d">\begin{aligned}x&amp;=c_1\cos t+c_2\sin t+\tfrac12e^t+c_1\sin t-c_2\cos t-\tfrac12e^t\\ &amp;=(c_1-c_2)\cos t+(c_1+c_2)\sin t .\end{aligned}</span></div></div>
+<b>Adım 5</b><div><strong>Check in the first equation.</strong> <span class="mx">x'=(c_2-c_1)\sin t+(c_1+c_2)\cos t</span>. Then
+<div class="mathblock"><span class="mx d">\begin{aligned}x'-y'-y=\ &amp;(c_2-c_1+c_1-c_2)\sin t+(c_1+c_2-c_2-c_1)\cos t\\ &amp;-\tfrac12e^t-\tfrac12e^t=-e^t\ ✓\end{aligned}</span></div></div></div>
+<p class="ansbox"><span class="mx">x=(c_1-c_2)\cos t+(c_1+c_2)\sin t,\qquad y=c_1\cos t+c_2\sin t+\dfrac12e^t</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Hangi bilinmeyeni yok edeyim?</span>
+<p>Denklemlere bak: bir bilinmeyen herhangi bir denklemde <strong>türevsiz ve yalnız</strong> duruyorsa onu çekip yerine koy. Örnek 2'de <span class="mx">y</span> (birinci denklemden), Örnek 3'te <span class="mx">x</span> (ikinci denklemden) böyleydi. Bu seçim sonda integral almadan ötekini bulmanı da sağlar.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — elimination</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">x'=y</span>, <span class="mx">y'=4x</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> Differentiate the first: <span class="mx">x''=y'=4x</span>, so <span class="mx">x''-4x=0</span>.</div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m=\pm2</span>: <span class="mx">x=c_1e^{2t}+c_2e^{-2t}</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=2c_1e^{2t}-2c_2e^{-2t}</span></div></div><p class="ansbox"><span class="mx">x=c_1e^{2t}+c_2e^{-2t},\quad y=2c_1e^{2t}-2c_2e^{-2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">x'=x+2y</span>, <span class="mx">y'=3x+2y</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Differentiate.</strong> <span class="mx">x''=x'+2y'=x'+6x+4y</span></div>
+<b>Adım 2</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">2y=x'-x</span>, so <span class="mx">4y=2x'-2x</span> and <span class="mx">x''=3x'+4x</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m^2-3m-4=(m-4)(m+1)=0</span>: <span class="mx">x=c_1e^{4t}+c_2e^{-t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=\frac12(x'-x)=\frac12\big(4c_1e^{4t}-c_2e^{-t}-c_1e^{4t}-c_2e^{-t}\big)</span></div></div><p class="ansbox"><span class="mx">x=c_1e^{4t}+c_2e^{-t},\quad y=\dfrac32c_1e^{4t}-c_2e^{-t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">x'=y</span>, <span class="mx">y'=-x+2e^t</span> with <span class="mx">x(0)=1</span>, <span class="mx">y(0)=2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=-x+2e^t</span>, so <span class="mx">x''+x=2e^t</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">x_c=c_1\cos t+c_2\sin t</span>; <span class="mx">x_p=Ae^t</span>: <span class="mx">2A=2</span>, <span class="mx">A=1</span>. <span class="mx">\ x=c_1\cos t+c_2\sin t+e^t</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=-c_1\sin t+c_2\cos t+e^t</span></div>
+<b>Adım 4</b><div><strong>Initial values.</strong> <span class="mx">x(0)=c_1+1=1\Rightarrow c_1=0</span>; <span class="mx">\ y(0)=c_2+1=2\Rightarrow c_2=1</span></div></div><p class="ansbox"><span class="mx">x=\sin t+e^t,\quad y=\cos t+e^t</span></p><p class="trn">Başlangıç koşullarını <strong>iki</strong> fonksiyonu da bulduktan sonra uygula.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u19-det">19.3 The determinant method <span class="gun">25 Aralık</span></h3>
+<div class="box def"><span class="lab">Differential operators</span>
+<p>Write <span class="mx">D=\dfrac d{dt}</span>. Then <span class="mx">Dx=x'</span>, <span class="mx">\ D^2x=x''</span>, and for example <span class="mx">(D-3)x=x'-3x</span>. A polynomial in <span class="mx">D</span> with constant coefficients is a <strong>linear differential operator</strong> <span class="mx">L</span>.</p>
+<p>Operators with <strong>constant coefficients</strong> multiply like ordinary polynomials and commute:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}(D-3)(D-1)x&amp;=(D-1)(D-3)x\\ &amp;=(D^2-4D+3)x=x''-4x'+3x .\end{aligned}</span></div><p class="trn"><span class="mx">D</span> bir sayı değil, "türev al" emridir. <span class="mx">(D-3)x</span> içinde çarpma yok: <span class="mx">x</span>'in türevini al, <span class="mx">3x</span> çıkar.</p></div>
+<div class="box thm"><span class="lab">Determinant method</span>
+<p>Let <span class="mx">L_1,L_2,L_3,L_4</span> be linear differential operators with constant coefficients and consider</p>
+<div class="mathblock"><span class="mx d">\begin{cases}L_1x+L_2y=g_1(t)\\ L_3x+L_4y=g_2(t)\end{cases}\qquad\text{i.e.}\qquad\begin{bmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}g_1\\g_2\end{bmatrix}.</span></div>
+<p>As in Cramer's rule,</p>
+<div class="mathblock"><span class="mx d">\begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}x=\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix},\qquad \begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}.</span></div></div>
+<div class="box ex"><span class="lab">Proof (for <span class="mx">x</span>)</span>
+<div class="steps"><b>Adım 1</b><div><strong>Make the <span class="mx">y</span> terms equal.</strong> Apply <span class="mx">L_4</span> to the first equation and <span class="mx">L_2</span> to the second:
+<div class="mathblock"><span class="mx d">\begin{aligned}L_4L_1x+L_4L_2y&amp;=L_4g_1\\ L_2L_3x+L_2L_4y&amp;=L_2g_2\end{aligned}</span></div></div>
+<b>Adım 2</b><div><strong>Subtract.</strong> The operators commute, <span class="mx">L_4L_2=L_2L_4</span>, so <span class="mx">y</span> cancels:
+<div class="mathblock"><span class="mx d">(L_1L_4-L_2L_3)x=L_4g_1-L_2g_2 .</span></div>
+<p>The left side is the determinant applied to <span class="mx">x</span>, the right side is <span class="mx">\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix}</span>. <span class="mx">\blacksquare</span></p></div></div>
+<p class="trn">Yani determinant yöntemi, yok etme yönteminin formül hâlidir. <span class="mx">y</span> için <span class="mx">L_3</span> ve <span class="mx">L_1</span> uygulanır.</p>
+</div>
+<div class="box warn"><span class="lab">The operator acts on the function next to it</span>
+<p>In the right-hand determinants the operators must act on <span class="mx">g_1,g_2</span>. Write the operator on the <strong>left</strong>:</p>
+<div class="mathblock"><span class="mx d">\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix}=L_4g_1-L_2g_2,\qquad\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}=L_1g_2-L_3g_1 .</span></div>
+<p>For example <span class="mx">(D-1)(-1)=\dfrac d{dt}(-1)-(-1)=0+1=1</span>, <strong>not</strong> <span class="mx">-D+1</span>.</p><p class="trn">Determinantları bölmüyoruz: <span class="mx">\frac{\text{determinant}}{\text{determinant}}</span> yazmak burada anlamsız, çünkü payda bir operatör. Eşitliğin sol tarafında <span class="mx">x</span>'e uygulanmış hâlde kalır.</p></div>
+<div class="box ex"><span class="lab">Example 4 (lecture) — solve by the determinant method: <span class="mx">\ x'=3x-y-1,\quad y'=x+y+4e^t</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Write the system with <span class="mx">D</span>.</strong> Move all <span class="mx">x,y</span> terms to the left:
+<div class="mathblock"><span class="mx d">\begin{cases}(D-3)x+y=-1\\ -x+(D-1)y=4e^t\end{cases}\qquad\begin{bmatrix}D-3&amp;1\\-1&amp;D-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-1\\4e^t\end{bmatrix}</span></div></div>
+<b>Adım 2</b><div><strong>The determinant of the operators.</strong>
+<div class="mathblock"><span class="mx d">\begin{vmatrix}D-3&amp;1\\-1&amp;D-1\end{vmatrix}=(D-3)(D-1)+1=D^2-4D+4=(D-2)^2 .</span></div></div>
+<b>Adım 3</b><div><strong>The equation for <span class="mx">x</span>.</strong> Replace the <strong>first</strong> column by the right-hand side:
+<div class="mathblock"><span class="mx d">\begin{aligned}(D-2)^2x&amp;=\begin{vmatrix}-1&amp;1\\4e^t&amp;D-1\end{vmatrix}=(D-1)(-1)-4e^t\\ &amp;=(0+1)-4e^t=1-4e^t .\end{aligned}</span></div>
+<p>So <span class="mx">x''-4x'+4x=1-4e^t</span>.</p></div>
+<b>Adım 4</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m_1=m_2=2</span>: <span class="mx">\ x_c=c_1e^{2t}+c_2te^{2t}</span>. UC: <span class="mx">x_p=A+Be^t</span>, <span class="mx">\ x_p'=x_p''=Be^t</span>:
+<div class="mathblock"><span class="mx d">(B-4B+4B)e^t+4A=1-4e^t\ \Rightarrow\ B=-4,\ A=\frac14 .</span></div>
+<div class="mathblock"><span class="mx d">x(t)=c_1e^{2t}+c_2te^{2t}-4e^t+\frac14 .</span></div></div>
+<b>Adım 5</b><div><strong>Find <span class="mx">y</span> by substitution.</strong> The first equation gives <span class="mx">y=3x-x'-1</span>. With <span class="mx">x'=2c_1e^{2t}+c_2(1+2t)e^{2t}-4e^t</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}y&amp;=3c_1e^{2t}+3c_2te^{2t}-12e^t+\tfrac34\\ &amp;\quad-2c_1e^{2t}-c_2e^{2t}-2c_2te^{2t}+4e^t-1\\ &amp;=(c_1-c_2)e^{2t}+c_2te^{2t}-8e^t-\tfrac14 .\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>Check in the second equation.</strong> <span class="mx">y'=(2c_1-c_2)e^{2t}+2c_2te^{2t}-8e^t</span>, and <span class="mx">x+y+4e^t=(2c_1-c_2)e^{2t}+2c_2te^{2t}+(-4-8+4)e^t</span> ✓</div></div>
+<p class="ansbox"><span class="mx">x=c_1e^{2t}+c_2te^{2t}-4e^t+\dfrac14,\qquad y=(c_1-c_2)e^{2t}+c_2te^{2t}-8e^t-\dfrac14</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 4, homework — find <span class="mx">y</span> by the determinant method</span>
+<div class="steps"><b>Adım 1</b><div><strong>The equation for <span class="mx">y</span>.</strong> Replace the <strong>second</strong> column by the right-hand side:
+<div class="mathblock"><span class="mx d">(D-2)^2y=\begin{vmatrix}D-3&amp;-1\\-1&amp;4e^t\end{vmatrix}=(D-3)(4e^t)-(-1)(-1).</span></div>
+<p><span class="mx">(D-3)(4e^t)=4e^t-12e^t=-8e^t</span>, so</p>
+<div class="mathblock"><span class="mx d">y''-4y'+4y=-8e^t-1 .</span></div></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">y_c=c_3e^{2t}+c_4te^{2t}</span>. With <span class="mx">y_p=A+Be^t</span>: <span class="mx">\ (B-4B+4B)e^t+4A=-8e^t-1</span>, so <span class="mx">B=-8</span>, <span class="mx">A=-\frac14</span>:
+<div class="mathblock"><span class="mx d">y=c_3e^{2t}+c_4te^{2t}-8e^t-\frac14 .</span></div></div>
+<b>Adım 3</b><div><strong>Relate the constants.</strong> Substitute <span class="mx">x</span> and <span class="mx">y</span> into <span class="mx">x'-3x+y=-1</span> and collect the coefficients:
+<div class="mathblock"><span class="mx d">\begin{aligned}te^{2t}:&amp;\quad 2c_2-3c_2+c_4=0\ \Rightarrow\ c_4=c_2\\ e^{2t}:&amp;\quad 2c_1+c_2-3c_1+c_3=0\ \Rightarrow\ c_3=c_1-c_2\\ e^t:&amp;\quad -4+12-8=0\ ✓\qquad \text{const}:\ -\tfrac34-\tfrac14=-1\ ✓\end{aligned}</span></div>
+<p>The same <span class="mx">y</span> as in Example 4 ✓</p></div></div>
+<p class="ansbox"><span class="mx">y=(c_1-c_2)e^{2t}+c_2te^{2t}-8e^t-\dfrac14</span></p>
+</div>
+<div class="box thm"><span class="lab">How many arbitrary constants?</span>
+<p>The number of independent constants in the general solution equals the <strong>order of the operator</strong> <span class="mx">\Delta=\begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}</span> (its degree in <span class="mx">D</span>), if <span class="mx">\Delta\neq0</span>.</p><p class="trn">Örnek 4'te <span class="mx">\Delta=(D-2)^2</span>: iki sabit. <span class="mx">x</span> ve <span class="mx">y</span>'yi ayrı ayrı determinantla çözersen fazladan sabit çıkar; bunları sisteme koyup bağlamak zorundasın.</p></div>
+<div class="box ex"><span class="lab">Example 5 (at home) — determinant method: <span class="mx">\ x'+y'-2x-4y=e^t,\quad x'+y'-y=e^{4t}</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong>
+<div class="mathblock"><span class="mx d">\begin{cases}(D-2)x+(D-4)y=e^t\\ Dx+(D-1)y=e^{4t}\end{cases}</span></div></div>
+<b>Adım 2</b><div><strong>The determinant.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}\Delta&amp;=\begin{vmatrix}D-2&amp;D-4\\D&amp;D-1\end{vmatrix}=(D-2)(D-1)-D(D-4)\\ &amp;=(D^2-3D+2)-(D^2-4D)=D+2 .\end{aligned}</span></div>
+<p><span class="mx">D^2</span> cancels: although both equations contain <span class="mx">x'</span> and <span class="mx">y'</span>, the general solution has only <strong>one</strong> constant.</p></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}(D+2)x&amp;=\begin{vmatrix}e^t&amp;D-4\\e^{4t}&amp;D-1\end{vmatrix}=(D-1)e^t-(D-4)e^{4t}\\ &amp;=(e^t-e^t)-(4e^{4t}-4e^{4t})=0 .\end{aligned}</span></div>
+<p><span class="mx">x'+2x=0\ \Rightarrow\ x=c_1e^{-2t}</span>.</p></div>
+<b>Adım 4</b><div><strong>Solve for <span class="mx">y</span>.</strong>
+<div class="mathblock"><span class="mx d">(D+2)y=\begin{vmatrix}D-2&amp;e^t\\D&amp;e^{4t}\end{vmatrix}=(D-2)e^{4t}-De^t=2e^{4t}-e^t .</span></div>
+<p><span class="mx">y_c=c_2e^{-2t}</span>; <span class="mx">\ y_p=Ae^{4t}+Be^t</span>: <span class="mx">\ 6A=2</span>, <span class="mx">3B=-1</span>, so</p>
+<div class="mathblock"><span class="mx d">y=c_2e^{-2t}+\frac13e^{4t}-\frac13e^t .</span></div></div>
+<b>Adım 5</b><div><strong>Relate <span class="mx">c_2</span> to <span class="mx">c_1</span>.</strong> Two constants but <span class="mx">\Delta</span> has order 1. Subtract the first equation from the second; the derivatives cancel:
+<div class="mathblock"><span class="mx d">2x+3y=e^{4t}-e^t .</span></div>
+<p>Substitute: <span class="mx">\ (2c_1+3c_2)e^{-2t}+e^{4t}-e^t=e^{4t}-e^t\ \Rightarrow\ c_2=-\frac23c_1</span>.</p></div>
+<b>Adım 6</b><div><strong>Check in the second equation.</strong> The <span class="mx">e^{-2t}</span> terms of <span class="mx">x'+y'-y</span>: <span class="mx">\ -2c_1+\frac43c_1+\frac23c_1=0</span> ✓; <span class="mx">\ e^{4t}</span>: <span class="mx">\frac43-\frac13=1</span> ✓; <span class="mx">\ e^t</span>: <span class="mx">-\frac13+\frac13=0</span> ✓</div></div>
+<p class="ansbox"><span class="mx">x=c_1e^{-2t},\qquad y=-\dfrac23c_1e^{-2t}+\dfrac13e^{4t}-\dfrac13e^t</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Sabit sayısını neden kontrol etmeliyiz?</span>
+<p>Örnek 5'te 5. adımı atlarsan <span class="mx">c_1</span> ve <span class="mx">c_2</span>'yi bağımsız sanırsın ve cevap yanlış olur. Güvenli yol: <strong>önce <span class="mx">\Delta</span>'nın derecesine bak</strong>, cevabında o kadar sabit kalana kadar sabitleri birbirine bağla.</p>
+<p>Bağlamak için çözümü sistemin <strong>türev içermeyen</strong> (ya da en basit) bir denklemine koy. Burada iki denklemin farkı türevsizdi.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — determinant method</span>
+<div class="pq"><span class="no">B1.</span>Solve <span class="mx">x'=4x-y</span>, <span class="mx">y'=2x+y</span> by the determinant method. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-4)x+y=0</span>, <span class="mx">\ -2x+(D-1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-4)(D-1)+2=D^2-5D+6=(D-2)(D-3)</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong> The right-hand determinant is <span class="mx">0</span>, so <span class="mx">x=c_1e^{2t}+c_2e^{3t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=4x-x'=(4-2)c_1e^{2t}+(4-3)c_2e^{3t}</span></div></div><p class="ansbox"><span class="mx">x=c_1e^{2t}+c_2e^{3t},\quad y=2c_1e^{2t}+c_2e^{3t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B2.</span>How many arbitrary constants does the general solution of <span class="mx">(D-1)x+Dy=0</span>, <span class="mx">(D+1)x+(D+2)y=0</span> have? Find it. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-1)(D+2)-D(D+1)=(D^2+D-2)-(D^2+D)=-2</span></div>
+<b>Adım 2</b><div><strong>Order 0.</strong> <span class="mx">\Delta</span> is a nonzero number, so there is <strong>no</strong> arbitrary constant.</div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">-2x=0</span> and <span class="mx">-2y=0</span></div></div><p class="ansbox"><span class="mx">x=0,\ y=0</span> is the only solution</p><p class="trn">Dört yerde türev var ama çözümde hiç sabit yok: sabit sayısını denklemlerin mertebesi değil, <span class="mx">\Delta</span>'nın derecesi belirler.</p>
+</div></details></div>
+<div class="pq"><span class="no">B3.</span>Solve <span class="mx">x'=2x-y+e^t</span>, <span class="mx">y'=3x-2y</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Operator form and determinant.</strong> <span class="mx">(D-2)x+y=e^t</span>, <span class="mx">\ -3x+(D+2)y=0</span>; <span class="mx">\ \Delta=(D-2)(D+2)+3=D^2-1</span></div>
+<b>Adım 2</b><div><strong>Equation for <span class="mx">x</span>.</strong> <span class="mx">(D^2-1)x=\begin{vmatrix}e^t&amp;1\\0&amp;D+2\end{vmatrix}=(D+2)e^t=3e^t</span></div>
+<b>Adım 3</b><div><strong>Solve (overlap!).</strong> <span class="mx">x_c=c_1e^t+c_2e^{-t}</span> contains <span class="mx">e^t</span>, so <span class="mx">x_p=Ate^t</span>. <span class="mx">x_p''=A(t+2)e^t</span>, hence <span class="mx">2A=3</span>, <span class="mx">A=\frac32</span>.</div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=2x-x'+e^t</span> with <span class="mx">x'=c_1e^t-c_2e^{-t}+\frac32(1+t)e^t</span>:
+<div class="mathblock"><span class="mx d">y=c_1e^t+3c_2e^{-t}+\tfrac32te^t-\tfrac32e^t+e^t</span></div></div></div><p class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+\dfrac32te^t,\quad y=c_1e^t+3c_2e^{-t}+\dfrac32te^t-\dfrac12e^t</span></p>
+</div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 19. konuda bilmen gerekenler</span>
+<ol><li><strong>Hedef:</strong> tek bilinmeyenli denklem. Sonra <span class="mx">x_c+x_p</span>.</li>
+<li><strong>Yok etme:</strong> türevsiz duran bilinmeyeni çek, türevle, yerine koy.</li>
+<li><strong>Öteki bilinmeyen:</strong> bulduğunu sistemin bir denklemine koyarak bul; yeni sabit gelmez.</li>
+<li><strong>Determinant:</strong> <span class="mx">\Delta x=\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix}</span>, <span class="mx">\ \Delta y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}</span>; operatör <span class="mx">g</span>'ye <strong>uygulanır</strong>, bölme yok.</li>
+<li><strong>Sabit sayısı</strong> = <span class="mx">\Delta</span>'nın <span class="mx">D</span>'ye göre derecesi. Fazlaysa sisteme koyup bağla.</li>
+<li><strong>Kontrol:</strong> bulduğun çifti, <strong>kullanmadığın</strong> denkleme koy.</li></ol></div>
+</section>

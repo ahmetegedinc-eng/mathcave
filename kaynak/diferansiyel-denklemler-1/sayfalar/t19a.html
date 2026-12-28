@@ -1,0 +1,46 @@
+<section class="sheet test" id="t19a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 19A · Systems of Linear Equations <span class="lvl m">Orta</span></h2>
+<div class="q " id="t19a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t19a-s1">çözüme git ↓</a></div><p>Solve <span class="mx">x'=2x+y</span>, <span class="mx">y'=x+2y</span> by elimination.</p></div>
+<div class="q " id="t19a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t19a-s2">çözüme git ↓</a></div><p>Solve <span class="mx">x'=x-2y</span>, <span class="mx">y'=2x+y</span>.</p></div>
+<div class="q " id="t19a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t19a-s3">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y</span>, <span class="mx">y'=x-t</span>.</p></div>
+<div class="q " id="t19a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t19a-s4">çözüme git ↓</a></div><p>Solve <span class="mx">x'=4x-2y</span>, <span class="mx">y'=3x-y</span> by the determinant method.</p></div>
+<div class="q " id="t19a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t19a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y+3e^{2t}</span>, <span class="mx">y'=x</span> by the determinant method.</p></div>
+<div class="q " id="t19a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t19a-s6">çözüme git ↓</a></div><p>Solve <span class="mx">x'=x+3y</span>, <span class="mx">y'=x-y</span>, <span class="mx">x(0)=4</span>, <span class="mx">y(0)=0</span>.</p></div>
+<div class="q " id="t19a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t19a-s7">çözüme git ↓</a></div><p>How many arbitrary constants does the general solution of <span class="mx">x'+2x+y'=0</span>, <span class="mx">x'+x+y'+y=0</span> contain? Find it.</p></div>
+<details class="key"><summary>Çözümler — Test 19A · Systems of Linear Equations</summary><div class="inner">
+<div class="sol" id="t19a-s1"><a class="goto" href="#t19a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Differentiate.</strong> <span class="mx">x''=2x'+y'=2x'+x+2y</span></div>
+<b>Adım 2</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">y=x'-2x</span>: <span class="mx">\ x''=2x'+x+2x'-4x\ \Rightarrow\ x''-4x'+3x=0</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">m=1,3</span>: <span class="mx">\ x=c_1e^t+c_2e^{3t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'-2x=(1-2)c_1e^t+(3-2)c_2e^{3t}</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{3t},\ y=-c_1e^t+c_2e^{3t}</span></span></div>
+<div class="sol" id="t19a-s2"><a class="goto" href="#t19a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-1)x+2y=0</span>, <span class="mx">\ -2x+(D-1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-1)^2+4</span>; <span class="mx">\ (m-1)^2=-4</span>, <span class="mx">m=1\pm2i</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x=e^t(c_1\cos2t+c_2\sin2t)</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">x'-x=e^t(-2c_1\sin2t+2c_2\cos2t)</span> and <span class="mx">y=\frac12(x-x')</span></div></div>
+<span class="ansbox"><span class="mx">x=e^t(c_1\cos2t+c_2\sin2t),\ y=e^t(c_1\sin2t-c_2\cos2t)</span></span></div>
+<div class="sol" id="t19a-s3"><a class="goto" href="#t19a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=x-t\ \Rightarrow\ x''-x=-t</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">x_c=c_1e^t+c_2e^{-t}</span>; <span class="mx">\ x_p=At+B</span>: <span class="mx">\ -At-B=-t</span>, <span class="mx">A=1</span>, <span class="mx">B=0</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=c_1e^t-c_2e^{-t}+1</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+t,\ y=c_1e^t-c_2e^{-t}+1</span></span></div>
+<div class="sol" id="t19a-s4"><a class="goto" href="#t19a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-4)x+2y=0</span>, <span class="mx">\ -3x+(D+1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-4)(D+1)+6=D^2-3D+2=(D-1)(D-2)</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^t+c_2e^{2t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=\frac12(4x-x')=\frac12(3c_1e^t+2c_2e^{2t})</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{2t},\ y=\dfrac32c_1e^t+c_2e^{2t}</span></span></div>
+<div class="sol" id="t19a-s5"><a class="goto" href="#t19a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">Dx-y=3e^{2t}</span>, <span class="mx">\ -x+Dy=0</span>; <span class="mx">\ \Delta=D^2-1</span></div>
+<b>Adım 2</b><div><strong>Equation for <span class="mx">x</span>.</strong> <span class="mx">(D^2-1)x=\begin{vmatrix}3e^{2t}&amp;-1\\0&amp;D\end{vmatrix}=D(3e^{2t})=6e^{2t}</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x_p=Ae^{2t}</span>: <span class="mx">4A-A=6</span>, <span class="mx">A=2</span>. <span class="mx">\ x=c_1e^t+c_2e^{-t}+2e^{2t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'-3e^{2t}=c_1e^t-c_2e^{-t}+4e^{2t}-3e^{2t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'=c_1e^t+c_2e^{-t}+2e^{2t}=x</span> ✓</div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+2e^{2t},\ y=c_1e^t-c_2e^{-t}+e^{2t}</span></span></div>
+<div class="sol" id="t19a-s6"><a class="goto" href="#t19a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=x'+3y'=x'+3x-3y=x'+3x-(x'-x)=4x</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^{2t}+c_2e^{-2t}</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=\frac13(x'-x)=\frac13(c_1e^{2t}-3c_2e^{-2t})</span></div>
+<b>Adım 4</b><div><strong>Initial values.</strong> <span class="mx">y(0)=0\Rightarrow c_1=3c_2</span>; <span class="mx">\ x(0)=4c_2=4\Rightarrow c_2=1</span>, <span class="mx">c_1=3</span></div></div>
+<span class="ansbox"><span class="mx">x=3e^{2t}+e^{-2t},\ y=e^{2t}-e^{-2t}</span></span></div>
+<div class="sol" id="t19a-s7"><a class="goto" href="#t19a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D+2)x+Dy=0</span>, <span class="mx">\ (D+1)x+(D+1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D+2)(D+1)-D(D+1)=2(D+1)</span>: order 1, so <strong>one</strong> constant</div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">2(D+1)x=0\Rightarrow x=c_1e^{-t}</span> and <span class="mx">2(D+1)y=0\Rightarrow y=c_2e^{-t}</span></div>
+<b>Adım 4</b><div><strong>Relate the constants.</strong> First equation: <span class="mx">\ -c_1+2c_1-c_2=0\ \Rightarrow\ c_2=c_1</span></div></div>
+<span class="ansbox"><span class="mx">x=y=c_1e^{-t}</span> (one constant)</span></div>
+</div></details></section>

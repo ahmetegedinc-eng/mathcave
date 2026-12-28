@@ -67,8 +67,14 @@ The <span class="mx">x</span>-terms cancel (that is exactly what the factor <spa
 <div class="box tr"><span class="lab">Türkçe açıklama — UC kümesi ne demek?</span>
 <p><span class="mx">f</span>'nin türevlerini art arda al. Ortaya çıkan her türev, birkaç "temel" fonksiyonun doğrusal birleşimidir. Bu temel fonksiyonların (ve <span class="mx">f</span>'nin kendisinin) kümesi UC kümesidir. Tahminimiz bu kümenin elemanlarının bilinmeyen katsayılı toplamı olacak; çünkü <span class="mx">y_p</span>'yi denkleme koyunca bu fonksiyonların hepsi ortaya çıkabilir.</p>
 <p>Ör. <span class="mx">x^2</span>'nin türevleri <span class="mx">2x</span>, <span class="mx">2</span>, <span class="mx">0</span>: temel fonksiyonlar <span class="mx">x^2,\ x,\ 1</span>. <span class="mx">\sin 3x</span>'in türevleri <span class="mx">3\cos3x</span>, <span class="mx">-9\sin3x</span>, …: temel fonksiyonlar <span class="mx">\sin3x,\ \cos3x</span>.</p></div>
-<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">f(x)=x^3</span></span>
-<p><span class="mx">f'=3x^2</span>, <span class="mx">f''=6x</span>, <span class="mx">f'''=6</span>, <span class="mx">f^{(4)}=0</span>. The functions appearing (up to constants) are <span class="mx">x^3,x^2,x,1</span>. UC set: <span class="ansbox"><span class="mx">\{x^3,x^2,x,1\}</span></span></p>
+<div class="box ex"><span class="lab">Example (lecture) — UC set of <span class="mx">f(x)=x^3</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Differentiate until the derivatives stop producing new functions.</strong>
+<div class="mathblock"><span class="mx d">f=x^3,\qquad f'=3x^2,\qquad f''=6x,\qquad f'''=6,\qquad f^{(4)}=0 .</span></div></div>
+<b>Adım 2</b><div><strong>Drop the constant coefficients.</strong> The functions that appear are <span class="mx">x^3,\ x^2,\ x,\ 1</span>. From <span class="mx">f^{(4)}</span> on, everything is <span class="mx">0</span>, so nothing new appears.</div>
+<b>Adım 3</b><div><strong>Collect them.</strong> They are linearly independent, so they form the UC set:
+<div class="mathblock"><span class="mx d">S=\{x^3,\ x^2,\ x,\ 1\}.</span></div></div></div>
+<span class="ansbox"><span class="mx">S=\{x^3,x^2,x,1\}</span></span>
+<p class="trn">Kural: <span class="mx">x^n</span>'in UC kümesi <span class="mx">\{x^n,x^{n-1},\dots,x,1\}</span>, yani <span class="mx">n+1</span> eleman. Bu yüzden <span class="mx">f=x^3</span> için deneme çözümü <span class="mx">Ax^3+Bx^2+Cx+D</span> olur. Sabit terimi (<span class="mx">1</span>) unutmak çok sık yapılan bir hata.</p>
 </div>
 <div class="box ex"><span class="lab">Example — <span class="mx">f(x)=x^2e^{x}</span></span>
 <div class="mathblock"><span class="mx d">\begin{aligned}f'&=2xe^x+x^2e^x=(x^2+2x)e^x,\\ f''&=(2x+2)e^x+(x^2+2x)e^x=(x^2+4x+2)e^x,\\ f'''&=(2x+4)e^x+(x^2+4x+2)e^x=(x^2+6x+6)e^x .\end{aligned}</span></div>
@@ -174,6 +180,29 @@ From the second equation <span class="mx">B=-2C</span>. Into the first: <span cl
 <div class="mathblock"><span class="mx d">(16C+2\cdot8C-3\cdot4C)e^{2x}=20Ce^{2x}=3e^{2x}\ \Rightarrow\ C=\tfrac3{20}.</span></div></div></div>
 <span class="ansbox"><span class="mx">y=c_1+c_2x+c_3e^x+c_4e^{-3x}-\dfrac{x^3}{18}-\dfrac{x^2}{9}+\dfrac{3}{20}e^{2x}</span></span>
 <p class="trn"><span class="mx">m=0</span> kökü <span class="mx">y_c</span>'ye <span class="mx">1</span> (ve çift kök olduğu için <span class="mx">x</span>) verir. Polinom sağ tarafta bu yüzden çakışma çok sık olur: denklemde <span class="mx">y</span> terimi yoksa (<span class="mx">m=0</span> kök), polinom tahminini <span class="mx">x</span> ile çarpmayı unutma.</p>
+</div>
+<div class="box ex"><span class="lab">Example 6b (notebook) — three-part superposition: <span class="mx">y''-3y'+2y=x^2+2+e^x-\cos2x</span></span>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span>.</strong> <span class="mx">m^2-3m+2=(m-1)(m-2)=0\Rightarrow m_1=1,\ m_2=2</span>:
+<div class="mathblock"><span class="mx d">y_c=c_1e^x+c_2e^{2x}.</span></div></div>
+<b>Adım 2</b><div><strong>Split the right side</strong> into three UC parts and write <span class="mx">y_p=y_{1p}+y_{2p}+y_{3p}</span>:
+<ul>
+<li><span class="mx">g_1=x^2+2</span>: UC set <span class="mx">\{x^2,x,1\}</span>. None of these is in <span class="mx">y_c</span>, so <span class="mx">y_{1p}=Ax^2+Bx+C</span>.</li>
+<li><span class="mx">g_2=e^x</span>: UC set <span class="mx">\{e^x\}</span>, but <span class="mx">e^x</span> is in <span class="mx">y_c</span> (<span class="mx">m=1</span> is a simple root). Multiply by <span class="mx">x</span>: <span class="mx">y_{2p}=Dxe^x</span>.</li>
+<li><span class="mx">g_3=-\cos2x</span>: UC set <span class="mx">\{\cos2x,\sin2x\}</span>, not in <span class="mx">y_c</span>: <span class="mx">y_{3p}=E\cos2x+F\sin2x</span>.</li>
+</ul></div>
+<b>Adım 3</b><div><strong><span class="mx">y_{1p}=Ax^2+Bx+C</span> for <span class="mx">x^2+2</span>.</strong> <span class="mx">y_{1p}'=2Ax+B</span>, <span class="mx">y_{1p}''=2A</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}2A-3(2Ax+B)+2(Ax^2+Bx+C)&amp;=x^2+2\\ 2Ax^2+(-6A+2B)x+(2A-3B+2C)&amp;=x^2+2 .\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}x^2:&amp;\quad 2A=1\ \Rightarrow\ A=\tfrac12,\\ x:&amp;\quad -6A+2B=0\ \Rightarrow\ 2B=3\ \Rightarrow\ B=\tfrac32,\\ 1:&amp;\quad 2A-3B+2C=2\ \Rightarrow\ 1-\tfrac92+2C=2\\ &amp;\quad \Rightarrow\ 2C=\tfrac{11}2\ \Rightarrow\ C=\tfrac{11}4 .\end{aligned}</span></div>
+So <span class="mx">y_{1p}=\frac12x^2+\frac32x+\frac{11}4</span>.</div>
+<b>Adım 4</b><div><strong><span class="mx">y_{2p}=Dxe^x</span> for <span class="mx">e^x</span>.</strong> <span class="mx">y_{2p}'=D(x+1)e^x</span>, <span class="mx">y_{2p}''=D(x+2)e^x</span>:
+<div class="mathblock"><span class="mx d">D\big[(x+2)-3(x+1)+2x\big]e^x=D(-1)e^x=e^x\ \Rightarrow\ D=-1 .</span></div>
+The <span class="mx">x</span>-terms cancel (<span class="mx">x-3x+2x=0</span>), exactly as they must when <span class="mx">e^x</span> solves the homogeneous equation. So <span class="mx">y_{2p}=-xe^x</span>.</div>
+<b>Adım 5</b><div><strong><span class="mx">y_{3p}=E\cos2x+F\sin2x</span> for <span class="mx">-\cos2x</span>.</strong> <span class="mx">y_{3p}'=-2E\sin2x+2F\cos2x</span>, <span class="mx">y_{3p}''=-4E\cos2x-4F\sin2x</span>:
+<div class="mathblock"><span class="mx d">\begin{gathered}(-4E\cos2x-4F\sin2x)-3(-2E\sin2x+2F\cos2x)\\+2(E\cos2x+F\sin2x)=-\cos2x\\ (-2E-6F)\cos2x+(6E-2F)\sin2x=-\cos2x .\end{gathered}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}\sin2x:&amp;\quad 6E-2F=0\ \Rightarrow\ F=3E,\\ \cos2x:&amp;\quad -2E-6(3E)=-1\ \Rightarrow\ -20E=-1\ \Rightarrow\ E=\tfrac1{20},\quad F=\tfrac3{20}.\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>General solution</strong> <span class="mx">y=y_c+y_{1p}+y_{2p}+y_{3p}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+\dfrac{x^2}2+\dfrac{3x}2+\dfrac{11}4-xe^x+\dfrac1{20}\cos2x+\dfrac3{20}\sin2x</span></span>
+<p class="trn">Süperpozisyonda her parçayı <strong>ayrı ayrı</strong> çöz: her biri için kendi UC kümesini yaz, <span class="mx">y_c</span> ile çakışıyor mu diye ayrı ayrı bak. Burada yalnızca <span class="mx">e^x</span> parçası çakışıyor, o yüzden <span class="mx">x</span> ile çarpılan yalnızca o. Polinom ve trigonometrik parçalar olduğu gibi kalıyor.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 7 — polynomial right side: <span class="mx">y''-y'-2y=4x^2</span></span>

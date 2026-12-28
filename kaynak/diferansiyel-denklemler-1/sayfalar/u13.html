@@ -16,20 +16,24 @@
 <div class="mathblock"><span class="mx d">f\big(x,\,t,\,t',\,\dots,\,t^{(n-1)}\big)=0 .</span></div>
 <p>After finding <span class="mx">t(x)</span>, integrate once: <span class="mx">y=\int t\,dx+c</span>.</p>
 </div>
-<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
-<p>Let <span class="mx">y'=t\Rightarrow y''=t'</span>. We can write</p>
-<div class="mathblock"><span class="mx d">xt'-t-t^2=0\quad\Longrightarrow\quad x\frac{dt}{dx}=t+t^2\quad\Longrightarrow\quad\frac{dt}{t(1+t)}=\frac{dx}{x}\quad(\text{separable}).</span></div>
-<div class="mathblock"><span class="mx d">\int\left(\frac1t-\frac1{t+1}\right)dt=\int\frac{dx}x\ \Rightarrow\ \ln t-\ln(t+1)=\ln x+\ln c_1\ \Rightarrow\ \frac{t}{t+1}=c_1x .</span></div>
-<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 1'deki ara adımlar</span><ul>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span> (dependent variable missing)</span>
+<div class="steps"><b>Adım 1</b><div><strong>Reduce the order.</strong> <span class="mx">y</span> itself does not appear, so let
+<div class="mathblock"><span class="mx d">y'=t\ \Longrightarrow\ y''=t'=\frac{dt}{dx}.</span></div>
+<div class="mathblock"><span class="mx d">xt'-t-t^2=0\ \Longrightarrow\ x\frac{dt}{dx}=t+t^2=t(1+t).</span></div></div>
+<b>Adım 2</b><div><strong>Separate and use partial fractions.</strong>
+<div class="mathblock"><span class="mx d">\frac{dt}{t(1+t)}=\frac{dx}{x}\ \Longrightarrow\ \left(\frac1t-\frac1{t+1}\right)dt=\frac{dx}{x}.</span></div></div>
+<b>Adım 3</b><div><strong>Integrate.</strong>
+<div class="mathblock"><span class="mx d">\ln|t|-\ln|t+1|=\ln|x|+\ln|C_1|\ \Longrightarrow\ \ln\left|\frac{t}{t+1}\right|=\ln|C_1x|\ \Longrightarrow\ \frac{t}{t+1}=C_1x .</span></div></div>
+<b>Adım 4</b><div><strong>Back-substitute <span class="mx">t=y'</span> and solve for <span class="mx">y'</span>.</strong>
+<div class="mathblock"><span class="mx d">\frac{y'}{y'+1}=C_1x\ \Rightarrow\ y'=C_1x(y'+1)\ \Rightarrow\ y'(1-C_1x)=C_1x\ \Rightarrow\ \frac{dy}{dx}=\frac{C_1x}{1-C_1x}=-\frac{C_1x}{C_1x-1}.</span></div></div>
+<b>Adım 5</b><div><strong>Rewrite the integrand and integrate.</strong>
+<div class="mathblock"><span class="mx d">y=-\int\frac{(C_1x-1)+1}{C_1x-1}\,dx=-\int\left(1+\frac1{C_1x-1}\right)dx=-x-\frac1{C_1}\ln|C_1x-1|+C_2 .</span></div></div></div>
+<span class="ansbox"><span class="mx">y=-x-\dfrac1{C_1}\ln|C_1x-1|+C_2\quad(C_1\neq0)</span></span>
+<div class="box tr"><span class="lab">Türkçe açıklama — ara adımlar</span><ul>
 <li><strong>Basit kesirler:</strong> <span class="mx">\frac{1}{t(1+t)}=\frac At+\frac B{1+t}</span> → <span class="mx">A(1+t)+Bt=1</span>. <span class="mx">t=0</span>: <span class="mx">A=1</span>; <span class="mx">t=-1</span>: <span class="mx">B=-1</span>.</li>
-<li><strong>Logaritmaları birleştirme:</strong> <span class="mx">\ln t-\ln(t+1)=\ln\frac{t}{t+1}</span>, sağda <span class="mx">\ln x+\ln c_1=\ln(c_1x)</span>. Sabiti <span class="mx">\ln c_1</span> biçiminde yazmak, iki tarafın üstelini alınca temiz bir çarpım verir.</li>
-<li><strong><span class="mx">t</span>'yi çekme:</strong> <span class="mx">t=c_1x(t+1)\Rightarrow t-c_1xt=c_1x\Rightarrow t=\frac{c_1x}{1-c_1x}</span>.</li>
-<li><strong>Son integral:</strong> Payı paydaya benzetmek için <span class="mx">c_1x=(c_1x-1)+1</span> yazıyoruz; kesir <span class="mx">1+\frac1{c_1x-1}</span>'e ayrılıyor. <span class="mx">\int\frac{dx}{c_1x-1}=\frac1{c_1}\ln|c_1x-1|</span> (içerinin türevi <span class="mx">c_1</span>, bu yüzden <span class="mx">\frac1{c_1}</span>).</li>
+<li><strong>Logaritmaları birleştirme:</strong> <span class="mx">\ln t-\ln(t+1)=\ln\frac{t}{t+1}</span>, sağda <span class="mx">\ln x+\ln C_1=\ln(C_1x)</span>. Sabiti <span class="mx">\ln C_1</span> biçiminde yazmak, iki tarafın üstelini alınca temiz bir çarpım verir.</li>
+<li><strong>Son integral:</strong> Payı paydaya benzetmek için <span class="mx">C_1x=(C_1x-1)+1</span> yazıyoruz; kesir <span class="mx">1+\frac1{C_1x-1}</span>'e ayrılıyor. <span class="mx">\int\frac{dx}{C_1x-1}=\frac1{C_1}\ln|C_1x-1|</span> (içerinin türevi <span class="mx">C_1</span>, bu yüzden <span class="mx">\frac1{C_1}</span>).</li>
 </ul></div>
-<p>Since <span class="mx">y'=t</span>, we denote</p>
-<div class="mathblock"><span class="mx d">\frac{y'}{y'+1}=c_1x\ \Rightarrow\ y'(1-c_1x)=c_1x\ \Rightarrow\ \frac{dy}{dx}=\frac{c_1x}{1-c_1x}\ \Rightarrow\ dy=-\frac{c_1x}{c_1x-1}\,dx .</span></div>
-<div class="mathblock"><span class="mx d">\int dy=-\int\frac{c_1x-1+1}{c_1x-1}\,dx=-\int\left(1+\frac1{c_1x-1}\right)dx .</span></div>
-<span class="ansbox"><span class="mx">y=-x-\dfrac1{c_1}\ln|c_1x-1|+c_2</span></span>
 <p><strong>Lost solutions.</strong> Dividing by <span class="mx">t(1+t)</span> assumed <span class="mx">t\neq0,-1</span>. <span class="mx">t=0</span> gives <span class="mx">y=c</span> (constants); <span class="mx">t=-1</span> gives <span class="mx">y=-x+c</span>. Both satisfy the equation (check: <span class="mx">y'=-1,\ y''=0</span>: <span class="mx">0+1-1=0</span>) and are not in the family above.</p>
 </div>
 <div class="box ex"><span class="lab">Example 2 — <span class="mx">xy''-y'=x^2\ (x&gt;0)</span></span>
@@ -75,13 +79,18 @@
 <p><span class="mx">y''</span>'yi <span class="mx">p</span> cinsinden yazmak için zincir kuralı: <span class="mx">y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=\frac{dp}{dy}\cdot p</span>. Ortaya çıkan denklemde yalnızca <span class="mx">y</span>, <span class="mx">p</span> ve <span class="mx">\frac{dp}{dy}</span> var: birinci mertebe. (Fizikte bu, enerjinin korunumu hesabına karşılık gelir: <span class="mx">y''=F(y)</span> denkleminde <span class="mx">p\,dp=F(y)\,dy</span> integrali "kinetik enerji = potansiyel enerji farkı" verir.)</p></div>
 <p>So <span class="mx">y''=p\dfrac{dp}{dy}</span> and the equation becomes first order in <span class="mx">p(y)</span>. After finding <span class="mx">p</span>, solve <span class="mx">\dfrac{dy}{dx}=p(y)</span> (separable).</p>
 </div>
-<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span></span>
-<p>Let <span class="mx">y'=p\Rightarrow y''=p\dfrac{dp}{dy}</span>. We have</p>
-<div class="mathblock"><span class="mx d">yp\frac{dp}{dy}-p^2=0\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln p=\ln y+\ln c_1\ \Rightarrow\ p=c_1y .</span></div>
-<p>So <span class="mx">y'=c_1y</span>, <span class="mx">\dfrac{dy}{dx}=c_1y</span>, <span class="mx">\dfrac{dy}y=c_1\,dx</span>, <span class="mx">\ln y=c_1x+\tilde c_2</span>, <span class="mx">y=e^{c_1x+\tilde c_2}</span>. With <span class="mx">e^{\tilde c_2}=c_2</span>:</p>
-<span class="ansbox"><span class="mx">y=c_2e^{c_1x}</span></span>
-<p>(Dividing by <span class="mx">p</span> loses <span class="mx">p=0</span>, i.e. <span class="mx">y=c</span>; it is already in the family with <span class="mx">c_1=0</span>.)</p>
-<p><em>Kısa yol (bölüm kuralını tanımak):</em> <span class="mx">\big(\frac{y'}{y}\big)'=\frac{yy''-(y')^2}{y^2}</span>. Denklem bu payın sıfır olduğunu söylüyor, yani <span class="mx">\frac{y'}{y}=c_1</span>, <span class="mx">(\ln y)'=c_1</span>, <span class="mx">y=c_2e^{c_1x}</span>. Sol taraf tanıdık bir türeve benziyorsa bu yol çok hızlı.</p>
+<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span> (independent variable missing)</span>
+<div class="steps"><b>Adım 1</b><div><strong>Reduce the order.</strong> <span class="mx">x</span> does not appear, so let <span class="mx">y'=p</span> and treat <span class="mx">p</span> as a function of <span class="mx">y</span>:
+<div class="mathblock"><span class="mx d">y'=p\ \Longrightarrow\ y''=\frac{dp}{dx}=\frac{dp}{dy}\frac{dy}{dx}=p\frac{dp}{dy}.</span></div></div>
+<b>Adım 2</b><div><strong>Substitute and factor.</strong>
+<div class="mathblock"><span class="mx d">y\Big(p\frac{dp}{dy}\Big)-p^2=0\ \Longrightarrow\ p\Big(y\frac{dp}{dy}-p\Big)=0 .</span></div></div>
+<b>Adım 3</b><div><strong>For <span class="mx">p\neq0</span>: separate and integrate.</strong>
+<div class="mathblock"><span class="mx d">y\frac{dp}{dy}=p\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln|p|=\ln|y|+\ln|C_1|\ \Rightarrow\ p=C_1y .</span></div></div>
+<b>Adım 4</b><div><strong>Back-substitute <span class="mx">p=\frac{dy}{dx}</span> and separate again.</strong>
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}=C_1y\ \Rightarrow\ \frac{dy}{y}=C_1\,dx\ \Rightarrow\ \ln|y|=C_1x+\ln|C_2|\ \Rightarrow\ y=C_2e^{C_1x}.</span></div></div>
+<b>Adım 5</b><div><strong>The case <span class="mx">p=0</span>.</strong> It gives constant solutions <span class="mx">y=C_2</span>, which are already in the family (take <span class="mx">C_1=0</span>).</div></div>
+<span class="ansbox"><span class="mx">y=C_2e^{C_1x}</span></span>
+<p class="trn"><em>Kısa yol (bölüm kuralını tanımak):</em> <span class="mx">\big(\frac{y'}{y}\big)'=\frac{yy''-(y')^2}{y^2}</span>. Denklem bu payın sıfır olduğunu söylüyor, yani <span class="mx">\frac{y'}{y}=C_1</span>, <span class="mx">(\ln y)'=C_1</span>, <span class="mx">y=C_2e^{C_1x}</span>. Sol taraf tanıdık bir türeve benziyorsa bu yol çok hızlı. Asıl yöntemde ise kilit adım <span class="mx">y''=p\frac{dp}{dy}</span> (zincir kuralı); <span class="mx">y''=\frac{dp}{dx}</span> yazarsan <span class="mx">x</span>, <span class="mx">y</span>, <span class="mx">p</span> karışır.</p>
 </div>
 <div class="box ex"><span class="lab">Example 5 — <span class="mx">yy''+(y')^2=0</span></span>
 <p><span class="mx">yp\dfrac{dp}{dy}+p^2=0\Rightarrow\dfrac{dp}p=-\dfrac{dy}y\Rightarrow p=\dfrac{c_1}y</span>. Then <span class="mx">y\,dy=c_1\,dx\Rightarrow\frac{y^2}2=c_1x+c</span>.</p>

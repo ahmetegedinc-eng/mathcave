@@ -96,7 +96,15 @@
 <div class="mathblock"><span class="mx d">\mathcal L^{-1}\Big\{\frac1{(s-a)^{n+1}}\Big\}=e^{at}\frac{t^n}{n!}</span></div>
 <p><span class="mx">\frac1{s^2+a^2}\to\frac1a\sin at</span>, <span class="mx">\ \frac s{s^2+a^2}\to\cos at</span>, <span class="mx">\ \frac1{s^2-a^2}\to\frac1a\sinh at</span>, <span class="mx">\ \frac s{s^2-a^2}\to\cosh at</span>. Linear. No real factors: complete the square and write the numerator with <span class="mx">s-a</span>: <span class="mx">\ \frac{s-a}{(s-a)^2+b^2}\to e^{at}\cos bt</span>, <span class="mx">\ \frac1{(s-a)^2+b^2}\to\frac1be^{at}\sin bt</span>.</p>
 </div>
-<div class="box note"><span class="lab">24 · Integrals you will need</span>
+<div class="box def"><span class="lab">24 · IVP by the Laplace transform</span>
+<p>Transform → insert <span class="mx">y(0),y'(0)</span> → solve for <span class="mx">Y(s)</span> → partial fractions / complete the square → invert.</p>
+<div class="mathblock"><span class="mx d">y''+by'+cy=g\ \Rightarrow\ Y=\frac{(s+b)\,y(0)+y'(0)+G(s)}{s^2+bs+c}</span></div>
+<p>Over <span class="mx">s^2+b^2</span> the numerator is <span class="mx">Bs+C</span>. Only powers of <span class="mx">s-a</span>: do not combine, invert directly.</p></div>
+<div class="box def"><span class="lab">25 · Systems of linear equations</span>
+<p><strong>Elimination:</strong> differentiate/multiply so that one unknown cancels; solve; find the other by <strong>substitution</strong>. <strong>Determinant method</strong> (<span class="mx">D=\frac d{dt}</span>, constant coefficients), <span class="mx">\ L_1x+L_2y=g_1,\ L_3x+L_4y=g_2</span>:</p>
+<div class="mathblock"><span class="mx d">\Delta x=\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix},\qquad\Delta y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix},\qquad\Delta=\begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}</span></div>
+<p>Operators act on <span class="mx">g_1,g_2</span>: <span class="mx">(D-1)(-1)=1</span>. Number of constants = order of <span class="mx">\Delta</span>; if you have more, relate them through the system.</p></div>
+<div class="box note"><span class="lab">26 · Integrals you will need</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span>, <span class="mx">\;\int\tan x\,dx=-\ln|\cos x|</span>, <span class="mx">\;\int\cot x\,dx=\ln|\sin x|</span> <span class="mx">\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|</span>, <span class="mx">\;\int\frac{dx}{\sqrt{1+x^2}}=\ln\big(x+\sqrt{1+x^2}\big)</span> <span class="mx">\int xe^{ax}dx=\left(\frac xa-\frac1{a^2}\right)e^{ax}</span>, <span class="mx">\;\int x^2e^xdx=(x^2-2x+2)e^x</span>, <span class="mx">\;\int\frac{\ln x}{x^2}dx=-\frac{\ln x+1}{x}</span></p>
 </div>
 </div>

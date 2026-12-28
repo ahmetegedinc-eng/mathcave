@@ -482,6 +482,15 @@
       "eklendi": "2026-12-19"
     },
     {
+      "id": "uyg3",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "hafta": 13,
+      "islendi": "2026-12-25",
+      "eklendi": "2026-12-28"
+    },
+    {
       "id": "past",
       "bolum": "vizeler",
       "sinav": "1v",

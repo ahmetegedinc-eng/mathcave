@@ -425,6 +425,66 @@
       "eklendi": "2026-12-19"
     },
     {
+      "id": "u18",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 13,
+      "islendi": "2026-12-25",
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "t18a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "t18b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "t18c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "u19",
+      "bolum": "notlar",
+      "sinav": "2v",
+      "gizli": false,
+      "hafta": 13,
+      "islendi": "2026-12-25",
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "t19a",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "t19b",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-28"
+    },
+    {
+      "id": "t19c",
+      "bolum": "testler",
+      "sinav": "2v",
+      "gizli": false,
+      "eklendi": "2026-12-28"
+    },
+    {
       "id": "p2016",
       "bolum": "vizeler",
       "sinav": "1v",

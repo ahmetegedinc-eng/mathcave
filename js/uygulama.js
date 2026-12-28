@@ -2371,7 +2371,7 @@ const NOT_BOLUMLERI = BOLUMLER.filter((b) => b.a !== "vizeler");
             const harf = zorlukHarfli ? t.z[0] : String.fromCharCode(65 + i);
             return `<a class="bh-test ${ZORLUK_SINIF[t.z] || ""}${yapildi ? " yapildi" : ""}" href="${dersYolu(d, "testler", t.id)}" title="${kacis(t.ad)}${t.z ? " · " + t.z : ""}${yapildi ? " · çözüldü" : ""}">${harf}</a>`;
           }).join("")}</span>`
-        : g.not ? `<span class="bh-az">test yakında</span>` : "";
+        : g.not && !/^uyg/.test(g.not.id) ? `<span class="bh-az">test yakında</span>` : ""; // uyg…: derste çözülen sorular, testi olmaz
       return `<li class="bh-satir">
         <span class="bh-nokta${bitti ? " bitti" : ""}" aria-hidden="true"></span>
         <span class="bh-konu"><a class="bh-konu-bag" href="${hedef}"><span class="bh-ders-ad">${kacis(kisaDers(d))}</span>${kacis(ad)}</a>${bolumler.length

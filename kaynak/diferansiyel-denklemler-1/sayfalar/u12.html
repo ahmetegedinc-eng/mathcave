@@ -43,19 +43,21 @@
 <div class="mathblock"><span class="mx d">a_0x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)+a_1x\cdot\frac1x\frac{dy}{dt}+a_2y=g(t),\qquad g(t)=F(e^t),</span></div>
 <div class="mathblock"><span class="mx d">a_0\frac{d^2y}{dt^2}+(a_1-a_0)\frac{dy}{dt}+a_2y=g(t)\qquad(3)</span></div>
 <p>which is a linear differential equation with <strong>constant coefficients</strong>.</p>
-<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3</span></span>
-<p>The variable coefficients are <span class="mx">x^2,\ -2x,\ 2</span>: this is a Cauchy–Euler equation (<span class="mx">a_0=1,\ a_1=-2,\ a_2=2</span>).</p>
-<p>Let <span class="mx">x=e^t\Rightarrow t=\ln x</span>. We have</p>
-<div class="mathblock"><span class="mx d">x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-2x\cdot\frac1x\frac{dy}{dt}+2y=(e^t)^3\ \Longrightarrow\ \frac{d^2y}{dt^2}-3\frac{dy}{dt}+2y=e^{3t},</span></div>
-<p>a linear D.E. in <span class="mx">t</span>. <span class="mx">y(t)=y_c(t)+y_p(t)=u(t)+v(t)</span>.</p>
-<p><em>Katsayılar nereden geldi?</em> (3)'e göre <span class="mx">\dot y</span>'nin katsayısı <span class="mx">a_1-a_0=-2-1=-3</span>; <span class="mx">y</span>'nin katsayısı <span class="mx">a_2=2</span>. Sağ taraf <span class="mx">x^3=(e^t)^3=e^{3t}</span>.</p>
-<p><strong><span class="mx">y_c(t)</span>:</strong> <span class="mx">u''-3u'+2u=0\Rightarrow m^2-3m+2=0\Rightarrow m_1=1,\ m_2=2</span>: <span class="mx">y_c(t)=c_1e^t+c_2e^{2t}</span>.</p>
-<p><strong><span class="mx">y_p(t)</span>:</strong> assume <span class="mx">v(t)=Ae^{3t}</span> (UC, no overlap). <span class="mx">v'=3Ae^{3t},\ v''=9Ae^{3t}</span>:</p>
-<div class="mathblock"><span class="mx d">9Ae^{3t}-3\cdot3Ae^{3t}+2Ae^{3t}=e^{3t}\ \Rightarrow\ 2A=1,\ A=\tfrac12,\qquad y_p=\tfrac12e^{3t}.</span></div>
-<p>The general solution is <span class="mx">y(t)=c_1e^t+c_2e^{2t}+\frac12e^{3t}</span>. Since <span class="mx">t=\ln x</span>, <span class="mx">x=e^t</span>, we denote</p>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3\ (x&gt;0)</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Recognise the type.</strong> The coefficients are <span class="mx">x^2,\ -2x,\ 2</span>: the power of <span class="mx">x</span> matches the order of the derivative, so this is a Cauchy–Euler equation (<span class="mx">a_0=1,\ a_1=-2,\ a_2=2</span>).</div>
+<b>Adım 2</b><div><strong>Substitute <span class="mx">x=e^t</span> (<span class="mx">t=\ln x</span>).</strong> Then
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}=\frac1x\frac{dy}{dt},\qquad \frac{d^2y}{dx^2}=\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right),\qquad x^3=(e^t)^3=e^{3t}.</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-2x\cdot\frac1x\frac{dy}{dt}+2y&amp;=e^{3t}\\ \frac{d^2y}{dt^2}-\frac{dy}{dt}-2\frac{dy}{dt}+2y&amp;=e^{3t}\\ \frac{d^2y}{dt^2}-3\frac{dy}{dt}+2y&amp;=e^{3t},\end{aligned}</span></div>
+a linear equation with constant coefficients in <span class="mx">t</span>.
+<p class="trn"><em>Katsayılar nereden geldi?</em> <span class="mx">\dot y</span>'nin katsayısı <span class="mx">a_1-a_0=-2-1=-3</span>; <span class="mx">y</span>'nin katsayısı <span class="mx">a_2=2</span>. Sağ taraf <span class="mx">x^3=(e^t)^3=e^{3t}</span>.</p></div>
+<b>Adım 3</b><div><strong><span class="mx">y_c(t)</span>.</strong> <span class="mx">m^2-3m+2=(m-1)(m-2)=0\Rightarrow m_1=1,\ m_2=2</span>:
+<div class="mathblock"><span class="mx d">y_c(t)=c_1e^t+c_2e^{2t}.</span></div></div>
+<b>Adım 4</b><div><strong><span class="mx">y_p(t)</span> by UC.</strong> <span class="mx">e^{3t}</span> is not in <span class="mx">y_c</span> (<span class="mx">m=3</span> is not a root), so <span class="mx">y_p=Ae^{3t}</span>, <span class="mx">y_p'=3Ae^{3t}</span>, <span class="mx">y_p''=9Ae^{3t}</span>:
+<div class="mathblock"><span class="mx d">9Ae^{3t}-3(3Ae^{3t})+2Ae^{3t}=2Ae^{3t}=e^{3t}\ \Rightarrow\ A=\tfrac12,\qquad y_p(t)=\tfrac12e^{3t}.</span></div></div>
+<b>Adım 5</b><div><strong>Back to <span class="mx">x</span>.</strong> <span class="mx">y(t)=c_1e^t+c_2e^{2t}+\frac12e^{3t}</span>, and <span class="mx">e^t=x</span>, <span class="mx">e^{2t}=x^2</span>, <span class="mx">e^{3t}=x^3</span>.</div></div>
 <span class="ansbox"><span class="mx">y(x)=c_1x+c_2x^2+\dfrac12x^3</span></span>
-<p>— the same answer as Topic 11, Example 4, where this equation was solved by variation of parameters.</p>
-<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">x</span>'e dönüş ve kontrol</span><p><span class="mx">e^t=x</span>, <span class="mx">e^{2t}=(e^t)^2=x^2</span>, <span class="mx">e^{3t}=x^3</span>. Cevabı denklemde kontrol etmek kolay: <span class="mx">y_p=\frac12x^3</span> için <span class="mx">y_p'=\frac32x^2</span>, <span class="mx">y_p''=3x</span>; <span class="mx">x^2\cdot3x-2x\cdot\frac32x^2+2\cdot\frac12x^3=3x^3-3x^3+x^3=x^3</span> ✓. Sınavda vaktin varsa <span class="mx">y_p</span>'yi böyle yerine koyup kontrol et; Cauchy–Euler'de bu çok hızlı.</p></div>
+<p>The same answer as Topic 11, Example 4, where this equation was solved by variation of parameters.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — kontrol</span><p><span class="mx">y_p=\frac12x^3</span> için <span class="mx">y_p'=\frac32x^2</span>, <span class="mx">y_p''=3x</span>; <span class="mx">x^2\cdot3x-2x\cdot\frac32x^2+2\cdot\frac12x^3=3x^3-3x^3+x^3=x^3</span> ✓. Sınavda vaktin varsa <span class="mx">y_p</span>'yi böyle yerine koyup kontrol et; Cauchy–Euler'de bu çok hızlı.</p></div>
 </div>
 <p class="trn">Örnek 1'in yol haritası: (1) <span class="mx">x=e^t</span> yaz, (2) <span class="mx">x^ky^{(k)}</span> terimlerini <span class="mx">t</span>-türevleriyle değiştir, (3) sabit katsayılı denklemi çöz, (4) <span class="mx">t=\ln x</span> ile geri dön. Aşağıdaki operatör kısa yolu (1)–(2)'yi tek satıra indiriyor.</p>
 <div class="box thm"><span class="lab">Remark (lecture) — the operators <span class="mx">D</span> and <span class="mx">D_1</span></span>
@@ -135,20 +137,28 @@
 <p>(<span class="mx">y_p=At+B</span> için <span class="mx">y_p''=0</span>; denklem <span class="mx">0-(At+B)=t</span>. Katsayıları eşitle: <span class="mx">t</span>: <span class="mx">-A=1</span>, sabit: <span class="mx">-B=0</span>. Geri dönüş: <span class="mx">e^{-t}=\frac1x</span>, <span class="mx">-t=-\ln x</span>.)</p>
 <span class="ansbox"><span class="mx">y=c_1x+\dfrac{c_2}{x}-\ln x</span></span>
 </div>
-<div class="box ex"><span class="lab">Example 6 (lecture, at home) — solve <span class="mx">x^2y''-3xy'+3y=2x^4e^x</span></span>
-<p><strong>Homogeneous part.</strong> <span class="mx">m(m-1)-3m+3=m^2-4m+3=(m-1)(m-3)</span>, so <span class="mx">y_c=c_1x+c_2x^3</span>. (In <span class="mx">t</span> the equation is <span class="mx">y_{tt}-4y_t+3y=2e^{4t}e^{e^t}</span>; the right side is not a UC function of <span class="mx">t</span>, so UC is out.)</p>
-<p><strong>Particular solution: variation of parameters in <span class="mx">x</span>.</strong> Divide by <span class="mx">x^2</span>: <span class="mx">y''-\frac3xy'+\frac3{x^2}y=2x^2e^x</span>, so <span class="mx">f=2x^2e^x</span>. <span class="mx">y_1=x,\ y_2=x^3</span>, <span class="mx">W=x\cdot3x^2-1\cdot x^3=2x^3</span>.</p>
-<div class="mathblock"><span class="mx d">v_1'=-\frac{y_2f}{W}=-\frac{x^3\cdot2x^2e^x}{2x^3}=-x^2e^x\ \Rightarrow\ v_1=-(x^2-2x+2)e^x,</span></div>
-<div class="mathblock"><span class="mx d">v_2'=\frac{y_1f}{W}=\frac{x\cdot2x^2e^x}{2x^3}=e^x\ \Rightarrow\ v_2=e^x .</span></div>
-<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 6'da neler yapıldı?</span><ul>
+<div class="box ex"><span class="lab">Example 6 (lecture, at home) — solve <span class="mx">x^2y''-3xy'+3y=2x^4e^x\ (x&gt;0)</span></span>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span> via <span class="mx">x=e^t</span>.</strong> The homogeneous equation becomes
+<div class="mathblock"><span class="mx d">\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-3\frac{dy}{dt}+3y=0\ \Longrightarrow\ \frac{d^2y}{dt^2}-4\frac{dy}{dt}+3y=0,</span></div>
+<span class="mx">m^2-4m+3=(m-1)(m-3)=0\Rightarrow m=1,3</span>. So <span class="mx">y_c(t)=c_1e^t+c_2e^{3t}</span>, that is
+<div class="mathblock"><span class="mx d">y_c(x)=c_1x+c_2x^3 .</span></div></div>
+<b>Adım 2</b><div><strong>Why not UC?</strong> In <span class="mx">t</span> the right side is <span class="mx">2e^{4t}e^{e^t}</span>, not a UC function. So use variation of parameters directly in <span class="mx">x</span>, with <span class="mx">y_1=x</span>, <span class="mx">y_2=x^3</span>.</div>
+<b>Adım 3</b><div><strong>Standard form.</strong> Divide by <span class="mx">x^2</span>:
+<div class="mathblock"><span class="mx d">y''-\frac3xy'+\frac3{x^2}y=2x^2e^x\qquad(f=2x^2e^x).</span></div></div>
+<b>Adım 4</b><div><strong>System, Wronskian, Cramer.</strong> <span class="mx">y_p=v_1x+v_2x^3</span>:
+<div class="mathblock"><span class="mx d">\begin{cases}x\,v_1'+x^3\,v_2'=0\\ 1\cdot v_1'+3x^2\,v_2'=2x^2e^x\end{cases}\qquad W=\begin{vmatrix}x&amp;x^3\\1&amp;3x^2\end{vmatrix}=3x^3-x^3=2x^3 .</span></div>
+<div class="mathblock"><span class="mx d">v_1'=\frac1W\begin{vmatrix}0&amp;x^3\\2x^2e^x&amp;3x^2\end{vmatrix}=\frac{-2x^5e^x}{2x^3}=-x^2e^x,\qquad v_2'=\frac1W\begin{vmatrix}x&amp;0\\1&amp;2x^2e^x\end{vmatrix}=\frac{2x^3e^x}{2x^3}=e^x .</span></div></div>
+<b>Adım 5</b><div><strong>Integrate.</strong> <span class="mx">v_1</span> needs integration by parts twice:
+<div class="mathblock"><span class="mx d">\begin{aligned}v_1&amp;=-\int x^2e^x\,dx=-\Big[x^2e^x-2\int xe^x\,dx\Big]=-\big[x^2e^x-2(xe^x-e^x)\big]=(-x^2+2x-2)e^x,\\ v_2&amp;=\int e^x\,dx=e^x .\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>Build <span class="mx">y_p</span>.</strong>
+<div class="mathblock"><span class="mx d">y_p=(-x^2+2x-2)e^x\cdot x+e^x\cdot x^3=(-x^3+2x^2-2x+x^3)e^x=(2x^2-2x)e^x .</span></div></div></div>
+<span class="ansbox"><span class="mx">y=c_1x+c_2x^3+(2x^2-2x)e^x</span></span>
+<div class="box tr"><span class="lab">Türkçe açıklama — bu örnekte dikkat edilecekler</span><ul>
 <li><strong>Neden <span class="mx">x</span>'te?</strong> <span class="mx">t</span>'ye geçince sağ taraf <span class="mx">2e^{4t}e^{e^t}</span> gibi çirkin bir şey oluyor; UC çalışmaz. Ama homojen kısmın çözümlerini (<span class="mx">x,\ x^3</span>) zaten bulduk, parametrelerin değişimi doğrudan <span class="mx">x</span>'te uygulanabilir.</li>
-<li><strong>Önce böl:</strong> Parametrelerin değişimi formülü baş katsayı 1 iken geçerli; <span class="mx">x^2</span>'ye bölünce <span class="mx">f=\frac{2x^4e^x}{x^2}=2x^2e^x</span>.</li>
-<li><strong>Formüller (2. mertebe):</strong> <span class="mx">v_1'=-\frac{y_2f}{W}</span>, <span class="mx">v_2'=\frac{y_1f}{W}</span>, <span class="mx">W=y_1y_2'-y_1'y_2</span>.</li>
-<li><strong>Kısmi integrasyon:</strong> <span class="mx">\int x^2e^xdx</span>: türev sütunu <span class="mx">x^2\to2x\to2\to0</span>, integral sütunu hep <span class="mx">e^x</span>, işaretler <span class="mx">+,-,+</span>: <span class="mx">x^2e^x-2xe^x+2e^x=(x^2-2x+2)e^x</span>.</li>
-<li><strong>Birleştirme:</strong> <span class="mx">y_p=v_1y_1+v_2y_2=-(x^2-2x+2)e^x\cdot x+e^x\cdot x^3</span>; <span class="mx">-x^3+x^3</span> gider, <span class="mx">(2x^2-2x)e^x</span> kalır.</li>
+<li><strong>Önce böl:</strong> Parametrelerin değişimi formülü baş katsayı 1 iken geçerli; <span class="mx">x^2</span>'ye bölünce <span class="mx">f=\frac{2x^4e^x}{x^2}=2x^2e^x</span>. Bölmeyi unutmak en sık hata.</li>
+<li><strong>Kısmi integrasyon (tablo yöntemi):</strong> türev sütunu <span class="mx">x^2\to2x\to2\to0</span>, integral sütunu hep <span class="mx">e^x</span>, işaretler <span class="mx">+,-,+</span>: <span class="mx">\int x^2e^xdx=(x^2-2x+2)e^x</span>.</li>
+<li><strong>Birleştirme:</strong> <span class="mx">-x^3+x^3</span> gider, <span class="mx">(2x^2-2x)e^x=2x(x-1)e^x</span> kalır.</li>
 </ul></div>
-<div class="mathblock"><span class="mx d">y_p=-x(x^2-2x+2)e^x+x^3e^x=(2x^2-2x)e^x .</span></div>
-<span class="ansbox"><span class="mx">y=c_1x+c_2x^3+2x(x-1)e^x</span></span>
 </div>
 <div class="box prac"><span class="lab">Practice — Right-hand sides</span>
 <div class="pq"><span class="no">F1.</span>Find a particular solution of <span class="mx">x^2y''+xy'-y=x^2</span>. <span class="lv e">Easy</span>

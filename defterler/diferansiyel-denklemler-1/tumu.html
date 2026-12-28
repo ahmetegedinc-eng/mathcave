@@ -272,6 +272,21 @@ table.dec td{text-align:left}
 <a class="l2 tm" href="#t17a">Test 17A · Orta</a>
 <a class="l2 th" href="#t17b">Test 17B · Zor</a>
 <a class="l2 te" href="#t17c">Test 17C · Kolay</a>
+<a class="l0" href="#u18">18. IVPs by the Laplace Transform</a>
+<a class="l1" href="#u18-yol">The method</a>
+<a class="l1" href="#u18-bir">First order</a>
+<a class="l1" href="#u18-iki">Second order, homogeneous</a>
+<a class="l1" href="#u18-sag">Nonhomogeneous</a>
+<a class="l2 tm" href="#t18a">Test 18A · Orta</a>
+<a class="l2 th" href="#t18b">Test 18B · Zor</a>
+<a class="l2 te" href="#t18c">Test 18C · Kolay</a>
+<a class="l0" href="#u19">19. Systems of Linear Equations</a>
+<a class="l1" href="#u19-tanim">What is a system?</a>
+<a class="l1" href="#u19-yok">Elimination method</a>
+<a class="l1" href="#u19-det">Determinant method</a>
+<a class="l2 tm" href="#t19a">Test 19A · Orta</a>
+<a class="l2 th" href="#t19b">Test 19B · Zor</a>
+<a class="l2 te" href="#t19c">Test 19C · Kolay</a>
 <a class="l0" href="#d1">Deneme Vizeleri</a>
 <a class="l3" href="#d1">Deneme Vizesi 1</a>
 <a class="l3" href="#d2">Deneme Vizesi 2</a>
@@ -1577,8 +1592,14 @@ The <span class="mx">x</span>-terms cancel (that is exactly what the factor <spa
 <div class="box tr"><span class="lab">Türkçe açıklama — UC kümesi ne demek?</span>
 <p><span class="mx">f</span>'nin türevlerini art arda al. Ortaya çıkan her türev, birkaç "temel" fonksiyonun doğrusal birleşimidir. Bu temel fonksiyonların (ve <span class="mx">f</span>'nin kendisinin) kümesi UC kümesidir. Tahminimiz bu kümenin elemanlarının bilinmeyen katsayılı toplamı olacak; çünkü <span class="mx">y_p</span>'yi denkleme koyunca bu fonksiyonların hepsi ortaya çıkabilir.</p>
 <p>Ör. <span class="mx">x^2</span>'nin türevleri <span class="mx">2x</span>, <span class="mx">2</span>, <span class="mx">0</span>: temel fonksiyonlar <span class="mx">x^2,\ x,\ 1</span>. <span class="mx">\sin 3x</span>'in türevleri <span class="mx">3\cos3x</span>, <span class="mx">-9\sin3x</span>, …: temel fonksiyonlar <span class="mx">\sin3x,\ \cos3x</span>.</p></div>
-<div class="box ex"><span class="lab">Example (lecture) — <span class="mx">f(x)=x^3</span></span>
-<p><span class="mx">f'=3x^2</span>, <span class="mx">f''=6x</span>, <span class="mx">f'''=6</span>, <span class="mx">f^{(4)}=0</span>. The functions appearing (up to constants) are <span class="mx">x^3,x^2,x,1</span>. UC set: <span class="ansbox"><span class="mx">\{x^3,x^2,x,1\}</span></span></p>
+<div class="box ex"><span class="lab">Example (lecture) — UC set of <span class="mx">f(x)=x^3</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Differentiate until the derivatives stop producing new functions.</strong>
+<div class="mathblock"><span class="mx d">f=x^3,\qquad f'=3x^2,\qquad f''=6x,\qquad f'''=6,\qquad f^{(4)}=0 .</span></div></div>
+<b>Adım 2</b><div><strong>Drop the constant coefficients.</strong> The functions that appear are <span class="mx">x^3,\ x^2,\ x,\ 1</span>. From <span class="mx">f^{(4)}</span> on, everything is <span class="mx">0</span>, so nothing new appears.</div>
+<b>Adım 3</b><div><strong>Collect them.</strong> They are linearly independent, so they form the UC set:
+<div class="mathblock"><span class="mx d">S=\{x^3,\ x^2,\ x,\ 1\}.</span></div></div></div>
+<span class="ansbox"><span class="mx">S=\{x^3,x^2,x,1\}</span></span>
+<p class="trn">Kural: <span class="mx">x^n</span>'in UC kümesi <span class="mx">\{x^n,x^{n-1},\dots,x,1\}</span>, yani <span class="mx">n+1</span> eleman. Bu yüzden <span class="mx">f=x^3</span> için deneme çözümü <span class="mx">Ax^3+Bx^2+Cx+D</span> olur. Sabit terimi (<span class="mx">1</span>) unutmak çok sık yapılan bir hata.</p>
 </div>
 <div class="box ex"><span class="lab">Example — <span class="mx">f(x)=x^2e^{x}</span></span>
 <div class="mathblock"><span class="mx d">\begin{aligned}f'&=2xe^x+x^2e^x=(x^2+2x)e^x,\\ f''&=(2x+2)e^x+(x^2+2x)e^x=(x^2+4x+2)e^x,\\ f'''&=(2x+4)e^x+(x^2+4x+2)e^x=(x^2+6x+6)e^x .\end{aligned}</span></div>
@@ -1684,6 +1705,29 @@ From the second equation <span class="mx">B=-2C</span>. Into the first: <span cl
 <div class="mathblock"><span class="mx d">(16C+2\cdot8C-3\cdot4C)e^{2x}=20Ce^{2x}=3e^{2x}\ \Rightarrow\ C=\tfrac3{20}.</span></div></div></div>
 <span class="ansbox"><span class="mx">y=c_1+c_2x+c_3e^x+c_4e^{-3x}-\dfrac{x^3}{18}-\dfrac{x^2}{9}+\dfrac{3}{20}e^{2x}</span></span>
 <p class="trn"><span class="mx">m=0</span> kökü <span class="mx">y_c</span>'ye <span class="mx">1</span> (ve çift kök olduğu için <span class="mx">x</span>) verir. Polinom sağ tarafta bu yüzden çakışma çok sık olur: denklemde <span class="mx">y</span> terimi yoksa (<span class="mx">m=0</span> kök), polinom tahminini <span class="mx">x</span> ile çarpmayı unutma.</p>
+</div>
+<div class="box ex"><span class="lab">Example 6b (notebook) — three-part superposition: <span class="mx">y''-3y'+2y=x^2+2+e^x-\cos2x</span></span>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span>.</strong> <span class="mx">m^2-3m+2=(m-1)(m-2)=0\Rightarrow m_1=1,\ m_2=2</span>:
+<div class="mathblock"><span class="mx d">y_c=c_1e^x+c_2e^{2x}.</span></div></div>
+<b>Adım 2</b><div><strong>Split the right side</strong> into three UC parts and write <span class="mx">y_p=y_{1p}+y_{2p}+y_{3p}</span>:
+<ul>
+<li><span class="mx">g_1=x^2+2</span>: UC set <span class="mx">\{x^2,x,1\}</span>. None of these is in <span class="mx">y_c</span>, so <span class="mx">y_{1p}=Ax^2+Bx+C</span>.</li>
+<li><span class="mx">g_2=e^x</span>: UC set <span class="mx">\{e^x\}</span>, but <span class="mx">e^x</span> is in <span class="mx">y_c</span> (<span class="mx">m=1</span> is a simple root). Multiply by <span class="mx">x</span>: <span class="mx">y_{2p}=Dxe^x</span>.</li>
+<li><span class="mx">g_3=-\cos2x</span>: UC set <span class="mx">\{\cos2x,\sin2x\}</span>, not in <span class="mx">y_c</span>: <span class="mx">y_{3p}=E\cos2x+F\sin2x</span>.</li>
+</ul></div>
+<b>Adım 3</b><div><strong><span class="mx">y_{1p}=Ax^2+Bx+C</span> for <span class="mx">x^2+2</span>.</strong> <span class="mx">y_{1p}'=2Ax+B</span>, <span class="mx">y_{1p}''=2A</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}2A-3(2Ax+B)+2(Ax^2+Bx+C)&amp;=x^2+2\\ 2Ax^2+(-6A+2B)x+(2A-3B+2C)&amp;=x^2+2 .\end{aligned}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}x^2:&amp;\quad 2A=1\ \Rightarrow\ A=\tfrac12,\\ x:&amp;\quad -6A+2B=0\ \Rightarrow\ 2B=3\ \Rightarrow\ B=\tfrac32,\\ 1:&amp;\quad 2A-3B+2C=2\ \Rightarrow\ 1-\tfrac92+2C=2\\ &amp;\quad \Rightarrow\ 2C=\tfrac{11}2\ \Rightarrow\ C=\tfrac{11}4 .\end{aligned}</span></div>
+So <span class="mx">y_{1p}=\frac12x^2+\frac32x+\frac{11}4</span>.</div>
+<b>Adım 4</b><div><strong><span class="mx">y_{2p}=Dxe^x</span> for <span class="mx">e^x</span>.</strong> <span class="mx">y_{2p}'=D(x+1)e^x</span>, <span class="mx">y_{2p}''=D(x+2)e^x</span>:
+<div class="mathblock"><span class="mx d">D\big[(x+2)-3(x+1)+2x\big]e^x=D(-1)e^x=e^x\ \Rightarrow\ D=-1 .</span></div>
+The <span class="mx">x</span>-terms cancel (<span class="mx">x-3x+2x=0</span>), exactly as they must when <span class="mx">e^x</span> solves the homogeneous equation. So <span class="mx">y_{2p}=-xe^x</span>.</div>
+<b>Adım 5</b><div><strong><span class="mx">y_{3p}=E\cos2x+F\sin2x</span> for <span class="mx">-\cos2x</span>.</strong> <span class="mx">y_{3p}'=-2E\sin2x+2F\cos2x</span>, <span class="mx">y_{3p}''=-4E\cos2x-4F\sin2x</span>:
+<div class="mathblock"><span class="mx d">\begin{gathered}(-4E\cos2x-4F\sin2x)-3(-2E\sin2x+2F\cos2x)\\+2(E\cos2x+F\sin2x)=-\cos2x\\ (-2E-6F)\cos2x+(6E-2F)\sin2x=-\cos2x .\end{gathered}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}\sin2x:&amp;\quad 6E-2F=0\ \Rightarrow\ F=3E,\\ \cos2x:&amp;\quad -2E-6(3E)=-1\ \Rightarrow\ -20E=-1\ \Rightarrow\ E=\tfrac1{20},\quad F=\tfrac3{20}.\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>General solution</strong> <span class="mx">y=y_c+y_{1p}+y_{2p}+y_{3p}</span>.</div></div>
+<span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+\dfrac{x^2}2+\dfrac{3x}2+\dfrac{11}4-xe^x+\dfrac1{20}\cos2x+\dfrac3{20}\sin2x</span></span>
+<p class="trn">Süperpozisyonda her parçayı <strong>ayrı ayrı</strong> çöz: her biri için kendi UC kümesini yaz, <span class="mx">y_c</span> ile çakışıyor mu diye ayrı ayrı bak. Burada yalnızca <span class="mx">e^x</span> parçası çakışıyor, o yüzden <span class="mx">x</span> ile çarpılan yalnızca o. Polinom ve trigonometrik parçalar olduğu gibi kalıyor.</p>
 </div>
 
 <div class="box ex"><span class="lab">Example 7 — polynomial right side: <span class="mx">y''-y'-2y=4x^2</span></span>
@@ -1844,26 +1888,28 @@ From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span 
 </div>
 <p class="trn">Önceki derste fonksiyonlara <span class="mx">u_1,u_2</span>, sonraki derste <span class="mx">v_1,v_2</span> dendi; ikisi aynı şey. Aşağıda her örnek kendi gösterimini koruyor.</p>
 <div class="box ex"><span class="lab">Example 1 (lecture) — find the general solution of <span class="mx">\dfrac{d^2y}{dx^2}+y=\tan x</span></span>
-<p><span class="mx">y(x)=y_c+y_p=u(x)+v(x)</span>.</p>
-<p><strong>Complementary solution.</strong> <span class="mx">u''+u=0\Rightarrow m^2+1=0\Rightarrow m_{1,2}=\pm i</span>, so</p>
-<div class="mathblock"><span class="mx d">y_c(x)=u(x)=c_1\cos x+c_2\sin x .</span></div>
-<p><strong>Particular solution.</strong> <span class="mx">\tan x</span> is <strong>not</strong> a UC function, so we must use the variation of parameters method. Assume</p>
-<div class="mathblock"><span class="mx d">v(x)=v_1(x)\cos x+v_2(x)\sin x .</span></div>
-<p>By the method, <span class="mx">v_1',v_2'</span> satisfy the system</p>
-<div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+y_2v_2'=0\\ y_1'v_1'+y_2'v_2'=f(x)\end{cases}\quad\Longrightarrow\quad\begin{cases}\cos x\,v_1'+\sin x\,v_2'=0\\ -\sin x\,v_1'+\cos x\,v_2'=\tan x\end{cases}\quad\Longleftrightarrow\quad\begin{bmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{bmatrix}\begin{bmatrix}v_1'\\v_2'\end{bmatrix}=\begin{bmatrix}0\\\tan x\end{bmatrix}</span></div>
-<p><strong>Cramer solution.</strong> The determinant of the coefficient matrix is <span class="mx">\cos^2x+\sin^2x=1</span>.</p>
-<div class="mathblock"><span class="mx d">v_1'=\frac{\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}}{1}=-\sin x\tan x,\qquad v_2'=\frac{\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}}{1}=\sin x .</span></div>
+<div class="steps"><b>Adım 1</b><div><strong>Complementary solution.</strong> The general solution has the form <span class="mx">y=y_c+y_p=u(x)+v(x)</span>. Solve <span class="mx">u''+u=0</span>:
+<div class="mathblock"><span class="mx d">m^2+1=0\ \Rightarrow\ m_{1,2}=\pm i\ \Rightarrow\ y_c(x)=c_1\cos x+c_2\sin x .</span></div></div>
+<b>Adım 2</b><div><strong>Why variation of parameters?</strong> <span class="mx">\tan x</span> is <strong>not</strong> a UC function: its derivatives <span class="mx">\sec^2x,\ 2\sec^2x\tan x,\dots</span> never close up into a finite set. So assume
+<div class="mathblock"><span class="mx d">y_p(x)=v_1(x)\cos x+v_2(x)\sin x .</span></div></div>
+<b>Adım 3</b><div><strong>The system for <span class="mx">v_1',v_2'</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{cases}y_1v_1'+y_2v_2'=0\\ y_1'v_1'+y_2'v_2'=f(x)\end{cases}\ \Longrightarrow\ \begin{cases}\cos x\,v_1'+\sin x\,v_2'=0\\ -\sin x\,v_1'+\cos x\,v_2'=\tan x\end{cases}\ \Longleftrightarrow\ \begin{bmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{bmatrix}\begin{bmatrix}v_1'\\v_2'\end{bmatrix}=\begin{bmatrix}0\\\tan x\end{bmatrix}</span></div></div>
+<b>Adım 4</b><div><strong>Wronskian and Cramer's rule.</strong>
+<div class="mathblock"><span class="mx d">W=\begin{vmatrix}\cos x&amp;\sin x\\-\sin x&amp;\cos x\end{vmatrix}=\cos^2x+\sin^2x=1 .</span></div>
+<div class="mathblock"><span class="mx d">v_1'=\frac1W\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}=-\sin x\tan x=-\frac{\sin^2x}{\cos x}=-\frac{1-\cos^2x}{\cos x}=-\sec x+\cos x,</span></div>
+<div class="mathblock"><span class="mx d">v_2'=\frac1W\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}=\cos x\tan x=\sin x .</span></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Determinantlar nasıl açıldı?</span><p>Cramer'de <span class="mx">v_1'</span> için <strong>birinci sütunu</strong>, <span class="mx">v_2'</span> için <strong>ikinci sütunu</strong> sağ taraf <span class="mx">\binom{0}{\tan x}</span> ile değiştiriyoruz:</p>
 <ul>
-<li><span class="mx">v_1'=\begin{vmatrix}0&\sin x\\\tan x&\cos x\end{vmatrix}=0\cdot\cos x-\sin x\cdot\tan x=-\sin x\tan x</span></li>
-<li><span class="mx">v_2'=\begin{vmatrix}\cos x&0\\-\sin x&\tan x\end{vmatrix}=\cos x\tan x-0=\cos x\cdot\frac{\sin x}{\cos x}=\sin x</span></li>
+<li><span class="mx">\begin{vmatrix}0&amp;\sin x\\\tan x&amp;\cos x\end{vmatrix}=0\cdot\cos x-\sin x\cdot\tan x=-\sin x\tan x</span></li>
+<li><span class="mx">\begin{vmatrix}\cos x&amp;0\\-\sin x&amp;\tan x\end{vmatrix}=\cos x\tan x-0=\cos x\cdot\frac{\sin x}{\cos x}=\sin x</span></li>
 </ul>
-<p>Payda (Wronskian) 1 olduğu için bölmeye gerek kalmadı. <span class="mx">\sin x\tan x</span>'i integre etmek için <span class="mx">\sin^2x=1-\cos^2x</span> yazıp kesri ikiye ayırıyoruz.</p></div>
-<p>Integrate. Since <span class="mx">\sin x\tan x=\dfrac{\sin^2x}{\cos x}=\dfrac{1-\cos^2x}{\cos x}=\sec x-\cos x</span>,</p>
-<div class="mathblock"><span class="mx d">v_1=-\int(\sec x-\cos x)\,dx=-\ln|\sec x+\tan x|+\sin x,\qquad v_2=\int\sin x\,dx=-\cos x .</span></div>
-<div class="mathblock"><span class="mx d">v(x)=\big(\sin x-\ln|\sec x+\tan x|\big)\cos x-\cos x\sin x=-\cos x\,\ln|\sec x+\tan x| .</span></div>
+<p>Payda (Wronskian) 1 olduğu için bölmeye gerek kalmadı. <span class="mx">\sin x\tan x</span>'i integre etmek için <span class="mx">\sin^2x=1-\cos^2x</span> yazıp kesri ikiye ayırıyoruz.</p></div></div>
+<b>Adım 5</b><div><strong>Integrate</strong> (no integration constants needed: they would only reproduce <span class="mx">y_c</span>):
+<div class="mathblock"><span class="mx d">v_1=\int(-\sec x+\cos x)\,dx=-\ln|\sec x+\tan x|+\sin x,\qquad v_2=\int\sin x\,dx=-\cos x .</span></div></div>
+<b>Adım 6</b><div><strong>Build <span class="mx">y_p</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}y_p&amp;=\big(-\ln|\sec x+\tan x|+\sin x\big)\cos x+(-\cos x)\sin x\\&amp;=-\cos x\ln|\sec x+\tan x|+\sin x\cos x-\cos x\sin x=-\cos x\ln|\sec x+\tan x| .\end{aligned}</span></div></div></div>
 <span class="ansbox"><span class="mx">y(x)=c_1\cos x+c_2\sin x-\cos x\,\ln|\sec x+\tan x|</span></span>
-<p>(In the notebook the answer is left as <span class="mx">c_1\cos x+c_2\sin x+(\sin x-\ln|\sec x+\tan x|)\cos x-\cos x\sin x</span>; the two <span class="mx">\sin x\cos x</span> terms cancel.)</p>
+<p class="trn"><span class="mx">\sin x\cos x</span> terimleri birbirini götürüyor; cevabı sadeleştirmeden bırakma. <span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span> formülünü ezbere bil, bu soru tipinde hep çıkıyor.</p>
 </div>
 <div class="box warn"><span class="lab">Watch out</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span> — memorize it, it appears in almost every <span class="mx">\tan x</span>/<span class="mx">\sec x</span> problem. The right side <span class="mx">f(x)</span> in the second equation of the system is the right side <strong>after</strong> the leading coefficient is made 1.</p>
@@ -1969,23 +2015,28 @@ From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span 
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p>İkinci mertebede iki bilinmeyen <span class="mx">v_1',v_2'</span> vardı; <span class="mx">n</span>. mertebede <span class="mx">n</span> bilinmeyen var. Sistemin katsayı matrisi her zaman <strong>Wronskian matrisi</strong>: ilk satır fonksiyonlar, sonraki satırlar türevleri. Sağ taraf <strong>son satır hariç hep 0</strong>, son satırda <span class="mx">f(x)/a_0(x)</span>. Cramer ile her <span class="mx">v_k'</span> bir determinant bölümü; payda hep aynı <span class="mx">W</span>. Üstel çözümlerde <span class="mx">e^{x},e^{2x},e^{3x}</span> gibi çarpanları sütunlardan dışarı al, geriye sayılardan oluşan küçük bir determinant kalır (Vandermonde).</p>
 </div>
-<div class="box ex"><span class="lab">Example 5 (lecture) — solve <span class="mx">y'''-6y''+11y'-6y=e^x</span></span>
-<p><strong><span class="mx">y_c</span>:</strong> <span class="mx">m^3-6m^2+11m-6=(m-1)(m-2)(m-3)=0</span>, so <span class="mx">y_c=c_1e^x+c_2e^{2x}+c_3e^{3x}</span>.</p>
-<p><strong><span class="mx">y_p</span>:</strong> assume <span class="mx">v(x)=v_1e^x+v_2e^{2x}+v_3e^{3x}</span>. The system is</p>
-<div class="mathblock"><span class="mx d">\begin{cases}e^xv_1'+e^{2x}v_2'+e^{3x}v_3'=0\\ e^xv_1'+2e^{2x}v_2'+3e^{3x}v_3'=0\\ e^xv_1'+4e^{2x}v_2'+9e^{3x}v_3'=e^x\end{cases}</span></div>
-<p>Wronskian: take <span class="mx">e^x,e^{2x},e^{3x}</span> out of the columns:</p>
-<div class="mathblock"><span class="mx d">W=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\,(2-1)(3-1)(3-2)=2e^{6x}.</span></div>
-<div class="mathblock"><span class="mx d">v_1'=\frac{\begin{vmatrix}0&amp;e^{2x}&amp;e^{3x}\\0&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}}{2e^{6x}}=\frac{e^x\cdot(3e^{5x}-2e^{5x})}{2e^{6x}}=\frac12\ \Rightarrow\ v_1=\frac x2 .</span></div>
-<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">3\times3</span> determinantlar nasıl açılıyor?</span><p><strong>Wronskian:</strong> Her sütunda ortak bir üstel çarpan var (1. sütunda <span class="mx">e^x</span>, 2.'de <span class="mx">e^{2x}</span>, 3.'te <span class="mx">e^{3x}</span>). Bir sütundaki ortak çarpan determinantın dışına çıkar; çarpanların çarpımı <span class="mx">e^{x+2x+3x}=e^{6x}</span>. İçeride kalan <span class="mx">\begin{vmatrix}1&1&1\\a&b&c\\a^2&b^2&c^2\end{vmatrix}</span> biçiminde bir <strong>Vandermonde</strong> determinantı ve değeri <span class="mx">(b-a)(c-a)(c-b)</span>. Burada <span class="mx">a=1,b=2,c=3</span>: <span class="mx">(1)(2)(1)=2</span>.</p>
+<div class="box ex"><span class="lab">Example 5 (lecture) — solve <span class="mx">y'''-6y''+11y'-6y=e^x</span> by variation of parameters</span>
+<div class="steps"><b>Adım 1</b><div><strong>Complementary solution.</strong>
+<div class="mathblock"><span class="mx d">m^3-6m^2+11m-6=(m-1)(m-2)(m-3)=0\ \Rightarrow\ y_c=c_1e^x+c_2e^{2x}+c_3e^{3x}.</span></div>
+(<span class="mx">m=1</span> is a root since <span class="mx">1-6+11-6=0</span>; dividing by <span class="mx">m-1</span> leaves <span class="mx">m^2-5m+6=(m-2)(m-3)</span>.)</div>
+<b>Adım 2</b><div><strong>The system.</strong> Assume <span class="mx">y_p=v_1e^x+v_2e^{2x}+v_3e^{3x}</span>. For third order the first two equations are <span class="mx">0</span> and the last one carries <span class="mx">f=e^x</span>:
+<div class="mathblock"><span class="mx d">\begin{cases}e^xv_1'+e^{2x}v_2'+e^{3x}v_3'=0\\ e^xv_1'+2e^{2x}v_2'+3e^{3x}v_3'=0\\ e^xv_1'+4e^{2x}v_2'+9e^{3x}v_3'=e^x\end{cases}</span></div></div>
+<b>Adım 3</b><div><strong>Wronskian.</strong> Take <span class="mx">e^x,e^{2x},e^{3x}</span> out of the columns and expand along the first row:
+<div class="mathblock"><span class="mx d">W=e^{6x}\begin{vmatrix}1&amp;1&amp;1\\1&amp;2&amp;3\\1&amp;4&amp;9\end{vmatrix}=e^{6x}\big[1(18-12)-1(9-3)+1(4-2)\big]=e^{6x}(6-6+2)=2e^{6x}.</span></div></div>
+<b>Adım 4</b><div><strong>Cramer's rule.</strong> Replace column <span class="mx">k</span> by <span class="mx">(0,0,e^x)^T</span> and expand along that column:
+<div class="mathblock"><span class="mx d">W_1=\begin{vmatrix}0&amp;e^{2x}&amp;e^{3x}\\0&amp;2e^{2x}&amp;3e^{3x}\\e^x&amp;4e^{2x}&amp;9e^{3x}\end{vmatrix}=e^x\begin{vmatrix}e^{2x}&amp;e^{3x}\\2e^{2x}&amp;3e^{3x}\end{vmatrix}=e^x(3e^{5x}-2e^{5x})=e^{6x},</span></div>
+<div class="mathblock"><span class="mx d">W_2=\begin{vmatrix}e^x&amp;0&amp;e^{3x}\\e^x&amp;0&amp;3e^{3x}\\e^x&amp;e^x&amp;9e^{3x}\end{vmatrix}=-e^x\begin{vmatrix}e^x&amp;e^{3x}\\e^x&amp;3e^{3x}\end{vmatrix}=-e^x(3e^{4x}-e^{4x})=-2e^{5x},</span></div>
+<div class="mathblock"><span class="mx d">W_3=\begin{vmatrix}e^x&amp;e^{2x}&amp;0\\e^x&amp;2e^{2x}&amp;0\\e^x&amp;4e^{2x}&amp;e^x\end{vmatrix}=e^x\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=e^x(2e^{3x}-e^{3x})=e^{4x}.</span></div>
+<div class="mathblock"><span class="mx d">v_1'=\frac{W_1}W=\frac{e^{6x}}{2e^{6x}}=\frac12,\qquad v_2'=\frac{W_2}W=\frac{-2e^{5x}}{2e^{6x}}=-e^{-x},\qquad v_3'=\frac{W_3}W=\frac{e^{4x}}{2e^{6x}}=\frac12e^{-2x}.</span></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">3\times3</span> determinantlar nasıl açılıyor?</span><p><strong>Wronskian:</strong> Her sütunda ortak bir üstel çarpan var (1. sütunda <span class="mx">e^x</span>, 2.'de <span class="mx">e^{2x}</span>, 3.'te <span class="mx">e^{3x}</span>). Bir sütundaki ortak çarpan determinantın dışına çıkar; çarpanların çarpımı <span class="mx">e^{x+2x+3x}=e^{6x}</span>. İçeride kalan <span class="mx">\begin{vmatrix}1&amp;1&amp;1\\a&amp;b&amp;c\\a^2&amp;b^2&amp;c^2\end{vmatrix}</span> biçiminde bir <strong>Vandermonde</strong> determinantı ve değeri <span class="mx">(b-a)(c-a)(c-b)</span>. Burada <span class="mx">a=1,b=2,c=3</span>: <span class="mx">(1)(2)(1)=2</span>; birinci satıra göre açınca da aynı sonuç çıkıyor.</p>
 <p><strong><span class="mx">W_k</span>'lar:</strong> Değiştirilen sütun <span class="mx">(0,0,e^x)^T</span> olduğundan determinantı <strong>o sütuna göre</strong> açmak en kolayı: yalnızca son satırdaki <span class="mx">e^x</span> kalır. O elemanın işareti satranç tahtası düzeninden gelir:</p>
-<div class="mathblock"><span class="mx d">\begin{matrix}+&-&+\\-&+&-\\+&-&+\end{matrix}\qquad\Rightarrow\qquad (3,1):+,\quad(3,2):-,\quad(3,3):+ .</span></div>
-<p>Örneğin <span class="mx">v_1'</span>: <span class="mx">e^x\cdot(+1)\cdot\begin{vmatrix}e^{2x}&e^{3x}\\2e^{2x}&3e^{3x}\end{vmatrix}=e^x(3e^{5x}-2e^{5x})=e^{6x}</span>, bölü <span class="mx">2e^{6x}</span> eşittir <span class="mx">\frac12</span>. <span class="mx">v_2'</span>'de aynı eleman <strong>eksi</strong> işaretle gelir, bu yüzden <span class="mx">v_2'</span> negatif çıkıyor.</p></div>
-<p>The notebook stops here ("at home"). The other two:</p>
-<div class="mathblock"><span class="mx d">v_2'=\frac{\begin{vmatrix}e^x&amp;0&amp;e^{3x}\\e^x&amp;0&amp;3e^{3x}\\e^x&amp;e^x&amp;9e^{3x}\end{vmatrix}}{2e^{6x}}=\frac{-e^x(3e^{4x}-e^{4x})}{2e^{6x}}=-e^{-x}\ \Rightarrow\ v_2=e^{-x},</span></div>
-<div class="mathblock"><span class="mx d">v_3'=\frac{\begin{vmatrix}e^x&amp;e^{2x}&amp;0\\e^x&amp;2e^{2x}&amp;0\\e^x&amp;4e^{2x}&amp;e^x\end{vmatrix}}{2e^{6x}}=\frac{e^x(2e^{3x}-e^{3x})}{2e^{6x}}=\frac12e^{-2x}\ \Rightarrow\ v_3=-\frac14e^{-2x}.</span></div>
-<p>Integrals (no constants needed): <span class="mx">\int\frac12dx=\frac x2</span>, <span class="mx">\int-e^{-x}dx=e^{-x}</span>, <span class="mx">\int\frac12e^{-2x}dx=-\frac14e^{-2x}</span>. Now multiply each <span class="mx">v_k</span> by its <span class="mx">y_k</span> and add:</p>
-<div class="mathblock"><span class="mx d">v=\frac x2e^x+e^{-x}e^{2x}-\frac14e^{-2x}e^{3x}=\frac x2e^x+\frac34e^x .</span></div>
-<p><span class="mx">\frac34e^x</span> is a multiple of <span class="mx">y_1=e^x</span>, so it is absorbed into <span class="mx">c_1</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{matrix}+&amp;-&amp;+\\-&amp;+&amp;-\\+&amp;-&amp;+\end{matrix}\qquad\Rightarrow\qquad (3,1):+,\quad(3,2):-,\quad(3,3):+ .</span></div>
+<p>Bu yüzden <span class="mx">W_2</span>'de eleman <strong>eksi</strong> işaretle geliyor ve <span class="mx">v_2'</span> negatif çıkıyor.</p></div></div>
+<b>Adım 5</b><div><strong>Integrate</strong> (no constants needed):
+<div class="mathblock"><span class="mx d">v_1=\int\frac12\,dx=\frac x2,\qquad v_2=\int(-e^{-x})\,dx=e^{-x},\qquad v_3=\int\frac12e^{-2x}\,dx=-\frac14e^{-2x}.</span></div></div>
+<b>Adım 6</b><div><strong>Build <span class="mx">y_p</span>.</strong> Multiply each <span class="mx">v_k</span> by its <span class="mx">y_k</span> and add:
+<div class="mathblock"><span class="mx d">y_p=\frac x2e^x+e^{-x}e^{2x}-\frac14e^{-2x}e^{3x}=\frac12xe^x+e^x-\frac14e^x=\frac12xe^x+\frac34e^x .</span></div>
+<span class="mx">\frac34e^x</span> is a multiple of <span class="mx">y_1=e^x</span>, so it is absorbed into <span class="mx">c_1e^x</span>.</div></div>
 <span class="ansbox"><span class="mx">y=c_1e^x+c_2e^{2x}+c_3e^{3x}+\dfrac x2e^x</span></span>
 <p><strong>Check with UC:</strong> <span class="mx">e^x</span> overlaps <span class="mx">y_c</span>, so <span class="mx">y_p=Axe^x</span>; substituting gives <span class="mx">2A=1</span>, the same <span class="mx">A=\frac12</span>.</p>
 </div>
@@ -2093,19 +2144,21 @@ From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span 
 <div class="mathblock"><span class="mx d">a_0x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)+a_1x\cdot\frac1x\frac{dy}{dt}+a_2y=g(t),\qquad g(t)=F(e^t),</span></div>
 <div class="mathblock"><span class="mx d">a_0\frac{d^2y}{dt^2}+(a_1-a_0)\frac{dy}{dt}+a_2y=g(t)\qquad(3)</span></div>
 <p>which is a linear differential equation with <strong>constant coefficients</strong>.</p>
-<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3</span></span>
-<p>The variable coefficients are <span class="mx">x^2,\ -2x,\ 2</span>: this is a Cauchy–Euler equation (<span class="mx">a_0=1,\ a_1=-2,\ a_2=2</span>).</p>
-<p>Let <span class="mx">x=e^t\Rightarrow t=\ln x</span>. We have</p>
-<div class="mathblock"><span class="mx d">x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-2x\cdot\frac1x\frac{dy}{dt}+2y=(e^t)^3\ \Longrightarrow\ \frac{d^2y}{dt^2}-3\frac{dy}{dt}+2y=e^{3t},</span></div>
-<p>a linear D.E. in <span class="mx">t</span>. <span class="mx">y(t)=y_c(t)+y_p(t)=u(t)+v(t)</span>.</p>
-<p><em>Katsayılar nereden geldi?</em> (3)'e göre <span class="mx">\dot y</span>'nin katsayısı <span class="mx">a_1-a_0=-2-1=-3</span>; <span class="mx">y</span>'nin katsayısı <span class="mx">a_2=2</span>. Sağ taraf <span class="mx">x^3=(e^t)^3=e^{3t}</span>.</p>
-<p><strong><span class="mx">y_c(t)</span>:</strong> <span class="mx">u''-3u'+2u=0\Rightarrow m^2-3m+2=0\Rightarrow m_1=1,\ m_2=2</span>: <span class="mx">y_c(t)=c_1e^t+c_2e^{2t}</span>.</p>
-<p><strong><span class="mx">y_p(t)</span>:</strong> assume <span class="mx">v(t)=Ae^{3t}</span> (UC, no overlap). <span class="mx">v'=3Ae^{3t},\ v''=9Ae^{3t}</span>:</p>
-<div class="mathblock"><span class="mx d">9Ae^{3t}-3\cdot3Ae^{3t}+2Ae^{3t}=e^{3t}\ \Rightarrow\ 2A=1,\ A=\tfrac12,\qquad y_p=\tfrac12e^{3t}.</span></div>
-<p>The general solution is <span class="mx">y(t)=c_1e^t+c_2e^{2t}+\frac12e^{3t}</span>. Since <span class="mx">t=\ln x</span>, <span class="mx">x=e^t</span>, we denote</p>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">x^2\dfrac{d^2y}{dx^2}-2x\dfrac{dy}{dx}+2y=x^3\ (x&gt;0)</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Recognise the type.</strong> The coefficients are <span class="mx">x^2,\ -2x,\ 2</span>: the power of <span class="mx">x</span> matches the order of the derivative, so this is a Cauchy–Euler equation (<span class="mx">a_0=1,\ a_1=-2,\ a_2=2</span>).</div>
+<b>Adım 2</b><div><strong>Substitute <span class="mx">x=e^t</span> (<span class="mx">t=\ln x</span>).</strong> Then
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}=\frac1x\frac{dy}{dt},\qquad \frac{d^2y}{dx^2}=\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right),\qquad x^3=(e^t)^3=e^{3t}.</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}x^2\cdot\frac1{x^2}\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-2x\cdot\frac1x\frac{dy}{dt}+2y&amp;=e^{3t}\\ \frac{d^2y}{dt^2}-\frac{dy}{dt}-2\frac{dy}{dt}+2y&amp;=e^{3t}\\ \frac{d^2y}{dt^2}-3\frac{dy}{dt}+2y&amp;=e^{3t},\end{aligned}</span></div>
+a linear equation with constant coefficients in <span class="mx">t</span>.
+<p class="trn"><em>Katsayılar nereden geldi?</em> <span class="mx">\dot y</span>'nin katsayısı <span class="mx">a_1-a_0=-2-1=-3</span>; <span class="mx">y</span>'nin katsayısı <span class="mx">a_2=2</span>. Sağ taraf <span class="mx">x^3=(e^t)^3=e^{3t}</span>.</p></div>
+<b>Adım 3</b><div><strong><span class="mx">y_c(t)</span>.</strong> <span class="mx">m^2-3m+2=(m-1)(m-2)=0\Rightarrow m_1=1,\ m_2=2</span>:
+<div class="mathblock"><span class="mx d">y_c(t)=c_1e^t+c_2e^{2t}.</span></div></div>
+<b>Adım 4</b><div><strong><span class="mx">y_p(t)</span> by UC.</strong> <span class="mx">e^{3t}</span> is not in <span class="mx">y_c</span> (<span class="mx">m=3</span> is not a root), so <span class="mx">y_p=Ae^{3t}</span>, <span class="mx">y_p'=3Ae^{3t}</span>, <span class="mx">y_p''=9Ae^{3t}</span>:
+<div class="mathblock"><span class="mx d">9Ae^{3t}-3(3Ae^{3t})+2Ae^{3t}=2Ae^{3t}=e^{3t}\ \Rightarrow\ A=\tfrac12,\qquad y_p(t)=\tfrac12e^{3t}.</span></div></div>
+<b>Adım 5</b><div><strong>Back to <span class="mx">x</span>.</strong> <span class="mx">y(t)=c_1e^t+c_2e^{2t}+\frac12e^{3t}</span>, and <span class="mx">e^t=x</span>, <span class="mx">e^{2t}=x^2</span>, <span class="mx">e^{3t}=x^3</span>.</div></div>
 <span class="ansbox"><span class="mx">y(x)=c_1x+c_2x^2+\dfrac12x^3</span></span>
-<p>— the same answer as Topic 11, Example 4, where this equation was solved by variation of parameters.</p>
-<div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">x</span>'e dönüş ve kontrol</span><p><span class="mx">e^t=x</span>, <span class="mx">e^{2t}=(e^t)^2=x^2</span>, <span class="mx">e^{3t}=x^3</span>. Cevabı denklemde kontrol etmek kolay: <span class="mx">y_p=\frac12x^3</span> için <span class="mx">y_p'=\frac32x^2</span>, <span class="mx">y_p''=3x</span>; <span class="mx">x^2\cdot3x-2x\cdot\frac32x^2+2\cdot\frac12x^3=3x^3-3x^3+x^3=x^3</span> ✓. Sınavda vaktin varsa <span class="mx">y_p</span>'yi böyle yerine koyup kontrol et; Cauchy–Euler'de bu çok hızlı.</p></div>
+<p>The same answer as Topic 11, Example 4, where this equation was solved by variation of parameters.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — kontrol</span><p><span class="mx">y_p=\frac12x^3</span> için <span class="mx">y_p'=\frac32x^2</span>, <span class="mx">y_p''=3x</span>; <span class="mx">x^2\cdot3x-2x\cdot\frac32x^2+2\cdot\frac12x^3=3x^3-3x^3+x^3=x^3</span> ✓. Sınavda vaktin varsa <span class="mx">y_p</span>'yi böyle yerine koyup kontrol et; Cauchy–Euler'de bu çok hızlı.</p></div>
 </div>
 <p class="trn">Örnek 1'in yol haritası: (1) <span class="mx">x=e^t</span> yaz, (2) <span class="mx">x^ky^{(k)}</span> terimlerini <span class="mx">t</span>-türevleriyle değiştir, (3) sabit katsayılı denklemi çöz, (4) <span class="mx">t=\ln x</span> ile geri dön. Aşağıdaki operatör kısa yolu (1)–(2)'yi tek satıra indiriyor.</p>
 <div class="box thm"><span class="lab">Remark (lecture) — the operators <span class="mx">D</span> and <span class="mx">D_1</span></span>
@@ -2185,20 +2238,28 @@ From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span 
 <p>(<span class="mx">y_p=At+B</span> için <span class="mx">y_p''=0</span>; denklem <span class="mx">0-(At+B)=t</span>. Katsayıları eşitle: <span class="mx">t</span>: <span class="mx">-A=1</span>, sabit: <span class="mx">-B=0</span>. Geri dönüş: <span class="mx">e^{-t}=\frac1x</span>, <span class="mx">-t=-\ln x</span>.)</p>
 <span class="ansbox"><span class="mx">y=c_1x+\dfrac{c_2}{x}-\ln x</span></span>
 </div>
-<div class="box ex"><span class="lab">Example 6 (lecture, at home) — solve <span class="mx">x^2y''-3xy'+3y=2x^4e^x</span></span>
-<p><strong>Homogeneous part.</strong> <span class="mx">m(m-1)-3m+3=m^2-4m+3=(m-1)(m-3)</span>, so <span class="mx">y_c=c_1x+c_2x^3</span>. (In <span class="mx">t</span> the equation is <span class="mx">y_{tt}-4y_t+3y=2e^{4t}e^{e^t}</span>; the right side is not a UC function of <span class="mx">t</span>, so UC is out.)</p>
-<p><strong>Particular solution: variation of parameters in <span class="mx">x</span>.</strong> Divide by <span class="mx">x^2</span>: <span class="mx">y''-\frac3xy'+\frac3{x^2}y=2x^2e^x</span>, so <span class="mx">f=2x^2e^x</span>. <span class="mx">y_1=x,\ y_2=x^3</span>, <span class="mx">W=x\cdot3x^2-1\cdot x^3=2x^3</span>.</p>
-<div class="mathblock"><span class="mx d">v_1'=-\frac{y_2f}{W}=-\frac{x^3\cdot2x^2e^x}{2x^3}=-x^2e^x\ \Rightarrow\ v_1=-(x^2-2x+2)e^x,</span></div>
-<div class="mathblock"><span class="mx d">v_2'=\frac{y_1f}{W}=\frac{x\cdot2x^2e^x}{2x^3}=e^x\ \Rightarrow\ v_2=e^x .</span></div>
-<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 6'da neler yapıldı?</span><ul>
+<div class="box ex"><span class="lab">Example 6 (lecture, at home) — solve <span class="mx">x^2y''-3xy'+3y=2x^4e^x\ (x&gt;0)</span></span>
+<div class="steps"><b>Adım 1</b><div><strong><span class="mx">y_c</span> via <span class="mx">x=e^t</span>.</strong> The homogeneous equation becomes
+<div class="mathblock"><span class="mx d">\left(\frac{d^2y}{dt^2}-\frac{dy}{dt}\right)-3\frac{dy}{dt}+3y=0\ \Longrightarrow\ \frac{d^2y}{dt^2}-4\frac{dy}{dt}+3y=0,</span></div>
+<span class="mx">m^2-4m+3=(m-1)(m-3)=0\Rightarrow m=1,3</span>. So <span class="mx">y_c(t)=c_1e^t+c_2e^{3t}</span>, that is
+<div class="mathblock"><span class="mx d">y_c(x)=c_1x+c_2x^3 .</span></div></div>
+<b>Adım 2</b><div><strong>Why not UC?</strong> In <span class="mx">t</span> the right side is <span class="mx">2e^{4t}e^{e^t}</span>, not a UC function. So use variation of parameters directly in <span class="mx">x</span>, with <span class="mx">y_1=x</span>, <span class="mx">y_2=x^3</span>.</div>
+<b>Adım 3</b><div><strong>Standard form.</strong> Divide by <span class="mx">x^2</span>:
+<div class="mathblock"><span class="mx d">y''-\frac3xy'+\frac3{x^2}y=2x^2e^x\qquad(f=2x^2e^x).</span></div></div>
+<b>Adım 4</b><div><strong>System, Wronskian, Cramer.</strong> <span class="mx">y_p=v_1x+v_2x^3</span>:
+<div class="mathblock"><span class="mx d">\begin{cases}x\,v_1'+x^3\,v_2'=0\\ 1\cdot v_1'+3x^2\,v_2'=2x^2e^x\end{cases}\qquad W=\begin{vmatrix}x&amp;x^3\\1&amp;3x^2\end{vmatrix}=3x^3-x^3=2x^3 .</span></div>
+<div class="mathblock"><span class="mx d">v_1'=\frac1W\begin{vmatrix}0&amp;x^3\\2x^2e^x&amp;3x^2\end{vmatrix}=\frac{-2x^5e^x}{2x^3}=-x^2e^x,\qquad v_2'=\frac1W\begin{vmatrix}x&amp;0\\1&amp;2x^2e^x\end{vmatrix}=\frac{2x^3e^x}{2x^3}=e^x .</span></div></div>
+<b>Adım 5</b><div><strong>Integrate.</strong> <span class="mx">v_1</span> needs integration by parts twice:
+<div class="mathblock"><span class="mx d">\begin{aligned}v_1&amp;=-\int x^2e^x\,dx=-\Big[x^2e^x-2\int xe^x\,dx\Big]=-\big[x^2e^x-2(xe^x-e^x)\big]=(-x^2+2x-2)e^x,\\ v_2&amp;=\int e^x\,dx=e^x .\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>Build <span class="mx">y_p</span>.</strong>
+<div class="mathblock"><span class="mx d">y_p=(-x^2+2x-2)e^x\cdot x+e^x\cdot x^3=(-x^3+2x^2-2x+x^3)e^x=(2x^2-2x)e^x .</span></div></div></div>
+<span class="ansbox"><span class="mx">y=c_1x+c_2x^3+(2x^2-2x)e^x</span></span>
+<div class="box tr"><span class="lab">Türkçe açıklama — bu örnekte dikkat edilecekler</span><ul>
 <li><strong>Neden <span class="mx">x</span>'te?</strong> <span class="mx">t</span>'ye geçince sağ taraf <span class="mx">2e^{4t}e^{e^t}</span> gibi çirkin bir şey oluyor; UC çalışmaz. Ama homojen kısmın çözümlerini (<span class="mx">x,\ x^3</span>) zaten bulduk, parametrelerin değişimi doğrudan <span class="mx">x</span>'te uygulanabilir.</li>
-<li><strong>Önce böl:</strong> Parametrelerin değişimi formülü baş katsayı 1 iken geçerli; <span class="mx">x^2</span>'ye bölünce <span class="mx">f=\frac{2x^4e^x}{x^2}=2x^2e^x</span>.</li>
-<li><strong>Formüller (2. mertebe):</strong> <span class="mx">v_1'=-\frac{y_2f}{W}</span>, <span class="mx">v_2'=\frac{y_1f}{W}</span>, <span class="mx">W=y_1y_2'-y_1'y_2</span>.</li>
-<li><strong>Kısmi integrasyon:</strong> <span class="mx">\int x^2e^xdx</span>: türev sütunu <span class="mx">x^2\to2x\to2\to0</span>, integral sütunu hep <span class="mx">e^x</span>, işaretler <span class="mx">+,-,+</span>: <span class="mx">x^2e^x-2xe^x+2e^x=(x^2-2x+2)e^x</span>.</li>
-<li><strong>Birleştirme:</strong> <span class="mx">y_p=v_1y_1+v_2y_2=-(x^2-2x+2)e^x\cdot x+e^x\cdot x^3</span>; <span class="mx">-x^3+x^3</span> gider, <span class="mx">(2x^2-2x)e^x</span> kalır.</li>
+<li><strong>Önce böl:</strong> Parametrelerin değişimi formülü baş katsayı 1 iken geçerli; <span class="mx">x^2</span>'ye bölünce <span class="mx">f=\frac{2x^4e^x}{x^2}=2x^2e^x</span>. Bölmeyi unutmak en sık hata.</li>
+<li><strong>Kısmi integrasyon (tablo yöntemi):</strong> türev sütunu <span class="mx">x^2\to2x\to2\to0</span>, integral sütunu hep <span class="mx">e^x</span>, işaretler <span class="mx">+,-,+</span>: <span class="mx">\int x^2e^xdx=(x^2-2x+2)e^x</span>.</li>
+<li><strong>Birleştirme:</strong> <span class="mx">-x^3+x^3</span> gider, <span class="mx">(2x^2-2x)e^x=2x(x-1)e^x</span> kalır.</li>
 </ul></div>
-<div class="mathblock"><span class="mx d">y_p=-x(x^2-2x+2)e^x+x^3e^x=(2x^2-2x)e^x .</span></div>
-<span class="ansbox"><span class="mx">y=c_1x+c_2x^3+2x(x-1)e^x</span></span>
 </div>
 <div class="box prac"><span class="lab">Practice — Right-hand sides</span>
 <div class="pq"><span class="no">F1.</span>Find a particular solution of <span class="mx">x^2y''+xy'-y=x^2</span>. <span class="lv e">Easy</span>
@@ -2261,20 +2322,24 @@ From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span 
 <div class="mathblock"><span class="mx d">f\big(x,\,t,\,t',\,\dots,\,t^{(n-1)}\big)=0 .</span></div>
 <p>After finding <span class="mx">t(x)</span>, integrate once: <span class="mx">y=\int t\,dx+c</span>.</p>
 </div>
-<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span></span>
-<p>Let <span class="mx">y'=t\Rightarrow y''=t'</span>. We can write</p>
-<div class="mathblock"><span class="mx d">xt'-t-t^2=0\quad\Longrightarrow\quad x\frac{dt}{dx}=t+t^2\quad\Longrightarrow\quad\frac{dt}{t(1+t)}=\frac{dx}{x}\quad(\text{separable}).</span></div>
-<div class="mathblock"><span class="mx d">\int\left(\frac1t-\frac1{t+1}\right)dt=\int\frac{dx}x\ \Rightarrow\ \ln t-\ln(t+1)=\ln x+\ln c_1\ \Rightarrow\ \frac{t}{t+1}=c_1x .</span></div>
-<div class="box tr"><span class="lab">Türkçe açıklama — Örnek 1'deki ara adımlar</span><ul>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">xy''-y'-(y')^2=0</span> (dependent variable missing)</span>
+<div class="steps"><b>Adım 1</b><div><strong>Reduce the order.</strong> <span class="mx">y</span> itself does not appear, so let
+<div class="mathblock"><span class="mx d">y'=t\ \Longrightarrow\ y''=t'=\frac{dt}{dx}.</span></div>
+<div class="mathblock"><span class="mx d">xt'-t-t^2=0\ \Longrightarrow\ x\frac{dt}{dx}=t+t^2=t(1+t).</span></div></div>
+<b>Adım 2</b><div><strong>Separate and use partial fractions.</strong>
+<div class="mathblock"><span class="mx d">\frac{dt}{t(1+t)}=\frac{dx}{x}\ \Longrightarrow\ \left(\frac1t-\frac1{t+1}\right)dt=\frac{dx}{x}.</span></div></div>
+<b>Adım 3</b><div><strong>Integrate.</strong>
+<div class="mathblock"><span class="mx d">\ln|t|-\ln|t+1|=\ln|x|+\ln|C_1|\ \Longrightarrow\ \ln\left|\frac{t}{t+1}\right|=\ln|C_1x|\ \Longrightarrow\ \frac{t}{t+1}=C_1x .</span></div></div>
+<b>Adım 4</b><div><strong>Back-substitute <span class="mx">t=y'</span> and solve for <span class="mx">y'</span>.</strong>
+<div class="mathblock"><span class="mx d">\frac{y'}{y'+1}=C_1x\ \Rightarrow\ y'=C_1x(y'+1)\ \Rightarrow\ y'(1-C_1x)=C_1x\ \Rightarrow\ \frac{dy}{dx}=\frac{C_1x}{1-C_1x}=-\frac{C_1x}{C_1x-1}.</span></div></div>
+<b>Adım 5</b><div><strong>Rewrite the integrand and integrate.</strong>
+<div class="mathblock"><span class="mx d">y=-\int\frac{(C_1x-1)+1}{C_1x-1}\,dx=-\int\left(1+\frac1{C_1x-1}\right)dx=-x-\frac1{C_1}\ln|C_1x-1|+C_2 .</span></div></div></div>
+<span class="ansbox"><span class="mx">y=-x-\dfrac1{C_1}\ln|C_1x-1|+C_2\quad(C_1\neq0)</span></span>
+<div class="box tr"><span class="lab">Türkçe açıklama — ara adımlar</span><ul>
 <li><strong>Basit kesirler:</strong> <span class="mx">\frac{1}{t(1+t)}=\frac At+\frac B{1+t}</span> → <span class="mx">A(1+t)+Bt=1</span>. <span class="mx">t=0</span>: <span class="mx">A=1</span>; <span class="mx">t=-1</span>: <span class="mx">B=-1</span>.</li>
-<li><strong>Logaritmaları birleştirme:</strong> <span class="mx">\ln t-\ln(t+1)=\ln\frac{t}{t+1}</span>, sağda <span class="mx">\ln x+\ln c_1=\ln(c_1x)</span>. Sabiti <span class="mx">\ln c_1</span> biçiminde yazmak, iki tarafın üstelini alınca temiz bir çarpım verir.</li>
-<li><strong><span class="mx">t</span>'yi çekme:</strong> <span class="mx">t=c_1x(t+1)\Rightarrow t-c_1xt=c_1x\Rightarrow t=\frac{c_1x}{1-c_1x}</span>.</li>
-<li><strong>Son integral:</strong> Payı paydaya benzetmek için <span class="mx">c_1x=(c_1x-1)+1</span> yazıyoruz; kesir <span class="mx">1+\frac1{c_1x-1}</span>'e ayrılıyor. <span class="mx">\int\frac{dx}{c_1x-1}=\frac1{c_1}\ln|c_1x-1|</span> (içerinin türevi <span class="mx">c_1</span>, bu yüzden <span class="mx">\frac1{c_1}</span>).</li>
+<li><strong>Logaritmaları birleştirme:</strong> <span class="mx">\ln t-\ln(t+1)=\ln\frac{t}{t+1}</span>, sağda <span class="mx">\ln x+\ln C_1=\ln(C_1x)</span>. Sabiti <span class="mx">\ln C_1</span> biçiminde yazmak, iki tarafın üstelini alınca temiz bir çarpım verir.</li>
+<li><strong>Son integral:</strong> Payı paydaya benzetmek için <span class="mx">C_1x=(C_1x-1)+1</span> yazıyoruz; kesir <span class="mx">1+\frac1{C_1x-1}</span>'e ayrılıyor. <span class="mx">\int\frac{dx}{C_1x-1}=\frac1{C_1}\ln|C_1x-1|</span> (içerinin türevi <span class="mx">C_1</span>, bu yüzden <span class="mx">\frac1{C_1}</span>).</li>
 </ul></div>
-<p>Since <span class="mx">y'=t</span>, we denote</p>
-<div class="mathblock"><span class="mx d">\frac{y'}{y'+1}=c_1x\ \Rightarrow\ y'(1-c_1x)=c_1x\ \Rightarrow\ \frac{dy}{dx}=\frac{c_1x}{1-c_1x}\ \Rightarrow\ dy=-\frac{c_1x}{c_1x-1}\,dx .</span></div>
-<div class="mathblock"><span class="mx d">\int dy=-\int\frac{c_1x-1+1}{c_1x-1}\,dx=-\int\left(1+\frac1{c_1x-1}\right)dx .</span></div>
-<span class="ansbox"><span class="mx">y=-x-\dfrac1{c_1}\ln|c_1x-1|+c_2</span></span>
 <p><strong>Lost solutions.</strong> Dividing by <span class="mx">t(1+t)</span> assumed <span class="mx">t\neq0,-1</span>. <span class="mx">t=0</span> gives <span class="mx">y=c</span> (constants); <span class="mx">t=-1</span> gives <span class="mx">y=-x+c</span>. Both satisfy the equation (check: <span class="mx">y'=-1,\ y''=0</span>: <span class="mx">0+1-1=0</span>) and are not in the family above.</p>
 </div>
 <div class="box ex"><span class="lab">Example 2 — <span class="mx">xy''-y'=x^2\ (x&gt;0)</span></span>
@@ -2320,13 +2385,18 @@ From the first, <span class="mx">c_2=\frac92-c_1</span>; into the second: <span 
 <p><span class="mx">y''</span>'yi <span class="mx">p</span> cinsinden yazmak için zincir kuralı: <span class="mx">y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=\frac{dp}{dy}\cdot p</span>. Ortaya çıkan denklemde yalnızca <span class="mx">y</span>, <span class="mx">p</span> ve <span class="mx">\frac{dp}{dy}</span> var: birinci mertebe. (Fizikte bu, enerjinin korunumu hesabına karşılık gelir: <span class="mx">y''=F(y)</span> denkleminde <span class="mx">p\,dp=F(y)\,dy</span> integrali "kinetik enerji = potansiyel enerji farkı" verir.)</p></div>
 <p>So <span class="mx">y''=p\dfrac{dp}{dy}</span> and the equation becomes first order in <span class="mx">p(y)</span>. After finding <span class="mx">p</span>, solve <span class="mx">\dfrac{dy}{dx}=p(y)</span> (separable).</p>
 </div>
-<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span></span>
-<p>Let <span class="mx">y'=p\Rightarrow y''=p\dfrac{dp}{dy}</span>. We have</p>
-<div class="mathblock"><span class="mx d">yp\frac{dp}{dy}-p^2=0\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln p=\ln y+\ln c_1\ \Rightarrow\ p=c_1y .</span></div>
-<p>So <span class="mx">y'=c_1y</span>, <span class="mx">\dfrac{dy}{dx}=c_1y</span>, <span class="mx">\dfrac{dy}y=c_1\,dx</span>, <span class="mx">\ln y=c_1x+\tilde c_2</span>, <span class="mx">y=e^{c_1x+\tilde c_2}</span>. With <span class="mx">e^{\tilde c_2}=c_2</span>:</p>
-<span class="ansbox"><span class="mx">y=c_2e^{c_1x}</span></span>
-<p>(Dividing by <span class="mx">p</span> loses <span class="mx">p=0</span>, i.e. <span class="mx">y=c</span>; it is already in the family with <span class="mx">c_1=0</span>.)</p>
-<p><em>Kısa yol (bölüm kuralını tanımak):</em> <span class="mx">\big(\frac{y'}{y}\big)'=\frac{yy''-(y')^2}{y^2}</span>. Denklem bu payın sıfır olduğunu söylüyor, yani <span class="mx">\frac{y'}{y}=c_1</span>, <span class="mx">(\ln y)'=c_1</span>, <span class="mx">y=c_2e^{c_1x}</span>. Sol taraf tanıdık bir türeve benziyorsa bu yol çok hızlı.</p>
+<div class="box ex"><span class="lab">Example 4 (lecture) — solve <span class="mx">yy''-(y')^2=0</span> (independent variable missing)</span>
+<div class="steps"><b>Adım 1</b><div><strong>Reduce the order.</strong> <span class="mx">x</span> does not appear, so let <span class="mx">y'=p</span> and treat <span class="mx">p</span> as a function of <span class="mx">y</span>:
+<div class="mathblock"><span class="mx d">y'=p\ \Longrightarrow\ y''=\frac{dp}{dx}=\frac{dp}{dy}\frac{dy}{dx}=p\frac{dp}{dy}.</span></div></div>
+<b>Adım 2</b><div><strong>Substitute and factor.</strong>
+<div class="mathblock"><span class="mx d">y\Big(p\frac{dp}{dy}\Big)-p^2=0\ \Longrightarrow\ p\Big(y\frac{dp}{dy}-p\Big)=0 .</span></div></div>
+<b>Adım 3</b><div><strong>For <span class="mx">p\neq0</span>: separate and integrate.</strong>
+<div class="mathblock"><span class="mx d">y\frac{dp}{dy}=p\ \Rightarrow\ \frac{dp}{p}=\frac{dy}{y}\ \Rightarrow\ \ln|p|=\ln|y|+\ln|C_1|\ \Rightarrow\ p=C_1y .</span></div></div>
+<b>Adım 4</b><div><strong>Back-substitute <span class="mx">p=\frac{dy}{dx}</span> and separate again.</strong>
+<div class="mathblock"><span class="mx d">\frac{dy}{dx}=C_1y\ \Rightarrow\ \frac{dy}{y}=C_1\,dx\ \Rightarrow\ \ln|y|=C_1x+\ln|C_2|\ \Rightarrow\ y=C_2e^{C_1x}.</span></div></div>
+<b>Adım 5</b><div><strong>The case <span class="mx">p=0</span>.</strong> It gives constant solutions <span class="mx">y=C_2</span>, which are already in the family (take <span class="mx">C_1=0</span>).</div></div>
+<span class="ansbox"><span class="mx">y=C_2e^{C_1x}</span></span>
+<p class="trn"><em>Kısa yol (bölüm kuralını tanımak):</em> <span class="mx">\big(\frac{y'}{y}\big)'=\frac{yy''-(y')^2}{y^2}</span>. Denklem bu payın sıfır olduğunu söylüyor, yani <span class="mx">\frac{y'}{y}=C_1</span>, <span class="mx">(\ln y)'=C_1</span>, <span class="mx">y=C_2e^{C_1x}</span>. Sol taraf tanıdık bir türeve benziyorsa bu yol çok hızlı. Asıl yöntemde ise kilit adım <span class="mx">y''=p\frac{dp}{dy}</span> (zincir kuralı); <span class="mx">y''=\frac{dp}{dx}</span> yazarsan <span class="mx">x</span>, <span class="mx">y</span>, <span class="mx">p</span> karışır.</p>
 </div>
 <div class="box ex"><span class="lab">Example 5 — <span class="mx">yy''+(y')^2=0</span></span>
 <p><span class="mx">yp\dfrac{dp}{dy}+p^2=0\Rightarrow\dfrac{dp}p=-\dfrac{dy}y\Rightarrow p=\dfrac{c_1}y</span>. Then <span class="mx">y\,dy=c_1\,dx\Rightarrow\frac{y^2}2=c_1x+c</span>.</p>
@@ -3722,6 +3792,390 @@ The minus of “<span class="mx">-\int v\,du</span>” and the minus of <span cl
 </ol>
 </div>
 </section>
+<section class="sheet" id="u18"><div class="tab ">Unit 18 · Konu Anlatımı</div><h2 class="title">18. Solving Initial Value Problems by the Laplace Transform<small>Laplace dönüşümü ile başlangıç değer problemi · birinci ve ikinci mertebe · kısmi kesirler · sağ tarafı sıfır olmayan denklemler · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>In Topics 15–17 we built two tools: the transform <span class="mx">\mathcal L</span> and its inverse <span class="mx">\mathcal L^{-1}</span>. Now we use them for the purpose they were made for: <strong>solving differential equations</strong>. A differential equation for <span class="mx">y(t)</span> becomes an <strong>algebraic</strong> equation for <span class="mx">Y(s)</span>.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Şimdiye kadar başlangıç değer problemlerini şöyle çözdük: <span class="mx">y_c</span>'yi bul, <span class="mx">y_p</span>'yi bul, topla, <strong>en sonda</strong> başlangıç koşullarından <span class="mx">c_1,c_2</span>'yi hesapla.</p>
+<p>Laplace yönteminde <span class="mx">c_1,c_2</span> hiç ortaya çıkmaz. Başlangıç koşulları <strong>ilk satırda</strong> denkleme girer, <span class="mx">y_p</span> için ayrı bir tahmin de gerekmez. Bedeli şu: sonda kısmi kesirlere ayırma yapmamız gerekir.</p>
+</div>
+
+<h3 class="ch" id="u18-yol">18.1 The method <span class="gun">25 Aralık</span></h3>
+<div class="box def"><span class="lab">Notation and the two formulas we need</span>
+<p>Let <span class="mx">Y(s)=\mathcal L\{y(t)\}</span> (capital letter for the transform). From Topic 16:</p>
+<div class="mathblock"><span class="mx d">\mathcal L\{y'\}=sY(s)-y(0),\qquad \mathcal L\{y''\}=s^2Y(s)-s\,y(0)-y'(0).</span></div></div>
+<div class="box idea"><span class="lab">Recipe — an IVP in four steps</span>
+<ol><li><strong>Transform</strong> both sides of the equation (use linearity).</li>
+<li><strong>Insert the initial values</strong> and solve the algebraic equation for <span class="mx">Y(s)</span>.</li>
+<li><strong>Prepare <span class="mx">Y(s)</span></strong>: partial fractions, or complete the square.</li>
+<li><strong>Invert</strong>: <span class="mx">y(t)=\mathcal L^{-1}\{Y(s)\}</span>. Then check <span class="mx">y(0)</span> (and <span class="mx">y'(0)</span>).</li></ol></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Yöntemin haritası</span>
+<table class="t"><tr><th></th><th><span class="mx">t</span> dünyası</th><th><span class="mx">s</span> dünyası</th></tr>
+<tr><td>Soru</td><td>diferansiyel denklem + başlangıç koşulları</td><td><span class="mx">Y(s)</span> için cebirsel denklem</td></tr>
+<tr><td>İşlem</td><td>türev</td><td><span class="mx">s</span> ile çarpma</td></tr>
+<tr><td>Cevap</td><td><span class="mx">y(t)</span></td><td><span class="mx">Y(s)</span></td></tr></table>
+<p><span class="mx">t\to s</span> geçişi <span class="mx">\mathcal L</span> ile, dönüş <span class="mx">\mathcal L^{-1}</span> ile. Başlangıç koşulları <strong><span class="mx">t=0</span>'da</strong> verilmiş olmalı; formüllerde <span class="mx">y(0)</span> ve <span class="mx">y'(0)</span> var.</p>
+</div>
+
+<h3 class="ch" id="u18-bir">18.2 First-order equations <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">\dfrac{dy}{dt}-2y=e^{5t}</span>, <span class="mx">\ t&gt;0</span>, <span class="mx">\ y(0)=3</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform both sides.</strong> Let <span class="mx">Y(s)=\mathcal L\{y(t)\}</span>. By linearity
+<div class="mathblock"><span class="mx d">\mathcal L\{y'\}-2\,\mathcal L\{y\}=\mathcal L\{e^{5t}\}\ \Longrightarrow\ \big(sY(s)-y(0)\big)-2Y(s)=\frac1{s-5}.</span></div></div>
+<b>Adım 2</b><div><strong>Insert <span class="mx">y(0)=3</span> and solve for <span class="mx">Y</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}(s-2)Y(s)-3&amp;=\frac1{s-5}\\ (s-2)Y(s)&amp;=\frac1{s-5}+3=\frac{1+3(s-5)}{s-5}=\frac{3s-14}{s-5}\\ Y(s)&amp;=\frac{3s-14}{(s-5)(s-2)}\end{aligned}</span></div></div>
+<b>Adım 3</b><div><strong>Partial fractions: set up.</strong> The denominator has two different linear factors, so
+<div class="mathblock"><span class="mx d">\begin{gathered}\frac{3s-14}{(s-5)(s-2)}=\frac A{s-5}+\frac B{s-2}\\ 3s-14=A(s-2)+B(s-5).\end{gathered}</span></div></div>
+<b>Adım 4</b><div><strong>Partial fractions: find <span class="mx">A</span> and <span class="mx">B</span>.</strong> This is true for every <span class="mx">s</span>, so choose the values that kill one term:
+<div class="mathblock"><span class="mx d">\begin{aligned}s=5:&amp;\quad 15-14=3A\ \Rightarrow\ A=\tfrac13\\ s=2:&amp;\quad 6-14=-3B\ \Rightarrow\ -8=-3B\ \Rightarrow\ B=\tfrac83\end{aligned}</span></div>
+<p>(Comparing coefficients gives the same: <span class="mx">A+B=3</span> and <span class="mx">2A+5B=14</span>.)</p></div>
+<b>Adım 5</b><div><strong>Invert.</strong>
+<div class="mathblock"><span class="mx d">y(t)=\frac13\,\mathcal L^{-1}\Big\{\frac1{s-5}\Big\}+\frac83\,\mathcal L^{-1}\Big\{\frac1{s-2}\Big\}=\frac13e^{5t}+\frac83e^{2t}.</span></div></div>
+<b>Adım 6</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac13+\frac83=3</span> ✓. <span class="mx">\ y'-2y=\frac53e^{5t}+\frac{16}3e^{2t}-\frac23e^{5t}-\frac{16}3e^{2t}=e^{5t}</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=\dfrac13e^{5t}+\dfrac83e^{2t}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Cevabın hangi parçası nereden geldi?</span>
+<p><span class="mx">\frac13e^{5t}</span> sağ taraftaki <span class="mx">e^{5t}</span>'den gelir, yani <span class="mx">y_p</span>'dir. <span class="mx">\frac83e^{2t}</span> ise homojen denklemin çözümüdür (<span class="mx">m-2=0</span>) ve <span class="mx">c=\frac83</span> kendiliğinden bulunmuştur.</p>
+<p>Paydaya bakınca da görülür: <span class="mx">(s-2)</span> çarpanı denklemin <strong>sol tarafından</strong>, <span class="mx">(s-5)</span> çarpanı <strong>sağ tarafından</strong> geliyor.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — first order</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">y'-4y=8</span>, <span class="mx">y(0)=1</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)-4Y=\dfrac8s</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-4)Y=1+\dfrac8s=\dfrac{s+8}s</span>, so <span class="mx">Y=\dfrac{s+8}{s(s-4)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">s+8=A(s-4)+Bs</span>. At <span class="mx">s=0</span>: <span class="mx">8=-4A</span>, <span class="mx">A=-2</span>. At <span class="mx">s=4</span>: <span class="mx">12=4B</span>, <span class="mx">B=3</span>.</div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=-\dfrac2s+\dfrac3{s-4}</span> gives <span class="mx">y=-2+3e^{4t}</span>. Check: <span class="mx">y(0)=1</span> ✓</div></div><p class="ansbox"><span class="mx">y=3e^{4t}-2</span></p>
+</div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">y'+y=te^{-t}</span>, <span class="mx">y(0)=2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">\mathcal L\{te^{-t}\}=\dfrac1{(s+1)^2}</span>, so <span class="mx">(sY-2)+Y=\dfrac1{(s+1)^2}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s+1)Y=2+\dfrac1{(s+1)^2}\ \Rightarrow\ Y=\dfrac2{s+1}+\dfrac1{(s+1)^3}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> No partial fractions are needed. <span class="mx">\dfrac1{(s+1)^3}\to e^{-t}\dfrac{t^2}{2!}</span></div></div><p class="ansbox"><span class="mx">y=e^{-t}\left(2+\dfrac{t^2}2\right)</span></p><p class="trn">Paydalar zaten <span class="mx">(s+1)</span>'in kuvvetleri: ortak paydada <strong>toplama</strong>, işi uzatırsın.</p>
+</div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">y'+2y=10\sin t</span>, <span class="mx">y(0)=0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">sY+2Y=\dfrac{10}{s^2+1}\ \Rightarrow\ Y=\dfrac{10}{(s+2)(s^2+1)}</span></div>
+<b>Adım 2</b><div><strong>Partial fractions.</strong> <span class="mx">s^2+1</span> has no real roots, so its numerator is <span class="mx">Bs+C</span>:
+<div class="mathblock"><span class="mx d">10=A(s^2+1)+(Bs+C)(s+2).</span></div>
+<p>At <span class="mx">s=-2</span>: <span class="mx">10=5A</span>, <span class="mx">A=2</span>. Coefficient of <span class="mx">s^2</span>: <span class="mx">0=A+B</span>, <span class="mx">B=-2</span>. Constant term: <span class="mx">10=A+2C</span>, <span class="mx">C=4</span>.</p></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac2{s+2}-\dfrac{2s}{s^2+1}+\dfrac4{s^2+1}</span>. Check of the answer: <span class="mx">y(0)=2-2+0=0</span> ✓</div></div><p class="ansbox"><span class="mx">y=2e^{-2t}-2\cos t+4\sin t</span></p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u18-iki">18.3 Second-order homogeneous equations <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 2 (lecture) — solve <span class="mx">y''-y'-2y=0</span>, <span class="mx">\ y(0)=1</span>, <span class="mx">\ y'(0)=0</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong>
+<div class="mathblock"><span class="mx d">\mathcal L\{y''\}-\mathcal L\{y'\}-2\mathcal L\{y\}=0</span></div>
+<div class="mathblock"><span class="mx d">\big[s^2Y-s\,y(0)-y'(0)\big]-\big[sY-y(0)\big]-2Y=0 .</span></div></div>
+<b>Adım 2</b><div><strong>Insert the initial values.</strong> <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=0</span>:
+<div class="mathblock"><span class="mx d">s^2Y-s-0-sY+1-2Y=0 .</span></div>
+<p>The minus sign before the second bracket turns <span class="mx">-y(0)</span> into <span class="mx">+y(0)=+1</span>.</p></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">Y</span>.</strong>
+<div class="mathblock"><span class="mx d">(s^2-s-2)Y=s-1\ \Longrightarrow\ Y=\frac{s-1}{s^2-s-2}=\frac{s-1}{(s-2)(s+1)}.</span></div></div>
+<b>Adım 4</b><div><strong>Partial fractions.</strong>
+<div class="mathblock"><span class="mx d">\frac{s-1}{(s-2)(s+1)}=\frac A{s-2}+\frac B{s+1}\ \Longrightarrow\ s-1=A(s+1)+B(s-2)</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}s=2:&amp;\quad 1=3A\ \Rightarrow\ A=\tfrac13\\ s=-1:&amp;\quad -2=-3B\ \Rightarrow\ B=\tfrac23\end{aligned}</span></div></div>
+<b>Adım 5</b><div><strong>Invert.</strong>
+<div class="mathblock"><span class="mx d">y(t)=\mathcal L^{-1}\Big\{\frac{1/3}{s-2}\Big\}+\mathcal L^{-1}\Big\{\frac{2/3}{s+1}\Big\}=\frac13e^{2t}+\frac23e^{-t}.</span></div></div>
+<b>Adım 6</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac13+\frac23=1</span> ✓; <span class="mx">\ y'(0)=\frac23-\frac23=0</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=\dfrac13e^{2t}+\dfrac23e^{-t}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Paydada karakteristik denklem var</span>
+<p><span class="mx">Y</span>'nin paydası <span class="mx">s^2-s-2</span>; karakteristik denklem de <span class="mx">m^2-m-2=0</span>. Bu tesadüf değil: homojen denklemde <span class="mx">Y</span>'nin paydası sadeleştirmeden önce <strong>her zaman</strong> karakteristik polinomdur.</p>
+<p>İşine yarar: <span class="mx">Y</span>'yi bulunca paydayı karakteristik polinomla karşılaştır. Farklıysa 1. adımda hata var.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — second order, homogeneous</span>
+<div class="pq"><span class="no">B1.</span>Solve <span class="mx">y''-5y'+6y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=4</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-4)-5(sY-1)+6Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s^2-5s+6)Y=s+4-5=s-1</span>, so <span class="mx">Y=\dfrac{s-1}{(s-2)(s-3)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">s-1=A(s-3)+B(s-2)</span>. At <span class="mx">s=2</span>: <span class="mx">1=-A</span>, <span class="mx">A=-1</span>. At <span class="mx">s=3</span>: <span class="mx">2=B</span>.</div>
+<b>Adım 4</b><div><strong>Invert and check.</strong> <span class="mx">y=-e^{2t}+2e^{3t}</span>; <span class="mx">\ y(0)=1</span> ✓, <span class="mx">\ y'(0)=-2+6=4</span> ✓</div></div><p class="ansbox"><span class="mx">y=2e^{3t}-e^{2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B2.</span>Solve <span class="mx">y''+6y'+9y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-2s+1)+6(sY-2)+9Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s+3)^2Y=2s-1+12=2s+11</span></div>
+<b>Adım 3</b><div><strong>Write the numerator with <span class="mx">s+3</span>.</strong> <span class="mx">2s+11=2(s+3)+5</span>, so <span class="mx">Y=\dfrac2{s+3}+\dfrac5{(s+3)^2}</span></div>
+<b>Adım 4</b><div><strong>Invert and check.</strong> <span class="mx">y=2e^{-3t}+5te^{-3t}</span>; <span class="mx">\ y'(0)=-6+5=-1</span> ✓</div></div><p class="ansbox"><span class="mx">y=e^{-3t}(2+5t)</span></p><p class="trn">Çift kökte <span class="mx">(s+3)^2</span> çıkar; bu da <span class="mx">te^{-3t}</span> terimini verir. <span class="mx">s=(s+3)-3</span> yazmak, kısmi kesirlerden daha hızlıdır.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u18-sag">18.4 Nonhomogeneous equations <span class="gun">25 Aralık</span></h3>
+<div class="box ex"><span class="lab">Example 3 (lecture) — solve <span class="mx">y''-6y'+9y=t^2e^{3t}</span>, <span class="mx">\ y(0)=2</span>, <span class="mx">\ y'(0)=6</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform the right-hand side.</strong> <span class="mx">\mathcal L\{t^2\}=\dfrac{2!}{s^3}</span>, and multiplying by <span class="mx">e^{3t}</span> shifts <span class="mx">s\to s-3</span>:
+<div class="mathblock"><span class="mx d">\mathcal L\{t^2e^{3t}\}=\frac{2!}{(s-3)^3}=\frac2{(s-3)^3}.</span></div>
+<p>Second way: <span class="mx">\mathcal L\{t^2f\}=F''(s)</span> with <span class="mx">F(s)=(s-3)^{-1}</span>: <span class="mx">\ F'=-(s-3)^{-2}</span>, <span class="mx">\ F''=2(s-3)^{-3}</span> ✓</p></div>
+<b>Adım 2</b><div><strong>Transform the equation.</strong>
+<div class="mathblock"><span class="mx d">\big[s^2Y-s\,y(0)-y'(0)\big]-6\big[sY-y(0)\big]+9Y=\frac2{(s-3)^3}</span></div>
+<p>With <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=6</span>:</p>
+<div class="mathblock"><span class="mx d">s^2Y-2s-6-6sY+12+9Y=\frac2{(s-3)^3}.</span></div></div>
+<b>Adım 3</b><div><strong>Collect the <span class="mx">Y</span> terms.</strong> <span class="mx">-6+12=+6</span> stays on the left; move <span class="mx">-2s+6</span> to the right:
+<div class="mathblock"><span class="mx d">(s^2-6s+9)Y=\frac2{(s-3)^3}+2s-6 .</span></div>
+<div class="mathblock"><span class="mx d">(s-3)^2Y=\frac2{(s-3)^3}+2(s-3).</span></div></div>
+<b>Adım 4</b><div><strong>Divide by <span class="mx">(s-3)^2</span>.</strong>
+<div class="mathblock"><span class="mx d">Y=\frac2{(s-3)^5}+\frac{2(s-3)}{(s-3)^2}=\frac2{(s-3)^5}+\frac2{s-3}.</span></div>
+<p>No partial fractions are needed: every term is already a power of <span class="mx">s-3</span>.</p></div>
+<b>Adım 5</b><div><strong>Invert.</strong> Use <span class="mx">\mathcal L^{-1}\Big\{\dfrac1{(s-a)^{n+1}}\Big\}=e^{at}\dfrac{t^n}{n!}</span> with <span class="mx">a=3</span>, <span class="mx">n+1=5</span>, <span class="mx">n=4</span>:
+<div class="mathblock"><span class="mx d">\mathcal L^{-1}\Big\{\frac2{(s-3)^5}\Big\}=\frac2{4!}t^4e^{3t}=\frac{t^4}{12}e^{3t},\qquad \mathcal L^{-1}\Big\{\frac2{s-3}\Big\}=2e^{3t}.</span></div></div>
+<b>Adım 6</b><div><strong>Check.</strong> <span class="mx">y(0)=2</span> ✓. <span class="mx">\ y'=\Big(\dfrac{t^3}3+3\Big(\dfrac{t^4}{12}+2\Big)\Big)e^{3t}</span>, so <span class="mx">y'(0)=6</span> ✓. For <span class="mx">y=ue^{3t}</span> the left side is <span class="mx">u''e^{3t}</span>; here <span class="mx">u''=\Big(\dfrac{t^4}{12}\Big)''=t^2</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=\left(\dfrac{t^4}{12}+2\right)e^{3t}</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — UC ile karşılaştır</span>
+<p>UC yönteminde: <span class="mx">m=3</span> çift kök, sağ taraf <span class="mx">t^2e^{3t}</span>. UC kümesi <span class="mx">\{t^2e^{3t},te^{3t},e^{3t}\}</span> iki kez çakıştığı için <span class="mx">t^2</span> ile çarpılır, <span class="mx">y_p=(At^4+Bt^3+Ct^2)e^{3t}</span> iki kez türevlenir... Laplace'ta bunların hiçbiri yok; çakışma, paydadaki üssün <span class="mx">3+2=5</span> olmasıyla kendiliğinden hallediliyor.</p>
+</div>
+<div class="box ex"><span class="lab">Example 4 (extra) — solve <span class="mx">y''+y=2e^t</span>, <span class="mx">\ y(0)=1</span>, <span class="mx">\ y'(0)=2</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong>
+<div class="mathblock"><span class="mx d">(s^2Y-s-2)+Y=\frac2{s-1}\ \Longrightarrow\ (s^2+1)Y=\frac2{s-1}+s+2 .</span></div></div>
+<b>Adım 2</b><div><strong>Divide by <span class="mx">s^2+1</span>.</strong>
+<div class="mathblock"><span class="mx d">Y=\frac2{(s-1)(s^2+1)}+\frac{s+2}{s^2+1}.</span></div>
+<p>Only the first fraction needs partial fractions.</p></div>
+<b>Adım 3</b><div><strong>Partial fractions with a quadratic factor.</strong> <span class="mx">s^2+1</span> does not factor, so its numerator is <span class="mx">Bs+C</span>:
+<div class="mathblock"><span class="mx d">\begin{gathered}\frac2{(s-1)(s^2+1)}=\frac A{s-1}+\frac{Bs+C}{s^2+1}\\ 2=A(s^2+1)+(Bs+C)(s-1).\end{gathered}</span></div>
+<div class="mathblock"><span class="mx d">\begin{aligned}s=1:&amp;\quad 2=2A\ \Rightarrow\ A=1\\ s^2:&amp;\quad 0=A+B\ \Rightarrow\ B=-1\\ \text{constant}:&amp;\quad 2=A-C\ \Rightarrow\ C=-1\end{aligned}</span></div></div>
+<b>Adım 4</b><div><strong>Combine.</strong>
+<div class="mathblock"><span class="mx d">Y=\frac1{s-1}+\frac{-s-1}{s^2+1}+\frac{s+2}{s^2+1}=\frac1{s-1}+\frac1{s^2+1}.</span></div></div>
+<b>Adım 5</b><div><strong>Invert and check.</strong> <span class="mx">y=e^t+\sin t</span>. <span class="mx">\ y(0)=1</span> ✓, <span class="mx">\ y'(0)=1+1=2</span> ✓, <span class="mx">\ y''+y=(e^t-\sin t)+(e^t+\sin t)=2e^t</span> ✓</div></div>
+<p class="ansbox"><span class="mx">y(t)=e^t+\sin t</span></p>
+</div>
+<div class="box note"><span class="lab">Which form for the partial fractions?</span>
+<table class="t"><tr><th>Factor in the denominator</th><th>Terms to write</th><th>Gives in <span class="mx">t</span></th></tr>
+<tr><td><span class="mx">s-a</span></td><td><span class="mx">\dfrac A{s-a}</span></td><td><span class="mx">e^{at}</span></td></tr>
+<tr><td><span class="mx">(s-a)^2</span></td><td><span class="mx">\dfrac A{s-a}+\dfrac B{(s-a)^2}</span></td><td><span class="mx">e^{at},\ te^{at}</span></td></tr>
+<tr><td><span class="mx">s^2+b^2</span></td><td><span class="mx">\dfrac{Bs+C}{s^2+b^2}</span></td><td><span class="mx">\cos bt,\ \sin bt</span></td></tr>
+<tr><td><span class="mx">(s-a)^2+b^2</span></td><td><span class="mx">\dfrac{B(s-a)+C}{(s-a)^2+b^2}</span></td><td><span class="mx">e^{at}\cos bt,\ e^{at}\sin bt</span></td></tr></table></div>
+<div class="box warn"><span class="lab">Common mistakes</span>
+<ul><li><span class="mx">\mathcal L\{y''\}=s^2Y-y(0)-sy'(0)</span> ✗ Correct: <span class="mx">s^2Y-s\,y(0)-y'(0)</span>. The power of <span class="mx">s</span> <strong>decreases</strong>: <span class="mx">s^2Y</span>, <span class="mx">s\,y(0)</span>, <span class="mx">y'(0)</span>.</li>
+<li><span class="mx">-6\mathcal L\{y'\}=-6sY-6y(0)</span> ✗ Correct: <span class="mx">-6sY+6y(0)</span>. Always write the bracket first.</li>
+<li>Forgetting the numerator <span class="mx">Bs+C</span> over <span class="mx">s^2+b^2</span> and writing only <span class="mx">C</span>.</li>
+<li><span class="mx">\mathcal L^{-1}\Big\{\dfrac2{(s-3)^5}\Big\}=2t^4e^{3t}</span> ✗ Divide by <span class="mx">4!</span>.</li></ul></div>
+<div class="box prac"><span class="lab">Practice — nonhomogeneous equations</span>
+<div class="pq"><span class="no">C1.</span>Solve <span class="mx">y''-4y'+4y=6te^{2t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=1</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-1)-4sY+4Y=\dfrac6{(s-2)^2}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-2)^2Y=1+\dfrac6{(s-2)^2}\ \Rightarrow\ Y=\dfrac1{(s-2)^2}+\dfrac6{(s-2)^4}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">\dfrac1{(s-2)^2}\to te^{2t}</span>, <span class="mx">\quad\dfrac6{(s-2)^4}\to 6\cdot\dfrac{t^3}{3!}e^{2t}=t^3e^{2t}</span></div></div><p class="ansbox"><span class="mx">y=(t+t^3)e^{2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">C2.</span>Solve <span class="mx">y''+4y=3\sin t</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=3</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2+4)Y=3+\dfrac3{s^2+1}\ \Rightarrow\ Y=\dfrac3{s^2+4}+\dfrac3{(s^2+1)(s^2+4)}</span></div>
+<b>Adım 2</b><div><strong>Split the product.</strong> The difference of the two factors is <span class="mx">(s^2+4)-(s^2+1)=3</span>, so <span class="mx">\dfrac3{(s^2+1)(s^2+4)}=\dfrac1{s^2+1}-\dfrac1{s^2+4}</span>.</div>
+<b>Adım 3</b><div><strong>Combine.</strong> <span class="mx">Y=\dfrac1{s^2+1}+\dfrac2{s^2+4}</span></div>
+<b>Adım 4</b><div><strong>Invert and check.</strong> <span class="mx">y=\sin t+\sin2t</span>; <span class="mx">\ y'(0)=1+2=3</span> ✓</div></div><p class="ansbox"><span class="mx">y=\sin t+\sin2t</span></p>
+</div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 18. konuda bilmen gerekenler</span>
+<ol><li><strong>Dört adım:</strong> dönüştür → başlangıç değerlerini koy, <span class="mx">Y</span>'yi çek → kısmi kesir / tam kare → ters dönüşüm.</li>
+<li><span class="mx">\mathcal L\{y'\}=sY-y(0)</span>, <span class="mx">\ \mathcal L\{y''\}=s^2Y-sy(0)-y'(0)</span>. Önündeki katsayı <strong>bütün parantezi</strong> çarpar.</li>
+<li>Homojen denklemde <span class="mx">Y</span>'nin paydası karakteristik polinomdur: hızlı kontrol.</li>
+<li>Payda yalnızca <span class="mx">(s-a)</span>'nın kuvvetleriyse ortak paydada toplama; doğrudan ters dönüştür.</li>
+<li>Çarpanlara ayrılmayan <span class="mx">s^2+b^2</span>'nin payı <span class="mx">Bs+C</span>'dir.</li>
+<li>Sonda <span class="mx">y(0)</span> ve <span class="mx">y'(0)</span>'ı kontrol et; on saniye sürer, çoğu hatayı yakalar.</li></ol></div>
+</section>
+<section class="sheet" id="u19"><div class="tab ">Unit 19 · Konu Anlatımı</div><h2 class="title">19. Systems of Linear Differential Equations<small>Lineer diferansiyel denklem sistemleri · yok etme yöntemi · operatörler ve determinant yöntemi · keyfî sabitlerin sayısı · her bölümden sonra çözümlü alıştırmalar</small></h2>
+<p>So far there was one unknown function and one equation. Now we consider <strong>two or more</strong> linear differential equations with the same number of unknown functions, all depending on <span class="mx">t</span>. They must be satisfied at the same time.</p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu konuda ne yapıyoruz?</span>
+<p>Lisedeki <span class="mx">\begin{cases}2x+y=5\\x-y=1\end{cases}</span> sistemini nasıl çözdüysek öyle: ya bir bilinmeyeni <strong>yok ederiz</strong> ya da <strong>Cramer</strong> (determinant) kullanırız. Tek fark: bilinmeyenler sayı değil fonksiyon, katsayılar arasında da türev var.</p>
+<p>Hedef her zaman aynı: <strong>tek bilinmeyenli</strong> bir denklem elde etmek. Onu 9 ve 10. konulardaki yöntemlerle (<span class="mx">y_c+y_p</span>) zaten çözebiliyoruz.</p>
+</div>
+
+<h3 class="ch" id="u19-tanim">19.1 What is a system? <span class="gun">25 Aralık</span></h3>
+<div class="box def"><span class="lab">Linear system of differential equations</span>
+<p>Examples with unknown functions <span class="mx">x(t),y(t)</span> and <span class="mx">x(t),y(t),z(t)</span>:</p>
+<div class="mathblock"><span class="mx d">\begin{cases}\dfrac{d^2y}{dt^2}+x=e^t\\[4pt]\dfrac{d^2x}{dt^2}+3y=\sin t\end{cases}\qquad\qquad\begin{cases}x'-2y'+z=4\\3x'+y'-z'=2\\x'+y'+z'=1\end{cases}</span></div>
+<p>A <strong>solution</strong> is a set of functions, e.g. a pair <span class="mx">\big(x(t),y(t)\big)</span>, which satisfies <strong>all</strong> equations of the system on an interval.</p><p class="trn">Bağımsız değişken burada <span class="mx">t</span>; <span class="mx">x</span> ve <span class="mx">y</span> ikisi de bilinmeyen fonksiyon. <span class="mx">x'</span> her zaman <span class="mx">\frac{dx}{dt}</span> demek.</p></div>
+
+<h3 class="ch" id="u19-yok">19.2 The elimination method <span class="gun">25 Aralık</span></h3>
+<div class="box idea"><span class="lab">Recipe — elimination</span>
+<ol><li>Multiply and/or <strong>differentiate</strong> the equations so that one unknown cancels.</li>
+<li>Solve the remaining equation for the other unknown (<span class="mx">x=x_c+x_p</span>).</li>
+<li>Find the eliminated unknown by <strong>substituting</strong> into an original equation. This gives no new constants.</li></ol></div>
+<div class="box ex"><span class="lab">Example 1 (lecture) — solve <span class="mx">\ y'-2x=0,\quad x'-3y=0</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Plan: eliminate <span class="mx">y</span>.</strong> The first equation contains <span class="mx">y'</span>, the second contains <span class="mx">y</span>. If we differentiate the second one, both contain <span class="mx">y'</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}3\,/\quad y'-2x&amp;=0 &amp;&amp;\Rightarrow &amp; 3y'-6x&amp;=0\\ \tfrac d{dt}\,/\quad x'-3y&amp;=0 &amp;&amp;\Rightarrow &amp; x''-3y'&amp;=0\end{aligned}</span></div></div>
+<b>Adım 2</b><div><strong>Add.</strong> <span class="mx">3y'</span> cancels: <span class="mx">\quad x''-6x=0 .</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m^2-6=0\Rightarrow m=\pm\sqrt6</span>:
+<div class="mathblock"><span class="mx d">x(t)=c_1e^{\sqrt6\,t}+c_2e^{-\sqrt6\,t}.</span></div></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span> — short way (substitution).</strong> The second equation gives <span class="mx">y</span> directly, <span class="mx">y=\frac13x'</span>:
+<div class="mathblock"><span class="mx d">y(t)=\frac13\big(\sqrt6\,c_1e^{\sqrt6\,t}-\sqrt6\,c_2e^{-\sqrt6\,t}\big)=\frac{\sqrt6}3c_1e^{\sqrt6\,t}-\frac{\sqrt6}3c_2e^{-\sqrt6\,t}.</span></div></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'=\frac{\sqrt6\sqrt6}3\big(c_1e^{\sqrt6\,t}+c_2e^{-\sqrt6\,t}\big)=2x</span> ✓</div></div>
+<p class="ansbox"><span class="mx">x=c_1e^{\sqrt6\,t}+c_2e^{-\sqrt6\,t},\qquad y=\dfrac{\sqrt6}3\left(c_1e^{\sqrt6\,t}-c_2e^{-\sqrt6\,t}\right)</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 1, second way — elimination again for <span class="mx">y</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">x</span>.</strong> Differentiate the first equation, multiply the second by <span class="mx">2</span>, and add:
+<div class="mathblock"><span class="mx d">\begin{aligned}y''-2x'&amp;=0\\ 2x'-6y&amp;=0\end{aligned}\ \Longrightarrow\ y''-6y=0\ \Longrightarrow\ y=c_3e^{\sqrt6\,t}+c_4e^{-\sqrt6\,t}.</span></div></div>
+<b>Adım 2</b><div><strong>Four constants are too many.</strong> We solved two second-order equations separately, so <span class="mx">c_1,\dots,c_4</span> appeared. They are not independent: <span class="mx">x</span> and <span class="mx">y</span> must satisfy the <strong>original</strong> system. Substitute into <span class="mx">y'-2x=0</span>:
+<div class="mathblock"><span class="mx d">\big(\sqrt6\,c_3-2c_1\big)e^{\sqrt6\,t}+\big(-\sqrt6\,c_4-2c_2\big)e^{-\sqrt6\,t}=0 .</span></div></div>
+<b>Adım 3</b><div><strong>Relate the constants.</strong> The two exponentials are linearly independent, so both brackets are zero:
+<div class="mathblock"><span class="mx d">c_3=\frac2{\sqrt6}c_1=\frac{\sqrt6}3c_1,\qquad c_4=-\frac2{\sqrt6}c_2=-\frac{\sqrt6}3c_2 .</span></div>
+<p>The same answer as before ✓</p></div></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Hangi yolu seçmeliyim?</span>
+<p>Neredeyse her zaman <strong>kısa yolu</strong>: birini bul, ötekini denklemden çek. İkinci yolda fazladan sabit çıkar ve onları bağlamayı unutmak çok kolaydır; unutursan yazdığın "çözüm" sistemi sağlamaz.</p>
+<p><span class="mx">\frac2{\sqrt6}=\frac{2\sqrt6}6=\frac{\sqrt6}3</span>: paydayı rasyonel yaptık.</p>
+</div>
+<div class="box ex"><span class="lab">Example 2 (lecture) — solve <span class="mx">\ \dfrac{dx}{dt}=-2x+y,\quad \dfrac{dy}{dt}=-3x+2y+2\sin t</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Differentiate the first equation.</strong>
+<div class="mathblock"><span class="mx d">x''=-2x'+y' .</span></div>
+<p>Now replace <span class="mx">y'</span> by the second equation:</p>
+<div class="mathblock"><span class="mx d">x''=-2x'-3x+2y+2\sin t .</span></div></div>
+<b>Adım 2</b><div><strong>Eliminate <span class="mx">y</span>.</strong> From the first equation <span class="mx">y=x'+2x</span>, so <span class="mx">2y=2x'+4x</span>:
+<div class="mathblock"><span class="mx d">\begin{gathered}x''=-2x'-3x+(2x'+4x)+2\sin t=x+2\sin t\\ x''-x=2\sin t .\end{gathered}</span></div></div>
+<b>Adım 3</b><div><strong>Complementary solution.</strong> <span class="mx">m^2-1=0\Rightarrow m=\pm1</span>: <span class="mx">\quad x_c=c_1e^t+c_2e^{-t}</span>.</div>
+<b>Adım 4</b><div><strong>Particular solution (UC).</strong> UC set of <span class="mx">\sin t</span>: <span class="mx">\{\sin t,\cos t\}</span>, no overlap with <span class="mx">x_c</span>. Let <span class="mx">x_p=a\sin t+b\cos t</span>. Then <span class="mx">x_p''=-a\sin t-b\cos t</span> and
+<div class="mathblock"><span class="mx d">x_p''-x_p=-2a\sin t-2b\cos t=2\sin t\ \Rightarrow\ a=-1,\ b=0 .</span></div>
+<p>So <span class="mx">x_p=-\sin t</span> and</p>
+<div class="mathblock"><span class="mx d">x(t)=c_1e^t+c_2e^{-t}-\sin t .</span></div></div>
+<b>Adım 5</b><div><strong>Find <span class="mx">y</span> from the first equation.</strong> <span class="mx">y=x'+2x</span>, with <span class="mx">x'=c_1e^t-c_2e^{-t}-\cos t</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}y&amp;=c_1e^t-c_2e^{-t}-\cos t+2c_1e^t+2c_2e^{-t}-2\sin t\\ &amp;=3c_1e^t+c_2e^{-t}-\cos t-2\sin t .\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>Check in the second equation.</strong> <span class="mx">y'=3c_1e^t-c_2e^{-t}+\sin t-2\cos t</span>, and
+<div class="mathblock"><span class="mx d">-3x+2y+2\sin t=3c_1e^t-c_2e^{-t}+(3-4+2)\sin t-2\cos t\ ✓</span></div></div></div>
+<p class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}-\sin t,\qquad y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></p>
+</div>
+<p class="trn"><span class="mx">x''-x=2\sin t</span> denkleminde birinci türev olmadığı için <span class="mx">\cos t</span> hiç oluşmaz; <span class="mx">x_p=a\sin t</span> demek de yeterdi. Emin değilsen her zaman ikisini de yaz: <span class="mx">b=0</span> çıkar, kayıp olmaz.</p>
+<div class="box ex"><span class="lab">Example 3 (at home) — solve <span class="mx">\ x'-y'-y=-e^t,\quad y'+x-y=0</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Which unknown is easier to eliminate?</strong> In the second equation <span class="mx">x</span> appears without a derivative: <span class="mx">x=y-y'</span>. So eliminate <span class="mx">x</span>. Differentiate:
+<div class="mathblock"><span class="mx d">x'=y'-y''\ \Longrightarrow\ x'-y'=-y'' .</span></div></div>
+<b>Adım 2</b><div><strong>Substitute into the first equation.</strong>
+<div class="mathblock"><span class="mx d">(x'-y')-y=-e^t\ \Rightarrow\ -y''-y=-e^t\ \Rightarrow\ y''+y=e^t .</span></div></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">y</span>.</strong> <span class="mx">m^2+1=0\Rightarrow m=\pm i</span>: <span class="mx">\ y_c=c_1\cos t+c_2\sin t</span>. UC: <span class="mx">y_p=Ae^t</span> gives <span class="mx">Ae^t+Ae^t=e^t</span>, <span class="mx">A=\frac12</span>:
+<div class="mathblock"><span class="mx d">y=c_1\cos t+c_2\sin t+\frac12e^t .</span></div></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">x=y-y'</span>.</strong> <span class="mx">y'=-c_1\sin t+c_2\cos t+\frac12e^t</span>, so
+<div class="mathblock"><span class="mx d">\begin{aligned}x&amp;=c_1\cos t+c_2\sin t+\tfrac12e^t+c_1\sin t-c_2\cos t-\tfrac12e^t\\ &amp;=(c_1-c_2)\cos t+(c_1+c_2)\sin t .\end{aligned}</span></div></div>
+<b>Adım 5</b><div><strong>Check in the first equation.</strong> <span class="mx">x'=(c_2-c_1)\sin t+(c_1+c_2)\cos t</span>. Then
+<div class="mathblock"><span class="mx d">\begin{aligned}x'-y'-y=\ &amp;(c_2-c_1+c_1-c_2)\sin t+(c_1+c_2-c_2-c_1)\cos t\\ &amp;-\tfrac12e^t-\tfrac12e^t=-e^t\ ✓\end{aligned}</span></div></div></div>
+<p class="ansbox"><span class="mx">x=(c_1-c_2)\cos t+(c_1+c_2)\sin t,\qquad y=c_1\cos t+c_2\sin t+\dfrac12e^t</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Hangi bilinmeyeni yok edeyim?</span>
+<p>Denklemlere bak: bir bilinmeyen herhangi bir denklemde <strong>türevsiz ve yalnız</strong> duruyorsa onu çekip yerine koy. Örnek 2'de <span class="mx">y</span> (birinci denklemden), Örnek 3'te <span class="mx">x</span> (ikinci denklemden) böyleydi. Bu seçim sonda integral almadan ötekini bulmanı da sağlar.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — elimination</span>
+<div class="pq"><span class="no">A1.</span>Solve <span class="mx">x'=y</span>, <span class="mx">y'=4x</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> Differentiate the first: <span class="mx">x''=y'=4x</span>, so <span class="mx">x''-4x=0</span>.</div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m=\pm2</span>: <span class="mx">x=c_1e^{2t}+c_2e^{-2t}</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=2c_1e^{2t}-2c_2e^{-2t}</span></div></div><p class="ansbox"><span class="mx">x=c_1e^{2t}+c_2e^{-2t},\quad y=2c_1e^{2t}-2c_2e^{-2t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">A2.</span>Solve <span class="mx">x'=x+2y</span>, <span class="mx">y'=3x+2y</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Differentiate.</strong> <span class="mx">x''=x'+2y'=x'+6x+4y</span></div>
+<b>Adım 2</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">2y=x'-x</span>, so <span class="mx">4y=2x'-2x</span> and <span class="mx">x''=3x'+4x</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m^2-3m-4=(m-4)(m+1)=0</span>: <span class="mx">x=c_1e^{4t}+c_2e^{-t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=\frac12(x'-x)=\frac12\big(4c_1e^{4t}-c_2e^{-t}-c_1e^{4t}-c_2e^{-t}\big)</span></div></div><p class="ansbox"><span class="mx">x=c_1e^{4t}+c_2e^{-t},\quad y=\dfrac32c_1e^{4t}-c_2e^{-t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">A3.</span>Solve <span class="mx">x'=y</span>, <span class="mx">y'=-x+2e^t</span> with <span class="mx">x(0)=1</span>, <span class="mx">y(0)=2</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=-x+2e^t</span>, so <span class="mx">x''+x=2e^t</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">x_c=c_1\cos t+c_2\sin t</span>; <span class="mx">x_p=Ae^t</span>: <span class="mx">2A=2</span>, <span class="mx">A=1</span>. <span class="mx">\ x=c_1\cos t+c_2\sin t+e^t</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=-c_1\sin t+c_2\cos t+e^t</span></div>
+<b>Adım 4</b><div><strong>Initial values.</strong> <span class="mx">x(0)=c_1+1=1\Rightarrow c_1=0</span>; <span class="mx">\ y(0)=c_2+1=2\Rightarrow c_2=1</span></div></div><p class="ansbox"><span class="mx">x=\sin t+e^t,\quad y=\cos t+e^t</span></p><p class="trn">Başlangıç koşullarını <strong>iki</strong> fonksiyonu da bulduktan sonra uygula.</p>
+</div></details></div>
+</div>
+
+<h3 class="ch" id="u19-det">19.3 The determinant method <span class="gun">25 Aralık</span></h3>
+<div class="box def"><span class="lab">Differential operators</span>
+<p>Write <span class="mx">D=\dfrac d{dt}</span>. Then <span class="mx">Dx=x'</span>, <span class="mx">\ D^2x=x''</span>, and for example <span class="mx">(D-3)x=x'-3x</span>. A polynomial in <span class="mx">D</span> with constant coefficients is a <strong>linear differential operator</strong> <span class="mx">L</span>.</p>
+<p>Operators with <strong>constant coefficients</strong> multiply like ordinary polynomials and commute:</p>
+<div class="mathblock"><span class="mx d">\begin{aligned}(D-3)(D-1)x&amp;=(D-1)(D-3)x\\ &amp;=(D^2-4D+3)x=x''-4x'+3x .\end{aligned}</span></div><p class="trn"><span class="mx">D</span> bir sayı değil, "türev al" emridir. <span class="mx">(D-3)x</span> içinde çarpma yok: <span class="mx">x</span>'in türevini al, <span class="mx">3x</span> çıkar.</p></div>
+<div class="box thm"><span class="lab">Determinant method</span>
+<p>Let <span class="mx">L_1,L_2,L_3,L_4</span> be linear differential operators with constant coefficients and consider</p>
+<div class="mathblock"><span class="mx d">\begin{cases}L_1x+L_2y=g_1(t)\\ L_3x+L_4y=g_2(t)\end{cases}\qquad\text{i.e.}\qquad\begin{bmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}g_1\\g_2\end{bmatrix}.</span></div>
+<p>As in Cramer's rule,</p>
+<div class="mathblock"><span class="mx d">\begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}x=\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix},\qquad \begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}.</span></div></div>
+<div class="box ex"><span class="lab">Proof (for <span class="mx">x</span>)</span>
+<div class="steps"><b>Adım 1</b><div><strong>Make the <span class="mx">y</span> terms equal.</strong> Apply <span class="mx">L_4</span> to the first equation and <span class="mx">L_2</span> to the second:
+<div class="mathblock"><span class="mx d">\begin{aligned}L_4L_1x+L_4L_2y&amp;=L_4g_1\\ L_2L_3x+L_2L_4y&amp;=L_2g_2\end{aligned}</span></div></div>
+<b>Adım 2</b><div><strong>Subtract.</strong> The operators commute, <span class="mx">L_4L_2=L_2L_4</span>, so <span class="mx">y</span> cancels:
+<div class="mathblock"><span class="mx d">(L_1L_4-L_2L_3)x=L_4g_1-L_2g_2 .</span></div>
+<p>The left side is the determinant applied to <span class="mx">x</span>, the right side is <span class="mx">\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix}</span>. <span class="mx">\blacksquare</span></p></div></div>
+<p class="trn">Yani determinant yöntemi, yok etme yönteminin formül hâlidir. <span class="mx">y</span> için <span class="mx">L_3</span> ve <span class="mx">L_1</span> uygulanır.</p>
+</div>
+<div class="box warn"><span class="lab">The operator acts on the function next to it</span>
+<p>In the right-hand determinants the operators must act on <span class="mx">g_1,g_2</span>. Write the operator on the <strong>left</strong>:</p>
+<div class="mathblock"><span class="mx d">\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix}=L_4g_1-L_2g_2,\qquad\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}=L_1g_2-L_3g_1 .</span></div>
+<p>For example <span class="mx">(D-1)(-1)=\dfrac d{dt}(-1)-(-1)=0+1=1</span>, <strong>not</strong> <span class="mx">-D+1</span>.</p><p class="trn">Determinantları bölmüyoruz: <span class="mx">\frac{\text{determinant}}{\text{determinant}}</span> yazmak burada anlamsız, çünkü payda bir operatör. Eşitliğin sol tarafında <span class="mx">x</span>'e uygulanmış hâlde kalır.</p></div>
+<div class="box ex"><span class="lab">Example 4 (lecture) — solve by the determinant method: <span class="mx">\ x'=3x-y-1,\quad y'=x+y+4e^t</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Write the system with <span class="mx">D</span>.</strong> Move all <span class="mx">x,y</span> terms to the left:
+<div class="mathblock"><span class="mx d">\begin{cases}(D-3)x+y=-1\\ -x+(D-1)y=4e^t\end{cases}\qquad\begin{bmatrix}D-3&amp;1\\-1&amp;D-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-1\\4e^t\end{bmatrix}</span></div></div>
+<b>Adım 2</b><div><strong>The determinant of the operators.</strong>
+<div class="mathblock"><span class="mx d">\begin{vmatrix}D-3&amp;1\\-1&amp;D-1\end{vmatrix}=(D-3)(D-1)+1=D^2-4D+4=(D-2)^2 .</span></div></div>
+<b>Adım 3</b><div><strong>The equation for <span class="mx">x</span>.</strong> Replace the <strong>first</strong> column by the right-hand side:
+<div class="mathblock"><span class="mx d">\begin{aligned}(D-2)^2x&amp;=\begin{vmatrix}-1&amp;1\\4e^t&amp;D-1\end{vmatrix}=(D-1)(-1)-4e^t\\ &amp;=(0+1)-4e^t=1-4e^t .\end{aligned}</span></div>
+<p>So <span class="mx">x''-4x'+4x=1-4e^t</span>.</p></div>
+<b>Adım 4</b><div><strong>Solve for <span class="mx">x</span>.</strong> <span class="mx">m_1=m_2=2</span>: <span class="mx">\ x_c=c_1e^{2t}+c_2te^{2t}</span>. UC: <span class="mx">x_p=A+Be^t</span>, <span class="mx">\ x_p'=x_p''=Be^t</span>:
+<div class="mathblock"><span class="mx d">(B-4B+4B)e^t+4A=1-4e^t\ \Rightarrow\ B=-4,\ A=\frac14 .</span></div>
+<div class="mathblock"><span class="mx d">x(t)=c_1e^{2t}+c_2te^{2t}-4e^t+\frac14 .</span></div></div>
+<b>Adım 5</b><div><strong>Find <span class="mx">y</span> by substitution.</strong> The first equation gives <span class="mx">y=3x-x'-1</span>. With <span class="mx">x'=2c_1e^{2t}+c_2(1+2t)e^{2t}-4e^t</span>:
+<div class="mathblock"><span class="mx d">\begin{aligned}y&amp;=3c_1e^{2t}+3c_2te^{2t}-12e^t+\tfrac34\\ &amp;\quad-2c_1e^{2t}-c_2e^{2t}-2c_2te^{2t}+4e^t-1\\ &amp;=(c_1-c_2)e^{2t}+c_2te^{2t}-8e^t-\tfrac14 .\end{aligned}</span></div></div>
+<b>Adım 6</b><div><strong>Check in the second equation.</strong> <span class="mx">y'=(2c_1-c_2)e^{2t}+2c_2te^{2t}-8e^t</span>, and <span class="mx">x+y+4e^t=(2c_1-c_2)e^{2t}+2c_2te^{2t}+(-4-8+4)e^t</span> ✓</div></div>
+<p class="ansbox"><span class="mx">x=c_1e^{2t}+c_2te^{2t}-4e^t+\dfrac14,\qquad y=(c_1-c_2)e^{2t}+c_2te^{2t}-8e^t-\dfrac14</span></p>
+</div>
+<div class="box ex"><span class="lab">Example 4, homework — find <span class="mx">y</span> by the determinant method</span>
+<div class="steps"><b>Adım 1</b><div><strong>The equation for <span class="mx">y</span>.</strong> Replace the <strong>second</strong> column by the right-hand side:
+<div class="mathblock"><span class="mx d">(D-2)^2y=\begin{vmatrix}D-3&amp;-1\\-1&amp;4e^t\end{vmatrix}=(D-3)(4e^t)-(-1)(-1).</span></div>
+<p><span class="mx">(D-3)(4e^t)=4e^t-12e^t=-8e^t</span>, so</p>
+<div class="mathblock"><span class="mx d">y''-4y'+4y=-8e^t-1 .</span></div></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">y_c=c_3e^{2t}+c_4te^{2t}</span>. With <span class="mx">y_p=A+Be^t</span>: <span class="mx">\ (B-4B+4B)e^t+4A=-8e^t-1</span>, so <span class="mx">B=-8</span>, <span class="mx">A=-\frac14</span>:
+<div class="mathblock"><span class="mx d">y=c_3e^{2t}+c_4te^{2t}-8e^t-\frac14 .</span></div></div>
+<b>Adım 3</b><div><strong>Relate the constants.</strong> Substitute <span class="mx">x</span> and <span class="mx">y</span> into <span class="mx">x'-3x+y=-1</span> and collect the coefficients:
+<div class="mathblock"><span class="mx d">\begin{aligned}te^{2t}:&amp;\quad 2c_2-3c_2+c_4=0\ \Rightarrow\ c_4=c_2\\ e^{2t}:&amp;\quad 2c_1+c_2-3c_1+c_3=0\ \Rightarrow\ c_3=c_1-c_2\\ e^t:&amp;\quad -4+12-8=0\ ✓\qquad \text{const}:\ -\tfrac34-\tfrac14=-1\ ✓\end{aligned}</span></div>
+<p>The same <span class="mx">y</span> as in Example 4 ✓</p></div></div>
+<p class="ansbox"><span class="mx">y=(c_1-c_2)e^{2t}+c_2te^{2t}-8e^t-\dfrac14</span></p>
+</div>
+<div class="box thm"><span class="lab">How many arbitrary constants?</span>
+<p>The number of independent constants in the general solution equals the <strong>order of the operator</strong> <span class="mx">\Delta=\begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}</span> (its degree in <span class="mx">D</span>), if <span class="mx">\Delta\neq0</span>.</p><p class="trn">Örnek 4'te <span class="mx">\Delta=(D-2)^2</span>: iki sabit. <span class="mx">x</span> ve <span class="mx">y</span>'yi ayrı ayrı determinantla çözersen fazladan sabit çıkar; bunları sisteme koyup bağlamak zorundasın.</p></div>
+<div class="box ex"><span class="lab">Example 5 (at home) — determinant method: <span class="mx">\ x'+y'-2x-4y=e^t,\quad x'+y'-y=e^{4t}</span></span>
+<div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong>
+<div class="mathblock"><span class="mx d">\begin{cases}(D-2)x+(D-4)y=e^t\\ Dx+(D-1)y=e^{4t}\end{cases}</span></div></div>
+<b>Adım 2</b><div><strong>The determinant.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}\Delta&amp;=\begin{vmatrix}D-2&amp;D-4\\D&amp;D-1\end{vmatrix}=(D-2)(D-1)-D(D-4)\\ &amp;=(D^2-3D+2)-(D^2-4D)=D+2 .\end{aligned}</span></div>
+<p><span class="mx">D^2</span> cancels: although both equations contain <span class="mx">x'</span> and <span class="mx">y'</span>, the general solution has only <strong>one</strong> constant.</p></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong>
+<div class="mathblock"><span class="mx d">\begin{aligned}(D+2)x&amp;=\begin{vmatrix}e^t&amp;D-4\\e^{4t}&amp;D-1\end{vmatrix}=(D-1)e^t-(D-4)e^{4t}\\ &amp;=(e^t-e^t)-(4e^{4t}-4e^{4t})=0 .\end{aligned}</span></div>
+<p><span class="mx">x'+2x=0\ \Rightarrow\ x=c_1e^{-2t}</span>.</p></div>
+<b>Adım 4</b><div><strong>Solve for <span class="mx">y</span>.</strong>
+<div class="mathblock"><span class="mx d">(D+2)y=\begin{vmatrix}D-2&amp;e^t\\D&amp;e^{4t}\end{vmatrix}=(D-2)e^{4t}-De^t=2e^{4t}-e^t .</span></div>
+<p><span class="mx">y_c=c_2e^{-2t}</span>; <span class="mx">\ y_p=Ae^{4t}+Be^t</span>: <span class="mx">\ 6A=2</span>, <span class="mx">3B=-1</span>, so</p>
+<div class="mathblock"><span class="mx d">y=c_2e^{-2t}+\frac13e^{4t}-\frac13e^t .</span></div></div>
+<b>Adım 5</b><div><strong>Relate <span class="mx">c_2</span> to <span class="mx">c_1</span>.</strong> Two constants but <span class="mx">\Delta</span> has order 1. Subtract the first equation from the second; the derivatives cancel:
+<div class="mathblock"><span class="mx d">2x+3y=e^{4t}-e^t .</span></div>
+<p>Substitute: <span class="mx">\ (2c_1+3c_2)e^{-2t}+e^{4t}-e^t=e^{4t}-e^t\ \Rightarrow\ c_2=-\frac23c_1</span>.</p></div>
+<b>Adım 6</b><div><strong>Check in the second equation.</strong> The <span class="mx">e^{-2t}</span> terms of <span class="mx">x'+y'-y</span>: <span class="mx">\ -2c_1+\frac43c_1+\frac23c_1=0</span> ✓; <span class="mx">\ e^{4t}</span>: <span class="mx">\frac43-\frac13=1</span> ✓; <span class="mx">\ e^t</span>: <span class="mx">-\frac13+\frac13=0</span> ✓</div></div>
+<p class="ansbox"><span class="mx">x=c_1e^{-2t},\qquad y=-\dfrac23c_1e^{-2t}+\dfrac13e^{4t}-\dfrac13e^t</span></p>
+</div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Sabit sayısını neden kontrol etmeliyiz?</span>
+<p>Örnek 5'te 5. adımı atlarsan <span class="mx">c_1</span> ve <span class="mx">c_2</span>'yi bağımsız sanırsın ve cevap yanlış olur. Güvenli yol: <strong>önce <span class="mx">\Delta</span>'nın derecesine bak</strong>, cevabında o kadar sabit kalana kadar sabitleri birbirine bağla.</p>
+<p>Bağlamak için çözümü sistemin <strong>türev içermeyen</strong> (ya da en basit) bir denklemine koy. Burada iki denklemin farkı türevsizdi.</p>
+</div>
+<div class="box prac"><span class="lab">Practice — determinant method</span>
+<div class="pq"><span class="no">B1.</span>Solve <span class="mx">x'=4x-y</span>, <span class="mx">y'=2x+y</span> by the determinant method. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-4)x+y=0</span>, <span class="mx">\ -2x+(D-1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-4)(D-1)+2=D^2-5D+6=(D-2)(D-3)</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">x</span>.</strong> The right-hand determinant is <span class="mx">0</span>, so <span class="mx">x=c_1e^{2t}+c_2e^{3t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=4x-x'=(4-2)c_1e^{2t}+(4-3)c_2e^{3t}</span></div></div><p class="ansbox"><span class="mx">x=c_1e^{2t}+c_2e^{3t},\quad y=2c_1e^{2t}+c_2e^{3t}</span></p>
+</div></details></div>
+<div class="pq"><span class="no">B2.</span>How many arbitrary constants does the general solution of <span class="mx">(D-1)x+Dy=0</span>, <span class="mx">(D+1)x+(D+2)y=0</span> have? Find it. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-1)(D+2)-D(D+1)=(D^2+D-2)-(D^2+D)=-2</span></div>
+<b>Adım 2</b><div><strong>Order 0.</strong> <span class="mx">\Delta</span> is a nonzero number, so there is <strong>no</strong> arbitrary constant.</div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">-2x=0</span> and <span class="mx">-2y=0</span></div></div><p class="ansbox"><span class="mx">x=0,\ y=0</span> is the only solution</p><p class="trn">Dört yerde türev var ama çözümde hiç sabit yok: sabit sayısını denklemlerin mertebesi değil, <span class="mx">\Delta</span>'nın derecesi belirler.</p>
+</div></details></div>
+<div class="pq"><span class="no">B3.</span>Solve <span class="mx">x'=2x-y+e^t</span>, <span class="mx">y'=3x-2y</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner">
+<div class="steps"><b>Adım 1</b><div><strong>Operator form and determinant.</strong> <span class="mx">(D-2)x+y=e^t</span>, <span class="mx">\ -3x+(D+2)y=0</span>; <span class="mx">\ \Delta=(D-2)(D+2)+3=D^2-1</span></div>
+<b>Adım 2</b><div><strong>Equation for <span class="mx">x</span>.</strong> <span class="mx">(D^2-1)x=\begin{vmatrix}e^t&amp;1\\0&amp;D+2\end{vmatrix}=(D+2)e^t=3e^t</span></div>
+<b>Adım 3</b><div><strong>Solve (overlap!).</strong> <span class="mx">x_c=c_1e^t+c_2e^{-t}</span> contains <span class="mx">e^t</span>, so <span class="mx">x_p=Ate^t</span>. <span class="mx">x_p''=A(t+2)e^t</span>, hence <span class="mx">2A=3</span>, <span class="mx">A=\frac32</span>.</div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=2x-x'+e^t</span> with <span class="mx">x'=c_1e^t-c_2e^{-t}+\frac32(1+t)e^t</span>:
+<div class="mathblock"><span class="mx d">y=c_1e^t+3c_2e^{-t}+\tfrac32te^t-\tfrac32e^t+e^t</span></div></div></div><p class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+\dfrac32te^t,\quad y=c_1e^t+3c_2e^{-t}+\dfrac32te^t-\dfrac12e^t</span></p>
+</div></details></div>
+</div>
+<div class="box tr"><span class="lab">Türkçe özet — 19. konuda bilmen gerekenler</span>
+<ol><li><strong>Hedef:</strong> tek bilinmeyenli denklem. Sonra <span class="mx">x_c+x_p</span>.</li>
+<li><strong>Yok etme:</strong> türevsiz duran bilinmeyeni çek, türevle, yerine koy.</li>
+<li><strong>Öteki bilinmeyen:</strong> bulduğunu sistemin bir denklemine koyarak bul; yeni sabit gelmez.</li>
+<li><strong>Determinant:</strong> <span class="mx">\Delta x=\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix}</span>, <span class="mx">\ \Delta y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}</span>; operatör <span class="mx">g</span>'ye <strong>uygulanır</strong>, bölme yok.</li>
+<li><strong>Sabit sayısı</strong> = <span class="mx">\Delta</span>'nın <span class="mx">D</span>'ye göre derecesi. Fazlaysa sisteme koyup bağla.</li>
+<li><strong>Kontrol:</strong> bulduğun çifti, <strong>kullanmadığın</strong> denkleme koy.</li></ol></div>
+</section>
 <section class="sheet" id="cheat"><div class="tab ">Son Tekrar</div><h2 class="title">Son Tekrar — Formül ve Taktik Kâğıdı<small>Sınavdan önceki son 15 dakika için</small></h2>
 <div class="cheat">
 <div class="box def"><span class="lab">1 · Classification</span>
@@ -3820,7 +4274,15 @@ The minus of “<span class="mx">-\int v\,du</span>” and the minus of <span cl
 <div class="mathblock"><span class="mx d">\mathcal L^{-1}\Big\{\frac1{(s-a)^{n+1}}\Big\}=e^{at}\frac{t^n}{n!}</span></div>
 <p><span class="mx">\frac1{s^2+a^2}\to\frac1a\sin at</span>, <span class="mx">\ \frac s{s^2+a^2}\to\cos at</span>, <span class="mx">\ \frac1{s^2-a^2}\to\frac1a\sinh at</span>, <span class="mx">\ \frac s{s^2-a^2}\to\cosh at</span>. Linear. No real factors: complete the square and write the numerator with <span class="mx">s-a</span>: <span class="mx">\ \frac{s-a}{(s-a)^2+b^2}\to e^{at}\cos bt</span>, <span class="mx">\ \frac1{(s-a)^2+b^2}\to\frac1be^{at}\sin bt</span>.</p>
 </div>
-<div class="box note"><span class="lab">24 · Integrals you will need</span>
+<div class="box def"><span class="lab">24 · IVP by the Laplace transform</span>
+<p>Transform → insert <span class="mx">y(0),y'(0)</span> → solve for <span class="mx">Y(s)</span> → partial fractions / complete the square → invert.</p>
+<div class="mathblock"><span class="mx d">y''+by'+cy=g\ \Rightarrow\ Y=\frac{(s+b)\,y(0)+y'(0)+G(s)}{s^2+bs+c}</span></div>
+<p>Over <span class="mx">s^2+b^2</span> the numerator is <span class="mx">Bs+C</span>. Only powers of <span class="mx">s-a</span>: do not combine, invert directly.</p></div>
+<div class="box def"><span class="lab">25 · Systems of linear equations</span>
+<p><strong>Elimination:</strong> differentiate/multiply so that one unknown cancels; solve; find the other by <strong>substitution</strong>. <strong>Determinant method</strong> (<span class="mx">D=\frac d{dt}</span>, constant coefficients), <span class="mx">\ L_1x+L_2y=g_1,\ L_3x+L_4y=g_2</span>:</p>
+<div class="mathblock"><span class="mx d">\Delta x=\begin{vmatrix}g_1&amp;L_2\\g_2&amp;L_4\end{vmatrix},\qquad\Delta y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix},\qquad\Delta=\begin{vmatrix}L_1&amp;L_2\\L_3&amp;L_4\end{vmatrix}</span></div>
+<p>Operators act on <span class="mx">g_1,g_2</span>: <span class="mx">(D-1)(-1)=1</span>. Number of constants = order of <span class="mx">\Delta</span>; if you have more, relate them through the system.</p></div>
+<div class="box note"><span class="lab">26 · Integrals you will need</span>
 <p><span class="mx">\int\sec x\,dx=\ln|\sec x+\tan x|</span>, <span class="mx">\;\int\tan x\,dx=-\ln|\cos x|</span>, <span class="mx">\;\int\cot x\,dx=\ln|\sin x|</span> <span class="mx">\int\frac{dx}{x^2-a^2}=\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|</span>, <span class="mx">\;\int\frac{dx}{\sqrt{1+x^2}}=\ln\big(x+\sqrt{1+x^2}\big)</span> <span class="mx">\int xe^{ax}dx=\left(\frac xa-\frac1{a^2}\right)e^{ax}</span>, <span class="mx">\;\int x^2e^xdx=(x^2-2x+2)e^x</span>, <span class="mx">\;\int\frac{\ln x}{x^2}dx=-\frac{\ln x+1}{x}</span></p>
 </div>
 </div>
@@ -5433,6 +5895,258 @@ The boundary term vanishes: <span class="mx">\sin0=0</span> and <span class="mx"
 <b>2. Formulas</b><div><span class="mx">4\cdot1+3e^t</span></div></div>
 <span class="ansbox"><span class="mx">4+3e^t</span></span></div>
 </div></details></section>
+<section class="sheet test" id="t18a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 18A · Initial Value Problems by Laplace <span class="lvl m">Orta</span></h2>
+<div class="q " id="t18a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t18a-s1">çözüme git ↓</a></div><p>Solve <span class="mx">y'+4y=e^{-t}</span>, <span class="mx">y(0)=1</span>.</p></div>
+<div class="q " id="t18a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t18a-s2">çözüme git ↓</a></div><p>Solve <span class="mx">y''+y'-6y=0</span>, <span class="mx">y(0)=5</span>, <span class="mx">y'(0)=0</span>.</p></div>
+<div class="q " id="t18a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t18a-s3">çözüme git ↓</a></div><p>Solve <span class="mx">y''+2y'+y=0</span>, <span class="mx">y(0)=3</span>, <span class="mx">y'(0)=-1</span>.</p></div>
+<div class="q " id="t18a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t18a-s4">çözüme git ↓</a></div><p>Solve <span class="mx">y''-2y'+5y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=5</span>.</p></div>
+<div class="q " id="t18a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t18a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y''-3y'+2y=e^{3t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span>.</p></div>
+<div class="q " id="t18a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t18a-s6">çözüme git ↓</a></div><p>Solve <span class="mx">y''+4y=8</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=2</span>.</p></div>
+<div class="q " id="t18a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t18a-s7">çözüme git ↓</a></div><p>Solve <span class="mx">y'-y=2\cos t</span>, <span class="mx">y(0)=1</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 18A · Initial Value Problems by Laplace</summary><div class="inner">
+<div class="sol" id="t18a-s1"><a class="goto" href="#t18a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)+4Y=\dfrac1{s+1}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{s+4}+\dfrac1{(s+1)(s+4)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">1=A(s+4)+B(s+1)</span>: <span class="mx">\ s=-1\Rightarrow A=\frac13</span>, <span class="mx">\ s=-4\Rightarrow B=-\frac13</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac{1/3}{s+1}+\dfrac{1-1/3}{s+4}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac13+\frac23=1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac13e^{-t}+\dfrac23e^{-4t}</span></span></div>
+<div class="sol" id="t18a-s2"><a class="goto" href="#t18a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-5s)+(sY-5)-6Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac{5s+5}{(s-2)(s+3)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">5s+5=A(s+3)+B(s-2)</span>: <span class="mx">\ s=2\Rightarrow15=5A</span>, <span class="mx">A=3</span>; <span class="mx">\ s=-3\Rightarrow-10=-5B</span>, <span class="mx">B=2</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">y=3e^{2t}+2e^{-3t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y(0)=5</span> ✓, <span class="mx">\ y'(0)=6-6=0</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=3e^{2t}+2e^{-3t}</span></span></div>
+<div class="sol" id="t18a-s3"><a class="goto" href="#t18a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-3s+1)+2(sY-3)+Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s+1)^2Y=3s+5</span></div>
+<b>Adım 3</b><div><strong>Numerator with <span class="mx">s+1</span>.</strong> <span class="mx">3s+5=3(s+1)+2\ \Rightarrow\ Y=\dfrac3{s+1}+\dfrac2{(s+1)^2}</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">y=3e^{-t}+2te^{-t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'(0)=-3+2=-1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=(3+2t)e^{-t}</span></span></div>
+<div class="sol" id="t18a-s4"><a class="goto" href="#t18a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-5)-2(sY-1)+5Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac{s+3}{s^2-2s+5}</span></div>
+<b>Adım 3</b><div><strong>Complete the square.</strong> <span class="mx">s^2-2s+5=(s-1)^2+2^2</span> and <span class="mx">s+3=(s-1)+4</span></div>
+<b>Adım 4</b><div><strong>Split.</strong> <span class="mx">Y=\dfrac{s-1}{(s-1)^2+2^2}+2\cdot\dfrac2{(s-1)^2+2^2}</span></div>
+<b>Adım 5</b><div><strong>Invert.</strong> <span class="mx">y=e^t\cos2t+2e^t\sin2t</span>; <span class="mx">\ y'(0)=1+4=5</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=e^t(\cos2t+2\sin2t)</span></span></div>
+<div class="sol" id="t18a-s5"><a class="goto" href="#t18a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2-3s+2)Y=\dfrac1{s-3}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{(s-1)(s-2)(s-3)}=\dfrac A{s-1}+\dfrac B{s-2}+\dfrac C{s-3}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">s=1</span>: <span class="mx">1=A(-1)(-2)</span>, <span class="mx">A=\frac12</span>. <span class="mx">\ s=2</span>: <span class="mx">1=B(1)(-1)</span>, <span class="mx">B=-1</span>. <span class="mx">\ s=3</span>: <span class="mx">1=C(2)(1)</span>, <span class="mx">C=\frac12</span>.</div>
+<b>Adım 4</b><div><strong>Check.</strong> <span class="mx">y(0)=\frac12-1+\frac12=0</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=\dfrac12e^t-e^{2t}+\dfrac12e^{3t}</span></span></div>
+<div class="sol" id="t18a-s6"><a class="goto" href="#t18a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2+4)Y-2=\dfrac8s</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac8{s(s^2+4)}+\dfrac2{s^2+4}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">8=A(s^2+4)+(Bs+C)s</span>: constant <span class="mx">4A=8</span>, <span class="mx">A=2</span>; <span class="mx">\ s^2</span>: <span class="mx">A+B=0</span>, <span class="mx">B=-2</span>; <span class="mx">\ s</span>: <span class="mx">C=0</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac2s-\dfrac{2s}{s^2+4}+\dfrac2{s^2+4}</span></div></div>
+<span class="ansbox"><span class="mx">y=2-2\cos2t+\sin2t</span></span></div>
+<div class="sol" id="t18a-s7"><a class="goto" href="#t18a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)-Y=\dfrac{2s}{s^2+1}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{s-1}+\dfrac{2s}{(s-1)(s^2+1)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">2s=A(s^2+1)+(Bs+C)(s-1)</span>: <span class="mx">\ s=1\Rightarrow A=1</span>; <span class="mx">\ s^2</span>: <span class="mx">B=-1</span>; constant: <span class="mx">A-C=0</span>, <span class="mx">C=1</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac2{s-1}-\dfrac s{s^2+1}+\dfrac1{s^2+1}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y(0)=2-1=1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=2e^t-\cos t+\sin t</span></span></div>
+</div></details></section>
+<section class="sheet test" id="t18b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 18B · Initial Value Problems by Laplace <span class="lvl h">Zor</span></h2>
+<div class="q " id="t18b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t18b-s1">çözüme git ↓</a></div><p>Solve <span class="mx">y''-4y'+4y=12t^2e^{2t}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=3</span>.</p></div>
+<div class="q " id="t18b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t18b-s2">çözüme git ↓</a></div><p>Solve <span class="mx">y''+y=2\cos t</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=0</span>. (Use <span class="mx">\mathcal L\{tf(t)\}=-F'(s)</span>.)</p></div>
+<div class="q " id="t18b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t18b-s3">çözüme git ↓</a></div><p>Solve <span class="mx">y''+2y'+5y=8e^t</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=3</span>.</p></div>
+<div class="q " id="t18b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t18b-s4">çözüme git ↓</a></div><p>Solve <span class="mx">y'''-3y''+2y'=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=3</span>, <span class="mx">y''(0)=5</span>.</p></div>
+<div class="q " id="t18b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t18b-s5">çözüme git ↓</a></div><p>Let <span class="mx">y''+by'+cy=0</span>, <span class="mx">y(0)=y_0</span>, <span class="mx">y'(0)=y_1</span>. (a) Show that <span class="mx">Y(s)=\dfrac{(s+b)y_0+y_1}{s^2+bs+c}</span>. (b) What does the denominator tell you? (c) Use (a) for <span class="mx">b=-2</span>, <span class="mx">c=-3</span>, <span class="mx">y_0=y_1=1</span>.</p></div>
+<details class="key"><summary>Çözümler — Test 18B · Initial Value Problems by Laplace</summary><div class="inner">
+<div class="sol" id="t18b-s1"><a class="goto" href="#t18b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-3)-4(sY-1)+4Y=12\cdot\dfrac{2!}{(s-2)^3}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-2)^2Y=s-1+\dfrac{24}{(s-2)^3}\ \Rightarrow\ Y=\dfrac{s-1}{(s-2)^2}+\dfrac{24}{(s-2)^5}</span></div>
+<b>Adım 3</b><div><strong>Numerator with <span class="mx">s-2</span>.</strong> <span class="mx">s-1=(s-2)+1</span>, so <span class="mx">\dfrac{s-1}{(s-2)^2}=\dfrac1{s-2}+\dfrac1{(s-2)^2}</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">\dfrac{24}{(s-2)^5}\to24\cdot\dfrac{t^4}{4!}e^{2t}=t^4e^{2t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'(0)=1+2=3</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=(1+t+t^4)e^{2t}</span></span></div>
+<div class="sol" id="t18b-s2"><a class="goto" href="#t18b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-2s)+Y=\dfrac{2s}{s^2+1}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac{2s}{s^2+1}+\dfrac{2s}{(s^2+1)^2}</span></div>
+<b>Adım 3</b><div><strong>Recognize a derivative.</strong> With <span class="mx">F=\mathcal L\{\sin t\}=\dfrac1{s^2+1}</span>: <span class="mx">\ -F'(s)=\dfrac{2s}{(s^2+1)^2}</span>, so <span class="mx">\dfrac{2s}{(s^2+1)^2}\to t\sin t</span>.</div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">y=2\cos t+t\sin t</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y''=-2\cos t+2\cos t-t\sin t</span>, so <span class="mx">y''+y=2\cos t</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=2\cos t+t\sin t</span></span><p class="trn">Sağ taraf homojen çözümle çakışıyor (rezonans). UC'de <span class="mx">t</span> ile çarpardık; burada aynı şeyi paydadaki <span class="mx">(s^2+1)^2</span> söylüyor.</p></div>
+<div class="sol" id="t18b-s3"><a class="goto" href="#t18b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-3)+2(sY-1)+5Y=\dfrac8{s-1}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s^2+2s+5)Y=\dfrac8{s-1}+s+5</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong>
+<div class="mathblock"><span class="mx d">\frac8{(s-1)(s^2+2s+5)}=\frac A{s-1}+\frac{Bs+C}{s^2+2s+5}</span></div>
+<p><span class="mx">8=A(s^2+2s+5)+(Bs+C)(s-1)</span>: <span class="mx">\ s=1\Rightarrow8=8A</span>, <span class="mx">A=1</span>; <span class="mx">\ s^2</span>: <span class="mx">B=-1</span>; constant: <span class="mx">5A-C=8</span>, <span class="mx">C=-3</span>.</p></div>
+<b>Adım 4</b><div><strong>Combine.</strong> <span class="mx">Y=\dfrac1{s-1}+\dfrac{-s-3+s+5}{s^2+2s+5}=\dfrac1{s-1}+\dfrac2{(s+1)^2+2^2}</span></div>
+<b>Adım 5</b><div><strong>Invert.</strong> <span class="mx">y=e^t+e^{-t}\sin2t</span>; <span class="mx">\ y(0)=1</span> ✓, <span class="mx">\ y'(0)=1+2=3</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=e^t+e^{-t}\sin2t</span></span></div>
+<div class="sol" id="t18b-s4"><a class="goto" href="#t18b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Third derivative.</strong> <span class="mx">\mathcal L\{y'''\}=s^3Y-s^2y(0)-s\,y'(0)-y''(0)=s^3Y-2s^2-3s-5</span></div>
+<b>Adım 2</b><div><strong>Transform.</strong> <span class="mx">(s^3Y-2s^2-3s-5)-3(s^2Y-2s-3)+2(sY-2)=0</span></div>
+<b>Adım 3</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s^3-3s^2+2s)Y=2s^2+3s+5-6s-9+4=2s^2-3s</span>, and <span class="mx">s^3-3s^2+2s=s(s-1)(s-2)</span>: <span class="mx">\ Y=\dfrac{2s-3}{(s-1)(s-2)}</span></div>
+<b>Adım 4</b><div><strong>Partial fractions.</strong> <span class="mx">2s-3=A(s-2)+B(s-1)</span>: <span class="mx">\ s=1\Rightarrow A=1</span>, <span class="mx">\ s=2\Rightarrow B=1</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y=e^t+e^{2t}</span>: <span class="mx">\ y(0)=2</span>, <span class="mx">y'(0)=3</span>, <span class="mx">y''(0)=5</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=e^t+e^{2t}</span></span></div>
+<div class="sol" id="t18b-s5"><a class="goto" href="#t18b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>(a) Transform.</strong> <span class="mx">(s^2Y-sy_0-y_1)+b(sY-y_0)+cY=0\ \Rightarrow\ (s^2+bs+c)Y=sy_0+y_1+by_0</span>. Divide.</div>
+<b>Adım 2</b><div><strong>(b) Denominator.</strong> It is the characteristic polynomial <span class="mx">m^2+bm+c</span> with <span class="mx">m=s</span>. Its roots give the exponents of <span class="mx">y</span>.</div>
+<b>Adım 3</b><div><strong>(c) Insert.</strong> <span class="mx">Y=\dfrac{(s-2)+1}{s^2-2s-3}=\dfrac{s-1}{(s-3)(s+1)}</span></div>
+<b>Adım 4</b><div><strong>Partial fractions.</strong> <span class="mx">s-1=A(s+1)+B(s-3)</span>: <span class="mx">\ s=3\Rightarrow A=\frac12</span>, <span class="mx">\ s=-1\Rightarrow B=\frac12</span></div></div>
+<span class="ansbox"><span class="mx">y=\dfrac12e^{3t}+\dfrac12e^{-t}</span></span></div>
+</div></details></section>
+<section class="sheet test" id="t18c"><div class="tab te">Test</div>
+<h2 class="title tt">Test 18C · Initial Value Problems by Laplace <span class="lvl e">Kolay</span></h2>
+<div class="q " id="t18c-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t18c-s1">çözüme git ↓</a></div><p>Solve <span class="mx">y'-3y=0</span>, <span class="mx">y(0)=5</span> with the Laplace transform.</p></div>
+<div class="q " id="t18c-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t18c-s2">çözüme git ↓</a></div><p>Solve <span class="mx">y'+y=1</span>, <span class="mx">y(0)=0</span> with the Laplace transform.</p></div>
+<div class="q " id="t18c-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t18c-s3">çözüme git ↓</a></div><p>Let <span class="mx">y''+3y'-y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>. Find <span class="mx">Y(s)</span> (do not invert).</p></div>
+<div class="q " id="t18c-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t18c-s4">çözüme git ↓</a></div><p>Solve <span class="mx">y''+16y=0</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=8</span> with the Laplace transform.</p></div>
+<div class="q " id="t18c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t18c-s5">çözüme git ↓</a></div><p>Solve <span class="mx">y''-y=0</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=2</span> with the Laplace transform.</p></div>
+<div class="q " id="t18c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t18c-s6">çözüme git ↓</a></div><p>Solve <span class="mx">y'-2y=e^{2t}</span>, <span class="mx">y(0)=1</span> with the Laplace transform.</p></div>
+<div class="q " id="t18c-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t18c-s7">çözüme git ↓</a></div><p>Solve <span class="mx">y''=6</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=0</span> with the Laplace transform.</p></div>
+<details class="key"><summary>Çözümler — Test 18C · Initial Value Problems by Laplace</summary><div class="inner">
+<div class="sol" id="t18c-s1"><a class="goto" href="#t18c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-5)-3Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-3)Y=5\ \Rightarrow\ Y=\dfrac5{s-3}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">\dfrac1{s-3}\to e^{3t}</span></div></div>
+<span class="ansbox"><span class="mx">y=5e^{3t}</span></span></div>
+<div class="sol" id="t18c-s2"><a class="goto" href="#t18c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">sY+Y=\dfrac1s</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1{s(s+1)}</span></div>
+<b>Adım 3</b><div><strong>Partial fractions.</strong> <span class="mx">1=A(s+1)+Bs</span>: <span class="mx">\ s=0\Rightarrow A=1</span>, <span class="mx">\ s=-1\Rightarrow B=-1</span></div>
+<b>Adım 4</b><div><strong>Invert.</strong> <span class="mx">Y=\dfrac1s-\dfrac1{s+1}</span></div></div>
+<span class="ansbox"><span class="mx">y=1-e^{-t}</span></span></div>
+<div class="sol" id="t18c-s3"><a class="goto" href="#t18c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Transform <span class="mx">y''</span>.</strong> <span class="mx">s^2Y-s\cdot2-(-1)=s^2Y-2s+1</span></div>
+<b>Adım 2</b><div><strong>Transform <span class="mx">3y'</span>.</strong> <span class="mx">3(sY-2)=3sY-6</span></div>
+<b>Adım 3</b><div><strong>Collect.</strong> <span class="mx">(s^2+3s-1)Y-2s+1-6=0\ \Rightarrow\ (s^2+3s-1)Y=2s+5</span></div></div>
+<span class="ansbox"><span class="mx">Y=\dfrac{2s+5}{s^2+3s-1}</span></span></div>
+<div class="sol" id="t18c-s4"><a class="goto" href="#t18c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-s-8)+16Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac{s+8}{s^2+16}=\dfrac s{s^2+4^2}+2\cdot\dfrac4{s^2+4^2}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">a=4</span>: the first term is <span class="mx">\cos4t</span>, the second <span class="mx">2\sin4t</span>.</div></div>
+<span class="ansbox"><span class="mx">y=\cos4t+2\sin4t</span></span></div>
+<div class="sol" id="t18c-s5"><a class="goto" href="#t18c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(s^2Y-0-2)-Y=0</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac2{s^2-1}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">\dfrac1{s^2-1}\to\sinh t</span>, so <span class="mx">y=2\sinh t=e^t-e^{-t}</span></div></div>
+<span class="ansbox"><span class="mx">y=2\sinh t=e^t-e^{-t}</span></span></div>
+<div class="sol" id="t18c-s6"><a class="goto" href="#t18c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">(sY-1)-2Y=\dfrac1{s-2}</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">(s-2)Y=1+\dfrac1{s-2}\ \Rightarrow\ Y=\dfrac1{s-2}+\dfrac1{(s-2)^2}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">\dfrac1{(s-2)^2}\to te^{2t}</span></div></div>
+<span class="ansbox"><span class="mx">y=(1+t)e^{2t}</span></span></div>
+<div class="sol" id="t18c-s7"><a class="goto" href="#t18c-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">s^2Y-s-0=\dfrac6s</span></div>
+<b>Adım 2</b><div><strong>Solve for <span class="mx">Y</span>.</strong> <span class="mx">Y=\dfrac1s+\dfrac6{s^3}</span></div>
+<b>Adım 3</b><div><strong>Invert.</strong> <span class="mx">\dfrac6{s^3}\to6\cdot\dfrac{t^2}{2!}=3t^2</span></div>
+<b>Adım 4</b><div><strong>Check.</strong> Integrating twice: <span class="mx">y'=6t</span>, <span class="mx">y=3t^2+1</span> ✓</div></div>
+<span class="ansbox"><span class="mx">y=1+3t^2</span></span></div>
+</div></details></section>
+<section class="sheet test" id="t19a"><div class="tab tm">Test</div>
+<h2 class="title tt">Test 19A · Systems of Linear Equations <span class="lvl m">Orta</span></h2>
+<div class="q " id="t19a-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t19a-s1">çözüme git ↓</a></div><p>Solve <span class="mx">x'=2x+y</span>, <span class="mx">y'=x+2y</span> by elimination.</p></div>
+<div class="q " id="t19a-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t19a-s2">çözüme git ↓</a></div><p>Solve <span class="mx">x'=x-2y</span>, <span class="mx">y'=2x+y</span>.</p></div>
+<div class="q " id="t19a-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t19a-s3">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y</span>, <span class="mx">y'=x-t</span>.</p></div>
+<div class="q " id="t19a-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t19a-s4">çözüme git ↓</a></div><p>Solve <span class="mx">x'=4x-2y</span>, <span class="mx">y'=3x-y</span> by the determinant method.</p></div>
+<div class="q " id="t19a-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t19a-s5">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y+3e^{2t}</span>, <span class="mx">y'=x</span> by the determinant method.</p></div>
+<div class="q " id="t19a-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t19a-s6">çözüme git ↓</a></div><p>Solve <span class="mx">x'=x+3y</span>, <span class="mx">y'=x-y</span>, <span class="mx">x(0)=4</span>, <span class="mx">y(0)=0</span>.</p></div>
+<div class="q " id="t19a-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t19a-s7">çözüme git ↓</a></div><p>How many arbitrary constants does the general solution of <span class="mx">x'+2x+y'=0</span>, <span class="mx">x'+x+y'+y=0</span> contain? Find it.</p></div>
+<details class="key"><summary>Çözümler — Test 19A · Systems of Linear Equations</summary><div class="inner">
+<div class="sol" id="t19a-s1"><a class="goto" href="#t19a-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Differentiate.</strong> <span class="mx">x''=2x'+y'=2x'+x+2y</span></div>
+<b>Adım 2</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">y=x'-2x</span>: <span class="mx">\ x''=2x'+x+2x'-4x\ \Rightarrow\ x''-4x'+3x=0</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">m=1,3</span>: <span class="mx">\ x=c_1e^t+c_2e^{3t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'-2x=(1-2)c_1e^t+(3-2)c_2e^{3t}</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{3t},\ y=-c_1e^t+c_2e^{3t}</span></span></div>
+<div class="sol" id="t19a-s2"><a class="goto" href="#t19a-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-1)x+2y=0</span>, <span class="mx">\ -2x+(D-1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-1)^2+4</span>; <span class="mx">\ (m-1)^2=-4</span>, <span class="mx">m=1\pm2i</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x=e^t(c_1\cos2t+c_2\sin2t)</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">x'-x=e^t(-2c_1\sin2t+2c_2\cos2t)</span> and <span class="mx">y=\frac12(x-x')</span></div></div>
+<span class="ansbox"><span class="mx">x=e^t(c_1\cos2t+c_2\sin2t),\ y=e^t(c_1\sin2t-c_2\cos2t)</span></span></div>
+<div class="sol" id="t19a-s3"><a class="goto" href="#t19a-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=x-t\ \Rightarrow\ x''-x=-t</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">x_c=c_1e^t+c_2e^{-t}</span>; <span class="mx">\ x_p=At+B</span>: <span class="mx">\ -At-B=-t</span>, <span class="mx">A=1</span>, <span class="mx">B=0</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=c_1e^t-c_2e^{-t}+1</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+t,\ y=c_1e^t-c_2e^{-t}+1</span></span></div>
+<div class="sol" id="t19a-s4"><a class="goto" href="#t19a-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-4)x+2y=0</span>, <span class="mx">\ -3x+(D+1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-4)(D+1)+6=D^2-3D+2=(D-1)(D-2)</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^t+c_2e^{2t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=\frac12(4x-x')=\frac12(3c_1e^t+2c_2e^{2t})</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{2t},\ y=\dfrac32c_1e^t+c_2e^{2t}</span></span></div>
+<div class="sol" id="t19a-s5"><a class="goto" href="#t19a-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">Dx-y=3e^{2t}</span>, <span class="mx">\ -x+Dy=0</span>; <span class="mx">\ \Delta=D^2-1</span></div>
+<b>Adım 2</b><div><strong>Equation for <span class="mx">x</span>.</strong> <span class="mx">(D^2-1)x=\begin{vmatrix}3e^{2t}&amp;-1\\0&amp;D\end{vmatrix}=D(3e^{2t})=6e^{2t}</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x_p=Ae^{2t}</span>: <span class="mx">4A-A=6</span>, <span class="mx">A=2</span>. <span class="mx">\ x=c_1e^t+c_2e^{-t}+2e^{2t}</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'-3e^{2t}=c_1e^t-c_2e^{-t}+4e^{2t}-3e^{2t}</span></div>
+<b>Adım 5</b><div><strong>Check.</strong> <span class="mx">y'=c_1e^t+c_2e^{-t}+2e^{2t}=x</span> ✓</div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+2e^{2t},\ y=c_1e^t-c_2e^{-t}+e^{2t}</span></span></div>
+<div class="sol" id="t19a-s6"><a class="goto" href="#t19a-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=x'+3y'=x'+3x-3y=x'+3x-(x'-x)=4x</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^{2t}+c_2e^{-2t}</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=\frac13(x'-x)=\frac13(c_1e^{2t}-3c_2e^{-2t})</span></div>
+<b>Adım 4</b><div><strong>Initial values.</strong> <span class="mx">y(0)=0\Rightarrow c_1=3c_2</span>; <span class="mx">\ x(0)=4c_2=4\Rightarrow c_2=1</span>, <span class="mx">c_1=3</span></div></div>
+<span class="ansbox"><span class="mx">x=3e^{2t}+e^{-2t},\ y=e^{2t}-e^{-2t}</span></span></div>
+<div class="sol" id="t19a-s7"><a class="goto" href="#t19a-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D+2)x+Dy=0</span>, <span class="mx">\ (D+1)x+(D+1)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D+2)(D+1)-D(D+1)=2(D+1)</span>: order 1, so <strong>one</strong> constant</div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">2(D+1)x=0\Rightarrow x=c_1e^{-t}</span> and <span class="mx">2(D+1)y=0\Rightarrow y=c_2e^{-t}</span></div>
+<b>Adım 4</b><div><strong>Relate the constants.</strong> First equation: <span class="mx">\ -c_1+2c_1-c_2=0\ \Rightarrow\ c_2=c_1</span></div></div>
+<span class="ansbox"><span class="mx">x=y=c_1e^{-t}</span> (one constant)</span></div>
+</div></details></section>
+<section class="sheet test" id="t19b"><div class="tab th">Test</div>
+<h2 class="title tt">Test 19B · Systems of Linear Equations <span class="lvl h">Zor</span></h2>
+<div class="q " id="t19b-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t19b-s1">çözüme git ↓</a></div><p>Solve <span class="mx">x'-x+y'=e^{2t}</span>, <span class="mx">x'+y'+2y=0</span> by the determinant method.</p></div>
+<div class="q " id="t19b-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t19b-s2">çözüme git ↓</a></div><p>Solve <span class="mx">x''=y</span>, <span class="mx">y''=x</span>.</p></div>
+<div class="q " id="t19b-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t19b-s3">çözüme git ↓</a></div><p>Solve <span class="mx">x'=3x-y</span>, <span class="mx">y'=x+y+2e^{2t}</span>.</p></div>
+<div class="q " id="t19b-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t19b-s4">çözüme git ↓</a></div><p>Solve <span class="mx">x'=2x-3y</span>, <span class="mx">y'=y-2x</span>, <span class="mx">x(0)=8</span>, <span class="mx">y(0)=3</span> with the Laplace transform.</p></div>
+<div class="q " id="t19b-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t19b-s5">çözüme git ↓</a></div><p>(a) Derive <span class="mx">\Delta y=\begin{vmatrix}L_1&amp;g_1\\L_3&amp;g_2\end{vmatrix}</span> for <span class="mx">L_1x+L_2y=g_1</span>, <span class="mx">L_3x+L_4y=g_2</span> with constant-coefficient operators. (b) Where is it used that the coefficients are constant? Show with <span class="mx">D</span> and multiplication by <span class="mx">t</span> that this matters.</p></div>
+<details class="key"><summary>Çözümler — Test 19B · Systems of Linear Equations</summary><div class="inner">
+<div class="sol" id="t19b-s1"><a class="goto" href="#t19b-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-1)x+Dy=e^{2t}</span>, <span class="mx">\ Dx+(D+2)y=0</span></div>
+<b>Adım 2</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-1)(D+2)-D^2=D-2</span>: one constant</div>
+<b>Adım 3</b><div><strong>Equation for <span class="mx">x</span>.</strong> <span class="mx">(D-2)x=(D+2)e^{2t}=4e^{2t}</span>. <span class="mx">e^{2t}</span> solves the homogeneous equation, so <span class="mx">x_p=Ate^{2t}</span>: <span class="mx">A=4</span>, <span class="mx">\ x=(c_1+4t)e^{2t}</span></div>
+<b>Adım 4</b><div><strong>Equation for <span class="mx">y</span>.</strong> <span class="mx">(D-2)y=\begin{vmatrix}D-1&amp;e^{2t}\\D&amp;0\end{vmatrix}=-De^{2t}=-2e^{2t}\ \Rightarrow\ y=(c_2-2t)e^{2t}</span></div>
+<b>Adım 5</b><div><strong>Relate the constants.</strong> Second equation, divided by <span class="mx">e^{2t}</span>: <span class="mx">\ (2c_1+4+8t)+(2c_2-2-4t)+(2c_2-4t)=0</span>. The <span class="mx">t</span> terms cancel and <span class="mx">2c_1+2+4c_2=0</span>, so <span class="mx">c_2=-\dfrac{c_1+1}2</span>.</div></div>
+<span class="ansbox"><span class="mx">x=(c_1+4t)e^{2t},\ y=-\left(\dfrac{c_1+1}2+2t\right)e^{2t}</span></span></div>
+<div class="sol" id="t19b-s2"><a class="goto" href="#t19b-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">y=x''\ \Rightarrow\ y''=x^{(4)}=x\ \Rightarrow\ x^{(4)}-x=0</span></div>
+<b>Adım 2</b><div><strong>Characteristic equation.</strong> <span class="mx">m^4-1=(m-1)(m+1)(m^2+1)=0</span>: <span class="mx">\ m=\pm1,\pm i</span></div>
+<b>Adım 3</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^t+c_2e^{-t}+c_3\cos t+c_4\sin t</span></div>
+<b>Adım 4</b><div><strong>Find <span class="mx">y=x''</span>.</strong> Exponentials keep their sign, <span class="mx">\cos</span> and <span class="mx">\sin</span> change it.</div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t}+c_3\cos t+c_4\sin t,\ \ y=c_1e^t+c_2e^{-t}-c_3\cos t-c_4\sin t</span></span></div>
+<div class="sol" id="t19b-s3"><a class="goto" href="#t19b-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Operator form.</strong> <span class="mx">(D-3)x+y=0</span>, <span class="mx">\ -x+(D-1)y=2e^{2t}</span>; <span class="mx">\ \Delta=(D-2)^2</span></div>
+<b>Adım 2</b><div><strong>Equation for <span class="mx">x</span>.</strong> <span class="mx">(D-2)^2x=\begin{vmatrix}0&amp;1\\2e^{2t}&amp;D-1\end{vmatrix}=-2e^{2t}</span></div>
+<b>Adım 3</b><div><strong>Particular solution.</strong> <span class="mx">2</span> is a double root, so <span class="mx">x_p=At^2e^{2t}</span>. For <span class="mx">x=ue^{2t}</span>, <span class="mx">(D-2)^2x=u''e^{2t}</span>: <span class="mx">\ 2A=-2</span>, <span class="mx">A=-1</span>.</div>
+<b>Adım 4</b><div><strong>General <span class="mx">x</span>.</strong> <span class="mx">x=(c_1+c_2t-t^2)e^{2t}</span></div>
+<b>Adım 5</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">x'=(2c_1+2c_2t-2t^2+c_2-2t)e^{2t}</span> and <span class="mx">y=3x-x'</span></div></div>
+<span class="ansbox"><span class="mx">x=(c_1+c_2t-t^2)e^{2t},\ y=\big(c_1-c_2+(c_2+2)t-t^2\big)e^{2t}</span></span></div>
+<div class="sol" id="t19b-s4"><a class="goto" href="#t19b-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Transform.</strong> <span class="mx">sX-8=2X-3Y</span>, <span class="mx">\ sY-3=Y-2X</span></div>
+<b>Adım 2</b><div><strong>An algebraic system.</strong> <span class="mx">(s-2)X+3Y=8</span>, <span class="mx">\ 2X+(s-1)Y=3</span></div>
+<b>Adım 3</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(s-2)(s-1)-6=s^2-3s-4=(s-4)(s+1)</span></div>
+<b>Adım 4</b><div><strong>Cramer (now with numbers <span class="mx">s</span>).</strong> <span class="mx">X=\dfrac{8(s-1)-9}\Delta=\dfrac{8s-17}{(s-4)(s+1)}</span>, <span class="mx">\quad Y=\dfrac{3(s-2)-16}\Delta=\dfrac{3s-22}{(s-4)(s+1)}</span></div>
+<b>Adım 5</b><div><strong>Partial fractions.</strong> <span class="mx">X</span>: <span class="mx">\ s=4\Rightarrow\frac{15}5=3</span>, <span class="mx">\ s=-1\Rightarrow\frac{-25}{-5}=5</span>. <span class="mx">\quad Y</span>: <span class="mx">\ \frac{-10}5=-2</span>, <span class="mx">\ \frac{-25}{-5}=5</span></div></div>
+<span class="ansbox"><span class="mx">x=3e^{4t}+5e^{-t},\ y=-2e^{4t}+5e^{-t}</span></span><p class="trn">Laplace alınca sistem <strong>sayısal</strong> bir lineer sisteme döner; bu kez determinanta bölmek serbesttir.</p></div>
+<div class="sol" id="t19b-s5"><a class="goto" href="#t19b-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>(a) Apply <span class="mx">L_3</span> and <span class="mx">L_1</span>.</strong> <span class="mx">L_3L_1x+L_3L_2y=L_3g_1</span>, <span class="mx">\quad L_1L_3x+L_1L_4y=L_1g_2</span></div>
+<b>Adım 2</b><div><strong>Subtract the first from the second.</strong> <span class="mx">L_1L_3=L_3L_1</span>, so <span class="mx">x</span> cancels: <span class="mx">\ (L_1L_4-L_3L_2)y=L_1g_2-L_3g_1</span>, which is the claim.</div>
+<b>Adım 3</b><div><strong>(b) Where?</strong> In <span class="mx">L_1L_3=L_3L_1</span> (and <span class="mx">L_3L_2=L_2L_3</span>): operators with constant coefficients commute.</div>
+<b>Adım 4</b><div><strong>A counterexample.</strong> <span class="mx">D(tx)=x+tx'</span> but <span class="mx">t\,(Dx)=tx'</span>. They differ by <span class="mx">x</span>, so <span class="mx">D</span> and multiplication by <span class="mx">t</span> do not commute.</div></div>
+</div>
+</div></details></section>
+<section class="sheet test" id="t19c"><div class="tab te">Test</div>
+<h2 class="title tt">Test 19C · Systems of Linear Equations <span class="lvl e">Kolay</span></h2>
+<div class="q " id="t19c-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t19c-s1">çözüme git ↓</a></div><p>Solve <span class="mx">x'=3x</span>, <span class="mx">y'=x</span>.</p></div>
+<div class="q " id="t19c-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t19c-s2">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y</span>, <span class="mx">y'=-x</span> by elimination.</p></div>
+<div class="q " id="t19c-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t19c-s3">çözüme git ↓</a></div><p>Write <span class="mx">x'=2x-5y+t</span>, <span class="mx">y'=x+4y</span> with <span class="mx">D=\frac d{dt}</span> and find the determinant <span class="mx">\Delta</span> of the operators.</p></div>
+<div class="q " id="t19c-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t19c-s4">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y</span>, <span class="mx">y'=x</span> by elimination.</p></div>
+<div class="q " id="t19c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t19c-s5">çözüme git ↓</a></div><p>Compute (a) <span class="mx">(D-1)e^{3t}</span>, (b) <span class="mx">(D^2+4)\sin2t</span>, (c) <span class="mx">(D-2)5</span>.</p></div>
+<div class="q " id="t19c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t19c-s6">çözüme git ↓</a></div><p>Solve <span class="mx">x'=x+y</span>, <span class="mx">y'=y</span>.</p></div>
+<div class="q " id="t19c-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t19c-s7">çözüme git ↓</a></div><p>Is <span class="mx">x=e^{2t}</span>, <span class="mx">y=e^{2t}</span> a solution of <span class="mx">x'=3x-y</span>, <span class="mx">y'=x+y</span>?</p></div>
+<details class="key"><summary>Çözümler — Test 19C · Systems of Linear Equations</summary><div class="inner">
+<div class="sol" id="t19c-s1"><a class="goto" href="#t19c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>First equation alone.</strong> <span class="mx">x=c_1e^{3t}</span></div>
+<b>Adım 2</b><div><strong>Integrate.</strong> <span class="mx">y'=c_1e^{3t}\ \Rightarrow\ y=\dfrac{c_1}3e^{3t}+c_2</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^{3t},\ y=\dfrac{c_1}3e^{3t}+c_2</span></span></div>
+<div class="sol" id="t19c-s2"><a class="goto" href="#t19c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=-x\ \Rightarrow\ x''+x=0</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">m=\pm i</span>: <span class="mx">x=c_1\cos t+c_2\sin t</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=-c_1\sin t+c_2\cos t</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1\cos t+c_2\sin t,\ y=-c_1\sin t+c_2\cos t</span></span></div>
+<div class="sol" id="t19c-s3"><a class="goto" href="#t19c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Move <span class="mx">x,y</span> to the left.</strong> <span class="mx">x'-2x+5y=t</span>, <span class="mx">\ -x+y'-4y=0</span></div>
+<b>Adım 2</b><div><strong>Operator form.</strong> <span class="mx">(D-2)x+5y=t</span>, <span class="mx">\ -x+(D-4)y=0</span></div>
+<b>Adım 3</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-2)(D-4)-5\cdot(-1)=D^2-6D+8+5</span></div></div>
+<span class="ansbox"><span class="mx">\Delta=D^2-6D+13</span></span></div>
+<div class="sol" id="t19c-s4"><a class="goto" href="#t19c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=x\ \Rightarrow\ x''-x=0</span>, <span class="mx">m=\pm1</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^t+c_2e^{-t}</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=c_1e^t-c_2e^{-t}</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t},\ y=c_1e^t-c_2e^{-t}</span></span></div>
+<div class="sol" id="t19c-s5"><a class="goto" href="#t19c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>(a).</strong> <span class="mx">3e^{3t}-e^{3t}=2e^{3t}</span></div>
+<b>Adım 2</b><div><strong>(b).</strong> <span class="mx">-4\sin2t+4\sin2t=0</span></div>
+<b>Adım 3</b><div><strong>(c).</strong> <span class="mx">(5)'-2\cdot5=0-10=-10</span></div></div>
+<span class="ansbox"><span class="mx">2e^{3t},\quad0,\quad-10</span></span><p class="trn">(c)'de <span class="mx">5D-10</span> yazma: <span class="mx">D5</span>, <span class="mx">5</span>'in türevidir ve sıfırdır.</p></div>
+<div class="sol" id="t19c-s6"><a class="goto" href="#t19c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Second equation alone.</strong> <span class="mx">y=c_1e^t</span></div>
+<b>Adım 2</b><div><strong>First equation.</strong> <span class="mx">x'-x=c_1e^t</span>: linear, integrating factor <span class="mx">e^{-t}</span></div>
+<b>Adım 3</b><div><strong>Integrate.</strong> <span class="mx">(e^{-t}x)'=c_1\ \Rightarrow\ e^{-t}x=c_1t+c_2</span></div></div>
+<span class="ansbox"><span class="mx">x=(c_1t+c_2)e^t,\ y=c_1e^t</span></span></div>
+<div class="sol" id="t19c-s7"><a class="goto" href="#t19c-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>First equation.</strong> <span class="mx">x'=2e^{2t}</span> and <span class="mx">3e^{2t}-e^{2t}=2e^{2t}</span> ✓</div>
+<b>Adım 2</b><div><strong>Second equation.</strong> <span class="mx">y'=2e^{2t}</span> and <span class="mx">e^{2t}+e^{2t}=2e^{2t}</span> ✓</div></div>
+<span class="ansbox">Yes: both equations are satisfied.</span></div>
+</div></details></section>
 <section class="sheet test" id="d1"><div class="tab tv">Deneme Vizesi</div>
 <h2 class="title tt">Deneme Vizesi 1</h2>
 <div class="exam-head">Süre: 75 dk · Toplam: 100 puan · 4 soru × 25 puan (2022 vize formatı)</div>
@@ -5732,7 +6446,7 @@ Lost solution: <span class="mx">t\equiv0\Rightarrow y=c</span>. [2p]</div></div>
 Existence and uniqueness: in standard form the coefficients <span class="mx">-\frac x{x-1},\ \frac1{x-1},\ x-1</span> are continuous on <span class="mx">(1,\infty)</span>, which contains <span class="mx">x_0=2</span>; for linear equations the solution then exists and is unique on that whole interval. [4p]</div></div>
 <span class="ansbox"><span class="mx">y=x+e^{x-2}-x^2-1</span></span> [4p]</div>
 </div></details></section>
-<script>window.MBDN={"k":"MAT2171","b":"tumu","R":{"home":"notlar","home-type":"notlar","u1":"notlar","u1-def":"notlar","u1-sol":"notlar","u1-fam":"notlar","u1-m":"notlar","t1a":"testler","t1a-q1":"testler","t1a-q2":"testler","t1a-q3":"testler","t1a-q4":"testler","t1a-q5":"testler","t1a-q6":"testler","t1a-s1":"testler","t1a-s2":"testler","t1a-s3":"testler","t1a-s4":"testler","t1a-s5":"testler","t1a-s6":"testler","t1b":"testler","t1b-q1":"testler","t1b-q2":"testler","t1b-q3":"testler","t1b-q4":"testler","t1b-q5":"testler","t1b-q6":"testler","t1b-s1":"testler","t1b-s2":"testler","t1b-s3":"testler","t1b-s4":"testler","t1b-s5":"testler","t1b-s6":"testler","u2":"notlar","u2-lip":"notlar","u2-lin":"notlar","t2a":"testler","t2a-q1":"testler","t2a-q2":"testler","t2a-q3":"testler","t2a-q4":"testler","t2a-q5":"testler","t2a-q6":"testler","t2a-s1":"testler","t2a-s2":"testler","t2a-s3":"testler","t2a-s4":"testler","t2a-s5":"testler","t2a-s6":"testler","t2b":"testler","t2b-q1":"testler","t2b-q2":"testler","t2b-q3":"testler","t2b-q4":"testler","t2b-q5":"testler","t2b-q6":"testler","t2b-s1":"testler","t2b-s2":"testler","t2b-s3":"testler","t2b-s4":"testler","t2b-s5":"testler","t2b-s6":"testler","u3":"notlar","u3-def":"notlar","u3-red":"notlar","t3a":"testler","t3a-q1":"testler","t3a-q2":"testler","t3a-q3":"testler","t3a-q4":"testler","t3a-q5":"testler","t3a-q6":"testler","t3a-s1":"testler","t3a-s2":"testler","t3a-s3":"testler","t3a-s4":"testler","t3a-s5":"testler","t3a-s6":"testler","t3b":"testler","t3b-q1":"testler","t3b-q2":"testler","t3b-q3":"testler","t3b-q4":"testler","t3b-q5":"testler","t3b-q6":"testler","t3b-s1":"testler","t3b-s2":"testler","t3b-s3":"testler","t3b-s4":"testler","t3b-s5":"testler","t3b-s6":"testler","u4":"notlar","u4-fun":"notlar","u4-eq":"notlar","u4-red":"notlar","t4a":"testler","t4a-q1":"testler","t4a-q2":"testler","t4a-q3":"testler","t4a-q4":"testler","t4a-q5":"testler","t4a-q6":"testler","t4a-s1":"testler","t4a-s2":"testler","t4a-s3":"testler","t4a-s4":"testler","t4a-s5":"testler","t4a-s6":"testler","t4b":"testler","t4b-q1":"testler","t4b-q2":"testler","t4b-q3":"testler","t4b-q4":"testler","t4b-q5":"testler","t4b-q6":"testler","t4b-s1":"testler","t4b-s2":"testler","t4b-s3":"testler","t4b-s4":"testler","t4b-s5":"testler","t4b-s6":"testler","u5":"notlar","u5-exact":"notlar","u5-if":"notlar","u5-xmyn":"notlar","t5a":"testler","t5a-q1":"testler","t5a-q2":"testler","t5a-q3":"testler","t5a-q4":"testler","t5a-q5":"testler","t5a-q6":"testler","t5a-s1":"testler","t5a-s2":"testler","t5a-s3":"testler","t5a-s4":"testler","t5a-s5":"testler","t5a-s6":"testler","t5b":"testler","t5b-q1":"testler","t5b-q2":"testler","t5b-q3":"testler","t5b-q4":"testler","t5b-q5":"testler","t5b-q6":"testler","t5b-s1":"testler","t5b-s2":"testler","t5b-s3":"testler","t5b-s4":"testler","t5b-s5":"testler","t5b-s6":"testler","u6":"notlar","u6-def":"notlar","u6-if":"notlar","u6-vp":"notlar","u6-x":"notlar","t6a":"testler","t6a-q1":"testler","t6a-q2":"testler","t6a-q3":"testler","t6a-q4":"testler","t6a-q5":"testler","t6a-q6":"testler","t6a-s1":"testler","t6a-s2":"testler","t6a-s3":"testler","t6a-s4":"testler","t6a-s5":"testler","t6a-s6":"testler","t6b":"testler","t6b-q1":"testler","t6b-q2":"testler","t6b-q3":"testler","t6b-q4":"testler","t6b-q5":"testler","t6b-q6":"testler","t6b-s1":"testler","t6b-s2":"testler","t6b-s3":"testler","t6b-s4":"testler","t6b-s5":"testler","t6b-s6":"testler","u7":"notlar","u7-bern":"notlar","u7-ricc":"notlar","t7a":"testler","t7a-q1":"testler","t7a-q2":"testler","t7a-q3":"testler","t7a-q4":"testler","t7a-q5":"testler","t7a-q6":"testler","t7a-s1":"testler","t7a-s2":"testler","t7a-s3":"testler","t7a-s4":"testler","t7a-s5":"testler","t7a-s6":"testler","t7b":"testler","t7b-q1":"testler","t7b-q2":"testler","t7b-q3":"testler","t7b-q4":"testler","t7b-q5":"testler","t7b-q6":"testler","t7b-s1":"testler","t7b-s2":"testler","t7b-s3":"testler","t7b-s4":"testler","t7b-s5":"testler","t7b-s6":"testler","u8":"notlar","u8-cl":"notlar","u8-lag":"notlar","t8a":"testler","t8a-q1":"testler","t8a-q2":"testler","t8a-q3":"testler","t8a-q4":"testler","t8a-q5":"testler","t8a-q6":"testler","t8a-s1":"testler","t8a-s2":"testler","t8a-s3":"testler","t8a-s4":"testler","t8a-s5":"testler","t8a-s6":"testler","t8b":"testler","t8b-q1":"testler","t8b-q2":"testler","t8b-q3":"testler","t8b-q4":"testler","t8b-q5":"testler","t8b-q6":"testler","t8b-s1":"testler","t8b-s2":"testler","t8b-s3":"testler","t8b-s4":"testler","t8b-s5":"testler","t8b-s6":"testler","u9":"notlar","u9-thm":"notlar","u9-dep":"notlar","u9-w":"notlar","u9-cc":"notlar","t9a":"testler","t9a-q1":"testler","t9a-q2":"testler","t9a-q3":"testler","t9a-q4":"testler","t9a-q5":"testler","t9a-q6":"testler","t9a-s1":"testler","t9a-s2":"testler","t9a-s3":"testler","t9a-s4":"testler","t9a-s5":"testler","t9a-s6":"testler","t9b":"testler","t9b-q1":"testler","t9b-q2":"testler","t9b-q3":"testler","t9b-q4":"testler","t9b-q5":"testler","t9b-q6":"testler","t9b-s1":"testler","t9b-s2":"testler","t9b-s3":"testler","t9b-s4":"testler","t9b-s5":"testler","t9b-s6":"testler","u10":"notlar","u10-thm":"notlar","u10-idea":"notlar","u10-def":"notlar","u10-proc":"notlar","t10a":"testler","t10a-q1":"testler","t10a-q2":"testler","t10a-q3":"testler","t10a-q4":"testler","t10a-q5":"testler","t10a-q6":"testler","t10a-s1":"testler","t10a-s2":"testler","t10a-s3":"testler","t10a-s4":"testler","t10a-s5":"testler","t10a-s6":"testler","t10b":"testler","t10b-q1":"testler","t10b-q2":"testler","t10b-q3":"testler","t10b-q4":"testler","t10b-q5":"testler","t10b-q6":"testler","t10b-s1":"testler","t10b-s2":"testler","t10b-s3":"testler","t10b-s4":"testler","t10b-s5":"testler","t10b-s6":"testler","u11":"notlar","u11-tan":"notlar","u11-n":"notlar","t11a":"testler","t11a-q1":"testler","t11a-q2":"testler","t11a-q3":"testler","t11a-q4":"testler","t11a-q5":"testler","t11a-q6":"testler","t11a-q7":"testler","t11a-q8":"testler","t11a-q9":"testler","t11a-q10":"testler","t11a-q11":"testler","t11a-q12":"testler","t11a-s1":"testler","t11a-s2":"testler","t11a-s3":"testler","t11a-s4":"testler","t11a-s5":"testler","t11a-s6":"testler","t11a-s7":"testler","t11a-s8":"testler","t11a-s9":"testler","t11a-s10":"testler","t11a-s11":"testler","t11a-s12":"testler","t11b":"testler","t11b-q1":"testler","t11b-q2":"testler","t11b-q3":"testler","t11b-q4":"testler","t11b-q5":"testler","t11b-q6":"testler","t11b-q7":"testler","t11b-q8":"testler","t11b-q9":"testler","t11b-q10":"testler","t11b-q11":"testler","t11b-q12":"testler","t11b-s1":"testler","t11b-s2":"testler","t11b-s3":"testler","t11b-s4":"testler","t11b-s5":"testler","t11b-s6":"testler","t11b-s7":"testler","t11b-s8":"testler","t11b-s9":"testler","t11b-s10":"testler","t11b-s11":"testler","t11b-s12":"testler","t11c":"testler","t11c-q1":"testler","t11c-q2":"testler","t11c-q3":"testler","t11c-q4":"testler","t11c-q5":"testler","t11c-q6":"testler","t11c-s1":"testler","t11c-s2":"testler","t11c-s3":"testler","t11c-s4":"testler","t11c-s5":"testler","t11c-s6":"testler","u12":"notlar","u12-def":"notlar","u12-two":"notlar","u12-ex":"notlar","t12a":"testler","t12a-q1":"testler","t12a-q2":"testler","t12a-q3":"testler","t12a-q4":"testler","t12a-q5":"testler","t12a-q6":"testler","t12a-s1":"testler","t12a-s2":"testler","t12a-s3":"testler","t12a-s4":"testler","t12a-s5":"testler","t12a-s6":"testler","t12b":"testler","t12b-q1":"testler","t12b-q2":"testler","t12b-q3":"testler","t12b-q4":"testler","t12b-q5":"testler","t12b-q6":"testler","t12b-s1":"testler","t12b-s2":"testler","t12b-s3":"testler","t12b-s4":"testler","t12b-s5":"testler","t12b-s6":"testler","t12c":"testler","t12c-q1":"testler","t12c-q2":"testler","t12c-q3":"testler","t12c-q4":"testler","t12c-q5":"testler","t12c-q6":"testler","t12c-s1":"testler","t12c-s2":"testler","t12c-s3":"testler","t12c-s4":"testler","t12c-s5":"testler","t12c-s6":"testler","u13":"notlar","u13-dep":"notlar","u13-ind":"notlar","t13a":"testler","t13a-q1":"testler","t13a-q2":"testler","t13a-q3":"testler","t13a-q4":"testler","t13a-q5":"testler","t13a-q6":"testler","t13a-s1":"testler","t13a-s2":"testler","t13a-s3":"testler","t13a-s4":"testler","t13a-s5":"testler","t13a-s6":"testler","t13b":"testler","t13b-q1":"testler","t13b-q2":"testler","t13b-q3":"testler","t13b-q4":"testler","t13b-q5":"testler","t13b-q6":"testler","t13b-s1":"testler","t13b-s2":"testler","t13b-s3":"testler","t13b-s4":"testler","t13b-s5":"testler","t13b-s6":"testler","t13c":"testler","t13c-q1":"testler","t13c-q2":"testler","t13c-q3":"testler","t13c-q4":"testler","t13c-q5":"testler","t13c-q6":"testler","t13c-s1":"testler","t13c-s2":"testler","t13c-s3":"testler","t13c-s4":"testler","t13c-s5":"testler","t13c-s6":"testler","u14":"notlar","u14-ord":"notlar","u14-thm":"notlar","u14-met":"notlar","u14-full":"notlar","u14-ivp":"notlar","t14a":"testler","t14a-q1":"testler","t14a-q2":"testler","t14a-q3":"testler","t14a-q4":"testler","t14a-q5":"testler","t14a-q6":"testler","t14a-q7":"testler","t14a-s1":"testler","t14a-s2":"testler","t14a-s3":"testler","t14a-s4":"testler","t14a-s5":"testler","t14a-s6":"testler","t14a-s7":"testler","t14b":"testler","t14b-q1":"testler","t14b-q2":"testler","t14b-q3":"testler","t14b-q4":"testler","t14b-q5":"testler","t14b-q6":"testler","t14b-s1":"testler","t14b-s2":"testler","t14b-s3":"testler","t14b-s4":"testler","t14b-s5":"testler","t14b-s6":"testler","t14c":"testler","t14c-q1":"testler","t14c-q2":"testler","t14c-q3":"testler","t14c-q4":"testler","t14c-q5":"testler","t14c-q6":"testler","t14c-s1":"testler","t14c-s2":"testler","t14c-s3":"testler","t14c-s4":"testler","t14c-s5":"testler","t14c-s6":"testler","u15":"notlar","u15-def":"notlar","u15-ilk":"notlar","u15-ust":"notlar","u15-var":"notlar","t15a":"testler","t15a-q1":"testler","t15a-q2":"testler","t15a-q3":"testler","t15a-q4":"testler","t15a-q5":"testler","t15a-q6":"testler","t15a-q7":"testler","t15a-s1":"testler","t15a-s2":"testler","t15a-s3":"testler","t15a-s4":"testler","t15a-s5":"testler","t15a-s6":"testler","t15a-s7":"testler","t15b":"testler","t15b-q1":"testler","t15b-q2":"testler","t15b-q3":"testler","t15b-q4":"testler","t15b-q5":"testler","t15b-q6":"testler","t15b-s1":"testler","t15b-s2":"testler","t15b-s3":"testler","t15b-s4":"testler","t15b-s5":"testler","t15b-s6":"testler","t15c":"testler","t15c-q1":"testler","t15c-q2":"testler","t15c-q3":"testler","t15c-q4":"testler","t15c-q5":"testler","t15c-q6":"testler","t15c-s1":"testler","t15c-s2":"testler","t15c-s3":"testler","t15c-s4":"testler","t15c-s5":"testler","t15c-s6":"testler","u16":"notlar","u16-exp":"notlar","u16-trig":"notlar","u16-hyp":"notlar","u16-lin":"notlar","u16-der":"notlar","u16-shift":"notlar","u16-tn":"notlar","t16a":"testler","t16a-q1":"testler","t16a-q2":"testler","t16a-q3":"testler","t16a-q4":"testler","t16a-q5":"testler","t16a-q6":"testler","t16a-q7":"testler","t16a-s1":"testler","t16a-s2":"testler","t16a-s3":"testler","t16a-s4":"testler","t16a-s5":"testler","t16a-s6":"testler","t16a-s7":"testler","t16b":"testler","t16b-q1":"testler","t16b-q2":"testler","t16b-q3":"testler","t16b-q4":"testler","t16b-q5":"testler","t16b-q6":"testler","t16b-s1":"testler","t16b-s2":"testler","t16b-s3":"testler","t16b-s4":"testler","t16b-s5":"testler","t16b-s6":"testler","t16c":"testler","t16c-q1":"testler","t16c-q2":"testler","t16c-q3":"testler","t16c-q4":"testler","t16c-q5":"testler","t16c-q6":"testler","t16c-q7":"testler","t16c-s1":"testler","t16c-s2":"testler","t16c-s3":"testler","t16c-s4":"testler","t16c-s5":"testler","t16c-s6":"testler","t16c-s7":"testler","u17":"notlar","u17-def":"notlar","u17-tab":"notlar","u17-ex":"notlar","u17-kare":"notlar","u17-ode":"notlar","t17a":"testler","t17a-q1":"testler","t17a-q2":"testler","t17a-q3":"testler","t17a-q4":"testler","t17a-q5":"testler","t17a-q6":"testler","t17a-q7":"testler","t17a-s1":"testler","t17a-s2":"testler","t17a-s3":"testler","t17a-s4":"testler","t17a-s5":"testler","t17a-s6":"testler","t17a-s7":"testler","t17b":"testler","t17b-q1":"testler","t17b-q2":"testler","t17b-q3":"testler","t17b-q4":"testler","t17b-q5":"testler","t17b-s1":"testler","t17b-s2":"testler","t17b-s3":"testler","t17b-s4":"testler","t17b-s5":"testler","t17c":"testler","t17c-q1":"testler","t17c-q2":"testler","t17c-q3":"testler","t17c-q4":"testler","t17c-q5":"testler","t17c-q6":"testler","t17c-q7":"testler","t17c-s1":"testler","t17c-s2":"testler","t17c-s3":"testler","t17c-s4":"testler","t17c-s5":"testler","t17c-s6":"testler","t17c-s7":"testler","d1":"vizeler","d1-q1":"vizeler","d1-q2":"vizeler","d1-q3":"vizeler","d1-q4":"vizeler","d1-s1":"vizeler","d1-s2":"vizeler","d1-s3":"vizeler","d1-s4":"vizeler","d2":"vizeler","d2-q1":"vizeler","d2-q2":"vizeler","d2-q3":"vizeler","d2-q4":"vizeler","d2-s1":"vizeler","d2-s2":"vizeler","d2-s3":"vizeler","d2-s4":"vizeler","d3":"vizeler","d3-q1":"vizeler","d3-q2":"vizeler","d3-q3":"vizeler","d3-q4":"vizeler","d3-s1":"vizeler","d3-s2":"vizeler","d3-s3":"vizeler","d3-s4":"vizeler","d4":"vizeler","d4-q1":"vizeler","d4-q2":"vizeler","d4-q3":"vizeler","d4-q4":"vizeler","d4-s1":"vizeler","d4-s2":"vizeler","d4-s3":"vizeler","d4-s4":"vizeler","d5":"vizeler","d5-q1":"vizeler","d5-q2":"vizeler","d5-q3":"vizeler","d5-q4":"vizeler","d5-s1":"vizeler","d5-s2":"vizeler","d5-s3":"vizeler","d5-s4":"vizeler","d6":"vizeler","d6-q1":"vizeler","d6-q2":"vizeler","d6-s1":"vizeler","d6-s2":"vizeler","d7":"vizeler","d7-q1":"vizeler","d7-q2":"vizeler","d7-s1":"vizeler","d7-s2":"vizeler","d8":"vizeler","d8-q1":"vizeler","d8-q2":"vizeler","d8-s1":"vizeler","d8-s2":"vizeler","d9":"vizeler","d9-q1":"vizeler","d9-q2":"vizeler","d9-s1":"vizeler","d9-s2":"vizeler","cheat":"notlar"},"S":{"u1":"1v","t1a":"1v","t1b":"1v","u2":"1v","t2a":"1v","t2b":"1v","u3":"1v","t3a":"1v","t3b":"1v","u4":"1v","t4a":"1v","t4b":"1v","u5":"1v","t5a":"1v","t5b":"1v","u6":"1v","t6a":"1v","t6b":"1v","u7":"1v","t7a":"1v","t7b":"1v","u8":"1v","t8a":"1v","t8b":"1v","u9":"1v","t9a":"1v","t9b":"1v","u10":"1v","t10a":"1v","t10b":"1v","u11":"2v","t11a":"2v","t11b":"2v","t11c":"2v","u12":"2v","t12a":"2v","t12b":"2v","t12c":"2v","u13":"2v","t13a":"2v","t13b":"2v","t13c":"2v","u14":"2v","t14a":"2v","t14b":"2v","t14c":"2v","u15":"2v","t15a":"2v","t15b":"2v","t15c":"2v","u16":"2v","t16a":"2v","t16b":"2v","t16c":"2v","u17":"2v","t17a":"2v","t17b":"2v","t17c":"2v","d1":"1v","d2":"1v","d3":"1v","d4":"1v","d5":"1v","d6":"2v","d7":"2v","d8":"2v","d9":"2v","cheat":"1v"},"B":{"home":"notlar","u1":"notlar","u2":"notlar","u3":"notlar","u4":"notlar","u5":"notlar","u6":"notlar","u7":"notlar","u8":"notlar","u9":"notlar","u10":"notlar","u11":"notlar","u12":"notlar","u13":"notlar","u14":"notlar","u15":"notlar","u16":"notlar","u17":"notlar","cheat":"notlar","t1a":"testler","t1b":"testler","t2a":"testler","t2b":"testler","t3a":"testler","t3b":"testler","t4a":"testler","t4b":"testler","t5a":"testler","t5b":"testler","t6a":"testler","t6b":"testler","t7a":"testler","t7b":"testler","t8a":"testler","t8b":"testler","t9a":"testler","t9b":"testler","t10a":"testler","t10b":"testler","t11a":"testler","t11b":"testler","t11c":"testler","t12a":"testler","t12b":"testler","t12c":"testler","t13a":"testler","t13b":"testler","t13c":"testler","t14a":"testler","t14b":"testler","t14c":"testler","t15a":"testler","t15b":"testler","t15c":"testler","t16a":"testler","t16b":"testler","t16c":"testler","t17a":"testler","t17b":"testler","t17c":"testler","d1":"vizeler","d2":"vizeler","d3":"vizeler","d4":"vizeler","d5":"vizeler","d6":"vizeler","d7":"vizeler","d8":"vizeler","d9":"vizeler"}};</script>
+<script>window.MBDN={"k":"MAT2171","b":"tumu","R":{"home":"notlar","home-type":"notlar","u1":"notlar","u1-def":"notlar","u1-sol":"notlar","u1-fam":"notlar","u1-m":"notlar","t1a":"testler","t1a-q1":"testler","t1a-q2":"testler","t1a-q3":"testler","t1a-q4":"testler","t1a-q5":"testler","t1a-q6":"testler","t1a-s1":"testler","t1a-s2":"testler","t1a-s3":"testler","t1a-s4":"testler","t1a-s5":"testler","t1a-s6":"testler","t1b":"testler","t1b-q1":"testler","t1b-q2":"testler","t1b-q3":"testler","t1b-q4":"testler","t1b-q5":"testler","t1b-q6":"testler","t1b-s1":"testler","t1b-s2":"testler","t1b-s3":"testler","t1b-s4":"testler","t1b-s5":"testler","t1b-s6":"testler","u2":"notlar","u2-lip":"notlar","u2-lin":"notlar","t2a":"testler","t2a-q1":"testler","t2a-q2":"testler","t2a-q3":"testler","t2a-q4":"testler","t2a-q5":"testler","t2a-q6":"testler","t2a-s1":"testler","t2a-s2":"testler","t2a-s3":"testler","t2a-s4":"testler","t2a-s5":"testler","t2a-s6":"testler","t2b":"testler","t2b-q1":"testler","t2b-q2":"testler","t2b-q3":"testler","t2b-q4":"testler","t2b-q5":"testler","t2b-q6":"testler","t2b-s1":"testler","t2b-s2":"testler","t2b-s3":"testler","t2b-s4":"testler","t2b-s5":"testler","t2b-s6":"testler","u3":"notlar","u3-def":"notlar","u3-red":"notlar","t3a":"testler","t3a-q1":"testler","t3a-q2":"testler","t3a-q3":"testler","t3a-q4":"testler","t3a-q5":"testler","t3a-q6":"testler","t3a-s1":"testler","t3a-s2":"testler","t3a-s3":"testler","t3a-s4":"testler","t3a-s5":"testler","t3a-s6":"testler","t3b":"testler","t3b-q1":"testler","t3b-q2":"testler","t3b-q3":"testler","t3b-q4":"testler","t3b-q5":"testler","t3b-q6":"testler","t3b-s1":"testler","t3b-s2":"testler","t3b-s3":"testler","t3b-s4":"testler","t3b-s5":"testler","t3b-s6":"testler","u4":"notlar","u4-fun":"notlar","u4-eq":"notlar","u4-red":"notlar","t4a":"testler","t4a-q1":"testler","t4a-q2":"testler","t4a-q3":"testler","t4a-q4":"testler","t4a-q5":"testler","t4a-q6":"testler","t4a-s1":"testler","t4a-s2":"testler","t4a-s3":"testler","t4a-s4":"testler","t4a-s5":"testler","t4a-s6":"testler","t4b":"testler","t4b-q1":"testler","t4b-q2":"testler","t4b-q3":"testler","t4b-q4":"testler","t4b-q5":"testler","t4b-q6":"testler","t4b-s1":"testler","t4b-s2":"testler","t4b-s3":"testler","t4b-s4":"testler","t4b-s5":"testler","t4b-s6":"testler","u5":"notlar","u5-exact":"notlar","u5-if":"notlar","u5-xmyn":"notlar","t5a":"testler","t5a-q1":"testler","t5a-q2":"testler","t5a-q3":"testler","t5a-q4":"testler","t5a-q5":"testler","t5a-q6":"testler","t5a-s1":"testler","t5a-s2":"testler","t5a-s3":"testler","t5a-s4":"testler","t5a-s5":"testler","t5a-s6":"testler","t5b":"testler","t5b-q1":"testler","t5b-q2":"testler","t5b-q3":"testler","t5b-q4":"testler","t5b-q5":"testler","t5b-q6":"testler","t5b-s1":"testler","t5b-s2":"testler","t5b-s3":"testler","t5b-s4":"testler","t5b-s5":"testler","t5b-s6":"testler","u6":"notlar","u6-def":"notlar","u6-if":"notlar","u6-vp":"notlar","u6-x":"notlar","t6a":"testler","t6a-q1":"testler","t6a-q2":"testler","t6a-q3":"testler","t6a-q4":"testler","t6a-q5":"testler","t6a-q6":"testler","t6a-s1":"testler","t6a-s2":"testler","t6a-s3":"testler","t6a-s4":"testler","t6a-s5":"testler","t6a-s6":"testler","t6b":"testler","t6b-q1":"testler","t6b-q2":"testler","t6b-q3":"testler","t6b-q4":"testler","t6b-q5":"testler","t6b-q6":"testler","t6b-s1":"testler","t6b-s2":"testler","t6b-s3":"testler","t6b-s4":"testler","t6b-s5":"testler","t6b-s6":"testler","u7":"notlar","u7-bern":"notlar","u7-ricc":"notlar","t7a":"testler","t7a-q1":"testler","t7a-q2":"testler","t7a-q3":"testler","t7a-q4":"testler","t7a-q5":"testler","t7a-q6":"testler","t7a-s1":"testler","t7a-s2":"testler","t7a-s3":"testler","t7a-s4":"testler","t7a-s5":"testler","t7a-s6":"testler","t7b":"testler","t7b-q1":"testler","t7b-q2":"testler","t7b-q3":"testler","t7b-q4":"testler","t7b-q5":"testler","t7b-q6":"testler","t7b-s1":"testler","t7b-s2":"testler","t7b-s3":"testler","t7b-s4":"testler","t7b-s5":"testler","t7b-s6":"testler","u8":"notlar","u8-cl":"notlar","u8-lag":"notlar","t8a":"testler","t8a-q1":"testler","t8a-q2":"testler","t8a-q3":"testler","t8a-q4":"testler","t8a-q5":"testler","t8a-q6":"testler","t8a-s1":"testler","t8a-s2":"testler","t8a-s3":"testler","t8a-s4":"testler","t8a-s5":"testler","t8a-s6":"testler","t8b":"testler","t8b-q1":"testler","t8b-q2":"testler","t8b-q3":"testler","t8b-q4":"testler","t8b-q5":"testler","t8b-q6":"testler","t8b-s1":"testler","t8b-s2":"testler","t8b-s3":"testler","t8b-s4":"testler","t8b-s5":"testler","t8b-s6":"testler","u9":"notlar","u9-thm":"notlar","u9-dep":"notlar","u9-w":"notlar","u9-cc":"notlar","t9a":"testler","t9a-q1":"testler","t9a-q2":"testler","t9a-q3":"testler","t9a-q4":"testler","t9a-q5":"testler","t9a-q6":"testler","t9a-s1":"testler","t9a-s2":"testler","t9a-s3":"testler","t9a-s4":"testler","t9a-s5":"testler","t9a-s6":"testler","t9b":"testler","t9b-q1":"testler","t9b-q2":"testler","t9b-q3":"testler","t9b-q4":"testler","t9b-q5":"testler","t9b-q6":"testler","t9b-s1":"testler","t9b-s2":"testler","t9b-s3":"testler","t9b-s4":"testler","t9b-s5":"testler","t9b-s6":"testler","u10":"notlar","u10-thm":"notlar","u10-idea":"notlar","u10-def":"notlar","u10-proc":"notlar","t10a":"testler","t10a-q1":"testler","t10a-q2":"testler","t10a-q3":"testler","t10a-q4":"testler","t10a-q5":"testler","t10a-q6":"testler","t10a-s1":"testler","t10a-s2":"testler","t10a-s3":"testler","t10a-s4":"testler","t10a-s5":"testler","t10a-s6":"testler","t10b":"testler","t10b-q1":"testler","t10b-q2":"testler","t10b-q3":"testler","t10b-q4":"testler","t10b-q5":"testler","t10b-q6":"testler","t10b-s1":"testler","t10b-s2":"testler","t10b-s3":"testler","t10b-s4":"testler","t10b-s5":"testler","t10b-s6":"testler","u11":"notlar","u11-tan":"notlar","u11-n":"notlar","t11a":"testler","t11a-q1":"testler","t11a-q2":"testler","t11a-q3":"testler","t11a-q4":"testler","t11a-q5":"testler","t11a-q6":"testler","t11a-q7":"testler","t11a-q8":"testler","t11a-q9":"testler","t11a-q10":"testler","t11a-q11":"testler","t11a-q12":"testler","t11a-s1":"testler","t11a-s2":"testler","t11a-s3":"testler","t11a-s4":"testler","t11a-s5":"testler","t11a-s6":"testler","t11a-s7":"testler","t11a-s8":"testler","t11a-s9":"testler","t11a-s10":"testler","t11a-s11":"testler","t11a-s12":"testler","t11b":"testler","t11b-q1":"testler","t11b-q2":"testler","t11b-q3":"testler","t11b-q4":"testler","t11b-q5":"testler","t11b-q6":"testler","t11b-q7":"testler","t11b-q8":"testler","t11b-q9":"testler","t11b-q10":"testler","t11b-q11":"testler","t11b-q12":"testler","t11b-s1":"testler","t11b-s2":"testler","t11b-s3":"testler","t11b-s4":"testler","t11b-s5":"testler","t11b-s6":"testler","t11b-s7":"testler","t11b-s8":"testler","t11b-s9":"testler","t11b-s10":"testler","t11b-s11":"testler","t11b-s12":"testler","t11c":"testler","t11c-q1":"testler","t11c-q2":"testler","t11c-q3":"testler","t11c-q4":"testler","t11c-q5":"testler","t11c-q6":"testler","t11c-s1":"testler","t11c-s2":"testler","t11c-s3":"testler","t11c-s4":"testler","t11c-s5":"testler","t11c-s6":"testler","u12":"notlar","u12-def":"notlar","u12-two":"notlar","u12-ex":"notlar","t12a":"testler","t12a-q1":"testler","t12a-q2":"testler","t12a-q3":"testler","t12a-q4":"testler","t12a-q5":"testler","t12a-q6":"testler","t12a-s1":"testler","t12a-s2":"testler","t12a-s3":"testler","t12a-s4":"testler","t12a-s5":"testler","t12a-s6":"testler","t12b":"testler","t12b-q1":"testler","t12b-q2":"testler","t12b-q3":"testler","t12b-q4":"testler","t12b-q5":"testler","t12b-q6":"testler","t12b-s1":"testler","t12b-s2":"testler","t12b-s3":"testler","t12b-s4":"testler","t12b-s5":"testler","t12b-s6":"testler","t12c":"testler","t12c-q1":"testler","t12c-q2":"testler","t12c-q3":"testler","t12c-q4":"testler","t12c-q5":"testler","t12c-q6":"testler","t12c-s1":"testler","t12c-s2":"testler","t12c-s3":"testler","t12c-s4":"testler","t12c-s5":"testler","t12c-s6":"testler","u13":"notlar","u13-dep":"notlar","u13-ind":"notlar","t13a":"testler","t13a-q1":"testler","t13a-q2":"testler","t13a-q3":"testler","t13a-q4":"testler","t13a-q5":"testler","t13a-q6":"testler","t13a-s1":"testler","t13a-s2":"testler","t13a-s3":"testler","t13a-s4":"testler","t13a-s5":"testler","t13a-s6":"testler","t13b":"testler","t13b-q1":"testler","t13b-q2":"testler","t13b-q3":"testler","t13b-q4":"testler","t13b-q5":"testler","t13b-q6":"testler","t13b-s1":"testler","t13b-s2":"testler","t13b-s3":"testler","t13b-s4":"testler","t13b-s5":"testler","t13b-s6":"testler","t13c":"testler","t13c-q1":"testler","t13c-q2":"testler","t13c-q3":"testler","t13c-q4":"testler","t13c-q5":"testler","t13c-q6":"testler","t13c-s1":"testler","t13c-s2":"testler","t13c-s3":"testler","t13c-s4":"testler","t13c-s5":"testler","t13c-s6":"testler","u14":"notlar","u14-ord":"notlar","u14-thm":"notlar","u14-met":"notlar","u14-full":"notlar","u14-ivp":"notlar","t14a":"testler","t14a-q1":"testler","t14a-q2":"testler","t14a-q3":"testler","t14a-q4":"testler","t14a-q5":"testler","t14a-q6":"testler","t14a-q7":"testler","t14a-s1":"testler","t14a-s2":"testler","t14a-s3":"testler","t14a-s4":"testler","t14a-s5":"testler","t14a-s6":"testler","t14a-s7":"testler","t14b":"testler","t14b-q1":"testler","t14b-q2":"testler","t14b-q3":"testler","t14b-q4":"testler","t14b-q5":"testler","t14b-q6":"testler","t14b-s1":"testler","t14b-s2":"testler","t14b-s3":"testler","t14b-s4":"testler","t14b-s5":"testler","t14b-s6":"testler","t14c":"testler","t14c-q1":"testler","t14c-q2":"testler","t14c-q3":"testler","t14c-q4":"testler","t14c-q5":"testler","t14c-q6":"testler","t14c-s1":"testler","t14c-s2":"testler","t14c-s3":"testler","t14c-s4":"testler","t14c-s5":"testler","t14c-s6":"testler","u15":"notlar","u15-def":"notlar","u15-ilk":"notlar","u15-ust":"notlar","u15-var":"notlar","t15a":"testler","t15a-q1":"testler","t15a-q2":"testler","t15a-q3":"testler","t15a-q4":"testler","t15a-q5":"testler","t15a-q6":"testler","t15a-q7":"testler","t15a-s1":"testler","t15a-s2":"testler","t15a-s3":"testler","t15a-s4":"testler","t15a-s5":"testler","t15a-s6":"testler","t15a-s7":"testler","t15b":"testler","t15b-q1":"testler","t15b-q2":"testler","t15b-q3":"testler","t15b-q4":"testler","t15b-q5":"testler","t15b-q6":"testler","t15b-s1":"testler","t15b-s2":"testler","t15b-s3":"testler","t15b-s4":"testler","t15b-s5":"testler","t15b-s6":"testler","t15c":"testler","t15c-q1":"testler","t15c-q2":"testler","t15c-q3":"testler","t15c-q4":"testler","t15c-q5":"testler","t15c-q6":"testler","t15c-s1":"testler","t15c-s2":"testler","t15c-s3":"testler","t15c-s4":"testler","t15c-s5":"testler","t15c-s6":"testler","u16":"notlar","u16-exp":"notlar","u16-trig":"notlar","u16-hyp":"notlar","u16-lin":"notlar","u16-der":"notlar","u16-shift":"notlar","u16-tn":"notlar","t16a":"testler","t16a-q1":"testler","t16a-q2":"testler","t16a-q3":"testler","t16a-q4":"testler","t16a-q5":"testler","t16a-q6":"testler","t16a-q7":"testler","t16a-s1":"testler","t16a-s2":"testler","t16a-s3":"testler","t16a-s4":"testler","t16a-s5":"testler","t16a-s6":"testler","t16a-s7":"testler","t16b":"testler","t16b-q1":"testler","t16b-q2":"testler","t16b-q3":"testler","t16b-q4":"testler","t16b-q5":"testler","t16b-q6":"testler","t16b-s1":"testler","t16b-s2":"testler","t16b-s3":"testler","t16b-s4":"testler","t16b-s5":"testler","t16b-s6":"testler","t16c":"testler","t16c-q1":"testler","t16c-q2":"testler","t16c-q3":"testler","t16c-q4":"testler","t16c-q5":"testler","t16c-q6":"testler","t16c-q7":"testler","t16c-s1":"testler","t16c-s2":"testler","t16c-s3":"testler","t16c-s4":"testler","t16c-s5":"testler","t16c-s6":"testler","t16c-s7":"testler","u17":"notlar","u17-def":"notlar","u17-tab":"notlar","u17-ex":"notlar","u17-kare":"notlar","u17-ode":"notlar","t17a":"testler","t17a-q1":"testler","t17a-q2":"testler","t17a-q3":"testler","t17a-q4":"testler","t17a-q5":"testler","t17a-q6":"testler","t17a-q7":"testler","t17a-s1":"testler","t17a-s2":"testler","t17a-s3":"testler","t17a-s4":"testler","t17a-s5":"testler","t17a-s6":"testler","t17a-s7":"testler","t17b":"testler","t17b-q1":"testler","t17b-q2":"testler","t17b-q3":"testler","t17b-q4":"testler","t17b-q5":"testler","t17b-s1":"testler","t17b-s2":"testler","t17b-s3":"testler","t17b-s4":"testler","t17b-s5":"testler","t17c":"testler","t17c-q1":"testler","t17c-q2":"testler","t17c-q3":"testler","t17c-q4":"testler","t17c-q5":"testler","t17c-q6":"testler","t17c-q7":"testler","t17c-s1":"testler","t17c-s2":"testler","t17c-s3":"testler","t17c-s4":"testler","t17c-s5":"testler","t17c-s6":"testler","t17c-s7":"testler","u18":"notlar","u18-yol":"notlar","u18-bir":"notlar","u18-iki":"notlar","u18-sag":"notlar","t18a":"testler","t18a-q1":"testler","t18a-q2":"testler","t18a-q3":"testler","t18a-q4":"testler","t18a-q5":"testler","t18a-q6":"testler","t18a-q7":"testler","t18a-s1":"testler","t18a-s2":"testler","t18a-s3":"testler","t18a-s4":"testler","t18a-s5":"testler","t18a-s6":"testler","t18a-s7":"testler","t18b":"testler","t18b-q1":"testler","t18b-q2":"testler","t18b-q3":"testler","t18b-q4":"testler","t18b-q5":"testler","t18b-s1":"testler","t18b-s2":"testler","t18b-s3":"testler","t18b-s4":"testler","t18b-s5":"testler","t18c":"testler","t18c-q1":"testler","t18c-q2":"testler","t18c-q3":"testler","t18c-q4":"testler","t18c-q5":"testler","t18c-q6":"testler","t18c-q7":"testler","t18c-s1":"testler","t18c-s2":"testler","t18c-s3":"testler","t18c-s4":"testler","t18c-s5":"testler","t18c-s6":"testler","t18c-s7":"testler","u19":"notlar","u19-tanim":"notlar","u19-yok":"notlar","u19-det":"notlar","t19a":"testler","t19a-q1":"testler","t19a-q2":"testler","t19a-q3":"testler","t19a-q4":"testler","t19a-q5":"testler","t19a-q6":"testler","t19a-q7":"testler","t19a-s1":"testler","t19a-s2":"testler","t19a-s3":"testler","t19a-s4":"testler","t19a-s5":"testler","t19a-s6":"testler","t19a-s7":"testler","t19b":"testler","t19b-q1":"testler","t19b-q2":"testler","t19b-q3":"testler","t19b-q4":"testler","t19b-q5":"testler","t19b-s1":"testler","t19b-s2":"testler","t19b-s3":"testler","t19b-s4":"testler","t19b-s5":"testler","t19c":"testler","t19c-q1":"testler","t19c-q2":"testler","t19c-q3":"testler","t19c-q4":"testler","t19c-q5":"testler","t19c-q6":"testler","t19c-q7":"testler","t19c-s1":"testler","t19c-s2":"testler","t19c-s3":"testler","t19c-s4":"testler","t19c-s5":"testler","t19c-s6":"testler","t19c-s7":"testler","d1":"vizeler","d1-q1":"vizeler","d1-q2":"vizeler","d1-q3":"vizeler","d1-q4":"vizeler","d1-s1":"vizeler","d1-s2":"vizeler","d1-s3":"vizeler","d1-s4":"vizeler","d2":"vizeler","d2-q1":"vizeler","d2-q2":"vizeler","d2-q3":"vizeler","d2-q4":"vizeler","d2-s1":"vizeler","d2-s2":"vizeler","d2-s3":"vizeler","d2-s4":"vizeler","d3":"vizeler","d3-q1":"vizeler","d3-q2":"vizeler","d3-q3":"vizeler","d3-q4":"vizeler","d3-s1":"vizeler","d3-s2":"vizeler","d3-s3":"vizeler","d3-s4":"vizeler","d4":"vizeler","d4-q1":"vizeler","d4-q2":"vizeler","d4-q3":"vizeler","d4-q4":"vizeler","d4-s1":"vizeler","d4-s2":"vizeler","d4-s3":"vizeler","d4-s4":"vizeler","d5":"vizeler","d5-q1":"vizeler","d5-q2":"vizeler","d5-q3":"vizeler","d5-q4":"vizeler","d5-s1":"vizeler","d5-s2":"vizeler","d5-s3":"vizeler","d5-s4":"vizeler","d6":"vizeler","d6-q1":"vizeler","d6-q2":"vizeler","d6-s1":"vizeler","d6-s2":"vizeler","d7":"vizeler","d7-q1":"vizeler","d7-q2":"vizeler","d7-s1":"vizeler","d7-s2":"vizeler","d8":"vizeler","d8-q1":"vizeler","d8-q2":"vizeler","d8-s1":"vizeler","d8-s2":"vizeler","d9":"vizeler","d9-q1":"vizeler","d9-q2":"vizeler","d9-s1":"vizeler","d9-s2":"vizeler","cheat":"notlar"},"S":{"u1":"1v","t1a":"1v","t1b":"1v","u2":"1v","t2a":"1v","t2b":"1v","u3":"1v","t3a":"1v","t3b":"1v","u4":"1v","t4a":"1v","t4b":"1v","u5":"1v","t5a":"1v","t5b":"1v","u6":"1v","t6a":"1v","t6b":"1v","u7":"1v","t7a":"1v","t7b":"1v","u8":"1v","t8a":"1v","t8b":"1v","u9":"1v","t9a":"1v","t9b":"1v","u10":"1v","t10a":"1v","t10b":"1v","u11":"2v","t11a":"2v","t11b":"2v","t11c":"2v","u12":"2v","t12a":"2v","t12b":"2v","t12c":"2v","u13":"2v","t13a":"2v","t13b":"2v","t13c":"2v","u14":"2v","t14a":"2v","t14b":"2v","t14c":"2v","u15":"2v","t15a":"2v","t15b":"2v","t15c":"2v","u16":"2v","t16a":"2v","t16b":"2v","t16c":"2v","u17":"2v","t17a":"2v","t17b":"2v","t17c":"2v","u18":"2v","t18a":"2v","t18b":"2v","t18c":"2v","u19":"2v","t19a":"2v","t19b":"2v","t19c":"2v","d1":"1v","d2":"1v","d3":"1v","d4":"1v","d5":"1v","d6":"2v","d7":"2v","d8":"2v","d9":"2v","cheat":"1v"},"B":{"home":"notlar","u1":"notlar","u2":"notlar","u3":"notlar","u4":"notlar","u5":"notlar","u6":"notlar","u7":"notlar","u8":"notlar","u9":"notlar","u10":"notlar","u11":"notlar","u12":"notlar","u13":"notlar","u14":"notlar","u15":"notlar","u16":"notlar","u17":"notlar","u18":"notlar","u19":"notlar","cheat":"notlar","t1a":"testler","t1b":"testler","t2a":"testler","t2b":"testler","t3a":"testler","t3b":"testler","t4a":"testler","t4b":"testler","t5a":"testler","t5b":"testler","t6a":"testler","t6b":"testler","t7a":"testler","t7b":"testler","t8a":"testler","t8b":"testler","t9a":"testler","t9b":"testler","t10a":"testler","t10b":"testler","t11a":"testler","t11b":"testler","t11c":"testler","t12a":"testler","t12b":"testler","t12c":"testler","t13a":"testler","t13b":"testler","t13c":"testler","t14a":"testler","t14b":"testler","t14c":"testler","t15a":"testler","t15b":"testler","t15c":"testler","t16a":"testler","t16b":"testler","t16c":"testler","t17a":"testler","t17b":"testler","t17c":"testler","t18a":"testler","t18b":"testler","t18c":"testler","t19a":"testler","t19b":"testler","t19c":"testler","d1":"vizeler","d2":"vizeler","d3":"vizeler","d4":"vizeler","d5":"vizeler","d6":"vizeler","d7":"vizeler","d8":"vizeler","d9":"vizeler"}};</script>
 <script src="../defter-ek.js?v=ca55067b"></script>
 
 

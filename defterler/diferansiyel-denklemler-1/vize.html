@@ -680,6 +680,92 @@ table.dec td{text-align:left}
 <p><span class="mx">s^2+2s+2=(s+1)^2+1</span> and <span class="mx">s+4=(s+1)+3</span>: <span class="mx">\ Y=\dfrac{s+1}{(s+1)^2+1}+\dfrac3{(s+1)^2+1}</span>. [6p] <span class="ansbox"><span class="mx">y=e^{-t}(\cos t+3\sin t)</span></span> [4p]</p>
 <p>Check: <span class="mx">y(0)=1</span> ✓; <span class="mx">\ y'=-e^{-t}(\cos t+3\sin t)+e^{-t}(-\sin t+3\cos t)</span>, <span class="mx">\ y'(0)=-1+3=2</span> ✓ [3p]</p></div></div></details>
 </div>
+<div class="mbdn-soru" data-id="y-u18-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Laplace · first-order IVP</span></div>
+<p>Solve the initial value problem <span class="mx">y'+2y=6</span>, <span class="mx">y(0)=1</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-k1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">(sY-1)+2Y=\dfrac6s</span>. [4p] <span class="mx">\ (s+2)Y=\dfrac{s+6}s</span>, so <span class="mx">Y=\dfrac{s+6}{s(s+2)}</span>. [4p]</p>
+<p><span class="mx">s+6=A(s+2)+Bs</span>: <span class="mx">\ s=0\Rightarrow A=3</span>, <span class="mx">\ s=-2\Rightarrow 4=-2B</span>, <span class="mx">B=-2</span>. [4p] <span class="mx">\ Y=\dfrac3s-\dfrac2{s+2}</span>.</p>
+<p><span class="ansbox"><span class="mx">y=3-2e^{-2t}</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · transform of derivatives</span></div>
+<p><strong>a)</strong> Let <span class="mx">y</span> be continuous and of exponential order and let <span class="mx">y'</span> be piecewise continuous. Show that <span class="mx">\mathcal L\{y'\}=sY(s)-y(0)</span>.</p>
+<p><strong>b)</strong> Deduce the formula for <span class="mx">\mathcal L\{y''\}</span> and state the steps for solving an initial value problem with the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-k2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> Integration by parts with <span class="mx">u=e^{-st}</span>, <span class="mx">dv=y'\,dt</span>: [2p]</p>
+<div class="mathblock"><span class="mx d">\int_0^be^{-st}y'\,dt=e^{-sb}y(b)-y(0)+s\int_0^be^{-st}y\,dt .</span></div>
+<p>[3p] Since <span class="mx">y</span> is of exponential order, <span class="mx">e^{-sb}y(b)\to0</span> for large <span class="mx">s</span> as <span class="mx">b\to\infty</span>, so <span class="mx">\mathcal L\{y'\}=sY-y(0)</span>. [3p]</p>
+<p><strong>b)</strong> Apply (a) to <span class="mx">y'</span>: <span class="mx">\ \mathcal L\{y''\}=s\,\mathcal L\{y'\}-y'(0)=s^2Y-s\,y(0)-y'(0)</span>. [3p] Steps: transform the equation; insert the initial values and solve for <span class="mx">Y(s)</span>; write <span class="mx">Y</span> as a sum of table entries (partial fractions); invert. [4p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · second-order IVP</span></div>
+<p>Solve <span class="mx">y''-2y'-8y=0</span>, <span class="mx">y(0)=3</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-o1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">(s^2Y-3s)-2(sY-3)-8Y=0</span>. [6p] <span class="mx">\ (s^2-2s-8)Y=3s-6</span>, so <span class="mx">Y=\dfrac{3s-6}{(s-4)(s+2)}</span>. [5p]</p>
+<p><span class="mx">3s-6=A(s+2)+B(s-4)</span>: <span class="mx">\ s=4\Rightarrow6=6A</span>, <span class="mx">A=1</span>; <span class="mx">\ s=-2\Rightarrow-12=-6B</span>, <span class="mx">B=2</span>. [6p]</p>
+<p><span class="ansbox"><span class="mx">y=e^{4t}+2e^{-2t}</span></span> [3p] (Check: <span class="mx">y'(0)=4-4=0</span> ✓)</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · repeated root</span></div>
+<p>Solve <span class="mx">y''+2y'+y=2e^{-t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=3</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-o2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">(s^2Y-3)+2sY+Y=\dfrac2{s+1}</span>. [6p] <span class="mx">\ (s+1)^2Y=3+\dfrac2{s+1}</span>, so <span class="mx">Y=\dfrac3{(s+1)^2}+\dfrac2{(s+1)^3}</span>. [6p]</p>
+<p><span class="mx">\dfrac1{(s+1)^2}\to te^{-t}</span>, <span class="mx">\ \dfrac1{(s+1)^3}\to\dfrac{t^2}{2!}e^{-t}</span>. [5p]</p>
+<p><span class="ansbox"><span class="mx">y=(3t+t^2)e^{-t}</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u18-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · quadratic factor</span></div>
+<p>Solve <span class="mx">y''+4y'+5y=10e^t</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u18-z1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">(s^2Y-2s)+4(sY-2)+5Y=\dfrac{10}{s-1}</span>, so <span class="mx">(s^2+4s+5)Y=\dfrac{10}{s-1}+2s+8</span>. [7p]</p>
+<p><span class="mx">\dfrac{10}{(s-1)(s^2+4s+5)}=\dfrac A{s-1}+\dfrac{Bs+C}{s^2+4s+5}</span>: <span class="mx">\ s=1\Rightarrow A=1</span>; <span class="mx">\ s^2</span>: <span class="mx">B=-1</span>; constant: <span class="mx">5A-C=10</span>, <span class="mx">C=-5</span>. [7p]</p>
+<p><span class="mx">Y=\dfrac1{s-1}+\dfrac{-s-5+2s+8}{s^2+4s+5}=\dfrac1{s-1}+\dfrac{(s+2)+1}{(s+2)^2+1}</span>. [6p]</p>
+<p><span class="ansbox"><span class="mx">y=e^t+e^{-2t}(\cos t+\sin t)</span></span> [5p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Systems · elimination</span></div>
+<p>Solve the system <span class="mx">x'=y</span>, <span class="mx">y'=9x</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-k1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x''=y'=9x</span>, so <span class="mx">x''-9x=0</span>. [5p] <span class="mx">\ m=\pm3</span>: <span class="mx">x=c_1e^{3t}+c_2e^{-3t}</span>. [5p] <span class="mx">\ y=x'</span>. [2p]</p>
+<p><span class="ansbox"><span class="mx">x=c_1e^{3t}+c_2e^{-3t},\ y=3c_1e^{3t}-3c_2e^{-3t}</span></span> [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · determinant method</span></div>
+<p><strong>a)</strong> Write the system <span class="mx">x'=x-4y+t</span>, <span class="mx">y'=x+y</span> in operator form with <span class="mx">D=\frac d{dt}</span>.</p>
+<p><strong>b)</strong> Use the determinant method to find a differential equation containing only <span class="mx">x</span>. (Do not solve it.)</p>
+<p><strong>c)</strong> How many arbitrary constants does the general solution of the system contain? Why?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-k2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> <span class="mx">(D-1)x+4y=t</span>, <span class="mx">\ -x+(D-1)y=0</span>. [4p]</p>
+<p><strong>b)</strong> <span class="mx">\Delta=(D-1)^2+4=D^2-2D+5</span>. [3p] <span class="mx">\ \Delta x=\begin{vmatrix}t&amp;4\\0&amp;D-1\end{vmatrix}=(D-1)t=1-t</span>. [3p] <span class="ansbox"><span class="mx">x''-2x'+5x=1-t</span></span> [2p]</p>
+<p><strong>c)</strong> Two: the number of constants is the order of <span class="mx">\Delta</span>, which is <span class="mx">2</span>. [3p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Systems · elimination</span></div>
+<p>Solve the system <span class="mx">x'=x+4y</span>, <span class="mx">y'=x+y</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-o1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">x''=x'+4y'=x'+4x+4y</span>. [5p] Since <span class="mx">4y=x'-x</span>: <span class="mx">\ x''=2x'+3x</span>, i.e. <span class="mx">x''-2x'-3x=0</span>. [5p]</p>
+<p><span class="mx">(m-3)(m+1)=0</span>: <span class="mx">\ x=c_1e^{3t}+c_2e^{-t}</span>. [4p] <span class="mx">\ y=\frac14(x'-x)=\frac14(2c_1e^{3t}-2c_2e^{-t})</span>. [4p]</p>
+<p><span class="ansbox"><span class="mx">x=c_1e^{3t}+c_2e^{-t},\ y=\dfrac12c_1e^{3t}-\dfrac12c_2e^{-t}</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Systems · determinant method</span></div>
+<p>Solve the system <span class="mx">x'=4y</span>, <span class="mx">y'=x+3e^t</span> by the determinant method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-o2-s"><span class="sn">Çözüm</span>
+<p><span class="mx">Dx-4y=0</span>, <span class="mx">\ -x+Dy=3e^t</span>; <span class="mx">\ \Delta=D^2-4</span>. [5p] <span class="mx">\ (D^2-4)x=\begin{vmatrix}0&amp;-4\\3e^t&amp;D\end{vmatrix}=12e^t</span>. [5p]</p>
+<p><span class="mx">x_c=c_1e^{2t}+c_2e^{-2t}</span>; <span class="mx">\ x_p=Ae^t</span>: <span class="mx">A-4A=12</span>, <span class="mx">A=-4</span>. [5p] <span class="mx">\ y=\frac14x'</span>. [3p]</p>
+<p><span class="ansbox"><span class="mx">x=c_1e^{2t}+c_2e^{-2t}-4e^t,\ y=\dfrac12c_1e^{2t}-\dfrac12c_2e^{-2t}-e^t</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u19-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Systems · determinant method, constants</span></div>
+<p>Solve the system <span class="mx">x'+y'-x-3y=e^t</span>, <span class="mx">x'+y'+x=e^{3t}</span> by the determinant method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u19-z1-s"><span class="sn">Çözüm</span>
+<p><span class="mx">(D-1)x+(D-3)y=e^t</span>, <span class="mx">\ (D+1)x+Dy=e^{3t}</span>. <span class="mx">\ \Delta=(D-1)D-(D-3)(D+1)=D+3</span>. [6p]</p>
+<p><span class="mx">(D+3)x=De^t-(D-3)e^{3t}=e^t-0=e^t\ \Rightarrow\ x=c_1e^{-3t}+\frac14e^t</span>. [6p]</p>
+<p><span class="mx">(D+3)y=(D-1)e^{3t}-(D+1)e^t=2e^{3t}-2e^t\ \Rightarrow\ y=c_2e^{-3t}+\frac13e^{3t}-\frac12e^t</span>. [6p]</p>
+<p><span class="mx">\Delta</span> has order 1, so only one constant is free. Subtracting the equations: <span class="mx">2x+3y=e^{3t}-e^t</span>, hence <span class="mx">2c_1+3c_2=0</span>. [5p]</p>
+<p><span class="ansbox"><span class="mx">x=c_1e^{-3t}+\dfrac14e^t,\ y=-\dfrac23c_1e^{-3t}+\dfrac13e^{3t}-\dfrac12e^t</span></span> [2p]</p></div></div></details>
+</div>
 </section>
 <script>window.MBDN={"k":"MAT2171","b":"vize","R":{},"S":{}};</script>
 <script src="../defter-ek.js?v=ca55067b"></script>

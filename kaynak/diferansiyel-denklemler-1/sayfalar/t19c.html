@@ -1,0 +1,37 @@
+<section class="sheet test" id="t19c"><div class="tab te">Test</div>
+<h2 class="title tt">Test 19C · Systems of Linear Equations <span class="lvl e">Kolay</span></h2>
+<div class="q " id="t19c-q1"><div class="qhead"><span class="qn">1</span><a class="goto" href="#t19c-s1">çözüme git ↓</a></div><p>Solve <span class="mx">x'=3x</span>, <span class="mx">y'=x</span>.</p></div>
+<div class="q " id="t19c-q2"><div class="qhead"><span class="qn">2</span><a class="goto" href="#t19c-s2">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y</span>, <span class="mx">y'=-x</span> by elimination.</p></div>
+<div class="q " id="t19c-q3"><div class="qhead"><span class="qn">3</span><a class="goto" href="#t19c-s3">çözüme git ↓</a></div><p>Write <span class="mx">x'=2x-5y+t</span>, <span class="mx">y'=x+4y</span> with <span class="mx">D=\frac d{dt}</span> and find the determinant <span class="mx">\Delta</span> of the operators.</p></div>
+<div class="q " id="t19c-q4"><div class="qhead"><span class="qn">4</span><a class="goto" href="#t19c-s4">çözüme git ↓</a></div><p>Solve <span class="mx">x'=y</span>, <span class="mx">y'=x</span> by elimination.</p></div>
+<div class="q " id="t19c-q5"><div class="qhead"><span class="qn">5</span><a class="goto" href="#t19c-s5">çözüme git ↓</a></div><p>Compute (a) <span class="mx">(D-1)e^{3t}</span>, (b) <span class="mx">(D^2+4)\sin2t</span>, (c) <span class="mx">(D-2)5</span>.</p></div>
+<div class="q " id="t19c-q6"><div class="qhead"><span class="qn">6</span><a class="goto" href="#t19c-s6">çözüme git ↓</a></div><p>Solve <span class="mx">x'=x+y</span>, <span class="mx">y'=y</span>.</p></div>
+<div class="q " id="t19c-q7"><div class="qhead"><span class="qn">7</span><a class="goto" href="#t19c-s7">çözüme git ↓</a></div><p>Is <span class="mx">x=e^{2t}</span>, <span class="mx">y=e^{2t}</span> a solution of <span class="mx">x'=3x-y</span>, <span class="mx">y'=x+y</span>?</p></div>
+<details class="key"><summary>Çözümler — Test 19C · Systems of Linear Equations</summary><div class="inner">
+<div class="sol" id="t19c-s1"><a class="goto" href="#t19c-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span><div class="steps"><b>Adım 1</b><div><strong>First equation alone.</strong> <span class="mx">x=c_1e^{3t}</span></div>
+<b>Adım 2</b><div><strong>Integrate.</strong> <span class="mx">y'=c_1e^{3t}\ \Rightarrow\ y=\dfrac{c_1}3e^{3t}+c_2</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^{3t},\ y=\dfrac{c_1}3e^{3t}+c_2</span></span></div>
+<div class="sol" id="t19c-s2"><a class="goto" href="#t19c-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=-x\ \Rightarrow\ x''+x=0</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">m=\pm i</span>: <span class="mx">x=c_1\cos t+c_2\sin t</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=-c_1\sin t+c_2\cos t</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1\cos t+c_2\sin t,\ y=-c_1\sin t+c_2\cos t</span></span></div>
+<div class="sol" id="t19c-s3"><a class="goto" href="#t19c-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span><div class="steps"><b>Adım 1</b><div><strong>Move <span class="mx">x,y</span> to the left.</strong> <span class="mx">x'-2x+5y=t</span>, <span class="mx">\ -x+y'-4y=0</span></div>
+<b>Adım 2</b><div><strong>Operator form.</strong> <span class="mx">(D-2)x+5y=t</span>, <span class="mx">\ -x+(D-4)y=0</span></div>
+<b>Adım 3</b><div><strong>Determinant.</strong> <span class="mx">\Delta=(D-2)(D-4)-5\cdot(-1)=D^2-6D+8+5</span></div></div>
+<span class="ansbox"><span class="mx">\Delta=D^2-6D+13</span></span></div>
+<div class="sol" id="t19c-s4"><a class="goto" href="#t19c-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span><div class="steps"><b>Adım 1</b><div><strong>Eliminate <span class="mx">y</span>.</strong> <span class="mx">x''=y'=x\ \Rightarrow\ x''-x=0</span>, <span class="mx">m=\pm1</span></div>
+<b>Adım 2</b><div><strong>Solve.</strong> <span class="mx">x=c_1e^t+c_2e^{-t}</span></div>
+<b>Adım 3</b><div><strong>Find <span class="mx">y</span>.</strong> <span class="mx">y=x'=c_1e^t-c_2e^{-t}</span></div></div>
+<span class="ansbox"><span class="mx">x=c_1e^t+c_2e^{-t},\ y=c_1e^t-c_2e^{-t}</span></span></div>
+<div class="sol" id="t19c-s5"><a class="goto" href="#t19c-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span><div class="steps"><b>Adım 1</b><div><strong>(a).</strong> <span class="mx">3e^{3t}-e^{3t}=2e^{3t}</span></div>
+<b>Adım 2</b><div><strong>(b).</strong> <span class="mx">-4\sin2t+4\sin2t=0</span></div>
+<b>Adım 3</b><div><strong>(c).</strong> <span class="mx">(5)'-2\cdot5=0-10=-10</span></div></div>
+<span class="ansbox"><span class="mx">2e^{3t},\quad0,\quad-10</span></span><p class="trn">(c)'de <span class="mx">5D-10</span> yazma: <span class="mx">D5</span>, <span class="mx">5</span>'in türevidir ve sıfırdır.</p></div>
+<div class="sol" id="t19c-s6"><a class="goto" href="#t19c-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span><div class="steps"><b>Adım 1</b><div><strong>Second equation alone.</strong> <span class="mx">y=c_1e^t</span></div>
+<b>Adım 2</b><div><strong>First equation.</strong> <span class="mx">x'-x=c_1e^t</span>: linear, integrating factor <span class="mx">e^{-t}</span></div>
+<b>Adım 3</b><div><strong>Integrate.</strong> <span class="mx">(e^{-t}x)'=c_1\ \Rightarrow\ e^{-t}x=c_1t+c_2</span></div></div>
+<span class="ansbox"><span class="mx">x=(c_1t+c_2)e^t,\ y=c_1e^t</span></span></div>
+<div class="sol" id="t19c-s7"><a class="goto" href="#t19c-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span><div class="steps"><b>Adım 1</b><div><strong>First equation.</strong> <span class="mx">x'=2e^{2t}</span> and <span class="mx">3e^{2t}-e^{2t}=2e^{2t}</span> ✓</div>
+<b>Adım 2</b><div><strong>Second equation.</strong> <span class="mx">y'=2e^{2t}</span> and <span class="mx">e^{2t}+e^{2t}=2e^{2t}</span> ✓</div></div>
+<span class="ansbox">Yes: both equations are satisfied.</span></div>
+</div></details></section>

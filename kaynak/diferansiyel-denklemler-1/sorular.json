@@ -59,6 +59,14 @@
   {
    "id": "u17",
    "ad": "17. The Inverse Laplace Transform"
+  },
+  {
+   "id": "u18",
+   "ad": "18. Initial Value Problems by the Laplace Transform"
+  },
+  {
+   "id": "u19",
+   "ad": "19. Systems of Linear Differential Equations"
   }
  ],
  "sorular": [
@@ -985,6 +993,106 @@
    "tur": "uygulama",
    "konular": [
     "u17"
+   ]
+  },
+  {
+   "id": "y-u18-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u18-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u18"
+   ]
+  },
+  {
+   "id": "y-u19-k1",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-k2",
+   "kaynak": "yeni",
+   "puan": 15,
+   "zorluk": "Kolay",
+   "tur": "teorik",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-o1",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-o2",
+   "kaynak": "yeni",
+   "puan": 20,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
+   ]
+  },
+  {
+   "id": "y-u19-z1",
+   "kaynak": "yeni",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u19"
    ]
   }
  ]

@@ -1,0 +1,12 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Theory · transform of derivatives</span></div>
+<p><strong>a)</strong> Let <span class="mx">y</span> be continuous and of exponential order and let <span class="mx">y'</span> be piecewise continuous. Show that <span class="mx">\mathcal L\{y'\}=sY(s)-y(0)</span>.</p>
+<p><strong>b)</strong> Deduce the formula for <span class="mx">\mathcal L\{y''\}</span> and state the steps for solving an initial value problem with the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u18-k2-s"><span class="sn">Çözüm</span>
+<p><strong>a)</strong> Integration by parts with <span class="mx">u=e^{-st}</span>, <span class="mx">dv=y'\,dt</span>: [2p]</p>
+<div class="mathblock"><span class="mx d">\int_0^be^{-st}y'\,dt=e^{-sb}y(b)-y(0)+s\int_0^be^{-st}y\,dt .</span></div>
+<p>[3p] Since <span class="mx">y</span> is of exponential order, <span class="mx">e^{-sb}y(b)\to0</span> for large <span class="mx">s</span> as <span class="mx">b\to\infty</span>, so <span class="mx">\mathcal L\{y'\}=sY-y(0)</span>. [3p]</p>
+<p><strong>b)</strong> Apply (a) to <span class="mx">y'</span>: <span class="mx">\ \mathcal L\{y''\}=s\,\mathcal L\{y'\}-y'(0)=s^2Y-s\,y(0)-y'(0)</span>. [3p] Steps: transform the equation; insert the initial values and solve for <span class="mx">Y(s)</span>; write <span class="mx">Y</span> as a sum of table entries (partial fractions); invert. [4p]</p></div>
+</div>
