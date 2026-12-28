@@ -10,7 +10,7 @@
 Görünüm araclar/ipad-notlar.css'te. Google Chrome gerekir (başsız yazdırma).
 İçerik kaynak/<klasör>/sayfalar/<id>.html'den gelir; sayfa değişince aracı yeniden çalıştır.
 """
-import glob, html, json, os, re, subprocess, sys, tempfile
+import glob, html, importlib, json, os, re, subprocess, sys, tempfile
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
@@ -166,6 +166,8 @@ def liste_yaz(dersler):
         f.write("/* OTOMATİK üretilir: araclar/ipad-notlar.py — elle düzenleme. */\nwindow.IPAD=" +
                 json.dumps(liste, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print("✓ js/ipad.js yazıldı:", sum(len(v["notlar"]) for v in liste.values()), "PDF")
+    # Liste değişti: index.html'deki ?v= sürümü de yenilensin (yoksa tarayıcı eski listeyi kullanabilir).
+    importlib.import_module("defter-hazirla").index_surumle()
 
 
 if __name__ == "__main__":
