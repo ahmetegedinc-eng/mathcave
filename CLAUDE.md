@@ -40,7 +40,7 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   ispatlar; formül kâğıdı sekmesi). Çözümlü geçmiş sınavlar `vYYYY` / `fYYYY` (yıl = sınavın yapıldığı takvim yılı: vize Kasım, final Ocak; kişi adı yazılmaz),
   örnek sınavlar `ov1–3`, `of1–3` (her biri 4 soru, 100 puan). Ana metin Türkçe; havuz soruları `y-kN-k1…z2` (Kolay 10, Orta 15, Zor 20 puan).
 - **Final sayfaları** (Dif. Denk.): `cf1…cf6` çıkmış finaller (konuya göre), `fd1…fd4` "Final Denemesi N" (4 soru × 25: kuvvet serisi, Laplace, sistem,
-  bir de sürpriz soru). Analiz 3'te de `fdN` final denemeleri var. Çözüm biçimi `.steps.alt` + `p.ger` ("← gerekçe"); her soru aynı id'lerle havuzda da durur
+  bir de sürpriz soru). Analiz 3'te de `fdN` final denemeleri var; `fd6–fd8` kullanıcı isteğiyle deneme olarak gizli (çok deneme olmasın), soruları yalnızca havuzda. Çözüm biçimi `.steps.alt` + `p.ger` ("← gerekçe"); her soru aynı id'lerle havuzda da durur
   (`cf1-1`, `fd1-1`, …): birini düzeltirken ikisini de düzelt.
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
 - `menu.html` — kenar menüsü (`<nav id="side">`). Yeni sayfa eklenince buraya bağlantı eklenmeli.
