@@ -1,0 +1,20 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · parçalı fonksiyon, tanımdan</span></div>
+<p>Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}e^t,&amp;0\le t\lt2\\0,&amp;t\ge2\end{cases}</span>. What is its value at <span class="mx">s=1</span>?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u15-o1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İntegral <span class="mx">[0,2]</span>'de biter: her <span class="mx">s</span> için vardır. <span class="mx">s=1</span>'de formülün paydası sıfır olur, o durumu ayrı hesapla.</p></div>
+<div class="steps alt"><b>Adım 1 — Split the integral <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^2e^{-st}e^t\,dt+\int_2^\infty0\,dt=\int_0^2e^{-(s-1)t}dt</span></p>
+</div>
+<b>Adım 2 — Case <span class="mx">s\neq1</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{e^{-(s-1)t}}{s-1}\Big]_0^2=\frac{1-e^{-2(s-1)}}{s-1}</span></p>
+</div>
+<b>Adım 3 — Case <span class="mx">s=1</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_0^2e^0\,dt=2</span></p>
+</div>
+<b>Adım 4 — Remark <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \lim_{s\to1}\frac{1-e^{-2(s-1)}}{s-1}=2</span></p><p class="ger">← iki durum uyumlu</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \frac{1-e^{-2(s-1)}}{s-1}\ (s\neq1),\qquad 2\ \text{at }s=1</span></span></p></div>
+</div>

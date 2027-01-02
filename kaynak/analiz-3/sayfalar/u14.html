@@ -63,31 +63,119 @@
 
 <h3 class="ch" id="u14-ex">14.4 Lecture examples and homework <span class="gun">4 Aralık</span></h3>
 <div class="box ex"><span class="lab">Example — 1 — <span class="mx">f(x,y)=3x^2y+y^3-6xy+6</span></span>
-<div class="steps alt"><b>First derivatives</b><div><span class="mx">f_x=6xy-6y=6y(x-1)</span>, <span class="mx">f_y=3x^2+3y^2-6x</span></div>
-<b>Case <span class="mx">y=0</span></b><div><span class="mx">3x^2-6x=3x(x-2)=0\Rightarrow(0,0),\ (2,0)</span></div>
-<b>Case <span class="mx">x=1</span></b><div><span class="mx">3+3y^2-6=0\Rightarrow y=\pm1\Rightarrow(1,1),\ (1,-1)</span></div>
-<b>Second derivatives</b><div><span class="mx">A=f_{xx}=6y,\quad B=f_{xy}=6x-6,\quad C=f_{yy}=6y</span>, so <span class="mx">\Delta=B^2-AC=36(x-1)^2-36y^2</span>.</div></div>
-<table><tr><th>point</th><th><span class="mx">A</span></th><th><span class="mx">B</span></th><th><span class="mx">C</span></th><th><span class="mx">\Delta</span></th><th>result</th></tr>
-<tr><td><span class="mx">(0,0)</span></td><td>0</td><td>−6</td><td>0</td><td>36 &gt; 0</td><td>saddle</td></tr>
-<tr><td><span class="mx">(2,0)</span></td><td>0</td><td>6</td><td>0</td><td>36 &gt; 0</td><td>saddle</td></tr>
-<tr><td><span class="mx">(1,1)</span></td><td>6</td><td>0</td><td>6</td><td>−36 &lt; 0</td><td>local min, <span class="mx">f=4</span></td></tr>
-<tr><td><span class="mx">(1,-1)</span></td><td>−6</td><td>0</td><td>−6</td><td>−36 &lt; 0</td><td>local max, <span class="mx">f=8</span></td></tr></table></div>
+<div class="steps alt"><b>Adım 1 — First derivatives</b><div>
+<p><span class="mx">\displaystyle f_x=6xy+0-6y=6xy-6y</span></p><p class="ger">← <span class="mx">y</span> sabit: <span class="mx">3x^2y\to6xy</span>, <span class="mx">\ -6xy\to-6y</span></p>
+<p><span class="mx">\displaystyle f_y=3x^2+3y^2-6x</span></p><p class="ger">← <span class="mx">x</span> sabit: <span class="mx">3x^2y\to3x^2</span>, <span class="mx">\ y^3\to3y^2</span>, <span class="mx">\ -6xy\to-6x</span></p>
+</div>
+<b>Adım 2 — Solve <span class="mx">f_x=0</span></b><div>
+<p><span class="mx">\displaystyle 6y(x-1)=0</span></p><p class="ger">← <span class="mx">6y</span> parantezine al</p>
+<p><span class="mx">\displaystyle y=0\quad\text{or}\quad x=1</span></p><p class="ger">← çarpım sıfırsa çarpanlardan biri sıfır: <strong>iki durum</strong></p>
+</div>
+<b>Adım 3 — Case <span class="mx">y=0</span></b><div>
+<p><span class="mx">\displaystyle f_y=3x^2-6x=0</span></p><p class="ger">← <span class="mx">f_y</span>'de <span class="mx">y=0</span> yaz</p>
+<p><span class="mx">\displaystyle 3x(x-2)=0\ \Rightarrow\  x=0,\ x=2</span></p><p class="ger">← <span class="mx">3x</span> parantezine al</p>
+<p><span class="mx">\displaystyle P_1(0,0),\quad P_2(2,0)</span></p><p class="ger">← ikisinde de <span class="mx">y=0</span></p>
+</div>
+<b>Adım 4 — Case <span class="mx">x=1</span></b><div>
+<p><span class="mx">\displaystyle f_y=3+3y^2-6=3y^2-3=0</span></p><p class="ger">← <span class="mx">f_y</span>'de <span class="mx">x=1</span> yaz</p>
+<p><span class="mx">\displaystyle y^2=1\ \Rightarrow\  y=\pm1</span></p>
+<p><span class="mx">\displaystyle P_3(1,1),\quad P_4(1,-1)</span></p><p class="ger">← toplam dört kritik nokta</p>
+</div>
+<b>Adım 5 — Second derivatives</b><div>
+<p><span class="mx">\displaystyle A=f_{xx}=6y</span></p><p class="ger">← <span class="mx">6xy-6y</span>'nin <span class="mx">x</span>'e göre türevi</p>
+<p><span class="mx">\displaystyle B=f_{xy}=6x-6</span></p><p class="ger">← <span class="mx">6xy-6y</span>'nin <span class="mx">y</span>'ye göre türevi</p>
+<p><span class="mx">\displaystyle C=f_{yy}=6y</span></p><p class="ger">← <span class="mx">3x^2+3y^2-6x</span>'in <span class="mx">y</span>'ye göre türevi</p>
+<p><span class="mx">\displaystyle \Delta=B^2-AC=(6x-6)^2-36y^2</span></p><p class="ger">← noktaları tek tek koyacağız</p>
+</div>
+<b>Adım 6 — Test each point</b><div>
+<table class="t"><tr><th>Nokta</th><th><span class="mx">A</span></th><th><span class="mx">B</span></th><th><span class="mx">C</span></th><th><span class="mx">\Delta</span></th><th>Sonuç</th></tr><tr><td><span class="mx">(0,0)</span></td><td><span class="mx">0</span></td><td><span class="mx">-6</span></td><td><span class="mx">0</span></td><td><span class="mx">36&gt;0</span></td><td>eyer</td></tr><tr><td><span class="mx">(2,0)</span></td><td><span class="mx">0</span></td><td><span class="mx">6</span></td><td><span class="mx">0</span></td><td><span class="mx">36&gt;0</span></td><td>eyer</td></tr><tr><td><span class="mx">(1,1)</span></td><td><span class="mx">6</span></td><td><span class="mx">0</span></td><td><span class="mx">6</span></td><td><span class="mx">-36&lt;0</span></td><td><span class="mx">A&gt;0</span>: minimum</td></tr><tr><td><span class="mx">(1,-1)</span></td><td><span class="mx">-6</span></td><td><span class="mx">0</span></td><td><span class="mx">-6</span></td><td><span class="mx">-36&lt;0</span></td><td><span class="mx">A&lt;0</span>: maksimum</td></tr></table>
+</div>
+<b>Adım 7 — Values</b><div>
+<p><span class="mx">\displaystyle f(1,1)=3+1-6+6=4</span></p><p class="ger">← <span class="mx">3x^2y=3,\ y^3=1,\ -6xy=-6</span></p>
+<p><span class="mx">\displaystyle f(1,-1)=-3-1+6+6=8</span></p><p class="ger">← <span class="mx">3x^2y=-3,\ y^3=-1,\ -6xy=+6</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">(0,0)</span>, <span class="mx">(2,0)</span> saddle points; local minimum <span class="mx">f(1,1)=4</span>; local maximum <span class="mx">f(1,-1)=8</span>.</span></p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Sistemi çözme taktiği</span><p>Sistemin çözümünde en sık hata kök kaybetmek. <span class="mx">f_x=6y(x-1)=0</span> bir <strong>çarpım</strong> sıfır, yani ya <span class="mx">y=0</span> ya <span class="mx">x=1</span>: iki ayrı durum. Her durumu <span class="mx">f_y=0</span>'a koy. Böylece dört noktanın hiçbiri kaçmıyor. Değerler: <span class="mx">f(1,1)=3+1-6+6=4</span>, <span class="mx">f(1,-1)=-3-1+6+6=8</span>. Dikkat: yerel maksimum değeri (8) yerel minimum değerinden (4) büyük çıktı ama bu bir çelişki değil; "yerel" sadece yakın çevreye bakar. Zaten <span class="mx">y\to\pm\infty</span>'da <span class="mx">y^3</span> sayesinde fonksiyonun mutlak ekstremumu yok.</p></div>
-<div class="box ex"><span class="lab">Example — 2 — <span class="mx">f(x,y)=x^2-y^2</span></span><p><span class="mx">f_x=2x=0,\ f_y=-2y=0</span>: the only critical point is <span class="mx">(0,0)</span>. <span class="mx">A=2,\ B=0,\ C=-2</span>, <span class="mx">\Delta=0-(2)(-2)=4&gt;0</span>: saddle point. Directly: <span class="mx">f(h,k)-f(0,0)=h^2-k^2</span>, which is positive along the <span class="mx">x</span>-axis (<span class="mx">k=0</span>) and negative along the <span class="mx">y</span>-axis (<span class="mx">h=0</span>).</p></div>
+<div class="box ex"><span class="lab">Example — 2 — <span class="mx">f(x,y)=x^2-y^2</span></span>
+<div class="steps alt"><b>Adım 1 — Critical point</b><div>
+<p><span class="mx">\displaystyle f_x=2x=0,\quad f_y=-2y=0\ \Rightarrow\ (0,0)</span></p><p class="ger">← türevler her yerde var: başka aday yok</p>
+</div>
+<b>Adım 2 — Two directions</b><div>
+<p><span class="mx">\displaystyle f(x,0)=x^2&gt;0=f(0,0)\quad(x\neq0)</span></p><p class="ger">← <span class="mx">x</span> ekseninde <span class="mx">f</span> daha büyük: maksimum olamaz</p>
+<p><span class="mx">\displaystyle f(0,y)=-y^2&lt;0=f(0,0)\quad(y\neq0)</span></p><p class="ger">← <span class="mx">y</span> ekseninde <span class="mx">f</span> daha küçük: minimum olamaz</p>
+</div>
+<b>Adım 3 — The test says the same</b><div>
+<p><span class="mx">\displaystyle A=2,\ B=0,\ C=-2\ \Rightarrow\ \Delta=0-2\cdot(-2)=4&gt;0</span></p><p class="ger">← eyer noktası</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">(0,0)</span> is a saddle point; <span class="mx">f</span> has no local extremum.</span></p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Eyer noktası</span><p><span class="mx">x</span> ekseni boyunca bakınca <span class="mx">f=x^2</span>: orijin minimum gibi; <span class="mx">y</span> ekseni boyunca <span class="mx">f=-y^2</span>: orijin maksimum gibi. Hiçbir komşulukta <span class="mx">f(0,0)=0</span> ne en büyük ne en küçük değer. Bu örnek, Teorem 1'deki koşulun <strong>yeterli olmadığını</strong> gösteren standart örnek.</p></div>
 <div class="box ex"><span class="lab">Example — 3 — (homework 2) <span class="mx">f(x,y)=xy+\dfrac{a^3}{x}+\dfrac{b^3}{y}+3</span>, <span class="mx">a,b\neq0</span></span>
-<div class="steps alt"><b>System</b><div><span class="mx">f_x=y-\frac{a^3}{x^2}=0\Rightarrow y=\frac{a^3}{x^2}</span>; <span class="mx">f_y=x-\frac{b^3}{y^2}=0\Rightarrow x=\frac{b^3}{y^2}=\frac{b^3x^4}{a^6}\Rightarrow x^3=\frac{a^6}{b^3}</span></div>
-<b>Critical point</b><div><span class="mx">x=\frac{a^2}{b},\qquad y=\frac{a^3}{x^2}=\frac{a^3b^2}{a^4}=\frac{b^2}{a}</span></div>
-<b>Second derivatives</b><div><span class="mx">A=\frac{2a^3}{x^3}=\frac{2b^3}{a^3},\quad B=1,\quad C=\frac{2b^3}{y^3}=\frac{2a^3}{b^3}</span></div>
-<b>Test</b><div><span class="mx">AC=4</span>, so <span class="mx">\Delta=1-4=-3&lt;0</span>: always an extremum.</div>
-<b>Type</b><div><span class="mx">A=2\big(\frac ba\big)^3&gt;0</span> iff <span class="mx">ab&gt;0</span>: <strong>minimum</strong> if <span class="mx">ab&gt;0</span>, <strong>maximum</strong> if <span class="mx">ab&lt;0</span>.</div>
-<b>Value</b><div><span class="mx">xy=ab,\ \frac{a^3}{x}=ab,\ \frac{b^3}{y}=ab\Rightarrow f=3ab+3</span></div></div></div>
+<div class="steps alt"><b>Adım 1 — First derivatives</b><div>
+<p><span class="mx">\displaystyle f_x=y-\frac{a^3}{x^2}</span></p><p class="ger">← <span class="mx">\frac{a^3}x=a^3x^{-1}\to-a^3x^{-2}</span></p>
+<p><span class="mx">\displaystyle f_y=x-\frac{b^3}{y^2}</span></p><p class="ger">← aynı kural, <span class="mx">y</span> için</p>
+</div>
+<b>Adım 2 — Solve the system</b><div>
+<p><span class="mx">\displaystyle f_x=0\ \Rightarrow\  y=\frac{a^3}{x^2}</span></p><p class="ger">← (1)</p>
+<p><span class="mx">\displaystyle f_y=0\ \Rightarrow\  x=\frac{b^3}{y^2}</span></p><p class="ger">← (2)</p>
+<p><span class="mx">\displaystyle y^2=\frac{a^6}{x^4}\ \Rightarrow\  x=b^3\cdot\frac{x^4}{a^6}</span></p><p class="ger">← (1)'in karesini (2)'ye koy</p>
+<p><span class="mx">\displaystyle 1=\frac{b^3x^3}{a^6}</span></p><p class="ger">← <span class="mx">x\neq0</span> olduğu için <span class="mx">x</span>'e böldük</p>
+<p><span class="mx">\displaystyle x^3=\frac{a^6}{b^3}\ \Rightarrow\  x=\frac{a^2}b</span></p><p class="ger">← küpkök al</p>
+<p><span class="mx">\displaystyle y=\frac{a^3}{x^2}=a^3\cdot\frac{b^2}{a^4}=\frac{b^2}a</span></p><p class="ger">← (1)'e geri koy</p>
+<p><span class="mx">\displaystyle P\left(\frac{a^2}b,\ \frac{b^2}a\right)</span></p>
+</div>
+<b>Adım 3 — Second derivatives at <span class="mx">P</span></b><div>
+<p><span class="mx">\displaystyle A=f_{xx}=\frac{2a^3}{x^3}=2a^3\cdot\frac{b^3}{a^6}=\frac{2b^3}{a^3}</span></p><p class="ger">← <span class="mx">x^3=\frac{a^6}{b^3}</span> idi</p>
+<p><span class="mx">\displaystyle B=f_{xy}=1</span></p><p class="ger">← <span class="mx">y-\frac{a^3}{x^2}</span>'nin <span class="mx">y</span>'ye göre türevi</p>
+<p><span class="mx">\displaystyle C=f_{yy}=\frac{2b^3}{y^3}=2b^3\cdot\frac{a^3}{b^6}=\frac{2a^3}{b^3}</span></p><p class="ger">← <span class="mx">y^3=\frac{b^6}{a^3}</span></p>
+<p><span class="mx">\displaystyle AC=\frac{2b^3}{a^3}\cdot\frac{2a^3}{b^3}=4</span></p><p class="ger">← harfler sadeleşir</p>
+<p><span class="mx">\displaystyle \Delta=1^2-4=-3&lt;0</span></p><p class="ger">← <span class="mx">P</span> her durumda ekstremum</p>
+</div>
+<b>Adım 4 — Sign of <span class="mx">A</span></b><div>
+<p><span class="mx">\displaystyle A=2\left(\frac ba\right)^3</span></p><p class="ger">← küp işareti korur: <span class="mx">A</span>'nın işareti <span class="mx">\frac ba</span>'nın, yani <span class="mx">ab</span>'nin işareti</p>
+<p><span class="mx">\displaystyle ab&gt;0\ \Rightarrow\  A&gt;0:\ \text{minimum}</span></p>
+<p><span class="mx">\displaystyle ab&lt;0\ \Rightarrow\  A&lt;0:\ \text{maximum}</span></p>
+</div>
+<b>Adım 5 — Value</b><div>
+<p><span class="mx">\displaystyle xy=\frac{a^2}b\cdot\frac{b^2}a=ab</span></p>
+<p><span class="mx">\displaystyle \frac{a^3}x=a^3\cdot\frac b{a^2}=ab,\qquad\frac{b^3}y=b^3\cdot\frac a{b^2}=ab</span></p><p class="ger">← üç terim de <span class="mx">ab</span>: iyi bir sağlama</p>
+<p><span class="mx">\displaystyle f(P)=3ab+3</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">P\left(\frac{a^2}b,\frac{b^2}a\right)</span>: minimum if <span class="mx">ab&gt;0</span>, maximum if <span class="mx">ab&lt;0</span>; <span class="mx">f(P)=3ab+3</span>.</span></p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Parametreli sorular</span><p>Sonuç <span class="mx">a,b</span>'nin işaretine bağlı olduğu için iki durumu ayrı yazmak gerekiyor. <span class="mx">\frac ba</span>'nın küpü <span class="mx">\frac ba</span> ile aynı işaretli, <span class="mx">\frac ba</span> de <span class="mx">ab</span> ile aynı işaretli. Değeri hesaplarken üç terimin her birinin <span class="mx">ab</span>'ye eşit çıkması güzel bir kontrol.</p></div>
 <div class="box ex"><span class="lab">Example — 4 — (homework 3) extrema of <span class="mx">z(x,y)</span> defined by <span class="mx">z^2-2zx+2x^2+y^2-2=0</span></span>
-<div class="steps alt"><b>Solve for <span class="mx">z</span></b><div>Quadratic in <span class="mx">z</span>: <span class="mx">z=x\pm\sqrt{x^2-(2x^2+y^2-2)}=x\pm\sqrt{2-x^2-y^2}</span></div>
-<b>Upper branch</b><div><span class="mx">z=x+\sqrt{2-x^2-y^2}</span>: <span class="mx">z_y=\frac{-y}{\sqrt{\cdot}}=0\Rightarrow y=0</span>; <span class="mx">z_x=1-\frac{x}{\sqrt{2-x^2}}=0\Rightarrow x=\sqrt{2-x^2},\ x&gt;0\Rightarrow x=1</span>. Point <span class="mx">(1,0)</span>, <span class="mx">z=1+1=2</span>.</div>
-<b>Test at (1,0)</b><div><span class="mx">z_{xx}=-\frac{2-y^2}{(2-x^2-y^2)^{3/2}}=-2,\quad z_{xy}=-\frac{xy}{(\cdot)^{3/2}}=0,\quad z_{yy}=-\frac{2-x^2}{(\cdot)^{3/2}}=-1</span>; <span class="mx">\Delta=0-2=-2&lt;0,\ A&lt;0</span>: <strong>maximum <span class="mx">z=2</span></strong>.</div>
-<b>Lower branch</b><div><span class="mx">z=x-\sqrt{2-x^2-y^2}</span>: <span class="mx">y=0,\ x=-\sqrt{2-x^2}\Rightarrow x=-1</span>. Point <span class="mx">(-1,0)</span>, <span class="mx">z=-2</span>; there <span class="mx">A=2,\ C=1,\ B=0</span>: <strong>minimum <span class="mx">z=-2</span></strong>.</div></div></div>
+<div class="steps alt"><b>Adım 1 — Differentiate with respect to <span class="mx">x</span></b><div>
+<p><span class="mx">\displaystyle 2zz_x-2z_xx-2z+4x=0</span></p><p class="ger">← <span class="mx">z^2\to2zz_x</span>; <span class="mx">\ -2zx</span> çarpım: <span class="mx">-2(z_xx+z)</span>; <span class="mx">\ 2x^2\to4x</span></p>
+<p><span class="mx">\displaystyle (z-x)z_x=z-2x\qquad(1)</span></p><p class="ger">← <span class="mx">2</span>'ye böl, <span class="mx">z_x</span>'li terimleri topla</p>
+</div>
+<b>Adım 2 — Differentiate with respect to <span class="mx">y</span></b><div>
+<p><span class="mx">\displaystyle 2zz_y-2xz_y+2y=0</span></p><p class="ger">← <span class="mx">x</span> sabit</p>
+<p><span class="mx">\displaystyle (z-x)z_y=-y\qquad(2)</span></p><p class="ger">← <span class="mx">2</span>'ye böl</p>
+</div>
+<b>Adım 3 — Critical points: <span class="mx">z_x=0</span> and <span class="mx">z_y=0</span></b><div>
+<p><span class="mx">\displaystyle (1):\ 0=z-2x\ \Rightarrow\  z=2x</span></p>
+<p><span class="mx">\displaystyle (2):\ 0=-y\ \Rightarrow\  y=0</span></p>
+<p><span class="mx">\displaystyle (2x)^2-2(2x)x+2x^2+0-2=0</span></p><p class="ger">← <span class="mx">z=2x,\ y=0</span>'ı <strong>verilen denkleme</strong> koy</p>
+<p><span class="mx">\displaystyle 4x^2-4x^2+2x^2-2=0\ \Rightarrow\  x^2=1\ \Rightarrow\  x=\pm1</span></p>
+<p><span class="mx">\displaystyle (1,0)\ \text{with}\ z=2,\qquad(-1,0)\ \text{with}\ z=-2</span></p><p class="ger">← <span class="mx">z=2x</span></p>
+</div>
+<b>Adım 4 — Second derivatives: differentiate (1) and (2) again</b><div>
+<p><span class="mx">\displaystyle (1)_x:\ (z_x-1)z_x+(z-x)z_{xx}=z_x-2</span></p><p class="ger">← sol tarafta çarpım kuralı</p>
+<p><span class="mx">\displaystyle z_x=0\ \Rightarrow\ (z-x)z_{xx}=-2</span></p><p class="ger">← kritik noktada <span class="mx">z_x=z_y=0</span></p>
+<p><span class="mx">\displaystyle (1)_y:\ z_yz_x+(z-x)z_{xy}=z_y\ \Rightarrow\ (z-x)z_{xy}=0</span></p>
+<p><span class="mx">\displaystyle (2)_y:\ z_y\cdot z_y+(z-x)z_{yy}=-1\ \Rightarrow\ (z-x)z_{yy}=-1</span></p>
+</div>
+<b>Adım 5 — Test at <span class="mx">(1,0)</span>, <span class="mx">z=2</span></b><div>
+<p><span class="mx">\displaystyle z-x=2-1=1</span></p>
+<p><span class="mx">\displaystyle A=-2,\quad B=0,\quad C=-1</span></p><p class="ger">← üç denklemi <span class="mx">1</span>'e böl</p>
+<p><span class="mx">\displaystyle \Delta=0-(-2)(-1)=-2&lt;0,\quad A&lt;0</span></p><p class="ger">← maksimum</p>
+</div>
+<b>Adım 6 — Test at <span class="mx">(-1,0)</span>, <span class="mx">z=-2</span></b><div>
+<p><span class="mx">\displaystyle z-x=-2+1=-1</span></p>
+<p><span class="mx">\displaystyle A=2,\quad B=0,\quad C=1</span></p><p class="ger">← üç denklemi <span class="mx">-1</span>'e böl</p>
+<p><span class="mx">\displaystyle \Delta=0-2\cdot1=-2&lt;0,\quad A&gt;0</span></p><p class="ger">← minimum</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Maximum <span class="mx">z=2</span> at <span class="mx">(1,0)</span>; minimum <span class="mx">z=-2</span> at <span class="mx">(-1,0)</span>.</span></p>
+<p class="trn">Sağlama: <span class="mx">(1,0,2)</span> denklemde: <span class="mx">4-4+2+0-2=0</span> ✓. <span class="mx">(-1,0,-2)</span>: <span class="mx">4-4+2-2=0</span> ✓</p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — Kapalı fonksiyonun ekstremumu</span><p>Denklem <span class="mx">z</span>'ye göre ikinci dereceden olduğu için iki dal var (üst ve alt yarı yüzey); her dalı ayrı bir fonksiyon gibi incele. <span class="mx">x=\sqrt{2-x^2}</span> denkleminde karesini alırken işaret koşulunu (<span class="mx">x&gt;0</span>) unutma: kare alma <span class="mx">x=-1</span> gibi sahte bir kök ekler. Alternatif yol (9. ünite): denklemi kapalı türet, <span class="mx">z_x=z_y=0</span> koy; <span class="mx">2zz_x-2z-2xz_x+4x=0</span>'dan <span class="mx">z_x=0\Rightarrow z=2x</span>, <span class="mx">z_y=0\Rightarrow y=0</span>; denklemde yerine koy: <span class="mx">4x^2-4x^2+2x^2-2=0\Rightarrow x=\pm1</span>. Aynı noktalar çıkar. (Yüzey aslında eğik bir elipsoit.)</p></div>
 <div class="box prac"><span class="lab">Practice — Lecture-type problems</span>
 <div class="pq"><span class="no">C3.</span>Find the extrema of <span class="mx">f(x,y)=x^2+xy+y^2-3x</span>. <span class="lv e">Easy</span>
@@ -106,14 +194,44 @@
 <ul><li><span class="mx">D_1&gt;0,\ D_2&gt;0,\ D_3&gt;0</span>: <strong>local minimum</strong>.</li>
 <li><span class="mx">D_1&lt;0,\ D_2&gt;0,\ D_3&lt;0</span>: <strong>local maximum</strong>.</li></ul></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — İşaret dizilerini ezberlemek</span><p><strong>Minimum:</strong> bütün minörler pozitif <span class="mx">(+,+,+)</span>. <strong>Maksimum:</strong> işaretler sırayla değişir, ilki negatif <span class="mx">(-,+,-)</span>. Neden? <span class="mx">-f</span>'nin minimumu <span class="mx">f</span>'nin maksimumudur; matrisi <span class="mx">-1</span> ile çarpınca <span class="mx">1\times1</span> minör işaret değiştirir, <span class="mx">2\times2</span> değiştirmez (<span class="mx">(-1)^2</span>), <span class="mx">3\times3</span> değiştirir (<span class="mx">(-1)^3</span>). İki değişkenle bağlantı: <span class="mx">D_2=AC-B^2=-\Delta</span>; yani <span class="mx">D_2&gt;0</span> tam olarak dersteki <span class="mx">\Delta&lt;0</span> koşulu.</p></div>
-<div class="box ex"><span class="lab">Example — 5 — <span class="mx">f(x,y)=1-x^4-y^4-4x^2y^2</span> (when the test fails)</span><p><span class="mx">f_x=-4x^3-8xy^2=-4x(x^2+2y^2)=0</span>, <span class="mx">f_y=-4y(y^2+2x^2)=0</span>. Since <span class="mx">x^2+2y^2=0</span> only at the origin, the only critical point is <span class="mx">(0,0)</span>. There all second derivatives are <span class="mx">0</span>, so <span class="mx">\Delta=0</span>: <strong>no conclusion</strong> from the test. Look at the difference directly:</p>
-<div class="mathblock"><span class="mx d">f(h,k)-f(0,0)=-\big(h^4+k^4+4h^2k^2\big)&lt;0\quad\text{for }(h,k)\neq(0,0),</span></div>
-<p>so <span class="mx">(0,0)</span> is a <strong>local (in fact absolute) maximum</strong>, <span class="mx">f(0,0)=1</span>.</p></div>
+<div class="box ex"><span class="lab">Example — 5 — <span class="mx">f(x,y)=1-x^4-y^4-4x^2y^2</span> (when the test fails)</span>
+<div class="steps alt"><b>Adım 1 — First derivatives</b><div>
+<p><span class="mx">\displaystyle f_x=-4x^3-8xy^2=-4x(x^2+2y^2)</span></p><p class="ger">← <span class="mx">4x^2y^2\to8xy^2</span>; sonra <span class="mx">-4x</span> parantezi</p>
+<p><span class="mx">\displaystyle f_y=-4y^3-8x^2y=-4y(y^2+2x^2)</span></p><p class="ger">← aynı iş, <span class="mx">x</span> ile <span class="mx">y</span> yer değiştirdi</p>
+</div>
+<b>Adım 2 — Critical points</b><div>
+<p><span class="mx">\displaystyle -4x(x^2+2y^2)=0\ \Rightarrow\  x=0\ \text{or}\ x^2+2y^2=0</span></p>
+<p><span class="mx">\displaystyle x^2+2y^2=0\ \Rightarrow\  x=y=0</span></p><p class="ger">← iki kare toplamı ancak ikisi de sıfırsa sıfır</p>
+<p><span class="mx">\displaystyle x=0\ \Rightarrow\  f_y=-4y^3=0\ \Rightarrow\  y=0</span></p><p class="ger">← iki durum da aynı noktaya gidiyor</p>
+<p><span class="mx">\displaystyle P(0,0)</span></p><p class="ger">← tek kritik nokta</p>
+</div>
+<b>Adım 3 — Second-derivative test</b><div>
+<p><span class="mx">\displaystyle A=f_{xx}=-12x^2-8y^2,\quad B=f_{xy}=-16xy,\quad C=f_{yy}=-12y^2-8x^2</span></p>
+<p><span class="mx">\displaystyle (0,0):\ A=B=C=0\ \Rightarrow\ \Delta=0-0=0</span></p><p class="ger">← <strong>test sonuç vermez</strong></p>
+</div>
+<b>Adım 4 — Look at the difference</b><div>
+<p><span class="mx">\displaystyle f(x,y)-f(0,0)=(1-x^4-y^4-4x^2y^2)-1</span></p><p class="ger">← tanıma dönüyoruz</p>
+<p><span class="mx">\displaystyle =-(x^4+y^4+4x^2y^2)\le0</span></p><p class="ger">← parantezdeki her terim <span class="mx">\ge0</span></p>
+<p><span class="mx">\displaystyle f(x,y)\le f(0,0)\ \text{for all }(x,y)</span></p><p class="ger">← bu tam olarak maksimumun tanımı</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">(0,0)</span> is a maximum (even absolute), <span class="mx">f(0,0)=1</span>.</span></p>
+<p class="trn"><strong>Dikkat.</strong> "<span class="mx">\Delta=0</span>, demek ki ekstremum yok" yazma. <span class="mx">\Delta=0</span> yalnızca "bu testle anlaşılmıyor" demek.</p></div>
 <div class="box tr"><span class="lab">Türkçe açıklama — <span class="mx">\Delta=0</span> olunca ne yapılır?</span><p>Test sadece ikinci mertebe terimine bakıyor; o sıfırsa karar daha yüksek mertebeli terimlere kalıyor ve test susuyor. O zaman tanıma dön: <span class="mx">f(a+h,b+k)-f(a,b)</span> farkının, <span class="mx">(a,b)</span>'nin yakınında işaretini incele. Hep <span class="mx">\le0</span> ise maksimum, hep <span class="mx">\ge0</span> ise minimum, iki işareti de alıyorsa (ör. <span class="mx">h=0</span> ve <span class="mx">k=0</span> yönlerinde farklı) ekstremum yok. Benzer örnekler: <span class="mx">x^4+y^4</span> (minimum), <span class="mx">x^3+y^3</span> (ekstremum yok: <span class="mx">h=k&gt;0</span> ve <span class="mx">h=k&lt;0</span> farklı işaret).</p></div>
 <div class="box ex"><span class="lab">Example — 6 — <span class="mx">f(x,y)=x^2+y^2-2x-2y+1</span></span>
-<div class="steps alt"><b>Critical points</b><div><div class="mathblock"><span class="mx d">f_x=2x-2=0\Rightarrow x=1,\qquad f_y=2y-2=0\Rightarrow y=1 .</span></div><p><span class="mx">(1,1)</span> is the only critical point.</p></div>
-<b>Second-derivative test</b><div><div class="mathblock"><span class="mx d">\begin{gathered}A=f_{xx}=2,\quad B=f_{xy}=0,\quad C=f_{yy}=2,\\[2pt] \Delta=B^2-AC=0-4=-4&lt;0 .\end{gathered}</span></div><p><span class="mx">\Delta&lt;0</span> and <span class="mx">A=2&gt;0</span> ⇒ <b>local minimum</b>, <span class="mx">f(1,1)=1+1-2-2+1=-1</span>.</p></div>
-<b>Check</b><div><p><span class="mx">f=(x-1)^2+(y-1)^2-1\ge-1</span>, so <span class="mx">(1,1)</span> is also the global minimum.</p></div></div></div>
+<div class="steps alt"><b>Adım 1 — Critical point</b><div>
+<p><span class="mx">\displaystyle f_x=2x-2=0\ \Rightarrow\  x=1</span></p>
+<p><span class="mx">\displaystyle f_y=2y-2=0\ \Rightarrow\  y=1</span></p>
+<p><span class="mx">\displaystyle P(1,1)</span></p>
+</div>
+<b>Adım 2 — Test</b><div>
+<p><span class="mx">\displaystyle A=2,\quad B=0,\quad C=2</span></p><p class="ger">← <span class="mx">f_{xx}=2,\ f_{xy}=0,\ f_{yy}=2</span></p>
+<p><span class="mx">\displaystyle \Delta=0-4=-4&lt;0,\quad A=2&gt;0</span></p><p class="ger">← minimum</p>
+<p><span class="mx">\displaystyle f(1,1)=1+1-2-2+1=-1</span></p>
+</div>
+<b>Adım 3 — Check by completing the square</b><div>
+<p><span class="mx">\displaystyle f=(x-1)^2+(y-1)^2-1\ge-1</span></p><p class="ger">← en küçük değer iki kare de sıfırken</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Minimum <span class="mx">f(1,1)=-1</span>.</span></p></div>
 <div class="box prac"><span class="lab">Practice — Three variables</span>
 <div class="pq"><span class="no">C5.</span>Find the extremum of <span class="mx">f(x,y,z)=x^2+y^2+z^2-xy+x-2z</span>. <span class="lv m">Medium</span>
 <details class="qs"><summary>Solution</summary><div class="inner"><div class="steps"><b>System</b><div><span class="mx">f_x=2x-y+1=0,\ f_y=2y-x=0,\ f_z=2z-2=0</span> → <span class="mx">x=2y,\ 3y=-1</span>: <span class="mx">\big(-\tfrac23,-\tfrac13,1\big)</span></div><b>Hessian</b><div><span class="mx">\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;0\\0&amp;0&amp;2\end{pmatrix}</span>: <span class="mx">D_1=2,\ D_2=3,\ D_3=6</span>, all positive</div><b>Value</b><div><span class="mx">f=\tfrac49+\tfrac19+1-\tfrac29-\tfrac23-2=-\tfrac43</span></div></div>

@@ -1,0 +1,31 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · tanımla dönüşüm + rezonans</span></div>
+<p><strong>(a)</strong> Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\lt2\\0,&amp;t\ge2\end{cases}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y''+4y=4\cos2t</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=-2</span> by the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd4-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) <span class="mx">t\ge2</span>'de fonksiyon <span class="mx">0</span>: geriye yalnız <span class="mx">\int_0^2</span> kalır, limit yok. (b) <span class="mx">\frac{s}{(s^2+4)^2}</span> çıkar; bu <span class="mx">\mathcal L\{t\sin2t\}</span>'dir, <span class="mx">\frac1{s^2+4}</span>'ün türevinden tanı.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Integral <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^2te^{-st}\,dt+\int_2^\infty0\,dt</span></p>
+</div>
+<b>Adım 2 — (a) Integration by parts <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle u=t,\ dv=e^{-st}dt,\ v=-\frac1se^{-st}</span></p>
+<p><span class="mx">\displaystyle \Big[-\frac tse^{-st}\Big]_0^2+\frac1s\int_0^2e^{-st}dt=-\frac{2e^{-2s}}s+\frac1s\Big[-\frac1se^{-st}\Big]_0^2</span></p>
+<p><span class="mx">\displaystyle =\frac1{s^2}-\frac{e^{-2s}}{s^2}-\frac{2e^{-2s}}s,\qquad s\neq0</span></p>
+</div>
+<b>Adım 3 — (b) Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y-s+2+4Y=\frac{4s}{s^2+4}</span></p><p class="ger">← <span class="mx">-y'(0)=+2</span></p>
+<p><span class="mx">\displaystyle Y=\frac{4s}{(s^2+4)^2}+\frac{s-2}{s^2+4}</span></p>
+</div>
+<b>Adım 4 — (b) The resonance term <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\sin2t\}=-\frac{d}{ds}\frac2{s^2+4}=\frac{4s}{(s^2+4)^2}</span></p><p class="ger">← <span class="mx">t</span> ile çarpma özelliği; tam bu terim</p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{4s}{(s^2+4)^2}\Big\}=t\sin2t</span></p>
+</div>
+<b>Adım 5 — (b) The remaining terms <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{s-2}{s^2+4}=\frac s{s^2+4}-\frac2{s^2+4}\ \to\ \cos2t-\sin2t</span></p>
+</div>
+<b>Adım 6 — (b) Check <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1,\qquad y'(0)=-2</span></p><p class="ger">← <span class="mx">(t\sin2t)'</span> <span class="mx">t=0</span>'da <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle (t\sin2t)''+4t\sin2t=4\cos2t</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{1-e^{-2s}}{s^2}-\frac{2e^{-2s}}s\qquad\text{(b)}\ y=\cos2t-\sin2t+t\sin2t</span></span></p></div>
+</div>

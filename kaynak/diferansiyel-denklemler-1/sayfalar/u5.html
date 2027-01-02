@@ -37,6 +37,23 @@
 <span class="ansbox"><span class="mx">xe^{2y}-\sin xy+y^2=c</span></span>
 </div>
 
+<div class="box ex" id="u5-n28"><span class="lab">Example 2b (lecture) — rewriting as an exact equation: <span class="mx">\dfrac{dy}{dx}=(-3e^{3x}y+2x)\,e^{-3x}</span></span>
+<div class="steps alt"><b>Adım 1 — Differential form</b><div>
+<p><span class="mx">\displaystyle e^{3x}\frac{dy}{dx}=-3e^{3x}y+2x</span></p><p class="ger">← iki taraf <span class="mx">e^{3x}</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle (3e^{3x}y-2x)\,dx+e^{3x}\,dy=0</span></p>
+</div>
+<b>Adım 2 — Test</b><div>
+<p><span class="mx">\displaystyle M=3e^{3x}y-2x,\ N=e^{3x}:\quad M_y=3e^{3x}=N_x</span></p><p class="ger">← tam ✓</p>
+</div>
+<b>Adım 3 — Potential function</b><div>
+<p><span class="mx">\displaystyle f=\int e^{3x}dy=e^{3x}y+h(x)</span></p><p class="ger">← <span class="mx">N</span>'yi <span class="mx">y</span>'ye göre integre etmek daha kısa</p>
+<p><span class="mx">\displaystyle f_x=3e^{3x}y+h'(x)=3e^{3x}y-2x\ \Rightarrow\ h'=-2x,\ h=-x^2</span></p>
+</div>
+<b>Adım 4 — Solution</b><div>
+<p><span class="mx">\displaystyle e^{3x}y-x^2=c</span></p><p class="ger">← <span class="mx">y</span>'yi çek</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(x^2+c)\,e^{-3x}</span></span></p>
+</div>
+
 <div class="box ex"><span class="lab">Example 3 (quiz) — for which <span class="mx">a</span> is it exact?</span>
 <p><span class="mx">(e^x+ax)\,dy+(ye^x+y)\,dx=0</span>.</p>
 <div class="steps"><b>Adım 1</b><div><span class="mx">M</span> is the coefficient of <span class="mx">dx</span>: <span class="mx">M=ye^x+y</span>; <span class="mx">N=e^x+ax</span>.</div>

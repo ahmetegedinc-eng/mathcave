@@ -1,0 +1,29 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi</span></div>
+<p><strong>(a)</strong> Explain why the method of undetermined coefficients cannot be used for <span class="mx">y''-3y'+2y=\dfrac{e^{2x}}{1+e^x}</span>.</p><p><strong>(b)</strong> Find the general solution by variation of parameters.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd4-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\frac{e^{2x}}{1+e^x}</span>'in türevleri sonlu bir kümede kalmaz. Cramer ile <span class="mx">v_1',v_2'</span>'yü bul; ikinci integralde paya <span class="mx">e^x</span> ekle–çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Not a UC function <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big(\frac{e^{2x}}{1+e^x}\Big)'=\frac{2e^{2x}+e^{3x}}{(1+e^x)^2}</span></p><p class="ger">← UC fonksiyonları <span class="mx">x^ne^{ax}\sin bx</span>, <span class="mx">x^ne^{ax}\cos bx</span> ve toplamlarıdır; bu onlardan değil: her türevde paydanın kuvveti büyür, yeni fonksiyonlar çıkar: sonlu UC kümesi yok</p>
+</div>
+<b>Adım 2 — (b) Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)(m-2)=0,\qquad y_1=e^x,\ y_2=e^{2x}</span></p>
+</div>
+<b>Adım 3 — (b) Wronskian <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle W=\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=2e^{3x}-e^{3x}=e^{3x}</span></p>
+</div>
+<b>Adım 4 — (b) Find <span class="mx">v_1</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'=-\frac{y_2F}W=-\frac{e^{2x}}{e^{3x}}\cdot\frac{e^{2x}}{1+e^x}=-\frac{e^x}{1+e^x}</span></p>
+<p><span class="mx">\displaystyle v_1=-\ln(1+e^x)</span></p><p class="ger">← pay, paydanın türevi</p>
+</div>
+<b>Adım 5 — (b) Find <span class="mx">v_2</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac{y_1F}W=\frac{e^x}{e^{3x}}\cdot\frac{e^{2x}}{1+e^x}=\frac1{1+e^x}</span></p>
+<p><span class="mx">\displaystyle \frac1{1+e^x}=\frac{(1+e^x)-e^x}{1+e^x}=1-\frac{e^x}{1+e^x}</span></p>
+<p><span class="mx">\displaystyle v_2=x-\ln(1+e^x)</span></p>
+</div>
+<b>Adım 6 — (b) Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1y_1+c_2y_2+v_1y_1+v_2y_2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^x+c_2e^{2x}-e^x\ln(1+e^x)+e^{2x}\big(x-\ln(1+e^x)\big)</span></span></p></div>
+</div>

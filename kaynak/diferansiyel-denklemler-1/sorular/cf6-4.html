@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Homojene indirgeme · kesişen doğrular</span></div>
+<p>Transform <span class="mx">(x+y-1)\,dx-(x-y-1)\,dy=0</span> into a homogeneous equation and find its general solution.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf6-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Katsayılar iki doğru. Kesiştikleri noktaya öteleme (shift) yap, sabitler kaybolur; sonra <span class="mx">Y=uX</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Intersection <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x+y-1=0,\quad x-y-1=0\ \Rightarrow\ 2x=2,\ x=1,\ y=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x=X+1,\ y=Y\ \Rightarrow\ dx=dX,\ dy=dY</span></p>
+<p><span class="mx">\displaystyle (X+Y)\,dX-(X-Y)\,dY=0\ \Rightarrow\ \frac{dY}{dX}=\frac{X+Y}{X-Y}</span></p>
+</div>
+<b>Adım 3 — Substitute <span class="mx">Y=uX</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle u+X\frac{du}{dX}=\frac{1+u}{1-u}</span></p>
+<p><span class="mx">\displaystyle X\frac{du}{dX}=\frac{1+u-u+u^2}{1-u}=\frac{1+u^2}{1-u}</span></p>
+</div>
+<b>Adım 4 — Separate and integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{1-u}{1+u^2}du=\frac{dX}X\ \Rightarrow\ \Big(\frac1{1+u^2}-\frac u{1+u^2}\Big)du=\frac{dX}X</span></p>
+<p><span class="mx">\displaystyle \arctan u-\frac12\ln(1+u^2)=\ln|X|+c</span></p>
+</div>
+<b>Adım 5 — Back-substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \arctan u=\frac12\ln\big[X^2(1+u^2)\big]+c=\frac12\ln(X^2+Y^2)+c</span></p><p class="ger">← <span class="mx">X^2u^2=Y^2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \arctan\frac y{x-1}=\frac12\ln\big[(x-1)^2+y^2\big]+c</span></span></p></div>
+</div>

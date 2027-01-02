@@ -1,0 +1,31 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
+<p>A box in the first octant has three faces on the coordinate planes and one vertex on the plane <span class="mx">x+2y+3z=6</span>. Find the largest possible volume, and prove that it is a maximum.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd7-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Köşe <span class="mx">(x,y,z)</span> ise <span class="mx">V=xyz</span>. Denklemleri kendi değişkenleriyle çarp.</p></div>
+<div class="steps alt"><b>Adım 1 — Set up <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f=xyz,\qquad g=x+2y+3z-6=0,\qquad x,y,z&gt;0</span></p>
+<p><span class="mx">\displaystyle H=xyz+\lambda(x+2y+3z-6)</span></p>
+</div>
+<b>Adım 2 — Equations <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle H_x=yz+\lambda=0\ \Rightarrow\  xyz=-\lambda x</span></p><p class="ger">← <span class="mx">x</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_y=xz+2\lambda=0\ \Rightarrow\  xyz=-2\lambda y</span></p><p class="ger">← <span class="mx">y</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_z=xy+3\lambda=0\ \Rightarrow\  xyz=-3\lambda z</span></p><p class="ger">← <span class="mx">z</span> ile çarp</p>
+</div>
+<b>Adım 3 — Solve <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=2y=3z</span></p><p class="ger">← <span class="mx">\lambda\neq0</span>, çünkü <span class="mx">\lambda=-yz&lt;0</span></p>
+<p><span class="mx">\displaystyle 3x=6\ \Rightarrow\  x=2,\ y=1,\ z=\frac23</span></p><p class="ger">← koşul</p>
+<p><span class="mx">\displaystyle V=2\cdot1\cdot\frac23=\frac43</span></p>
+</div>
+<b>Adım 4 — Proof that it is a maximum <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle x=6-2y-3z\ \Rightarrow\  G(y,z)=yz(6-2y-3z)=6yz-2y^2z-3yz^2</span></p><p class="ger">← <span class="mx">x</span>'i yok et, kesir çıkmaz</p>
+<p><span class="mx">\displaystyle G_y=6z-4yz-3z^2,\quad G_z=6y-2y^2-6yz</span></p><p class="ger">← <span class="mx">\left(1,\frac23\right)</span>'te ikisi de <span class="mx">0</span> ✓</p>
+<p><span class="mx">\displaystyle A=G_{yy}=-4z=-\frac83</span></p>
+<p><span class="mx">\displaystyle B=G_{yz}=6-4y-6z=6-4-4=-2</span></p>
+<p><span class="mx">\displaystyle C=G_{zz}=-6y=-6</span></p>
+<p><span class="mx">\displaystyle \Delta=B^2-AC=4-16=-12&lt;0,\quad A&lt;0</span></p><p class="ger">← maksimum</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">V_{\max}=\frac43</span> at <span class="mx">\left(2,1,\frac23\right)</span>.</span></p></div>
+</div>

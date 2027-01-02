@@ -1,0 +1,101 @@
+<section class="sheet vize" id="fd7"><div class="tab tv">Final Denemesi</div><h2 class="title">Final Denemesi 7</h2><div class="exam-head"><span>Süre: 100 dk</span><span>4 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: potansiyel · Lagrange · yerel ekstremum · vektör özdeşlikleri</span></div>
+<div class="q vq" id="fd7-q1"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span><a class="goto" href="#fd7-q1-s">çözüm ↓</a></div>
+<p>Let <span class="mx">\vec F=(y^2+axz)\vec i+(bxy+z^2)\vec j+(x^2+cyz+2z)\vec k</span>.</p><p><strong>(a)</strong> Find <span class="mx">a,b,c</span> so that <span class="mx">\vec F</span> is irrotational.</p><p><strong>(b)</strong> For these values find a potential of <span class="mx">\vec F</span>.</p></div>
+<div class="q vq" id="fd7-q2"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span><a class="goto" href="#fd7-q2-s">çözüm ↓</a></div>
+<p>A box in the first octant has three faces on the coordinate planes and one vertex on the plane <span class="mx">x+2y+3z=6</span>. Find the largest possible volume, and prove that it is a maximum.</p></div>
+<div class="q vq" id="fd7-q3"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span><a class="goto" href="#fd7-q3-s">çözüm ↓</a></div>
+<p>Find and classify all critical points of <span class="mx">f(x,y)=x^4+y^4-2x^2+4xy-2y^2</span>.</p></div>
+<div class="q vq" id="fd7-q4"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span><a class="goto" href="#fd7-q4-s">çözüm ↓</a></div>
+<p>Let <span class="mx">f(x,y,z)</span> have continuous second partial derivatives.</p><p><strong>(a)</strong> Show that <span class="mx">\operatorname{rot}(f\nabla f)=\vec0</span>.</p><p><strong>(b)</strong> Show that <span class="mx">\operatorname{div}(f\nabla f)=|\nabla f|^2+f\nabla^2f</span>.</p><p><strong>(c)</strong> Verify (b) for <span class="mx">f=x^2+y^2+z^2</span>.</p></div>
+<details class="key"><summary>Çözümler ve Puanlama — Final Denemesi 7</summary><div class="inner">
+<div class="sol" id="fd7-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span><a class="goto" href="#fd7-q1">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Rot'un üç bileşeni üç denklem verir.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Conditions <strong>(12p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial y} F_3-\frac{\partial}{\partial z} F_2=cz-2z=0\ \Rightarrow\  c=2</span></p><p class="ger">← her <span class="mx">z</span> için sıfır olmalı</p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial z} F_1-\frac{\partial}{\partial x} F_3=ax-2x=0\ \Rightarrow\  a=2</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x} F_2-\frac{\partial}{\partial y} F_1=by-2y=0\ \Rightarrow\  b=2</span></p>
+</div>
+<b>Adım 2 — (b) Integrate with respect to <span class="mx">x</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \vec F=(y^2+2xz,\ 2xy+z^2,\ x^2+2yz+2z)</span></p>
+<p><span class="mx">\displaystyle f=\int(y^2+2xz)\,dx=xy^2+x^2z+\varphi(y,z)</span></p>
+</div>
+<b>Adım 3 — (b) Second and third components <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle f_y=2xy+\varphi_y=2xy+z^2\ \Rightarrow\ \varphi=yz^2+\psi(z)</span></p>
+<p><span class="mx">\displaystyle f_z=x^2+2yz+\psi'(z)=x^2+2yz+2z\ \Rightarrow\ \psi=z^2+C</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">(a) <span class="mx">a=b=c=2</span>. (b) <span class="mx">f=xy^2+x^2z+yz^2+z^2+C</span>.</span></p></div>
+<div class="sol" id="fd7-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span><a class="goto" href="#fd7-q2">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Köşe <span class="mx">(x,y,z)</span> ise <span class="mx">V=xyz</span>. Denklemleri kendi değişkenleriyle çarp.</p></div>
+<div class="steps alt"><b>Adım 1 — Set up <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f=xyz,\qquad g=x+2y+3z-6=0,\qquad x,y,z&gt;0</span></p>
+<p><span class="mx">\displaystyle H=xyz+\lambda(x+2y+3z-6)</span></p>
+</div>
+<b>Adım 2 — Equations <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle H_x=yz+\lambda=0\ \Rightarrow\  xyz=-\lambda x</span></p><p class="ger">← <span class="mx">x</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_y=xz+2\lambda=0\ \Rightarrow\  xyz=-2\lambda y</span></p><p class="ger">← <span class="mx">y</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_z=xy+3\lambda=0\ \Rightarrow\  xyz=-3\lambda z</span></p><p class="ger">← <span class="mx">z</span> ile çarp</p>
+</div>
+<b>Adım 3 — Solve <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=2y=3z</span></p><p class="ger">← <span class="mx">\lambda\neq0</span>, çünkü <span class="mx">\lambda=-yz&lt;0</span></p>
+<p><span class="mx">\displaystyle 3x=6\ \Rightarrow\  x=2,\ y=1,\ z=\frac23</span></p><p class="ger">← koşul</p>
+<p><span class="mx">\displaystyle V=2\cdot1\cdot\frac23=\frac43</span></p>
+</div>
+<b>Adım 4 — Proof that it is a maximum <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle x=6-2y-3z\ \Rightarrow\  G(y,z)=yz(6-2y-3z)=6yz-2y^2z-3yz^2</span></p><p class="ger">← <span class="mx">x</span>'i yok et, kesir çıkmaz</p>
+<p><span class="mx">\displaystyle G_y=6z-4yz-3z^2,\quad G_z=6y-2y^2-6yz</span></p><p class="ger">← <span class="mx">\left(1,\frac23\right)</span>'te ikisi de <span class="mx">0</span> ✓</p>
+<p><span class="mx">\displaystyle A=G_{yy}=-4z=-\frac83</span></p>
+<p><span class="mx">\displaystyle B=G_{yz}=6-4y-6z=6-4-4=-2</span></p>
+<p><span class="mx">\displaystyle C=G_{zz}=-6y=-6</span></p>
+<p><span class="mx">\displaystyle \Delta=B^2-AC=4-16=-12&lt;0,\quad A&lt;0</span></p><p class="ger">← maksimum</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">V_{\max}=\frac43</span> at <span class="mx">\left(2,1,\frac23\right)</span>.</span></p></div>
+<div class="sol" id="fd7-q3-s"><span class="sn">3.</span> <span class="pts">25 puan</span><a class="goto" href="#fd7-q3">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">f_x+f_y</span>'yi yaz: <span class="mx">y=-x</span> çıkar. <span class="mx">(0,0)</span>'da test susar, doğrulara bak.</p></div>
+<div class="steps alt"><b>Adım 1 — First derivatives <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f_x=4x^3-4x+4y,\qquad f_y=4y^3+4x-4y</span></p>
+</div>
+<b>Adım 2 — Critical points <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle f_x+f_y=4x^3+4y^3=0\ \Rightarrow\  y^3=-x^3\ \Rightarrow\  y=-x</span></p><p class="ger">← birinci derece terimler gider</p>
+<p><span class="mx">\displaystyle 4x^3-4x-4x=4x(x^2-2)=0</span></p><p class="ger">← <span class="mx">f_x=0</span>'a <span class="mx">y=-x</span> koy</p>
+<p><span class="mx">\displaystyle x=0,\ \pm\sqrt2:\quad(0,0),\ (\sqrt2,-\sqrt2),\ (-\sqrt2,\sqrt2)</span></p>
+</div>
+<b>Adım 3 — Second derivatives <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle A=12x^2-4,\quad B=4,\quad C=12y^2-4</span></p>
+</div>
+<b>Adım 4 — Test at <span class="mx">\pm(\sqrt2,-\sqrt2)</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle A=C=24-4=20\ \Rightarrow\ \Delta=16-400&lt;0,\ A&gt;0</span></p><p class="ger">← minimum</p>
+<p><span class="mx">\displaystyle f=4+4-4-8-4=-8</span></p><p class="ger">← <span class="mx">x^4=y^4=4,\ x^2=y^2=2,\ xy=-2</span></p>
+</div>
+<b>Adım 5 — The point <span class="mx">(0,0)</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle A=-4,\ B=4,\ C=-4\ \Rightarrow\ \Delta=16-16=0</span></p><p class="ger">← test sonuç vermez</p>
+<p><span class="mx">\displaystyle f(x,x)=2x^4-2x^2+4x^2-2x^2=2x^4&gt;0</span></p><p class="ger">← <span class="mx">y=x</span> doğrusunda</p>
+<p><span class="mx">\displaystyle f(x,0)=x^4-2x^2=x^2(x^2-2)&lt;0\quad(0&lt;|x|&lt;\sqrt2)</span></p><p class="ger">← <span class="mx">x</span> ekseninde</p>
+<p><span class="mx">\displaystyle f(0,0)=0</span></p><p class="ger">← her komşulukta hem büyük hem küçük değer var: eyer</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Minima <span class="mx">f=-8</span> at <span class="mx">(\sqrt2,-\sqrt2)</span> and <span class="mx">(-\sqrt2,\sqrt2)</span>; saddle point <span class="mx">(0,0)</span>.</span></p></div>
+<div class="sol" id="fd7-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span><a class="goto" href="#fd7-q4">↑ soru</a>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">f\nabla f</span>: skaler çarpı vektör. İki çarpım kuralını <span class="mx">\vec V=\nabla f</span> ile uygula.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\vec V)=f\operatorname{rot}\vec V+\nabla f\wedge\vec V</span></p><p class="ger">← <span class="mx">\vec V=\nabla f</span> koy</p>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\nabla f)=f\operatorname{rot}(\nabla f)+\nabla f\wedge\nabla f</span></p>
+<p><span class="mx">\displaystyle \operatorname{rot}(\nabla f)=\vec0</span></p><p class="ger">← Schwarz: karışık türevler eşit</p>
+<p><span class="mx">\displaystyle \nabla f\wedge\nabla f=\vec0</span></p><p class="ger">← bir vektörün kendisiyle vektörel çarpımı</p>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\nabla f)=\vec0</span></p>
+</div>
+<b>Adım 2 — (b) <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \operatorname{div}(f\vec V)=f\operatorname{div}\vec V+\nabla f\cdot\vec V</span></p>
+<p><span class="mx">\displaystyle \operatorname{div}(f\nabla f)=f\operatorname{div}(\nabla f)+\nabla f\cdot\nabla f</span></p>
+<p><span class="mx">\displaystyle =f\nabla^2f+|\nabla f|^2</span></p><p class="ger">← <span class="mx">\operatorname{div}(\nabla f)=\nabla^2f</span></p>
+</div>
+<b>Adım 3 — (c) Right side <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla f=2x\vec i+2y\vec j+2z\vec k\ \Rightarrow\ |\nabla f|^2=4(x^2+y^2+z^2)=4f</span></p>
+<p><span class="mx">\displaystyle \nabla^2f=2+2+2=6\ \Rightarrow\ |\nabla f|^2+f\nabla^2f=4f+6f=10f</span></p>
+</div>
+<b>Adım 4 — (c) Left side <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f\nabla f=(2xf,\ 2yf,\ 2zf)</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x}(2xf)=2f+2x\cdot2x=2f+4x^2</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle \operatorname{div}(f\nabla f)=6f+4(x^2+y^2+z^2)=10f</span> ✓</p><p class="ger">← <span class="mx">y</span> ve <span class="mx">z</span> için aynısı</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Both sides equal <span class="mx">10(x^2+y^2+z^2)</span>. <span class="mx">\blacksquare</span></span></p></div>
+</div></details>
+</section>

@@ -1,0 +1,32 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · determinant yöntemi</span></div>
+<p>Solve the system <span class="mx">\dfrac{dx}{dt}+x+y=2e^t-1</span>, <span class="mx">\ \dfrac{dy}{dt}+y+x=e^t-1</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf3-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Operatör biçiminde iki satırın katsayıları simetrik: determinant yöntemi kısa. Önce sağ tarafı kolay çıkan bilinmeyeni bul (burada <span class="mx">y</span>), ötekini denklemden çek.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D+1)x+y=2e^t-1</span></p>
+<p><span class="mx">\displaystyle x+(D+1)y=e^t-1</span></p><p class="ger">← <span class="mx">D=\frac{d}{dt}</span></p>
+</div>
+<b>Adım 2 — Determinant of the system <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D+1&amp;1\\1&amp;D+1\end{vmatrix}=(D+1)^2-1=D^2+2D</span></p><p class="ger">← ikinci derece: genel çözümde iki sabit olacak</p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta y=\begin{vmatrix}D+1&amp;2e^t-1\\1&amp;e^t-1\end{vmatrix}=(D+1)(e^t-1)-(2e^t-1)</span></p><p class="ger">← <span class="mx">y</span> sütunu yerine sağ taraf</p>
+<p><span class="mx">\displaystyle (D+1)(e^t-1)=e^t+(e^t-1)=2e^t-1</span></p><p class="ger">← <span class="mx">D(e^t-1)=e^t</span></p>
+<p><span class="mx">\displaystyle (D^2+2D)y=0</span></p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+2m=m(m+2)=0\ \Rightarrow\ m=0,\ m=-2</span></p>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-2t}</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">x</span> from the second equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t-1-y'-y</span></p><p class="ger">← yeni sabit çıkmasın diye <span class="mx">x</span>'i denklemden çek</p>
+<p><span class="mx">\displaystyle y'=-2c_2e^{-2t}</span></p>
+<p><span class="mx">\displaystyle x=e^t-1+2c_2e^{-2t}-c_1-c_2e^{-2t}=-c_1+c_2e^{-2t}+e^t-1</span></p>
+</div>
+<b>Adım 6 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+x+y=(-2c_2e^{-2t}+e^t)+(-c_1+c_2e^{-2t}+e^t-1)+(c_1+c_2e^{-2t})=2e^t-1</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=-c_1+c_2e^{-2t}+e^t-1,\qquad y=c_1+c_2e^{-2t}</span></span></p></div>
+</div>

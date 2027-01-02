@@ -137,6 +137,8 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 .gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:3px;font-family:Nunito,sans-serif}
 
 .sol p,.q p{margin:6px 0}
+.steps.alt{grid-template-columns:1fr;gap:2px 0}.steps.alt>b{white-space:normal;margin-top:8px}.steps.alt>div>p{margin:6px 0}.ger,.steps.alt>div>p.ger{color:var(--muted);font-size:15px;margin:-2px 0 10px 14px}
+@media print{.steps.alt{display:block}.steps.alt>b{display:block;break-after:avoid}.steps.alt>div>p{break-inside:avoid}}
 .steps{counter-reset:st;list-style:none;padding-left:0}
 .big{font-size:19px}
 .ansbox{display:inline-block;border:2px solid var(--red);border-radius:8px;padding:2px 10px;background:#fff;margin:4px 0}
@@ -765,6 +767,1711 @@ table.dec td{text-align:left}
 <p><span class="mx">(D+3)y=(D-1)e^{3t}-(D+1)e^t=2e^{3t}-2e^t\ \Rightarrow\ y=c_2e^{-3t}+\frac13e^{3t}-\frac12e^t</span>. [6p]</p>
 <p><span class="mx">\Delta</span> has order 1, so only one constant is free. Subtracting the equations: <span class="mx">2x+3y=e^{3t}-e^t</span>, hence <span class="mx">2c_1+3c_2=0</span>. [5p]</p>
 <p><span class="ansbox"><span class="mx">x=c_1e^{-3t}+\dfrac14e^t,\ y=-\dfrac23c_1e^{-3t}+\dfrac13e^{3t}-\dfrac12e^t</span></span> [2p]</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf1-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · sonlu (polinom) çözüm</span></div>
+<p>Find the power series solution of <span class="mx">(x^2+1)y''-4xy'+6y=0</span> about <span class="mx">x_0=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf1-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x_0=0</span> adi nokta (ordinary point). <span class="mx">y=\sum c_nx^n</span> yaz, bütün kuvvetleri <span class="mx">x^n</span> yap, katsayıyı <span class="mx">0</span>'a eşitle. Bu soruda bağıntı bir yerde <span class="mx">0</span> verir, seri orada biter.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=x^2+1\neq0\ \text{for every real }x</span></p><p class="ger">← <span class="mx">x=0</span>'da baş katsayı sıfır değil: <span class="mx">0</span> adi nokta, iki bağımsız seri çözümü var</p>
+<p><span class="mx">\displaystyle x^2+1=0\iff x=\pm i,\qquad |0-(\pm i)|=1</span></p><p class="ger">← en yakın tekil nokta <span class="mx">1</span> uzakta: seri en az <span class="mx">|x|\lt1</span> için geçerli</p>
+</div>
+<b>Adım 2 — Series and derivatives <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p><p class="ger">← her türevde sabit terim düşer, alt sınır bir artar</p>
+</div>
+<b>Adım 3 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (x^2+1)\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-4x\sum_{n=1}^{\infty}nc_nx^{n-1}+6\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n}+\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-4\sum_{n=1}^{\infty}nc_nx^{n}+6\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← <span class="mx">x^2\cdot x^{n-2}=x^n</span> ve <span class="mx">x\cdot x^{n-1}=x^n</span>; <span class="mx">(x^2+1)</span> iki toplam verir</p>
+</div>
+<b>Adım 4 — Shift the index <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^{n}</span></p><p class="ger">← yalnız bu toplamın kuvveti farklı: <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 5 — One sum <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[n(n-1)c_n+(n+2)(n+1)c_{n+2}-4nc_n+6c_n\Big]x^n=0</span></p><p class="ger">← <span class="mx">n(n-1)</span> ve <span class="mx">n</span> çarpanları <span class="mx">n=0,1</span>'de zaten <span class="mx">0</span>; bu yüzden hepsi <span class="mx">n=0</span>'dan başlatılabilir</p>
+</div>
+<b>Adım 6 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n(n-1)-4n+6=n^2-5n+6=(n-2)(n-3)</span></p><p class="ger">← <span class="mx">c_n</span>'nin katsayıları toplandı ve çarpanlara ayrıldı</p>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}+(n-2)(n-3)c_n=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{(n-2)(n-3)}{(n+2)(n+1)}\,c_n,\qquad n\ge0</span></p>
+</div>
+<b>Adım 7 — Coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=-\frac{(-2)(-3)}{2\cdot1}c_0=-3c_0</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=-\frac{(-1)(-2)}{3\cdot2}c_1=-\frac13c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=0</span></p><p class="ger">← pay <span class="mx">(n-2)=0</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=0</span></p><p class="ger">← pay <span class="mx">(n-3)=0</span></p>
+<p><span class="mx">\displaystyle c_6=c_8=\dots=0,\qquad c_7=c_9=\dots=0</span></p><p class="ger">← her katsayı iki öncekinin katı; bir kez <span class="mx">0</span> olunca devamı da <span class="mx">0</span></p>
+</div>
+<b>Adım 8 — Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x-3c_0x^2-\frac13c_1x^3</span></p><p class="ger">← <span class="mx">c_0</span> ve <span class="mx">c_1</span> parantezine al</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\,(1-3x^2)+c_1\left(x-\frac{x^3}{3}\right)</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Çözümler polinom olduğundan aslında bütün <span class="mx">x</span>'ler için geçerli; <span class="mx">|x|\lt1</span> yalnız teoremin garanti ettiği aralık.</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf1-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · sağ taraf sıfır değil</span></div>
+<p>Find a solution of <span class="mx">y''+xy=2</span> of the form <span class="mx">y=\sum_{n=0}^{\infty}c_nx^n</span>. Compute at least the first five nonzero terms.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf1-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Denklem homojen değil: sağdaki <span class="mx">2</span> yalnız <span class="mx">x^0</span> teriminin katsayısıdır. Bu yüzden <span class="mx">n=0</span> denklemi ayrı yazılır, geri kalanlarda sağ taraf <span class="mx">0</span>'dır.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(1p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=1</span></p><p class="ger">← hiç sıfır olmaz: her nokta adi, seri bütün <span class="mx">x</span>'ler için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=0}^{\infty}c_nx^{n+1}=2</span></p><p class="ger">← <span class="mx">x\cdot x^n=x^{n+1}</span></p>
+</div>
+<b>Adım 3 — Shift both sums to <span class="mx">x^n</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}c_nx^{n+1}=\sum_{n=1}^{\infty}c_{n-1}x^n</span></p><p class="ger">← <span class="mx">n\to n-1</span>; bu toplam <span class="mx">n=1</span>'den başlar</p>
+</div>
+<b>Adım 4 — Separate <span class="mx">n=0</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 2c_2+\sum_{n=1}^{\infty}\Big[(n+2)(n+1)c_{n+2}+c_{n-1}\Big]x^n=2</span></p><p class="ger">← birinci toplamın <span class="mx">n=0</span> terimi <span class="mx">2\cdot1\cdot c_2</span></p>
+</div>
+<b>Adım 5 — Compare coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x^0:\quad 2c_2=2\ \Rightarrow\ c_2=1</span></p><p class="ger">← sağdaki <span class="mx">2</span> yalnız burada kullanılır</p>
+<p><span class="mx">\displaystyle x^n\ (n\ge1):\quad (n+2)(n+1)c_{n+2}+c_{n-1}=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{c_{n-1}}{(n+2)(n+1)},\qquad n\ge1</span></p>
+</div>
+<b>Adım 6 — Coefficients <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle n=1:\quad c_3=-\frac{c_0}{3\cdot2}=-\frac{c_0}{6}</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=-\frac{c_1}{4\cdot3}=-\frac{c_1}{12}</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=-\frac{c_2}{5\cdot4}=-\frac1{20}</span></p><p class="ger">← <span class="mx">c_2=1</span></p>
+<p><span class="mx">\displaystyle n=4:\quad c_6=-\frac{c_3}{6\cdot5}=\frac{c_0}{180}</span></p><p class="ger">← <span class="mx">-\frac1{30}\cdot\left(-\frac{c_0}6\right)</span></p>
+<p><span class="mx">\displaystyle n=5:\quad c_7=-\frac{c_4}{7\cdot6}=\frac{c_1}{504}</span></p>
+</div>
+<b>Adım 7 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+x^2-\frac{c_0}6x^3-\frac{c_1}{12}x^4-\frac1{20}x^5+\frac{c_0}{180}x^6+\cdots</span></p><p class="ger">← <span class="mx">c_0</span>'lılar, <span class="mx">c_1</span>'liler ve sabitliler olarak grupla</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac{x^3}{6}+\frac{x^6}{180}-\cdots\Big)+c_1\Big(x-\frac{x^4}{12}+\frac{x^7}{504}-\cdots\Big)+\Big(x^2-\frac{x^5}{20}+\cdots\Big)</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Son parantez <span class="mx">y_p</span>'dir: homojen olmayan denklemin özel çözümü. İlk iki parantez <span class="mx">y''+xy=0</span>'ın çözümleridir.</p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf1-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · sadeleşen bağıntı</span></div>
+<p>Find a power series expansion about <span class="mx">x_0=0</span>, including the first five nonzero terms, of the general solution of <span class="mx">(3-x^2)y''-3xy'-y=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf1-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">(3-x^2)y''</span> iki toplam verir: <span class="mx">3y''</span> kaydırılır, <span class="mx">-x^2y''</span> kaydırılmaz. Katsayılar toplanınca tam kare çıkar ve bağıntı sadeleşir.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=3-x^2=0\iff x=\pm\sqrt3</span></p><p class="ger">← <span class="mx">0</span> adi nokta; seri en az <span class="mx">|x|\lt\sqrt3</span> için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle 3\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=2}^{\infty}n(n-1)c_nx^{n}-3\sum_{n=1}^{\infty}nc_nx^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← parantez dağıtıldı, <span class="mx">x</span>'ler toplamın içine alındı</p>
+</div>
+<b>Adım 3 — Shift <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 3\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}3(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 4 — Recurrence relation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle 3(n+2)(n+1)c_{n+2}-\big[n(n-1)+3n+1\big]c_n=0,\qquad n\ge0</span></p><p class="ger">← <span class="mx">n=0</span> ve <span class="mx">n=1</span>'de <span class="mx">n(n-1)</span> kendiliğinden <span class="mx">0</span>: ayrı yazmaya gerek yok</p>
+<p><span class="mx">\displaystyle n(n-1)+3n+1=n^2+2n+1=(n+1)^2</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)^2}{3(n+2)(n+1)}c_n=\frac{n+1}{3(n+2)}\,c_n</span></p><p class="ger">← bir <span class="mx">(n+1)</span> sadeleşti</p>
+</div>
+<b>Adım 5 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=\frac1{3\cdot2}c_0=\frac16c_0</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=\frac2{3\cdot3}c_1=\frac29c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=\frac3{3\cdot4}c_2=\frac14\cdot\frac16c_0=\frac1{24}c_0</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=\frac4{3\cdot5}c_3=\frac4{15}\cdot\frac29c_1=\frac8{135}c_1</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+\frac16c_0x^2+\frac29c_1x^3+\frac1{24}c_0x^4+\frac8{135}c_1x^5+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}6+\frac{x^4}{24}+\cdots\Big)+c_1\Big(x+\frac{2x^3}9+\frac{8x^5}{135}+\cdots\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf1-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Kuvvet serisi · serinin toplamını tanıma</span></div>
+<p>Find the power series solution of <span class="mx">y''-y=0</span> about <span class="mx">x=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf1-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>En temel tip: tek kaydırma, iki terimli bağıntı. Sonunda seriyi tanı (<span class="mx">\cosh x</span>, <span class="mx">\sinh x</span>); cevabı böyle denetlersin.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p><p class="ger">← <span class="mx">a_0(x)=1</span>: <span class="mx">0</span> adi nokta</p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← ilk toplamda <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}-c_n\big]x^n=0</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{c_n}{(n+2)(n+1)},\qquad n\ge0</span></p><p class="ger">← bir kuvvet serisi <span class="mx">0</span> ise her katsayısı <span class="mx">0</span>'dır</p>
+</div>
+<b>Adım 4 — Even coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=\frac{c_0}{2\cdot1}=\frac{c_0}{2!}</span></p>
+<p><span class="mx">\displaystyle c_4=\frac{c_2}{4\cdot3}=\frac{c_0}{4\cdot3\cdot2!}=\frac{c_0}{4!}</span></p>
+<p><span class="mx">\displaystyle c_{2k}=\frac{c_0}{(2k)!}</span></p>
+</div>
+<b>Adım 5 — Odd coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_3=\frac{c_1}{3\cdot2}=\frac{c_1}{3!}</span></p>
+<p><span class="mx">\displaystyle c_5=\frac{c_3}{5\cdot4}=\frac{c_1}{5\cdot4\cdot3!}=\frac{c_1}{5!}</span></p>
+<p><span class="mx">\displaystyle c_{2k+1}=\frac{c_1}{(2k+1)!}</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots\Big)+c_1\Big(x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots\Big)</span></p>
+<p><span class="mx">\displaystyle y=c_0\cosh x+c_1\sinh x</span></p><p class="ger">← karakteristik denklemle denetle: <span class="mx">m^2-1=0</span>, <span class="mx">m=\pm1</span>, <span class="mx">e^{x}</span> ve <span class="mx">e^{-x}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}+c_1\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf1-5" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · üç terimli bağıntı</span></div>
+<p>Use a power series about <span class="mx">x=0</span> to find the recurrence relation for the coefficients of the solution of <span class="mx">\dfrac{d^2y}{dx^2}-\dfrac{dy}{dx}-y=0</span>, and write the solution up to the <span class="mx">x^5</span> term.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf1-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y''</span>, <span class="mx">y'</span> ve <span class="mx">y</span>'nin kuvvetleri farklı: <span class="mx">n-2</span>, <span class="mx">n-1</span>, <span class="mx">n</span>. İki toplam kaydırılır. Bağıntı üç terimli çıkar; tek–çift ayrılmaz, katsayıları sırayla hesapla.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=1}^{\infty}nc_nx^{n-1}-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift two sums <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=1}^{\infty}nc_nx^{n-1}=\sum_{n=0}^{\infty}(n+1)c_{n+1}x^n</span></p><p class="ger">← <span class="mx">n\to n+1</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[(n+2)(n+1)c_{n+2}-(n+1)c_{n+1}-c_n\Big]x^n=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)c_{n+1}+c_n}{(n+2)(n+1)},\qquad n\ge0</span></p><p class="ger">← en büyük indisli <span class="mx">c_{n+2}</span> yalnız bırakıldı</p>
+</div>
+<b>Adım 4 — Coefficients <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=\frac{c_1+c_0}{2}</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=\frac{2c_2+c_1}{6}=\frac{(c_0+c_1)+c_1}{6}=\frac{c_0+2c_1}{6}</span></p><p class="ger">← <span class="mx">2c_2=c_0+c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=\frac{3c_3+c_2}{12}=\frac{\frac{c_0+2c_1}2+\frac{c_0+c_1}2}{12}=\frac{2c_0+3c_1}{24}</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=\frac{4c_4+c_3}{20}=\frac{\frac{2c_0+3c_1}6+\frac{c_0+2c_1}6}{20}=\frac{3c_0+5c_1}{120}</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+\frac{c_0+c_1}2x^2+\frac{c_0+2c_1}6x^3+\frac{2c_0+3c_1}{24}x^4+\frac{3c_0+5c_1}{120}x^5+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{12}+\frac{x^5}{40}+\cdots\Big)+c_1\Big(x+\frac{x^2}2+\frac{x^3}3+\frac{x^4}8+\frac{x^5}{24}+\cdots\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf2-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · tanımı tanıma + başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Evaluate <span class="mx">\displaystyle\int_0^\infty e^{-st}(1+t\sin t)\,dt</span> by using the definition and the properties of the Laplace transform.</p><p><strong>(b)</strong> Using the Laplace transform, solve <span class="mx">y''+2y'+5y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf2-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İntegral tanımın kendisi: <span class="mx">\mathcal L\{1+t\sin t\}</span>. İntegral almadan tabloyla bitir. (b) Payda çarpanlarına ayrılmıyor: tam kareye tamamla (complete the square).</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Recognise the definition <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_0^\infty e^{-st}f(t)\,dt=\mathcal L\{f(t)\},\qquad f(t)=1+t\sin t</span></p>
+<p><span class="mx">\displaystyle =\mathcal L\{1\}+\mathcal L\{t\sin t\}</span></p><p class="ger">← doğrusallık</p>
+</div>
+<b>Adım 2 — (a) Multiplication by <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\,g(t)\}=-\frac{d}{ds}\mathcal L\{g(t)\}</span></p><p class="ger">← <span class="mx">t</span> ile çarpma özelliği, <span class="mx">n=1</span></p>
+<p><span class="mx">\displaystyle \mathcal L\{\sin t\}=\frac1{s^2+1}=(s^2+1)^{-1}</span></p>
+<p><span class="mx">\displaystyle -\frac{d}{ds}(s^2+1)^{-1}=(s^2+1)^{-2}\cdot2s=\frac{2s}{(s^2+1)^2}</span></p><p class="ger">← zincir kuralı; iki eksi artı yapar</p>
+</div>
+<b>Adım 3 — (a) Result <strong>(1p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_0^\infty e^{-st}(1+t\sin t)\,dt=\frac1s+\frac{2s}{(s^2+1)^2},\qquad s\gt0</span></p>
+</div>
+<b>Adım 4 — (b) Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]+2\big[sY-y(0)\big]+5Y=0</span></p>
+<p><span class="mx">\displaystyle s^2Y-2s+1+2sY-4+5Y=0</span></p><p class="ger">← <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>: <span class="mx">-y'(0)=+1</span></p>
+</div>
+<b>Adım 5 — (b) Solve for <span class="mx">Y</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (s^2+2s+5)Y=2s+3</span></p><p class="ger">← <span class="mx">-2s+1-4=-2s-3</span> sağa geçti</p>
+<p><span class="mx">\displaystyle Y=\frac{2s+3}{s^2+2s+5}</span></p>
+</div>
+<b>Adım 6 — (b) Complete the square <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2+2s+5=(s^2+2s+1)+4=(s+1)^2+2^2</span></p><p class="ger">← diskriminant <span class="mx">4-20\lt0</span>: çarpanlara ayrılmaz</p>
+<p><span class="mx">\displaystyle 2s+3=2(s+1)+1</span></p><p class="ger">← pay da <span class="mx">s+1</span> cinsinden yazılmalı</p>
+<p><span class="mx">\displaystyle Y=2\cdot\frac{s+1}{(s+1)^2+2^2}+\frac12\cdot\frac{2}{(s+1)^2+2^2}</span></p><p class="ger">← sinüs için payda <span class="mx">b=2</span> gerek: <span class="mx">1=\frac12\cdot2</span></p>
+</div>
+<b>Adım 7 — (b) Invert <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{s+1}{(s+1)^2+4}\Big\}=e^{-t}\cos2t</span></p><p class="ger">← kaydırma özelliği, <span class="mx">a=-1</span></p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{2}{(s+1)^2+4}\Big\}=e^{-t}\sin2t</span></p>
+</div>
+<b>Adım 8 — (b) Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=2,\qquad y'(0)=-2+\tfrac12\cdot2=-1</span></p><p class="ger">← <span class="mx">y'=-e^{-t}(2\cos2t+\frac12\sin2t)+e^{-t}(-4\sin2t+\cos2t)</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac1s+\frac{2s}{(s^2+1)^2}\qquad\text{(b)}\ y=e^{-t}\Big(2\cos2t+\frac12\sin2t\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf2-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · çakışan (rezonans) sağ taraf</span></div>
+<p>Solve the initial value problem <span class="mx">y''+2y'+y=te^{-t}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf2-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sol taraf <span class="mx">(s+1)^2</span>, sağ taraf <span class="mx">\frac1{(s+1)^2}</span> verir. Her şeyi <span class="mx">s+1</span>'in kuvveti olarak yaz; basit kesirlere ayırma gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform the right-hand side <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\}=\frac1{s^2}\ \Rightarrow\ \mathcal L\{te^{-t}\}=\frac1{(s+1)^2}</span></p><p class="ger">← <span class="mx">e^{-t}</span> ile çarpmak <span class="mx">s\to s+1</span> yapar</p>
+</div>
+<b>Adım 2 — Transform the equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]+2\big[sY-y(0)\big]+Y=\frac1{(s+1)^2}</span></p>
+<p><span class="mx">\displaystyle s^2Y-s-2+2sY-2+Y=\frac1{(s+1)^2}</span></p><p class="ger">← <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">Y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (s^2+2s+1)Y=\frac1{(s+1)^2}+s+4</span></p>
+<p><span class="mx">\displaystyle (s+1)^2Y=\frac1{(s+1)^2}+(s+1)+3</span></p><p class="ger">← <span class="mx">s+4=(s+1)+3</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{(s+1)^4}+\frac1{s+1}+\frac3{(s+1)^2}</span></p><p class="ger">← her terim <span class="mx">(s+1)^2</span>'ye bölündü</p>
+</div>
+<b>Adım 4 — Invert <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{n!}{(s+1)^{n+1}}\Big\}=t^ne^{-t}</span></p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{(s+1)^4}\Big\}=\frac{t^3}{3!}e^{-t}=\frac{t^3}6e^{-t}</span></p><p class="ger">← <span class="mx">n+1=4</span>, <span class="mx">n=3</span>; payda <span class="mx">3!</span> eksik, <span class="mx">\frac1{3!}</span> ile düzelt</p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{s+1}\Big\}=e^{-t},\qquad \mathcal L^{-1}\Big\{\frac3{(s+1)^2}\Big\}=3te^{-t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1,\qquad y'(0)=-1+3=2</span></p><p class="ger">← <span class="mx">y=ue^{-t}</span> için sol taraf <span class="mx">u''e^{-t}</span>'dir; <span class="mx">u=1+3t+\frac{t^3}6</span>, <span class="mx">u''=t</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=e^{-t}\Big(1+3t+\frac{t^3}{6}\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf2-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · parçalı fonksiyon (tanımla) + başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\le1\\1,&amp;t\gt1\end{cases}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y'+2y=e^t</span>, <span class="mx">y(0)=1</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf2-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İntegrali fonksiyonun kural değiştirdiği <span class="mx">t=1</span>'de ikiye böl. İlk parçada kısmi integrasyon, ikincide limit var. (b) Birinci mertebe: dönüştür, <span class="mx">Y</span>'yi çek, basit kesirlere ayır.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Split the integral <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^\infty e^{-st}f(t)\,dt=\int_0^1te^{-st}\,dt+\int_1^\infty e^{-st}\,dt</span></p><p class="ger">← <span class="mx">0\le t\le1</span>'de <span class="mx">f=t</span>, <span class="mx">t\gt1</span>'de <span class="mx">f=1</span></p>
+</div>
+<b>Adım 2 — (a) First integral, by parts <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle u=t,\ dv=e^{-st}dt\ \Rightarrow\ du=dt,\ v=-\frac1se^{-st}</span></p>
+<p><span class="mx">\displaystyle \int_0^1te^{-st}dt=\Big[-\frac tse^{-st}\Big]_0^1+\frac1s\int_0^1e^{-st}dt</span></p>
+<p><span class="mx">\displaystyle =-\frac{e^{-s}}s+\frac1s\Big[-\frac1se^{-st}\Big]_0^1=-\frac{e^{-s}}s-\frac{e^{-s}}{s^2}+\frac1{s^2}</span></p><p class="ger">← alt sınırda <span class="mx">-\left(-\frac1{s^2}\right)=+\frac1{s^2}</span></p>
+</div>
+<b>Adım 3 — (a) Second integral <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_1^\infty e^{-st}dt=\lim_{b\to\infty}\Big[-\frac1se^{-st}\Big]_1^b=0+\frac{e^{-s}}s</span></p><p class="ger">← <span class="mx">s\gt0</span> için <span class="mx">e^{-sb}\to0</span></p>
+</div>
+<b>Adım 4 — (a) Add <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\frac1{s^2}-\frac{e^{-s}}{s^2}=\frac{1-e^{-s}}{s^2},\qquad s\gt0</span></p><p class="ger">← <span class="mx">\pm\frac{e^{-s}}s</span> birbirini götürür</p>
+</div>
+<b>Adım 5 — (b) Transform <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[sY-y(0)\big]+2Y=\frac1{s-1}</span></p><p class="ger">← <span class="mx">\mathcal L\{e^t\}=\frac1{s-1}</span></p>
+<p><span class="mx">\displaystyle (s+2)Y=\frac1{s-1}+1=\frac{s}{s-1}</span></p><p class="ger">← <span class="mx">y(0)=1</span>; <span class="mx">\frac{1+(s-1)}{s-1}=\frac s{s-1}</span></p>
+<p><span class="mx">\displaystyle Y=\frac{s}{(s-1)(s+2)}</span></p>
+</div>
+<b>Adım 6 — (b) Partial fractions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{s}{(s-1)(s+2)}=\frac A{s-1}+\frac B{s+2}\ \Rightarrow\ s=A(s+2)+B(s-1)</span></p>
+<p><span class="mx">\displaystyle s=1:\quad 1=3A\ \Rightarrow\ A=\frac13</span></p><p class="ger">← <span class="mx">B</span>'nin çarpanı <span class="mx">0</span> olur</p>
+<p><span class="mx">\displaystyle s=-2:\quad -2=-3B\ \Rightarrow\ B=\frac23</span></p>
+</div>
+<b>Adım 7 — (b) Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\frac13\mathcal L^{-1}\Big\{\frac1{s-1}\Big\}+\frac23\mathcal L^{-1}\Big\{\frac1{s+2}\Big\}=\frac13e^t+\frac23e^{-2t}</span></p>
+<p><span class="mx">\displaystyle y(0)=\frac13+\frac23=1</span></p><p class="ger">← başlangıç koşulu ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{1-e^{-s}}{s^2}\ (s\gt0)\qquad\text{(b)}\ y=\frac13e^t+\frac23e^{-2t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf2-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · sadeleşen kesir</span></div>
+<p>Solve the initial value problem <span class="mx">y''-y=4\cos t-4\sin t</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf2-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Basit kesirlere geçmeden önce sadeleştir: <span class="mx">s^2-1=(s-1)(s+1)</span> ve sağ tarafın payında <span class="mx">s-1</span> var.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]-Y=4\cdot\frac{s}{s^2+1}-4\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle (s^2-1)Y=\frac{4(s-1)}{s^2+1}</span></p><p class="ger">← başlangıç değerleri <span class="mx">0</span>; paydalar ortak</p>
+</div>
+<b>Adım 2 — Solve for <span class="mx">Y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (s-1)(s+1)Y=\frac{4(s-1)}{s^2+1}</span></p>
+<p><span class="mx">\displaystyle Y=\frac4{(s+1)(s^2+1)}</span></p><p class="ger">← <span class="mx">s-1</span> sadeleşti</p>
+</div>
+<b>Adım 3 — Partial fractions <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac4{(s+1)(s^2+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+1}</span></p><p class="ger">← <span class="mx">s^2+1</span> ayrılmaz: payı birinci derece</p>
+<p><span class="mx">\displaystyle 4=A(s^2+1)+(Bs+C)(s+1)</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 4=2A\ \Rightarrow\ A=2</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-2</span></p><p class="ger">← solda <span class="mx">s^2</span> yok</p>
+<p><span class="mx">\displaystyle s^0:\quad 4=A+C\ \Rightarrow\ C=2</span></p>
+<p><span class="mx">\displaystyle s^1:\quad B+C=-2+2=0</span></p><p class="ger">← denetim ✓</p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac2{s+1}-2\cdot\frac s{s^2+1}+2\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle y=2e^{-t}-2\cos t+2\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=2-2=0,\qquad y'(0)=-2+0+2=0</span></p><p class="ger">← <span class="mx">y''-y=(2e^{-t}+2\cos t-2\sin t)-(2e^{-t}-2\cos t+2\sin t)=4\cos t-4\sin t</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=2e^{-t}-2\cos t+2\sin t</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf2-5" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · tam kareye tamamlama, köklü katsayılar</span></div>
+<p>Solve the initial value problem <span class="mx">y''+y'+y=e^{-t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf2-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">s^2+s+1</span> çarpanlarına ayrılmaz. Önce basit kesirler, sonra <span class="mx">s^2+s+1=\left(s+\frac12\right)^2+\frac34</span> ve payı da <span class="mx">s+\frac12</span> cinsinden yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y+sY+Y=\frac1{s+1}</span></p><p class="ger">← <span class="mx">y(0)=y'(0)=0</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{(s+1)(s^2+s+1)}</span></p>
+</div>
+<b>Adım 2 — Partial fractions <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(s+1)(s^2+s+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+s+1}</span></p>
+<p><span class="mx">\displaystyle 1=A(s^2+s+1)+(Bs+C)(s+1)</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 1=A\cdot(1-1+1)\ \Rightarrow\ A=1</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-1</span></p>
+<p><span class="mx">\displaystyle s^0:\quad 1=A+C\ \Rightarrow\ C=0</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{s+1}-\frac s{s^2+s+1}</span></p>
+</div>
+<b>Adım 3 — Complete the square <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2+s+1=\Big(s+\frac12\Big)^2+\frac34=\Big(s+\frac12\Big)^2+\Big(\frac{\sqrt3}2\Big)^2</span></p><p class="ger">← <span class="mx">s</span>'nin katsayısının yarısı <span class="mx">\frac12</span>, karesi <span class="mx">\frac14</span>; <span class="mx">1-\frac14=\frac34</span></p>
+<p><span class="mx">\displaystyle s=\Big(s+\frac12\Big)-\frac12</span></p>
+<p><span class="mx">\displaystyle \frac12=\frac1{\sqrt3}\cdot\frac{\sqrt3}2</span></p><p class="ger">← sinüs formülü payda <span class="mx">b=\frac{\sqrt3}2</span> ister</p>
+<p><span class="mx">\displaystyle Y=\frac1{s+1}-\frac{s+\frac12}{(s+\frac12)^2+\frac34}+\frac1{\sqrt3}\cdot\frac{\frac{\sqrt3}2}{(s+\frac12)^2+\frac34}</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=e^{-t}-e^{-t/2}\cos\frac{\sqrt3}2t+\frac1{\sqrt3}e^{-t/2}\sin\frac{\sqrt3}2t</span></p><p class="ger">← kaydırma <span class="mx">a=-\frac12</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1-1+0=0,\qquad y'(0)=-1+\frac12+\frac1{\sqrt3}\cdot\frac{\sqrt3}2=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-t}-e^{-t/2}\cos\frac{\sqrt3}{2}t+\frac1{\sqrt3}\,e^{-t/2}\sin\frac{\sqrt3}{2}t</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf2-6" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · sadeleşme + basit kesirler</span></div>
+<p>Solve the initial value problem <span class="mx">\dfrac{d^2y}{dt^2}+2\dfrac{dy}{dt}+y=\sin t+\cos t</span>, <span class="mx">y(0)=0</span>, <span class="mx">\dfrac{dy}{dt}(0)=0</span> by using the Laplace and the inverse Laplace transforms.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf2-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sağ tarafın payı <span class="mx">s+1</span>, sol tarafın çarpanı <span class="mx">(s+1)^2</span>: bir çarpan sadeleşir, çift kökten kurtulursun.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y+2sY+Y=\frac1{s^2+1}+\frac s{s^2+1}</span></p><p class="ger">← başlangıç değerleri <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle (s+1)^2Y=\frac{s+1}{s^2+1}</span></p>
+</div>
+<b>Adım 2 — Solve for <span class="mx">Y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac{s+1}{(s+1)^2(s^2+1)}=\frac1{(s+1)(s^2+1)}</span></p>
+</div>
+<b>Adım 3 — Partial fractions <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle 1=A(s^2+1)+(Bs+C)(s+1)</span></p><p class="ger">← <span class="mx">Y=\frac A{s+1}+\frac{Bs+C}{s^2+1}</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 1=2A\ \Rightarrow\ A=\frac12</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-\frac12</span></p>
+<p><span class="mx">\displaystyle s^0:\quad 1=A+C\ \Rightarrow\ C=\frac12</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac12\cdot\frac1{s+1}-\frac12\cdot\frac s{s^2+1}+\frac12\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle y=\frac12e^{-t}-\frac12\cos t+\frac12\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=\frac12-\frac12=0,\qquad y'(0)=-\frac12+\frac12=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=\frac12\big(e^{-t}-\cos t+\sin t\big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf3-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme, çift kök</span></div>
+<p>Solve the system <span class="mx">\dfrac{dy}{dx}=2y-z+1</span>, <span class="mx">\ \dfrac{dz}{dx}=y+e^{2x}</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf3-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İkinci denklemde <span class="mx">y</span> yalnız: <span class="mx">y=z'-e^{2x}</span>. <span class="mx">y</span>'yi yok et, yalnız <span class="mx">z</span>'li ikinci mertebe denklem kalsın. Sonunda <span class="mx">y</span>'yi türevle bul, yeni sabit ekleme.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the second equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle z''=y'+2e^{2x}</span></p><p class="ger">← (2)'nin <span class="mx">x</span>'e göre türevi</p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=2y-z+1</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle y=z'-e^{2x}</span></p><p class="ger">← ikinci denklemden</p>
+<p><span class="mx">\displaystyle y'=2(z'-e^{2x})-z+1=2z'-2e^{2x}-z+1</span></p>
+<p><span class="mx">\displaystyle z''=2z'-2e^{2x}-z+1+2e^{2x}=2z'-z+1</span></p><p class="ger">← <span class="mx">\mp2e^{2x}</span> birbirini götürür</p>
+<p><span class="mx">\displaystyle z''-2z'+z=1</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">z</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+1=(m-1)^2=0\ \Rightarrow\ m=1\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle z_c=(c_1+c_2x)e^x</span></p><p class="ger">← çift kök: ikinci çözüm <span class="mx">x</span> ile çarpılır</p>
+<p><span class="mx">\displaystyle z_p=A:\quad 0-0+A=1\ \Rightarrow\ A=1</span></p><p class="ger">← sağ taraf sabit, <span class="mx">m=0</span> kök değil</p>
+<p><span class="mx">\displaystyle z=(c_1+c_2x)e^x+1</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle z'=c_2e^x+(c_1+c_2x)e^x=(c_1+c_2+c_2x)e^x</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle y=z'-e^{2x}=(c_1+c_2+c_2x)e^x-e^{2x}</span></p>
+</div>
+<b>Adım 5 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle 2y-z+1=(c_1+2c_2+c_2x)e^x-2e^{2x}=y'</span></p><p class="ger">← <span class="mx">y'=(c_1+2c_2+c_2x)e^x-2e^{2x}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2+c_2x)e^x-e^{2x},\qquad z=(c_1+c_2x)e^x+1</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf3-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme, trigonometrik sağ taraf</span></div>
+<p>Solve the system <span class="mx">\dfrac{dy}{dt}+y-x=-\sin2t</span>, <span class="mx">\ \dfrac{dx}{dt}+2y-x=0</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf3-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İkinci denklemin sağı <span class="mx">0</span>: <span class="mx">y=\frac12(x-x')</span>. İkinciyi türevle, <span class="mx">y'</span> ve <span class="mx">y</span>'yi yerine koy; <span class="mx">x</span> için sabit katsayılı denklem çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the second equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''+2y'-x'=0</span></p>
+</div>
+<b>Adım 2 — Replace <span class="mx">y'</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=x-y-\sin2t</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle x''+2x-2y-2\sin2t-x'=0</span></p>
+</div>
+<b>Adım 3 — Replace <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle 2y=x-x'</span></p><p class="ger">← ikinci denklem</p>
+<p><span class="mx">\displaystyle x''+2x-(x-x')-2\sin2t-x'=0\ \Rightarrow\ x''+x=2\sin2t</span></p><p class="ger">← <span class="mx">+x'</span> ile <span class="mx">-x'</span> sadeleşir</p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">x</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+1=0\ \Rightarrow\ m=\pm i,\quad x_c=c_1\cos t+c_2\sin t</span></p>
+<p><span class="mx">\displaystyle x_p=A\cos2t+B\sin2t</span></p><p class="ger">← <span class="mx">\pm2i</span> kök değil: değişiklik gerekmez</p>
+<p><span class="mx">\displaystyle x_p''=-4A\cos2t-4B\sin2t</span></p>
+<p><span class="mx">\displaystyle x_p''+x_p=-3A\cos2t-3B\sin2t=2\sin2t\ \Rightarrow\ A=0,\ B=-\frac23</span></p>
+<p><span class="mx">\displaystyle x=c_1\cos t+c_2\sin t-\frac23\sin2t</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=-c_1\sin t+c_2\cos t-\frac43\cos2t</span></p>
+<p><span class="mx">\displaystyle y=\frac12(x-x')=\frac12(c_1-c_2)\cos t+\frac12(c_1+c_2)\sin t-\frac13\sin2t+\frac23\cos2t</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y'+y-x=-\sin2t</span></p><p class="ger">← <span class="mx">\cos2t</span>: <span class="mx">-\frac23+\frac23=0</span>; <span class="mx">\sin2t</span>: <span class="mx">-\frac43-\frac13+\frac23=-1</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \begin{aligned}x&amp;=c_1\cos t+c_2\sin t-\tfrac23\sin2t\\ y&amp;=\tfrac12(c_1-c_2)\cos t+\tfrac12(c_1+c_2)\sin t-\tfrac13\sin2t+\tfrac23\cos2t\end{aligned}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf3-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · derste de çözülen sistem</span></div>
+<p>Solve the system <span class="mx">\dfrac{dx}{dt}=-2x+y</span>, <span class="mx">\ \dfrac{dy}{dt}=-3x+2y+2\sin t</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf3-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Birinci denklemden <span class="mx">y=x'+2x</span>. Birinciyi türevle, <span class="mx">y'</span> yerine ikinciyi yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=-2x'+y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=-2x'-3x+2y+2\sin t</span></p><p class="ger">← <span class="mx">y'</span> yerine ikinci denklem</p>
+<p><span class="mx">\displaystyle y=x'+2x\ \Rightarrow\ 2y=2x'+4x</span></p><p class="ger">← birinci denklemden</p>
+<p><span class="mx">\displaystyle x''=-2x'-3x+2x'+4x+2\sin t\ \Rightarrow\ x''-x=2\sin t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-1=0\ \Rightarrow\ m=\pm1,\quad x_c=c_1e^t+c_2e^{-t}</span></p>
+<p><span class="mx">\displaystyle x_p=A\sin t+B\cos t,\quad x_p''=-A\sin t-B\cos t</span></p>
+<p><span class="mx">\displaystyle x_p''-x_p=-2A\sin t-2B\cos t=2\sin t\ \Rightarrow\ A=-1,\ B=0</span></p>
+<p><span class="mx">\displaystyle x=c_1e^t+c_2e^{-t}-\sin t</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=c_1e^t-c_2e^{-t}-\cos t</span></p>
+<p><span class="mx">\displaystyle y=x'+2x=c_1e^t-c_2e^{-t}-\cos t+2c_1e^t+2c_2e^{-t}-2\sin t</span></p>
+<p><span class="mx">\displaystyle y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle -3x+2y+2\sin t=3c_1e^t-c_2e^{-t}+\sin t-2\cos t=y'</span></p><p class="ger">← <span class="mx">\sin t</span>: <span class="mx">3-4+2=1</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^t+c_2e^{-t}-\sin t,\qquad y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf3-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · determinant yöntemi</span></div>
+<p>Solve the system <span class="mx">\dfrac{dx}{dt}+x+y=2e^t-1</span>, <span class="mx">\ \dfrac{dy}{dt}+y+x=e^t-1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf3-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Operatör biçiminde iki satırın katsayıları simetrik: determinant yöntemi kısa. Önce sağ tarafı kolay çıkan bilinmeyeni bul (burada <span class="mx">y</span>), ötekini denklemden çek.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D+1)x+y=2e^t-1</span></p>
+<p><span class="mx">\displaystyle x+(D+1)y=e^t-1</span></p><p class="ger">← <span class="mx">D=\frac{d}{dt}</span></p>
+</div>
+<b>Adım 2 — Determinant of the system <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D+1&amp;1\\1&amp;D+1\end{vmatrix}=(D+1)^2-1=D^2+2D</span></p><p class="ger">← ikinci derece: genel çözümde iki sabit olacak</p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta y=\begin{vmatrix}D+1&amp;2e^t-1\\1&amp;e^t-1\end{vmatrix}=(D+1)(e^t-1)-(2e^t-1)</span></p><p class="ger">← <span class="mx">y</span> sütunu yerine sağ taraf</p>
+<p><span class="mx">\displaystyle (D+1)(e^t-1)=e^t+(e^t-1)=2e^t-1</span></p><p class="ger">← <span class="mx">D(e^t-1)=e^t</span></p>
+<p><span class="mx">\displaystyle (D^2+2D)y=0</span></p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+2m=m(m+2)=0\ \Rightarrow\ m=0,\ m=-2</span></p>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-2t}</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">x</span> from the second equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t-1-y'-y</span></p><p class="ger">← yeni sabit çıkmasın diye <span class="mx">x</span>'i denklemden çek</p>
+<p><span class="mx">\displaystyle y'=-2c_2e^{-2t}</span></p>
+<p><span class="mx">\displaystyle x=e^t-1+2c_2e^{-2t}-c_1-c_2e^{-2t}=-c_1+c_2e^{-2t}+e^t-1</span></p>
+</div>
+<b>Adım 6 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+x+y=(-2c_2e^{-2t}+e^t)+(-c_1+c_2e^{-2t}+e^t-1)+(c_1+c_2e^{-2t})=2e^t-1</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=-c_1+c_2e^{-2t}+e^t-1,\qquad y=c_1+c_2e^{-2t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf3-5" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · sabit sayısı tuzağı</span></div>
+<p>Find the general solution of the system <span class="mx">\dfrac{dx}{dt}+\dfrac{dy}{dt}-x-3y=0</span>, <span class="mx">\ \dfrac{dx}{dt}+\dfrac{dy}{dt}+x=e^{3t}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf3-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki denklemde de <span class="mx">x'+y'</span> var: determinantın derecesi <span class="mx">2</span> değil <span class="mx">1</span> çıkar. Genel çözümde <strong>tek</strong> sabit olmalı; fazla sabiti denklemlerden birine koyup yok et.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D-1)x+(D-3)y=0</span></p>
+<p><span class="mx">\displaystyle (D+1)x+Dy=e^{3t}</span></p>
+</div>
+<b>Adım 2 — Determinant <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D-1&amp;D-3\\D+1&amp;D\end{vmatrix}=D(D-1)-(D-3)(D+1)</span></p>
+<p><span class="mx">\displaystyle =D^2-D-(D^2-2D-3)=D+3</span></p><p class="ger">← <span class="mx">D^2</span> gitti: birinci derece, tek sabit</p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta x=\begin{vmatrix}0&amp;D-3\\e^{3t}&amp;D\end{vmatrix}=D(0)-(D-3)e^{3t}=-(3e^{3t}-3e^{3t})=0</span></p>
+<p><span class="mx">\displaystyle (D+3)x=0\ \Rightarrow\ x=c_1e^{-3t}</span></p>
+</div>
+<b>Adım 4 — Equation for <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta y=\begin{vmatrix}D-1&amp;0\\D+1&amp;e^{3t}\end{vmatrix}=(D-1)e^{3t}=3e^{3t}-e^{3t}=2e^{3t}</span></p>
+<p><span class="mx">\displaystyle (D+3)y=2e^{3t},\quad y_c=ke^{-3t}</span></p>
+<p><span class="mx">\displaystyle y_p=Ae^{3t}:\quad 3A+3A=2\ \Rightarrow\ A=\frac13</span></p>
+<p><span class="mx">\displaystyle y=ke^{-3t}+\frac13e^{3t}</span></p>
+</div>
+<b>Adım 5 — Relation between <span class="mx">c_1</span> and <span class="mx">k</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+y'+x=-3c_1e^{-3t}-3ke^{-3t}+e^{3t}+c_1e^{-3t}=e^{3t}</span></p><p class="ger">← ikinci denkleme koy</p>
+<p><span class="mx">\displaystyle -2c_1-3k=0\ \Rightarrow\ k=-\frac23c_1</span></p>
+</div>
+<b>Adım 6 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+y'-x-3y:\quad e^{-3t}\ \text{term: }-3c_1+2c_1-c_1+2c_1=0,\quad e^{3t}\ \text{term: }1-1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^{-3t},\qquad y=-\frac23c_1e^{-3t}+\frac13e^{3t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf3-6" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Sistem · yok etme, çift kök</span></div>
+<p>Solve the system <span class="mx">\dfrac{dx}{dt}=x+y</span>, <span class="mx">\ \dfrac{dy}{dt}=-x+3y</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf3-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Homojen sistem. Birinciden <span class="mx">y=x'-x</span>; birinciyi türevle, <span class="mx">y'</span> ve <span class="mx">y</span>'yi yerine koy.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'+y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-x+3y</span></p><p class="ger">← <span class="mx">y'=-x+3y</span></p>
+<p><span class="mx">\displaystyle y=x'-x</span></p><p class="ger">← birinci denklemden</p>
+<p><span class="mx">\displaystyle x''=x'-x+3x'-3x=4x'-4x</span></p>
+<p><span class="mx">\displaystyle x''-4x'+4x=0</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-4m+4=(m-2)^2=0\ \Rightarrow\ m=2\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle x=(c_1+c_2t)e^{2t}</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=c_2e^{2t}+2(c_1+c_2t)e^{2t}=(2c_1+c_2+2c_2t)e^{2t}</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle y=x'-x=(2c_1+c_2+2c_2t-c_1-c_2t)e^{2t}=(c_1+c_2+c_2t)e^{2t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle -x+3y=(2c_1+3c_2+2c_2t)e^{2t}=y'</span></p><p class="ger">← <span class="mx">y'=(c_2+2c_1+2c_2+2c_2t)e^{2t}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=(c_1+c_2t)e^{2t},\qquad y=(c_1+c_2+c_2t)e^{2t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">x eksik · y′ = p(y)</span></div>
+<p>Find the general solution of <span class="mx">y''=(y')^3+y'</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Ne <span class="mx">x</span> ne <span class="mx">y</span> görünüyor. <span class="mx">y'=p(y)</span> al: bir <span class="mx">p</span> sadeleşir ve integral <span class="mx">\arctan</span> olur.</p></div>
+<div class="steps alt"><b>Adım 1 — Reduce the order <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\qquad y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=p\frac{dp}{dy}</span></p><p class="ger">← zincir kuralı</p>
+<p><span class="mx">\displaystyle p\frac{dp}{dy}=p^3+p</span></p>
+</div>
+<b>Adım 2 — The case <span class="mx">p=0</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle p=0\ \Rightarrow\ y'=0\ \Rightarrow\ y=c</span></p><p class="ger">← <span class="mx">p</span>'ye bölmeden önce ayır; <span class="mx">0=0</span> sağlanır, bu da çözüm</p>
+</div>
+<b>Adım 3 — Separate <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dp}{dy}=p^2+1\ \Rightarrow\ \frac{dp}{p^2+1}=dy</span></p><p class="ger">← <span class="mx">p\neq0</span> için <span class="mx">p</span>'ye bölündü</p>
+<p><span class="mx">\displaystyle \arctan p=y+c_1\ \Rightarrow\ p=\tan(y+c_1)</span></p>
+</div>
+<b>Adım 4 — Second integration <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dy}{dx}=\tan(y+c_1)\ \Rightarrow\ \frac{\cos(y+c_1)}{\sin(y+c_1)}\,dy=dx</span></p><p class="ger">← <span class="mx">\frac1{\tan}=\frac{\cos}{\sin}</span></p>
+<p><span class="mx">\displaystyle \ln|\sin(y+c_1)|=x+k</span></p><p class="ger">← pay, paydanın türevi</p>
+<p><span class="mx">\displaystyle \sin(y+c_1)=c_2e^x</span></p><p class="ger">← <span class="mx">c_2=\pm e^{k}</span></p>
+</div>
+<b>Adım 5 — Constant solutions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=0:\ \sin(y+c_1)=0\ \Rightarrow\ y=\text{constant}</span></p><p class="ger">← <span class="mx">y=c</span> çözümleri <span class="mx">c_2=0</span> ile ailenin içinde</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \sin(y+c_1)=c_2e^{x}\qquad(\text{i.e. }\ln|\sin(y+c_1)|=x+k)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">x eksik · y′ = p(y)</span></div>
+<p>Find the general solution of <span class="mx">yy''+2y^2(y')^2+(y')^2=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> görünmüyor: <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\frac{dp}{dy}</span>. Ortak <span class="mx">p</span> çarpanını ayır; kalan, <span class="mx">p</span> için ayrılabilir bir denklem.</p></div>
+<div class="steps alt"><b>Adım 1 — Reduce the order <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\qquad y''=p\frac{dp}{dy}</span></p>
+<p><span class="mx">\displaystyle y\,p\frac{dp}{dy}+2y^2p^2+p^2=0</span></p>
+</div>
+<b>Adım 2 — Factor <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle p\Big(y\frac{dp}{dy}+2y^2p+p\Big)=0</span></p>
+<p><span class="mx">\displaystyle p=0\ \Rightarrow\ y=c</span></p><p class="ger">← sabit çözümler</p>
+</div>
+<b>Adım 3 — Separate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y\frac{dp}{dy}=-(2y^2+1)p\ \Rightarrow\ \frac{dp}p=-\Big(2y+\frac1y\Big)dy</span></p><p class="ger">← <span class="mx">yp</span>'ye bölündü, <span class="mx">y\neq0</span></p>
+</div>
+<b>Adım 4 — Integrate <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \ln|p|=-y^2-\ln|y|+k\ \Rightarrow\ p=\frac{c_1e^{-y^2}}y</span></p><p class="ger">← üstel al: <span class="mx">e^{-\ln|y|}=\frac1{|y|}</span></p>
+</div>
+<b>Adım 5 — Second integration <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dy}{dx}=\frac{c_1e^{-y^2}}y\ \Rightarrow\ ye^{y^2}dy=c_1dx</span></p>
+<p><span class="mx">\displaystyle \frac12e^{y^2}=c_1x+c_2</span></p><p class="ger">← <span class="mx">\frac{d}{dy}e^{y^2}=2ye^{y^2}</span></p>
+</div>
+<b>Adım 6 — Constant solutions <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle c_1=0\ \Rightarrow\ e^{y^2}=2c_2\ \Rightarrow\ y=\text{constant}</span></p><p class="ger">← <span class="mx">y=c</span> de ailenin içinde</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle e^{y^2}=2c_1x+2c_2</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">UC yöntemi · dördüncü mertebe, katlı karmaşık kök</span></div>
+<p>Find the general solution of <span class="mx">y^{(4)}+2y''+y=3+\cos2t</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Karakteristik denklem <span class="mx">m^2</span>'ye göre tam kare: <span class="mx">\pm i</span> katlı kök. Sağ taraftaki <span class="mx">3</span> ve <span class="mx">\cos2t</span> köklerle çakışmıyor, değişiklik gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^4+2m^2+1=(m^2+1)^2=0\ \Rightarrow\ m=\pm i\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle y_c=(c_1+c_2t)\cos t+(c_3+c_4t)\sin t</span></p><p class="ger">← katlı karmaşık kök: ikinci çift <span class="mx">t</span> ile çarpılır</p>
+</div>
+<b>Adım 2 — Form of <span class="mx">y_p</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \{1\},\quad\{\cos2t,\sin2t\}\ \Rightarrow\ y_p=A+B\cos2t+C\sin2t</span></p><p class="ger">← <span class="mx">m=0</span> ve <span class="mx">m=\pm2i</span> kök değil</p>
+</div>
+<b>Adım 3 — Derivatives <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p'=-2B\sin2t+2C\cos2t</span></p>
+<p><span class="mx">\displaystyle y_p''=-4B\cos2t-4C\sin2t</span></p>
+<p><span class="mx">\displaystyle y_p'''=8B\sin2t-8C\cos2t</span></p>
+<p><span class="mx">\displaystyle y_p^{(4)}=16B\cos2t+16C\sin2t</span></p>
+</div>
+<b>Adım 4 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle A+(16B-8B+B)\cos2t+(16C-8C+C)\sin2t=3+\cos2t</span></p><p class="ger">← <span class="mx">2y_p''=-8B\cos2t-8C\sin2t</span></p>
+<p><span class="mx">\displaystyle A=3,\qquad 9B=1\Rightarrow B=\frac19,\qquad 9C=0\Rightarrow C=0</span></p>
+</div>
+<b>Adım 5 — General solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=y_c+y_p</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2t)\cos t+(c_3+c_4t)\sin t+3+\frac19\cos2t</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">UC yöntemi · çakışma (rezonans)</span></div>
+<p>Find the general solution of <span class="mx">y''-9y'+20y=e^{5x}(4x+1)</span> by the method of undetermined coefficients.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">m=5</span> kök ve sağ tarafta <span class="mx">e^{5x}</span> var: UC kümesinin tamamını <span class="mx">x</span> ile çarp.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-9m+20=(m-4)(m-5)=0\ \Rightarrow\ m=4,\ 5</span></p>
+<p><span class="mx">\displaystyle y_c=c_1e^{4x}+c_2e^{5x}</span></p>
+</div>
+<b>Adım 2 — UC set and modification <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle S=\{xe^{5x},\,e^{5x}\}</span></p><p class="ger">← <span class="mx">xe^{5x}</span> ve türevlerinden çıkan fonksiyonlar</p>
+<p><span class="mx">\displaystyle e^{5x}\ \text{is in }y_c\ \Rightarrow\ S'=\{x^2e^{5x},\,xe^{5x}\}</span></p><p class="ger">← kümenin tamamı <span class="mx">x</span> ile çarpılır</p>
+<p><span class="mx">\displaystyle y_p=(Ax^2+Bx)e^{5x}</span></p>
+</div>
+<b>Adım 3 — Derivatives <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p'=(2Ax+B)e^{5x}+5(Ax^2+Bx)e^{5x}</span></p>
+<p><span class="mx">\displaystyle y_p''=2Ae^{5x}+10(2Ax+B)e^{5x}+25(Ax^2+Bx)e^{5x}</span></p><p class="ger">← <span class="mx">(ue^{5x})''=(u''+10u'+25u)e^{5x}</span></p>
+</div>
+<b>Adım 4 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[2A+10(2Ax+B)+25u-9(2Ax+B)-45u+20u\Big]e^{5x}=(4x+1)e^{5x}</span></p><p class="ger">← <span class="mx">u=Ax^2+Bx</span>; <span class="mx">25-45+20=0</span></p>
+<p><span class="mx">\displaystyle 2A+(2Ax+B)=4x+1</span></p>
+<p><span class="mx">\displaystyle 2A=4\Rightarrow A=2,\qquad 2A+B=1\Rightarrow B=-3</span></p>
+</div>
+<b>Adım 5 — General solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=(2x^2-3x)e^{5x}</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^{4x}+c_2e^{5x}+(2x^2-3x)e^{5x}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-5" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi · değişken değiştirmeli integral</span></div>
+<p>Find the general solution of <span class="mx">y''-3y'+2y=\sin(e^{-x})</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\sin(e^{-x})</span>'in türevleri bitmez: UC olmaz, parametrelerin değişimi (variation of parameters) gerekir. İntegrallerde <span class="mx">w=e^{-x}</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-3m+2=(m-1)(m-2)=0,\qquad y_c=c_1e^x+c_2e^{2x}</span></p>
+</div>
+<b>Adım 2 — System for <span class="mx">v_1',v_2'</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'e^{2x}=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+2v_2'e^{2x}=\sin(e^{-x})</span></p><p class="ger">← <span class="mx">y''</span>'nin katsayısı <span class="mx">1</span>: <span class="mx">F=\sin(e^{-x})</span></p>
+</div>
+<b>Adım 3 — Solve the system <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'e^{2x}=\sin(e^{-x})\ \Rightarrow\ v_2'=e^{-2x}\sin(e^{-x})</span></p><p class="ger">← ikinciden birinciyi çıkar</p>
+<p><span class="mx">\displaystyle v_1'=-v_2'e^{x}=-e^{-x}\sin(e^{-x})</span></p><p class="ger">← birinci denklemden</p>
+</div>
+<b>Adım 4 — Integrate <span class="mx">v_1</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle w=e^{-x},\ dw=-e^{-x}dx:\quad v_1=\int\sin w\,dw=-\cos w=-\cos(e^{-x})</span></p>
+</div>
+<b>Adım 5 — Integrate <span class="mx">v_2</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\int e^{-x}\sin(e^{-x})\,e^{-x}dx=-\int w\sin w\,dw</span></p><p class="ger">← <span class="mx">e^{-x}dx=-dw</span></p>
+<p><span class="mx">\displaystyle \int w\sin w\,dw=-w\cos w+\int\cos w\,dw=-w\cos w+\sin w</span></p><p class="ger">← kısmi: <span class="mx">u=w</span>, <span class="mx">dv=\sin w\,dw</span></p>
+<p><span class="mx">\displaystyle v_2=w\cos w-\sin w=e^{-x}\cos(e^{-x})-\sin(e^{-x})</span></p>
+</div>
+<b>Adım 6 — Particular solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=v_1e^x+v_2e^{2x}</span></p>
+<p><span class="mx">\displaystyle =-e^x\cos(e^{-x})+e^{x}\cos(e^{-x})-e^{2x}\sin(e^{-x})</span></p><p class="ger">← <span class="mx">e^{2x}e^{-x}=e^x</span>; kosinüsler gider</p>
+<p><span class="mx">\displaystyle y_p=-e^{2x}\sin(e^{-x})</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^x+c_2e^{2x}-e^{2x}\sin(e^{-x})</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-6" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Parametrelerin değişimi · çift kök</span></div>
+<p>Solve <span class="mx">y''-2y'+y=\dfrac{e^x}{x}</span>, <span class="mx">x\gt0</span>, by variation of parameters.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\frac{e^x}x</span> UC fonksiyonu değil. Çift kök <span class="mx">m=1</span>: <span class="mx">y_1=e^x</span>, <span class="mx">y_2=xe^x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+1=(m-1)^2=0,\qquad y_c=c_1e^x+c_2xe^x</span></p>
+</div>
+<b>Adım 2 — System <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'xe^x=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'(e^x+xe^x)=\frac{e^x}x</span></p><p class="ger">← <span class="mx">(xe^x)'=e^x+xe^x</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad v_1'+(1+x)v_2'=\frac1x</span></p><p class="ger">← <span class="mx">e^x\neq0</span> ile bölündü</p>
+</div>
+<b>Adım 3 — Solve and integrate <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac1x\ \Rightarrow\ v_2=\ln x</span></p><p class="ger">← ikinciden birinciyi çıkar; <span class="mx">x\gt0</span></p>
+<p><span class="mx">\displaystyle v_1'=-xv_2'=-1\ \Rightarrow\ v_1=-x</span></p>
+</div>
+<b>Adım 4 — Solution <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=-xe^x+(\ln x)\,xe^x</span></p>
+<p><span class="mx">\displaystyle y=c_1e^x+c_2xe^x-xe^x+xe^x\ln x</span></p><p class="ger">← <span class="mx">-xe^x</span>, <span class="mx">c_2xe^x</span>'in içine alınabilir</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2x)e^x+xe^x\ln x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-7" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi · kısmi integrasyon</span></div>
+<p>Solve <span class="mx">y''+2y'+y=\dfrac1{e^x}\ln x</span> by variation of parameters.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-7-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">F=e^{-x}\ln x</span>, <span class="mx">x\gt0</span>. Çift kök <span class="mx">m=-1</span>. Üstel sadeleşir, geriye <span class="mx">\int\ln x\,dx</span> ve <span class="mx">\int x\ln x\,dx</span> kalır.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+2m+1=(m+1)^2=0,\qquad y_c=c_1e^{-x}+c_2xe^{-x}</span></p>
+</div>
+<b>Adım 2 — System <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^{-x}+v_2'xe^{-x}=0</span></p>
+<p><span class="mx">\displaystyle -v_1'e^{-x}+v_2'(1-x)e^{-x}=e^{-x}\ln x</span></p><p class="ger">← <span class="mx">(xe^{-x})'=(1-x)e^{-x}</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad -v_1'+(1-x)v_2'=\ln x</span></p><p class="ger">← <span class="mx">e^{-x}</span> sadeleşti</p>
+</div>
+<b>Adım 3 — Solve <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\ln x</span></p><p class="ger">← iki denklemi topla: <span class="mx">x+(1-x)=1</span></p>
+<p><span class="mx">\displaystyle v_1'=-x\ln x</span></p>
+</div>
+<b>Adım 4 — Integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x</span></p><p class="ger">← <span class="mx">u=\ln x</span>, <span class="mx">dv=dx</span></p>
+<p><span class="mx">\displaystyle \int x\ln x\,dx=\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx=\frac{x^2}2\ln x-\frac{x^2}4</span></p>
+<p><span class="mx">\displaystyle v_1=-\frac{x^2}2\ln x+\frac{x^2}4</span></p>
+</div>
+<b>Adım 5 — Particular solution <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=e^{-x}\Big[-\frac{x^2}2\ln x+\frac{x^2}4+x(x\ln x-x)\Big]</span></p>
+<p><span class="mx">\displaystyle =e^{-x}\Big[\frac{x^2}2\ln x-\frac34x^2\Big]</span></p><p class="ger">← <span class="mx">-\frac12+1=\frac12</span> ve <span class="mx">\frac14-1=-\frac34</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-x}\Big(c_1+c_2x+\frac{x^2}2\ln x-\frac34x^2\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-8" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Parametrelerin değişimi · arctan</span></div>
+<p>Find the general solution of <span class="mx">y''-2y'+y=\dfrac{e^x}{1+x^2}</span> by variation of parameters.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-8-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çift kök <span class="mx">m=1</span>. Üsteller sadeleşince iki kolay integral kalır: <span class="mx">\arctan</span> ve <span class="mx">\ln</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)^2=0,\qquad y_c=(c_1+c_2x)e^x</span></p>
+</div>
+<b>Adım 2 — System <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'xe^x=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'(1+x)e^x=\frac{e^x}{1+x^2}</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad v_1'+(1+x)v_2'=\frac1{1+x^2}</span></p>
+</div>
+<b>Adım 3 — Solve <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac1{1+x^2},\qquad v_1'=-\frac x{1+x^2}</span></p><p class="ger">← çıkar, sonra birinciye koy</p>
+</div>
+<b>Adım 4 — Integrate <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\arctan x</span></p>
+<p><span class="mx">\displaystyle v_1=-\frac12\int\frac{2x}{1+x^2}dx=-\frac12\ln(1+x^2)</span></p><p class="ger">← pay, paydanın türevinin yarısı; <span class="mx">1+x^2\gt0</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=v_1e^x+v_2xe^x=e^x\Big(x\arctan x-\frac12\ln(1+x^2)\Big)</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2x)e^x+e^x\Big(x\arctan x-\frac12\ln(1+x^2)\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf4-9" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Teori · Wronskian ile lineer bağımsızlık</span></div>
+<p>Let <span class="mx">a_0,a_1,a_2</span> be continuous on <span class="mx">a\le x\le b</span> with <span class="mx">a_0(x)\neq0</span> there, and let <span class="mx">f_1,f_2</span> be linearly independent solutions of <span class="mx">a_0(x)y''+a_1(x)y'+a_2(x)y=0</span>. Let <span class="mx">A_1,A_2,B_1,B_2</span> be constants with <span class="mx">A_1B_2-A_2B_1\neq0</span>. Show that the solutions <span class="mx">A_1f_1+A_2f_2</span> and <span class="mx">B_1f_1+B_2f_2</span> are also linearly independent on <span class="mx">a\le x\le b</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf4-9-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çözümler için bağımsızlık <span class="mx">\iff</span> Wronskian <span class="mx">\neq0</span>. Yeni Wronskian'ın, eskisinin <span class="mx">(A_1B_2-A_2B_1)</span> katı olduğunu göster.</p></div>
+<div class="steps alt"><b>Adım 1 — They are solutions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle u=A_1f_1+A_2f_2,\qquad v=B_1f_1+B_2f_2</span></p><p class="ger">← lineer homojen denklemin çözümlerinin lineer birleşimi de çözümdür</p>
+</div>
+<b>Adım 2 — Wronskian of <span class="mx">f_1,f_2</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle W(f_1,f_2)=f_1f_2'-f_1'f_2\neq0\ \text{on }[a,b]</span></p><p class="ger">← <span class="mx">f_1,f_2</span> bağımsız çözümler</p>
+</div>
+<b>Adım 3 — Wronskian of <span class="mx">u,v</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle W(u,v)=uv'-u'v</span></p>
+<p><span class="mx">\displaystyle =(A_1f_1+A_2f_2)(B_1f_1'+B_2f_2')-(A_1f_1'+A_2f_2')(B_1f_1+B_2f_2)</span></p>
+</div>
+<b>Adım 4 — Expand <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle =A_1B_1f_1f_1'+A_1B_2f_1f_2'+A_2B_1f_2f_1'+A_2B_2f_2f_2'-A_1B_1f_1'f_1-A_1B_2f_1'f_2-A_2B_1f_2'f_1-A_2B_2f_2'f_2</span></p>
+<p><span class="mx">\displaystyle =A_1B_2(f_1f_2'-f_1'f_2)-A_2B_1(f_1f_2'-f_1'f_2)</span></p><p class="ger">← <span class="mx">A_1B_1</span> ve <span class="mx">A_2B_2</span>'li terimler birbirini götürür</p>
+</div>
+<b>Adım 5 — Factor <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle W(u,v)=(A_1B_2-A_2B_1)\,W(f_1,f_2)</span></p>
+</div>
+<b>Adım 6 — Conclusion <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle A_1B_2-A_2B_1\neq0,\ W(f_1,f_2)\neq0\ \Rightarrow\ W(u,v)\neq0</span></p><p class="ger">← iki sıfırdan farklı sayının çarpımı; Wronskian teoreminden <span class="mx">u,v</span> bağımsız <span class="mx">\blacksquare</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle W(A_1f_1+A_2f_2,\ B_1f_1+B_2f_2)=(A_1B_2-A_2B_1)\,W(f_1,f_2)\neq0</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf5-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler + parametrelerin değişimi</span></div>
+<p>Find the general solution of <span class="mx">x\dfrac{d^2y}{dx^2}+\dfrac{dy}{dx}+\dfrac yx=\dfrac1{x\sin(\ln x)}</span>, <span class="mx">x\gt0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf5-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> ile çarpınca Cauchy–Euler denklemi olur. <span class="mx">x=e^t</span> dönüşümünden sonra sağ taraf <span class="mx">\frac1{\sin t}</span>: UC değil, parametrelerin değişimi.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+xy'+y=\frac1{\sin(\ln x)}</span></p><p class="ger">← iki taraf <span class="mx">x</span> ile çarpıldı</p>
+</div>
+<b>Adım 2 — Change of variable <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t,\ t=\ln x:\quad xy'=\frac{dy}{dt},\qquad x^2y''=\frac{d^2y}{dt^2}-\frac{dy}{dt}</span></p>
+<p><span class="mx">\displaystyle \frac{d^2y}{dt^2}-\frac{dy}{dt}+\frac{dy}{dt}+y=\frac1{\sin t}\ \Rightarrow\ \frac{d^2y}{dt^2}+y=\frac1{\sin t}</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+1=0,\ m=\pm i:\quad y_c=c_1\cos t+c_2\sin t</span></p>
+</div>
+<b>Adım 4 — System <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'\cos t+v_2'\sin t=0</span></p>
+<p><span class="mx">\displaystyle -v_1'\sin t+v_2'\cos t=\frac1{\sin t}</span></p>
+<p><span class="mx">\displaystyle W=\begin{vmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{vmatrix}=\cos^2t+\sin^2t=1</span></p>
+</div>
+<b>Adım 5 — Cramer's rule <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'=\begin{vmatrix}0&amp;\sin t\\ \frac1{\sin t}&amp;\cos t\end{vmatrix}=0-\sin t\cdot\frac1{\sin t}=-1\ \Rightarrow\ v_1=-t</span></p><p class="ger">← eksi işaretine dikkat</p>
+<p><span class="mx">\displaystyle v_2'=\begin{vmatrix}\cos t&amp;0\\-\sin t&amp;\frac1{\sin t}\end{vmatrix}=\frac{\cos t}{\sin t}\ \Rightarrow\ v_2=\ln|\sin t|</span></p>
+</div>
+<b>Adım 6 — Solution in <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=-t\cos t+\sin t\,\ln|\sin t|</span></p>
+<p><span class="mx">\displaystyle t=\ln x</span></p><p class="ger">← geri dön</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1\cos(\ln x)+c_2\sin(\ln x)-\ln x\,\cos(\ln x)+\sin(\ln x)\,\ln|\sin(\ln x)|</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf5-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler + UC · iki ayrı çakışma</span></div>
+<p>Find the general solution of <span class="mx">xy''+2y'=\dfrac{4\ln x}{x^2}+\dfrac{3\ln x}{x}</span>, <span class="mx">x\gt0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf5-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> ile çarp, <span class="mx">x=e^t</span> koy: sağ taraf <span class="mx">4te^{-t}+3t</span> olur. İki parça da köklerle (<span class="mx">0</span> ve <span class="mx">-1</span>) çakışır; süperpozisyonla ayrı ayrı çöz.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+2xy'=\frac{4\ln x}x+3\ln x</span></p>
+</div>
+<b>Adım 2 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t:\quad (\ddot y-\dot y)+2\dot y=4te^{-t}+3t</span></p><p class="ger">← <span class="mx">\ln x=t</span>, <span class="mx">\frac1x=e^{-t}</span>; nokta <span class="mx">=\frac{d}{dt}</span></p>
+<p><span class="mx">\displaystyle \ddot y+\dot y=4te^{-t}+3t</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+m=m(m+1)=0,\qquad y_c=c_1+c_2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Part 1: <span class="mx">4te^{-t}</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=(at^2+bt)e^{-t}</span></p><p class="ger">← küme <span class="mx">\{te^{-t},e^{-t}\}</span>; <span class="mx">e^{-t}</span> çözüm olduğu için <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle u=at^2+bt:\quad \dot y_{p1}=(\dot u-u)e^{-t},\quad \ddot y_{p1}=(\ddot u-2\dot u+u)e^{-t}</span></p>
+<p><span class="mx">\displaystyle \ddot y_{p1}+\dot y_{p1}=(\ddot u-\dot u)e^{-t}=4te^{-t}</span></p>
+<p><span class="mx">\displaystyle 2a-(2at+b)=4t\ \Rightarrow\ a=-2,\ b=2a=-4</span></p>
+</div>
+<b>Adım 5 — Part 2: <span class="mx">3t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=At^2+Bt</span></p><p class="ger">← küme <span class="mx">\{t,1\}</span>; <span class="mx">1</span> çözüm olduğu için <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle 2A+2At+B=3t\ \Rightarrow\ A=\frac32,\ B=-2A=-3</span></p>
+</div>
+<b>Adım 6 — Back to <span class="mx">x</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-t}-(2t^2+4t)e^{-t}+\frac32t^2-3t</span></p><p class="ger">← <span class="mx">t=\ln x</span>, <span class="mx">e^{-t}=\frac1x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1+\frac{c_2}x-\frac{2(\ln x)^2+4\ln x}x+\frac32(\ln x)^2-3\ln x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf5-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler · iki yolla</span></div>
+<p>Find the general solution of <span class="mx">x^3y''+2x^2y'=-1</span>, <span class="mx">x\gt0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf5-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span>'e bölünce Cauchy–Euler. Aynı zamanda <span class="mx">y</span> eksik: <span class="mx">y'=p</span> ile de çözülür. İkinci yol iyi bir denetimdir.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+2xy'=-\frac1x</span></p><p class="ger">← <span class="mx">x</span>'e bölündü</p>
+</div>
+<b>Adım 2 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t:\quad (\ddot y-\dot y)+2\dot y=-e^{-t}\ \Rightarrow\ \ddot y+\dot y=-e^{-t}</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m(m+1)=0,\qquad y_c=c_1+c_2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Particular solution <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=Kte^{-t}</span></p><p class="ger">← <span class="mx">e^{-t}</span> çözüm: <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle \dot y_p=K(1-t)e^{-t},\qquad \ddot y_p=K(t-2)e^{-t}</span></p>
+<p><span class="mx">\displaystyle K\big[(t-2)+(1-t)\big]e^{-t}=-Ke^{-t}=-e^{-t}\ \Rightarrow\ K=1</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-t}+te^{-t}=c_1+\frac{c_2}x+\frac{\ln x}x</span></p>
+</div>
+<b>Adım 6 — Second way: <span class="mx">y</span> is missing <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p:\quad x^2p'+2xp=(x^2p)'=-\frac1x</span></p><p class="ger">← sol taraf çarpımın türevi</p>
+<p><span class="mx">\displaystyle x^2p=-\ln x+k\ \Rightarrow\ y'=\frac{k-\ln x}{x^2}</span></p><p class="ger">← <span class="mx">\left(\frac{\ln x}x\right)'=\frac{1-\ln x}{x^2}</span> olduğundan aynı aile ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1+\frac{c_2}{x}+\frac{\ln x}{x}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf5-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler + UC · süperpozisyon</span></div>
+<p>Find the general solution of <span class="mx">x^2y''-2xy'+2y=3x^2+\ln x</span>, <span class="mx">x\gt0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf5-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x=e^t</span>: sağ taraf <span class="mx">3e^{2t}+t</span>. <span class="mx">e^{2t}</span> kökle çakışır, <span class="mx">t</span> çakışmaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (\ddot y-\dot y)-2\dot y+2y=3e^{2t}+t\ \Rightarrow\ \ddot y-3\dot y+2y=3e^{2t}+t</span></p><p class="ger">← <span class="mx">x^2=e^{2t}</span>, <span class="mx">\ln x=t</span></p>
+</div>
+<b>Adım 2 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-3m+2=(m-1)(m-2)=0,\qquad y_c=c_1e^t+c_2e^{2t}</span></p>
+</div>
+<b>Adım 3 — Part 1: <span class="mx">3e^{2t}</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=Ate^{2t}</span></p><p class="ger">← <span class="mx">e^{2t}</span> çözüm: <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle \dot y_{p1}=A(1+2t)e^{2t},\qquad \ddot y_{p1}=A(4+4t)e^{2t}</span></p>
+<p><span class="mx">\displaystyle A\big[4+4t-3-6t+2t\big]e^{2t}=Ae^{2t}=3e^{2t}\ \Rightarrow\ A=3</span></p>
+</div>
+<b>Adım 4 — Part 2: <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=Bt+C:\quad 0-3B+2Bt+2C=t</span></p>
+<p><span class="mx">\displaystyle 2B=1\Rightarrow B=\frac12,\qquad 2C=3B\Rightarrow C=\frac34</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1e^t+c_2e^{2t}+3te^{2t}+\frac12t+\frac34</span></p><p class="ger">← <span class="mx">e^t=x</span>, <span class="mx">e^{2t}=x^2</span>, <span class="mx">t=\ln x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1x+c_2x^2+3x^2\ln x+\frac12\ln x+\frac34</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Clairaut · genel ve tekil çözüm</span></div>
+<p>Solve <span class="mx">x(y')^2+(x-y)y'+1-y=0</span>. Find the general and the singular solutions.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Denklemi <span class="mx">y</span> için çöz: <span class="mx">y=xy'+f(y')</span> biçimi çıkarsa Clairaut'dur. Türevle; <span class="mx">p'=0</span> genel, öteki çarpan tekil çözümü verir.</p></div>
+<div class="steps alt"><b>Adım 1 — Recognise the type <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p:\quad xp^2+xp-yp+1-y=0</span></p>
+<p><span class="mx">\displaystyle xp(p+1)+1=y(p+1)</span></p><p class="ger">← <span class="mx">y</span>'li terimler bir yana</p>
+<p><span class="mx">\displaystyle y=xp+\frac1{p+1}</span></p><p class="ger">← <span class="mx">p=-1</span> olsa <span class="mx">1=0</span> çıkardı; bu yüzden <span class="mx">p+1\neq0</span></p>
+</div>
+<b>Adım 2 — Differentiate with respect to <span class="mx">x</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle p=p+xp'-\frac{p'}{(p+1)^2}</span></p><p class="ger">← <span class="mx">y'=p</span>; <span class="mx">\left(\frac1{p+1}\right)'=-\frac{p'}{(p+1)^2}</span></p>
+<p><span class="mx">\displaystyle p'\Big(x-\frac1{(p+1)^2}\Big)=0</span></p>
+</div>
+<b>Adım 3 — General solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle p'=0\ \Rightarrow\ p=c\ \Rightarrow\ y=cx+\frac1{c+1},\quad c\neq-1</span></p>
+</div>
+<b>Adım 4 — Singular solution in parametric form <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=\frac1{(p+1)^2}</span></p>
+<p><span class="mx">\displaystyle y=\frac p{(p+1)^2}+\frac1{p+1}=\frac{2p+1}{(p+1)^2}</span></p>
+</div>
+<b>Adım 5 — Eliminate <span class="mx">p</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x+y=\frac{1+2p+1}{(p+1)^2}=\frac{2(p+1)}{(p+1)^2}=\frac2{p+1}</span></p>
+<p><span class="mx">\displaystyle (x+y)^2=\frac4{(p+1)^2}=4x</span></p><p class="ger">← <span class="mx">\frac1{(p+1)^2}=x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{general: }y=cx+\frac1{c+1}\qquad\text{singular: }(x+y)^2=4x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Eğri ailesi + ayrılabilir başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Find the differential equation of the family of curves <span class="mx">y=\dfrac1{c+x^2}</span>, <span class="mx">c\in\mathbb R^+</span>.</p><p><strong>(b)</strong> Solve the initial value problem <span class="mx">(e^{-2y}-y)\cos x\,dy=e^y\sin(2x)\,dx</span>, <span class="mx">y(0)=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) Bir sabit var, bir kez türevle ve <span class="mx">c</span>'yi yok et. (b) Ayrılabilir: <span class="mx">e^y\cos x</span>'e böl, <span class="mx">\sin2x=2\sin x\cos x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Differentiate <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=(c+x^2)^{-1}\ \Rightarrow\ y'=-(c+x^2)^{-2}\cdot2x=-\frac{2x}{(c+x^2)^2}</span></p>
+</div>
+<b>Adım 2 — (a) Eliminate <span class="mx">c</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(c+x^2)^2}=y^2\ \Rightarrow\ y'=-2xy^2</span></p>
+</div>
+<b>Adım 3 — (b) Separate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{e^{-2y}-y}{e^y}dy=\frac{\sin2x}{\cos x}dx</span></p>
+<p><span class="mx">\displaystyle (e^{-3y}-ye^{-y})dy=2\sin x\,dx</span></p><p class="ger">← <span class="mx">\frac{2\sin x\cos x}{\cos x}=2\sin x</span></p>
+</div>
+<b>Adım 4 — (b) Integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \int e^{-3y}dy=-\frac13e^{-3y}</span></p>
+<p><span class="mx">\displaystyle \int ye^{-y}dy=-ye^{-y}+\int e^{-y}dy=-(y+1)e^{-y}</span></p><p class="ger">← kısmi: <span class="mx">u=y</span>, <span class="mx">dv=e^{-y}dy</span></p>
+<p><span class="mx">\displaystyle -\frac13e^{-3y}+(y+1)e^{-y}=-2\cos x+C</span></p><p class="ger">← <span class="mx">-\int ye^{-y}dy=+(y+1)e^{-y}</span></p>
+</div>
+<b>Adım 5 — (b) Initial condition <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=0,\ y=0:\quad -\frac13+1=-2+C\ \Rightarrow\ C=\frac83</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ y'=-2xy^2\qquad\text{(b)}\ (y+1)e^{-y}-\frac13e^{-3y}=\frac83-2\cos x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Riccati · özel çözüm verilmiş</span></div>
+<p>Given the particular solution <span class="mx">y_1(x)=x</span>, find the general solution of <span class="mx">(1-x^3)y'+2xy^2-x^2y-1=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y^2</span> ve <span class="mx">y</span>'siz terim var: Riccati. <span class="mx">y=x+\frac1z</span> koyunca <span class="mx">z</span> için lineer denklem kalır.</p></div>
+<div class="steps alt"><b>Adım 1 — Check <span class="mx">y_1</span> <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle (1-x^3)\cdot1+2x^3-x^3-1=0</span></p><p class="ger">← ✓</p>
+</div>
+<b>Adım 2 — Substitute <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x+\frac1z,\qquad y'=1-\frac{z'}{z^2}</span></p>
+<p><span class="mx">\displaystyle (1-x^3)\Big(1-\frac{z'}{z^2}\Big)+2x\Big(x^2+\frac{2x}z+\frac1{z^2}\Big)-x^3-\frac{x^2}z-1=0</span></p>
+</div>
+<b>Adım 3 — Simplify <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle 1-x^3+2x^3-x^3-1=0</span></p><p class="ger">← <span class="mx">z</span>'siz terimler gider: <span class="mx">y_1</span> çözüm olduğu için</p>
+<p><span class="mx">\displaystyle -(1-x^3)\frac{z'}{z^2}+\frac{4x^2-x^2}z+\frac{2x}{z^2}=0</span></p>
+<p><span class="mx">\displaystyle (x^3-1)z'+3x^2z=-2x</span></p><p class="ger">← <span class="mx">z^2</span> ile çarpıldı</p>
+</div>
+<b>Adım 4 — Solve the linear equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[(x^3-1)z\big]'=-2x</span></p><p class="ger">← <span class="mx">(x^3-1)'=3x^2</span>: sol taraf hazır çarpım türevi</p>
+<p><span class="mx">\displaystyle (x^3-1)z=c-x^2\ \Rightarrow\ z=\frac{c-x^2}{x^3-1}</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x+\frac1z</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=x+\frac{x^3-1}{c-x^2}\qquad\text{(and }y=x\text{)}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Homojene indirgeme · kesişen doğrular</span></div>
+<p>Transform <span class="mx">(x+y-1)\,dx-(x-y-1)\,dy=0</span> into a homogeneous equation and find its general solution.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Katsayılar iki doğru. Kesiştikleri noktaya öteleme (shift) yap, sabitler kaybolur; sonra <span class="mx">Y=uX</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Intersection <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x+y-1=0,\quad x-y-1=0\ \Rightarrow\ 2x=2,\ x=1,\ y=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x=X+1,\ y=Y\ \Rightarrow\ dx=dX,\ dy=dY</span></p>
+<p><span class="mx">\displaystyle (X+Y)\,dX-(X-Y)\,dY=0\ \Rightarrow\ \frac{dY}{dX}=\frac{X+Y}{X-Y}</span></p>
+</div>
+<b>Adım 3 — Substitute <span class="mx">Y=uX</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle u+X\frac{du}{dX}=\frac{1+u}{1-u}</span></p>
+<p><span class="mx">\displaystyle X\frac{du}{dX}=\frac{1+u-u+u^2}{1-u}=\frac{1+u^2}{1-u}</span></p>
+</div>
+<b>Adım 4 — Separate and integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{1-u}{1+u^2}du=\frac{dX}X\ \Rightarrow\ \Big(\frac1{1+u^2}-\frac u{1+u^2}\Big)du=\frac{dX}X</span></p>
+<p><span class="mx">\displaystyle \arctan u-\frac12\ln(1+u^2)=\ln|X|+c</span></p>
+</div>
+<b>Adım 5 — Back-substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \arctan u=\frac12\ln\big[X^2(1+u^2)\big]+c=\frac12\ln(X^2+Y^2)+c</span></p><p class="ger">← <span class="mx">X^2u^2=Y^2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \arctan\frac y{x-1}=\frac12\ln\big[(x-1)^2+y^2\big]+c</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-5" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Riccati · özel çözümü bulma</span></div>
+<p>The equation <span class="mx">y'+y^2=\dfrac2{x^2}</span> has a particular solution <span class="mx">y_1=\dfrac Ax</span>. Find the values of <span class="mx">A</span>. Using the largest of them, solve the equation by the substitution <span class="mx">y=y_1+u(x)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Önce <span class="mx">A</span>'yı yerine koyarak bul. <span class="mx">y=y_1+u</span> koyunca <span class="mx">u</span> için Bernoulli denklemi (<span class="mx">n=2</span>) çıkar, <span class="mx">z=\frac1u</span> onu lineer yapar.</p></div>
+<div class="steps alt"><b>Adım 1 — Find <span class="mx">A</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_1'=-\frac A{x^2}:\quad -\frac A{x^2}+\frac{A^2}{x^2}=\frac2{x^2}</span></p>
+<p><span class="mx">\displaystyle A^2-A-2=(A-2)(A+1)=0\ \Rightarrow\ A=2\ \text{or}\ A=-1</span></p><p class="ger">← büyüğü: <span class="mx">A=2</span></p>
+</div>
+<b>Adım 2 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\frac2x+u,\qquad y'=-\frac2{x^2}+u'</span></p>
+<p><span class="mx">\displaystyle -\frac2{x^2}+u'+\frac4{x^2}+\frac{4u}x+u^2=\frac2{x^2}\ \Rightarrow\ u'+\frac4xu=-u^2</span></p><p class="ger">← <span class="mx">\frac1{x^2}</span>'li terimler gider</p>
+</div>
+<b>Adım 3 — Bernoulli to linear <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle z=\frac1u,\quad z'=-\frac{u'}{u^2}</span></p>
+<p><span class="mx">\displaystyle \frac{u'}{u^2}+\frac4x\cdot\frac1u=-1\ \Rightarrow\ -z'+\frac4xz=-1\ \Rightarrow\ z'-\frac4xz=1</span></p>
+</div>
+<b>Adım 4 — Solve <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \lambda=e^{-\int\frac4xdx}=x^{-4}</span></p>
+<p><span class="mx">\displaystyle (x^{-4}z)'=x^{-4}\ \Rightarrow\ x^{-4}z=-\frac{x^{-3}}3+c\ \Rightarrow\ z=cx^4-\frac x3</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">y</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle u=\frac1z=\frac3{3cx^4-x}</span></p><p class="ger">← <span class="mx">k=3c</span> de</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=\frac2x+\frac3{kx^4-x}\qquad\Big(\text{and }y=\frac2x\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-6" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Bernoulli · eğimi verilen eğri</span></div>
+<p>The slope of a curve at any point <span class="mx">(x,y)</span> is <span class="mx">-\dfrac{y^2\ln x}{x^2}+\dfrac yx</span>. Find the equation of the curve passing through <span class="mx">(1,1)</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Eğim <span class="mx">=y'</span>. <span class="mx">y^2</span> sağda: Bernoulli, <span class="mx">n=2</span>, <span class="mx">z=y^{-1}</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Write the equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'-\frac1xy=-\frac{\ln x}{x^2}\,y^2</span></p>
+</div>
+<b>Adım 2 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle z=y^{1-2}=y^{-1},\qquad z'=-y^{-2}y'</span></p>
+<p><span class="mx">\displaystyle y^{-2}y'-\frac1xy^{-1}=-\frac{\ln x}{x^2}</span></p><p class="ger">← <span class="mx">y^2</span>'ye bölündü</p>
+<p><span class="mx">\displaystyle -z'-\frac1xz=-\frac{\ln x}{x^2}\ \Rightarrow\ z'+\frac1xz=\frac{\ln x}{x^2}</span></p>
+</div>
+<b>Adım 3 — Solve the linear equation <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \lambda=e^{\int\frac{dx}x}=x</span></p>
+<p><span class="mx">\displaystyle (xz)'=\frac{\ln x}x</span></p><p class="ger">← <span class="mx">x</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle xz=\int\frac{\ln x}xdx=\frac{(\ln x)^2}2+c</span></p><p class="ger">← <span class="mx">w=\ln x</span>, <span class="mx">dw=\frac{dx}x</span></p>
+</div>
+<b>Adım 4 — Use the point <span class="mx">(1,1)</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x=1,\ z=\frac11=1:\quad 1=0+c\ \Rightarrow\ c=1</span></p>
+</div>
+<b>Adım 5 — The curve <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac xy=\frac{(\ln x)^2}2+1</span></p><p class="ger">← <span class="mx">z=\frac1y</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=\frac{2x}{2+(\ln x)^2}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="cf6-7" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">İntegral çarpanı · tam denkleme çevirme</span></div>
+<p>Solve <span class="mx">(y+\ln x)\,dx-x\,dy=0</span>, <span class="mx">x\gt0</span>, by finding an integrating factor.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="cf6-7-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Tam değil. <span class="mx">\frac{M_y-N_x}N</span> yalnız <span class="mx">x</span>'e bağlıysa <span class="mx">\lambda(x)</span> vardır.</p></div>
+<div class="steps alt"><b>Adım 1 — Exactness test <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle M=y+\ln x,\ N=-x:\quad M_y=1,\ N_x=-1</span></p><p class="ger">← eşit değil: tam değil</p>
+</div>
+<b>Adım 2 — Integrating factor <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{M_y-N_x}N=\frac{1+1}{-x}=-\frac2x</span></p><p class="ger">← yalnız <span class="mx">x</span>'e bağlı ✓</p>
+<p><span class="mx">\displaystyle \lambda=e^{-\int\frac2xdx}=e^{-2\ln x}=\frac1{x^2}</span></p>
+</div>
+<b>Adım 3 — Exact equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big(\frac y{x^2}+\frac{\ln x}{x^2}\Big)dx-\frac1x\,dy=0,\qquad M_y=N_x=\frac1{x^2}</span></p><p class="ger">← tam ✓</p>
+</div>
+<b>Adım 4 — Potential function <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle f=\int-\frac1x\,dy=-\frac yx+h(x)</span></p><p class="ger">← <span class="mx">N</span>'yi <span class="mx">y</span>'ye göre integre et</p>
+<p><span class="mx">\displaystyle f_x=\frac y{x^2}+h'(x)=\frac y{x^2}+\frac{\ln x}{x^2}\ \Rightarrow\ h'=\frac{\ln x}{x^2}</span></p>
+<p><span class="mx">\displaystyle h=-\frac{\ln x}x+\int\frac1x\cdot\frac1xdx=-\frac{\ln x}x-\frac1x</span></p><p class="ger">← kısmi: <span class="mx">u=\ln x</span>, <span class="mx">dv=\frac{dx}{x^2}</span>, <span class="mx">v=-\frac1x</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle -\frac yx-\frac{\ln x}x-\frac1x=-c</span></p><p class="ger">← <span class="mx">-x</span> ile çarp</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=cx-\ln x-1</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd1-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · başlangıç değer problemi</span></div>
+<p>Consider <span class="mx">(x^2-4)y''+3xy'+y=0</span>.</p><p><strong>(a)</strong> Find the singular points. Is <span class="mx">x_0=0</span> an ordinary point, and where is a series solution about it guaranteed to converge?</p><p><strong>(b)</strong> Find the recurrence relation.</p><p><strong>(c)</strong> Write the first six terms of the solution with <span class="mx">y(0)=4</span>, <span class="mx">y'(0)=1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd1-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Üç şeyi birden ölçer: adi nokta, bağıntı, başlangıç koşulları. <span class="mx">c_0=y(0)</span>, <span class="mx">c_1=y'(0)</span>; bunları bağıntıyı bulduktan sonra koy.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Singular points <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2-4=0\iff x=\pm2</span></p><p class="ger">← baş katsayının sıfırları</p>
+<p><span class="mx">\displaystyle a_0(0)=-4\neq0\ \Rightarrow\ x_0=0\ \text{is ordinary}</span></p>
+<p><span class="mx">\displaystyle R\ge|0-(\pm2)|=2\ \Rightarrow\ |x|\lt2</span></p><p class="ger">← en yakın tekil noktaya uzaklık</p>
+</div>
+<b>Adım 2 — (b) Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^n-4\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+3\sum_{n=1}^{\infty}nc_nx^n+\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← <span class="mx">(x^2-4)</span> dağıtıldı</p>
+</div>
+<b>Adım 3 — (b) Shift <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 4\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}4(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 4 — (b) Recurrence relation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[n(n-1)+3n+1\big]c_n-4(n+2)(n+1)c_{n+2}=0</span></p>
+<p><span class="mx">\displaystyle n(n-1)+3n+1=(n+1)^2</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)^2}{4(n+2)(n+1)}c_n=\frac{n+1}{4(n+2)}\,c_n,\quad n\ge0</span></p>
+</div>
+<b>Adım 5 — (c) Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=y(0)=4,\qquad c_1=y'(0)=1</span></p>
+<p><span class="mx">\displaystyle c_2=\frac1{4\cdot2}c_0=\frac12,\qquad c_3=\frac2{4\cdot3}c_1=\frac16</span></p><p class="ger">← <span class="mx">n=0</span> ve <span class="mx">n=1</span></p>
+<p><span class="mx">\displaystyle c_4=\frac3{4\cdot4}c_2=\frac3{32},\qquad c_5=\frac4{4\cdot5}c_3=\frac1{30}</span></p><p class="ger">← <span class="mx">n=2</span> ve <span class="mx">n=3</span></p>
+</div>
+<b>Adım 6 — (c) Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+c_2x^2+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=4+x+\frac12x^2+\frac16x^3+\frac3{32}x^4+\frac1{30}x^5+\cdots,\qquad|x|\lt2</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd1-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · çakışan sağ taraf</span></div>
+<p>Solve the initial value problem <span class="mx">y''-4y'+4y=12t^2e^{2t}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=3</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd1-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sol taraf <span class="mx">(s-2)^2</span>, sağ taraf <span class="mx">(s-2)^3</span> paydalı. Her terimi <span class="mx">s-2</span>'nin kuvveti olarak yaz; basit kesir gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform the right-hand side <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t^2\}=\frac2{s^3}\ \Rightarrow\ \mathcal L\{12t^2e^{2t}\}=\frac{24}{(s-2)^3}</span></p><p class="ger">← <span class="mx">e^{2t}</span>: <span class="mx">s\to s-2</span>; <span class="mx">12\cdot2=24</span></p>
+</div>
+<b>Adım 2 — Transform the equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]-4\big[sY-y(0)\big]+4Y=\frac{24}{(s-2)^3}</span></p>
+<p><span class="mx">\displaystyle s^2Y-s-3-4sY+4+4Y=\frac{24}{(s-2)^3}</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">Y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle (s-2)^2Y=\frac{24}{(s-2)^3}+s-1</span></p>
+<p><span class="mx">\displaystyle s-1=(s-2)+1</span></p>
+<p><span class="mx">\displaystyle Y=\frac{24}{(s-2)^5}+\frac1{s-2}+\frac1{(s-2)^2}</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{4!}{(s-2)^5}\Big\}=t^4e^{2t}</span></p><p class="ger">← <span class="mx">4!=24</span>: katsayı tam oturdu</p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{s-2}\Big\}=e^{2t},\qquad \mathcal L^{-1}\Big\{\frac1{(s-2)^2}\Big\}=te^{2t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=ue^{2t},\ u=1+t+t^4:\quad y''-4y'+4y=u''e^{2t}=12t^2e^{2t}</span></p><p class="ger">← ✓</p>
+<p><span class="mx">\displaystyle y(0)=1,\qquad y'(0)=u'(0)+2u(0)=1+2=3</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=(1+t+t^4)\,e^{2t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd1-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme + başlangıç koşulları</span></div>
+<p>Solve the system <span class="mx">x'=3x-2y</span>, <span class="mx">\ y'=2x-2y+2e^t</span> with <span class="mx">x(0)=5</span>, <span class="mx">y(0)=5</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd1-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Birinci denklemden <span class="mx">2y=3x-x'</span>. Birinciyi türevle, önce <span class="mx">y'</span>'yü sonra <span class="mx">y</span>'yi yok et. Başlangıç koşulları en son.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=3x'-2y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=3x'-4x+4y-4e^t</span></p><p class="ger">← <span class="mx">-2y'=-2(2x-2y+2e^t)</span></p>
+<p><span class="mx">\displaystyle 2y=3x-x'\ \Rightarrow\ 4y=6x-2x'</span></p>
+<p><span class="mx">\displaystyle x''=3x'-4x+6x-2x'-4e^t\ \Rightarrow\ x''-x'-2x=-4e^t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-m-2=(m-2)(m+1)=0,\quad x_c=c_1e^{2t}+c_2e^{-t}</span></p>
+<p><span class="mx">\displaystyle x_p=Ae^t:\quad A-A-2A=-4\ \Rightarrow\ A=2</span></p><p class="ger">← <span class="mx">m=1</span> kök değil</p>
+<p><span class="mx">\displaystyle x=c_1e^{2t}+c_2e^{-t}+2e^t</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=2c_1e^{2t}-c_2e^{-t}+2e^t</span></p>
+<p><span class="mx">\displaystyle y=\frac12(3x-x')=\frac12c_1e^{2t}+2c_2e^{-t}+2e^t</span></p>
+</div>
+<b>Adım 5 — Initial conditions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x(0)=c_1+c_2+2=5\ \Rightarrow\ c_1+c_2=3</span></p>
+<p><span class="mx">\displaystyle y(0)=\frac12c_1+2c_2+2=5\ \Rightarrow\ c_1+4c_2=6</span></p>
+<p><span class="mx">\displaystyle 3c_2=3\ \Rightarrow\ c_2=1,\ c_1=2</span></p><p class="ger">← ikinciden birinciyi çıkar</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=2e^{2t}+e^{-t}+2e^t,\qquad y=e^{2t}+2e^{-t}+2e^t</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd1-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">x eksik · genel çözüm + başlangıç koşulu</span></div>
+<p>Consider <span class="mx">yy''=(y')^2+(y')^3</span>, <span class="mx">y\gt0</span>.</p><p><strong>(a)</strong> Find the nonconstant solutions.</p><p><strong>(b)</strong> Find the solution with <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd1-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> görünmüyor: <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\frac{dp}{dy}</span>. <span class="mx">p</span>'ye ve <span class="mx">1+p</span>'ye bölerken kaybolan çözümleri not et.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Reduce the order <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y\,p\frac{dp}{dy}=p^2+p^3</span></p><p class="ger">← <span class="mx">y''=p\frac{dp}{dy}</span></p>
+<p><span class="mx">\displaystyle y\frac{dp}{dy}=p(1+p)</span></p><p class="ger">← <span class="mx">p\neq0</span> için; <span class="mx">p=0</span> sabit çözümleri verir</p>
+</div>
+<b>Adım 2 — (a) Separate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dp}{p(1+p)}=\frac{dy}y,\qquad \frac1{p(1+p)}=\frac1p-\frac1{1+p}</span></p>
+<p><span class="mx">\displaystyle \ln\Big|\frac p{1+p}\Big|=\ln y+k\ \Rightarrow\ \frac p{1+p}=c_1y</span></p>
+</div>
+<b>Adım 3 — (a) Solve for <span class="mx">p</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle p=c_1y+c_1yp\ \Rightarrow\ p=\frac{c_1y}{1-c_1y}</span></p>
+</div>
+<b>Adım 4 — (a) Second integration <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dy}{dx}=\frac{c_1y}{1-c_1y}\ \Rightarrow\ \Big(\frac1{c_1y}-1\Big)dy=dx</span></p>
+<p><span class="mx">\displaystyle \frac1{c_1}\ln y-y=x+c_2</span></p>
+<p><span class="mx">\displaystyle p=-1:\quad y=-x+c</span></p><p class="ger">← <span class="mx">1+p=0</span> ile kaybolan çözüm: <span class="mx">y''=0</span> ve <span class="mx">1-1=0</span> ✓</p>
+</div>
+<b>Adım 5 — (b) Initial conditions <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=0,\ y=1,\ p=1:\quad c_1=\frac{1}{1+1}=\frac12</span></p><p class="ger">← <span class="mx">\frac p{1+p}=c_1y</span> içinde</p>
+<p><span class="mx">\displaystyle 2\ln1-1=0+c_2\ \Rightarrow\ c_2=-1</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac1{c_1}\ln y-y=x+c_2,\ \ y=c-x\qquad\text{(b)}\ 2\ln y-y=x-1</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd2-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · sıfırdan farklı nokta</span></div>
+<p>Consider <span class="mx">y''-xy'-y=0</span> with <span class="mx">y(1)=2</span>, <span class="mx">y'(1)=0</span>.</p><p><strong>(a)</strong> About which point should the series be written, and why?</p><p><strong>(b)</strong> Find the recurrence relation.</p><p><strong>(c)</strong> Find the solution up to the fifth-degree term.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd2-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Koşullar <span class="mx">x=1</span>'de: seri <span class="mx">(x-1)</span>'in kuvvetlerinde olmalı. <span class="mx">t=x-1</span> koy; denklemdeki <span class="mx">x</span> de <span class="mx">t+1</span> olur (en çok unutulan yer).</p></div>
+<div class="steps alt"><b>Adım 1 — (a) The point <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_n(x-1)^n\ \Rightarrow\ y(1)=c_0,\ y'(1)=c_1</span></p><p class="ger">← yalnız bu merkezde koşullar doğrudan <span class="mx">c_0,c_1</span>'i verir</p>
+<p><span class="mx">\displaystyle a_0(x)=1</span></p><p class="ger">← hiç sıfır değil: <span class="mx">x_0=1</span> adi nokta, seri her <span class="mx">x</span> için yakınsar</p>
+</div>
+<b>Adım 2 — (b) Change of variable <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle t=x-1,\ x=t+1,\quad \frac{dy}{dx}=\frac{dy}{dt}</span></p>
+<p><span class="mx">\displaystyle y''-(t+1)y'-y=0</span></p>
+</div>
+<b>Adım 3 — (b) Substitute and shift <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nt^{n-2}-\sum_{n=1}^{\infty}nc_nt^n-\sum_{n=1}^{\infty}nc_nt^{n-1}-\sum_{n=0}^{\infty}c_nt^n=0</span></p><p class="ger">← <span class="mx">(t+1)y'=ty'+y'</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[(n+2)(n+1)c_{n+2}-nc_n-(n+1)c_{n+1}-c_n\Big]t^n=0</span></p><p class="ger">← birinci toplam <span class="mx">n\to n+2</span>, üçüncü <span class="mx">n\to n+1</span></p>
+</div>
+<b>Adım 4 — (b) Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}=(n+1)c_{n+1}+(n+1)c_n</span></p><p class="ger">← <span class="mx">nc_n+c_n=(n+1)c_n</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{c_{n+1}+c_n}{n+2},\qquad n\ge0</span></p>
+</div>
+<b>Adım 5 — (c) Coefficients <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=2,\ c_1=0</span></p>
+<p><span class="mx">\displaystyle c_2=\frac{0+2}2=1,\qquad c_3=\frac{1+0}3=\frac13</span></p>
+<p><span class="mx">\displaystyle c_4=\frac{\frac13+1}4=\frac13,\qquad c_5=\frac{\frac13+\frac13}5=\frac2{15}</span></p>
+</div>
+<b>Adım 6 — (c) Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle t=x-1</span></p><p class="ger">← geri yaz</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=2+(x-1)^2+\frac13(x-1)^3+\frac13(x-1)^4+\frac2{15}(x-1)^5+\cdots</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd2-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · özellikler + başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Find <span class="mx">\mathcal L\{te^{-2t}\sin3t\}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y''+2y'+5y=8e^t</span>, <span class="mx">y(0)=3</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd2-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İki özellik üst üste: önce <span class="mx">t</span> ile çarpma (türev), sonra <span class="mx">e^{-2t}</span> (kaydırma). (b) Basit kesir ve tam kareye tamamlama.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Multiplication by <span class="mx">t</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{\sin3t\}=\frac3{s^2+9}</span></p>
+<p><span class="mx">\displaystyle \mathcal L\{t\sin3t\}=-\frac{d}{ds}\Big[3(s^2+9)^{-1}\Big]=\frac{6s}{(s^2+9)^2}</span></p><p class="ger">← <span class="mx">-3\cdot(-1)(s^2+9)^{-2}\cdot2s</span></p>
+</div>
+<b>Adım 2 — (a) Translation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{te^{-2t}\sin3t\}=\frac{6(s+2)}{\big[(s+2)^2+9\big]^2}</span></p><p class="ger">← her <span class="mx">s</span> yerine <span class="mx">s+2</span>, payda ve payda</p>
+</div>
+<b>Adım 3 — (b) Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-3s-0\big]+2\big[sY-3\big]+5Y=\frac8{s-1}</span></p>
+<p><span class="mx">\displaystyle (s^2+2s+5)Y=\frac8{s-1}+3s+6</span></p>
+</div>
+<b>Adım 4 — (b) Partial fractions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac8{(s-1)(s^2+2s+5)}=\frac A{s-1}+\frac{Bs+C}{s^2+2s+5}</span></p>
+<p><span class="mx">\displaystyle 8=A(s^2+2s+5)+(Bs+C)(s-1)</span></p>
+<p><span class="mx">\displaystyle s=1:\ 8=8A\Rightarrow A=1;\quad s^2:\ A+B=0\Rightarrow B=-1;\quad s^0:\ 5A-C=8\Rightarrow C=-3</span></p>
+</div>
+<b>Adım 5 — (b) Combine <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac1{s-1}+\frac{-s-3+3s+6}{s^2+2s+5}=\frac1{s-1}+\frac{2s+3}{(s+1)^2+4}</span></p>
+<p><span class="mx">\displaystyle 2s+3=2(s+1)+\frac12\cdot2</span></p><p class="ger">← kosinüs payı <span class="mx">s+1</span>, sinüs payı <span class="mx">2</span></p>
+</div>
+<b>Adım 6 — (b) Invert and check <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=e^t+e^{-t}\Big(2\cos2t+\frac12\sin2t\Big)</span></p>
+<p><span class="mx">\displaystyle y(0)=1+2=3,\qquad y'(0)=1-2+1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{6(s+2)}{\big[(s+2)^2+9\big]^2}\qquad\text{(b)}\ y=e^t+e^{-t}\Big(2\cos2t+\frac12\sin2t\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd2-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · determinant yöntemi, çakışma</span></div>
+<p>Solve the system <span class="mx">x'=x-y</span>, <span class="mx">\ y'=x+3y+2e^{2t}</span> by the determinant method. How many arbitrary constants must the general solution have, and why?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd2-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Operatör biçimine geçerken bütün <span class="mx">x,y</span>'leri sola al. Determinantın <span class="mx">D</span>'ye göre derecesi sabit sayısını verir. <span class="mx">e^{2t}</span> çift kökle çakışıyor: <span class="mx">t^2</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D-1)x+y=0</span></p>
+<p><span class="mx">\displaystyle -x+(D-3)y=2e^{2t}</span></p>
+</div>
+<b>Adım 2 — Determinant and number of constants <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D-1&amp;1\\-1&amp;D-3\end{vmatrix}=(D-1)(D-3)+1=D^2-4D+4=(D-2)^2</span></p>
+<p><span class="mx">\displaystyle \text{degree }2\ \Rightarrow\ \text{two constants}</span></p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta x=\begin{vmatrix}0&amp;1\\2e^{2t}&amp;D-3\end{vmatrix}=(D-3)(0)-2e^{2t}=-2e^{2t}</span></p>
+<p><span class="mx">\displaystyle (D-2)^2x=-2e^{2t}</span></p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x_c=(c_1+c_2t)e^{2t}</span></p>
+<p><span class="mx">\displaystyle x_p=At^2e^{2t}</span></p><p class="ger">← <span class="mx">e^{2t}</span> ve <span class="mx">te^{2t}</span> çözüm: <span class="mx">t^2</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle (D-2)^2(ue^{2t})=u''e^{2t}:\quad 2A=-2\ \Rightarrow\ A=-1</span></p>
+<p><span class="mx">\displaystyle x=(c_1+c_2t-t^2)e^{2t}</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">y</span> from the first equation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x-x'</span></p><p class="ger">← <span class="mx">x'=x-y</span>; <span class="mx">y</span> için yeniden sabit üretme</p>
+<p><span class="mx">\displaystyle x'=(c_2-2t)e^{2t}+2(c_1+c_2t-t^2)e^{2t}</span></p>
+<p><span class="mx">\displaystyle y=\big(-c_1-c_2-c_2t+2t+t^2\big)e^{2t}</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y'-x-3y=2e^{2t}</span></p><p class="ger">← <span class="mx">y=ve^{2t}</span>: <span class="mx">v'-v-u=(-c_2+2+2t)+(c_2-2t)=2</span> ✓ (<span class="mx">u=c_1+c_2t-t^2</span>)</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=(c_1+c_2t-t^2)e^{2t},\qquad y=\big(t^2+2t-c_1-c_2-c_2t\big)e^{2t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd2-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">y eksik · genel çözüm + başlangıç koşulu</span></div>
+<p>Consider <span class="mx">(1+x^2)y''+(y')^2+1=0</span>.</p><p><strong>(a)</strong> Find the general solution.</p><p><strong>(b)</strong> Find the solution with <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=1</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd2-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y</span> görünmüyor: <span class="mx">y'=p(x)</span>, <span class="mx">y''=p'</span>. Ayrılabilir çıkar; <span class="mx">\arctan</span>'lı sonucu <span class="mx">\tan</span> farkı formülüyle aç.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Reduce the order <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\ y''=\frac{dp}{dx}:\quad (1+x^2)\frac{dp}{dx}=-(1+p^2)</span></p>
+</div>
+<b>Adım 2 — (a) Separate and integrate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dp}{1+p^2}=-\frac{dx}{1+x^2}\ \Rightarrow\ \arctan p=-\arctan x+k</span></p>
+</div>
+<b>Adım 3 — (a) Solve for <span class="mx">p</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle p=\tan(k-\arctan x)=\frac{c_1-x}{1+c_1x}</span></p><p class="ger">← <span class="mx">\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}</span>, <span class="mx">c_1=\tan k</span></p>
+</div>
+<b>Adım 4 — (a) Integrate once more <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{c_1-x}{1+c_1x}=-\frac1{c_1}+\frac{c_1+\frac1{c_1}}{1+c_1x}</span></p><p class="ger">← polinom bölmesi, <span class="mx">c_1\neq0</span></p>
+<p><span class="mx">\displaystyle y=-\frac x{c_1}+\Big(1+\frac1{c_1^2}\Big)\ln|1+c_1x|+c_2</span></p>
+<p><span class="mx">\displaystyle c_1=0:\ p=-x\Rightarrow y=-\frac{x^2}2+c_2;\qquad k=\tfrac\pi2:\ p=\frac1x\Rightarrow y=\ln|x|+c_2</span></p><p class="ger">← formülün dışında kalan iki durum</p>
+</div>
+<b>Adım 5 — (b) Initial conditions <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y'(0)=\frac{c_1-0}{1+0}=c_1=1</span></p>
+<p><span class="mx">\displaystyle y=-x+2\ln(1+x)+c_2,\qquad y(0)=c_2=2</span></p><p class="ger">← <span class="mx">x=0</span> yakınında <span class="mx">1+x\gt0</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ y=-\frac x{c_1}+\Big(1+\frac1{c_1^2}\Big)\ln|1+c_1x|+c_2\qquad\text{(b)}\ y=2+2\ln(1+x)-x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd3-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · üçer atlayan bağıntı</span></div>
+<p>Find the general solution of <span class="mx">y''+x^2y'+xy=0</span> as a power series about <span class="mx">x_0=0</span>. Give the recurrence relation and the first three nonzero terms of each of the two independent solutions.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd3-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x^2y'</span> ve <span class="mx">xy</span>'nin kuvvetleri <span class="mx">x^{n+1}</span>: ikisi de aşağı kaydırılır, <span class="mx">y''</span> yukarı. <span class="mx">n=0</span> terimi ayrı kalır ve <span class="mx">c_2=0</span> verir.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=1\neq0</span></p><p class="ger">← her nokta adi; seri bütün <span class="mx">x</span>'ler için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=1}^{\infty}nc_nx^{n+1}+\sum_{n=0}^{\infty}c_nx^{n+1}=0</span></p><p class="ger">← <span class="mx">x^2\cdot x^{n-1}=x^{n+1}</span></p>
+</div>
+<b>Adım 3 — Shift to <span class="mx">x^n</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n+\sum_{n=2}^{\infty}(n-1)c_{n-1}x^n+\sum_{n=1}^{\infty}c_{n-1}x^n=0</span></p><p class="ger">← birinci <span class="mx">n\to n+2</span>, ötekiler <span class="mx">n\to n-1</span></p>
+</div>
+<b>Adım 4 — Separate <span class="mx">n=0</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad 2c_2=0\ \Rightarrow\ c_2=0</span></p>
+<p><span class="mx">\displaystyle n\ge1:\quad (n+2)(n+1)c_{n+2}+\big[(n-1)+1\big]c_{n-1}=0</span></p><p class="ger">← <span class="mx">n=1</span>'de <span class="mx">(n-1)=0</span>: ikinci toplam da <span class="mx">n=1</span>'den başlatılabilir</p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n}{(n+2)(n+1)}\,c_{n-1}</span></p>
+</div>
+<b>Adım 5 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_3=-\frac1{3\cdot2}c_0=-\frac{c_0}6,\qquad c_4=-\frac2{4\cdot3}c_1=-\frac{c_1}6</span></p>
+<p><span class="mx">\displaystyle c_5=-\frac3{5\cdot4}c_2=0,\qquad c_6=-\frac4{6\cdot5}c_3=\frac{c_0}{45}</span></p><p class="ger">← <span class="mx">\frac4{30}\cdot\frac16=\frac1{45}</span></p>
+<p><span class="mx">\displaystyle c_7=-\frac5{7\cdot6}c_4=\frac{5c_1}{252}</span></p><p class="ger">← <span class="mx">\frac5{42}\cdot\frac16</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0(\cdots)+c_1(\cdots)</span></p><p class="ger">← <span class="mx">c_0</span>'lı terimler (<span class="mx">c_3,c_6</span>) bir yanda, <span class="mx">c_1</span>'li terimler (<span class="mx">c_4,c_7</span>) bir yanda</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac{x^3}6+\frac{x^6}{45}-\cdots\Big)+c_1\Big(x-\frac{x^4}6+\frac{5x^7}{252}-\cdots\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd3-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · iki kaynaklı sağ taraf, uzun basit kesir</span></div>
+<p>Solve the initial value problem <span class="mx">y''-3y'+2y=4t+e^{3t}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=-1</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd3-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">Y</span>'yi üç parçaya ayır: <span class="mx">4t</span>'den gelen, <span class="mx">e^{3t}</span>'den gelen, başlangıç koşullarından gelen. Her parçayı ayrı basit kesirlere ayır, sonra topla.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s+1\big]-3\big[sY-1\big]+2Y=\frac4{s^2}+\frac1{s-3}</span></p><p class="ger">← <span class="mx">-y'(0)=+1</span></p>
+<p><span class="mx">\displaystyle (s-1)(s-2)Y=\frac4{s^2}+\frac1{s-3}+s-4</span></p><p class="ger">← <span class="mx">+1+3=4</span> sağa <span class="mx">-4</span> geçer</p>
+</div>
+<b>Adım 2 — Part 1 <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac4{s^2(s-1)(s-2)}=\frac As+\frac B{s^2}+\frac C{s-1}+\frac E{s-2}</span></p>
+<p><span class="mx">\displaystyle B=\frac4{(-1)(-2)}=2,\quad C=\frac4{1\cdot(-1)}=-4,\quad E=\frac4{4\cdot1}=1</span></p><p class="ger">← sırasıyla <span class="mx">s=0,1,2</span>; kendi çarpanı kapatılır</p>
+<p><span class="mx">\displaystyle A+C+E=0\ \Rightarrow\ A=3</span></p><p class="ger">← <span class="mx">s^3</span>'ün katsayısı</p>
+</div>
+<b>Adım 3 — Part 2 <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(s-1)(s-2)(s-3)}=\frac{1/2}{s-1}-\frac1{s-2}+\frac{1/2}{s-3}</span></p><p class="ger">← <span class="mx">\frac1{(-1)(-2)}</span>, <span class="mx">\frac1{(1)(-1)}</span>, <span class="mx">\frac1{(2)(1)}</span></p>
+</div>
+<b>Adım 4 — Part 3 <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{s-4}{(s-1)(s-2)}=\frac3{s-1}-\frac2{s-2}</span></p><p class="ger">← <span class="mx">s=1</span>: <span class="mx">\frac{-3}{-1}</span>; <span class="mx">s=2</span>: <span class="mx">\frac{-2}1</span></p>
+</div>
+<b>Adım 5 — Add and invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac3s+\frac2{s^2}-\frac{1/2}{s-1}-\frac2{s-2}+\frac{1/2}{s-3}</span></p><p class="ger">← <span class="mx">-4+\frac12+3=-\frac12</span>; <span class="mx">1-1-2=-2</span></p>
+<p><span class="mx">\displaystyle y=3+2t-\frac12e^t-2e^{2t}+\frac12e^{3t}</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=3-\frac12-2+\frac12=1,\qquad y'(0)=2-\frac12-4+\frac32=-1</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=3+2t-\frac12e^t-2e^{2t}+\frac12e^{3t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd3-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · iki türevli denklemler, sabit sayısı</span></div>
+<p>Find the general solution of the system <span class="mx">2x'+y'-5x-y=0</span>, <span class="mx">\ x'+y'-2x-y=8e^{-t}</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd3-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çıkarınca <span class="mx">y'</span> ve <span class="mx">y</span> birlikte gider: <span class="mx">x</span> için tek başına birinci mertebe denklem. Determinantın derecesi <span class="mx">2</span>: toplamda iki sabit olmalı.</p></div>
+<div class="steps alt"><b>Adım 1 — Number of constants <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}2D-5&amp;D-1\\D-2&amp;D-1\end{vmatrix}=(D-1)\big[(2D-5)-(D-2)\big]=(D-1)(D-3)</span></p><p class="ger">← ikinci derece: iki sabit</p>
+</div>
+<b>Adım 2 — Subtract the equations <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'-3x=-8e^{-t}</span></p><p class="ger">← birinci eksi ikinci</p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x_c=c_1e^{3t}</span></p>
+<p><span class="mx">\displaystyle x_p=Ae^{-t}:\quad -A-3A=-8\ \Rightarrow\ A=2</span></p>
+<p><span class="mx">\displaystyle x=c_1e^{3t}+2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Equation for <span class="mx">y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'-y=8e^{-t}-x'+2x</span></p><p class="ger">← ikinci denklemden</p>
+<p><span class="mx">\displaystyle x'=3c_1e^{3t}-2e^{-t}</span></p>
+<p><span class="mx">\displaystyle y'-y=8e^{-t}-3c_1e^{3t}+2e^{-t}+2c_1e^{3t}+4e^{-t}=14e^{-t}-c_1e^{3t}</span></p>
+</div>
+<b>Adım 5 — Solve for <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_c=c_2e^t,\quad y_p=Be^{-t}+Ce^{3t}</span></p>
+<p><span class="mx">\displaystyle -2B=14\Rightarrow B=-7,\qquad 2C=-c_1\Rightarrow C=-\frac{c_1}2</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle 2x'+y'-5x-y:\quad e^{-t}:\ -4+7-10+7=0,\quad e^{3t}:\ 6c_1-\tfrac32c_1-5c_1+\tfrac12c_1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^{3t}+2e^{-t},\qquad y=c_2e^t-\frac{c_1}2e^{3t}-7e^{-t}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd3-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler · çift kök + UC</span></div>
+<p>Find the general solution of <span class="mx">x^2y''-xy'+y=6x\ln x+\ln x</span>, <span class="mx">x\gt0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd3-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x=e^t</span>: sağ taraf <span class="mx">6te^t+t</span>. <span class="mx">m=1</span> çift kök olduğundan birinci parça <span class="mx">t^2</span> ile çarpılır, ikinci parça çakışmaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (\ddot y-\dot y)-\dot y+y=6te^t+t\ \Rightarrow\ \ddot y-2\dot y+y=6te^t+t</span></p><p class="ger">← <span class="mx">x=e^t</span>, <span class="mx">\ln x=t</span></p>
+</div>
+<b>Adım 2 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)^2=0,\qquad y_c=(c_1+c_2t)e^t</span></p>
+</div>
+<b>Adım 3 — Part 1: <span class="mx">6te^t</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=ue^t,\quad u=At^3+Bt^2</span></p><p class="ger">← küme <span class="mx">\{te^t,e^t\}</span>; ikisi de çözüm: <span class="mx">t^2</span> ile çarp</p>
+<p><span class="mx">\displaystyle \ddot y_{p1}-2\dot y_{p1}+y_{p1}=\ddot u\,e^t</span></p><p class="ger">← <span class="mx">(\ddot u+2\dot u+u)-2(\dot u+u)+u=\ddot u</span></p>
+<p><span class="mx">\displaystyle 6At+2B=6t\ \Rightarrow\ A=1,\ B=0\ \Rightarrow\ y_{p1}=t^3e^t</span></p>
+</div>
+<b>Adım 4 — Part 2: <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=Ct+E:\quad 0-2C+Ct+E=t</span></p>
+<p><span class="mx">\displaystyle C=1,\quad E=2C=2</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=(c_1+c_2t+t^3)e^t+t+2</span></p><p class="ger">← <span class="mx">e^t=x</span>, <span class="mx">t=\ln x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=x\big(c_1+c_2\ln x+(\ln x)^3\big)+\ln x+2</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd4-1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · homojen olmayan başlangıç değer problemi</span></div>
+<p>Find the first seven terms (up to <span class="mx">x^6</span>) of the power series solution of <span class="mx">y''-xy=1+x</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd4-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sağ taraf <span class="mx">1+x</span>: <span class="mx">x^0</span> ve <span class="mx">x^1</span> katsayılarına birer katkı yapar. <span class="mx">n=0</span>, <span class="mx">n=1</span> ve <span class="mx">n\ge2</span> denklemlerini ayrı yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Initial conditions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=y(0)=1,\qquad c_1=y'(0)=2</span></p><p class="ger">← <span class="mx">a_0(x)=1</span>: <span class="mx">0</span> adi nokta</p>
+</div>
+<b>Adım 2 — Substitute and shift <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=0}^{\infty}c_nx^{n+1}=1+x</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n-\sum_{n=1}^{\infty}c_{n-1}x^n=1+x</span></p><p class="ger">← <span class="mx">n\to n+2</span> ve <span class="mx">n\to n-1</span></p>
+</div>
+<b>Adım 3 — Compare coefficients <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle x^0:\quad 2c_2=1\ \Rightarrow\ c_2=\frac12</span></p>
+<p><span class="mx">\displaystyle x^1:\quad 6c_3-c_0=1\ \Rightarrow\ c_3=\frac{1+c_0}6=\frac13</span></p>
+<p><span class="mx">\displaystyle x^n\ (n\ge2):\quad c_{n+2}=\frac{c_{n-1}}{(n+2)(n+1)}</span></p><p class="ger">← burada sağ taraf <span class="mx">0</span></p>
+</div>
+<b>Adım 4 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_4=\frac{c_1}{4\cdot3}=\frac2{12}=\frac16</span></p>
+<p><span class="mx">\displaystyle c_5=\frac{c_2}{5\cdot4}=\frac1{40}</span></p>
+<p><span class="mx">\displaystyle c_6=\frac{c_3}{6\cdot5}=\frac1{90}</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+c_2x^2+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=1+2x+\frac12x^2+\frac13x^3+\frac16x^4+\frac1{40}x^5+\frac1{90}x^6+\cdots</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd4-2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · tanımla dönüşüm + rezonans</span></div>
+<p><strong>(a)</strong> Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\lt2\\0,&amp;t\ge2\end{cases}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y''+4y=4\cos2t</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=-2</span> by the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd4-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) <span class="mx">t\ge2</span>'de fonksiyon <span class="mx">0</span>: geriye yalnız <span class="mx">\int_0^2</span> kalır, limit yok. (b) <span class="mx">\frac{s}{(s^2+4)^2}</span> çıkar; bu <span class="mx">\mathcal L\{t\sin2t\}</span>'dir, <span class="mx">\frac1{s^2+4}</span>'ün türevinden tanı.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Integral <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^2te^{-st}\,dt+\int_2^\infty0\,dt</span></p>
+</div>
+<b>Adım 2 — (a) Integration by parts <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle u=t,\ dv=e^{-st}dt,\ v=-\frac1se^{-st}</span></p>
+<p><span class="mx">\displaystyle \Big[-\frac tse^{-st}\Big]_0^2+\frac1s\int_0^2e^{-st}dt=-\frac{2e^{-2s}}s+\frac1s\Big[-\frac1se^{-st}\Big]_0^2</span></p>
+<p><span class="mx">\displaystyle =\frac1{s^2}-\frac{e^{-2s}}{s^2}-\frac{2e^{-2s}}s,\qquad s\neq0</span></p>
+</div>
+<b>Adım 3 — (b) Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y-s+2+4Y=\frac{4s}{s^2+4}</span></p><p class="ger">← <span class="mx">-y'(0)=+2</span></p>
+<p><span class="mx">\displaystyle Y=\frac{4s}{(s^2+4)^2}+\frac{s-2}{s^2+4}</span></p>
+</div>
+<b>Adım 4 — (b) The resonance term <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\sin2t\}=-\frac{d}{ds}\frac2{s^2+4}=\frac{4s}{(s^2+4)^2}</span></p><p class="ger">← <span class="mx">t</span> ile çarpma özelliği; tam bu terim</p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{4s}{(s^2+4)^2}\Big\}=t\sin2t</span></p>
+</div>
+<b>Adım 5 — (b) The remaining terms <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{s-2}{s^2+4}=\frac s{s^2+4}-\frac2{s^2+4}\ \to\ \cos2t-\sin2t</span></p>
+</div>
+<b>Adım 6 — (b) Check <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1,\qquad y'(0)=-2</span></p><p class="ger">← <span class="mx">(t\sin2t)'</span> <span class="mx">t=0</span>'da <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle (t\sin2t)''+4t\sin2t=4\cos2t</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{1-e^{-2s}}{s^2}-\frac{2e^{-2s}}s\qquad\text{(b)}\ y=\cos2t-\sin2t+t\sin2t</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd4-3" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · karmaşık kökler + başlangıç koşulları</span></div>
+<p>Solve the system <span class="mx">x'=x-2y</span>, <span class="mx">\ y'=2x+y+2e^t</span> with <span class="mx">x(0)=1</span>, <span class="mx">y(0)=-3</span> by the elimination method.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd4-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Karakteristik kökler <span class="mx">1\pm2i</span>. <span class="mx">e^t</span> bunlarla çakışmaz (<span class="mx">m=1</span> kök değil). <span class="mx">y=\frac12(x-x')</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-2y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-4x-2y-4e^t</span></p><p class="ger">← <span class="mx">-2y'=-2(2x+y+2e^t)</span></p>
+<p><span class="mx">\displaystyle -2y=x'-x</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle x''=x'-4x+x'-x-4e^t\ \Rightarrow\ x''-2x'+5x=-4e^t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+5=0\ \Rightarrow\ m=\frac{2\pm\sqrt{4-20}}2=1\pm2i</span></p>
+<p><span class="mx">\displaystyle x_c=e^t(c_1\cos2t+c_2\sin2t)</span></p>
+<p><span class="mx">\displaystyle x_p=Ae^t:\quad A-2A+5A=4A=-4\ \Rightarrow\ A=-1</span></p>
+<p><span class="mx">\displaystyle x=e^t(c_1\cos2t+c_2\sin2t-1)</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=x+e^t(-2c_1\sin2t+2c_2\cos2t)</span></p><p class="ger">← çarpım kuralı: <span class="mx">e^t</span>'nin türevi <span class="mx">x</span>'i geri verir</p>
+<p><span class="mx">\displaystyle y=\frac12(x-x')=e^t(c_1\sin2t-c_2\cos2t)</span></p>
+</div>
+<b>Adım 5 — Initial conditions <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x(0)=c_1-1=1\ \Rightarrow\ c_1=2</span></p>
+<p><span class="mx">\displaystyle y(0)=-c_2=-3\ \Rightarrow\ c_2=3</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=e^t(2\cos2t+3\sin2t-1),\qquad y=e^t(2\sin2t-3\cos2t)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="fd4-4" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi</span></div>
+<p><strong>(a)</strong> Explain why the method of undetermined coefficients cannot be used for <span class="mx">y''-3y'+2y=\dfrac{e^{2x}}{1+e^x}</span>.</p><p><strong>(b)</strong> Find the general solution by variation of parameters.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="fd4-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\frac{e^{2x}}{1+e^x}</span>'in türevleri sonlu bir kümede kalmaz. Cramer ile <span class="mx">v_1',v_2'</span>'yü bul; ikinci integralde paya <span class="mx">e^x</span> ekle–çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Not a UC function <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big(\frac{e^{2x}}{1+e^x}\Big)'=\frac{2e^{2x}+e^{3x}}{(1+e^x)^2}</span></p><p class="ger">← UC fonksiyonları <span class="mx">x^ne^{ax}\sin bx</span>, <span class="mx">x^ne^{ax}\cos bx</span> ve toplamlarıdır; bu onlardan değil: her türevde paydanın kuvveti büyür, yeni fonksiyonlar çıkar: sonlu UC kümesi yok</p>
+</div>
+<b>Adım 2 — (b) Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)(m-2)=0,\qquad y_1=e^x,\ y_2=e^{2x}</span></p>
+</div>
+<b>Adım 3 — (b) Wronskian <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle W=\begin{vmatrix}e^x&amp;e^{2x}\\e^x&amp;2e^{2x}\end{vmatrix}=2e^{3x}-e^{3x}=e^{3x}</span></p>
+</div>
+<b>Adım 4 — (b) Find <span class="mx">v_1</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'=-\frac{y_2F}W=-\frac{e^{2x}}{e^{3x}}\cdot\frac{e^{2x}}{1+e^x}=-\frac{e^x}{1+e^x}</span></p>
+<p><span class="mx">\displaystyle v_1=-\ln(1+e^x)</span></p><p class="ger">← pay, paydanın türevi</p>
+</div>
+<b>Adım 5 — (b) Find <span class="mx">v_2</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac{y_1F}W=\frac{e^x}{e^{3x}}\cdot\frac{e^{2x}}{1+e^x}=\frac1{1+e^x}</span></p>
+<p><span class="mx">\displaystyle \frac1{1+e^x}=\frac{(1+e^x)-e^x}{1+e^x}=1-\frac{e^x}{1+e^x}</span></p>
+<p><span class="mx">\displaystyle v_2=x-\ln(1+e^x)</span></p>
+</div>
+<b>Adım 6 — (b) Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1y_1+c_2y_2+v_1y_1+v_2y_2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^x+c_2e^{2x}-e^x\ln(1+e^x)+e^{2x}\big(x-\ln(1+e^x)\big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Adi ve tekil nokta · yakınsama aralığı</span></div>
+<p>For <span class="mx">(x^2-9)y''+xy'+y=0</span>:</p><p><strong>(a)</strong> find the singular points;</p><p><strong>(b)</strong> without solving, give an interval on which the power series solutions about <span class="mx">x_0=0</span> and about <span class="mx">x_0=1</span> are guaranteed to converge.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-k1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Baş katsayının sıfırlarını bul; garanti edilen yarıçap, merkezden en yakın tekil noktaya uzaklıktır.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Singular points <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2-9=0\iff x=\pm3</span></p><p class="ger">← öteki bütün noktalar adi</p>
+</div>
+<b>Adım 2 — (b) About <span class="mx">x_0=0</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle R\ge|0-(\pm3)|=3\ \Rightarrow\ -3\lt x\lt3</span></p>
+</div>
+<b>Adım 3 — (b) About <span class="mx">x_0=1</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle |1-3|=2,\quad|1-(-3)|=4\ \Rightarrow\ R\ge2\ \Rightarrow\ -1\lt x\lt3</span></p><p class="ger">← küçük olan uzaklık</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=\pm3;\qquad(-3,3)\ \text{about }0;\qquad(-1,3)\ \text{about }1</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-k2" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Kuvvet serisi · serinin toplamı</span></div>
+<p>Solve <span class="mx">y''+4y=0</span> by a power series about <span class="mx">x_0=0</span> and identify the sums.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-k2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki terimli bağıntı; her adımda <span class="mx">-4=-2^2</span> çarpanı gelir, toplamlar <span class="mx">\cos2x</span> ve <span class="mx">\sin2x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute and shift <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+4\sum_{n=0}^{\infty}c_nx^n=\sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}+4c_n\big]x^n=0</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 2 — Recurrence relation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac4{(n+2)(n+1)}c_n</span></p>
+</div>
+<b>Adım 3 — Coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=-\frac{4}{2!}c_0,\qquad c_4=-\frac4{4\cdot3}c_2=\frac{4^2}{4!}c_0</span></p>
+<p><span class="mx">\displaystyle c_3=-\frac4{3!}c_1,\qquad c_5=-\frac4{5\cdot4}c_3=\frac{4^2}{5!}c_1</span></p>
+</div>
+<b>Adım 4 — Identify <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0\Big(1-\frac{(2x)^2}{2!}+\frac{(2x)^4}{4!}-\cdots\Big)=c_0\cos2x</span></p>
+<p><span class="mx">\displaystyle c_1\Big(x-\frac{4x^3}{3!}+\cdots\Big)=\frac{c_1}2\Big(2x-\frac{(2x)^3}{3!}+\cdots\Big)=\frac{c_1}2\sin2x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\cos2x+\frac{c_1}2\sin2x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · genel çözüm</span></div>
+<p>Find the recurrence relation and the first three nonzero terms of each independent series solution of <span class="mx">y''+xy'+3y=0</span> about <span class="mx">x_0=0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-o1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">xy'</span> kuvveti değiştirmez, yalnız <span class="mx">y''</span> kaydırılır. Tek ve çift katsayılar ayrılır.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=1}^{\infty}nc_nx^n+3\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift and collect <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}+(n+3)c_n\big]x^n=0</span></p><p class="ger">← <span class="mx">n\to n+2</span>; <span class="mx">nc_n+3c_n</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n+3}{(n+2)(n+1)}c_n</span></p>
+</div>
+<b>Adım 4 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=-\frac32c_0,\qquad c_4=-\frac5{12}c_2=\frac58c_0</span></p>
+<p><span class="mx">\displaystyle c_3=-\frac46c_1=-\frac23c_1,\qquad c_5=-\frac6{20}c_3=\frac15c_1</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+c_2x^2+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac32x^2+\frac58x^4-\cdots\Big)+c_1\Big(x-\frac23x^3+\frac15x^5-\cdots\Big)</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · başlangıç değer problemi</span></div>
+<p>Solve the initial value problem <span class="mx">(1+x^2)y''+xy'+y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=3</span> by a power series; find the terms up to <span class="mx">x^5</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-o2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">(1+x^2)y''</span> iki toplam verir. Bağıntıdan sonra <span class="mx">c_0=2</span>, <span class="mx">c_1=3</span> koy.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=2}^{\infty}n(n-1)c_nx^n+\sum_{n=1}^{\infty}nc_nx^n+\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Recurrence relation <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}+\big[n(n-1)+n+1\big]c_n=0</span></p><p class="ger">← birinci toplamda <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle n(n-1)+n+1=n^2+1</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n^2+1}{(n+2)(n+1)}c_n</span></p>
+</div>
+<b>Adım 3 — Coefficients <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=2,\ c_1=3</span></p>
+<p><span class="mx">\displaystyle c_2=-\frac12\cdot2=-1,\qquad c_3=-\frac26\cdot3=-1</span></p>
+<p><span class="mx">\displaystyle c_4=-\frac5{12}\cdot(-1)=\frac5{12},\qquad c_5=-\frac{10}{20}\cdot(-1)=\frac12</span></p>
+</div>
+<b>Adım 4 — Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle |x|\lt1</span></p><p class="ger">← <span class="mx">1+x^2=0\iff x=\pm i</span>, uzaklık <span class="mx">1</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=2+3x-x^2-x^3+\frac5{12}x^4+\frac12x^5+\cdots</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-o3" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Adi nokta tanımı · analitiklik</span></div>
+<p><strong>(a)</strong> Define an ordinary point of <span class="mx">a_0(x)y''+a_1(x)y'+a_2(x)y=0</span>.</p><p><strong>(b)</strong> Is <span class="mx">x_0=0</span> an ordinary point of <span class="mx">xy''+(\sin x)y'+2xy=0</span>?</p><p><strong>(c)</strong> Is <span class="mx">x_0=0</span> an ordinary point of <span class="mx">x^2y''+xy'+(x^2-1)y=0</span>?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-o3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Tanım baş katsayıya değil, <span class="mx">P=\frac{a_1}{a_0}</span> ve <span class="mx">Q=\frac{a_2}{a_0}</span>'ın analitikliğine bakar. <span class="mx">a_0(0)=0</span> olsa bile sadeleşme olabilir.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Definition <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y''+P(x)y'+Q(x)y=0,\qquad P=\frac{a_1}{a_0},\ Q=\frac{a_2}{a_0}</span></p><p class="ger">← normalize biçim</p>
+<p><span class="mx">\displaystyle x_0\ \text{is ordinary}\iff P\text{ and }Q\text{ are both analytic at }x_0</span></p>
+</div>
+<b>Adım 2 — (b) Check <span class="mx">P</span> and <span class="mx">Q</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle P=\frac{\sin x}x=1-\frac{x^2}{3!}+\frac{x^4}{5!}-\cdots</span></p><p class="ger">← <span class="mx">x=0</span>'daki süreksizlik kaldırılabilir; seri her yerde yakınsar: analitik</p>
+<p><span class="mx">\displaystyle Q=\frac{2x}x=2</span></p><p class="ger">← analitik</p>
+<p><span class="mx">\displaystyle \Rightarrow\ x_0=0\ \text{is an ordinary point}</span></p>
+</div>
+<b>Adım 3 — (c) Check <span class="mx">P</span> and <span class="mx">Q</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle P=\frac x{x^2}=\frac1x</span></p><p class="ger">← <span class="mx">x=0</span>'da tanımsız ve sınırsız: analitik değil</p>
+<p><span class="mx">\displaystyle \Rightarrow\ x_0=0\ \text{is a singular point}</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(b) yes, ordinary}\qquad\text{(c) no, singular}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · kaydırılmış merkez</span></div>
+<p>Find the general solution of <span class="mx">(x^2-4x+5)y''-2y=0</span> as a power series about <span class="mx">x_0=2</span>. Give the recurrence relation and the terms up to <span class="mx">(x-2)^7</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-z1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">t=x-2</span>: <span class="mx">x^2-4x+5=t^2+1</span>. Bağıntı sadeleşir ve çözümlerden biri polinom olur.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle t=x-2:\quad x^2-4x+5=(x-2)^2+1=t^2+1</span></p>
+<p><span class="mx">\displaystyle (t^2+1)y''-2y=0</span></p><p class="ger">← <span class="mx">\frac{d}{dx}=\frac{d}{dt}</span></p>
+</div>
+<b>Adım 2 — Substitute and shift <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nt^n+\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}t^n-2\sum_{n=0}^{\infty}c_nt^n=0</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}=-(n^2-n-2)c_n=-(n-2)(n+1)c_n</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n-2}{n+2}\,c_n</span></p><p class="ger">← <span class="mx">n+1\neq0</span> sadeleşti</p>
+</div>
+<b>Adım 4 — Coefficients <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=c_0,\qquad c_4=0,\qquad c_6=c_8=\cdots=0</span></p><p class="ger">← <span class="mx">n=2</span>'de pay <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle c_3=\frac13c_1,\qquad c_5=-\frac15c_3=-\frac1{15}c_1,\qquad c_7=-\frac37c_5=\frac1{35}c_1</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle t=x-2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\big[1+(x-2)^2\big]+c_1\Big[(x-2)+\frac{(x-2)^3}3-\frac{(x-2)^5}{15}+\frac{(x-2)^7}{35}-\cdots\Big]</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u14-z2" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · üç terimli bağıntı, kapalı biçim</span></div>
+<p>Solve <span class="mx">(1-x)y''+xy'-y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=5</span> by a power series about <span class="mx">x_0=0</span>: find the recurrence relation, the terms up to <span class="mx">x^4</span>, and guess the closed form.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u14-z2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">-xy''</span> bir kaydırma, <span class="mx">y''</span> iki kaydırma ister. İlk katsayılar <span class="mx">\frac2{n!}</span> kalıbını gösterir; kapalı biçimi denklemde denetle.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=2}^{\infty}n(n-1)c_nx^{n-1}+\sum_{n=1}^{\infty}nc_nx^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[(n+2)(n+1)c_{n+2}-(n+1)n\,c_{n+1}+(n-1)c_n\Big]x^n=0</span></p><p class="ger">← birinci <span class="mx">n\to n+2</span>, ikinci <span class="mx">n\to n+1</span> (<span class="mx">n=0</span> terimi <span class="mx">0</span>)</p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{n(n+1)c_{n+1}-(n-1)c_n}{(n+2)(n+1)}</span></p>
+</div>
+<b>Adım 4 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=2,\ c_1=5</span></p>
+<p><span class="mx">\displaystyle n=0:\ c_2=\frac{0+c_0}2=1,\qquad n=1:\ c_3=\frac{2c_2-0}6=\frac13</span></p>
+<p><span class="mx">\displaystyle n=2:\ c_4=\frac{6c_3-c_2}{12}=\frac{2-1}{12}=\frac1{12}</span></p>
+</div>
+<b>Adım 5 — Closed form <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=2+5x+\frac2{2!}x^2+\frac2{3!}x^3+\frac2{4!}x^4+\cdots</span></p><p class="ger">← <span class="mx">1=\frac2{2!}</span>, <span class="mx">\frac13=\frac2{3!}</span>, <span class="mx">\frac1{12}=\frac2{4!}</span></p>
+<p><span class="mx">\displaystyle =2\Big(1+x+\frac{x^2}{2!}+\cdots\Big)+3x=2e^x+3x</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle (1-x)2e^x+x(2e^x+3)-2e^x-3x=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=2+5x+x^2+\frac13x^3+\frac1{12}x^4+\cdots=2e^x+3x</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-k1" data-puan="15">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Laplace · tanımdan hesap</span></div>
+<p>Using only the definition, find <span class="mx">\mathcal L\{e^{-3t}+2\}</span> and state for which <span class="mx">s</span> it exists.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-k1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Genelleşmiş integrali limitle yaz; iki parçanın yakınsama koşulları farklı, ikisini de sağlayan <span class="mx">s</span>'yi al.</p></div>
+<div class="steps alt"><b>Adım 1 — Definition <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^\infty e^{-st}(e^{-3t}+2)\,dt=\lim_{b\to\infty}\int_0^b\big(e^{-(s+3)t}+2e^{-st}\big)dt</span></p>
+</div>
+<b>Adım 2 — First part <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{e^{-(s+3)t}}{s+3}\Big]_0^b\to\frac1{s+3},\qquad s\gt-3</span></p><p class="ger">← <span class="mx">e^{-(s+3)b}\to0</span></p>
+</div>
+<b>Adım 3 — Second part <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{2e^{-st}}s\Big]_0^b\to\frac2s,\qquad s\gt0</span></p>
+</div>
+<b>Adım 4 — Result <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle s\gt-3\ \text{and}\ s\gt0\ \Rightarrow\ s\gt0</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \frac1{s+3}+\frac2s,\qquad s\gt0</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-o1" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · parçalı fonksiyon, tanımdan</span></div>
+<p>Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}e^t,&amp;0\le t\lt2\\0,&amp;t\ge2\end{cases}</span>. What is its value at <span class="mx">s=1</span>?</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-o1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İntegral <span class="mx">[0,2]</span>'de biter: her <span class="mx">s</span> için vardır. <span class="mx">s=1</span>'de formülün paydası sıfır olur, o durumu ayrı hesapla.</p></div>
+<div class="steps alt"><b>Adım 1 — Split the integral <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^2e^{-st}e^t\,dt+\int_2^\infty0\,dt=\int_0^2e^{-(s-1)t}dt</span></p>
+</div>
+<b>Adım 2 — Case <span class="mx">s\neq1</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{e^{-(s-1)t}}{s-1}\Big]_0^2=\frac{1-e^{-2(s-1)}}{s-1}</span></p>
+</div>
+<b>Adım 3 — Case <span class="mx">s=1</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_0^2e^0\,dt=2</span></p>
+</div>
+<b>Adım 4 — Remark <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \lim_{s\to1}\frac{1-e^{-2(s-1)}}{s-1}=2</span></p><p class="ger">← iki durum uyumlu</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \frac{1-e^{-2(s-1)}}{s-1}\ (s\neq1),\qquad 2\ \text{at }s=1</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-o2" data-puan="20">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Üstel mertebe · varlık teoremi</span></div>
+<p><strong>(a)</strong> Define "<span class="mx">f</span> is of exponential order".</p><p><strong>(b)</strong> Show that <span class="mx">f(t)=te^{2t}</span> is of exponential order.</p><p><strong>(c)</strong> Show that <span class="mx">g(t)=e^{t^2}</span> is not.</p><p><strong>(d)</strong> State the existence theorem for the Laplace transform.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-o2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">e^{-\alpha t}|f(t)|</span> bir <span class="mx">\alpha</span> için sınırlı kalıyorsa üstel mertebedendir. (b)'de <span class="mx">\alpha=2</span> yetmez, <span class="mx">\alpha=3</span> al.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Definition <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \exists\,\alpha,\ t_0\ge0,\ M\gt0:\quad |f(t)|\le Me^{\alpha t}\ \text{ for all }t\gt t_0</span></p>
+</div>
+<b>Adım 2 — (b) Choose <span class="mx">\alpha=3</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle e^{-3t}|te^{2t}|=te^{-t}=\frac t{e^t}\to0</span></p><p class="ger">← L'Hôpital: <span class="mx">\frac1{e^t}\to0</span>; limiti olan fonksiyon büyük <span class="mx">t</span>'de sınırlıdır</p>
+</div>
+<b>Adım 3 — (c) No <span class="mx">\alpha</span> works <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle e^{-\alpha t}e^{t^2}=e^{t(t-\alpha)}\to\infty\ \text{for every }\alpha</span></p><p class="ger">← <span class="mx">t\gt\alpha</span> olunca üs sınırsız büyür</p>
+</div>
+<b>Adım 4 — (d) Theorem <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f\ \text{piecewise continuous on every }[0,b]\ \text{and}\ |f(t)|\le Me^{\alpha t}\ (t\gt t_0)</span></p>
+<p><span class="mx">\displaystyle \Rightarrow\ \mathcal L\{f\}=\int_0^\infty e^{-st}f(t)\,dt\ \text{ exists for }s\gt\alpha</span></p><p class="ger">← koşullar yeterli, gerekli değil</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle te^{2t}:\ \text{yes }(\alpha=3),\qquad e^{t^2}:\ \text{no}</span></span></p></div></div></details>
+</div>
+<div class="mbdn-soru" data-id="y-u15-z1" data-puan="25">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · üçgen fonksiyon, tanımdan</span></div>
+<p>Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\lt1\\2-t,&amp;1\le t\lt2\\0,&amp;t\ge2\end{cases}</span> for <span class="mx">s\neq0</span>.</p></div>
+<details class="key mbdn-cozum"><summary>Çözüm ve puanlama</summary><div class="inner"><div class="sol" id="y-u15-z1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki kısmi integrasyon. Sonda <span class="mx">e^{-s}</span> ve <span class="mx">e^{-2s}</span>'li terimleri topla: tam kare çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — Split the integral <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^1te^{-st}dt+\int_1^2(2-t)e^{-st}dt</span></p>
+</div>
+<b>Adım 2 — First integral <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac tse^{-st}\Big]_0^1+\frac1s\int_0^1e^{-st}dt=-\frac{e^{-s}}s+\frac{1-e^{-s}}{s^2}</span></p><p class="ger">← <span class="mx">u=t</span>, <span class="mx">dv=e^{-st}dt</span></p>
+</div>
+<b>Adım 3 — Second integral <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{2-t}se^{-st}\Big]_1^2-\frac1s\int_1^2e^{-st}dt</span></p><p class="ger">← <span class="mx">u=2-t</span>, <span class="mx">du=-dt</span></p>
+<p><span class="mx">\displaystyle =\frac{e^{-s}}s-\frac{e^{-s}-e^{-2s}}{s^2}</span></p><p class="ger">← üst sınırda <span class="mx">2-t=0</span></p>
+</div>
+<b>Adım 4 — Add <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{1-e^{-s}-e^{-s}+e^{-2s}}{s^2}=\frac{1-2e^{-s}+e^{-2s}}{s^2}</span></p><p class="ger">← <span class="mx">\pm\frac{e^{-s}}s</span> gider</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \mathcal L\{f\}=\frac{(1-e^{-s})^2}{s^2}</span></span></p></div></div></details>
 </div>
 </section>
 <script>window.MBDN={"k":"MAT2171","b":"vize","R":{},"S":{}};</script>

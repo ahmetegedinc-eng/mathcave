@@ -1,0 +1,221 @@
+<section class="sheet test" id="cf4"><div class="tab th">Çıkmış Final</div>
+<h2 class="title tt">Çıkmış Final Soruları 4 · Missing Variables, UC, Variation of Parameters</h2>
+<div class="exam-head">9 soru · her biri 25 puan · Çözümler adım adım, puanlarıyla</div>
+<div class="q vq" id="cf4-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">x eksik · y′ = p(y)</span><a class="goto" href="#cf4-s1">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">y''=(y')^3+y'</span>.</p></div>
+<div class="q vq" id="cf4-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">x eksik · y′ = p(y)</span><a class="goto" href="#cf4-s2">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">yy''+2y^2(y')^2+(y')^2=0</span>.</p></div>
+<div class="q vq" id="cf4-q3"><div class="qhead"><span class="qn">3</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">UC yöntemi · dördüncü mertebe, katlı karmaşık kök</span><a class="goto" href="#cf4-s3">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">y^{(4)}+2y''+y=3+\cos2t</span>.</p></div>
+<div class="q vq" id="cf4-q4"><div class="qhead"><span class="qn">4</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">UC yöntemi · çakışma (rezonans)</span><a class="goto" href="#cf4-s4">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">y''-9y'+20y=e^{5x}(4x+1)</span> by the method of undetermined coefficients.</p></div>
+<div class="q vq" id="cf4-q5"><div class="qhead"><span class="qn">5</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi · değişken değiştirmeli integral</span><a class="goto" href="#cf4-s5">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">y''-3y'+2y=\sin(e^{-x})</span>.</p></div>
+<div class="q vq" id="cf4-q6"><div class="qhead"><span class="qn">6</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Parametrelerin değişimi · çift kök</span><a class="goto" href="#cf4-s6">çözüme git ↓</a></div><p>Solve <span class="mx">y''-2y'+y=\dfrac{e^x}{x}</span>, <span class="mx">x\gt0</span>, by variation of parameters.</p></div>
+<div class="q vq" id="cf4-q7"><div class="qhead"><span class="qn">7</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi · kısmi integrasyon</span><a class="goto" href="#cf4-s7">çözüme git ↓</a></div><p>Solve <span class="mx">y''+2y'+y=\dfrac1{e^x}\ln x</span> by variation of parameters.</p></div>
+<div class="q vq" id="cf4-q8"><div class="qhead"><span class="qn">8</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Parametrelerin değişimi · arctan</span><a class="goto" href="#cf4-s8">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">y''-2y'+y=\dfrac{e^x}{1+x^2}</span> by variation of parameters.</p></div>
+<div class="q vq" id="cf4-q9"><div class="qhead"><span class="qn">9</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Teori · Wronskian ile lineer bağımsızlık</span><a class="goto" href="#cf4-s9">çözüme git ↓</a></div><p>Let <span class="mx">a_0,a_1,a_2</span> be continuous on <span class="mx">a\le x\le b</span> with <span class="mx">a_0(x)\neq0</span> there, and let <span class="mx">f_1,f_2</span> be linearly independent solutions of <span class="mx">a_0(x)y''+a_1(x)y'+a_2(x)y=0</span>. Let <span class="mx">A_1,A_2,B_1,B_2</span> be constants with <span class="mx">A_1B_2-A_2B_1\neq0</span>. Show that the solutions <span class="mx">A_1f_1+A_2f_2</span> and <span class="mx">B_1f_1+B_2f_2</span> are also linearly independent on <span class="mx">a\le x\le b</span>.</p></div>
+<details class="key"><summary>Çözümler — Çıkmış Final Soruları 4 · Missing Variables, UC, Variation of Parameters</summary><div class="inner">
+<div class="sol" id="cf4-s1"><a class="goto" href="#cf4-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Ne <span class="mx">x</span> ne <span class="mx">y</span> görünüyor. <span class="mx">y'=p(y)</span> al: bir <span class="mx">p</span> sadeleşir ve integral <span class="mx">\arctan</span> olur.</p></div>
+<div class="steps alt"><b>Adım 1 — Reduce the order <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\qquad y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=p\frac{dp}{dy}</span></p><p class="ger">← zincir kuralı</p>
+<p><span class="mx">\displaystyle p\frac{dp}{dy}=p^3+p</span></p>
+</div>
+<b>Adım 2 — The case <span class="mx">p=0</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle p=0\ \Rightarrow\ y'=0\ \Rightarrow\ y=c</span></p><p class="ger">← <span class="mx">p</span>'ye bölmeden önce ayır; <span class="mx">0=0</span> sağlanır, bu da çözüm</p>
+</div>
+<b>Adım 3 — Separate <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dp}{dy}=p^2+1\ \Rightarrow\ \frac{dp}{p^2+1}=dy</span></p><p class="ger">← <span class="mx">p\neq0</span> için <span class="mx">p</span>'ye bölündü</p>
+<p><span class="mx">\displaystyle \arctan p=y+c_1\ \Rightarrow\ p=\tan(y+c_1)</span></p>
+</div>
+<b>Adım 4 — Second integration <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dy}{dx}=\tan(y+c_1)\ \Rightarrow\ \frac{\cos(y+c_1)}{\sin(y+c_1)}\,dy=dx</span></p><p class="ger">← <span class="mx">\frac1{\tan}=\frac{\cos}{\sin}</span></p>
+<p><span class="mx">\displaystyle \ln|\sin(y+c_1)|=x+k</span></p><p class="ger">← pay, paydanın türevi</p>
+<p><span class="mx">\displaystyle \sin(y+c_1)=c_2e^x</span></p><p class="ger">← <span class="mx">c_2=\pm e^{k}</span></p>
+</div>
+<b>Adım 5 — Constant solutions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=0:\ \sin(y+c_1)=0\ \Rightarrow\ y=\text{constant}</span></p><p class="ger">← <span class="mx">y=c</span> çözümleri <span class="mx">c_2=0</span> ile ailenin içinde</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \sin(y+c_1)=c_2e^{x}\qquad(\text{i.e. }\ln|\sin(y+c_1)|=x+k)</span></span></p></div>
+
+<div class="sol" id="cf4-s2"><a class="goto" href="#cf4-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> görünmüyor: <span class="mx">y'=p(y)</span>, <span class="mx">y''=p\frac{dp}{dy}</span>. Ortak <span class="mx">p</span> çarpanını ayır; kalan, <span class="mx">p</span> için ayrılabilir bir denklem.</p></div>
+<div class="steps alt"><b>Adım 1 — Reduce the order <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\qquad y''=p\frac{dp}{dy}</span></p>
+<p><span class="mx">\displaystyle y\,p\frac{dp}{dy}+2y^2p^2+p^2=0</span></p>
+</div>
+<b>Adım 2 — Factor <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle p\Big(y\frac{dp}{dy}+2y^2p+p\Big)=0</span></p>
+<p><span class="mx">\displaystyle p=0\ \Rightarrow\ y=c</span></p><p class="ger">← sabit çözümler</p>
+</div>
+<b>Adım 3 — Separate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y\frac{dp}{dy}=-(2y^2+1)p\ \Rightarrow\ \frac{dp}p=-\Big(2y+\frac1y\Big)dy</span></p><p class="ger">← <span class="mx">yp</span>'ye bölündü, <span class="mx">y\neq0</span></p>
+</div>
+<b>Adım 4 — Integrate <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \ln|p|=-y^2-\ln|y|+k\ \Rightarrow\ p=\frac{c_1e^{-y^2}}y</span></p><p class="ger">← üstel al: <span class="mx">e^{-\ln|y|}=\frac1{|y|}</span></p>
+</div>
+<b>Adım 5 — Second integration <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dy}{dx}=\frac{c_1e^{-y^2}}y\ \Rightarrow\ ye^{y^2}dy=c_1dx</span></p>
+<p><span class="mx">\displaystyle \frac12e^{y^2}=c_1x+c_2</span></p><p class="ger">← <span class="mx">\frac{d}{dy}e^{y^2}=2ye^{y^2}</span></p>
+</div>
+<b>Adım 6 — Constant solutions <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle c_1=0\ \Rightarrow\ e^{y^2}=2c_2\ \Rightarrow\ y=\text{constant}</span></p><p class="ger">← <span class="mx">y=c</span> de ailenin içinde</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle e^{y^2}=2c_1x+2c_2</span></span></p></div>
+
+<div class="sol" id="cf4-s3"><a class="goto" href="#cf4-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Karakteristik denklem <span class="mx">m^2</span>'ye göre tam kare: <span class="mx">\pm i</span> katlı kök. Sağ taraftaki <span class="mx">3</span> ve <span class="mx">\cos2t</span> köklerle çakışmıyor, değişiklik gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^4+2m^2+1=(m^2+1)^2=0\ \Rightarrow\ m=\pm i\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle y_c=(c_1+c_2t)\cos t+(c_3+c_4t)\sin t</span></p><p class="ger">← katlı karmaşık kök: ikinci çift <span class="mx">t</span> ile çarpılır</p>
+</div>
+<b>Adım 2 — Form of <span class="mx">y_p</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \{1\},\quad\{\cos2t,\sin2t\}\ \Rightarrow\ y_p=A+B\cos2t+C\sin2t</span></p><p class="ger">← <span class="mx">m=0</span> ve <span class="mx">m=\pm2i</span> kök değil</p>
+</div>
+<b>Adım 3 — Derivatives <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p'=-2B\sin2t+2C\cos2t</span></p>
+<p><span class="mx">\displaystyle y_p''=-4B\cos2t-4C\sin2t</span></p>
+<p><span class="mx">\displaystyle y_p'''=8B\sin2t-8C\cos2t</span></p>
+<p><span class="mx">\displaystyle y_p^{(4)}=16B\cos2t+16C\sin2t</span></p>
+</div>
+<b>Adım 4 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle A+(16B-8B+B)\cos2t+(16C-8C+C)\sin2t=3+\cos2t</span></p><p class="ger">← <span class="mx">2y_p''=-8B\cos2t-8C\sin2t</span></p>
+<p><span class="mx">\displaystyle A=3,\qquad 9B=1\Rightarrow B=\frac19,\qquad 9C=0\Rightarrow C=0</span></p>
+</div>
+<b>Adım 5 — General solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=y_c+y_p</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2t)\cos t+(c_3+c_4t)\sin t+3+\frac19\cos2t</span></span></p></div>
+
+<div class="sol" id="cf4-s4"><a class="goto" href="#cf4-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">m=5</span> kök ve sağ tarafta <span class="mx">e^{5x}</span> var: UC kümesinin tamamını <span class="mx">x</span> ile çarp.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-9m+20=(m-4)(m-5)=0\ \Rightarrow\ m=4,\ 5</span></p>
+<p><span class="mx">\displaystyle y_c=c_1e^{4x}+c_2e^{5x}</span></p>
+</div>
+<b>Adım 2 — UC set and modification <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle S=\{xe^{5x},\,e^{5x}\}</span></p><p class="ger">← <span class="mx">xe^{5x}</span> ve türevlerinden çıkan fonksiyonlar</p>
+<p><span class="mx">\displaystyle e^{5x}\ \text{is in }y_c\ \Rightarrow\ S'=\{x^2e^{5x},\,xe^{5x}\}</span></p><p class="ger">← kümenin tamamı <span class="mx">x</span> ile çarpılır</p>
+<p><span class="mx">\displaystyle y_p=(Ax^2+Bx)e^{5x}</span></p>
+</div>
+<b>Adım 3 — Derivatives <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p'=(2Ax+B)e^{5x}+5(Ax^2+Bx)e^{5x}</span></p>
+<p><span class="mx">\displaystyle y_p''=2Ae^{5x}+10(2Ax+B)e^{5x}+25(Ax^2+Bx)e^{5x}</span></p><p class="ger">← <span class="mx">(ue^{5x})''=(u''+10u'+25u)e^{5x}</span></p>
+</div>
+<b>Adım 4 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[2A+10(2Ax+B)+25u-9(2Ax+B)-45u+20u\Big]e^{5x}=(4x+1)e^{5x}</span></p><p class="ger">← <span class="mx">u=Ax^2+Bx</span>; <span class="mx">25-45+20=0</span></p>
+<p><span class="mx">\displaystyle 2A+(2Ax+B)=4x+1</span></p>
+<p><span class="mx">\displaystyle 2A=4\Rightarrow A=2,\qquad 2A+B=1\Rightarrow B=-3</span></p>
+</div>
+<b>Adım 5 — General solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=(2x^2-3x)e^{5x}</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^{4x}+c_2e^{5x}+(2x^2-3x)e^{5x}</span></span></p></div>
+
+<div class="sol" id="cf4-s5"><a class="goto" href="#cf4-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\sin(e^{-x})</span>'in türevleri bitmez: UC olmaz, parametrelerin değişimi (variation of parameters) gerekir. İntegrallerde <span class="mx">w=e^{-x}</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-3m+2=(m-1)(m-2)=0,\qquad y_c=c_1e^x+c_2e^{2x}</span></p>
+</div>
+<b>Adım 2 — System for <span class="mx">v_1',v_2'</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'e^{2x}=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+2v_2'e^{2x}=\sin(e^{-x})</span></p><p class="ger">← <span class="mx">y''</span>'nin katsayısı <span class="mx">1</span>: <span class="mx">F=\sin(e^{-x})</span></p>
+</div>
+<b>Adım 3 — Solve the system <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'e^{2x}=\sin(e^{-x})\ \Rightarrow\ v_2'=e^{-2x}\sin(e^{-x})</span></p><p class="ger">← ikinciden birinciyi çıkar</p>
+<p><span class="mx">\displaystyle v_1'=-v_2'e^{x}=-e^{-x}\sin(e^{-x})</span></p><p class="ger">← birinci denklemden</p>
+</div>
+<b>Adım 4 — Integrate <span class="mx">v_1</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle w=e^{-x},\ dw=-e^{-x}dx:\quad v_1=\int\sin w\,dw=-\cos w=-\cos(e^{-x})</span></p>
+</div>
+<b>Adım 5 — Integrate <span class="mx">v_2</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\int e^{-x}\sin(e^{-x})\,e^{-x}dx=-\int w\sin w\,dw</span></p><p class="ger">← <span class="mx">e^{-x}dx=-dw</span></p>
+<p><span class="mx">\displaystyle \int w\sin w\,dw=-w\cos w+\int\cos w\,dw=-w\cos w+\sin w</span></p><p class="ger">← kısmi: <span class="mx">u=w</span>, <span class="mx">dv=\sin w\,dw</span></p>
+<p><span class="mx">\displaystyle v_2=w\cos w-\sin w=e^{-x}\cos(e^{-x})-\sin(e^{-x})</span></p>
+</div>
+<b>Adım 6 — Particular solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=v_1e^x+v_2e^{2x}</span></p>
+<p><span class="mx">\displaystyle =-e^x\cos(e^{-x})+e^{x}\cos(e^{-x})-e^{2x}\sin(e^{-x})</span></p><p class="ger">← <span class="mx">e^{2x}e^{-x}=e^x</span>; kosinüsler gider</p>
+<p><span class="mx">\displaystyle y_p=-e^{2x}\sin(e^{-x})</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^x+c_2e^{2x}-e^{2x}\sin(e^{-x})</span></span></p></div>
+
+<div class="sol" id="cf4-s6"><a class="goto" href="#cf4-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\frac{e^x}x</span> UC fonksiyonu değil. Çift kök <span class="mx">m=1</span>: <span class="mx">y_1=e^x</span>, <span class="mx">y_2=xe^x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+1=(m-1)^2=0,\qquad y_c=c_1e^x+c_2xe^x</span></p>
+</div>
+<b>Adım 2 — System <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'xe^x=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'(e^x+xe^x)=\frac{e^x}x</span></p><p class="ger">← <span class="mx">(xe^x)'=e^x+xe^x</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad v_1'+(1+x)v_2'=\frac1x</span></p><p class="ger">← <span class="mx">e^x\neq0</span> ile bölündü</p>
+</div>
+<b>Adım 3 — Solve and integrate <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac1x\ \Rightarrow\ v_2=\ln x</span></p><p class="ger">← ikinciden birinciyi çıkar; <span class="mx">x\gt0</span></p>
+<p><span class="mx">\displaystyle v_1'=-xv_2'=-1\ \Rightarrow\ v_1=-x</span></p>
+</div>
+<b>Adım 4 — Solution <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=-xe^x+(\ln x)\,xe^x</span></p>
+<p><span class="mx">\displaystyle y=c_1e^x+c_2xe^x-xe^x+xe^x\ln x</span></p><p class="ger">← <span class="mx">-xe^x</span>, <span class="mx">c_2xe^x</span>'in içine alınabilir</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2x)e^x+xe^x\ln x</span></span></p></div>
+
+<div class="sol" id="cf4-s7"><a class="goto" href="#cf4-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">F=e^{-x}\ln x</span>, <span class="mx">x\gt0</span>. Çift kök <span class="mx">m=-1</span>. Üstel sadeleşir, geriye <span class="mx">\int\ln x\,dx</span> ve <span class="mx">\int x\ln x\,dx</span> kalır.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+2m+1=(m+1)^2=0,\qquad y_c=c_1e^{-x}+c_2xe^{-x}</span></p>
+</div>
+<b>Adım 2 — System <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^{-x}+v_2'xe^{-x}=0</span></p>
+<p><span class="mx">\displaystyle -v_1'e^{-x}+v_2'(1-x)e^{-x}=e^{-x}\ln x</span></p><p class="ger">← <span class="mx">(xe^{-x})'=(1-x)e^{-x}</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad -v_1'+(1-x)v_2'=\ln x</span></p><p class="ger">← <span class="mx">e^{-x}</span> sadeleşti</p>
+</div>
+<b>Adım 3 — Solve <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\ln x</span></p><p class="ger">← iki denklemi topla: <span class="mx">x+(1-x)=1</span></p>
+<p><span class="mx">\displaystyle v_1'=-x\ln x</span></p>
+</div>
+<b>Adım 4 — Integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x</span></p><p class="ger">← <span class="mx">u=\ln x</span>, <span class="mx">dv=dx</span></p>
+<p><span class="mx">\displaystyle \int x\ln x\,dx=\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx=\frac{x^2}2\ln x-\frac{x^2}4</span></p>
+<p><span class="mx">\displaystyle v_1=-\frac{x^2}2\ln x+\frac{x^2}4</span></p>
+</div>
+<b>Adım 5 — Particular solution <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=e^{-x}\Big[-\frac{x^2}2\ln x+\frac{x^2}4+x(x\ln x-x)\Big]</span></p>
+<p><span class="mx">\displaystyle =e^{-x}\Big[\frac{x^2}2\ln x-\frac34x^2\Big]</span></p><p class="ger">← <span class="mx">-\frac12+1=\frac12</span> ve <span class="mx">\frac14-1=-\frac34</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-x}\Big(c_1+c_2x+\frac{x^2}2\ln x-\frac34x^2\Big)</span></span></p></div>
+
+<div class="sol" id="cf4-s8"><a class="goto" href="#cf4-q8">↑ soruya dön</a><span class="sn">Çözüm 8</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çift kök <span class="mx">m=1</span>. Üsteller sadeleşince iki kolay integral kalır: <span class="mx">\arctan</span> ve <span class="mx">\ln</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)^2=0,\qquad y_c=(c_1+c_2x)e^x</span></p>
+</div>
+<b>Adım 2 — System <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'xe^x=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'(1+x)e^x=\frac{e^x}{1+x^2}</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad v_1'+(1+x)v_2'=\frac1{1+x^2}</span></p>
+</div>
+<b>Adım 3 — Solve <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac1{1+x^2},\qquad v_1'=-\frac x{1+x^2}</span></p><p class="ger">← çıkar, sonra birinciye koy</p>
+</div>
+<b>Adım 4 — Integrate <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\arctan x</span></p>
+<p><span class="mx">\displaystyle v_1=-\frac12\int\frac{2x}{1+x^2}dx=-\frac12\ln(1+x^2)</span></p><p class="ger">← pay, paydanın türevinin yarısı; <span class="mx">1+x^2\gt0</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=v_1e^x+v_2xe^x=e^x\Big(x\arctan x-\frac12\ln(1+x^2)\Big)</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2x)e^x+e^x\Big(x\arctan x-\frac12\ln(1+x^2)\Big)</span></span></p></div>
+
+<div class="sol" id="cf4-s9"><a class="goto" href="#cf4-q9">↑ soruya dön</a><span class="sn">Çözüm 9</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çözümler için bağımsızlık <span class="mx">\iff</span> Wronskian <span class="mx">\neq0</span>. Yeni Wronskian'ın, eskisinin <span class="mx">(A_1B_2-A_2B_1)</span> katı olduğunu göster.</p></div>
+<div class="steps alt"><b>Adım 1 — They are solutions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle u=A_1f_1+A_2f_2,\qquad v=B_1f_1+B_2f_2</span></p><p class="ger">← lineer homojen denklemin çözümlerinin lineer birleşimi de çözümdür</p>
+</div>
+<b>Adım 2 — Wronskian of <span class="mx">f_1,f_2</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle W(f_1,f_2)=f_1f_2'-f_1'f_2\neq0\ \text{on }[a,b]</span></p><p class="ger">← <span class="mx">f_1,f_2</span> bağımsız çözümler</p>
+</div>
+<b>Adım 3 — Wronskian of <span class="mx">u,v</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle W(u,v)=uv'-u'v</span></p>
+<p><span class="mx">\displaystyle =(A_1f_1+A_2f_2)(B_1f_1'+B_2f_2')-(A_1f_1'+A_2f_2')(B_1f_1+B_2f_2)</span></p>
+</div>
+<b>Adım 4 — Expand <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle =A_1B_1f_1f_1'+A_1B_2f_1f_2'+A_2B_1f_2f_1'+A_2B_2f_2f_2'-A_1B_1f_1'f_1-A_1B_2f_1'f_2-A_2B_1f_2'f_1-A_2B_2f_2'f_2</span></p>
+<p><span class="mx">\displaystyle =A_1B_2(f_1f_2'-f_1'f_2)-A_2B_1(f_1f_2'-f_1'f_2)</span></p><p class="ger">← <span class="mx">A_1B_1</span> ve <span class="mx">A_2B_2</span>'li terimler birbirini götürür</p>
+</div>
+<b>Adım 5 — Factor <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle W(u,v)=(A_1B_2-A_2B_1)\,W(f_1,f_2)</span></p>
+</div>
+<b>Adım 6 — Conclusion <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle A_1B_2-A_2B_1\neq0,\ W(f_1,f_2)\neq0\ \Rightarrow\ W(u,v)\neq0</span></p><p class="ger">← iki sıfırdan farklı sayının çarpımı; Wronskian teoreminden <span class="mx">u,v</span> bağımsız <span class="mx">\blacksquare</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle W(A_1f_1+A_2f_2,\ B_1f_1+B_2f_2)=(A_1B_2-A_2B_1)\,W(f_1,f_2)\neq0</span></span></p></div>
+
+</div></details></section>

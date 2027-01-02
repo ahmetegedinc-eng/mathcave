@@ -1,0 +1,24 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Parametrelerin değişimi · çift kök</span></div>
+<p>Solve <span class="mx">y''-2y'+y=\dfrac{e^x}{x}</span>, <span class="mx">x\gt0</span>, by variation of parameters.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\frac{e^x}x</span> UC fonksiyonu değil. Çift kök <span class="mx">m=1</span>: <span class="mx">y_1=e^x</span>, <span class="mx">y_2=xe^x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+1=(m-1)^2=0,\qquad y_c=c_1e^x+c_2xe^x</span></p>
+</div>
+<b>Adım 2 — System <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'xe^x=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'(e^x+xe^x)=\frac{e^x}x</span></p><p class="ger">← <span class="mx">(xe^x)'=e^x+xe^x</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad v_1'+(1+x)v_2'=\frac1x</span></p><p class="ger">← <span class="mx">e^x\neq0</span> ile bölündü</p>
+</div>
+<b>Adım 3 — Solve and integrate <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac1x\ \Rightarrow\ v_2=\ln x</span></p><p class="ger">← ikinciden birinciyi çıkar; <span class="mx">x\gt0</span></p>
+<p><span class="mx">\displaystyle v_1'=-xv_2'=-1\ \Rightarrow\ v_1=-x</span></p>
+</div>
+<b>Adım 4 — Solution <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=-xe^x+(\ln x)\,xe^x</span></p>
+<p><span class="mx">\displaystyle y=c_1e^x+c_2xe^x-xe^x+xe^x\ln x</span></p><p class="ger">← <span class="mx">-xe^x</span>, <span class="mx">c_2xe^x</span>'in içine alınabilir</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2x)e^x+xe^x\ln x</span></span></p></div>
+</div>

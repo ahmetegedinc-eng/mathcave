@@ -1,0 +1,168 @@
+<section class="sheet test" id="cf3"><div class="tab th">Çıkmış Final</div>
+<h2 class="title tt">Çıkmış Final Soruları 3 · Systems of Equations</h2>
+<div class="exam-head">6 soru · her biri 25 puan · Çözümler adım adım, puanlarıyla</div>
+<div class="q vq" id="cf3-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme, çift kök</span><a class="goto" href="#cf3-s1">çözüme git ↓</a></div><p>Solve the system <span class="mx">\dfrac{dy}{dx}=2y-z+1</span>, <span class="mx">\ \dfrac{dz}{dx}=y+e^{2x}</span> by the elimination method.</p></div>
+<div class="q vq" id="cf3-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme, trigonometrik sağ taraf</span><a class="goto" href="#cf3-s2">çözüme git ↓</a></div><p>Solve the system <span class="mx">\dfrac{dy}{dt}+y-x=-\sin2t</span>, <span class="mx">\ \dfrac{dx}{dt}+2y-x=0</span> by the elimination method.</p></div>
+<div class="q vq" id="cf3-q3"><div class="qhead"><span class="qn">3</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · derste de çözülen sistem</span><a class="goto" href="#cf3-s3">çözüme git ↓</a></div><p>Solve the system <span class="mx">\dfrac{dx}{dt}=-2x+y</span>, <span class="mx">\ \dfrac{dy}{dt}=-3x+2y+2\sin t</span> by the elimination method.</p></div>
+<div class="q vq" id="cf3-q4"><div class="qhead"><span class="qn">4</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · determinant yöntemi</span><a class="goto" href="#cf3-s4">çözüme git ↓</a></div><p>Solve the system <span class="mx">\dfrac{dx}{dt}+x+y=2e^t-1</span>, <span class="mx">\ \dfrac{dy}{dt}+y+x=e^t-1</span>.</p></div>
+<div class="q vq" id="cf3-q5"><div class="qhead"><span class="qn">5</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · sabit sayısı tuzağı</span><a class="goto" href="#cf3-s5">çözüme git ↓</a></div><p>Find the general solution of the system <span class="mx">\dfrac{dx}{dt}+\dfrac{dy}{dt}-x-3y=0</span>, <span class="mx">\ \dfrac{dx}{dt}+\dfrac{dy}{dt}+x=e^{3t}</span>.</p></div>
+<div class="q vq" id="cf3-q6"><div class="qhead"><span class="qn">6</span> <span class="pts">25 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Sistem · yok etme, çift kök</span><a class="goto" href="#cf3-s6">çözüme git ↓</a></div><p>Solve the system <span class="mx">\dfrac{dx}{dt}=x+y</span>, <span class="mx">\ \dfrac{dy}{dt}=-x+3y</span>.</p></div>
+<details class="key"><summary>Çözümler — Çıkmış Final Soruları 3 · Systems of Equations</summary><div class="inner">
+<div class="sol" id="cf3-s1"><a class="goto" href="#cf3-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İkinci denklemde <span class="mx">y</span> yalnız: <span class="mx">y=z'-e^{2x}</span>. <span class="mx">y</span>'yi yok et, yalnız <span class="mx">z</span>'li ikinci mertebe denklem kalsın. Sonunda <span class="mx">y</span>'yi türevle bul, yeni sabit ekleme.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the second equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle z''=y'+2e^{2x}</span></p><p class="ger">← (2)'nin <span class="mx">x</span>'e göre türevi</p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=2y-z+1</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle y=z'-e^{2x}</span></p><p class="ger">← ikinci denklemden</p>
+<p><span class="mx">\displaystyle y'=2(z'-e^{2x})-z+1=2z'-2e^{2x}-z+1</span></p>
+<p><span class="mx">\displaystyle z''=2z'-2e^{2x}-z+1+2e^{2x}=2z'-z+1</span></p><p class="ger">← <span class="mx">\mp2e^{2x}</span> birbirini götürür</p>
+<p><span class="mx">\displaystyle z''-2z'+z=1</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">z</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+1=(m-1)^2=0\ \Rightarrow\ m=1\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle z_c=(c_1+c_2x)e^x</span></p><p class="ger">← çift kök: ikinci çözüm <span class="mx">x</span> ile çarpılır</p>
+<p><span class="mx">\displaystyle z_p=A:\quad 0-0+A=1\ \Rightarrow\ A=1</span></p><p class="ger">← sağ taraf sabit, <span class="mx">m=0</span> kök değil</p>
+<p><span class="mx">\displaystyle z=(c_1+c_2x)e^x+1</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle z'=c_2e^x+(c_1+c_2x)e^x=(c_1+c_2+c_2x)e^x</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle y=z'-e^{2x}=(c_1+c_2+c_2x)e^x-e^{2x}</span></p>
+</div>
+<b>Adım 5 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle 2y-z+1=(c_1+2c_2+c_2x)e^x-2e^{2x}=y'</span></p><p class="ger">← <span class="mx">y'=(c_1+2c_2+c_2x)e^x-2e^{2x}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2+c_2x)e^x-e^{2x},\qquad z=(c_1+c_2x)e^x+1</span></span></p></div>
+
+<div class="sol" id="cf3-s2"><a class="goto" href="#cf3-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İkinci denklemin sağı <span class="mx">0</span>: <span class="mx">y=\frac12(x-x')</span>. İkinciyi türevle, <span class="mx">y'</span> ve <span class="mx">y</span>'yi yerine koy; <span class="mx">x</span> için sabit katsayılı denklem çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the second equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''+2y'-x'=0</span></p>
+</div>
+<b>Adım 2 — Replace <span class="mx">y'</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=x-y-\sin2t</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle x''+2x-2y-2\sin2t-x'=0</span></p>
+</div>
+<b>Adım 3 — Replace <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle 2y=x-x'</span></p><p class="ger">← ikinci denklem</p>
+<p><span class="mx">\displaystyle x''+2x-(x-x')-2\sin2t-x'=0\ \Rightarrow\ x''+x=2\sin2t</span></p><p class="ger">← <span class="mx">+x'</span> ile <span class="mx">-x'</span> sadeleşir</p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">x</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+1=0\ \Rightarrow\ m=\pm i,\quad x_c=c_1\cos t+c_2\sin t</span></p>
+<p><span class="mx">\displaystyle x_p=A\cos2t+B\sin2t</span></p><p class="ger">← <span class="mx">\pm2i</span> kök değil: değişiklik gerekmez</p>
+<p><span class="mx">\displaystyle x_p''=-4A\cos2t-4B\sin2t</span></p>
+<p><span class="mx">\displaystyle x_p''+x_p=-3A\cos2t-3B\sin2t=2\sin2t\ \Rightarrow\ A=0,\ B=-\frac23</span></p>
+<p><span class="mx">\displaystyle x=c_1\cos t+c_2\sin t-\frac23\sin2t</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=-c_1\sin t+c_2\cos t-\frac43\cos2t</span></p>
+<p><span class="mx">\displaystyle y=\frac12(x-x')=\frac12(c_1-c_2)\cos t+\frac12(c_1+c_2)\sin t-\frac13\sin2t+\frac23\cos2t</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y'+y-x=-\sin2t</span></p><p class="ger">← <span class="mx">\cos2t</span>: <span class="mx">-\frac23+\frac23=0</span>; <span class="mx">\sin2t</span>: <span class="mx">-\frac43-\frac13+\frac23=-1</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \begin{aligned}x&amp;=c_1\cos t+c_2\sin t-\tfrac23\sin2t\\ y&amp;=\tfrac12(c_1-c_2)\cos t+\tfrac12(c_1+c_2)\sin t-\tfrac13\sin2t+\tfrac23\cos2t\end{aligned}</span></span></p></div>
+
+<div class="sol" id="cf3-s3"><a class="goto" href="#cf3-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Birinci denklemden <span class="mx">y=x'+2x</span>. Birinciyi türevle, <span class="mx">y'</span> yerine ikinciyi yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=-2x'+y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=-2x'-3x+2y+2\sin t</span></p><p class="ger">← <span class="mx">y'</span> yerine ikinci denklem</p>
+<p><span class="mx">\displaystyle y=x'+2x\ \Rightarrow\ 2y=2x'+4x</span></p><p class="ger">← birinci denklemden</p>
+<p><span class="mx">\displaystyle x''=-2x'-3x+2x'+4x+2\sin t\ \Rightarrow\ x''-x=2\sin t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-1=0\ \Rightarrow\ m=\pm1,\quad x_c=c_1e^t+c_2e^{-t}</span></p>
+<p><span class="mx">\displaystyle x_p=A\sin t+B\cos t,\quad x_p''=-A\sin t-B\cos t</span></p>
+<p><span class="mx">\displaystyle x_p''-x_p=-2A\sin t-2B\cos t=2\sin t\ \Rightarrow\ A=-1,\ B=0</span></p>
+<p><span class="mx">\displaystyle x=c_1e^t+c_2e^{-t}-\sin t</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=c_1e^t-c_2e^{-t}-\cos t</span></p>
+<p><span class="mx">\displaystyle y=x'+2x=c_1e^t-c_2e^{-t}-\cos t+2c_1e^t+2c_2e^{-t}-2\sin t</span></p>
+<p><span class="mx">\displaystyle y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle -3x+2y+2\sin t=3c_1e^t-c_2e^{-t}+\sin t-2\cos t=y'</span></p><p class="ger">← <span class="mx">\sin t</span>: <span class="mx">3-4+2=1</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^t+c_2e^{-t}-\sin t,\qquad y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></span></p></div>
+
+<div class="sol" id="cf3-s4"><a class="goto" href="#cf3-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Operatör biçiminde iki satırın katsayıları simetrik: determinant yöntemi kısa. Önce sağ tarafı kolay çıkan bilinmeyeni bul (burada <span class="mx">y</span>), ötekini denklemden çek.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D+1)x+y=2e^t-1</span></p>
+<p><span class="mx">\displaystyle x+(D+1)y=e^t-1</span></p><p class="ger">← <span class="mx">D=\frac{d}{dt}</span></p>
+</div>
+<b>Adım 2 — Determinant of the system <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D+1&amp;1\\1&amp;D+1\end{vmatrix}=(D+1)^2-1=D^2+2D</span></p><p class="ger">← ikinci derece: genel çözümde iki sabit olacak</p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta y=\begin{vmatrix}D+1&amp;2e^t-1\\1&amp;e^t-1\end{vmatrix}=(D+1)(e^t-1)-(2e^t-1)</span></p><p class="ger">← <span class="mx">y</span> sütunu yerine sağ taraf</p>
+<p><span class="mx">\displaystyle (D+1)(e^t-1)=e^t+(e^t-1)=2e^t-1</span></p><p class="ger">← <span class="mx">D(e^t-1)=e^t</span></p>
+<p><span class="mx">\displaystyle (D^2+2D)y=0</span></p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+2m=m(m+2)=0\ \Rightarrow\ m=0,\ m=-2</span></p>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-2t}</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">x</span> from the second equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t-1-y'-y</span></p><p class="ger">← yeni sabit çıkmasın diye <span class="mx">x</span>'i denklemden çek</p>
+<p><span class="mx">\displaystyle y'=-2c_2e^{-2t}</span></p>
+<p><span class="mx">\displaystyle x=e^t-1+2c_2e^{-2t}-c_1-c_2e^{-2t}=-c_1+c_2e^{-2t}+e^t-1</span></p>
+</div>
+<b>Adım 6 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+x+y=(-2c_2e^{-2t}+e^t)+(-c_1+c_2e^{-2t}+e^t-1)+(c_1+c_2e^{-2t})=2e^t-1</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=-c_1+c_2e^{-2t}+e^t-1,\qquad y=c_1+c_2e^{-2t}</span></span></p></div>
+
+<div class="sol" id="cf3-s5"><a class="goto" href="#cf3-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki denklemde de <span class="mx">x'+y'</span> var: determinantın derecesi <span class="mx">2</span> değil <span class="mx">1</span> çıkar. Genel çözümde <strong>tek</strong> sabit olmalı; fazla sabiti denklemlerden birine koyup yok et.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D-1)x+(D-3)y=0</span></p>
+<p><span class="mx">\displaystyle (D+1)x+Dy=e^{3t}</span></p>
+</div>
+<b>Adım 2 — Determinant <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D-1&amp;D-3\\D+1&amp;D\end{vmatrix}=D(D-1)-(D-3)(D+1)</span></p>
+<p><span class="mx">\displaystyle =D^2-D-(D^2-2D-3)=D+3</span></p><p class="ger">← <span class="mx">D^2</span> gitti: birinci derece, tek sabit</p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta x=\begin{vmatrix}0&amp;D-3\\e^{3t}&amp;D\end{vmatrix}=D(0)-(D-3)e^{3t}=-(3e^{3t}-3e^{3t})=0</span></p>
+<p><span class="mx">\displaystyle (D+3)x=0\ \Rightarrow\ x=c_1e^{-3t}</span></p>
+</div>
+<b>Adım 4 — Equation for <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta y=\begin{vmatrix}D-1&amp;0\\D+1&amp;e^{3t}\end{vmatrix}=(D-1)e^{3t}=3e^{3t}-e^{3t}=2e^{3t}</span></p>
+<p><span class="mx">\displaystyle (D+3)y=2e^{3t},\quad y_c=ke^{-3t}</span></p>
+<p><span class="mx">\displaystyle y_p=Ae^{3t}:\quad 3A+3A=2\ \Rightarrow\ A=\frac13</span></p>
+<p><span class="mx">\displaystyle y=ke^{-3t}+\frac13e^{3t}</span></p>
+</div>
+<b>Adım 5 — Relation between <span class="mx">c_1</span> and <span class="mx">k</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+y'+x=-3c_1e^{-3t}-3ke^{-3t}+e^{3t}+c_1e^{-3t}=e^{3t}</span></p><p class="ger">← ikinci denkleme koy</p>
+<p><span class="mx">\displaystyle -2c_1-3k=0\ \Rightarrow\ k=-\frac23c_1</span></p>
+</div>
+<b>Adım 6 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+y'-x-3y:\quad e^{-3t}\ \text{term: }-3c_1+2c_1-c_1+2c_1=0,\quad e^{3t}\ \text{term: }1-1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^{-3t},\qquad y=-\frac23c_1e^{-3t}+\frac13e^{3t}</span></span></p></div>
+
+<div class="sol" id="cf3-s6"><a class="goto" href="#cf3-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Homojen sistem. Birinciden <span class="mx">y=x'-x</span>; birinciyi türevle, <span class="mx">y'</span> ve <span class="mx">y</span>'yi yerine koy.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'+y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-x+3y</span></p><p class="ger">← <span class="mx">y'=-x+3y</span></p>
+<p><span class="mx">\displaystyle y=x'-x</span></p><p class="ger">← birinci denklemden</p>
+<p><span class="mx">\displaystyle x''=x'-x+3x'-3x=4x'-4x</span></p>
+<p><span class="mx">\displaystyle x''-4x'+4x=0</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-4m+4=(m-2)^2=0\ \Rightarrow\ m=2\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle x=(c_1+c_2t)e^{2t}</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=c_2e^{2t}+2(c_1+c_2t)e^{2t}=(2c_1+c_2+2c_2t)e^{2t}</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle y=x'-x=(2c_1+c_2+2c_2t-c_1-c_2t)e^{2t}=(c_1+c_2+c_2t)e^{2t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle -x+3y=(2c_1+3c_2+2c_2t)e^{2t}=y'</span></p><p class="ger">← <span class="mx">y'=(c_2+2c_1+2c_2+2c_2t)e^{2t}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=(c_1+c_2t)e^{2t},\qquad y=(c_1+c_2+c_2t)e^{2t}</span></span></p></div>
+
+</div></details></section>

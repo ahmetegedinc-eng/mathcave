@@ -1,0 +1,21 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · üçgen fonksiyon, tanımdan</span></div>
+<p>Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\lt1\\2-t,&amp;1\le t\lt2\\0,&amp;t\ge2\end{cases}</span> for <span class="mx">s\neq0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u15-z1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki kısmi integrasyon. Sonda <span class="mx">e^{-s}</span> ve <span class="mx">e^{-2s}</span>'li terimleri topla: tam kare çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — Split the integral <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^1te^{-st}dt+\int_1^2(2-t)e^{-st}dt</span></p>
+</div>
+<b>Adım 2 — First integral <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac tse^{-st}\Big]_0^1+\frac1s\int_0^1e^{-st}dt=-\frac{e^{-s}}s+\frac{1-e^{-s}}{s^2}</span></p><p class="ger">← <span class="mx">u=t</span>, <span class="mx">dv=e^{-st}dt</span></p>
+</div>
+<b>Adım 3 — Second integral <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{2-t}se^{-st}\Big]_1^2-\frac1s\int_1^2e^{-st}dt</span></p><p class="ger">← <span class="mx">u=2-t</span>, <span class="mx">du=-dt</span></p>
+<p><span class="mx">\displaystyle =\frac{e^{-s}}s-\frac{e^{-s}-e^{-2s}}{s^2}</span></p><p class="ger">← üst sınırda <span class="mx">2-t=0</span></p>
+</div>
+<b>Adım 4 — Add <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{1-e^{-s}-e^{-s}+e^{-2s}}{s^2}=\frac{1-2e^{-s}+e^{-2s}}{s^2}</span></p><p class="ger">← <span class="mx">\pm\frac{e^{-s}}s</span> gider</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \mathcal L\{f\}=\frac{(1-e^{-s})^2}{s^2}</span></span></p></div>
+</div>

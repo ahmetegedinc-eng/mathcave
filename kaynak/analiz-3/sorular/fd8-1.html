@@ -1,0 +1,25 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec F=(z^2e^x+y^3)\vec i+3xy^2\vec j+2ze^x\vec k</span>.</p><p><strong>(a)</strong> Show that <span class="mx">\vec F</span> is irrotational and find <span class="mx">f</span> with <span class="mx">\vec F=\nabla f</span>.</p><p><strong>(b)</strong> Find <span class="mx">\nabla^2f</span>. Is <span class="mx">f</span> harmonic?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd8-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(b)'de <span class="mx">\nabla^2f=\operatorname{div}\vec F</span>; <span class="mx">f</span>'yi yeniden türetmene gerek yok.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Curl <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(2ze^x)-\frac{\partial}{\partial z}(3xy^2)=0-0=0</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(2ze^x)-\frac{\partial}{\partial z}(z^2e^x+y^3)\right]=-(2ze^x-2ze^x)=0</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}(3xy^2)-\frac{\partial}{\partial y}(z^2e^x+y^3)=3y^2-3y^2=0</span></p>
+</div>
+<b>Adım 2 — (a) Potential <strong>(9p)</strong></b><div>
+<p><span class="mx">\displaystyle f=\int(z^2e^x+y^3)\,dx=z^2e^x+xy^3+\varphi(y,z)</span></p>
+<p><span class="mx">\displaystyle f_y=3xy^2+\varphi_y=3xy^2\ \Rightarrow\ \varphi=\psi(z)</span></p>
+<p><span class="mx">\displaystyle f_z=2ze^x+\psi'(z)=2ze^x\ \Rightarrow\ \psi=C</span></p>
+</div>
+<b>Adım 3 — (b) Laplacian <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla^2f=\operatorname{div}(\nabla f)=\operatorname{div}\vec F</span></p>
+<p><span class="mx">\displaystyle =\frac{\partial}{\partial x}(z^2e^x+y^3)+\frac{\partial}{\partial y}(3xy^2)+\frac{\partial}{\partial z}(2ze^x)</span></p>
+<p><span class="mx">\displaystyle =z^2e^x+6xy+2e^x</span></p>
+<p><span class="mx">\displaystyle (0,0,0):\ \nabla^2f=2\neq0</span></p><p class="ger">← bir noktada bile sıfır değilse harmonik değil</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">(a) <span class="mx">f=z^2e^x+xy^3+C</span>. (b) <span class="mx">\nabla^2f=(z^2+2)e^x+6xy</span>; <span class="mx">f</span> is not harmonic.</span></p></div>
+</div>

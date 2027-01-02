@@ -1,0 +1,27 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec F=2xy\,\vec i+(x^2+ze^y)\vec j+(e^y+2z)\vec k</span>.</p><p><strong>(a)</strong> Show that <span class="mx">\vec F</span> is conservative.</p><p><strong>(b)</strong> Find the potential <span class="mx">f</span> of <span class="mx">\vec F</span> with <span class="mx">f(1,0,1)=5</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd6-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Önce rot, sonra genel potansiyel, en son <span class="mx">C</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Curl <strong>(10p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla\wedge\vec F=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}&amp;\frac{\partial}{\partial z}\\[4pt]2xy&amp;x^2+ze^y&amp;e^y+2z\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(e^y+2z)-\frac{\partial}{\partial z}(x^2+ze^y)=e^y-e^y=0</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(e^y+2z)-\frac{\partial}{\partial z}(2xy)\right]=-(0-0)=0</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}(x^2+ze^y)-\frac{\partial}{\partial y}(2xy)=2x-2x=0</span></p>
+<p><span class="mx">\displaystyle \nabla\wedge\vec F=\vec0\ \text{on }\mathbb{R}^3\ \Rightarrow\ \vec F</span> is conservative</p>
+</div>
+<b>Adım 2 — (b) Integrate with respect to <span class="mx">x</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f=\int2xy\,dx=x^2y+\varphi(y,z)</span></p>
+</div>
+<b>Adım 3 — (b) Second and third components <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle f_y=x^2+\varphi_y=x^2+ze^y\ \Rightarrow\ \varphi_y=ze^y</span></p>
+<p><span class="mx">\displaystyle \varphi=ze^y+\psi(z)</span></p><p class="ger">← <span class="mx">y</span>'ye göre integral, <span class="mx">z</span> sabit</p>
+<p><span class="mx">\displaystyle f_z=e^y+\psi'(z)=e^y+2z\ \Rightarrow\ \psi'(z)=2z\ \Rightarrow\ \psi=z^2+C</span></p>
+</div>
+<b>Adım 4 — (b) The constant <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle f(1,0,1)=0+1\cdot e^0+1+C=2+C=5\ \Rightarrow\  C=3</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">f=x^2y+ze^y+z^2+3</span>.</span></p></div>
+</div>

@@ -137,6 +137,8 @@ span.ans{font-weight:800;background:#e6f7ec;color:var(--green);border-radius:8px
 .gun{display:inline-block;font-size:12.5px;font-weight:800;color:var(--muted);background:#f1ede0;border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:3px;font-family:Nunito,sans-serif}
 
 .sol p,.q p{margin:6px 0}
+.steps.alt{grid-template-columns:1fr;gap:2px 0}.steps.alt>b{white-space:normal;margin-top:8px}.steps.alt>div>p{margin:6px 0}.ger,.steps.alt>div>p.ger{color:var(--muted);font-size:15px;margin:-2px 0 10px 14px}
+@media print{.steps.alt{display:block}.steps.alt>b{display:block;break-after:avoid}.steps.alt>div>p{break-inside:avoid}}
 .steps{counter-reset:st;list-style:none;padding-left:0}
 .big{font-size:19px}
 .ansbox{display:inline-block;border:2px solid var(--red);border-radius:8px;padding:2px 10px;background:#fff;margin:4px 0}

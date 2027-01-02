@@ -14,10 +14,10 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   - `hafta`: konunun dönemdeki haftası (ör. `9`); "Bu hafta" sayfasında "9. hafta" diye görünür
   - `eklendi`: `"YYYY-AA-GG"`; git'te olmayan yeni sayfalara araç bugünün tarihini kendisi yazar.
     Sitedeki **Bu hafta** sayfası (`#/bu-hafta`) bu takvim haftasını (pazartesi–pazar) ve geçen haftayı ayrı ayrı gösterir;
-    sayfalar konunun `islendi` gününe (yoksa `eklendi`) göre haftaya düşer. Menüdeki nokta son 7 günde eklenenleri sayar.
+    sayfalar konunun `islendi` gününe göre haftaya düşer; `islendi`si olmayanlar (deneme, çıkmış, alıştırma) takvimde görünmez, güncelleme kutusuna yazılır. Menüdeki nokta son 7 günde eklenenleri sayar.
   - `islendi`: `"YYYY-AA-GG"` ya da birden çok ders için liste `["2026-11-30", "2026-12-01"]`: konunun derste
     işlendiği gün(ler) (konu sayfasına yazılır). "Bu hafta" sayfası konuyu **işlendiği her günün altında** gösterir
-    ve o gün işlenen bölümleri sayfadaki `<span class="gun">` etiketlerinden yazar; yoksa `eklendi` kullanılır.
+    ve o gün işlenen bölümleri sayfadaki `<span class="gun">` etiketlerinden yazar.
     Liste ile sayfadaki gün etiketleri uyuşmazsa araç uyarır. `hafta` konunun son işlendiği günün haftasıdır. Kullanıcı notları gönderirken
     tarihi söyler (ör. "23 Kasım defteri, 27 Kasım tahta"); bilinmiyorsa sor.
   - `formul`: formül kâğıdı sekmesinde gösterilecek sayfa id'leri
@@ -39,6 +39,9 @@ Her ders `kaynak/<klasör>/` altında parça parça durur:
   Sınav hazırlık: `isinma`, `dy-vize`, `dy-final` (D/Y + ispat, testler), `onemli-vize` / `onemli-final` (önemli teorem ve
   ispatlar; formül kâğıdı sekmesi). Çözümlü geçmiş sınavlar `vYYYY` / `fYYYY` (yıl = sınavın yapıldığı takvim yılı: vize Kasım, final Ocak; kişi adı yazılmaz),
   örnek sınavlar `ov1–3`, `of1–3` (her biri 4 soru, 100 puan). Ana metin Türkçe; havuz soruları `y-kN-k1…z2` (Kolay 10, Orta 15, Zor 20 puan).
+- **Final sayfaları** (Dif. Denk.): `cf1…cf6` çıkmış finaller (konuya göre), `fd1…fd4` "Final Denemesi N" (4 soru × 25: kuvvet serisi, Laplace, sistem,
+  bir de sürpriz soru). Analiz 3'te de `fdN` final denemeleri var. Çözüm biçimi `.steps.alt` + `p.ger` ("← gerekçe"); her soru aynı id'lerle havuzda da durur
+  (`cf1-1`, `fd1-1`, …): birini düzeltirken ikisini de düzelt.
 - `sayfalar/<id>.html` — tek sayfa: `<section class="sheet" id="<id>">…</section>`
 - `menu.html` — kenar menüsü (`<nav id="side">`). Yeni sayfa eklenince buraya bağlantı eklenmeli.
 - `ust.html` / `alt.html` — defterin başı (stiller) ve sonu (betikler). Genelde dokunulmaz.
@@ -94,7 +97,7 @@ python3 araclar/defter-hazirla.py
    `eklendi`yi elle yazma, araç yazar (commit'ten önce aracı çalıştır).
    Konu sayfasının sonundaki test bağlantıları ("Genel tekrar testine git" / "Konunun testleri") `birim`den otomatik gelir.
    Havuzda en az 3 sorusu olan konuların sonunda "Bu konudan deneme vizesi oluştur" bağlantısı da otomatik çıkar (`#/vize?ders=…&konu=…`).
-   Konusunda `islendi`/`eklendi` olmayan testler "Bu hafta"da görünmez.
+   Konusunda `islendi` olmayan testler "Bu hafta"da görünmez.
    Bir konu birden çok derse yayıldıysa (ör. dönme iki derste işlendi) ayrı konu sayfası açma: aynı konu sayfasında topla,
    her `h3` başlığına dersin gününü `<span class="gun">30 Kasım</span>` ile yaz; `islendi` konunun işlendiği bütün günlerin listesi olsun.
    **Ders tarihi yalnızca bu etiketlerle verilir:** düz metne, alt başlığa (`<small>`) ya da kutu başlıklarına tarih yazılmaz
@@ -168,4 +171,8 @@ silmek isterse önce onay al, sonra dosyayı ve ders.json kaydını sil, menu.ht
 - **Çıkmış sınavlar gizli** (telif, 24 Aralık 2026): `p2016`, `p2016y`, `p2017`, `pkm`, `fgecen`, `vize-analiz`, `vize2-gercek`, Soyut `vYYYY`/`fYYYY`
   ve havuzdaki soruları `"gizli": true`. Hak sahibinden izin gelmeden açma; yeni gerçek sınav eklemeden önce kullanıcıya sor.
   Menü bağlantılarını araç gizler; sayfa içi bağlantı elle eklenir.
+  **İstisna:** Dif. Denk. `cf1…cf6` ("Çıkmış Final Soruları", testler) kullanıcının kararıyla (2 Ocak 2027) aynı sayılarla ve herkese açık.
+- **Son güncelleme kutusu** ("Bu hafta" sayfasının sağında): `js/guncelleme.js`. Her commit'ten hemen önce son push'tan (`origin/main`) beri
+  eklenenlere göre baştan yaz (ders başına en çok iki kısa cümle + `zaman`: o anın saati), sonra aracı çalıştır. Henüz push edilmemiş
+  önceki commit'lerin maddeleri kalır; yalnızca ziyaretçinin göreceği değişiklikler yazılır.
 - Proje git ile takip edilir. Anlamlı her güncellemeden sonra kullanıcıya commit önermek iyi olur.

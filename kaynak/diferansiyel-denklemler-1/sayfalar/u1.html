@@ -44,6 +44,22 @@
 </tbody></table>
 </div>
 
+<div class="box ex" id="u1-n2"><span class="lab">Example — Classify: eleven more (lecture)</span>
+<table><thead><tr><th>Equation</th><th>Sınıf</th><th>Neden</th></tr></thead><tbody>
+<tr><td><span class="mx">x^2y''+2xy'+y=e^x</span></td><td>2. mertebe, 1. derece, lineer, değişken katsayılı, homojen değil</td><td>sağ taraf <span class="mx">e^x\ne0</span></td></tr>
+<tr><td><span class="mx">x^3y''+5xy'+y=0</span></td><td>2. mertebe, 1. derece, lineer, değişken katsayılı, homojen</td><td>sağ taraf <span class="mx">0</span></td></tr>
+<tr><td><span class="mx">(\sin x)y'+e^xy=3</span></td><td>1. mertebe, 1. derece, lineer, değişken katsayılı, homojen değil</td><td>katsayılar yalnız <span class="mx">x</span> içeriyor; <span class="mx">3\ne0</span></td></tr>
+<tr><td><span class="mx">xy^{(v)}+2xy^{(iv)}+y=\sin x</span></td><td>5. mertebe, 1. derece, lineer, değişken katsayılı, homojen değil</td><td>en yüksek türev <span class="mx">y^{(v)}</span></td></tr>
+<tr><td><span class="mx">ty''+(\sin t)y'+5y=e^y</span></td><td>2. mertebe, 1. derece, lineer değil, değişken katsayılı, homojen değil</td><td><span class="mx">e^y</span> lineerliği bozar; <span class="mx">y=0</span> koyunca <span class="mx">0=1</span>: <span class="mx">y=0</span> çözüm değil</td></tr>
+<tr><td><span class="mx">ty''+(\sin t)y'+5y=\sin y</span></td><td>2. mertebe, 1. derece, lineer değil, değişken katsayılı, homojen</td><td><span class="mx">\sin y</span> lineer değil; <span class="mx">y=0</span> çözüm</td></tr>
+<tr><td><span class="mx">ty''+(\sin t)y'+5y=x^3y^{-1}</span></td><td>2. mertebe, 1. derece, lineer değil, değişken katsayılı</td><td><span class="mx">y^{-1}</span> lineer değil; <span class="mx">y</span>'siz ayrı bir terim yok</td></tr>
+<tr><td><span class="mx">ty''+(\sin t)y'+5y=\sqrt y</span></td><td>2. mertebe, 1. derece, lineer değil, değişken katsayılı, homojen</td><td><span class="mx">\sqrt y=y^{1/2}</span> birinci kuvvet değil</td></tr>
+<tr><td><span class="mx">\big(y''+(y')^2\big)^{3/2}=y''</span></td><td>2. mertebe, 3. derece, lineer değil, sabit katsayılı, homojen</td><td>önce kesirli kuvvetten kurtul: kare al, <span class="mx">\big(y''+(y')^2\big)^3=(y'')^2</span>; en yüksek türevin kuvveti <span class="mx">3</span></td></tr>
+<tr><td><span class="mx">y''-2y'+y=xe^x</span></td><td>2. mertebe, 1. derece, lineer, sabit katsayılı, homojen değil</td><td><span class="mx">x</span> yalnız sağ tarafta</td></tr>
+<tr><td><span class="mx">2\frac{\partial^2z}{\partial x^2}-3z=0</span></td><td>PDE, 2. mertebe, lineer, sabit katsayılı, homojen</td><td><span class="mx">\partial</span> var: kısmi türevli</td></tr>
+</tbody></table>
+</div>
+
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <ul><li><strong>Mertebe (order)</strong> = en yüksek türevin mertebesi. <strong>Derece (degree)</strong> = o en yüksek türevin kuvveti. <span class="mx">(y'')^3+y'=\sin 2x</span> → 2. mertebe, 3. derece.</li><li><strong>Lineer</strong> olması için: <span class="mx">y</span>, <span class="mx">y'</span>, <span class="mx">y''</span>, … sadece <strong>birinci kuvvetten</strong>, birbirleriyle <strong>çarpılmadan</strong> ve <span class="mx">\sin y</span>, <span class="mx">e^y</span> gibi bir fonksiyonun içinde olmadan bulunmalı. Katsayılar sadece <span class="mx">x</span>'e bağlı olabilir. <span class="mx">x^2y''</span> lineerdir (katsayı <span class="mx">x^2</span>), ama <span class="mx">yy''</span> lineer değildir.</li><li>∂ görürsen her zaman <strong>PDE</strong>. Karışık kısmi türevde mertebe, türev sayılarının toplamıdır: <span class="mx">\partial^3 z/\partial x^2\partial y</span> → 3.</li><li>"Homojen" kelimesi iki farklı yerde geçiyor: lineer denklemde <span class="mx">F(x)=0</span> demek; Ünite 4'te ise "homojen fonksiyon" demek. Karıştırma.</li></ul>
 </div>
@@ -82,6 +98,21 @@
 <p class="trn">Kontrol: <span class="mx">y''=e^x</span> ✓, <span class="mx">y(0)=1</span> ✓, <span class="mx">y'(0)=1+1=2</span> ✓.</p>
 </div>
 
+<div class="box ex" id="u1-n3"><span class="lab">Example (lecture) — Initial value problem by integrating twice: <span class="mx">y''=e^{-x}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span></span>
+<div class="steps alt"><b>Adım 1 — Integrate once</b><div>
+<p><span class="mx">\displaystyle y'=\int e^{-x}dx=-e^{-x}+c_1</span></p>
+</div>
+<b>Adım 2 — Integrate again</b><div>
+<p><span class="mx">\displaystyle y=\int(-e^{-x}+c_1)\,dx=e^{-x}+c_1x+c_2</span></p><p class="ger">← iki integral, iki sabit: genel çözüm</p>
+</div>
+<b>Adım 3 — First condition</b><div>
+<p><span class="mx">\displaystyle y(0)=1+0+c_2=1\ \Rightarrow\ c_2=0</span></p>
+</div>
+<b>Adım 4 — Second condition</b><div>
+<p><span class="mx">\displaystyle y'(0)=-1+c_1=2\ \Rightarrow\ c_1=3</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-x}+3x</span></span></p>
+</div>
+
 <div class="box tr"><span class="lab">Türkçe açıklama</span>
 <p><strong>Genel çözüm</strong>: <span class="mx">n</span>. mertebe denklemde <span class="mx">n</span> tane keyfi sabit içeren çözüm ailesi. <strong>Özel çözüm</strong>: sabitlere değer verilerek elde edilen tek çözüm. <strong>Tekil (singüler) çözüm</strong>: denklemi sağlayan ama genel çözümden hiçbir sabit değeriyle elde edilemeyen çözüm. <strong>Başlangıç koşulu</strong>: tüm koşullar aynı noktada; <strong>sınır koşulu</strong>: farklı noktalarda.</p>
 <p>"Esas (essential)" sabit demek: sabitler birleştirilip sayıları azaltılamıyor. <span class="mx">y=c_1e^{x+c_2}</span> görünüşte iki sabitli ama <span class="mx">c_1e^{c_2}=C</span> diye tek sabite iner; yani esas sabit sayısı 1.</p>
@@ -99,6 +130,15 @@
 <div class="mathblock"><span class="mx d">y'=-c_1e^{-x}+c_2e^x,\qquad y''=(-1)(-c_1)e^{-x}+c_2e^x=c_1e^{-x}+c_2e^x .</span></div></div>
 <b>Adım 2</b><div>Compare <span class="mx">y''</span> with <span class="mx">y</span>: they are the same expression, so <span class="mx">y''=y</span>. No constant is left.</div></div>
 <p>The D.E. is <span class="ansbox"><span class="mx">y''-y=0</span></span></p>
+</div>
+
+<div class="box ex" id="u1-n4"><span class="lab">Example 1b (lecture) — <span class="mx">y=(x+c)e^{-x}</span></span>
+<div class="steps alt"><b>Adım 1 — One constant: differentiate once</b><div>
+<p><span class="mx">\displaystyle y'=e^{-x}-(x+c)e^{-x}</span></p><p class="ger">← çarpım kuralı</p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">c</span></b><div>
+<p><span class="mx">\displaystyle (x+c)e^{-x}=y\ \Rightarrow\ y'=e^{-x}-y</span></p><p class="ger">← ikinci terim <span class="mx">y</span>'nin kendisi</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y'+y=e^{-x}</span></span></p>
 </div>
 <div class="box ex"><span class="lab">Example 2 — <span class="mx">\tan(y+c)=x</span></span>
 <div class="steps"><b>Adım 1</b><div>Solve for <span class="mx">y</span>: <span class="mx">y+c=\arctan x</span>, i.e. <span class="mx">y=\arctan x-c</span>.</div>
@@ -118,6 +158,22 @@
 <b>Adım 2</b><div><span class="mx">y''=-c_1\cos x-c_2\sin x=-(c_1\cos x+c_2\sin x)=-y</span>.</div></div>
 <span class="ansbox"><span class="mx">y''+y=0</span></span>
 <p>Homework version: <span class="mx">y=c_1\cos 4t+c_2\sin 4t</span>: <span class="mx">y'=-4c_1\sin4t+4c_2\cos4t</span>, <span class="mx">y''=-16c_1\cos4t-16c_2\sin4t=-16y</span>, i.e. <span class="mx">y''+16y=0</span>.</p>
+</div>
+
+<div class="box ex" id="u1-n7"><span class="lab">Example 4b (lecture) — three constants: <span class="mx">y=c_1e^x+c_2\sin x+c_3\cos x</span></span>
+<div class="steps alt"><b>Adım 1 — Three constants: differentiate three times</b><div>
+<p><span class="mx">\displaystyle y'=c_1e^x+c_2\cos x-c_3\sin x</span></p>
+<p><span class="mx">\displaystyle y''=c_1e^x-c_2\sin x-c_3\cos x</span></p>
+<p><span class="mx">\displaystyle y'''=c_1e^x-c_2\cos x+c_3\sin x</span></p>
+</div>
+<b>Adım 2 — Remove <span class="mx">c_2</span> and <span class="mx">c_3</span></b><div>
+<p><span class="mx">\displaystyle y+y''=2c_1e^x</span></p><p class="ger">← <span class="mx">\sin x</span> ve <span class="mx">\cos x</span>'li terimler gider</p>
+<p><span class="mx">\displaystyle y'+y'''=2c_1e^x</span></p><p class="ger">← aynı şey</p>
+</div>
+<b>Adım 3 — Remove <span class="mx">c_1</span></b><div>
+<p><span class="mx">\displaystyle y'+y'''=y+y''</span></p><p class="ger">← iki taraf da <span class="mx">2c_1e^x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y'''-y''+y'-y=0</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Denetim: <span class="mx">m^3-m^2+m-1=(m-1)(m^2+1)</span>, kökler <span class="mx">1,\pm i</span>: aileyi geri verir.</p>
 </div>
 <div class="box ex"><span class="lab">Example 5 — one parameter inside a function: <span class="mx">y=\dfrac{\sin(x+a)}{x}</span></span>
 <div class="steps"><b>Adım 1</b><div>Multiply by <span class="mx">x</span> to get a simpler form: <span class="mx">xy=\sin(x+a)</span>.</div>

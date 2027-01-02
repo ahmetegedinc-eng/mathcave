@@ -1,0 +1,24 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · başlangıç değer problemi</span></div>
+<p>Solve the initial value problem <span class="mx">(1+x^2)y''+xy'+y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=3</span> by a power series; find the terms up to <span class="mx">x^5</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u14-o2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">(1+x^2)y''</span> iki toplam verir. Bağıntıdan sonra <span class="mx">c_0=2</span>, <span class="mx">c_1=3</span> koy.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=2}^{\infty}n(n-1)c_nx^n+\sum_{n=1}^{\infty}nc_nx^n+\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Recurrence relation <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}+\big[n(n-1)+n+1\big]c_n=0</span></p><p class="ger">← birinci toplamda <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle n(n-1)+n+1=n^2+1</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n^2+1}{(n+2)(n+1)}c_n</span></p>
+</div>
+<b>Adım 3 — Coefficients <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=2,\ c_1=3</span></p>
+<p><span class="mx">\displaystyle c_2=-\frac12\cdot2=-1,\qquad c_3=-\frac26\cdot3=-1</span></p>
+<p><span class="mx">\displaystyle c_4=-\frac5{12}\cdot(-1)=\frac5{12},\qquad c_5=-\frac{10}{20}\cdot(-1)=\frac12</span></p>
+</div>
+<b>Adım 4 — Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle |x|\lt1</span></p><p class="ger">← <span class="mx">1+x^2=0\iff x=\pm i</span>, uzaklık <span class="mx">1</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=2+3x-x^2-x^3+\frac5{12}x^4+\frac12x^5+\cdots</span></span></p></div>
+</div>

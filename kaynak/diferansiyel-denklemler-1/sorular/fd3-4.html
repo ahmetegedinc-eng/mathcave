@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler · çift kök + UC</span></div>
+<p>Find the general solution of <span class="mx">x^2y''-xy'+y=6x\ln x+\ln x</span>, <span class="mx">x\gt0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd3-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x=e^t</span>: sağ taraf <span class="mx">6te^t+t</span>. <span class="mx">m=1</span> çift kök olduğundan birinci parça <span class="mx">t^2</span> ile çarpılır, ikinci parça çakışmaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (\ddot y-\dot y)-\dot y+y=6te^t+t\ \Rightarrow\ \ddot y-2\dot y+y=6te^t+t</span></p><p class="ger">← <span class="mx">x=e^t</span>, <span class="mx">\ln x=t</span></p>
+</div>
+<b>Adım 2 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)^2=0,\qquad y_c=(c_1+c_2t)e^t</span></p>
+</div>
+<b>Adım 3 — Part 1: <span class="mx">6te^t</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=ue^t,\quad u=At^3+Bt^2</span></p><p class="ger">← küme <span class="mx">\{te^t,e^t\}</span>; ikisi de çözüm: <span class="mx">t^2</span> ile çarp</p>
+<p><span class="mx">\displaystyle \ddot y_{p1}-2\dot y_{p1}+y_{p1}=\ddot u\,e^t</span></p><p class="ger">← <span class="mx">(\ddot u+2\dot u+u)-2(\dot u+u)+u=\ddot u</span></p>
+<p><span class="mx">\displaystyle 6At+2B=6t\ \Rightarrow\ A=1,\ B=0\ \Rightarrow\ y_{p1}=t^3e^t</span></p>
+</div>
+<b>Adım 4 — Part 2: <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=Ct+E:\quad 0-2C+Ct+E=t</span></p>
+<p><span class="mx">\displaystyle C=1,\quad E=2C=2</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=(c_1+c_2t+t^3)e^t+t+2</span></p><p class="ger">← <span class="mx">e^t=x</span>, <span class="mx">t=\ln x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=x\big(c_1+c_2\ln x+(\ln x)^3\big)+\ln x+2</span></span></p></div>
+</div>

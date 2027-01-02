@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · üçer atlayan bağıntı</span></div>
+<p>Find the general solution of <span class="mx">y''+x^2y'+xy=0</span> as a power series about <span class="mx">x_0=0</span>. Give the recurrence relation and the first three nonzero terms of each of the two independent solutions.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd3-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x^2y'</span> ve <span class="mx">xy</span>'nin kuvvetleri <span class="mx">x^{n+1}</span>: ikisi de aşağı kaydırılır, <span class="mx">y''</span> yukarı. <span class="mx">n=0</span> terimi ayrı kalır ve <span class="mx">c_2=0</span> verir.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=1\neq0</span></p><p class="ger">← her nokta adi; seri bütün <span class="mx">x</span>'ler için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=1}^{\infty}nc_nx^{n+1}+\sum_{n=0}^{\infty}c_nx^{n+1}=0</span></p><p class="ger">← <span class="mx">x^2\cdot x^{n-1}=x^{n+1}</span></p>
+</div>
+<b>Adım 3 — Shift to <span class="mx">x^n</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n+\sum_{n=2}^{\infty}(n-1)c_{n-1}x^n+\sum_{n=1}^{\infty}c_{n-1}x^n=0</span></p><p class="ger">← birinci <span class="mx">n\to n+2</span>, ötekiler <span class="mx">n\to n-1</span></p>
+</div>
+<b>Adım 4 — Separate <span class="mx">n=0</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad 2c_2=0\ \Rightarrow\ c_2=0</span></p>
+<p><span class="mx">\displaystyle n\ge1:\quad (n+2)(n+1)c_{n+2}+\big[(n-1)+1\big]c_{n-1}=0</span></p><p class="ger">← <span class="mx">n=1</span>'de <span class="mx">(n-1)=0</span>: ikinci toplam da <span class="mx">n=1</span>'den başlatılabilir</p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n}{(n+2)(n+1)}\,c_{n-1}</span></p>
+</div>
+<b>Adım 5 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_3=-\frac1{3\cdot2}c_0=-\frac{c_0}6,\qquad c_4=-\frac2{4\cdot3}c_1=-\frac{c_1}6</span></p>
+<p><span class="mx">\displaystyle c_5=-\frac3{5\cdot4}c_2=0,\qquad c_6=-\frac4{6\cdot5}c_3=\frac{c_0}{45}</span></p><p class="ger">← <span class="mx">\frac4{30}\cdot\frac16=\frac1{45}</span></p>
+<p><span class="mx">\displaystyle c_7=-\frac5{7\cdot6}c_4=\frac{5c_1}{252}</span></p><p class="ger">← <span class="mx">\frac5{42}\cdot\frac16</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0(\cdots)+c_1(\cdots)</span></p><p class="ger">← <span class="mx">c_0</span>'lı terimler (<span class="mx">c_3,c_6</span>) bir yanda, <span class="mx">c_1</span>'li terimler (<span class="mx">c_4,c_7</span>) bir yanda</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac{x^3}6+\frac{x^6}{45}-\cdots\Big)+c_1\Big(x-\frac{x^4}6+\frac{5x^7}{252}-\cdots\Big)</span></span></p></div>
+</div>

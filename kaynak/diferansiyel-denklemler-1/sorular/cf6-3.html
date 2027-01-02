@@ -1,0 +1,27 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Riccati · özel çözüm verilmiş</span></div>
+<p>Given the particular solution <span class="mx">y_1(x)=x</span>, find the general solution of <span class="mx">(1-x^3)y'+2xy^2-x^2y-1=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf6-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y^2</span> ve <span class="mx">y</span>'siz terim var: Riccati. <span class="mx">y=x+\frac1z</span> koyunca <span class="mx">z</span> için lineer denklem kalır.</p></div>
+<div class="steps alt"><b>Adım 1 — Check <span class="mx">y_1</span> <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle (1-x^3)\cdot1+2x^3-x^3-1=0</span></p><p class="ger">← ✓</p>
+</div>
+<b>Adım 2 — Substitute <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x+\frac1z,\qquad y'=1-\frac{z'}{z^2}</span></p>
+<p><span class="mx">\displaystyle (1-x^3)\Big(1-\frac{z'}{z^2}\Big)+2x\Big(x^2+\frac{2x}z+\frac1{z^2}\Big)-x^3-\frac{x^2}z-1=0</span></p>
+</div>
+<b>Adım 3 — Simplify <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle 1-x^3+2x^3-x^3-1=0</span></p><p class="ger">← <span class="mx">z</span>'siz terimler gider: <span class="mx">y_1</span> çözüm olduğu için</p>
+<p><span class="mx">\displaystyle -(1-x^3)\frac{z'}{z^2}+\frac{4x^2-x^2}z+\frac{2x}{z^2}=0</span></p>
+<p><span class="mx">\displaystyle (x^3-1)z'+3x^2z=-2x</span></p><p class="ger">← <span class="mx">z^2</span> ile çarpıldı</p>
+</div>
+<b>Adım 4 — Solve the linear equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[(x^3-1)z\big]'=-2x</span></p><p class="ger">← <span class="mx">(x^3-1)'=3x^2</span>: sol taraf hazır çarpım türevi</p>
+<p><span class="mx">\displaystyle (x^3-1)z=c-x^2\ \Rightarrow\ z=\frac{c-x^2}{x^3-1}</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x+\frac1z</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=x+\frac{x^3-1}{c-x^2}\qquad\text{(and }y=x\text{)}</span></span></p></div>
+</div>

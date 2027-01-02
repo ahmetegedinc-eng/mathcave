@@ -1,0 +1,31 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler + UC · iki ayrı çakışma</span></div>
+<p>Find the general solution of <span class="mx">xy''+2y'=\dfrac{4\ln x}{x^2}+\dfrac{3\ln x}{x}</span>, <span class="mx">x\gt0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf5-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> ile çarp, <span class="mx">x=e^t</span> koy: sağ taraf <span class="mx">4te^{-t}+3t</span> olur. İki parça da köklerle (<span class="mx">0</span> ve <span class="mx">-1</span>) çakışır; süperpozisyonla ayrı ayrı çöz.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+2xy'=\frac{4\ln x}x+3\ln x</span></p>
+</div>
+<b>Adım 2 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t:\quad (\ddot y-\dot y)+2\dot y=4te^{-t}+3t</span></p><p class="ger">← <span class="mx">\ln x=t</span>, <span class="mx">\frac1x=e^{-t}</span>; nokta <span class="mx">=\frac{d}{dt}</span></p>
+<p><span class="mx">\displaystyle \ddot y+\dot y=4te^{-t}+3t</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+m=m(m+1)=0,\qquad y_c=c_1+c_2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Part 1: <span class="mx">4te^{-t}</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=(at^2+bt)e^{-t}</span></p><p class="ger">← küme <span class="mx">\{te^{-t},e^{-t}\}</span>; <span class="mx">e^{-t}</span> çözüm olduğu için <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle u=at^2+bt:\quad \dot y_{p1}=(\dot u-u)e^{-t},\quad \ddot y_{p1}=(\ddot u-2\dot u+u)e^{-t}</span></p>
+<p><span class="mx">\displaystyle \ddot y_{p1}+\dot y_{p1}=(\ddot u-\dot u)e^{-t}=4te^{-t}</span></p>
+<p><span class="mx">\displaystyle 2a-(2at+b)=4t\ \Rightarrow\ a=-2,\ b=2a=-4</span></p>
+</div>
+<b>Adım 5 — Part 2: <span class="mx">3t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=At^2+Bt</span></p><p class="ger">← küme <span class="mx">\{t,1\}</span>; <span class="mx">1</span> çözüm olduğu için <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle 2A+2At+B=3t\ \Rightarrow\ A=\frac32,\ B=-2A=-3</span></p>
+</div>
+<b>Adım 6 — Back to <span class="mx">x</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-t}-(2t^2+4t)e^{-t}+\frac32t^2-3t</span></p><p class="ger">← <span class="mx">t=\ln x</span>, <span class="mx">e^{-t}=\frac1x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1+\frac{c_2}x-\frac{2(\ln x)^2+4\ln x}x+\frac32(\ln x)^2-3\ln x</span></span></p></div>
+</div>

@@ -1235,7 +1235,7 @@
    "zorluk": "Orta",
    "tur": "uygulama",
    "konular": [
-    "u16"
+    "u14"
    ]
   },
   {
@@ -1267,8 +1267,7 @@
    "tur": "uygulama",
    "konular": [
     "u3",
-    "u4",
-    "u16"
+    "u4"
    ]
   },
   {
@@ -1309,8 +1308,7 @@
    "tur": "uygulama",
    "konular": [
     "u9",
-    "u8",
-    "u16"
+    "u8"
    ]
   },
   {
@@ -1341,6 +1339,7 @@
    "tur": "uygulama",
    "konular": [
     "u16",
+    "u17",
     "u8"
    ]
   },
@@ -1427,6 +1426,130 @@
    "konular": [
     "u17",
     "u15"
+   ]
+  },
+  {
+   "id": "fd6-1",
+   "kaynak": "fd6",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd6-2",
+   "kaynak": "fd6",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "fd6-3",
+   "kaynak": "fd6",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd6-4",
+   "kaynak": "fd6",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd7-1",
+   "kaynak": "fd7",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd7-2",
+   "kaynak": "fd7",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u15",
+    "u14"
+   ]
+  },
+  {
+   "id": "fd7-3",
+   "kaynak": "fd7",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u14"
+   ]
+  },
+  {
+   "id": "fd7-4",
+   "kaynak": "fd7",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "teorik",
+   "konular": [
+    "u17",
+    "u16"
+   ]
+  },
+  {
+   "id": "fd8-1",
+   "kaynak": "fd8",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
+   ]
+  },
+  {
+   "id": "fd8-2",
+   "kaynak": "fd8",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u15"
+   ]
+  },
+  {
+   "id": "fd8-3",
+   "kaynak": "fd8",
+   "puan": 25,
+   "zorluk": "Zor",
+   "tur": "uygulama",
+   "konular": [
+    "u14",
+    "u9"
+   ]
+  },
+  {
+   "id": "fd8-4",
+   "kaynak": "fd8",
+   "puan": 25,
+   "zorluk": "Orta",
+   "tur": "uygulama",
+   "konular": [
+    "u17"
    ]
   },
   {

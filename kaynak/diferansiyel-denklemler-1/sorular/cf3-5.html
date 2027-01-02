@@ -1,0 +1,33 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · sabit sayısı tuzağı</span></div>
+<p>Find the general solution of the system <span class="mx">\dfrac{dx}{dt}+\dfrac{dy}{dt}-x-3y=0</span>, <span class="mx">\ \dfrac{dx}{dt}+\dfrac{dy}{dt}+x=e^{3t}</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf3-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki denklemde de <span class="mx">x'+y'</span> var: determinantın derecesi <span class="mx">2</span> değil <span class="mx">1</span> çıkar. Genel çözümde <strong>tek</strong> sabit olmalı; fazla sabiti denklemlerden birine koyup yok et.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D-1)x+(D-3)y=0</span></p>
+<p><span class="mx">\displaystyle (D+1)x+Dy=e^{3t}</span></p>
+</div>
+<b>Adım 2 — Determinant <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D-1&amp;D-3\\D+1&amp;D\end{vmatrix}=D(D-1)-(D-3)(D+1)</span></p>
+<p><span class="mx">\displaystyle =D^2-D-(D^2-2D-3)=D+3</span></p><p class="ger">← <span class="mx">D^2</span> gitti: birinci derece, tek sabit</p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta x=\begin{vmatrix}0&amp;D-3\\e^{3t}&amp;D\end{vmatrix}=D(0)-(D-3)e^{3t}=-(3e^{3t}-3e^{3t})=0</span></p>
+<p><span class="mx">\displaystyle (D+3)x=0\ \Rightarrow\ x=c_1e^{-3t}</span></p>
+</div>
+<b>Adım 4 — Equation for <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta y=\begin{vmatrix}D-1&amp;0\\D+1&amp;e^{3t}\end{vmatrix}=(D-1)e^{3t}=3e^{3t}-e^{3t}=2e^{3t}</span></p>
+<p><span class="mx">\displaystyle (D+3)y=2e^{3t},\quad y_c=ke^{-3t}</span></p>
+<p><span class="mx">\displaystyle y_p=Ae^{3t}:\quad 3A+3A=2\ \Rightarrow\ A=\frac13</span></p>
+<p><span class="mx">\displaystyle y=ke^{-3t}+\frac13e^{3t}</span></p>
+</div>
+<b>Adım 5 — Relation between <span class="mx">c_1</span> and <span class="mx">k</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+y'+x=-3c_1e^{-3t}-3ke^{-3t}+e^{3t}+c_1e^{-3t}=e^{3t}</span></p><p class="ger">← ikinci denkleme koy</p>
+<p><span class="mx">\displaystyle -2c_1-3k=0\ \Rightarrow\ k=-\frac23c_1</span></p>
+</div>
+<b>Adım 6 — Check in the first equation <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle x'+y'-x-3y:\quad e^{-3t}\ \text{term: }-3c_1+2c_1-c_1+2c_1=0,\quad e^{3t}\ \text{term: }1-1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^{-3t},\qquad y=-\frac23c_1e^{-3t}+\frac13e^{3t}</span></span></p></div>
+</div>

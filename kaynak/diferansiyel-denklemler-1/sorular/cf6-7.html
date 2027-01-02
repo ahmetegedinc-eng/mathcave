@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">İntegral çarpanı · tam denkleme çevirme</span></div>
+<p>Solve <span class="mx">(y+\ln x)\,dx-x\,dy=0</span>, <span class="mx">x\gt0</span>, by finding an integrating factor.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf6-7-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Tam değil. <span class="mx">\frac{M_y-N_x}N</span> yalnız <span class="mx">x</span>'e bağlıysa <span class="mx">\lambda(x)</span> vardır.</p></div>
+<div class="steps alt"><b>Adım 1 — Exactness test <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle M=y+\ln x,\ N=-x:\quad M_y=1,\ N_x=-1</span></p><p class="ger">← eşit değil: tam değil</p>
+</div>
+<b>Adım 2 — Integrating factor <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{M_y-N_x}N=\frac{1+1}{-x}=-\frac2x</span></p><p class="ger">← yalnız <span class="mx">x</span>'e bağlı ✓</p>
+<p><span class="mx">\displaystyle \lambda=e^{-\int\frac2xdx}=e^{-2\ln x}=\frac1{x^2}</span></p>
+</div>
+<b>Adım 3 — Exact equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big(\frac y{x^2}+\frac{\ln x}{x^2}\Big)dx-\frac1x\,dy=0,\qquad M_y=N_x=\frac1{x^2}</span></p><p class="ger">← tam ✓</p>
+</div>
+<b>Adım 4 — Potential function <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle f=\int-\frac1x\,dy=-\frac yx+h(x)</span></p><p class="ger">← <span class="mx">N</span>'yi <span class="mx">y</span>'ye göre integre et</p>
+<p><span class="mx">\displaystyle f_x=\frac y{x^2}+h'(x)=\frac y{x^2}+\frac{\ln x}{x^2}\ \Rightarrow\ h'=\frac{\ln x}{x^2}</span></p>
+<p><span class="mx">\displaystyle h=-\frac{\ln x}x+\int\frac1x\cdot\frac1xdx=-\frac{\ln x}x-\frac1x</span></p><p class="ger">← kısmi: <span class="mx">u=\ln x</span>, <span class="mx">dv=\frac{dx}{x^2}</span>, <span class="mx">v=-\frac1x</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle -\frac yx-\frac{\ln x}x-\frac1x=-c</span></p><p class="ger">← <span class="mx">-x</span> ile çarp</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=cx-\ln x-1</span></span></p></div>
+</div>

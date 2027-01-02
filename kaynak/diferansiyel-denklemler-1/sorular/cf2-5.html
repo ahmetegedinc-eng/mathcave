@@ -1,0 +1,32 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · tam kareye tamamlama, köklü katsayılar</span></div>
+<p>Solve the initial value problem <span class="mx">y''+y'+y=e^{-t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf2-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">s^2+s+1</span> çarpanlarına ayrılmaz. Önce basit kesirler, sonra <span class="mx">s^2+s+1=\left(s+\frac12\right)^2+\frac34</span> ve payı da <span class="mx">s+\frac12</span> cinsinden yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y+sY+Y=\frac1{s+1}</span></p><p class="ger">← <span class="mx">y(0)=y'(0)=0</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{(s+1)(s^2+s+1)}</span></p>
+</div>
+<b>Adım 2 — Partial fractions <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(s+1)(s^2+s+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+s+1}</span></p>
+<p><span class="mx">\displaystyle 1=A(s^2+s+1)+(Bs+C)(s+1)</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 1=A\cdot(1-1+1)\ \Rightarrow\ A=1</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-1</span></p>
+<p><span class="mx">\displaystyle s^0:\quad 1=A+C\ \Rightarrow\ C=0</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{s+1}-\frac s{s^2+s+1}</span></p>
+</div>
+<b>Adım 3 — Complete the square <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2+s+1=\Big(s+\frac12\Big)^2+\frac34=\Big(s+\frac12\Big)^2+\Big(\frac{\sqrt3}2\Big)^2</span></p><p class="ger">← <span class="mx">s</span>'nin katsayısının yarısı <span class="mx">\frac12</span>, karesi <span class="mx">\frac14</span>; <span class="mx">1-\frac14=\frac34</span></p>
+<p><span class="mx">\displaystyle s=\Big(s+\frac12\Big)-\frac12</span></p>
+<p><span class="mx">\displaystyle \frac12=\frac1{\sqrt3}\cdot\frac{\sqrt3}2</span></p><p class="ger">← sinüs formülü payda <span class="mx">b=\frac{\sqrt3}2</span> ister</p>
+<p><span class="mx">\displaystyle Y=\frac1{s+1}-\frac{s+\frac12}{(s+\frac12)^2+\frac34}+\frac1{\sqrt3}\cdot\frac{\frac{\sqrt3}2}{(s+\frac12)^2+\frac34}</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=e^{-t}-e^{-t/2}\cos\frac{\sqrt3}2t+\frac1{\sqrt3}e^{-t/2}\sin\frac{\sqrt3}2t</span></p><p class="ger">← kaydırma <span class="mx">a=-\frac12</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1-1+0=0,\qquad y'(0)=-1+\frac12+\frac1{\sqrt3}\cdot\frac{\sqrt3}2=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-t}-e^{-t/2}\cos\frac{\sqrt3}{2}t+\frac1{\sqrt3}\,e^{-t/2}\sin\frac{\sqrt3}{2}t</span></span></p></div>
+</div>

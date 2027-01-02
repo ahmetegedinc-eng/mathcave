@@ -1,0 +1,33 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Kuvvet serisi · serinin toplamını tanıma</span></div>
+<p>Find the power series solution of <span class="mx">y''-y=0</span> about <span class="mx">x=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf1-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>En temel tip: tek kaydırma, iki terimli bağıntı. Sonunda seriyi tanı (<span class="mx">\cosh x</span>, <span class="mx">\sinh x</span>); cevabı böyle denetlersin.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p><p class="ger">← <span class="mx">a_0(x)=1</span>: <span class="mx">0</span> adi nokta</p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← ilk toplamda <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}-c_n\big]x^n=0</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{c_n}{(n+2)(n+1)},\qquad n\ge0</span></p><p class="ger">← bir kuvvet serisi <span class="mx">0</span> ise her katsayısı <span class="mx">0</span>'dır</p>
+</div>
+<b>Adım 4 — Even coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=\frac{c_0}{2\cdot1}=\frac{c_0}{2!}</span></p>
+<p><span class="mx">\displaystyle c_4=\frac{c_2}{4\cdot3}=\frac{c_0}{4\cdot3\cdot2!}=\frac{c_0}{4!}</span></p>
+<p><span class="mx">\displaystyle c_{2k}=\frac{c_0}{(2k)!}</span></p>
+</div>
+<b>Adım 5 — Odd coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_3=\frac{c_1}{3\cdot2}=\frac{c_1}{3!}</span></p>
+<p><span class="mx">\displaystyle c_5=\frac{c_3}{5\cdot4}=\frac{c_1}{5\cdot4\cdot3!}=\frac{c_1}{5!}</span></p>
+<p><span class="mx">\displaystyle c_{2k+1}=\frac{c_1}{(2k+1)!}</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots\Big)+c_1\Big(x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots\Big)</span></p>
+<p><span class="mx">\displaystyle y=c_0\cosh x+c_1\sinh x</span></p><p class="ger">← karakteristik denklemle denetle: <span class="mx">m^2-1=0</span>, <span class="mx">m=\pm1</span>, <span class="mx">e^{x}</span> ve <span class="mx">e^{-x}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}+c_1\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}</span></span></p></div>
+</div>

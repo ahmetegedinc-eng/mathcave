@@ -1,0 +1,519 @@
+<section class="sheet" id="uyg4"><div class="tab tv">Final Alıştırmaları</div><h2 class="title">Exercises for the Final II<small>Final tarzı yeni sorular · ekstremum, Lagrange, potansiyel, iç içe işlemler · 23 soru, adım adım</small></h2>
+<div class="box tr"><span class="lab">Türkçe açıklama — Bu sayfa nasıl kullanılır?</span>
+<p>Klasik final sorusu biçiminde, derste çözülenlerden farklı 23 soru. Önce kâğıtta çöz, sonra "Solution"ı aç. Her satırın altında o adımın gerekçesi yazıyor.</p>
+<table class="t"><tr><th>Bölüm</th><th>Sorular</th><th>Konu</th></tr>
+<tr><td><a href="#uyg4-max">1 · Extreme values</a></td><td>1–4</td><td><a href="#u14">14</a></td></tr><tr><td><a href="#uyg4-lag">2 · Lagrange: one constraint</a></td><td>5–8</td><td><a href="#u15">15</a></td></tr><tr><td><a href="#uyg4-lag2">3 · Lagrange: two constraints</a></td><td>9–12</td><td><a href="#u15-more">15.4</a></td></tr><tr><td><a href="#uyg4-grad">4 · Velocity, gradient, powers of r</a></td><td>13–15</td><td><a href="#u16">16</a></td></tr><tr><td><a href="#uyg4-pot">5 · Conservative fields and potentials</a></td><td>16–20</td><td><a href="#u17-id">17.4</a></td></tr><tr><td><a href="#uyg4-nab">6 · Nested operations</a></td><td>21–23</td><td><a href="#u17">17</a></td></tr></table>
+</div>
+
+<h3 class="ch" id="uyg4-max">1 · Extreme values</h3>
+<p class="trn">Kritik nokta → <span class="mx">\Delta=B^2-AC</span> → tür ve değer. Kapalı bölgede ise adayları karşılaştır.</p>
+<div class="box prac"><span class="lab">Practice — Extreme values</span>
+<div class="pq"><span class="no">1.</span>Find <span class="mx">a,b</span> so that <span class="mx">f(x,y)=x^2+axy+2y^2+bx</span> has a critical point at <span class="mx">(2,-1)</span>. Is this point an extremum? <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">(2,-1)</span>'de <span class="mx">f_x=0</span> ve <span class="mx">f_y=0</span>: iki bilinmeyen, iki denklem.</p>
+<div class="steps alt"><b>Adım 1 — Conditions</b><div>
+<p><span class="mx">\displaystyle f_x=2x+ay+b,\qquad f_y=ax+4y</span></p>
+<p><span class="mx">\displaystyle f_x(2,-1)=4-a+b=0\qquad(1)</span></p><p class="ger">← <span class="mx">x=2,\ y=-1</span> koy</p>
+<p><span class="mx">\displaystyle f_y(2,-1)=2a-4=0\qquad(2)</span></p>
+</div>
+<b>Adım 2 — Solve</b><div>
+<p><span class="mx">\displaystyle (2)\ \Rightarrow\  a=2</span></p><p class="ger">← tek bilinmeyenli denklemden başla</p>
+<p><span class="mx">\displaystyle (1)\ \Rightarrow\ 4-2+b=0\ \Rightarrow\  b=-2</span></p>
+</div>
+<b>Adım 3 — Type</b><div>
+<p><span class="mx">\displaystyle f=x^2+2xy+2y^2-2x</span></p>
+<p><span class="mx">\displaystyle A=2,\quad B=2,\quad C=4</span></p><p class="ger">← <span class="mx">f_{xx}=2,\ f_{xy}=a=2,\ f_{yy}=4</span></p>
+<p><span class="mx">\displaystyle \Delta=2^2-2\cdot4=-4&lt;0,\quad A&gt;0</span></p><p class="ger">← minimum</p>
+<p><span class="mx">\displaystyle f(2,-1)=4-4+2-4=-2</span></p><p class="ger">← <span class="mx">x^2=4,\ 2xy=-4,\ 2y^2=2,\ -2x=-4</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">a=2,\ b=-2</span>; local minimum <span class="mx">f(2,-1)=-2</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">2.</span>Find and classify the critical points of <span class="mx">f(x,y)=(x^2+y^2)e^{-x}</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Türevde <span class="mx">e^{-x}</span> ortak çarpan; hiç sıfır olmaz, at gitsin.</p>
+<div class="steps alt"><b>Adım 1 — First derivatives</b><div>
+<p><span class="mx">\displaystyle f_x=2xe^{-x}-(x^2+y^2)e^{-x}=e^{-x}(2x-x^2-y^2)</span></p><p class="ger">← çarpım kuralı; <span class="mx">e^{-x}</span>'in türevi <span class="mx">-e^{-x}</span></p>
+<p><span class="mx">\displaystyle f_y=2ye^{-x}</span></p><p class="ger">← <span class="mx">e^{-x}</span> burada sabit</p>
+</div>
+<b>Adım 2 — Critical points</b><div>
+<p><span class="mx">\displaystyle f_y=0\ \Rightarrow\  y=0</span></p><p class="ger">← <span class="mx">e^{-x}&gt;0</span></p>
+<p><span class="mx">\displaystyle f_x=0\ \Rightarrow\ 2x-x^2=x(2-x)=0\ \Rightarrow\  x=0,\ x=2</span></p><p class="ger">← <span class="mx">y=0</span> koyduk</p>
+<p><span class="mx">\displaystyle (0,0),\quad(2,0)</span></p>
+</div>
+<b>Adım 3 — Second derivatives</b><div>
+<p><span class="mx">\displaystyle A=-e^{-x}(2x-x^2-y^2)+e^{-x}(2-2x)=e^{-x}(2-4x+x^2+y^2)</span></p><p class="ger">← yine çarpım kuralı</p>
+<p><span class="mx">\displaystyle B=-2ye^{-x},\qquad C=2e^{-x}</span></p>
+</div>
+<b>Adım 4 — Test</b><div>
+<p><span class="mx">\displaystyle (0,0):\ A=2,\ B=0,\ C=2\ \Rightarrow\ \Delta=-4&lt;0,\ A&gt;0</span></p><p class="ger">← minimum</p>
+<p><span class="mx">\displaystyle (2,0):\ A=e^{-2}(2-8+4)=-2e^{-2},\ B=0,\ C=2e^{-2}</span></p>
+<p><span class="mx">\displaystyle \Delta=0-(-2e^{-2})(2e^{-2})=4e^{-4}&gt;0</span></p><p class="ger">← eyer</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Minimum <span class="mx">f(0,0)=0</span>; saddle point at <span class="mx">(2,0)</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">3.</span>Classify the critical point <span class="mx">(0,0)</span> of<br><strong>(a)</strong> <span class="mx">f=(x-y)^2+x^4</span>,<br><strong>(b)</strong> <span class="mx">g=(x-y)^2+x^3</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Test susunca <span class="mx">f(x,y)-f(0,0)</span>'a bak. Kareyi sıfırlayan <span class="mx">y=x</span> doğrusu kritik.</p>
+<div class="steps alt"><b>Adım 1 — (a) The test</b><div>
+<p><span class="mx">\displaystyle f_x=2(x-y)+4x^3,\quad f_y=-2(x-y)</span></p><p class="ger">← <span class="mx">(0,0)</span>'da ikisi de <span class="mx">0</span> ✓</p>
+<p><span class="mx">\displaystyle A=2+12x^2,\quad B=-2,\quad C=2</span></p>
+<p><span class="mx">\displaystyle (0,0):\ \Delta=(-2)^2-2\cdot2=0</span></p><p class="ger">← sonuç yok</p>
+</div>
+<b>Adım 2 — (a) The definition</b><div>
+<p><span class="mx">\displaystyle f(x,y)-f(0,0)=(x-y)^2+x^4\ge0</span></p><p class="ger">← bir kare ile bir dördüncü kuvvet</p>
+<p><span class="mx">\displaystyle =0\iff x-y=0\ \text{and}\ x=0\iff(x,y)=(0,0)</span></p><p class="ger">← başka hiçbir yerde sıfır değil</p>
+</div>
+<b>Adım 3 — (b) The test</b><div>
+<p><span class="mx">\displaystyle g_x=2(x-y)+3x^2,\quad g_y=-2(x-y)</span></p><p class="ger">← <span class="mx">(0,0)</span>'da ikisi de <span class="mx">0</span> ✓</p>
+<p><span class="mx">\displaystyle A=2+6x,\ B=-2,\ C=2\ \Rightarrow\ \Delta(0,0)=4-4=0</span></p><p class="ger">← yine sonuç yok</p>
+</div>
+<b>Adım 4 — (b) Walk along <span class="mx">y=x</span></b><div>
+<p><span class="mx">\displaystyle g(x,x)=0+x^3=x^3</span></p><p class="ger">← bu doğruda kare kayboluyor</p>
+<p><span class="mx">\displaystyle x&gt;0\ \Rightarrow\  g&gt;0,\qquad x&lt;0\ \Rightarrow\  g&lt;0</span></p><p class="ger">← <span class="mx">(0,0)</span>'ın her komşuluğunda iki işaret de var</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">(a) <span class="mx">(0,0)</span> is a minimum, <span class="mx">f(0,0)=0</span>.</span></p>
+<p><strong>Answer.</strong> <span class="ansbox">(b) <span class="mx">(0,0)</span> is not an extremum (saddle point).</span></p></div></details></div>
+<div class="pq"><span class="no">4.</span>Find the absolute maximum and minimum of <span class="mx">f(x,y)=x^2+xy+y^2-6x</span> on the rectangle <span class="mx">0\le x\le5,\ -3\le y\le0</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Üç liste: iç kritik noktalar, dört kenar, dört köşe. Değerleri karşılaştır; <span class="mx">\Delta</span> gerekmez.</p>
+<div class="steps alt"><b>Adım 1 — Interior</b><div>
+<p><span class="mx">\displaystyle f_x=2x+y-6=0,\quad f_y=x+2y=0</span></p>
+<p><span class="mx">\displaystyle x=-2y\ \Rightarrow\ -4y+y-6=0\ \Rightarrow\  y=-2,\ x=4</span></p><p class="ger">← ikinciden <span class="mx">x</span>'i çek, birinciye koy</p>
+<p><span class="mx">\displaystyle (4,-2)</span></p><p class="ger">← <span class="mx">0&lt;4&lt;5</span> ve <span class="mx">-3&lt;-2&lt;0</span>: bölgenin <strong>içinde</strong> ✓</p>
+<p><span class="mx">\displaystyle f(4,-2)=16-8+4-24=-12</span></p>
+</div>
+<b>Adım 2 — Edge <span class="mx">y=0</span>, <span class="mx">0\le x\le5</span></b><div>
+<p><span class="mx">\displaystyle f(x,0)=x^2-6x,\quad2x-6=0\ \Rightarrow\  x=3</span></p><p class="ger">← tek değişkenli problem</p>
+<p><span class="mx">\displaystyle f(3,0)=9-18=-9</span></p>
+</div>
+<b>Adım 3 — Edge <span class="mx">y=-3</span>, <span class="mx">0\le x\le5</span></b><div>
+<p><span class="mx">\displaystyle f(x,-3)=x^2-3x+9-6x=x^2-9x+9</span></p>
+<p><span class="mx">\displaystyle 2x-9=0\ \Rightarrow\  x=\frac92:\ f=\frac{81}4-\frac{81}2+9=-\frac{45}4</span></p><p class="ger">← <span class="mx">-11{,}25</span></p>
+</div>
+<b>Adım 4 — Edge <span class="mx">x=0</span>, <span class="mx">-3\le y\le0</span></b><div>
+<p><span class="mx">\displaystyle f(0,y)=y^2,\quad2y=0\ \Rightarrow\  y=0:\ f=0</span></p><p class="ger">← bu zaten bir köşe</p>
+</div>
+<b>Adım 5 — Edge <span class="mx">x=5</span>, <span class="mx">-3\le y\le0</span></b><div>
+<p><span class="mx">\displaystyle f(5,y)=25+5y+y^2-30=y^2+5y-5</span></p>
+<p><span class="mx">\displaystyle 2y+5=0\ \Rightarrow\  y=-\frac52:\ f=\frac{25}4-\frac{25}2-5=-\frac{45}4</span></p>
+</div>
+<b>Adım 6 — Corners</b><div>
+<p><span class="mx">\displaystyle f(0,0)=0,\quad f(5,0)=25-30=-5</span></p>
+<p><span class="mx">\displaystyle f(0,-3)=9,\quad f(5,-3)=25-15+9-30=-11</span></p>
+</div>
+<b>Adım 7 — Compare</b><div>
+<p><span class="mx">\displaystyle -12&lt;-\frac{45}4&lt;-11&lt;-9&lt;-5&lt;0&lt;9</span></p><p class="ger">← bölge kapalı ve sınırlı, <span class="mx">f</span> sürekli: en büyük ve en küçük bu listede</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Minimum <span class="mx">-12</span> at <span class="mx">(4,-2)</span>; maximum <span class="mx">9</span> at <span class="mx">(0,-3)</span>.</span></p></div></details></div>
+</div>
+
+<h3 class="ch" id="uyg4-lag">2 · Lagrange: one constraint</h3>
+<p class="trn"><span class="mx">H=f+\lambda g</span>. Bölmeden önce "sıfır olabilir mi?" diye sor.</p>
+<div class="box prac"><span class="lab">Practice — Lagrange: one constraint</span>
+<div class="pq"><span class="no">5.</span>Find the extreme values of <span class="mx">f(x,y)=xy</span> on the ellipse <span class="mx">\frac{x^2}8+\frac{y^2}2=1</span>. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Her denklemi kendi değişkeniyle çarp.</p>
+<div class="steps alt"><b>Adım 1 — Equations</b><div>
+<p><span class="mx">\displaystyle H=xy+\lambda\left(\frac{x^2}8+\frac{y^2}2-1\right)</span></p>
+<p><span class="mx">\displaystyle H_x=y+\frac{\lambda x}4=0\ \Rightarrow\  xy=-\lambda\frac{x^2}4</span></p><p class="ger">← <span class="mx">x</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_y=x+\lambda y=0\ \Rightarrow\  xy=-\lambda y^2</span></p><p class="ger">← <span class="mx">y</span> ile çarp</p>
+</div>
+<b>Adım 2 — Solve</b><div>
+<p><span class="mx">\displaystyle \lambda\neq0</span></p><p class="ger">← <span class="mx">\lambda=0</span> olsa <span class="mx">x=y=0</span> çıkar; <span class="mx">(0,0)</span> elips üzerinde değil</p>
+<p><span class="mx">\displaystyle \frac{x^2}4=y^2\ \Rightarrow\  x=\pm2y</span></p>
+<p><span class="mx">\displaystyle \frac{4y^2}8+\frac{y^2}2=y^2=1\ \Rightarrow\  y=\pm1</span></p><p class="ger">← koşula koy</p>
+<p><span class="mx">\displaystyle (2,1),\ (-2,-1),\ (2,-1),\ (-2,1)</span></p><p class="ger">← <span class="mx">x=2y</span> ve <span class="mx">x=-2y</span> için ikişer nokta</p>
+</div>
+<b>Adım 3 — Compare</b><div>
+<p><span class="mx">\displaystyle f(2,1)=f(-2,-1)=2,\qquad f(2,-1)=f(-2,1)=-2</span></p><p class="ger">← elips kapalı ve sınırlı</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Maximum <span class="mx">2</span> at <span class="mx">\pm(2,1)</span>; minimum <span class="mx">-2</span> at <span class="mx">\pm(2,-1)</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">6.</span>An open box (no lid) must have volume <span class="mx">32</span>. Find the dimensions with the least surface area. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Taban <span class="mx">x\times y</span>, yükseklik <span class="mx">z</span>. Yüzey <span class="mx">xy+2xz+2yz</span>: taban bir tane, yan yüzler ikişer.</p>
+<div class="steps alt"><b>Adım 1 — Set up</b><div>
+<p><span class="mx">\displaystyle f=xy+2xz+2yz,\qquad g=xyz-32=0</span></p><p class="ger">← kapak yok: <span class="mx">xy</span> bir kez; <span class="mx">x,y,z&gt;0</span></p>
+<p><span class="mx">\displaystyle H=xy+2xz+2yz+\lambda(xyz-32)</span></p>
+</div>
+<b>Adım 2 — Equations, each multiplied by its variable</b><div>
+<p><span class="mx">\displaystyle H_x=y+2z+\lambda yz=0\ \Rightarrow\  xy+2xz=-\lambda xyz</span></p><p class="ger">← <span class="mx">x</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_y=x+2z+\lambda xz=0\ \Rightarrow\  xy+2yz=-\lambda xyz</span></p><p class="ger">← <span class="mx">y</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_z=2x+2y+\lambda xy=0\ \Rightarrow\ 2xz+2yz=-\lambda xyz</span></p><p class="ger">← <span class="mx">z</span> ile çarp</p>
+</div>
+<b>Adım 3 — Solve</b><div>
+<p><span class="mx">\displaystyle xy+2xz=xy+2yz\ \Rightarrow\  x=y</span></p><p class="ger">← birinci = ikinci, <span class="mx">2z&gt;0</span>'a böl</p>
+<p><span class="mx">\displaystyle xy+2yz=2xz+2yz\ \Rightarrow\  y=2z</span></p><p class="ger">← ikinci = üçüncü, <span class="mx">x&gt;0</span>'a böl</p>
+<p><span class="mx">\displaystyle (2z)(2z)z=32\ \Rightarrow\ 4z^3=32\ \Rightarrow\  z=2</span></p><p class="ger">← koşul</p>
+<p><span class="mx">\displaystyle x=y=4,\ z=2</span></p>
+</div>
+<b>Adım 4 — Value and type</b><div>
+<p><span class="mx">\displaystyle f=16+16+16=48</span></p>
+<p><span class="mx">\displaystyle x=y=2,\ z=8:\ f=4+32+32=68&gt;48</span></p><p class="ger">← hacmi 32 olan başka bir kutu: daha büyük, yani bulduğumuz minimum</p>
+</div></div>
+<p class="trn"><strong>Neden?</strong> Kenarlardan biri <span class="mx">0</span>'a ya da sonsuza giderse yüzey sonsuza gider; bu yüzden minimum içeride vardır ve tek aday budur.</p>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">4\times4\times2</span>, least surface area <span class="mx">48</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">7.</span>Find the maximum and minimum of <span class="mx">f=xyz</span> on the sphere <span class="mx">x^2+y^2+z^2=12</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">x\neq0</span> verilmemiş. <span class="mx">\lambda=0</span> durumunu ayrı incele, sonra her denklemi kendi değişkeniyle çarp.</p>
+<div class="steps alt"><b>Adım 1 — Equations</b><div>
+<p><span class="mx">\displaystyle H=xyz+\lambda(x^2+y^2+z^2-12)</span></p>
+<p><span class="mx">\displaystyle yz+2\lambda x=0,\quad xz+2\lambda y=0,\quad xy+2\lambda z=0</span></p>
+</div>
+<b>Adım 2 — Case: some coordinate is <span class="mx">0</span></b><div>
+<p><span class="mx">\displaystyle f=xyz=0</span></p><p class="ger">← bu noktalar ne olursa olsun değer <span class="mx">0</span></p>
+</div>
+<b>Adım 3 — Case: all coordinates nonzero</b><div>
+<p><span class="mx">\displaystyle xyz+2\lambda x^2=0,\quad xyz+2\lambda y^2=0,\quad xyz+2\lambda z^2=0</span></p><p class="ger">← sırayla <span class="mx">x</span>, <span class="mx">y</span>, <span class="mx">z</span> ile çarptık</p>
+<p><span class="mx">\displaystyle 2\lambda x^2=2\lambda y^2=2\lambda z^2</span></p><p class="ger">← hepsi <span class="mx">-xyz</span></p>
+<p><span class="mx">\displaystyle \lambda\neq0</span></p><p class="ger">← <span class="mx">\lambda=0</span> olsa <span class="mx">yz=0</span> çıkardı, bu durumda olamaz</p>
+<p><span class="mx">\displaystyle x^2=y^2=z^2=4\ \Rightarrow\  x,y,z=\pm2</span></p><p class="ger">← <span class="mx">3x^2=12</span></p>
+</div>
+<b>Adım 4 — Values</b><div>
+<p><span class="mx">\displaystyle f=\pm2\cdot2\cdot2=\pm8</span></p><p class="ger">← eksi sayısı çift ise <span class="mx">+8</span>, tek ise <span class="mx">-8</span></p>
+<p><span class="mx">\displaystyle -8&lt;0&lt;8</span></p><p class="ger">← küre kapalı ve sınırlı: karşılaştırmak yeter</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Maximum <span class="mx">8</span> at <span class="mx">(2,2,2)</span>, <span class="mx">(2,-2,-2)</span>, <span class="mx">(-2,2,-2)</span>, <span class="mx">(-2,-2,2)</span>; minimum <span class="mx">-8</span> at <span class="mx">(-2,-2,-2)</span>, <span class="mx">(-2,2,2)</span>, <span class="mx">(2,-2,2)</span>, <span class="mx">(2,2,-2)</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">8.</span>Find the volume of the largest rectangular box with edges parallel to the axes that can be inscribed in the ellipsoid <span class="mx">\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Köşe <span class="mx">(x,y,z)</span>, <span class="mx">x,y,z&gt;0</span> ise kenarlar <span class="mx">2x,2y,2z</span>: <span class="mx">V=8xyz</span>. Her denklemi kendi değişkeniyle çarp.</p>
+<div class="steps alt"><b>Adım 1 — Set up</b><div>
+<p><span class="mx">\displaystyle V=(2x)(2y)(2z)=8xyz</span></p><p class="ger">← kutu orijine göre simetrik; köşe birinci bölgede</p>
+<p><span class="mx">\displaystyle H=8xyz+\lambda\left(\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}-1\right)</span></p>
+</div>
+<b>Adım 2 — Equations</b><div>
+<p><span class="mx">\displaystyle H_x=8yz+\frac{2\lambda x}{a^2}=0\ \Rightarrow\ 8xyz=-2\lambda\frac{x^2}{a^2}</span></p><p class="ger">← <span class="mx">x</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_y=8xz+\frac{2\lambda y}{b^2}=0\ \Rightarrow\ 8xyz=-2\lambda\frac{y^2}{b^2}</span></p><p class="ger">← <span class="mx">y</span> ile çarp</p>
+<p><span class="mx">\displaystyle H_z=8xy+\frac{2\lambda z}{c^2}=0\ \Rightarrow\ 8xyz=-2\lambda\frac{z^2}{c^2}</span></p><p class="ger">← <span class="mx">z</span> ile çarp</p>
+</div>
+<b>Adım 3 — Solve</b><div>
+<p><span class="mx">\displaystyle \frac{x^2}{a^2}=\frac{y^2}{b^2}=\frac{z^2}{c^2}</span></p><p class="ger">← <span class="mx">\lambda\neq0</span>, yoksa <span class="mx">8xyz=0</span> olurdu</p>
+<p><span class="mx">\displaystyle 3\cdot\frac{x^2}{a^2}=1\ \Rightarrow\  x=\frac a{\sqrt3},\ y=\frac b{\sqrt3},\ z=\frac c{\sqrt3}</span></p><p class="ger">← koşul</p>
+</div>
+<b>Adım 4 — Volume</b><div>
+<p><span class="mx">\displaystyle V=8\cdot\frac{abc}{3\sqrt3}=\frac{8abc}{3\sqrt3}</span></p><p class="ger">← <span class="mx">(\sqrt3)^3=3\sqrt3</span></p>
+</div></div>
+<p class="trn"><strong>Neden maksimum?</strong> Elipsoidin <span class="mx">x,y,z\ge0</span> parçası kapalı ve sınırlı; kenarında (<span class="mx">x=0</span> gibi) <span class="mx">V=0</span>. İçerideki tek aday pozitif değer verdiği için maksimum odur.</p>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">V_{\max}=\frac{8abc}{3\sqrt3}</span>.</span></p></div></details></div>
+</div>
+
+<h3 class="ch" id="uyg4-lag2">3 · Lagrange: two constraints</h3>
+<p class="trn"><span class="mx">H=f+\lambda g+\mu h</span>. Bir denklemi çarpanlarına ayır, <strong>iki durumu da yaz</strong>, sonda karşılaştır.</p>
+<div class="box prac"><span class="lab">Practice — Lagrange: two constraints</span>
+<div class="pq"><span class="no">9.</span>The plane <span class="mx">x+y+z=1</span> cuts the cylinder <span class="mx">x^2+y^2=1</span> in an ellipse. Find the points of the ellipse nearest to and farthest from the origin. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">f=x^2+y^2+z^2</span>. <span class="mx">H_x-H_y</span>'yi çarpanlara ayır; <strong>iki durumu da</strong> yaz.</p>
+<div class="steps alt"><b>Adım 1 — Set up</b><div>
+<p><span class="mx">\displaystyle H=x^2+y^2+z^2+\lambda(x+y+z-1)+\mu(x^2+y^2-1)</span></p>
+</div>
+<b>Adım 2 — Equations</b><div>
+<p><span class="mx">\displaystyle H_x=2x+\lambda+2\mu x=0</span></p>
+<p><span class="mx">\displaystyle H_y=2y+\lambda+2\mu y=0</span></p>
+<p><span class="mx">\displaystyle H_z=2z+\lambda=0</span></p>
+</div>
+<b>Adım 3 — Subtract the first two</b><div>
+<p><span class="mx">\displaystyle 2(x-y)+2\mu(x-y)=2(x-y)(1+\mu)=0</span></p><p class="ger">← <span class="mx">\lambda</span> gider</p>
+<p><span class="mx">\displaystyle \mu=-1\quad\text{or}\quad x=y</span></p>
+</div>
+<b>Adım 4 — Case <span class="mx">\mu=-1</span></b><div>
+<p><span class="mx">\displaystyle H_x:\ 2x+\lambda-2x=0\ \Rightarrow\ \lambda=0</span></p>
+<p><span class="mx">\displaystyle H_z:\ 2z=0\ \Rightarrow\  z=0</span></p>
+<p><span class="mx">\displaystyle x+y=1,\quad x^2+y^2=1</span></p><p class="ger">← iki koşulda <span class="mx">z=0</span></p>
+<p><span class="mx">\displaystyle (x+y)^2=1+2xy=1\ \Rightarrow\  xy=0</span></p><p class="ger">← <span class="mx">x^2+y^2=1</span>'i kullan</p>
+<p><span class="mx">\displaystyle (1,0,0),\quad(0,1,0)</span></p><p class="ger">← biri <span class="mx">0</span> ise diğeri <span class="mx">1</span></p>
+</div>
+<b>Adım 5 — Case <span class="mx">x=y</span></b><div>
+<p><span class="mx">\displaystyle 2x^2=1\ \Rightarrow\  x=\pm\frac{\sqrt2}2</span></p><p class="ger">← silindir</p>
+<p><span class="mx">\displaystyle z=1-2x=1\mp\sqrt2</span></p><p class="ger">← düzlem</p>
+<p><span class="mx">\displaystyle P_3\left(\frac{\sqrt2}2,\frac{\sqrt2}2,1-\sqrt2\right),\quad P_4\left(-\frac{\sqrt2}2,-\frac{\sqrt2}2,1+\sqrt2\right)</span></p>
+</div>
+<b>Adım 6 — Compare</b><div>
+<p><span class="mx">\displaystyle f(1,0,0)=f(0,1,0)=1</span></p><p class="ger">← <span class="mx">d=1</span></p>
+<p><span class="mx">\displaystyle f(P_3)=1+(1-\sqrt2)^2=4-2\sqrt2\approx1{,}17</span></p><p class="ger">← <span class="mx">x^2+y^2=1</span> her noktada</p>
+<p><span class="mx">\displaystyle f(P_4)=1+(1+\sqrt2)^2=4+2\sqrt2\approx6{,}83</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Nearest: <span class="mx">(1,0,0)</span> and <span class="mx">(0,1,0)</span>, distance <span class="mx">1</span>. Farthest: <span class="mx">P_4</span>, distance <span class="mx">\sqrt{4+2\sqrt2}</span>.</span></p>
+<p class="trn"><strong>Dikkat.</strong> Burada en yakın noktalar <span class="mx">\mu=-1</span> durumundan geldi. Yalnız <span class="mx">x=y</span> yazıp geçen, yanlış "en yakın" noktayı bulur. Bu durum çoğu soruda boş çıkar, ama her soruda değil.</p></div></details></div>
+<div class="pq"><span class="no">10.</span>Find the points of the curve <span class="mx">z^2=x^2+y^2</span>, <span class="mx">\ 2z=x+3</span> that are nearest to and farthest from the origin. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">H_y</span> tek başına çarpım biçiminde: oradan başla.</p>
+<div class="steps alt"><b>Adım 1 — Set up</b><div>
+<p><span class="mx">\displaystyle H=x^2+y^2+z^2+\lambda(x^2+y^2-z^2)+\mu(x-2z+3)</span></p>
+</div>
+<b>Adım 2 — Equations</b><div>
+<p><span class="mx">\displaystyle H_x=2x+2\lambda x+\mu=0</span></p>
+<p><span class="mx">\displaystyle H_y=2y+2\lambda y=2y(1+\lambda)=0</span></p>
+<p><span class="mx">\displaystyle H_z=2z-2\lambda z-2\mu=0</span></p>
+</div>
+<b>Adım 3 — Case <span class="mx">\lambda=-1</span></b><div>
+<p><span class="mx">\displaystyle H_x:\ 2x-2x+\mu=0\ \Rightarrow\ \mu=0</span></p>
+<p><span class="mx">\displaystyle H_z:\ 2z+2z=0\ \Rightarrow\  z=0</span></p>
+<p><span class="mx">\displaystyle x^2+y^2=0\ \Rightarrow\  x=y=0</span></p><p class="ger">← koni</p>
+<p><span class="mx">\displaystyle 2\cdot0=0+3</span></p><p class="ger">← düzlem sağlanmıyor: bu durum <strong>imkânsız</strong></p>
+</div>
+<b>Adım 4 — Case <span class="mx">y=0</span></b><div>
+<p><span class="mx">\displaystyle z^2=x^2,\quad z=\frac{x+3}2</span></p><p class="ger">← iki koşulda <span class="mx">y=0</span></p>
+<p><span class="mx">\displaystyle (x+3)^2=4x^2</span></p><p class="ger">← ikinciyi birinciye koy, <span class="mx">4</span> ile çarp</p>
+<p><span class="mx">\displaystyle 3x^2-6x-9=0\ \Rightarrow\  x^2-2x-3=0</span></p><p class="ger">← <span class="mx">4x^2-x^2-6x-9</span>, sonra <span class="mx">3</span>'e böl</p>
+<p><span class="mx">\displaystyle (x-3)(x+1)=0\ \Rightarrow\  x=3,\ x=-1</span></p>
+<p><span class="mx">\displaystyle x=3:\ z=3,\qquad x=-1:\ z=1</span></p>
+</div>
+<b>Adım 5 — Compare</b><div>
+<p><span class="mx">\displaystyle f(-1,0,1)=2\ \Rightarrow\  d=\sqrt2</span></p>
+<p><span class="mx">\displaystyle f(3,0,3)=18\ \Rightarrow\  d=3\sqrt2</span></p><p class="ger">← eğri bir elips: kapalı ve sınırlı</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Nearest <span class="mx">(-1,0,1)</span>, distance <span class="mx">\sqrt2</span>; farthest <span class="mx">(3,0,3)</span>, distance <span class="mx">3\sqrt2</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">11.</span>Find the point of the line of intersection of the planes <span class="mx">y+2z=12</span> and <span class="mx">x+y=6</span> nearest to the origin. <span class="lv e">Easy</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Bütün denklemler doğrusal: <span class="mx">x,y,z</span>'yi <span class="mx">\lambda,\mu</span> ile yaz.</p>
+<div class="steps alt"><b>Adım 1 — Equations</b><div>
+<p><span class="mx">\displaystyle H=x^2+y^2+z^2+\lambda(y+2z-12)+\mu(x+y-6)</span></p>
+<p><span class="mx">\displaystyle H_x=2x+\mu=0\ \Rightarrow\  x=-\frac\mu2</span></p>
+<p><span class="mx">\displaystyle H_y=2y+\lambda+\mu=0\ \Rightarrow\  y=-\frac{\lambda+\mu}2</span></p>
+<p><span class="mx">\displaystyle H_z=2z+2\lambda=0\ \Rightarrow\  z=-\lambda</span></p>
+</div>
+<b>Adım 2 — Remove the multipliers</b><div>
+<p><span class="mx">\displaystyle \mu=-2x,\quad\lambda=-z</span></p><p class="ger">← birinci ve üçüncüden</p>
+<p><span class="mx">\displaystyle y=-\frac{-z-2x}2=x+\frac z2</span></p><p class="ger">← ikinciye koy</p>
+</div>
+<b>Adım 3 — Constraints</b><div>
+<p><span class="mx">\displaystyle x=6-y,\quad z=\frac{12-y}2</span></p><p class="ger">← iki koşulu <span class="mx">y</span> cinsinden yaz</p>
+<p><span class="mx">\displaystyle y=(6-y)+\frac{12-y}4</span></p>
+<p><span class="mx">\displaystyle 4y=24-4y+12-y\ \Rightarrow\ 9y=36\ \Rightarrow\  y=4</span></p><p class="ger">← <span class="mx">4</span> ile çarp</p>
+<p><span class="mx">\displaystyle x=2,\quad z=4</span></p>
+<p><span class="mx">\displaystyle d=\sqrt{4+16+16}=6</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">(2,4,4)</span>, distance <span class="mx">6</span>.</span> Doğru üzerinde en uzak nokta yok; tek aday minimumdur.</p></div></details></div>
+<div class="pq"><span class="no">12.</span>Find the extreme values of <span class="mx">f=xyz</span> subject to <span class="mx">x+y+z=0</span> and <span class="mx">x^2+y^2+z^2=6</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Denklemleri ikişer çıkar: her fark çarpanlarına ayrılır. Üç sayının en az ikisi eşit çıkar.</p>
+<div class="steps alt"><b>Adım 1 — Equations</b><div>
+<p><span class="mx">\displaystyle H=xyz+\lambda(x+y+z)+\mu(x^2+y^2+z^2-6)</span></p>
+<p><span class="mx">\displaystyle H_x=yz+\lambda+2\mu x=0\quad(1)</span></p>
+<p><span class="mx">\displaystyle H_y=xz+\lambda+2\mu y=0\quad(2)</span></p>
+<p><span class="mx">\displaystyle H_z=xy+\lambda+2\mu z=0\quad(3)</span></p>
+</div>
+<b>Adım 2 — Subtract in pairs</b><div>
+<p><span class="mx">\displaystyle (1)-(2):\ z(y-x)+2\mu(x-y)=(x-y)(2\mu-z)=0</span></p>
+<p><span class="mx">\displaystyle (2)-(3):\ x(z-y)+2\mu(y-z)=(y-z)(2\mu-x)=0</span></p>
+<p><span class="mx">\displaystyle (1)-(3):\ y(z-x)+2\mu(x-z)=(x-z)(2\mu-y)=0</span></p>
+</div>
+<b>Adım 3 — Two of them must be equal</b><div>
+<p><span class="mx">\displaystyle x\neq y\neq z\neq x\ \Rightarrow\  z=2\mu,\ x=2\mu,\ y=2\mu</span></p><p class="ger">← o zaman üçü eşit: çelişki</p>
+<p><span class="mx">\displaystyle \text{so two coordinates are equal, say }x=y</span></p><p class="ger">← problem simetrik, ötekiler aynı</p>
+</div>
+<b>Adım 4 — Constraints</b><div>
+<p><span class="mx">\displaystyle z=-2x</span></p><p class="ger">← <span class="mx">x+y+z=0</span></p>
+<p><span class="mx">\displaystyle x^2+x^2+4x^2=6\ \Rightarrow\  x=\pm1</span></p>
+<p><span class="mx">\displaystyle (1,1,-2):\ f=-2,\qquad(-1,-1,2):\ f=2</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Maximum <span class="mx">2</span> at <span class="mx">(-1,-1,2)</span> and its permutations; minimum <span class="mx">-2</span> at <span class="mx">(1,1,-2)</span> and its permutations.</span></p>
+<p class="trn">Koşul kümesi küre ile düzlemin arakesiti, yani bir çember: kapalı ve sınırlı, karşılaştırmak yeter.</p></div></details></div>
+</div>
+
+<h3 class="ch" id="uyg4-grad">4 · Velocity, gradient, powers of r</h3>
+<p class="trn">Bileşen bileşen türev; <span class="mx">r</span> soruları için <span class="mx">\nabla(r^n)=nr^{n-2}\vec r</span>.</p>
+<div class="box prac"><span class="lab">Practice — Velocity, gradient, powers of r</span>
+<div class="pq"><span class="no">13.</span>For <span class="mx">\vec r(t)=e^t\cos t\,\vec i+e^t\sin t\,\vec j+e^t\vec k</span> find the velocity, the speed, the acceleration and the cosine of the angle between <span class="mx">\vec v</span> and <span class="mx">\vec a</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">e^t</span> ortak çarpan. Açı için <span class="mx">\vec v\cdot\vec a=|\vec v||\vec a|\cos\theta</span>.</p>
+<div class="steps alt"><b>Adım 1 — Velocity</b><div>
+<p><span class="mx">\displaystyle (e^t\cos t)'=e^t(\cos t-\sin t),\quad(e^t\sin t)'=e^t(\sin t+\cos t)</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle \vec v=e^t\big(\cos t-\sin t,\ \sin t+\cos t,\ 1\big)</span></p>
+</div>
+<b>Adım 2 — Speed</b><div>
+<p><span class="mx">\displaystyle (\cos t-\sin t)^2+(\sin t+\cos t)^2=2\cos^2t+2\sin^2t=2</span></p><p class="ger">← <span class="mx">\mp2\sin t\cos t</span> birbirini götürür</p>
+<p><span class="mx">\displaystyle |\vec v|=e^t\sqrt{2+1}=\sqrt3\,e^t</span></p>
+</div>
+<b>Adım 3 — Acceleration</b><div>
+<p><span class="mx">\displaystyle \big(e^t(\cos t-\sin t)\big)'=e^t(\cos t-\sin t)+e^t(-\sin t-\cos t)=-2e^t\sin t</span></p>
+<p><span class="mx">\displaystyle \big(e^t(\sin t+\cos t)\big)'=e^t(\sin t+\cos t)+e^t(\cos t-\sin t)=2e^t\cos t</span></p>
+<p><span class="mx">\displaystyle \vec a=e^t(-2\sin t,\ 2\cos t,\ 1)</span></p>
+<p><span class="mx">\displaystyle |\vec a|=e^t\sqrt{4+1}=\sqrt5\,e^t</span></p>
+</div>
+<b>Adım 4 — Angle</b><div>
+<p><span class="mx">\displaystyle \vec v\cdot\vec a=e^{2t}\big[-2\sin t(\cos t-\sin t)+2\cos t(\sin t+\cos t)+1\big]</span></p>
+<p><span class="mx">\displaystyle =e^{2t}\big[2\sin^2t+2\cos^2t+1\big]=3e^{2t}</span></p><p class="ger">← <span class="mx">\sin t\cos t</span> terimleri gider</p>
+<p><span class="mx">\displaystyle \cos\theta=\frac{3e^{2t}}{\sqrt3e^t\cdot\sqrt5e^t}=\frac3{\sqrt{15}}</span></p><p class="ger">← <span class="mx">t</span>'den bağımsız: açı sabit</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">|\vec v|=\sqrt3e^t</span>, <span class="mx">\ \cos\theta=\frac3{\sqrt{15}}</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">14.</span>Let <span class="mx">\vec r=x\vec i+y\vec j+z\vec k</span> and <span class="mx">r=|\vec r|\neq0</span>. Show that <span class="mx">\nabla(r^n)=n\,r^{n-2}\,\vec r</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Önce <span class="mx">r_x=\frac xr</span>, sonra zincir kuralı.</p>
+<div class="steps alt"><b>Adım 1 — Gradient of <span class="mx">r</span></b><div>
+<p><span class="mx">\displaystyle r=(x^2+y^2+z^2)^{1/2}</span></p>
+<p><span class="mx">\displaystyle r_x=\frac12(x^2+y^2+z^2)^{-1/2}\cdot2x=\frac xr</span></p><p class="ger">← zincir kuralı</p>
+<p><span class="mx">\displaystyle r_y=\frac yr,\qquad r_z=\frac zr</span></p><p class="ger">← aynı hesap</p>
+</div>
+<b>Adım 2 — Chain rule</b><div>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x}(r^n)=nr^{n-1}\cdot r_x=nr^{n-1}\cdot\frac xr=nr^{n-2}x</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial y}(r^n)=nr^{n-2}y,\qquad\frac{\partial}{\partial z}(r^n)=nr^{n-2}z</span></p><p class="ger">← <span class="mx">y</span> ve <span class="mx">z</span> için aynısı</p>
+</div>
+<b>Adım 3 — Collect</b><div>
+<p><span class="mx">\displaystyle \nabla(r^n)=nr^{n-2}(x\vec i+y\vec j+z\vec k)=nr^{n-2}\,\vec r</span></p><p class="ger">← ortak çarpan dışarı</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\blacksquare</span></span> Örnekler: <span class="mx">n=2</span>: <span class="mx">\nabla(r^2)=2\vec r</span>. <span class="mx">\ n=1</span>: <span class="mx">\nabla r=\frac{\vec r}r</span>. <span class="mx">\ n=-1</span>: <span class="mx">\nabla\frac1r=-\frac{\vec r}{r^3}</span>.</p></div></details></div>
+<div class="pq"><span class="no">15.</span>Let <span class="mx">r=|\vec r|\neq0</span>, <span class="mx">\vec r=(x,y,z)</span>.<br><strong>(a)</strong> Find <span class="mx">\operatorname{div}(r^n\vec r)</span> and <span class="mx">\operatorname{rot}(r^n\vec r)</span>.<br><strong>(b)</strong> Find <span class="mx">\nabla^2(r^n)</span>.<br><strong>(c)</strong> For which <span class="mx">n\neq0</span> is <span class="mx">r^n</span> harmonic? <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Bileşenlere açma. <span class="mx">\operatorname{div}(f\vec V)</span> ve <span class="mx">\operatorname{rot}(f\vec V)</span> kuralları ile <span class="mx">\nabla(r^n)=nr^{n-2}\vec r</span> yeter.</p>
+<div class="steps alt"><b>Adım 1 — Tools</b><div>
+<p><span class="mx">\displaystyle \operatorname{div}\vec r=1+1+1=3,\quad\operatorname{rot}\vec r=\vec0,\quad\nabla(r^n)=nr^{n-2}\vec r,\quad\vec r\cdot\vec r=r^2</span></p>
+</div>
+<b>Adım 2 — (a) Divergence</b><div>
+<p><span class="mx">\displaystyle \operatorname{div}(r^n\vec r)=r^n\operatorname{div}\vec r+\nabla(r^n)\cdot\vec r</span></p>
+<p><span class="mx">\displaystyle =3r^n+nr^{n-2}(\vec r\cdot\vec r)=3r^n+nr^n=(n+3)r^n</span></p><p class="ger">← <span class="mx">r^{n-2}\cdot r^2=r^n</span></p>
+</div>
+<b>Adım 3 — (a) Curl</b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}(r^n\vec r)=r^n\operatorname{rot}\vec r+\nabla(r^n)\wedge\vec r</span></p>
+<p><span class="mx">\displaystyle =\vec0+nr^{n-2}\,\vec r\wedge\vec r=\vec0</span></p><p class="ger">← bir vektörün kendisiyle vektörel çarpımı <span class="mx">\vec0</span></p>
+</div>
+<b>Adım 4 — (b) Laplacian</b><div>
+<p><span class="mx">\displaystyle \nabla^2(r^n)=\operatorname{div}(\nabla r^n)=\operatorname{div}(nr^{n-2}\vec r)=n\operatorname{div}(r^{n-2}\vec r)</span></p>
+<p><span class="mx">\displaystyle =n(n-2+3)r^{n-2}=n(n+1)r^{n-2}</span></p><p class="ger">← (a)'da <span class="mx">n</span> yerine <span class="mx">n-2</span></p>
+</div>
+<b>Adım 5 — (c)</b><div>
+<p><span class="mx">\displaystyle n(n+1)=0,\ n\neq0\ \Rightarrow\  n=-1</span></p><p class="ger">← <span class="mx">r^{n-2}\neq0</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">(a) <span class="mx">(n+3)r^n</span> and <span class="mx">\vec0</span>; (b) <span class="mx">n(n+1)r^{n-2}</span>; (c) <span class="mx">n=-1</span>: <span class="mx">\frac1r</span> is harmonic.</span></p></div></details></div>
+</div>
+
+<h3 class="ch" id="uyg4-pot">5 · Conservative fields and potentials</h3>
+<p class="trn">Önce rotasyonelin <strong>üç</strong> bileşeni, sonra sırayla <span class="mx">x</span>, <span class="mx">y</span>, <span class="mx">z</span>.</p>
+<div class="box prac"><span class="lab">Practice — Conservative fields and potentials</span>
+<div class="pq"><span class="no">16.</span>Show that <span class="mx">\vec F=(2xye^z+1)\vec i+(x^2e^z+2yz)\vec j+(x^2ye^z+y^2+3z^2)\vec k</span> is conservative (irrotational) and find its potential. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Üç rotasyonel bileşenini <strong>tek tek</strong> göster; puanın yarısı orada.</p>
+<div class="steps alt"><b>Adım 1 — Curl</b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}\vec F=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}&amp;\frac{\partial}{\partial z}\\[4pt]2xye^z+1&amp;x^2e^z+2yz&amp;x^2ye^z+y^2+3z^2\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle \vec i:\ (x^2e^z+2y)-(x^2e^z+2y)=0</span></p><p class="ger">← <span class="mx">\frac{\partial}{\partial y} F_3-\frac{\partial}{\partial z} F_2</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[2xye^z-2xye^z\right]=0</span></p><p class="ger">← <span class="mx">-(\frac{\partial}{\partial x} F_3-\frac{\partial}{\partial z} F_1)</span></p>
+<p><span class="mx">\displaystyle \vec k:\ 2xe^z-2xe^z=0</span></p><p class="ger">← <span class="mx">\frac{\partial}{\partial x} F_2-\frac{\partial}{\partial y} F_1</span></p>
+<p><span class="mx">\displaystyle \operatorname{rot}\vec F=\vec0\ \text{on }\mathbb{R}^3\ \Rightarrow\ \vec F</span> is conservative</p>
+</div>
+<b>Adım 2 — Integrate <span class="mx">f_x</span></b><div>
+<p><span class="mx">\displaystyle f=\int(2xye^z+1)\,dx=x^2ye^z+x+\varphi(y,z)</span></p>
+</div>
+<b>Adım 3 — Use <span class="mx">f_y</span></b><div>
+<p><span class="mx">\displaystyle f_y=x^2e^z+\varphi_y=x^2e^z+2yz\ \Rightarrow\ \varphi_y=2yz</span></p>
+<p><span class="mx">\displaystyle \varphi=y^2z+\psi(z)</span></p><p class="ger">← <span class="mx">y</span>'ye göre integral</p>
+</div>
+<b>Adım 4 — Use <span class="mx">f_z</span></b><div>
+<p><span class="mx">\displaystyle f_z=x^2ye^z+y^2+\psi'(z)=x^2ye^z+y^2+3z^2\ \Rightarrow\ \psi'(z)=3z^2</span></p>
+<p><span class="mx">\displaystyle \psi=z^3+C</span></p>
+</div>
+<b>Adım 5 — Check</b><div>
+<p><span class="mx">\displaystyle f_x=2xye^z+1</span> ✓ <span class="mx">\displaystyle \quad f_y=x^2e^z+2yz</span> ✓ <span class="mx">\displaystyle \quad f_z=x^2ye^z+y^2+3z^2</span> ✓</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">f=x^2ye^z+x+y^2z+z^3+C</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">17.</span>Show that <span class="mx">\vec F=(y\cos(xy)+z)\vec i+(x\cos(xy)+z^2)\vec j+(x+2yz)\vec k</span> is irrotational and find its potential. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">\cos(xy)</span>'nin türevinde zincir kuralı <strong>ve</strong> çarpım kuralı var.</p>
+<div class="steps alt"><b>Adım 1 — Curl</b><div>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(x+2yz)-\frac{\partial}{\partial z}(x\cos(xy)+z^2)=2z-2z=0</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(x+2yz)-\frac{\partial}{\partial z}(y\cos(xy)+z)\right]=-(1-1)=0</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x}(x\cos(xy)+z^2)=\cos(xy)-xy\sin(xy)</span></p><p class="ger">← çarpım kuralı, içten <span class="mx">y</span> gelir</p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial y}(y\cos(xy)+z)=\cos(xy)-xy\sin(xy)</span></p><p class="ger">← içten <span class="mx">x</span> gelir</p>
+<p><span class="mx">\displaystyle \vec k:\ \text{difference}=0</span></p><p class="ger">← iki türev eşit</p>
+</div>
+<b>Adım 2 — Potential</b><div>
+<p><span class="mx">\displaystyle f=\int(y\cos(xy)+z)\,dx=\sin(xy)+xz+\varphi(y,z)</span></p><p class="ger">← <span class="mx">\int y\cos(xy)\,dx=\sin(xy)</span></p>
+<p><span class="mx">\displaystyle f_y=x\cos(xy)+\varphi_y=x\cos(xy)+z^2\ \Rightarrow\ \varphi_y=z^2</span></p>
+<p><span class="mx">\displaystyle \varphi=yz^2+\psi(z)</span></p>
+<p><span class="mx">\displaystyle f_z=x+2yz+\psi'(z)=x+2yz\ \Rightarrow\ \psi'(z)=0\ \Rightarrow\ \psi=C</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">f=\sin(xy)+xz+yz^2+C</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">18.</span>Find <span class="mx">a,b,c</span> so that <span class="mx">\vec F=(axy+z^3)\vec i+(x^2+2byz)\vec j+(cxz^2+y^2)\vec k</span> is irrotational; then find its potential. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Üç rotasyonel koşulu = üç denklem.</p>
+<div class="steps alt"><b>Adım 1 — Conditions</b><div>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x} F_2=\frac{\partial}{\partial y} F_1:\ 2x=ax\ \Rightarrow\  a=2</span></p><p class="ger">← her <span class="mx">x</span> için sağlanmalı</p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial z} F_1=\frac{\partial}{\partial x} F_3:\ 3z^2=cz^2\ \Rightarrow\  c=3</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial y} F_3=\frac{\partial}{\partial z} F_2:\ 2y=2by\ \Rightarrow\  b=1</span></p>
+</div>
+<b>Adım 2 — Potential</b><div>
+<p><span class="mx">\displaystyle \vec F=(2xy+z^3,\ x^2+2yz,\ 3xz^2+y^2)</span></p>
+<p><span class="mx">\displaystyle f=\int(2xy+z^3)\,dx=x^2y+xz^3+\varphi(y,z)</span></p>
+<p><span class="mx">\displaystyle f_y=x^2+\varphi_y=x^2+2yz\ \Rightarrow\ \varphi=y^2z+\psi(z)</span></p>
+<p><span class="mx">\displaystyle f_z=3xz^2+y^2+\psi'(z)=3xz^2+y^2\ \Rightarrow\ \psi=C</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">a=2,\ b=1,\ c=3</span>; <span class="mx">\ f=x^2y+xz^3+y^2z+C</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">19.</span>For <span class="mx">y&gt;0</span> let <span class="mx">\vec F=(\ln y+z)\vec i+\left(\frac xy+2y\right)\vec j+x\,\vec k</span>. Find the potential <span class="mx">f</span> with <span class="mx">f(1,1,2)=5</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Önce genel potansiyel, en son <span class="mx">C</span>.</p>
+<div class="steps alt"><b>Adım 1 — Curl</b><div>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(x)-\frac{\partial}{\partial z}\left(\frac xy+2y\right)=0-0=0</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(x)-\frac{\partial}{\partial z}(\ln y+z)\right]=-(1-1)=0</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}\left(\frac xy+2y\right)-\frac{\partial}{\partial y}(\ln y+z)=\frac1y-\frac1y=0</span></p><p class="ger">← <span class="mx">y&gt;0</span> bölgesinde delik yok</p>
+</div>
+<b>Adım 2 — Potential</b><div>
+<p><span class="mx">\displaystyle f=\int(\ln y+z)\,dx=x\ln y+xz+\varphi(y,z)</span></p>
+<p><span class="mx">\displaystyle f_y=\frac xy+\varphi_y=\frac xy+2y\ \Rightarrow\ \varphi=y^2+\psi(z)</span></p>
+<p><span class="mx">\displaystyle f_z=x+\psi'(z)=x\ \Rightarrow\ \psi=C</span></p>
+</div>
+<b>Adım 3 — The constant</b><div>
+<p><span class="mx">\displaystyle f(1,1,2)=1\cdot0+2+1+C=5\ \Rightarrow\  C=2</span></p><p class="ger">← <span class="mx">\ln1=0</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">f=x\ln y+xz+y^2+2</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">20.</span>Does <span class="mx">\vec F=yz\,\vec i+xz\,\vec j+(xy+x)\vec k</span> have a potential? If you try to integrate anyway, where does it fail? <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">\operatorname{rot}\vec F</span>'nin tek bir bileşeni bile sıfır değilse potansiyel yok.</p>
+<div class="steps alt"><b>Adım 1 — Curl</b><div>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(xy+x)-\frac{\partial}{\partial z}(xz)=x-x=0</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(xy+x)-\frac{\partial}{\partial z}(yz)\right]=-(y+1-y)=-1</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}(xz)-\frac{\partial}{\partial y}(yz)=z-z=0</span></p>
+<p><span class="mx">\displaystyle \operatorname{rot}\vec F=-\vec j\neq\vec0</span></p><p class="ger">← <span class="mx">\operatorname{rot}(\nabla f)=\vec0</span> olduğundan <span class="mx">\vec F</span> bir gradyan <strong>olamaz</strong></p>
+</div>
+<b>Adım 2 — The contradiction when integrating</b><div>
+<p><span class="mx">\displaystyle f_x=yz\ \Rightarrow\  f=xyz+\varphi(y,z)</span></p>
+<p><span class="mx">\displaystyle f_y=xz+\varphi_y=xz\ \Rightarrow\ \varphi=\psi(z)</span></p>
+<p><span class="mx">\displaystyle f_z=xy+\psi'(z)=xy+x\ \Rightarrow\ \psi'(z)=x</span></p><p class="ger">← sol taraf yalnız <span class="mx">z</span>'ye bağlı, sağ taraf <span class="mx">x</span>: <strong>çelişki</strong></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">No potential, because <span class="mx">\operatorname{rot}\vec F=-\vec j\neq\vec0</span>.</span></p></div></details></div>
+</div>
+
+<h3 class="ch" id="uyg4-nab">6 · Nested operations</h3>
+<p class="trn">İçten dışa git, her ara sonucu ayrı yaz, noktayı en son koy.</p>
+<div class="box prac"><span class="lab">Practice — Nested operations</span>
+<div class="pq"><span class="no">21.</span>Let <span class="mx">\vec F=xz\,\vec i+xy\,\vec j+yz\,\vec k</span> and <span class="mx">G=x^2yz</span>. Evaluate <span class="mx">\nabla\cdot\big(\nabla G\wedge(\nabla\wedge\vec F)\big)</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Sıra: <span class="mx">\operatorname{rot}\vec F</span> → <span class="mx">\nabla G</span> → vektörel çarpım → diverjans. Dört ayrı satır.</p>
+<div class="steps alt"><b>Adım 1 — Curl of <span class="mx">\vec F</span></b><div>
+<p><span class="mx">\displaystyle \nabla\wedge\vec F=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}&amp;\frac{\partial}{\partial z}\\[4pt]xz&amp;xy&amp;yz\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(yz)-\frac{\partial}{\partial z}(xy)=z-0=z</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(yz)-\frac{\partial}{\partial z}(xz)\right]=-(0-x)=x</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}(xy)-\frac{\partial}{\partial y}(xz)=y-0=y</span></p>
+<p><span class="mx">\displaystyle \nabla\wedge\vec F=z\,\vec i+x\,\vec j+y\,\vec k</span></p>
+</div>
+<b>Adım 2 — Gradient of <span class="mx">G</span></b><div>
+<p><span class="mx">\displaystyle \nabla G=2xyz\,\vec i+x^2z\,\vec j+x^2y\,\vec k</span></p>
+</div>
+<b>Adım 3 — Cross product</b><div>
+<p><span class="mx">\displaystyle \nabla G\wedge(\nabla\wedge\vec F)=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]2xyz&amp;x^2z&amp;x^2y\\z&amp;x&amp;y\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle \vec i:\ x^2z\cdot y-x^2y\cdot x=x^2yz-x^3y</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[2xyz\cdot y-x^2y\cdot z\right]=x^2yz-2xy^2z</span></p>
+<p><span class="mx">\displaystyle \vec k:\ 2xyz\cdot x-x^2z\cdot z=2x^2yz-x^2z^2</span></p>
+</div>
+<b>Adım 4 — Divergence</b><div>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x}(x^2yz-x^3y)=2xyz-3x^2y</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial y}(x^2yz-2xy^2z)=x^2z-4xyz</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial z}(2x^2yz-x^2z^2)=2x^2y-2x^2z</span></p>
+<p><span class="mx">\displaystyle \text{sum}=-2xyz-x^2y-x^2z</span></p><p class="ger">← <span class="mx">2-4=-2</span>; <span class="mx">\ -3+2=-1</span>; <span class="mx">\ 1-2=-1</span></p>
+</div>
+<b>Adım 5 — Check with the identity</b><div>
+<p><span class="mx">\displaystyle \operatorname{div}(\nabla G\wedge\vec W)=\vec W\cdot\operatorname{rot}(\nabla G)-\nabla G\cdot\operatorname{rot}\vec W=-\nabla G\cdot\operatorname{rot}\vec W</span></p><p class="ger">← <span class="mx">\vec W=\operatorname{rot}\vec F</span>, <span class="mx">\ \operatorname{rot}(\nabla G)=\vec0</span></p>
+<p><span class="mx">\displaystyle \operatorname{rot}(z,x,y)=(1,1,1)\ \Rightarrow\ -(2xyz+x^2z+x^2y)</span> ✓</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">-2xyz-x^2y-x^2z</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">22.</span>Let <span class="mx">\vec F=y\,\vec i+z\,\vec j+x\,\vec k</span> and <span class="mx">G=xyz</span>. Evaluate <span class="mx">\nabla\wedge(G\vec F)</span> directly and check it with <span class="mx">\operatorname{rot}(G\vec F)=G\operatorname{rot}\vec F+\operatorname{grad} G\wedge\vec F</span>. <span class="lv m">Medium</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> Önce <span class="mx">G\vec F</span>'yi çarpıp yaz.</p>
+<div class="steps alt"><b>Adım 1 — Directly</b><div>
+<p><span class="mx">\displaystyle G\vec F=(xy^2z,\ xyz^2,\ x^2yz)</span></p>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(x^2yz)-\frac{\partial}{\partial z}(xyz^2)=x^2z-2xyz</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(x^2yz)-\frac{\partial}{\partial z}(xy^2z)\right]=-(2xyz-xy^2)=xy^2-2xyz</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}(xyz^2)-\frac{\partial}{\partial y}(xy^2z)=yz^2-2xyz</span></p>
+</div>
+<b>Adım 2 — With the formula</b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}\vec F=(0-1,\ 0-1,\ 0-1)=(-1,-1,-1)</span></p><p class="ger">← <span class="mx">\vec i:\frac{\partial}{\partial y} x-\frac{\partial}{\partial z} z</span>; <span class="mx">\ \vec j:\frac{\partial}{\partial z} y-\frac{\partial}{\partial x} x</span>; <span class="mx">\ \vec k:\frac{\partial}{\partial x} z-\frac{\partial}{\partial y} y</span></p>
+<p><span class="mx">\displaystyle \operatorname{grad} G=(yz,\ xz,\ xy)</span></p>
+<p><span class="mx">\displaystyle \operatorname{grad} G\wedge\vec F=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]yz&amp;xz&amp;xy\\y&amp;z&amp;x\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle =(x^2z-xyz,\ xy^2-xyz,\ yz^2-xyz)</span></p><p class="ger">← <span class="mx">\vec j</span>: <span class="mx">-(yz\cdot x-xy\cdot y)</span></p>
+<p><span class="mx">\displaystyle G\operatorname{rot}\vec F=(-xyz,\ -xyz,\ -xyz)</span></p>
+<p><span class="mx">\displaystyle \text{sum}=(x^2z-2xyz,\ xy^2-2xyz,\ yz^2-2xyz)</span> ✓</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">(x^2z-2xyz)\vec i+(xy^2-2xyz)\vec j+(yz^2-2xyz)\vec k</span>.</span></p></div></details></div>
+<div class="pq"><span class="no">23.</span>Let <span class="mx">\vec F=x^2y\,\vec i+y^2z\,\vec j+z^2x\,\vec k</span> and <span class="mx">G=xyz</span>. Evaluate <span class="mx">\nabla\cdot\big((\nabla\cdot\vec F)\,\nabla G\big)</span>. <span class="lv h">Hard</span>
+<details class="qs"><summary>Solution</summary><div class="inner"><p class="trn"><strong>Plan.</strong> <span class="mx">\operatorname{div}(s\vec W)=s\operatorname{div}\vec W+\nabla s\cdot\vec W</span>; burada <span class="mx">\operatorname{div}(\nabla G)=\nabla^2G</span>.</p>
+<div class="steps alt"><b>Adım 1 — The scalar</b><div>
+<p><span class="mx">\displaystyle s=\nabla\cdot\vec F=2xy+2yz+2zx</span></p><p class="ger">← <span class="mx">\frac{\partial}{\partial x}(x^2y)</span>, <span class="mx">\ \frac{\partial}{\partial y}(y^2z)</span>, <span class="mx">\ \frac{\partial}{\partial z}(z^2x)</span></p>
+</div>
+<b>Adım 2 — The vector</b><div>
+<p><span class="mx">\displaystyle \nabla G=(yz,\ xz,\ xy)</span></p>
+<p><span class="mx">\displaystyle \operatorname{div}(\nabla G)=\nabla^2G=0+0+0=0</span></p><p class="ger">← <span class="mx">yz</span>'de <span class="mx">x</span> yok, <span class="mx">xz</span>'de <span class="mx">y</span> yok, <span class="mx">xy</span>'de <span class="mx">z</span> yok</p>
+</div>
+<b>Adım 3 — Gradient of <span class="mx">s</span></b><div>
+<p><span class="mx">\displaystyle \nabla s=(2y+2z,\ 2x+2z,\ 2x+2y)</span></p>
+</div>
+<b>Adım 4 — Combine</b><div>
+<p><span class="mx">\displaystyle \nabla\cdot(s\nabla G)=s\cdot0+\nabla s\cdot\nabla G</span></p>
+<p><span class="mx">\displaystyle =(2y+2z)yz+(2x+2z)xz+(2x+2y)xy</span></p>
+<p><span class="mx">\displaystyle =2y^2z+2yz^2+2x^2z+2xz^2+2x^2y+2xy^2</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">2(x^2y+x^2z+xy^2+y^2z+xz^2+yz^2)</span>.</span></p></div></details></div>
+</div>
+</section>

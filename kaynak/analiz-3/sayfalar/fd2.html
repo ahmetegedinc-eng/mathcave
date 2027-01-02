@@ -1,7 +1,7 @@
-<section class="sheet vize" id="fd2"><div class="tab tv">Final Denemesi</div><h2 class="title">Final Denemesi 2</h2><div class="exam-head"><span>Süre: 100 dk</span><span>4 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: süreklilik + yönlü türev · yerel ekstremum · potansiyel · Lagrange</span></div>
+<section class="sheet vize" id="fd2"><div class="tab tv">Final Denemesi</div><h2 class="title">Final Denemesi 2</h2><div class="exam-head"><span>Süre: 100 dk</span><span>4 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: süreklilik + kısmi türev · yerel ekstremum · potansiyel · Lagrange</span></div>
 <div class="q vq" id="fd2-q1"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span><a class="goto" href="#fd2-q1-s">çözüm ↓</a></div>
 <p>Let <span class="mx">f(x,y)=\begin{cases}\dfrac{x^3+2y^3}{x^2+y^2},&amp;(x,y)\neq(0,0)\\[2pt]0,&amp;(x,y)=(0,0).\end{cases}</span></p>
-<p><strong>(a)</strong> Show with the <span class="mx">\varepsilon</span>–<span class="mx">\delta</span> definition that <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>.</p><p><strong>(b)</strong> Find <span class="mx">f_x(0,0)</span> and <span class="mx">f_y(0,0)</span> by the definition.</p><p><strong>(c)</strong> Find the directional derivative of <span class="mx">f</span> at <span class="mx">(0,0)</span> in the direction <span class="mx">\vec u=\frac1{\sqrt2}(\vec i+\vec j)</span> <strong>by the definition</strong> and compare it with <span class="mx">\nabla f(0,0)\cdot\vec u</span>. Why are they different?</p></div>
+<p><strong>(a)</strong> Show with the <span class="mx">\varepsilon</span>–<span class="mx">\delta</span> definition that <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>.</p><p><strong>(b)</strong> Find <span class="mx">f_x(0,0)</span> and <span class="mx">f_y(0,0)</span> by the definition.</p><p><strong>(c)</strong> Find <span class="mx">f_x(x,y)</span> for <span class="mx">(x,y)\neq(0,0)</span>. Is <span class="mx">f_x</span> continuous at <span class="mx">(0,0)</span>?</p></div>
 <div class="q vq" id="fd2-q2"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span><a class="goto" href="#fd2-q2-s">çözüm ↓</a></div>
 <p>Find all critical points of <span class="mx">f(x,y)=2x^3+6xy^2-3y^3-150x</span> and classify them. Give the local extreme values.</p></div>
 <div class="q vq" id="fd2-q3"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span><a class="goto" href="#fd2-q3-s">çözüm ↓</a></div>
@@ -12,15 +12,25 @@
 
 <details class="key"><summary>Çözümler ve Puanlama — Final Denemesi 2</summary><div class="inner">
 <div class="sol" id="fd2-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span><a class="goto" href="#fd2-q1">↑ soru</a>
-<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>"Baştaki konulardan sürpriz" tipi. (a) ve (b) birinci vizenin klasik soruları. (c) onları son konuya bağlıyor: <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span> formülü <strong>kısmi türevler o noktada sürekliyse</strong> geçerli. Parçalı fonksiyonda orijinde formülü kullanma, tanıma dön.</p></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>"Baştaki konulardan sürpriz" tipi. (a) ve (b) birinci vizenin klasik soruları. (c) kısmi türevin <strong>var</strong> olmasıyla <strong>sürekli</strong> olmasının farkını yokluyor: <span class="mx">f_x(0,0)</span> tanımla bulundu, şimdi orijin dışında kuralla türet ve limitini iki yoldan dene.</p></div>
 <p><strong>(a)</strong> For <span class="mx">(x,y)\ne(0,0)</span>, using <span class="mx">x^2\le x^2+y^2</span> and <span class="mx">y^2\le x^2+y^2</span>:</p>
 <div class="mathblock"><span class="mx d">\begin{aligned}|f(x,y)-0|&amp;\le\frac{x^2}{x^2+y^2}|x|+2\,\frac{y^2}{x^2+y^2}|y|\\&amp;\le|x|+2|y|\le3\sqrt{x^2+y^2}.\end{aligned}</span></div><p><strong>(6p)</strong></p>
 <p>Given <span class="mx">\varepsilon&gt;0</span> choose <span class="mx">\delta=\frac\varepsilon3</span>: if <span class="mx">\sqrt{x^2+y^2}&lt;\delta</span>, then <span class="mx">|f(x,y)-f(0,0)|&lt;3\delta=\varepsilon</span>. So <span class="mx">f</span> is continuous at <span class="mx">(0,0)</span>. ∎ <strong>(4p)</strong></p>
 <p><strong>(b)</strong></p>
 <div class="mathblock"><span class="mx d">\begin{aligned}f_x(0,0)&amp;=\lim_{h\to0}\frac{f(h,0)-f(0,0)}h=\lim_{h\to0}\frac{h^3/h^2}h=1,\\ f_y(0,0)&amp;=\lim_{k\to0}\frac{f(0,k)-f(0,0)}k=\lim_{k\to0}\frac{2k^3/k^2}k=2 .\end{aligned}</span></div><p><strong>(6p)</strong></p>
-<p><strong>(c)</strong> With <span class="mx">x=y=\frac t{\sqrt2}</span>: numerator <span class="mx">3\cdot\frac{t^3}{2\sqrt2}</span>, denominator <span class="mx">t^2</span>:</p>
-<div class="mathblock"><span class="mx d">D_{\vec u}f(0,0)=\lim_{t\to0}\frac{f\big(\frac t{\sqrt2},\frac t{\sqrt2}\big)-0}{t}=\lim_{t\to0}\frac1t\cdot\frac{3t^3}{2\sqrt2\,t^2}=\frac3{2\sqrt2}.</span></div><p><strong>(5p)</strong></p>
-<p>But <span class="mx">\nabla f(0,0)\cdot\vec u=\frac{1+2}{\sqrt2}=\frac3{\sqrt2}</span>, twice as large. The formula <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span> requires continuous partial derivatives (a differentiable <span class="mx">f</span>); here <span class="mx">f_x,f_y</span> are <strong>not continuous</strong> at <span class="mx">(0,0)</span>, so the formula cannot be used. <strong>(4p)</strong></p></div>
+<p><strong>(c)</strong></p>
+<div class="steps alt"><b>Adım 1 — Quotient rule away from the origin <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle f_x=\frac{3x^2(x^2+y^2)-(x^3+2y^3)\cdot2x}{(x^2+y^2)^2}</span></p><p class="ger">← payın türevi <span class="mx">3x^2</span>, paydanın türevi <span class="mx">2x</span></p>
+<p><span class="mx">\displaystyle =\frac{3x^4+3x^2y^2-2x^4-4xy^3}{(x^2+y^2)^2}=\frac{x^4+3x^2y^2-4xy^3}{(x^2+y^2)^2}</span></p><p class="ger">← parantezleri aç, topla</p>
+</div>
+<b>Adım 2 — Two paths to the origin <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=0:\ f_x(x,0)=\frac{x^4}{x^4}=1</span></p>
+<p><span class="mx">\displaystyle x=0:\ f_x(0,y)=\frac0{y^4}=0</span></p><p class="ger">← payın her teriminde <span class="mx">x</span> var</p>
+</div>
+<b>Adım 3 — Conclusion <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle 1\neq0\ \Rightarrow\ \lim_{(x,y)\to(0,0)}f_x(x,y)\ \text{does not exist}</span></p><p class="ger">← <span class="mx">f_x(0,0)=1</span> var, ama <span class="mx">f_x</span> orada sürekli değil</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">f_x</span> is not continuous at <span class="mx">(0,0)</span>, although <span class="mx">f</span> is continuous there and <span class="mx">f_x(0,0)</span> exists.</span></p></div>
 
 <div class="sol" id="fd2-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span><a class="goto" href="#fd2-q2">↑ soru</a>
 <div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Mutlak değil <strong>yerel</strong> ekstremum: <span class="mx">f_x=f_y=0</span>, sonra <span class="mx">\Delta=f_{xx}f_{yy}-f_{xy}^2</span>. <span class="mx">f_y</span>'yi çarpanlara ayır, iki durum çıkar. Çarpanlardan birini sadeleştirip atarsan iki kritik nokta kaybolur.</p></div>

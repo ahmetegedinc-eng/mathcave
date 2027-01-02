@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · derste de çözülen sistem</span></div>
+<p>Solve the system <span class="mx">\dfrac{dx}{dt}=-2x+y</span>, <span class="mx">\ \dfrac{dy}{dt}=-3x+2y+2\sin t</span> by the elimination method.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf3-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Birinci denklemden <span class="mx">y=x'+2x</span>. Birinciyi türevle, <span class="mx">y'</span> yerine ikinciyi yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=-2x'+y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=-2x'-3x+2y+2\sin t</span></p><p class="ger">← <span class="mx">y'</span> yerine ikinci denklem</p>
+<p><span class="mx">\displaystyle y=x'+2x\ \Rightarrow\ 2y=2x'+4x</span></p><p class="ger">← birinci denklemden</p>
+<p><span class="mx">\displaystyle x''=-2x'-3x+2x'+4x+2\sin t\ \Rightarrow\ x''-x=2\sin t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-1=0\ \Rightarrow\ m=\pm1,\quad x_c=c_1e^t+c_2e^{-t}</span></p>
+<p><span class="mx">\displaystyle x_p=A\sin t+B\cos t,\quad x_p''=-A\sin t-B\cos t</span></p>
+<p><span class="mx">\displaystyle x_p''-x_p=-2A\sin t-2B\cos t=2\sin t\ \Rightarrow\ A=-1,\ B=0</span></p>
+<p><span class="mx">\displaystyle x=c_1e^t+c_2e^{-t}-\sin t</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=c_1e^t-c_2e^{-t}-\cos t</span></p>
+<p><span class="mx">\displaystyle y=x'+2x=c_1e^t-c_2e^{-t}-\cos t+2c_1e^t+2c_2e^{-t}-2\sin t</span></p>
+<p><span class="mx">\displaystyle y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle -3x+2y+2\sin t=3c_1e^t-c_2e^{-t}+\sin t-2\cos t=y'</span></p><p class="ger">← <span class="mx">\sin t</span>: <span class="mx">3-4+2=1</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^t+c_2e^{-t}-\sin t,\qquad y=3c_1e^t+c_2e^{-t}-\cos t-2\sin t</span></span></p></div>
+</div>

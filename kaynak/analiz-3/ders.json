@@ -494,6 +494,13 @@
       "eklendi": "2026-12-28"
     },
     {
+      "id": "uyg4",
+      "bolum": "notlar",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-01"
+    },
+    {
       "id": "past",
       "bolum": "vizeler",
       "sinav": "1v",
@@ -609,6 +616,27 @@
       "sinav": "final",
       "gizli": false,
       "eklendi": "2026-12-23"
+    },
+    {
+      "id": "fd6",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-01"
+    },
+    {
+      "id": "fd7",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-01"
+    },
+    {
+      "id": "fd8",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-01"
     },
     {
       "id": "cheat",

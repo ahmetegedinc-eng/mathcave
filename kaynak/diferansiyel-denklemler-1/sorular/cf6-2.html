@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Eğri ailesi + ayrılabilir başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Find the differential equation of the family of curves <span class="mx">y=\dfrac1{c+x^2}</span>, <span class="mx">c\in\mathbb R^+</span>.</p><p><strong>(b)</strong> Solve the initial value problem <span class="mx">(e^{-2y}-y)\cos x\,dy=e^y\sin(2x)\,dx</span>, <span class="mx">y(0)=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf6-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) Bir sabit var, bir kez türevle ve <span class="mx">c</span>'yi yok et. (b) Ayrılabilir: <span class="mx">e^y\cos x</span>'e böl, <span class="mx">\sin2x=2\sin x\cos x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Differentiate <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=(c+x^2)^{-1}\ \Rightarrow\ y'=-(c+x^2)^{-2}\cdot2x=-\frac{2x}{(c+x^2)^2}</span></p>
+</div>
+<b>Adım 2 — (a) Eliminate <span class="mx">c</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(c+x^2)^2}=y^2\ \Rightarrow\ y'=-2xy^2</span></p>
+</div>
+<b>Adım 3 — (b) Separate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{e^{-2y}-y}{e^y}dy=\frac{\sin2x}{\cos x}dx</span></p>
+<p><span class="mx">\displaystyle (e^{-3y}-ye^{-y})dy=2\sin x\,dx</span></p><p class="ger">← <span class="mx">\frac{2\sin x\cos x}{\cos x}=2\sin x</span></p>
+</div>
+<b>Adım 4 — (b) Integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \int e^{-3y}dy=-\frac13e^{-3y}</span></p>
+<p><span class="mx">\displaystyle \int ye^{-y}dy=-ye^{-y}+\int e^{-y}dy=-(y+1)e^{-y}</span></p><p class="ger">← kısmi: <span class="mx">u=y</span>, <span class="mx">dv=e^{-y}dy</span></p>
+<p><span class="mx">\displaystyle -\frac13e^{-3y}+(y+1)e^{-y}=-2\cos x+C</span></p><p class="ger">← <span class="mx">-\int ye^{-y}dy=+(y+1)e^{-y}</span></p>
+</div>
+<b>Adım 5 — (b) Initial condition <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=0,\ y=0:\quad -\frac13+1=-2+C\ \Rightarrow\ C=\frac83</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ y'=-2xy^2\qquad\text{(b)}\ (y+1)e^{-y}-\frac13e^{-3y}=\frac83-2\cos x</span></span></p></div>
+</div>

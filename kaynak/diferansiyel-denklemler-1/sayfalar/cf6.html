@@ -1,0 +1,164 @@
+<section class="sheet test" id="cf6"><div class="tab th">Çıkmış Final</div>
+<h2 class="title tt">Çıkmış Final Soruları 6 · First-Order Equations</h2>
+<div class="exam-head">7 soru · her biri 25 puan · Çözümler adım adım, puanlarıyla</div>
+<div class="q vq" id="cf6-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Clairaut · genel ve tekil çözüm</span><a class="goto" href="#cf6-s1">çözüme git ↓</a></div><p>Solve <span class="mx">x(y')^2+(x-y)y'+1-y=0</span>. Find the general and the singular solutions.</p></div>
+<div class="q vq" id="cf6-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Eğri ailesi + ayrılabilir başlangıç değer problemi</span><a class="goto" href="#cf6-s2">çözüme git ↓</a></div><p><strong>(a)</strong> Find the differential equation of the family of curves <span class="mx">y=\dfrac1{c+x^2}</span>, <span class="mx">c\in\mathbb R^+</span>.</p><p><strong>(b)</strong> Solve the initial value problem <span class="mx">(e^{-2y}-y)\cos x\,dy=e^y\sin(2x)\,dx</span>, <span class="mx">y(0)=0</span>.</p></div>
+<div class="q vq" id="cf6-q3"><div class="qhead"><span class="qn">3</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Riccati · özel çözüm verilmiş</span><a class="goto" href="#cf6-s3">çözüme git ↓</a></div><p>Given the particular solution <span class="mx">y_1(x)=x</span>, find the general solution of <span class="mx">(1-x^3)y'+2xy^2-x^2y-1=0</span>.</p></div>
+<div class="q vq" id="cf6-q4"><div class="qhead"><span class="qn">4</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Homojene indirgeme · kesişen doğrular</span><a class="goto" href="#cf6-s4">çözüme git ↓</a></div><p>Transform <span class="mx">(x+y-1)\,dx-(x-y-1)\,dy=0</span> into a homogeneous equation and find its general solution.</p></div>
+<div class="q vq" id="cf6-q5"><div class="qhead"><span class="qn">5</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Riccati · özel çözümü bulma</span><a class="goto" href="#cf6-s5">çözüme git ↓</a></div><p>The equation <span class="mx">y'+y^2=\dfrac2{x^2}</span> has a particular solution <span class="mx">y_1=\dfrac Ax</span>. Find the values of <span class="mx">A</span>. Using the largest of them, solve the equation by the substitution <span class="mx">y=y_1+u(x)</span>.</p></div>
+<div class="q vq" id="cf6-q6"><div class="qhead"><span class="qn">6</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Bernoulli · eğimi verilen eğri</span><a class="goto" href="#cf6-s6">çözüme git ↓</a></div><p>The slope of a curve at any point <span class="mx">(x,y)</span> is <span class="mx">-\dfrac{y^2\ln x}{x^2}+\dfrac yx</span>. Find the equation of the curve passing through <span class="mx">(1,1)</span>.</p></div>
+<div class="q vq" id="cf6-q7"><div class="qhead"><span class="qn">7</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">İntegral çarpanı · tam denkleme çevirme</span><a class="goto" href="#cf6-s7">çözüme git ↓</a></div><p>Solve <span class="mx">(y+\ln x)\,dx-x\,dy=0</span>, <span class="mx">x\gt0</span>, by finding an integrating factor.</p></div>
+<details class="key"><summary>Çözümler — Çıkmış Final Soruları 6 · First-Order Equations</summary><div class="inner">
+<div class="sol" id="cf6-s1"><a class="goto" href="#cf6-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Denklemi <span class="mx">y</span> için çöz: <span class="mx">y=xy'+f(y')</span> biçimi çıkarsa Clairaut'dur. Türevle; <span class="mx">p'=0</span> genel, öteki çarpan tekil çözümü verir.</p></div>
+<div class="steps alt"><b>Adım 1 — Recognise the type <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p:\quad xp^2+xp-yp+1-y=0</span></p>
+<p><span class="mx">\displaystyle xp(p+1)+1=y(p+1)</span></p><p class="ger">← <span class="mx">y</span>'li terimler bir yana</p>
+<p><span class="mx">\displaystyle y=xp+\frac1{p+1}</span></p><p class="ger">← <span class="mx">p=-1</span> olsa <span class="mx">1=0</span> çıkardı; bu yüzden <span class="mx">p+1\neq0</span></p>
+</div>
+<b>Adım 2 — Differentiate with respect to <span class="mx">x</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle p=p+xp'-\frac{p'}{(p+1)^2}</span></p><p class="ger">← <span class="mx">y'=p</span>; <span class="mx">\left(\frac1{p+1}\right)'=-\frac{p'}{(p+1)^2}</span></p>
+<p><span class="mx">\displaystyle p'\Big(x-\frac1{(p+1)^2}\Big)=0</span></p>
+</div>
+<b>Adım 3 — General solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle p'=0\ \Rightarrow\ p=c\ \Rightarrow\ y=cx+\frac1{c+1},\quad c\neq-1</span></p>
+</div>
+<b>Adım 4 — Singular solution in parametric form <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=\frac1{(p+1)^2}</span></p>
+<p><span class="mx">\displaystyle y=\frac p{(p+1)^2}+\frac1{p+1}=\frac{2p+1}{(p+1)^2}</span></p>
+</div>
+<b>Adım 5 — Eliminate <span class="mx">p</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x+y=\frac{1+2p+1}{(p+1)^2}=\frac{2(p+1)}{(p+1)^2}=\frac2{p+1}</span></p>
+<p><span class="mx">\displaystyle (x+y)^2=\frac4{(p+1)^2}=4x</span></p><p class="ger">← <span class="mx">\frac1{(p+1)^2}=x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{general: }y=cx+\frac1{c+1}\qquad\text{singular: }(x+y)^2=4x</span></span></p></div>
+
+<div class="sol" id="cf6-s2"><a class="goto" href="#cf6-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) Bir sabit var, bir kez türevle ve <span class="mx">c</span>'yi yok et. (b) Ayrılabilir: <span class="mx">e^y\cos x</span>'e böl, <span class="mx">\sin2x=2\sin x\cos x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Differentiate <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=(c+x^2)^{-1}\ \Rightarrow\ y'=-(c+x^2)^{-2}\cdot2x=-\frac{2x}{(c+x^2)^2}</span></p>
+</div>
+<b>Adım 2 — (a) Eliminate <span class="mx">c</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(c+x^2)^2}=y^2\ \Rightarrow\ y'=-2xy^2</span></p>
+</div>
+<b>Adım 3 — (b) Separate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{e^{-2y}-y}{e^y}dy=\frac{\sin2x}{\cos x}dx</span></p>
+<p><span class="mx">\displaystyle (e^{-3y}-ye^{-y})dy=2\sin x\,dx</span></p><p class="ger">← <span class="mx">\frac{2\sin x\cos x}{\cos x}=2\sin x</span></p>
+</div>
+<b>Adım 4 — (b) Integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \int e^{-3y}dy=-\frac13e^{-3y}</span></p>
+<p><span class="mx">\displaystyle \int ye^{-y}dy=-ye^{-y}+\int e^{-y}dy=-(y+1)e^{-y}</span></p><p class="ger">← kısmi: <span class="mx">u=y</span>, <span class="mx">dv=e^{-y}dy</span></p>
+<p><span class="mx">\displaystyle -\frac13e^{-3y}+(y+1)e^{-y}=-2\cos x+C</span></p><p class="ger">← <span class="mx">-\int ye^{-y}dy=+(y+1)e^{-y}</span></p>
+</div>
+<b>Adım 5 — (b) Initial condition <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=0,\ y=0:\quad -\frac13+1=-2+C\ \Rightarrow\ C=\frac83</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ y'=-2xy^2\qquad\text{(b)}\ (y+1)e^{-y}-\frac13e^{-3y}=\frac83-2\cos x</span></span></p></div>
+
+<div class="sol" id="cf6-s3"><a class="goto" href="#cf6-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y^2</span> ve <span class="mx">y</span>'siz terim var: Riccati. <span class="mx">y=x+\frac1z</span> koyunca <span class="mx">z</span> için lineer denklem kalır.</p></div>
+<div class="steps alt"><b>Adım 1 — Check <span class="mx">y_1</span> <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle (1-x^3)\cdot1+2x^3-x^3-1=0</span></p><p class="ger">← ✓</p>
+</div>
+<b>Adım 2 — Substitute <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x+\frac1z,\qquad y'=1-\frac{z'}{z^2}</span></p>
+<p><span class="mx">\displaystyle (1-x^3)\Big(1-\frac{z'}{z^2}\Big)+2x\Big(x^2+\frac{2x}z+\frac1{z^2}\Big)-x^3-\frac{x^2}z-1=0</span></p>
+</div>
+<b>Adım 3 — Simplify <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle 1-x^3+2x^3-x^3-1=0</span></p><p class="ger">← <span class="mx">z</span>'siz terimler gider: <span class="mx">y_1</span> çözüm olduğu için</p>
+<p><span class="mx">\displaystyle -(1-x^3)\frac{z'}{z^2}+\frac{4x^2-x^2}z+\frac{2x}{z^2}=0</span></p>
+<p><span class="mx">\displaystyle (x^3-1)z'+3x^2z=-2x</span></p><p class="ger">← <span class="mx">z^2</span> ile çarpıldı</p>
+</div>
+<b>Adım 4 — Solve the linear equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[(x^3-1)z\big]'=-2x</span></p><p class="ger">← <span class="mx">(x^3-1)'=3x^2</span>: sol taraf hazır çarpım türevi</p>
+<p><span class="mx">\displaystyle (x^3-1)z=c-x^2\ \Rightarrow\ z=\frac{c-x^2}{x^3-1}</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x+\frac1z</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=x+\frac{x^3-1}{c-x^2}\qquad\text{(and }y=x\text{)}</span></span></p></div>
+
+<div class="sol" id="cf6-s4"><a class="goto" href="#cf6-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Katsayılar iki doğru. Kesiştikleri noktaya öteleme (shift) yap, sabitler kaybolur; sonra <span class="mx">Y=uX</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Intersection <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x+y-1=0,\quad x-y-1=0\ \Rightarrow\ 2x=2,\ x=1,\ y=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x=X+1,\ y=Y\ \Rightarrow\ dx=dX,\ dy=dY</span></p>
+<p><span class="mx">\displaystyle (X+Y)\,dX-(X-Y)\,dY=0\ \Rightarrow\ \frac{dY}{dX}=\frac{X+Y}{X-Y}</span></p>
+</div>
+<b>Adım 3 — Substitute <span class="mx">Y=uX</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle u+X\frac{du}{dX}=\frac{1+u}{1-u}</span></p>
+<p><span class="mx">\displaystyle X\frac{du}{dX}=\frac{1+u-u+u^2}{1-u}=\frac{1+u^2}{1-u}</span></p>
+</div>
+<b>Adım 4 — Separate and integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{1-u}{1+u^2}du=\frac{dX}X\ \Rightarrow\ \Big(\frac1{1+u^2}-\frac u{1+u^2}\Big)du=\frac{dX}X</span></p>
+<p><span class="mx">\displaystyle \arctan u-\frac12\ln(1+u^2)=\ln|X|+c</span></p>
+</div>
+<b>Adım 5 — Back-substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \arctan u=\frac12\ln\big[X^2(1+u^2)\big]+c=\frac12\ln(X^2+Y^2)+c</span></p><p class="ger">← <span class="mx">X^2u^2=Y^2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \arctan\frac y{x-1}=\frac12\ln\big[(x-1)^2+y^2\big]+c</span></span></p></div>
+
+<div class="sol" id="cf6-s5"><a class="goto" href="#cf6-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Önce <span class="mx">A</span>'yı yerine koyarak bul. <span class="mx">y=y_1+u</span> koyunca <span class="mx">u</span> için Bernoulli denklemi (<span class="mx">n=2</span>) çıkar, <span class="mx">z=\frac1u</span> onu lineer yapar.</p></div>
+<div class="steps alt"><b>Adım 1 — Find <span class="mx">A</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_1'=-\frac A{x^2}:\quad -\frac A{x^2}+\frac{A^2}{x^2}=\frac2{x^2}</span></p>
+<p><span class="mx">\displaystyle A^2-A-2=(A-2)(A+1)=0\ \Rightarrow\ A=2\ \text{or}\ A=-1</span></p><p class="ger">← büyüğü: <span class="mx">A=2</span></p>
+</div>
+<b>Adım 2 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\frac2x+u,\qquad y'=-\frac2{x^2}+u'</span></p>
+<p><span class="mx">\displaystyle -\frac2{x^2}+u'+\frac4{x^2}+\frac{4u}x+u^2=\frac2{x^2}\ \Rightarrow\ u'+\frac4xu=-u^2</span></p><p class="ger">← <span class="mx">\frac1{x^2}</span>'li terimler gider</p>
+</div>
+<b>Adım 3 — Bernoulli to linear <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle z=\frac1u,\quad z'=-\frac{u'}{u^2}</span></p>
+<p><span class="mx">\displaystyle \frac{u'}{u^2}+\frac4x\cdot\frac1u=-1\ \Rightarrow\ -z'+\frac4xz=-1\ \Rightarrow\ z'-\frac4xz=1</span></p>
+</div>
+<b>Adım 4 — Solve <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \lambda=e^{-\int\frac4xdx}=x^{-4}</span></p>
+<p><span class="mx">\displaystyle (x^{-4}z)'=x^{-4}\ \Rightarrow\ x^{-4}z=-\frac{x^{-3}}3+c\ \Rightarrow\ z=cx^4-\frac x3</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">y</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle u=\frac1z=\frac3{3cx^4-x}</span></p><p class="ger">← <span class="mx">k=3c</span> de</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=\frac2x+\frac3{kx^4-x}\qquad\Big(\text{and }y=\frac2x\Big)</span></span></p></div>
+
+<div class="sol" id="cf6-s6"><a class="goto" href="#cf6-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Eğim <span class="mx">=y'</span>. <span class="mx">y^2</span> sağda: Bernoulli, <span class="mx">n=2</span>, <span class="mx">z=y^{-1}</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Write the equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'-\frac1xy=-\frac{\ln x}{x^2}\,y^2</span></p>
+</div>
+<b>Adım 2 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle z=y^{1-2}=y^{-1},\qquad z'=-y^{-2}y'</span></p>
+<p><span class="mx">\displaystyle y^{-2}y'-\frac1xy^{-1}=-\frac{\ln x}{x^2}</span></p><p class="ger">← <span class="mx">y^2</span>'ye bölündü</p>
+<p><span class="mx">\displaystyle -z'-\frac1xz=-\frac{\ln x}{x^2}\ \Rightarrow\ z'+\frac1xz=\frac{\ln x}{x^2}</span></p>
+</div>
+<b>Adım 3 — Solve the linear equation <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \lambda=e^{\int\frac{dx}x}=x</span></p>
+<p><span class="mx">\displaystyle (xz)'=\frac{\ln x}x</span></p><p class="ger">← <span class="mx">x</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle xz=\int\frac{\ln x}xdx=\frac{(\ln x)^2}2+c</span></p><p class="ger">← <span class="mx">w=\ln x</span>, <span class="mx">dw=\frac{dx}x</span></p>
+</div>
+<b>Adım 4 — Use the point <span class="mx">(1,1)</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x=1,\ z=\frac11=1:\quad 1=0+c\ \Rightarrow\ c=1</span></p>
+</div>
+<b>Adım 5 — The curve <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac xy=\frac{(\ln x)^2}2+1</span></p><p class="ger">← <span class="mx">z=\frac1y</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=\frac{2x}{2+(\ln x)^2}</span></span></p></div>
+
+<div class="sol" id="cf6-s7"><a class="goto" href="#cf6-q7">↑ soruya dön</a><span class="sn">Çözüm 7</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Tam değil. <span class="mx">\frac{M_y-N_x}N</span> yalnız <span class="mx">x</span>'e bağlıysa <span class="mx">\lambda(x)</span> vardır.</p></div>
+<div class="steps alt"><b>Adım 1 — Exactness test <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle M=y+\ln x,\ N=-x:\quad M_y=1,\ N_x=-1</span></p><p class="ger">← eşit değil: tam değil</p>
+</div>
+<b>Adım 2 — Integrating factor <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{M_y-N_x}N=\frac{1+1}{-x}=-\frac2x</span></p><p class="ger">← yalnız <span class="mx">x</span>'e bağlı ✓</p>
+<p><span class="mx">\displaystyle \lambda=e^{-\int\frac2xdx}=e^{-2\ln x}=\frac1{x^2}</span></p>
+</div>
+<b>Adım 3 — Exact equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big(\frac y{x^2}+\frac{\ln x}{x^2}\Big)dx-\frac1x\,dy=0,\qquad M_y=N_x=\frac1{x^2}</span></p><p class="ger">← tam ✓</p>
+</div>
+<b>Adım 4 — Potential function <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle f=\int-\frac1x\,dy=-\frac yx+h(x)</span></p><p class="ger">← <span class="mx">N</span>'yi <span class="mx">y</span>'ye göre integre et</p>
+<p><span class="mx">\displaystyle f_x=\frac y{x^2}+h'(x)=\frac y{x^2}+\frac{\ln x}{x^2}\ \Rightarrow\ h'=\frac{\ln x}{x^2}</span></p>
+<p><span class="mx">\displaystyle h=-\frac{\ln x}x+\int\frac1x\cdot\frac1xdx=-\frac{\ln x}x-\frac1x</span></p><p class="ger">← kısmi: <span class="mx">u=\ln x</span>, <span class="mx">dv=\frac{dx}{x^2}</span>, <span class="mx">v=-\frac1x</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle -\frac yx-\frac{\ln x}x-\frac1x=-c</span></p><p class="ger">← <span class="mx">-x</span> ile çarp</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=cx-\ln x-1</span></span></p></div>
+
+</div></details></section>

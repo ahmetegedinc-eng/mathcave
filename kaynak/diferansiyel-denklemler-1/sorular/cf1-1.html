@@ -1,0 +1,41 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · sonlu (polinom) çözüm</span></div>
+<p>Find the power series solution of <span class="mx">(x^2+1)y''-4xy'+6y=0</span> about <span class="mx">x_0=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf1-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x_0=0</span> adi nokta (ordinary point). <span class="mx">y=\sum c_nx^n</span> yaz, bütün kuvvetleri <span class="mx">x^n</span> yap, katsayıyı <span class="mx">0</span>'a eşitle. Bu soruda bağıntı bir yerde <span class="mx">0</span> verir, seri orada biter.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=x^2+1\neq0\ \text{for every real }x</span></p><p class="ger">← <span class="mx">x=0</span>'da baş katsayı sıfır değil: <span class="mx">0</span> adi nokta, iki bağımsız seri çözümü var</p>
+<p><span class="mx">\displaystyle x^2+1=0\iff x=\pm i,\qquad |0-(\pm i)|=1</span></p><p class="ger">← en yakın tekil nokta <span class="mx">1</span> uzakta: seri en az <span class="mx">|x|\lt1</span> için geçerli</p>
+</div>
+<b>Adım 2 — Series and derivatives <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p><p class="ger">← her türevde sabit terim düşer, alt sınır bir artar</p>
+</div>
+<b>Adım 3 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (x^2+1)\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-4x\sum_{n=1}^{\infty}nc_nx^{n-1}+6\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n}+\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-4\sum_{n=1}^{\infty}nc_nx^{n}+6\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← <span class="mx">x^2\cdot x^{n-2}=x^n</span> ve <span class="mx">x\cdot x^{n-1}=x^n</span>; <span class="mx">(x^2+1)</span> iki toplam verir</p>
+</div>
+<b>Adım 4 — Shift the index <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^{n}</span></p><p class="ger">← yalnız bu toplamın kuvveti farklı: <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 5 — One sum <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[n(n-1)c_n+(n+2)(n+1)c_{n+2}-4nc_n+6c_n\Big]x^n=0</span></p><p class="ger">← <span class="mx">n(n-1)</span> ve <span class="mx">n</span> çarpanları <span class="mx">n=0,1</span>'de zaten <span class="mx">0</span>; bu yüzden hepsi <span class="mx">n=0</span>'dan başlatılabilir</p>
+</div>
+<b>Adım 6 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n(n-1)-4n+6=n^2-5n+6=(n-2)(n-3)</span></p><p class="ger">← <span class="mx">c_n</span>'nin katsayıları toplandı ve çarpanlara ayrıldı</p>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}+(n-2)(n-3)c_n=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{(n-2)(n-3)}{(n+2)(n+1)}\,c_n,\qquad n\ge0</span></p>
+</div>
+<b>Adım 7 — Coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=-\frac{(-2)(-3)}{2\cdot1}c_0=-3c_0</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=-\frac{(-1)(-2)}{3\cdot2}c_1=-\frac13c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=0</span></p><p class="ger">← pay <span class="mx">(n-2)=0</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=0</span></p><p class="ger">← pay <span class="mx">(n-3)=0</span></p>
+<p><span class="mx">\displaystyle c_6=c_8=\dots=0,\qquad c_7=c_9=\dots=0</span></p><p class="ger">← her katsayı iki öncekinin katı; bir kez <span class="mx">0</span> olunca devamı da <span class="mx">0</span></p>
+</div>
+<b>Adım 8 — Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x-3c_0x^2-\frac13c_1x^3</span></p><p class="ger">← <span class="mx">c_0</span> ve <span class="mx">c_1</span> parantezine al</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\,(1-3x^2)+c_1\left(x-\frac{x^3}{3}\right)</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Çözümler polinom olduğundan aslında bütün <span class="mx">x</span>'ler için geçerli; <span class="mx">|x|\lt1</span> yalnız teoremin garanti ettiği aralık.</p></div>
+</div>

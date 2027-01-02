@@ -1,0 +1,32 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · özellikler + başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Find <span class="mx">\mathcal L\{te^{-2t}\sin3t\}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y''+2y'+5y=8e^t</span>, <span class="mx">y(0)=3</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd2-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İki özellik üst üste: önce <span class="mx">t</span> ile çarpma (türev), sonra <span class="mx">e^{-2t}</span> (kaydırma). (b) Basit kesir ve tam kareye tamamlama.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Multiplication by <span class="mx">t</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{\sin3t\}=\frac3{s^2+9}</span></p>
+<p><span class="mx">\displaystyle \mathcal L\{t\sin3t\}=-\frac{d}{ds}\Big[3(s^2+9)^{-1}\Big]=\frac{6s}{(s^2+9)^2}</span></p><p class="ger">← <span class="mx">-3\cdot(-1)(s^2+9)^{-2}\cdot2s</span></p>
+</div>
+<b>Adım 2 — (a) Translation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{te^{-2t}\sin3t\}=\frac{6(s+2)}{\big[(s+2)^2+9\big]^2}</span></p><p class="ger">← her <span class="mx">s</span> yerine <span class="mx">s+2</span>, payda ve payda</p>
+</div>
+<b>Adım 3 — (b) Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-3s-0\big]+2\big[sY-3\big]+5Y=\frac8{s-1}</span></p>
+<p><span class="mx">\displaystyle (s^2+2s+5)Y=\frac8{s-1}+3s+6</span></p>
+</div>
+<b>Adım 4 — (b) Partial fractions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac8{(s-1)(s^2+2s+5)}=\frac A{s-1}+\frac{Bs+C}{s^2+2s+5}</span></p>
+<p><span class="mx">\displaystyle 8=A(s^2+2s+5)+(Bs+C)(s-1)</span></p>
+<p><span class="mx">\displaystyle s=1:\ 8=8A\Rightarrow A=1;\quad s^2:\ A+B=0\Rightarrow B=-1;\quad s^0:\ 5A-C=8\Rightarrow C=-3</span></p>
+</div>
+<b>Adım 5 — (b) Combine <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac1{s-1}+\frac{-s-3+3s+6}{s^2+2s+5}=\frac1{s-1}+\frac{2s+3}{(s+1)^2+4}</span></p>
+<p><span class="mx">\displaystyle 2s+3=2(s+1)+\frac12\cdot2</span></p><p class="ger">← kosinüs payı <span class="mx">s+1</span>, sinüs payı <span class="mx">2</span></p>
+</div>
+<b>Adım 6 — (b) Invert and check <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=e^t+e^{-t}\Big(2\cos2t+\frac12\sin2t\Big)</span></p>
+<p><span class="mx">\displaystyle y(0)=1+2=3,\qquad y'(0)=1-2+1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{6(s+2)}{\big[(s+2)^2+9\big]^2}\qquad\text{(b)}\ y=e^t+e^{-t}\Big(2\cos2t+\frac12\sin2t\Big)</span></span></p></div>
+</div>

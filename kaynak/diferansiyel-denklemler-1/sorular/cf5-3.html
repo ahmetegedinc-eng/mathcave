@@ -1,0 +1,29 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler · iki yolla</span></div>
+<p>Find the general solution of <span class="mx">x^3y''+2x^2y'=-1</span>, <span class="mx">x\gt0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf5-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span>'e bölünce Cauchy–Euler. Aynı zamanda <span class="mx">y</span> eksik: <span class="mx">y'=p</span> ile de çözülür. İkinci yol iyi bir denetimdir.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+2xy'=-\frac1x</span></p><p class="ger">← <span class="mx">x</span>'e bölündü</p>
+</div>
+<b>Adım 2 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t:\quad (\ddot y-\dot y)+2\dot y=-e^{-t}\ \Rightarrow\ \ddot y+\dot y=-e^{-t}</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m(m+1)=0,\qquad y_c=c_1+c_2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Particular solution <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=Kte^{-t}</span></p><p class="ger">← <span class="mx">e^{-t}</span> çözüm: <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle \dot y_p=K(1-t)e^{-t},\qquad \ddot y_p=K(t-2)e^{-t}</span></p>
+<p><span class="mx">\displaystyle K\big[(t-2)+(1-t)\big]e^{-t}=-Ke^{-t}=-e^{-t}\ \Rightarrow\ K=1</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-t}+te^{-t}=c_1+\frac{c_2}x+\frac{\ln x}x</span></p>
+</div>
+<b>Adım 6 — Second way: <span class="mx">y</span> is missing <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p:\quad x^2p'+2xp=(x^2p)'=-\frac1x</span></p><p class="ger">← sol taraf çarpımın türevi</p>
+<p><span class="mx">\displaystyle x^2p=-\ln x+k\ \Rightarrow\ y'=\frac{k-\ln x}{x^2}</span></p><p class="ger">← <span class="mx">\left(\frac{\ln x}x\right)'=\frac{1-\ln x}{x^2}</span> olduğundan aynı aile ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1+\frac{c_2}{x}+\frac{\ln x}{x}</span></span></p></div>
+</div>

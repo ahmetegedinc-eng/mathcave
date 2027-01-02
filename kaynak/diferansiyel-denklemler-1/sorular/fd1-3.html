@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme + başlangıç koşulları</span></div>
+<p>Solve the system <span class="mx">x'=3x-2y</span>, <span class="mx">\ y'=2x-2y+2e^t</span> with <span class="mx">x(0)=5</span>, <span class="mx">y(0)=5</span> by the elimination method.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd1-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Birinci denklemden <span class="mx">2y=3x-x'</span>. Birinciyi türevle, önce <span class="mx">y'</span>'yü sonra <span class="mx">y</span>'yi yok et. Başlangıç koşulları en son.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=3x'-2y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=3x'-4x+4y-4e^t</span></p><p class="ger">← <span class="mx">-2y'=-2(2x-2y+2e^t)</span></p>
+<p><span class="mx">\displaystyle 2y=3x-x'\ \Rightarrow\ 4y=6x-2x'</span></p>
+<p><span class="mx">\displaystyle x''=3x'-4x+6x-2x'-4e^t\ \Rightarrow\ x''-x'-2x=-4e^t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-m-2=(m-2)(m+1)=0,\quad x_c=c_1e^{2t}+c_2e^{-t}</span></p>
+<p><span class="mx">\displaystyle x_p=Ae^t:\quad A-A-2A=-4\ \Rightarrow\ A=2</span></p><p class="ger">← <span class="mx">m=1</span> kök değil</p>
+<p><span class="mx">\displaystyle x=c_1e^{2t}+c_2e^{-t}+2e^t</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=2c_1e^{2t}-c_2e^{-t}+2e^t</span></p>
+<p><span class="mx">\displaystyle y=\frac12(3x-x')=\frac12c_1e^{2t}+2c_2e^{-t}+2e^t</span></p>
+</div>
+<b>Adım 5 — Initial conditions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x(0)=c_1+c_2+2=5\ \Rightarrow\ c_1+c_2=3</span></p>
+<p><span class="mx">\displaystyle y(0)=\frac12c_1+2c_2+2=5\ \Rightarrow\ c_1+4c_2=6</span></p>
+<p><span class="mx">\displaystyle 3c_2=3\ \Rightarrow\ c_2=1,\ c_1=2</span></p><p class="ger">← ikinciden birinciyi çıkar</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=2e^{2t}+e^{-t}+2e^t,\qquad y=e^{2t}+2e^{-t}+2e^t</span></span></p></div>
+</div>

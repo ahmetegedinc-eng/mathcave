@@ -1,0 +1,31 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · iki türevli denklemler, sabit sayısı</span></div>
+<p>Find the general solution of the system <span class="mx">2x'+y'-5x-y=0</span>, <span class="mx">\ x'+y'-2x-y=8e^{-t}</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd3-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çıkarınca <span class="mx">y'</span> ve <span class="mx">y</span> birlikte gider: <span class="mx">x</span> için tek başına birinci mertebe denklem. Determinantın derecesi <span class="mx">2</span>: toplamda iki sabit olmalı.</p></div>
+<div class="steps alt"><b>Adım 1 — Number of constants <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}2D-5&amp;D-1\\D-2&amp;D-1\end{vmatrix}=(D-1)\big[(2D-5)-(D-2)\big]=(D-1)(D-3)</span></p><p class="ger">← ikinci derece: iki sabit</p>
+</div>
+<b>Adım 2 — Subtract the equations <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'-3x=-8e^{-t}</span></p><p class="ger">← birinci eksi ikinci</p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x_c=c_1e^{3t}</span></p>
+<p><span class="mx">\displaystyle x_p=Ae^{-t}:\quad -A-3A=-8\ \Rightarrow\ A=2</span></p>
+<p><span class="mx">\displaystyle x=c_1e^{3t}+2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Equation for <span class="mx">y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'-y=8e^{-t}-x'+2x</span></p><p class="ger">← ikinci denklemden</p>
+<p><span class="mx">\displaystyle x'=3c_1e^{3t}-2e^{-t}</span></p>
+<p><span class="mx">\displaystyle y'-y=8e^{-t}-3c_1e^{3t}+2e^{-t}+2c_1e^{3t}+4e^{-t}=14e^{-t}-c_1e^{3t}</span></p>
+</div>
+<b>Adım 5 — Solve for <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_c=c_2e^t,\quad y_p=Be^{-t}+Ce^{3t}</span></p>
+<p><span class="mx">\displaystyle -2B=14\Rightarrow B=-7,\qquad 2C=-c_1\Rightarrow C=-\frac{c_1}2</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle 2x'+y'-5x-y:\quad e^{-t}:\ -4+7-10+7=0,\quad e^{3t}:\ 6c_1-\tfrac32c_1-5c_1+\tfrac12c_1=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=c_1e^{3t}+2e^{-t},\qquad y=c_2e^t-\frac{c_1}2e^{3t}-7e^{-t}</span></span></p></div>
+</div>

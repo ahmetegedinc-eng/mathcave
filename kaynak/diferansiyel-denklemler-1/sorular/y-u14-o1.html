@@ -1,0 +1,24 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · genel çözüm</span></div>
+<p>Find the recurrence relation and the first three nonzero terms of each independent series solution of <span class="mx">y''+xy'+3y=0</span> about <span class="mx">x_0=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u14-o1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">xy'</span> kuvveti değiştirmez, yalnız <span class="mx">y''</span> kaydırılır. Tek ve çift katsayılar ayrılır.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=1}^{\infty}nc_nx^n+3\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift and collect <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}+(n+3)c_n\big]x^n=0</span></p><p class="ger">← <span class="mx">n\to n+2</span>; <span class="mx">nc_n+3c_n</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n+3}{(n+2)(n+1)}c_n</span></p>
+</div>
+<b>Adım 4 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=-\frac32c_0,\qquad c_4=-\frac5{12}c_2=\frac58c_0</span></p>
+<p><span class="mx">\displaystyle c_3=-\frac46c_1=-\frac23c_1,\qquad c_5=-\frac6{20}c_3=\frac15c_1</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+c_2x^2+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac32x^2+\frac58x^4-\cdots\Big)+c_1\Big(x-\frac23x^3+\frac15x^5-\cdots\Big)</span></span></p></div>
+</div>

@@ -1,0 +1,28 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Sistem · yok etme, çift kök</span></div>
+<p>Solve the system <span class="mx">\dfrac{dx}{dt}=x+y</span>, <span class="mx">\ \dfrac{dy}{dt}=-x+3y</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf3-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Homojen sistem. Birinciden <span class="mx">y=x'-x</span>; birinciyi türevle, <span class="mx">y'</span> ve <span class="mx">y</span>'yi yerine koy.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'+y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-x+3y</span></p><p class="ger">← <span class="mx">y'=-x+3y</span></p>
+<p><span class="mx">\displaystyle y=x'-x</span></p><p class="ger">← birinci denklemden</p>
+<p><span class="mx">\displaystyle x''=x'-x+3x'-3x=4x'-4x</span></p>
+<p><span class="mx">\displaystyle x''-4x'+4x=0</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-4m+4=(m-2)^2=0\ \Rightarrow\ m=2\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle x=(c_1+c_2t)e^{2t}</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=c_2e^{2t}+2(c_1+c_2t)e^{2t}=(2c_1+c_2+2c_2t)e^{2t}</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle y=x'-x=(2c_1+c_2+2c_2t-c_1-c_2t)e^{2t}=(c_1+c_2+c_2t)e^{2t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle -x+3y=(2c_1+3c_2+2c_2t)e^{2t}=y'</span></p><p class="ger">← <span class="mx">y'=(c_2+2c_1+2c_2+2c_2t)e^{2t}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=(c_1+c_2t)e^{2t},\qquad y=(c_1+c_2+c_2t)e^{2t}</span></span></p></div>
+</div>

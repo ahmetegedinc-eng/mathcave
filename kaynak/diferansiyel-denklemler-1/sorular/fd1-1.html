@@ -1,0 +1,33 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · başlangıç değer problemi</span></div>
+<p>Consider <span class="mx">(x^2-4)y''+3xy'+y=0</span>.</p><p><strong>(a)</strong> Find the singular points. Is <span class="mx">x_0=0</span> an ordinary point, and where is a series solution about it guaranteed to converge?</p><p><strong>(b)</strong> Find the recurrence relation.</p><p><strong>(c)</strong> Write the first six terms of the solution with <span class="mx">y(0)=4</span>, <span class="mx">y'(0)=1</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd1-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Üç şeyi birden ölçer: adi nokta, bağıntı, başlangıç koşulları. <span class="mx">c_0=y(0)</span>, <span class="mx">c_1=y'(0)</span>; bunları bağıntıyı bulduktan sonra koy.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Singular points <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2-4=0\iff x=\pm2</span></p><p class="ger">← baş katsayının sıfırları</p>
+<p><span class="mx">\displaystyle a_0(0)=-4\neq0\ \Rightarrow\ x_0=0\ \text{is ordinary}</span></p>
+<p><span class="mx">\displaystyle R\ge|0-(\pm2)|=2\ \Rightarrow\ |x|\lt2</span></p><p class="ger">← en yakın tekil noktaya uzaklık</p>
+</div>
+<b>Adım 2 — (b) Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^n-4\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+3\sum_{n=1}^{\infty}nc_nx^n+\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← <span class="mx">(x^2-4)</span> dağıtıldı</p>
+</div>
+<b>Adım 3 — (b) Shift <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 4\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}4(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 4 — (b) Recurrence relation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[n(n-1)+3n+1\big]c_n-4(n+2)(n+1)c_{n+2}=0</span></p>
+<p><span class="mx">\displaystyle n(n-1)+3n+1=(n+1)^2</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)^2}{4(n+2)(n+1)}c_n=\frac{n+1}{4(n+2)}\,c_n,\quad n\ge0</span></p>
+</div>
+<b>Adım 5 — (c) Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=y(0)=4,\qquad c_1=y'(0)=1</span></p>
+<p><span class="mx">\displaystyle c_2=\frac1{4\cdot2}c_0=\frac12,\qquad c_3=\frac2{4\cdot3}c_1=\frac16</span></p><p class="ger">← <span class="mx">n=0</span> ve <span class="mx">n=1</span></p>
+<p><span class="mx">\displaystyle c_4=\frac3{4\cdot4}c_2=\frac3{32},\qquad c_5=\frac4{4\cdot5}c_3=\frac1{30}</span></p><p class="ger">← <span class="mx">n=2</span> ve <span class="mx">n=3</span></p>
+</div>
+<b>Adım 6 — (c) Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+c_2x^2+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=4+x+\frac12x^2+\frac16x^3+\frac3{32}x^4+\frac1{30}x^5+\cdots,\qquad|x|\lt2</span></span></p></div>
+</div>

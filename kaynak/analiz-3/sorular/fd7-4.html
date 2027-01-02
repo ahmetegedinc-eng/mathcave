@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">f(x,y,z)</span> have continuous second partial derivatives.</p><p><strong>(a)</strong> Show that <span class="mx">\operatorname{rot}(f\nabla f)=\vec0</span>.</p><p><strong>(b)</strong> Show that <span class="mx">\operatorname{div}(f\nabla f)=|\nabla f|^2+f\nabla^2f</span>.</p><p><strong>(c)</strong> Verify (b) for <span class="mx">f=x^2+y^2+z^2</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd7-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">f\nabla f</span>: skaler çarpı vektör. İki çarpım kuralını <span class="mx">\vec V=\nabla f</span> ile uygula.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\vec V)=f\operatorname{rot}\vec V+\nabla f\wedge\vec V</span></p><p class="ger">← <span class="mx">\vec V=\nabla f</span> koy</p>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\nabla f)=f\operatorname{rot}(\nabla f)+\nabla f\wedge\nabla f</span></p>
+<p><span class="mx">\displaystyle \operatorname{rot}(\nabla f)=\vec0</span></p><p class="ger">← Schwarz: karışık türevler eşit</p>
+<p><span class="mx">\displaystyle \nabla f\wedge\nabla f=\vec0</span></p><p class="ger">← bir vektörün kendisiyle vektörel çarpımı</p>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\nabla f)=\vec0</span></p>
+</div>
+<b>Adım 2 — (b) <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \operatorname{div}(f\vec V)=f\operatorname{div}\vec V+\nabla f\cdot\vec V</span></p>
+<p><span class="mx">\displaystyle \operatorname{div}(f\nabla f)=f\operatorname{div}(\nabla f)+\nabla f\cdot\nabla f</span></p>
+<p><span class="mx">\displaystyle =f\nabla^2f+|\nabla f|^2</span></p><p class="ger">← <span class="mx">\operatorname{div}(\nabla f)=\nabla^2f</span></p>
+</div>
+<b>Adım 3 — (c) Right side <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla f=2x\vec i+2y\vec j+2z\vec k\ \Rightarrow\ |\nabla f|^2=4(x^2+y^2+z^2)=4f</span></p>
+<p><span class="mx">\displaystyle \nabla^2f=2+2+2=6\ \Rightarrow\ |\nabla f|^2+f\nabla^2f=4f+6f=10f</span></p>
+</div>
+<b>Adım 4 — (c) Left side <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f\nabla f=(2xf,\ 2yf,\ 2zf)</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x}(2xf)=2f+2x\cdot2x=2f+4x^2</span></p><p class="ger">← çarpım kuralı</p>
+<p><span class="mx">\displaystyle \operatorname{div}(f\nabla f)=6f+4(x^2+y^2+z^2)=10f</span> ✓</p><p class="ger">← <span class="mx">y</span> ve <span class="mx">z</span> için aynısı</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Both sides equal <span class="mx">10(x^2+y^2+z^2)</span>. <span class="mx">\blacksquare</span></span></p></div>
+</div>

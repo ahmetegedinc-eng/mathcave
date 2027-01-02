@@ -1,0 +1,22 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Kuvvet serisi · serinin toplamı</span></div>
+<p>Solve <span class="mx">y''+4y=0</span> by a power series about <span class="mx">x_0=0</span> and identify the sums.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u14-k2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki terimli bağıntı; her adımda <span class="mx">-4=-2^2</span> çarpanı gelir, toplamlar <span class="mx">\cos2x</span> ve <span class="mx">\sin2x</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute and shift <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+4\sum_{n=0}^{\infty}c_nx^n=\sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}+4c_n\big]x^n=0</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 2 — Recurrence relation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac4{(n+2)(n+1)}c_n</span></p>
+</div>
+<b>Adım 3 — Coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=-\frac{4}{2!}c_0,\qquad c_4=-\frac4{4\cdot3}c_2=\frac{4^2}{4!}c_0</span></p>
+<p><span class="mx">\displaystyle c_3=-\frac4{3!}c_1,\qquad c_5=-\frac4{5\cdot4}c_3=\frac{4^2}{5!}c_1</span></p>
+</div>
+<b>Adım 4 — Identify <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0\Big(1-\frac{(2x)^2}{2!}+\frac{(2x)^4}{4!}-\cdots\Big)=c_0\cos2x</span></p>
+<p><span class="mx">\displaystyle c_1\Big(x-\frac{4x^3}{3!}+\cdots\Big)=\frac{c_1}2\Big(2x-\frac{(2x)^3}{3!}+\cdots\Big)=\frac{c_1}2\sin2x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\cos2x+\frac{c_1}2\sin2x</span></span></p></div>
+</div>

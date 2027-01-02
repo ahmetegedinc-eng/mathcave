@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · kaydırılmış merkez</span></div>
+<p>Find the general solution of <span class="mx">(x^2-4x+5)y''-2y=0</span> as a power series about <span class="mx">x_0=2</span>. Give the recurrence relation and the terms up to <span class="mx">(x-2)^7</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u14-z1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">t=x-2</span>: <span class="mx">x^2-4x+5=t^2+1</span>. Bağıntı sadeleşir ve çözümlerden biri polinom olur.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle t=x-2:\quad x^2-4x+5=(x-2)^2+1=t^2+1</span></p>
+<p><span class="mx">\displaystyle (t^2+1)y''-2y=0</span></p><p class="ger">← <span class="mx">\frac{d}{dx}=\frac{d}{dt}</span></p>
+</div>
+<b>Adım 2 — Substitute and shift <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nt^n+\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}t^n-2\sum_{n=0}^{\infty}c_nt^n=0</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}=-(n^2-n-2)c_n=-(n-2)(n+1)c_n</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{n-2}{n+2}\,c_n</span></p><p class="ger">← <span class="mx">n+1\neq0</span> sadeleşti</p>
+</div>
+<b>Adım 4 — Coefficients <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=c_0,\qquad c_4=0,\qquad c_6=c_8=\cdots=0</span></p><p class="ger">← <span class="mx">n=2</span>'de pay <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle c_3=\frac13c_1,\qquad c_5=-\frac15c_3=-\frac1{15}c_1,\qquad c_7=-\frac37c_5=\frac1{35}c_1</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle t=x-2</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\big[1+(x-2)^2\big]+c_1\Big[(x-2)+\frac{(x-2)^3}3-\frac{(x-2)^5}{15}+\frac{(x-2)^7}{35}-\cdots\Big]</span></span></p></div>
+</div>

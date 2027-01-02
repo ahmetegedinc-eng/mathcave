@@ -1,0 +1,157 @@
+<section class="sheet test" id="cf1"><div class="tab th">Çıkmış Final</div>
+<h2 class="title tt">Çıkmış Final Soruları 1 · Power Series Solutions</h2>
+<div class="exam-head">5 soru · her biri 25 puan · Çözümler adım adım, puanlarıyla</div>
+<div class="q vq" id="cf1-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · sonlu (polinom) çözüm</span><a class="goto" href="#cf1-s1">çözüme git ↓</a></div><p>Find the power series solution of <span class="mx">(x^2+1)y''-4xy'+6y=0</span> about <span class="mx">x_0=0</span>.</p></div>
+<div class="q vq" id="cf1-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · sağ taraf sıfır değil</span><a class="goto" href="#cf1-s2">çözüme git ↓</a></div><p>Find a solution of <span class="mx">y''+xy=2</span> of the form <span class="mx">y=\sum_{n=0}^{\infty}c_nx^n</span>. Compute at least the first five nonzero terms.</p></div>
+<div class="q vq" id="cf1-q3"><div class="qhead"><span class="qn">3</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · sadeleşen bağıntı</span><a class="goto" href="#cf1-s3">çözüme git ↓</a></div><p>Find a power series expansion about <span class="mx">x_0=0</span>, including the first five nonzero terms, of the general solution of <span class="mx">(3-x^2)y''-3xy'-y=0</span>.</p></div>
+<div class="q vq" id="cf1-q4"><div class="qhead"><span class="qn">4</span> <span class="pts">25 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Kuvvet serisi · serinin toplamını tanıma</span><a class="goto" href="#cf1-s4">çözüme git ↓</a></div><p>Find the power series solution of <span class="mx">y''-y=0</span> about <span class="mx">x=0</span>.</p></div>
+<div class="q vq" id="cf1-q5"><div class="qhead"><span class="qn">5</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · üç terimli bağıntı</span><a class="goto" href="#cf1-s5">çözüme git ↓</a></div><p>Use a power series about <span class="mx">x=0</span> to find the recurrence relation for the coefficients of the solution of <span class="mx">\dfrac{d^2y}{dx^2}-\dfrac{dy}{dx}-y=0</span>, and write the solution up to the <span class="mx">x^5</span> term.</p></div>
+<details class="key"><summary>Çözümler — Çıkmış Final Soruları 1 · Power Series Solutions</summary><div class="inner">
+<div class="sol" id="cf1-s1"><a class="goto" href="#cf1-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x_0=0</span> adi nokta (ordinary point). <span class="mx">y=\sum c_nx^n</span> yaz, bütün kuvvetleri <span class="mx">x^n</span> yap, katsayıyı <span class="mx">0</span>'a eşitle. Bu soruda bağıntı bir yerde <span class="mx">0</span> verir, seri orada biter.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=x^2+1\neq0\ \text{for every real }x</span></p><p class="ger">← <span class="mx">x=0</span>'da baş katsayı sıfır değil: <span class="mx">0</span> adi nokta, iki bağımsız seri çözümü var</p>
+<p><span class="mx">\displaystyle x^2+1=0\iff x=\pm i,\qquad |0-(\pm i)|=1</span></p><p class="ger">← en yakın tekil nokta <span class="mx">1</span> uzakta: seri en az <span class="mx">|x|\lt1</span> için geçerli</p>
+</div>
+<b>Adım 2 — Series and derivatives <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p><p class="ger">← her türevde sabit terim düşer, alt sınır bir artar</p>
+</div>
+<b>Adım 3 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (x^2+1)\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-4x\sum_{n=1}^{\infty}nc_nx^{n-1}+6\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n}+\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-4\sum_{n=1}^{\infty}nc_nx^{n}+6\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← <span class="mx">x^2\cdot x^{n-2}=x^n</span> ve <span class="mx">x\cdot x^{n-1}=x^n</span>; <span class="mx">(x^2+1)</span> iki toplam verir</p>
+</div>
+<b>Adım 4 — Shift the index <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^{n}</span></p><p class="ger">← yalnız bu toplamın kuvveti farklı: <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 5 — One sum <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[n(n-1)c_n+(n+2)(n+1)c_{n+2}-4nc_n+6c_n\Big]x^n=0</span></p><p class="ger">← <span class="mx">n(n-1)</span> ve <span class="mx">n</span> çarpanları <span class="mx">n=0,1</span>'de zaten <span class="mx">0</span>; bu yüzden hepsi <span class="mx">n=0</span>'dan başlatılabilir</p>
+</div>
+<b>Adım 6 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n(n-1)-4n+6=n^2-5n+6=(n-2)(n-3)</span></p><p class="ger">← <span class="mx">c_n</span>'nin katsayıları toplandı ve çarpanlara ayrıldı</p>
+<p><span class="mx">\displaystyle (n+2)(n+1)c_{n+2}+(n-2)(n-3)c_n=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{(n-2)(n-3)}{(n+2)(n+1)}\,c_n,\qquad n\ge0</span></p>
+</div>
+<b>Adım 7 — Coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=-\frac{(-2)(-3)}{2\cdot1}c_0=-3c_0</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=-\frac{(-1)(-2)}{3\cdot2}c_1=-\frac13c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=0</span></p><p class="ger">← pay <span class="mx">(n-2)=0</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=0</span></p><p class="ger">← pay <span class="mx">(n-3)=0</span></p>
+<p><span class="mx">\displaystyle c_6=c_8=\dots=0,\qquad c_7=c_9=\dots=0</span></p><p class="ger">← her katsayı iki öncekinin katı; bir kez <span class="mx">0</span> olunca devamı da <span class="mx">0</span></p>
+</div>
+<b>Adım 8 — Solution <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x-3c_0x^2-\frac13c_1x^3</span></p><p class="ger">← <span class="mx">c_0</span> ve <span class="mx">c_1</span> parantezine al</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\,(1-3x^2)+c_1\left(x-\frac{x^3}{3}\right)</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Çözümler polinom olduğundan aslında bütün <span class="mx">x</span>'ler için geçerli; <span class="mx">|x|\lt1</span> yalnız teoremin garanti ettiği aralık.</p></div>
+
+<div class="sol" id="cf1-s2"><a class="goto" href="#cf1-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Denklem homojen değil: sağdaki <span class="mx">2</span> yalnız <span class="mx">x^0</span> teriminin katsayısıdır. Bu yüzden <span class="mx">n=0</span> denklemi ayrı yazılır, geri kalanlarda sağ taraf <span class="mx">0</span>'dır.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(1p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=1</span></p><p class="ger">← hiç sıfır olmaz: her nokta adi, seri bütün <span class="mx">x</span>'ler için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=0}^{\infty}c_nx^{n+1}=2</span></p><p class="ger">← <span class="mx">x\cdot x^n=x^{n+1}</span></p>
+</div>
+<b>Adım 3 — Shift both sums to <span class="mx">x^n</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}c_nx^{n+1}=\sum_{n=1}^{\infty}c_{n-1}x^n</span></p><p class="ger">← <span class="mx">n\to n-1</span>; bu toplam <span class="mx">n=1</span>'den başlar</p>
+</div>
+<b>Adım 4 — Separate <span class="mx">n=0</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 2c_2+\sum_{n=1}^{\infty}\Big[(n+2)(n+1)c_{n+2}+c_{n-1}\Big]x^n=2</span></p><p class="ger">← birinci toplamın <span class="mx">n=0</span> terimi <span class="mx">2\cdot1\cdot c_2</span></p>
+</div>
+<b>Adım 5 — Compare coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x^0:\quad 2c_2=2\ \Rightarrow\ c_2=1</span></p><p class="ger">← sağdaki <span class="mx">2</span> yalnız burada kullanılır</p>
+<p><span class="mx">\displaystyle x^n\ (n\ge1):\quad (n+2)(n+1)c_{n+2}+c_{n-1}=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{c_{n-1}}{(n+2)(n+1)},\qquad n\ge1</span></p>
+</div>
+<b>Adım 6 — Coefficients <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle n=1:\quad c_3=-\frac{c_0}{3\cdot2}=-\frac{c_0}{6}</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=-\frac{c_1}{4\cdot3}=-\frac{c_1}{12}</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=-\frac{c_2}{5\cdot4}=-\frac1{20}</span></p><p class="ger">← <span class="mx">c_2=1</span></p>
+<p><span class="mx">\displaystyle n=4:\quad c_6=-\frac{c_3}{6\cdot5}=\frac{c_0}{180}</span></p><p class="ger">← <span class="mx">-\frac1{30}\cdot\left(-\frac{c_0}6\right)</span></p>
+<p><span class="mx">\displaystyle n=5:\quad c_7=-\frac{c_4}{7\cdot6}=\frac{c_1}{504}</span></p>
+</div>
+<b>Adım 7 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+x^2-\frac{c_0}6x^3-\frac{c_1}{12}x^4-\frac1{20}x^5+\frac{c_0}{180}x^6+\cdots</span></p><p class="ger">← <span class="mx">c_0</span>'lılar, <span class="mx">c_1</span>'liler ve sabitliler olarak grupla</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac{x^3}{6}+\frac{x^6}{180}-\cdots\Big)+c_1\Big(x-\frac{x^4}{12}+\frac{x^7}{504}-\cdots\Big)+\Big(x^2-\frac{x^5}{20}+\cdots\Big)</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Son parantez <span class="mx">y_p</span>'dir: homojen olmayan denklemin özel çözümü. İlk iki parantez <span class="mx">y''+xy=0</span>'ın çözümleridir.</p></div>
+
+<div class="sol" id="cf1-s3"><a class="goto" href="#cf1-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">(3-x^2)y''</span> iki toplam verir: <span class="mx">3y''</span> kaydırılır, <span class="mx">-x^2y''</span> kaydırılmaz. Katsayılar toplanınca tam kare çıkar ve bağıntı sadeleşir.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=3-x^2=0\iff x=\pm\sqrt3</span></p><p class="ger">← <span class="mx">0</span> adi nokta; seri en az <span class="mx">|x|\lt\sqrt3</span> için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle 3\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=2}^{\infty}n(n-1)c_nx^{n}-3\sum_{n=1}^{\infty}nc_nx^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← parantez dağıtıldı, <span class="mx">x</span>'ler toplamın içine alındı</p>
+</div>
+<b>Adım 3 — Shift <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 3\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}3(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 4 — Recurrence relation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle 3(n+2)(n+1)c_{n+2}-\big[n(n-1)+3n+1\big]c_n=0,\qquad n\ge0</span></p><p class="ger">← <span class="mx">n=0</span> ve <span class="mx">n=1</span>'de <span class="mx">n(n-1)</span> kendiliğinden <span class="mx">0</span>: ayrı yazmaya gerek yok</p>
+<p><span class="mx">\displaystyle n(n-1)+3n+1=n^2+2n+1=(n+1)^2</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)^2}{3(n+2)(n+1)}c_n=\frac{n+1}{3(n+2)}\,c_n</span></p><p class="ger">← bir <span class="mx">(n+1)</span> sadeleşti</p>
+</div>
+<b>Adım 5 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=\frac1{3\cdot2}c_0=\frac16c_0</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=\frac2{3\cdot3}c_1=\frac29c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=\frac3{3\cdot4}c_2=\frac14\cdot\frac16c_0=\frac1{24}c_0</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=\frac4{3\cdot5}c_3=\frac4{15}\cdot\frac29c_1=\frac8{135}c_1</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+\frac16c_0x^2+\frac29c_1x^3+\frac1{24}c_0x^4+\frac8{135}c_1x^5+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}6+\frac{x^4}{24}+\cdots\Big)+c_1\Big(x+\frac{2x^3}9+\frac{8x^5}{135}+\cdots\Big)</span></span></p></div>
+
+<div class="sol" id="cf1-s4"><a class="goto" href="#cf1-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>En temel tip: tek kaydırma, iki terimli bağıntı. Sonunda seriyi tanı (<span class="mx">\cosh x</span>, <span class="mx">\sinh x</span>); cevabı böyle denetlersin.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p><p class="ger">← <span class="mx">a_0(x)=1</span>: <span class="mx">0</span> adi nokta</p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← ilk toplamda <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\big[(n+2)(n+1)c_{n+2}-c_n\big]x^n=0</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{c_n}{(n+2)(n+1)},\qquad n\ge0</span></p><p class="ger">← bir kuvvet serisi <span class="mx">0</span> ise her katsayısı <span class="mx">0</span>'dır</p>
+</div>
+<b>Adım 4 — Even coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=\frac{c_0}{2\cdot1}=\frac{c_0}{2!}</span></p>
+<p><span class="mx">\displaystyle c_4=\frac{c_2}{4\cdot3}=\frac{c_0}{4\cdot3\cdot2!}=\frac{c_0}{4!}</span></p>
+<p><span class="mx">\displaystyle c_{2k}=\frac{c_0}{(2k)!}</span></p>
+</div>
+<b>Adım 5 — Odd coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_3=\frac{c_1}{3\cdot2}=\frac{c_1}{3!}</span></p>
+<p><span class="mx">\displaystyle c_5=\frac{c_3}{5\cdot4}=\frac{c_1}{5\cdot4\cdot3!}=\frac{c_1}{5!}</span></p>
+<p><span class="mx">\displaystyle c_{2k+1}=\frac{c_1}{(2k+1)!}</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots\Big)+c_1\Big(x+\frac{x^3}{3!}+\frac{x^5}{5!}+\cdots\Big)</span></p>
+<p><span class="mx">\displaystyle y=c_0\cosh x+c_1\sinh x</span></p><p class="ger">← karakteristik denklemle denetle: <span class="mx">m^2-1=0</span>, <span class="mx">m=\pm1</span>, <span class="mx">e^{x}</span> ve <span class="mx">e^{-x}</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\sum_{k=0}^{\infty}\frac{x^{2k}}{(2k)!}+c_1\sum_{k=0}^{\infty}\frac{x^{2k+1}}{(2k+1)!}</span></span></p></div>
+
+<div class="sol" id="cf1-s5"><a class="goto" href="#cf1-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y''</span>, <span class="mx">y'</span> ve <span class="mx">y</span>'nin kuvvetleri farklı: <span class="mx">n-2</span>, <span class="mx">n-1</span>, <span class="mx">n</span>. İki toplam kaydırılır. Bağıntı üç terimli çıkar; tek–çift ayrılmaz, katsayıları sırayla hesapla.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=1}^{\infty}nc_nx^{n-1}-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift two sums <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=1}^{\infty}nc_nx^{n-1}=\sum_{n=0}^{\infty}(n+1)c_{n+1}x^n</span></p><p class="ger">← <span class="mx">n\to n+1</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[(n+2)(n+1)c_{n+2}-(n+1)c_{n+1}-c_n\Big]x^n=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)c_{n+1}+c_n}{(n+2)(n+1)},\qquad n\ge0</span></p><p class="ger">← en büyük indisli <span class="mx">c_{n+2}</span> yalnız bırakıldı</p>
+</div>
+<b>Adım 4 — Coefficients <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=\frac{c_1+c_0}{2}</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=\frac{2c_2+c_1}{6}=\frac{(c_0+c_1)+c_1}{6}=\frac{c_0+2c_1}{6}</span></p><p class="ger">← <span class="mx">2c_2=c_0+c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=\frac{3c_3+c_2}{12}=\frac{\frac{c_0+2c_1}2+\frac{c_0+c_1}2}{12}=\frac{2c_0+3c_1}{24}</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=\frac{4c_4+c_3}{20}=\frac{\frac{2c_0+3c_1}6+\frac{c_0+2c_1}6}{20}=\frac{3c_0+5c_1}{120}</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+\frac{c_0+c_1}2x^2+\frac{c_0+2c_1}6x^3+\frac{2c_0+3c_1}{24}x^4+\frac{3c_0+5c_1}{120}x^5+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{12}+\frac{x^5}{40}+\cdots\Big)+c_1\Big(x+\frac{x^2}2+\frac{x^3}3+\frac{x^4}8+\frac{x^5}{24}+\cdots\Big)</span></span></p></div>
+
+</div></details></section>

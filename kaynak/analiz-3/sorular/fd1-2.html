@@ -1,17 +1,27 @@
 <div class="mbdn-soru-metin">
 <div class="q vq"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span></div>
-<p>At the point <span class="mx">P_0</span> the function <span class="mx">f(x,y)</span> satisfies</p>
-<div class="mathblock"><span class="mx d">\begin{aligned}D_{\vec u}f(P_0)&amp;=2&amp;&amp;\text{for }\ \vec u=\tfrac15(3\vec i+4\vec j),\\ D_{\vec v}f(P_0)&amp;=11&amp;&amp;\text{for }\ \vec v=\tfrac15(4\vec i-3\vec j).\end{aligned}</span></div>
-<p><strong>(a)</strong> Find <span class="mx">\nabla f(P_0)</span>.</p><p><strong>(b)</strong> Find the directional derivative of <span class="mx">f</span> at <span class="mx">P_0</span> in the direction of <span class="mx">\vec w=\vec i+2\vec j</span>. What does the result mean?</p><p><strong>(c)</strong> In which direction does <span class="mx">f</span> <strong>decrease</strong> most rapidly at <span class="mx">P_0</span>, and at what rate?</p></div>
+<p>Find all critical points of <span class="mx">f(x,y)=2x^3+6xy^2-3y^3-150x</span> and classify them.</p></div>
 </div>
 <div class="mbdn-cozum">
 <div class="sol" id="fd1-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span>
-<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İki yönlü türev → iki denklem → gradyan. (b)'de sonuç <span class="mx">0</span> çıkıyor; bu "hata yaptım" demek değil: o yön, <span class="mx">P_0</span>'dan geçen <strong>seviye eğrisinin teğet</strong> yönü. (c) en hızlı <em>azalma</em> soruyor: yön <span class="mx">-\nabla f</span>, değer <span class="mx">-|\nabla f|</span>.</p></div>
-<p><strong>(a)</strong> Let <span class="mx">\nabla f(P_0)=a\,\vec i+b\,\vec j</span>. <span class="mx">D_{\vec u}f=\nabla f\cdot\vec u</span>:</p>
-<div class="steps"><b><span class="mx">\vec u</span></b><div><span class="mx">\frac{3a+4b}5=2\Rightarrow3a+4b=10</span></div>
-<b><span class="mx">\vec v</span></b><div><span class="mx">\frac{4a-3b}5=11\Rightarrow4a-3b=55</span></div>
-<b>Solve</b><div><span class="mx">3\cdot(\text{first})+4\cdot(\text{second})</span>: <span class="mx">25a=30+220=250\Rightarrow a=10</span>; then <span class="mx">4b=10-30\Rightarrow b=-5</span></div></div><span class="ansbox"><span class="mx">\nabla f(P_0)=10\,\vec i-5\,\vec j</span></span> <strong>(11p)</strong>
-<p><strong>(b)</strong> <span class="mx">\frac{\vec w}{|\vec w|}=\frac1{\sqrt5}(\vec i+2\vec j)</span>, so <span class="mx">D_{\vec w}f(P_0)=\frac{10-10}{\sqrt5}=0</span>. <strong>(5p)</strong> The rate of change is zero: <span class="mx">\vec w\perp\nabla f</span>, i.e. <span class="mx">\vec w</span> is the direction of the <strong>tangent to the level curve</strong> of <span class="mx">f</span> through <span class="mx">P_0</span>. <strong>(3p)</strong></p>
-<p><strong>(c)</strong> <span class="mx">D_{\vec u}f=|\nabla f|\cos\theta</span> is smallest for <span class="mx">\theta=\pi</span>: the direction <span class="mx">-\frac{\nabla f}{|\nabla f|}</span>. <span class="mx">|\nabla f|=\sqrt{100+25}=5\sqrt5</span>:</p>
-<span class="ansbox">direction <span class="mx">\dfrac1{\sqrt5}(-2\,\vec i+\vec j)</span>, rate <span class="mx">-5\sqrt5</span></span> <strong>(6p)</strong></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">f_y</span> çarpanlarına ayrılır: oradan başla. İki durum, dört nokta.</p></div>
+<div class="steps alt"><b>Adım 1 — First derivatives <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle f_x=6x^2+6y^2-150</span></p><p class="ger">← <span class="mx">6xy^2\to6y^2</span></p>
+<p><span class="mx">\displaystyle f_y=12xy-9y^2=3y(4x-3y)</span></p><p class="ger">← <span class="mx">6xy^2\to12xy</span>; sonra <span class="mx">3y</span> parantezi</p>
+</div>
+<b>Adım 2 — Critical points <strong>(9p)</strong></b><div>
+<p><span class="mx">\displaystyle f_y=0\ \Rightarrow\  y=0\ \text{or}\ y=\frac43x</span></p><p class="ger">← iki durum</p>
+<p><span class="mx">\displaystyle y=0:\ 6x^2=150\ \Rightarrow\  x=\pm5</span></p><p class="ger">← <span class="mx">f_x=0</span>'a koy</p>
+<p><span class="mx">\displaystyle y=\frac43x:\ x^2+\frac{16}9x^2=25\ \Rightarrow\ \frac{25}9x^2=25\ \Rightarrow\  x=\pm3</span></p><p class="ger">← <span class="mx">f_x=0</span>'ı <span class="mx">6</span>'ya böldük</p>
+<p><span class="mx">\displaystyle (5,0),\ (-5,0),\ (3,4),\ (-3,-4)</span></p><p class="ger">← <span class="mx">y=\frac43\cdot(\pm3)=\pm4</span></p>
+</div>
+<b>Adım 3 — Second derivatives <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle A=12x,\quad B=12y,\quad C=12x-18y</span></p>
+<p><span class="mx">\displaystyle \Delta=B^2-AC=144y^2-12x(12x-18y)</span></p>
+</div>
+<b>Adım 4 — Test <strong>(6p)</strong></b><div>
+<table class="t"><tr><th>Nokta</th><th><span class="mx">A</span></th><th><span class="mx">B</span></th><th><span class="mx">C</span></th><th><span class="mx">\Delta</span></th><th>Sonuç</th></tr><tr><td><span class="mx">(5,0)</span></td><td><span class="mx">60</span></td><td><span class="mx">0</span></td><td><span class="mx">60</span></td><td><span class="mx">-3600</span></td><td>minimum</td></tr><tr><td><span class="mx">(-5,0)</span></td><td><span class="mx">-60</span></td><td><span class="mx">0</span></td><td><span class="mx">-60</span></td><td><span class="mx">-3600</span></td><td>maksimum</td></tr><tr><td><span class="mx">(3,4)</span></td><td><span class="mx">36</span></td><td><span class="mx">48</span></td><td><span class="mx">-36</span></td><td><span class="mx">3600</span></td><td>eyer</td></tr><tr><td><span class="mx">(-3,-4)</span></td><td><span class="mx">-36</span></td><td><span class="mx">-48</span></td><td><span class="mx">36</span></td><td><span class="mx">3600</span></td><td>eyer</td></tr></table>
+<p><span class="mx">\displaystyle f(5,0)=250-750=-500,\qquad f(-5,0)=-250+750=500</span></p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox">Local minimum <span class="mx">f(5,0)=-500</span>, local maximum <span class="mx">f(-5,0)=500</span>; <span class="mx">(3,4)</span> and <span class="mx">(-3,-4)</span> are saddle points.</span></p></div>
 </div>

@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">y eksik · genel çözüm + başlangıç koşulu</span></div>
+<p>Consider <span class="mx">(1+x^2)y''+(y')^2+1=0</span>.</p><p><strong>(a)</strong> Find the general solution.</p><p><strong>(b)</strong> Find the solution with <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=1</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd2-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y</span> görünmüyor: <span class="mx">y'=p(x)</span>, <span class="mx">y''=p'</span>. Ayrılabilir çıkar; <span class="mx">\arctan</span>'lı sonucu <span class="mx">\tan</span> farkı formülüyle aç.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Reduce the order <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\ y''=\frac{dp}{dx}:\quad (1+x^2)\frac{dp}{dx}=-(1+p^2)</span></p>
+</div>
+<b>Adım 2 — (a) Separate and integrate <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dp}{1+p^2}=-\frac{dx}{1+x^2}\ \Rightarrow\ \arctan p=-\arctan x+k</span></p>
+</div>
+<b>Adım 3 — (a) Solve for <span class="mx">p</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle p=\tan(k-\arctan x)=\frac{c_1-x}{1+c_1x}</span></p><p class="ger">← <span class="mx">\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}</span>, <span class="mx">c_1=\tan k</span></p>
+</div>
+<b>Adım 4 — (a) Integrate once more <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{c_1-x}{1+c_1x}=-\frac1{c_1}+\frac{c_1+\frac1{c_1}}{1+c_1x}</span></p><p class="ger">← polinom bölmesi, <span class="mx">c_1\neq0</span></p>
+<p><span class="mx">\displaystyle y=-\frac x{c_1}+\Big(1+\frac1{c_1^2}\Big)\ln|1+c_1x|+c_2</span></p>
+<p><span class="mx">\displaystyle c_1=0:\ p=-x\Rightarrow y=-\frac{x^2}2+c_2;\qquad k=\tfrac\pi2:\ p=\frac1x\Rightarrow y=\ln|x|+c_2</span></p><p class="ger">← formülün dışında kalan iki durum</p>
+</div>
+<b>Adım 5 — (b) Initial conditions <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y'(0)=\frac{c_1-0}{1+0}=c_1=1</span></p>
+<p><span class="mx">\displaystyle y=-x+2\ln(1+x)+c_2,\qquad y(0)=c_2=2</span></p><p class="ger">← <span class="mx">x=0</span> yakınında <span class="mx">1+x\gt0</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ y=-\frac x{c_1}+\Big(1+\frac1{c_1^2}\Big)\ln|1+c_1x|+c_2\qquad\text{(b)}\ y=2+2\ln(1+x)-x</span></span></p></div>
+</div>

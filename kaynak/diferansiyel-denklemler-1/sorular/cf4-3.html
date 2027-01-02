@@ -1,0 +1,28 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">UC yöntemi · dördüncü mertebe, katlı karmaşık kök</span></div>
+<p>Find the general solution of <span class="mx">y^{(4)}+2y''+y=3+\cos2t</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Karakteristik denklem <span class="mx">m^2</span>'ye göre tam kare: <span class="mx">\pm i</span> katlı kök. Sağ taraftaki <span class="mx">3</span> ve <span class="mx">\cos2t</span> köklerle çakışmıyor, değişiklik gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^4+2m^2+1=(m^2+1)^2=0\ \Rightarrow\ m=\pm i\ \text{(double)}</span></p>
+<p><span class="mx">\displaystyle y_c=(c_1+c_2t)\cos t+(c_3+c_4t)\sin t</span></p><p class="ger">← katlı karmaşık kök: ikinci çift <span class="mx">t</span> ile çarpılır</p>
+</div>
+<b>Adım 2 — Form of <span class="mx">y_p</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \{1\},\quad\{\cos2t,\sin2t\}\ \Rightarrow\ y_p=A+B\cos2t+C\sin2t</span></p><p class="ger">← <span class="mx">m=0</span> ve <span class="mx">m=\pm2i</span> kök değil</p>
+</div>
+<b>Adım 3 — Derivatives <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p'=-2B\sin2t+2C\cos2t</span></p>
+<p><span class="mx">\displaystyle y_p''=-4B\cos2t-4C\sin2t</span></p>
+<p><span class="mx">\displaystyle y_p'''=8B\sin2t-8C\cos2t</span></p>
+<p><span class="mx">\displaystyle y_p^{(4)}=16B\cos2t+16C\sin2t</span></p>
+</div>
+<b>Adım 4 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle A+(16B-8B+B)\cos2t+(16C-8C+C)\sin2t=3+\cos2t</span></p><p class="ger">← <span class="mx">2y_p''=-8B\cos2t-8C\sin2t</span></p>
+<p><span class="mx">\displaystyle A=3,\qquad 9B=1\Rightarrow B=\frac19,\qquad 9C=0\Rightarrow C=0</span></p>
+</div>
+<b>Adım 5 — General solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=y_c+y_p</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2t)\cos t+(c_3+c_4t)\sin t+3+\frac19\cos2t</span></span></p></div>
+</div>

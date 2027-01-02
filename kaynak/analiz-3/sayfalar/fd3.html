@@ -1,7 +1,7 @@
-<section class="sheet vize" id="fd3"><div class="tab tv">Final Denemesi</div><h2 class="title">Final Denemesi 3</h2><div class="exam-head"><span>Süre: 100 dk</span><span>4 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: kapalı fonksiyon · Lagrange · vektör özdeşlikleri · yönlü türev</span></div>
+<section class="sheet vize" id="fd3"><div class="tab tv">Final Denemesi</div><h2 class="title">Final Denemesi 3</h2><div class="exam-head"><span>Süre: 100 dk</span><span>4 soru · 100 puan</span><span>Klasik — tüm adımları göster</span><span>Konular: kapalı fonksiyon · Lagrange · vektör özdeşlikleri · gradyan ve teğet düzlem</span></div>
 <div class="q vq" id="fd3-q1"><div class="qhead"><span class="qn">1.</span><span class="pts">25 puan</span><a class="goto" href="#fd3-q1-s">çözüm ↓</a></div>
 <p>The equation <span class="mx">z^3+xz+y^2=4</span> defines <span class="mx">z=z(x,y)</span> near the point <span class="mx">P(2,1,1)</span>.</p>
-<p><strong>(a)</strong> Show that such a function exists and find <span class="mx">z_x</span> and <span class="mx">z_y</span> at <span class="mx">(2,1)</span>.</p><p><strong>(b)</strong> Find <span class="mx">z_{xy}</span> at <span class="mx">(2,1)</span>.</p><p><strong>(c)</strong> Write the tangent plane of the surface at <span class="mx">P</span>, and find the direction in the <span class="mx">xy</span>-plane in which <span class="mx">z</span> increases most rapidly at <span class="mx">(2,1)</span>.</p></div>
+<p><strong>(a)</strong> Show that such a function exists and find <span class="mx">z_x</span> and <span class="mx">z_y</span> at <span class="mx">(2,1)</span>.</p><p><strong>(b)</strong> Find <span class="mx">z_{xy}</span> at <span class="mx">(2,1)</span>.</p><p><strong>(c)</strong> Write the tangent plane of the surface at <span class="mx">P</span>, and use the linear approximation to estimate <span class="mx">z(2.1,\,1.1)</span>.</p></div>
 <div class="q vq" id="fd3-q2"><div class="qhead"><span class="qn">2.</span><span class="pts">25 puan</span><a class="goto" href="#fd3-q2-s">çözüm ↓</a></div>
 <p>Find the points of the curve <span class="mx">5x^2-6xy+5y^2=32</span> that are nearest to and farthest from the origin.</p><p>(Give also the geometric meaning of the two distances for this curve.)</p></div>
 <div class="q vq" id="fd3-q3"><div class="qhead"><span class="qn">3.</span><span class="pts">25 puan</span><a class="goto" href="#fd3-q3-s">çözüm ↓</a></div>
@@ -9,18 +9,19 @@
 <p><strong>(a)</strong> Compute <span class="mx">\operatorname{div}\vec V</span>.</p><p><strong>(b)</strong> Show that <span class="mx">\operatorname{rot}\vec V=\vec0</span> and find a potential of <span class="mx">\vec V</span>.</p><p><strong>(c)</strong> Use (a) and (b) to find <span class="mx">\nabla^2(r^4)</span>.</p></div>
 <div class="q vq" id="fd3-q4"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span><a class="goto" href="#fd3-q4-s">çözüm ↓</a></div>
 <p>Let <span class="mx">f(x,y,z)=x^2z+y^3z-xy</span> and <span class="mx">P=(1,1,2)</span>.</p>
-<p><strong>(a)</strong> Find the directional derivative of <span class="mx">f</span> at <span class="mx">P</span> in the direction from <span class="mx">P</span> to <span class="mx">Q=(3,2,0)</span>.</p><p><strong>(b)</strong> Find the largest value of the directional derivative at <span class="mx">P</span> and its direction.</p><p><strong>(c)</strong> Write the tangent plane at <span class="mx">P</span> to the level surface of <span class="mx">f</span> passing through <span class="mx">P</span>.</p></div>
+<p><strong>(a)</strong> Find <span class="mx">\nabla f</span> at <span class="mx">P</span> and the unit vector in its direction.</p><p><strong>(b)</strong> Find <span class="mx">\nabla^2f</span> at <span class="mx">P</span> and show that <span class="mx">\operatorname{rot}(f\nabla f)=\vec0</span>.</p><p><strong>(c)</strong> Write the tangent plane at <span class="mx">P</span> to the level surface of <span class="mx">f</span> passing through <span class="mx">P</span>.</p></div>
 
 <details class="key"><summary>Çözümler ve Puanlama — Final Denemesi 3</summary><div class="inner">
 <div class="sol" id="fd3-q1-s"><span class="sn">1.</span> <span class="pts">25 puan</span><a class="goto" href="#fd3-q1">↑ soru</a>
-<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Baştaki konulardan (kapalı fonksiyon) + son konudan (gradyan) karışık. <span class="mx">z_{xy}</span> için formül ezberleme: <span class="mx">z_x</span>'in denklemini, yani <span class="mx">z+(3z^2+x)z_x=0</span>'ı <span class="mx">y</span>'ye göre türet; <span class="mx">z</span>'nin de <span class="mx">y</span>'ye bağlı olduğunu unutma.</p></div>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Kapalı fonksiyon sorusu: birinci türev, ikinci türev, teğet düzlem ve yaklaşık değer. <span class="mx">z_{xy}</span> için formül ezberleme: <span class="mx">z_x</span>'in denklemini, yani <span class="mx">z+(3z^2+x)z_x=0</span>'ı <span class="mx">y</span>'ye göre türet; <span class="mx">z</span>'nin de <span class="mx">y</span>'ye bağlı olduğunu unutma.</p></div>
 <p><strong>(a)</strong> <span class="mx">F=z^3+xz+y^2-4</span>. <span class="mx">F(2,1,1)=1+2+1-4=0</span>, the partial derivatives are continuous, and <span class="mx">F_z=3z^2+x=5\neq0</span> at <span class="mx">P</span> ⇒ by the implicit function theorem <span class="mx">z=z(x,y)</span> exists. <strong>(4p)</strong></p>
 <div class="mathblock"><span class="mx d">\begin{aligned}z_x&amp;=-\frac{F_x}{F_z}=-\frac z{3z^2+x}=-\frac15,\\ z_y&amp;=-\frac{F_y}{F_z}=-\frac{2y}{3z^2+x}=-\frac25 .\end{aligned}</span></div><p><strong>(6p)</strong></p>
 <p><strong>(b)</strong> <span class="mx">z+(3z^2+x)z_x=0</span> holds for all <span class="mx">(x,y)</span> near <span class="mx">(2,1)</span>. Differentiate with respect to <span class="mx">y</span>:</p>
 <div class="mathblock"><span class="mx d">z_y+6z\,z_y\,z_x+(3z^2+x)\,z_{xy}=0 .</span></div><p><strong>(4p)</strong></p>
 <p>At the point: <span class="mx">-\frac25+6\cdot1\cdot\big(-\frac25\big)\big(-\frac15\big)+5z_{xy}=0\Rightarrow-\frac25+\frac{12}{25}+5z_{xy}=0</span>, so</p><span class="ansbox"><span class="mx">z_{xy}(2,1)=-\dfrac{2}{125}</span></span> <strong>(4p)</strong>
 <p><strong>(c)</strong> <span class="mx">\nabla F(P)=(z,\ 2y,\ 3z^2+x)=(1,2,5)</span> is normal to the surface: <span class="mx">1(x-2)+2(y-1)+5(z-1)=0</span>,</p><span class="ansbox"><span class="mx">x+2y+5z=9</span></span> <strong>(4p)</strong>
-<p><span class="mx">\nabla z(2,1)=-\frac15\vec i-\frac25\vec j</span>, so <span class="mx">z</span> increases most rapidly in the direction <span class="ans"><span class="mx">-\frac1{\sqrt5}(\vec i+2\vec j)</span></span>, with rate <span class="mx">|\nabla z|=\frac{\sqrt5}5=\frac1{\sqrt5}</span>. <strong>(3p)</strong></p></div>
+<p><span class="mx">\displaystyle z(2+dx,\,1+dy)\approx z(2,1)+z_x\,dx+z_y\,dy</span> with <span class="mx">dx=dy=0.1</span>:</p>
+<p><span class="mx">\displaystyle z(2.1,\,1.1)\approx1-\frac15(0.1)-\frac25(0.1)=1-0.02-0.04=</span> <span class="ans"><span class="mx">0.94</span></span>. <strong>(3p)</strong></p></div>
 
 <div class="sol" id="fd3-q2-s"><span class="sn">2.</span> <span class="pts">25 puan</span><a class="goto" href="#fd3-q2">↑ soru</a>
 <div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">f=x^2+y^2</span>, koşul konik. <span class="mx">x</span> ve <span class="mx">y</span> denklemlerini topla ve çıkar: <span class="mx">(x+y)</span> ve <span class="mx">(x-y)</span> çarpanları kendiliğinden ayrılır. Geometrik anlam Analitik Geometri'den: merkezi orijinde olan bir elipsin en uzak ve en yakın noktaları köşeleri, uzaklıklar yarı eksenler.</p></div>
@@ -41,9 +42,22 @@
 <p><strong>(c)</strong> <span class="mx">\nabla^2(r^4)=\operatorname{div}\big(\operatorname{grad}(r^4)\big)=\operatorname{div}(4r^2\vec r)=4\cdot5r^2=</span> <span class="ans"><span class="mx">20\,r^2</span></span>. <strong>(5p)</strong></p></div>
 
 <div class="sol" id="fd3-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span><a class="goto" href="#fd3-q4">↑ soru</a>
-<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Tek bir <span class="mx">\nabla f(P)</span> hesabı üç şıkkı da çözüyor: (a) iç çarpım, (b) uzunluk, (c) normal vektör. Bu yüzden gradyanı iki kez kontrol et. (a)'da <span class="mx">\vec{PQ}</span>'yu birim yapmayı unutma.</p></div>
-<p><span class="mx">\nabla f=(2xz-y,\ 3y^2z-x,\ x^2+y^3)</span>; at <span class="mx">P(1,1,2)</span>: <span class="mx">\nabla f(P)=(3,\ 5,\ 2)</span>. <strong>(8p)</strong></p>
-<p><strong>(a)</strong> <span class="mx">\vec{PQ}=(2,1,-2)</span>, <span class="mx">|\vec{PQ}|=3</span>, <span class="mx">\vec u=\frac13(2,1,-2)</span>: <span class="mx">\ D_{\vec u}f(P)=\frac{6+5-4}3=</span> <span class="ans"><span class="mx">\frac73</span></span>. <strong>(6p)</strong></p>
-<p><strong>(b)</strong> Largest value <span class="mx">|\nabla f(P)|=\sqrt{9+25+4}=</span> <span class="ans"><span class="mx">\sqrt{38}</span></span>, in the direction <span class="ans"><span class="mx">\frac1{\sqrt{38}}(3,5,2)</span></span>. <strong>(5p)</strong></p>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Tek bir <span class="mx">\nabla f(P)</span> hesabı (a) ile (c)'yi birlikte çözüyor: birim vektör ve normal. Bu yüzden gradyanı iki kez kontrol et. (b)'nin ikinci yarısında bileşenlere açma, özdeşliği kullan.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Gradient <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle f_x=2xz-y,\quad f_y=3y^2z-x,\quad f_z=x^2+y^3</span></p>
+<p><span class="mx">\displaystyle P(1,1,2):\ \nabla f=(4-1,\ 6-1,\ 1+1)=(3,5,2)</span></p>
+</div>
+<b>Adım 2 — (a) Unit vector <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle |\nabla f(P)|=\sqrt{9+25+4}=\sqrt{38}</span></p>
+<p><span class="mx">\displaystyle \vec u=\frac1{\sqrt{38}}(3,5,2)</span></p><p class="ger">← vektörü uzunluğuna böl</p>
+</div>
+<b>Adım 3 — (b) Laplacian <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle f_{xx}=2z,\quad f_{yy}=6yz,\quad f_{zz}=0</span></p><p class="ger">← <span class="mx">f_z</span> içinde <span class="mx">z</span> yok</p>
+<p><span class="mx">\displaystyle \nabla^2f(P)=2z+6yz=4+12=16</span></p>
+</div>
+<b>Adım 4 — (b) The curl <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\vec V)=f\operatorname{rot}\vec V+\nabla f\wedge\vec V</span></p><p class="ger">← <span class="mx">\vec V=\nabla f</span> koy</p>
+<p><span class="mx">\displaystyle \operatorname{rot}(f\nabla f)=f\operatorname{rot}(\nabla f)+\nabla f\wedge\nabla f=\vec0+\vec0</span></p><p class="ger">← gradyanın rotasyoneli <span class="mx">\vec0</span>; bir vektörün kendisiyle vektörel çarpımı <span class="mx">\vec0</span></p>
+</div></div>
 <p><strong>(c)</strong> The level surface is <span class="mx">f=f(P)=2+2-1=3</span>; the gradient is normal to it: <span class="mx">3(x-1)+5(y-1)+2(z-2)=0</span>:</p><span class="ansbox"><span class="mx">3x+5y+2z=12</span></span> <strong>(6p)</strong></div>
 </div></details></section>

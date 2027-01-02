@@ -1,0 +1,38 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · sağ taraf sıfır değil</span></div>
+<p>Find a solution of <span class="mx">y''+xy=2</span> of the form <span class="mx">y=\sum_{n=0}^{\infty}c_nx^n</span>. Compute at least the first five nonzero terms.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf1-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Denklem homojen değil: sağdaki <span class="mx">2</span> yalnız <span class="mx">x^0</span> teriminin katsayısıdır. Bu yüzden <span class="mx">n=0</span> denklemi ayrı yazılır, geri kalanlarda sağ taraf <span class="mx">0</span>'dır.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(1p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=1</span></p><p class="ger">← hiç sıfır olmaz: her nokta adi, seri bütün <span class="mx">x</span>'ler için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\qquad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}+\sum_{n=0}^{\infty}c_nx^{n+1}=2</span></p><p class="ger">← <span class="mx">x\cdot x^n=x^{n+1}</span></p>
+</div>
+<b>Adım 3 — Shift both sums to <span class="mx">x^n</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}c_nx^{n+1}=\sum_{n=1}^{\infty}c_{n-1}x^n</span></p><p class="ger">← <span class="mx">n\to n-1</span>; bu toplam <span class="mx">n=1</span>'den başlar</p>
+</div>
+<b>Adım 4 — Separate <span class="mx">n=0</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 2c_2+\sum_{n=1}^{\infty}\Big[(n+2)(n+1)c_{n+2}+c_{n-1}\Big]x^n=2</span></p><p class="ger">← birinci toplamın <span class="mx">n=0</span> terimi <span class="mx">2\cdot1\cdot c_2</span></p>
+</div>
+<b>Adım 5 — Compare coefficients <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x^0:\quad 2c_2=2\ \Rightarrow\ c_2=1</span></p><p class="ger">← sağdaki <span class="mx">2</span> yalnız burada kullanılır</p>
+<p><span class="mx">\displaystyle x^n\ (n\ge1):\quad (n+2)(n+1)c_{n+2}+c_{n-1}=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=-\frac{c_{n-1}}{(n+2)(n+1)},\qquad n\ge1</span></p>
+</div>
+<b>Adım 6 — Coefficients <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle n=1:\quad c_3=-\frac{c_0}{3\cdot2}=-\frac{c_0}{6}</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=-\frac{c_1}{4\cdot3}=-\frac{c_1}{12}</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=-\frac{c_2}{5\cdot4}=-\frac1{20}</span></p><p class="ger">← <span class="mx">c_2=1</span></p>
+<p><span class="mx">\displaystyle n=4:\quad c_6=-\frac{c_3}{6\cdot5}=\frac{c_0}{180}</span></p><p class="ger">← <span class="mx">-\frac1{30}\cdot\left(-\frac{c_0}6\right)</span></p>
+<p><span class="mx">\displaystyle n=5:\quad c_7=-\frac{c_4}{7\cdot6}=\frac{c_1}{504}</span></p>
+</div>
+<b>Adım 7 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+x^2-\frac{c_0}6x^3-\frac{c_1}{12}x^4-\frac1{20}x^5+\frac{c_0}{180}x^6+\cdots</span></p><p class="ger">← <span class="mx">c_0</span>'lılar, <span class="mx">c_1</span>'liler ve sabitliler olarak grupla</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1-\frac{x^3}{6}+\frac{x^6}{180}-\cdots\Big)+c_1\Big(x-\frac{x^4}{12}+\frac{x^7}{504}-\cdots\Big)+\Big(x^2-\frac{x^5}{20}+\cdots\Big)</span></span></p>
+<p class="trn"><strong>Dikkat.</strong> Son parantez <span class="mx">y_p</span>'dir: homojen olmayan denklemin özel çözümü. İlk iki parantez <span class="mx">y''+xy=0</span>'ın çözümleridir.</p></div>
+</div>

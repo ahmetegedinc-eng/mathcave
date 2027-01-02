@@ -1,0 +1,31 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler + parametrelerin değişimi</span></div>
+<p>Find the general solution of <span class="mx">x\dfrac{d^2y}{dx^2}+\dfrac{dy}{dx}+\dfrac yx=\dfrac1{x\sin(\ln x)}</span>, <span class="mx">x\gt0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf5-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> ile çarpınca Cauchy–Euler denklemi olur. <span class="mx">x=e^t</span> dönüşümünden sonra sağ taraf <span class="mx">\frac1{\sin t}</span>: UC değil, parametrelerin değişimi.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+xy'+y=\frac1{\sin(\ln x)}</span></p><p class="ger">← iki taraf <span class="mx">x</span> ile çarpıldı</p>
+</div>
+<b>Adım 2 — Change of variable <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t,\ t=\ln x:\quad xy'=\frac{dy}{dt},\qquad x^2y''=\frac{d^2y}{dt^2}-\frac{dy}{dt}</span></p>
+<p><span class="mx">\displaystyle \frac{d^2y}{dt^2}-\frac{dy}{dt}+\frac{dy}{dt}+y=\frac1{\sin t}\ \Rightarrow\ \frac{d^2y}{dt^2}+y=\frac1{\sin t}</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+1=0,\ m=\pm i:\quad y_c=c_1\cos t+c_2\sin t</span></p>
+</div>
+<b>Adım 4 — System <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'\cos t+v_2'\sin t=0</span></p>
+<p><span class="mx">\displaystyle -v_1'\sin t+v_2'\cos t=\frac1{\sin t}</span></p>
+<p><span class="mx">\displaystyle W=\begin{vmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{vmatrix}=\cos^2t+\sin^2t=1</span></p>
+</div>
+<b>Adım 5 — Cramer's rule <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'=\begin{vmatrix}0&amp;\sin t\\ \frac1{\sin t}&amp;\cos t\end{vmatrix}=0-\sin t\cdot\frac1{\sin t}=-1\ \Rightarrow\ v_1=-t</span></p><p class="ger">← eksi işaretine dikkat</p>
+<p><span class="mx">\displaystyle v_2'=\begin{vmatrix}\cos t&amp;0\\-\sin t&amp;\frac1{\sin t}\end{vmatrix}=\frac{\cos t}{\sin t}\ \Rightarrow\ v_2=\ln|\sin t|</span></p>
+</div>
+<b>Adım 6 — Solution in <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=-t\cos t+\sin t\,\ln|\sin t|</span></p>
+<p><span class="mx">\displaystyle t=\ln x</span></p><p class="ger">← geri dön</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1\cos(\ln x)+c_2\sin(\ln x)-\ln x\,\cos(\ln x)+\sin(\ln x)\,\ln|\sin(\ln x)|</span></span></p></div>
+</div>

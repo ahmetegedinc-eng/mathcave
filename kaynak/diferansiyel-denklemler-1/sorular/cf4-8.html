@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Parametrelerin değişimi · arctan</span></div>
+<p>Find the general solution of <span class="mx">y''-2y'+y=\dfrac{e^x}{1+x^2}</span> by variation of parameters.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-8-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çift kök <span class="mx">m=1</span>. Üsteller sadeleşince iki kolay integral kalır: <span class="mx">\arctan</span> ve <span class="mx">\ln</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (m-1)^2=0,\qquad y_c=(c_1+c_2x)e^x</span></p>
+</div>
+<b>Adım 2 — System <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'xe^x=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'(1+x)e^x=\frac{e^x}{1+x^2}</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad v_1'+(1+x)v_2'=\frac1{1+x^2}</span></p>
+</div>
+<b>Adım 3 — Solve <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\frac1{1+x^2},\qquad v_1'=-\frac x{1+x^2}</span></p><p class="ger">← çıkar, sonra birinciye koy</p>
+</div>
+<b>Adım 4 — Integrate <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\arctan x</span></p>
+<p><span class="mx">\displaystyle v_1=-\frac12\int\frac{2x}{1+x^2}dx=-\frac12\ln(1+x^2)</span></p><p class="ger">← pay, paydanın türevinin yarısı; <span class="mx">1+x^2\gt0</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=v_1e^x+v_2xe^x=e^x\Big(x\arctan x-\frac12\ln(1+x^2)\Big)</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=(c_1+c_2x)e^x+e^x\Big(x\arctan x-\frac12\ln(1+x^2)\Big)</span></span></p></div>
+</div>

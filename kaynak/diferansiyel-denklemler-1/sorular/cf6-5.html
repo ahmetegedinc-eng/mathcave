@@ -1,0 +1,27 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Riccati · özel çözümü bulma</span></div>
+<p>The equation <span class="mx">y'+y^2=\dfrac2{x^2}</span> has a particular solution <span class="mx">y_1=\dfrac Ax</span>. Find the values of <span class="mx">A</span>. Using the largest of them, solve the equation by the substitution <span class="mx">y=y_1+u(x)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf6-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Önce <span class="mx">A</span>'yı yerine koyarak bul. <span class="mx">y=y_1+u</span> koyunca <span class="mx">u</span> için Bernoulli denklemi (<span class="mx">n=2</span>) çıkar, <span class="mx">z=\frac1u</span> onu lineer yapar.</p></div>
+<div class="steps alt"><b>Adım 1 — Find <span class="mx">A</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_1'=-\frac A{x^2}:\quad -\frac A{x^2}+\frac{A^2}{x^2}=\frac2{x^2}</span></p>
+<p><span class="mx">\displaystyle A^2-A-2=(A-2)(A+1)=0\ \Rightarrow\ A=2\ \text{or}\ A=-1</span></p><p class="ger">← büyüğü: <span class="mx">A=2</span></p>
+</div>
+<b>Adım 2 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\frac2x+u,\qquad y'=-\frac2{x^2}+u'</span></p>
+<p><span class="mx">\displaystyle -\frac2{x^2}+u'+\frac4{x^2}+\frac{4u}x+u^2=\frac2{x^2}\ \Rightarrow\ u'+\frac4xu=-u^2</span></p><p class="ger">← <span class="mx">\frac1{x^2}</span>'li terimler gider</p>
+</div>
+<b>Adım 3 — Bernoulli to linear <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle z=\frac1u,\quad z'=-\frac{u'}{u^2}</span></p>
+<p><span class="mx">\displaystyle \frac{u'}{u^2}+\frac4x\cdot\frac1u=-1\ \Rightarrow\ -z'+\frac4xz=-1\ \Rightarrow\ z'-\frac4xz=1</span></p>
+</div>
+<b>Adım 4 — Solve <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \lambda=e^{-\int\frac4xdx}=x^{-4}</span></p>
+<p><span class="mx">\displaystyle (x^{-4}z)'=x^{-4}\ \Rightarrow\ x^{-4}z=-\frac{x^{-3}}3+c\ \Rightarrow\ z=cx^4-\frac x3</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">y</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle u=\frac1z=\frac3{3cx^4-x}</span></p><p class="ger">← <span class="mx">k=3c</span> de</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=\frac2x+\frac3{kx^4-x}\qquad\Big(\text{and }y=\frac2x\Big)</span></span></p></div>
+</div>

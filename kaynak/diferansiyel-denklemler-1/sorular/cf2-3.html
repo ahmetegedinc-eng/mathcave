@@ -1,0 +1,36 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · parçalı fonksiyon (tanımla) + başlangıç değer problemi</span></div>
+<p><strong>(a)</strong> Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\le1\\1,&amp;t\gt1\end{cases}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y'+2y=e^t</span>, <span class="mx">y(0)=1</span> by the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf2-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İntegrali fonksiyonun kural değiştirdiği <span class="mx">t=1</span>'de ikiye böl. İlk parçada kısmi integrasyon, ikincide limit var. (b) Birinci mertebe: dönüştür, <span class="mx">Y</span>'yi çek, basit kesirlere ayır.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Split the integral <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^\infty e^{-st}f(t)\,dt=\int_0^1te^{-st}\,dt+\int_1^\infty e^{-st}\,dt</span></p><p class="ger">← <span class="mx">0\le t\le1</span>'de <span class="mx">f=t</span>, <span class="mx">t\gt1</span>'de <span class="mx">f=1</span></p>
+</div>
+<b>Adım 2 — (a) First integral, by parts <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle u=t,\ dv=e^{-st}dt\ \Rightarrow\ du=dt,\ v=-\frac1se^{-st}</span></p>
+<p><span class="mx">\displaystyle \int_0^1te^{-st}dt=\Big[-\frac tse^{-st}\Big]_0^1+\frac1s\int_0^1e^{-st}dt</span></p>
+<p><span class="mx">\displaystyle =-\frac{e^{-s}}s+\frac1s\Big[-\frac1se^{-st}\Big]_0^1=-\frac{e^{-s}}s-\frac{e^{-s}}{s^2}+\frac1{s^2}</span></p><p class="ger">← alt sınırda <span class="mx">-\left(-\frac1{s^2}\right)=+\frac1{s^2}</span></p>
+</div>
+<b>Adım 3 — (a) Second integral <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_1^\infty e^{-st}dt=\lim_{b\to\infty}\Big[-\frac1se^{-st}\Big]_1^b=0+\frac{e^{-s}}s</span></p><p class="ger">← <span class="mx">s\gt0</span> için <span class="mx">e^{-sb}\to0</span></p>
+</div>
+<b>Adım 4 — (a) Add <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\frac1{s^2}-\frac{e^{-s}}{s^2}=\frac{1-e^{-s}}{s^2},\qquad s\gt0</span></p><p class="ger">← <span class="mx">\pm\frac{e^{-s}}s</span> birbirini götürür</p>
+</div>
+<b>Adım 5 — (b) Transform <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[sY-y(0)\big]+2Y=\frac1{s-1}</span></p><p class="ger">← <span class="mx">\mathcal L\{e^t\}=\frac1{s-1}</span></p>
+<p><span class="mx">\displaystyle (s+2)Y=\frac1{s-1}+1=\frac{s}{s-1}</span></p><p class="ger">← <span class="mx">y(0)=1</span>; <span class="mx">\frac{1+(s-1)}{s-1}=\frac s{s-1}</span></p>
+<p><span class="mx">\displaystyle Y=\frac{s}{(s-1)(s+2)}</span></p>
+</div>
+<b>Adım 6 — (b) Partial fractions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{s}{(s-1)(s+2)}=\frac A{s-1}+\frac B{s+2}\ \Rightarrow\ s=A(s+2)+B(s-1)</span></p>
+<p><span class="mx">\displaystyle s=1:\quad 1=3A\ \Rightarrow\ A=\frac13</span></p><p class="ger">← <span class="mx">B</span>'nin çarpanı <span class="mx">0</span> olur</p>
+<p><span class="mx">\displaystyle s=-2:\quad -2=-3B\ \Rightarrow\ B=\frac23</span></p>
+</div>
+<b>Adım 7 — (b) Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\frac13\mathcal L^{-1}\Big\{\frac1{s-1}\Big\}+\frac23\mathcal L^{-1}\Big\{\frac1{s+2}\Big\}=\frac13e^t+\frac23e^{-2t}</span></p>
+<p><span class="mx">\displaystyle y(0)=\frac13+\frac23=1</span></p><p class="ger">← başlangıç koşulu ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{1-e^{-s}}{s^2}\ (s\gt0)\qquad\text{(b)}\ y=\frac13e^t+\frac23e^{-2t}</span></span></p></div>
+</div>

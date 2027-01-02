@@ -1,0 +1,28 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Teori · Wronskian ile lineer bağımsızlık</span></div>
+<p>Let <span class="mx">a_0,a_1,a_2</span> be continuous on <span class="mx">a\le x\le b</span> with <span class="mx">a_0(x)\neq0</span> there, and let <span class="mx">f_1,f_2</span> be linearly independent solutions of <span class="mx">a_0(x)y''+a_1(x)y'+a_2(x)y=0</span>. Let <span class="mx">A_1,A_2,B_1,B_2</span> be constants with <span class="mx">A_1B_2-A_2B_1\neq0</span>. Show that the solutions <span class="mx">A_1f_1+A_2f_2</span> and <span class="mx">B_1f_1+B_2f_2</span> are also linearly independent on <span class="mx">a\le x\le b</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-9-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Çözümler için bağımsızlık <span class="mx">\iff</span> Wronskian <span class="mx">\neq0</span>. Yeni Wronskian'ın, eskisinin <span class="mx">(A_1B_2-A_2B_1)</span> katı olduğunu göster.</p></div>
+<div class="steps alt"><b>Adım 1 — They are solutions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle u=A_1f_1+A_2f_2,\qquad v=B_1f_1+B_2f_2</span></p><p class="ger">← lineer homojen denklemin çözümlerinin lineer birleşimi de çözümdür</p>
+</div>
+<b>Adım 2 — Wronskian of <span class="mx">f_1,f_2</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle W(f_1,f_2)=f_1f_2'-f_1'f_2\neq0\ \text{on }[a,b]</span></p><p class="ger">← <span class="mx">f_1,f_2</span> bağımsız çözümler</p>
+</div>
+<b>Adım 3 — Wronskian of <span class="mx">u,v</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle W(u,v)=uv'-u'v</span></p>
+<p><span class="mx">\displaystyle =(A_1f_1+A_2f_2)(B_1f_1'+B_2f_2')-(A_1f_1'+A_2f_2')(B_1f_1+B_2f_2)</span></p>
+</div>
+<b>Adım 4 — Expand <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle =A_1B_1f_1f_1'+A_1B_2f_1f_2'+A_2B_1f_2f_1'+A_2B_2f_2f_2'-A_1B_1f_1'f_1-A_1B_2f_1'f_2-A_2B_1f_2'f_1-A_2B_2f_2'f_2</span></p>
+<p><span class="mx">\displaystyle =A_1B_2(f_1f_2'-f_1'f_2)-A_2B_1(f_1f_2'-f_1'f_2)</span></p><p class="ger">← <span class="mx">A_1B_1</span> ve <span class="mx">A_2B_2</span>'li terimler birbirini götürür</p>
+</div>
+<b>Adım 5 — Factor <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle W(u,v)=(A_1B_2-A_2B_1)\,W(f_1,f_2)</span></p>
+</div>
+<b>Adım 6 — Conclusion <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle A_1B_2-A_2B_1\neq0,\ W(f_1,f_2)\neq0\ \Rightarrow\ W(u,v)\neq0</span></p><p class="ger">← iki sıfırdan farklı sayının çarpımı; Wronskian teoreminden <span class="mx">u,v</span> bağımsız <span class="mx">\blacksquare</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle W(A_1f_1+A_2f_2,\ B_1f_1+B_2f_2)=(A_1B_2-A_2B_1)\,W(f_1,f_2)\neq0</span></span></p></div>
+</div>

@@ -1,0 +1,106 @@
+<section class="sheet test" id="cf5"><div class="tab th">Çıkmış Final</div>
+<h2 class="title tt">Çıkmış Final Soruları 5 · Cauchy–Euler Equations</h2>
+<div class="exam-head">4 soru · her biri 25 puan · Çözümler adım adım, puanlarıyla</div>
+<div class="q vq" id="cf5-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler + parametrelerin değişimi</span><a class="goto" href="#cf5-s1">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">x\dfrac{d^2y}{dx^2}+\dfrac{dy}{dx}+\dfrac yx=\dfrac1{x\sin(\ln x)}</span>, <span class="mx">x\gt0</span>.</p></div>
+<div class="q vq" id="cf5-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Cauchy–Euler + UC · iki ayrı çakışma</span><a class="goto" href="#cf5-s2">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">xy''+2y'=\dfrac{4\ln x}{x^2}+\dfrac{3\ln x}{x}</span>, <span class="mx">x\gt0</span>.</p></div>
+<div class="q vq" id="cf5-q3"><div class="qhead"><span class="qn">3</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler · iki yolla</span><a class="goto" href="#cf5-s3">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">x^3y''+2x^2y'=-1</span>, <span class="mx">x\gt0</span>.</p></div>
+<div class="q vq" id="cf5-q4"><div class="qhead"><span class="qn">4</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler + UC · süperpozisyon</span><a class="goto" href="#cf5-s4">çözüme git ↓</a></div><p>Find the general solution of <span class="mx">x^2y''-2xy'+2y=3x^2+\ln x</span>, <span class="mx">x\gt0</span>.</p></div>
+<details class="key"><summary>Çözümler — Çıkmış Final Soruları 5 · Cauchy–Euler Equations</summary><div class="inner">
+<div class="sol" id="cf5-s1"><a class="goto" href="#cf5-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> ile çarpınca Cauchy–Euler denklemi olur. <span class="mx">x=e^t</span> dönüşümünden sonra sağ taraf <span class="mx">\frac1{\sin t}</span>: UC değil, parametrelerin değişimi.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+xy'+y=\frac1{\sin(\ln x)}</span></p><p class="ger">← iki taraf <span class="mx">x</span> ile çarpıldı</p>
+</div>
+<b>Adım 2 — Change of variable <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t,\ t=\ln x:\quad xy'=\frac{dy}{dt},\qquad x^2y''=\frac{d^2y}{dt^2}-\frac{dy}{dt}</span></p>
+<p><span class="mx">\displaystyle \frac{d^2y}{dt^2}-\frac{dy}{dt}+\frac{dy}{dt}+y=\frac1{\sin t}\ \Rightarrow\ \frac{d^2y}{dt^2}+y=\frac1{\sin t}</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+1=0,\ m=\pm i:\quad y_c=c_1\cos t+c_2\sin t</span></p>
+</div>
+<b>Adım 4 — System <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'\cos t+v_2'\sin t=0</span></p>
+<p><span class="mx">\displaystyle -v_1'\sin t+v_2'\cos t=\frac1{\sin t}</span></p>
+<p><span class="mx">\displaystyle W=\begin{vmatrix}\cos t&amp;\sin t\\-\sin t&amp;\cos t\end{vmatrix}=\cos^2t+\sin^2t=1</span></p>
+</div>
+<b>Adım 5 — Cramer's rule <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'=\begin{vmatrix}0&amp;\sin t\\ \frac1{\sin t}&amp;\cos t\end{vmatrix}=0-\sin t\cdot\frac1{\sin t}=-1\ \Rightarrow\ v_1=-t</span></p><p class="ger">← eksi işaretine dikkat</p>
+<p><span class="mx">\displaystyle v_2'=\begin{vmatrix}\cos t&amp;0\\-\sin t&amp;\frac1{\sin t}\end{vmatrix}=\frac{\cos t}{\sin t}\ \Rightarrow\ v_2=\ln|\sin t|</span></p>
+</div>
+<b>Adım 6 — Solution in <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=-t\cos t+\sin t\,\ln|\sin t|</span></p>
+<p><span class="mx">\displaystyle t=\ln x</span></p><p class="ger">← geri dön</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1\cos(\ln x)+c_2\sin(\ln x)-\ln x\,\cos(\ln x)+\sin(\ln x)\,\ln|\sin(\ln x)|</span></span></p></div>
+
+<div class="sol" id="cf5-s2"><a class="goto" href="#cf5-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span> ile çarp, <span class="mx">x=e^t</span> koy: sağ taraf <span class="mx">4te^{-t}+3t</span> olur. İki parça da köklerle (<span class="mx">0</span> ve <span class="mx">-1</span>) çakışır; süperpozisyonla ayrı ayrı çöz.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+2xy'=\frac{4\ln x}x+3\ln x</span></p>
+</div>
+<b>Adım 2 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t:\quad (\ddot y-\dot y)+2\dot y=4te^{-t}+3t</span></p><p class="ger">← <span class="mx">\ln x=t</span>, <span class="mx">\frac1x=e^{-t}</span>; nokta <span class="mx">=\frac{d}{dt}</span></p>
+<p><span class="mx">\displaystyle \ddot y+\dot y=4te^{-t}+3t</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+m=m(m+1)=0,\qquad y_c=c_1+c_2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Part 1: <span class="mx">4te^{-t}</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=(at^2+bt)e^{-t}</span></p><p class="ger">← küme <span class="mx">\{te^{-t},e^{-t}\}</span>; <span class="mx">e^{-t}</span> çözüm olduğu için <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle u=at^2+bt:\quad \dot y_{p1}=(\dot u-u)e^{-t},\quad \ddot y_{p1}=(\ddot u-2\dot u+u)e^{-t}</span></p>
+<p><span class="mx">\displaystyle \ddot y_{p1}+\dot y_{p1}=(\ddot u-\dot u)e^{-t}=4te^{-t}</span></p>
+<p><span class="mx">\displaystyle 2a-(2at+b)=4t\ \Rightarrow\ a=-2,\ b=2a=-4</span></p>
+</div>
+<b>Adım 5 — Part 2: <span class="mx">3t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=At^2+Bt</span></p><p class="ger">← küme <span class="mx">\{t,1\}</span>; <span class="mx">1</span> çözüm olduğu için <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle 2A+2At+B=3t\ \Rightarrow\ A=\frac32,\ B=-2A=-3</span></p>
+</div>
+<b>Adım 6 — Back to <span class="mx">x</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-t}-(2t^2+4t)e^{-t}+\frac32t^2-3t</span></p><p class="ger">← <span class="mx">t=\ln x</span>, <span class="mx">e^{-t}=\frac1x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1+\frac{c_2}x-\frac{2(\ln x)^2+4\ln x}x+\frac32(\ln x)^2-3\ln x</span></span></p></div>
+
+<div class="sol" id="cf5-s3"><a class="goto" href="#cf5-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x</span>'e bölünce Cauchy–Euler. Aynı zamanda <span class="mx">y</span> eksik: <span class="mx">y'=p</span> ile de çözülür. İkinci yol iyi bir denetimdir.</p></div>
+<div class="steps alt"><b>Adım 1 — Cauchy–Euler form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x^2y''+2xy'=-\frac1x</span></p><p class="ger">← <span class="mx">x</span>'e bölündü</p>
+</div>
+<b>Adım 2 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x=e^t:\quad (\ddot y-\dot y)+2\dot y=-e^{-t}\ \Rightarrow\ \ddot y+\dot y=-e^{-t}</span></p>
+</div>
+<b>Adım 3 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m(m+1)=0,\qquad y_c=c_1+c_2e^{-t}</span></p>
+</div>
+<b>Adım 4 — Particular solution <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=Kte^{-t}</span></p><p class="ger">← <span class="mx">e^{-t}</span> çözüm: <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle \dot y_p=K(1-t)e^{-t},\qquad \ddot y_p=K(t-2)e^{-t}</span></p>
+<p><span class="mx">\displaystyle K\big[(t-2)+(1-t)\big]e^{-t}=-Ke^{-t}=-e^{-t}\ \Rightarrow\ K=1</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1+c_2e^{-t}+te^{-t}=c_1+\frac{c_2}x+\frac{\ln x}x</span></p>
+</div>
+<b>Adım 6 — Second way: <span class="mx">y</span> is missing <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p:\quad x^2p'+2xp=(x^2p)'=-\frac1x</span></p><p class="ger">← sol taraf çarpımın türevi</p>
+<p><span class="mx">\displaystyle x^2p=-\ln x+k\ \Rightarrow\ y'=\frac{k-\ln x}{x^2}</span></p><p class="ger">← <span class="mx">\left(\frac{\ln x}x\right)'=\frac{1-\ln x}{x^2}</span> olduğundan aynı aile ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1+\frac{c_2}{x}+\frac{\ln x}{x}</span></span></p></div>
+
+<div class="sol" id="cf5-s4"><a class="goto" href="#cf5-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x=e^t</span>: sağ taraf <span class="mx">3e^{2t}+t</span>. <span class="mx">e^{2t}</span> kökle çakışır, <span class="mx">t</span> çakışmaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (\ddot y-\dot y)-2\dot y+2y=3e^{2t}+t\ \Rightarrow\ \ddot y-3\dot y+2y=3e^{2t}+t</span></p><p class="ger">← <span class="mx">x^2=e^{2t}</span>, <span class="mx">\ln x=t</span></p>
+</div>
+<b>Adım 2 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-3m+2=(m-1)(m-2)=0,\qquad y_c=c_1e^t+c_2e^{2t}</span></p>
+</div>
+<b>Adım 3 — Part 1: <span class="mx">3e^{2t}</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=Ate^{2t}</span></p><p class="ger">← <span class="mx">e^{2t}</span> çözüm: <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle \dot y_{p1}=A(1+2t)e^{2t},\qquad \ddot y_{p1}=A(4+4t)e^{2t}</span></p>
+<p><span class="mx">\displaystyle A\big[4+4t-3-6t+2t\big]e^{2t}=Ae^{2t}=3e^{2t}\ \Rightarrow\ A=3</span></p>
+</div>
+<b>Adım 4 — Part 2: <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=Bt+C:\quad 0-3B+2Bt+2C=t</span></p>
+<p><span class="mx">\displaystyle 2B=1\Rightarrow B=\frac12,\qquad 2C=3B\Rightarrow C=\frac34</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1e^t+c_2e^{2t}+3te^{2t}+\frac12t+\frac34</span></p><p class="ger">← <span class="mx">e^t=x</span>, <span class="mx">e^{2t}=x^2</span>, <span class="mx">t=\ln x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1x+c_2x^2+3x^2\ln x+\frac12\ln x+\frac34</span></span></p></div>
+
+</div></details></section>

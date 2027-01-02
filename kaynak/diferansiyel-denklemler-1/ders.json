@@ -485,6 +485,48 @@
       "eklendi": "2026-12-28"
     },
     {
+      "id": "cf1",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "cf2",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "cf3",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "cf4",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "cf5",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "cf6",
+      "bolum": "testler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
       "id": "p2016",
       "bolum": "vizeler",
       "sinav": "1v",
@@ -565,6 +607,34 @@
       "sinav": "2v",
       "gizli": false,
       "eklendi": "2026-12-10"
+    },
+    {
+      "id": "fd1",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "fd2",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "fd3",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
+    },
+    {
+      "id": "fd4",
+      "bolum": "vizeler",
+      "sinav": "final",
+      "gizli": false,
+      "eklendi": "2027-01-02"
     },
     {
       "id": "cheat",

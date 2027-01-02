@@ -1,0 +1,33 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Sistem · yok etme, trigonometrik sağ taraf</span></div>
+<p>Solve the system <span class="mx">\dfrac{dy}{dt}+y-x=-\sin2t</span>, <span class="mx">\ \dfrac{dx}{dt}+2y-x=0</span> by the elimination method.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf3-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>İkinci denklemin sağı <span class="mx">0</span>: <span class="mx">y=\frac12(x-x')</span>. İkinciyi türevle, <span class="mx">y'</span> ve <span class="mx">y</span>'yi yerine koy; <span class="mx">x</span> için sabit katsayılı denklem çıkar.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the second equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''+2y'-x'=0</span></p>
+</div>
+<b>Adım 2 — Replace <span class="mx">y'</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=x-y-\sin2t</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle x''+2x-2y-2\sin2t-x'=0</span></p>
+</div>
+<b>Adım 3 — Replace <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle 2y=x-x'</span></p><p class="ger">← ikinci denklem</p>
+<p><span class="mx">\displaystyle x''+2x-(x-x')-2\sin2t-x'=0\ \Rightarrow\ x''+x=2\sin2t</span></p><p class="ger">← <span class="mx">+x'</span> ile <span class="mx">-x'</span> sadeleşir</p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">x</span> <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+1=0\ \Rightarrow\ m=\pm i,\quad x_c=c_1\cos t+c_2\sin t</span></p>
+<p><span class="mx">\displaystyle x_p=A\cos2t+B\sin2t</span></p><p class="ger">← <span class="mx">\pm2i</span> kök değil: değişiklik gerekmez</p>
+<p><span class="mx">\displaystyle x_p''=-4A\cos2t-4B\sin2t</span></p>
+<p><span class="mx">\displaystyle x_p''+x_p=-3A\cos2t-3B\sin2t=2\sin2t\ \Rightarrow\ A=0,\ B=-\frac23</span></p>
+<p><span class="mx">\displaystyle x=c_1\cos t+c_2\sin t-\frac23\sin2t</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=-c_1\sin t+c_2\cos t-\frac43\cos2t</span></p>
+<p><span class="mx">\displaystyle y=\frac12(x-x')=\frac12(c_1-c_2)\cos t+\frac12(c_1+c_2)\sin t-\frac13\sin2t+\frac23\cos2t</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y'+y-x=-\sin2t</span></p><p class="ger">← <span class="mx">\cos2t</span>: <span class="mx">-\frac23+\frac23=0</span>; <span class="mx">\sin2t</span>: <span class="mx">-\frac43-\frac13+\frac23=-1</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \begin{aligned}x&amp;=c_1\cos t+c_2\sin t-\tfrac23\sin2t\\ y&amp;=\tfrac12(c_1-c_2)\cos t+\tfrac12(c_1+c_2)\sin t-\tfrac13\sin2t+\tfrac23\cos2t\end{aligned}</span></span></p></div>
+</div>

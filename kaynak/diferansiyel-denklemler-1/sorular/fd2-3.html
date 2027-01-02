@@ -1,0 +1,34 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · determinant yöntemi, çakışma</span></div>
+<p>Solve the system <span class="mx">x'=x-y</span>, <span class="mx">\ y'=x+3y+2e^{2t}</span> by the determinant method. How many arbitrary constants must the general solution have, and why?</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd2-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Operatör biçimine geçerken bütün <span class="mx">x,y</span>'leri sola al. Determinantın <span class="mx">D</span>'ye göre derecesi sabit sayısını verir. <span class="mx">e^{2t}</span> çift kökle çakışıyor: <span class="mx">t^2</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Operator form <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (D-1)x+y=0</span></p>
+<p><span class="mx">\displaystyle -x+(D-3)y=2e^{2t}</span></p>
+</div>
+<b>Adım 2 — Determinant and number of constants <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta=\begin{vmatrix}D-1&amp;1\\-1&amp;D-3\end{vmatrix}=(D-1)(D-3)+1=D^2-4D+4=(D-2)^2</span></p>
+<p><span class="mx">\displaystyle \text{degree }2\ \Rightarrow\ \text{two constants}</span></p>
+</div>
+<b>Adım 3 — Equation for <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Delta x=\begin{vmatrix}0&amp;1\\2e^{2t}&amp;D-3\end{vmatrix}=(D-3)(0)-2e^{2t}=-2e^{2t}</span></p>
+<p><span class="mx">\displaystyle (D-2)^2x=-2e^{2t}</span></p>
+</div>
+<b>Adım 4 — Solve for <span class="mx">x</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x_c=(c_1+c_2t)e^{2t}</span></p>
+<p><span class="mx">\displaystyle x_p=At^2e^{2t}</span></p><p class="ger">← <span class="mx">e^{2t}</span> ve <span class="mx">te^{2t}</span> çözüm: <span class="mx">t^2</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle (D-2)^2(ue^{2t})=u''e^{2t}:\quad 2A=-2\ \Rightarrow\ A=-1</span></p>
+<p><span class="mx">\displaystyle x=(c_1+c_2t-t^2)e^{2t}</span></p>
+</div>
+<b>Adım 5 — Find <span class="mx">y</span> from the first equation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=x-x'</span></p><p class="ger">← <span class="mx">x'=x-y</span>; <span class="mx">y</span> için yeniden sabit üretme</p>
+<p><span class="mx">\displaystyle x'=(c_2-2t)e^{2t}+2(c_1+c_2t-t^2)e^{2t}</span></p>
+<p><span class="mx">\displaystyle y=\big(-c_1-c_2-c_2t+2t+t^2\big)e^{2t}</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y'-x-3y=2e^{2t}</span></p><p class="ger">← <span class="mx">y=ve^{2t}</span>: <span class="mx">v'-v-u=(-c_2+2+2t)+(c_2-2t)=2</span> ✓ (<span class="mx">u=c_1+c_2t-t^2</span>)</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=(c_1+c_2t-t^2)e^{2t},\qquad y=\big(t^2+2t-c_1-c_2-c_2t\big)e^{2t}</span></span></p></div>
+</div>

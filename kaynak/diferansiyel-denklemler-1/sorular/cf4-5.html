@@ -1,0 +1,32 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi · değişken değiştirmeli integral</span></div>
+<p>Find the general solution of <span class="mx">y''-3y'+2y=\sin(e^{-x})</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">\sin(e^{-x})</span>'in türevleri bitmez: UC olmaz, parametrelerin değişimi (variation of parameters) gerekir. İntegrallerde <span class="mx">w=e^{-x}</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-3m+2=(m-1)(m-2)=0,\qquad y_c=c_1e^x+c_2e^{2x}</span></p>
+</div>
+<b>Adım 2 — System for <span class="mx">v_1',v_2'</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^x+v_2'e^{2x}=0</span></p>
+<p><span class="mx">\displaystyle v_1'e^x+2v_2'e^{2x}=\sin(e^{-x})</span></p><p class="ger">← <span class="mx">y''</span>'nin katsayısı <span class="mx">1</span>: <span class="mx">F=\sin(e^{-x})</span></p>
+</div>
+<b>Adım 3 — Solve the system <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'e^{2x}=\sin(e^{-x})\ \Rightarrow\ v_2'=e^{-2x}\sin(e^{-x})</span></p><p class="ger">← ikinciden birinciyi çıkar</p>
+<p><span class="mx">\displaystyle v_1'=-v_2'e^{x}=-e^{-x}\sin(e^{-x})</span></p><p class="ger">← birinci denklemden</p>
+</div>
+<b>Adım 4 — Integrate <span class="mx">v_1</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle w=e^{-x},\ dw=-e^{-x}dx:\quad v_1=\int\sin w\,dw=-\cos w=-\cos(e^{-x})</span></p>
+</div>
+<b>Adım 5 — Integrate <span class="mx">v_2</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\int e^{-x}\sin(e^{-x})\,e^{-x}dx=-\int w\sin w\,dw</span></p><p class="ger">← <span class="mx">e^{-x}dx=-dw</span></p>
+<p><span class="mx">\displaystyle \int w\sin w\,dw=-w\cos w+\int\cos w\,dw=-w\cos w+\sin w</span></p><p class="ger">← kısmi: <span class="mx">u=w</span>, <span class="mx">dv=\sin w\,dw</span></p>
+<p><span class="mx">\displaystyle v_2=w\cos w-\sin w=e^{-x}\cos(e^{-x})-\sin(e^{-x})</span></p>
+</div>
+<b>Adım 6 — Particular solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=v_1e^x+v_2e^{2x}</span></p>
+<p><span class="mx">\displaystyle =-e^x\cos(e^{-x})+e^{x}\cos(e^{-x})-e^{2x}\sin(e^{-x})</span></p><p class="ger">← <span class="mx">e^{2x}e^{-x}=e^x</span>; kosinüsler gider</p>
+<p><span class="mx">\displaystyle y_p=-e^{2x}\sin(e^{-x})</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^x+c_2e^{2x}-e^{2x}\sin(e^{-x})</span></span></p></div>
+</div>

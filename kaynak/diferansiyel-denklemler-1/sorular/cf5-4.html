@@ -1,0 +1,26 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Cauchy–Euler + UC · süperpozisyon</span></div>
+<p>Find the general solution of <span class="mx">x^2y''-2xy'+2y=3x^2+\ln x</span>, <span class="mx">x\gt0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf5-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">x=e^t</span>: sağ taraf <span class="mx">3e^{2t}+t</span>. <span class="mx">e^{2t}</span> kökle çakışır, <span class="mx">t</span> çakışmaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Change of variable <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (\ddot y-\dot y)-2\dot y+2y=3e^{2t}+t\ \Rightarrow\ \ddot y-3\dot y+2y=3e^{2t}+t</span></p><p class="ger">← <span class="mx">x^2=e^{2t}</span>, <span class="mx">\ln x=t</span></p>
+</div>
+<b>Adım 2 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-3m+2=(m-1)(m-2)=0,\qquad y_c=c_1e^t+c_2e^{2t}</span></p>
+</div>
+<b>Adım 3 — Part 1: <span class="mx">3e^{2t}</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p1}=Ate^{2t}</span></p><p class="ger">← <span class="mx">e^{2t}</span> çözüm: <span class="mx">t</span> ile çarpıldı</p>
+<p><span class="mx">\displaystyle \dot y_{p1}=A(1+2t)e^{2t},\qquad \ddot y_{p1}=A(4+4t)e^{2t}</span></p>
+<p><span class="mx">\displaystyle A\big[4+4t-3-6t+2t\big]e^{2t}=Ae^{2t}=3e^{2t}\ \Rightarrow\ A=3</span></p>
+</div>
+<b>Adım 4 — Part 2: <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y_{p2}=Bt+C:\quad 0-3B+2Bt+2C=t</span></p>
+<p><span class="mx">\displaystyle 2B=1\Rightarrow B=\frac12,\qquad 2C=3B\Rightarrow C=\frac34</span></p>
+</div>
+<b>Adım 5 — Back to <span class="mx">x</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_1e^t+c_2e^{2t}+3te^{2t}+\frac12t+\frac34</span></p><p class="ger">← <span class="mx">e^t=x</span>, <span class="mx">e^{2t}=x^2</span>, <span class="mx">t=\ln x</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1x+c_2x^2+3x^2\ln x+\frac12\ln x+\frac34</span></span></p></div>
+</div>

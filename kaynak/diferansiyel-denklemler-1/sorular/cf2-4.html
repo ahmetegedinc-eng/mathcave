@@ -1,0 +1,31 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · sadeleşen kesir</span></div>
+<p>Solve the initial value problem <span class="mx">y''-y=4\cos t-4\sin t</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf2-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Basit kesirlere geçmeden önce sadeleştir: <span class="mx">s^2-1=(s-1)(s+1)</span> ve sağ tarafın payında <span class="mx">s-1</span> var.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]-Y=4\cdot\frac{s}{s^2+1}-4\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle (s^2-1)Y=\frac{4(s-1)}{s^2+1}</span></p><p class="ger">← başlangıç değerleri <span class="mx">0</span>; paydalar ortak</p>
+</div>
+<b>Adım 2 — Solve for <span class="mx">Y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (s-1)(s+1)Y=\frac{4(s-1)}{s^2+1}</span></p>
+<p><span class="mx">\displaystyle Y=\frac4{(s+1)(s^2+1)}</span></p><p class="ger">← <span class="mx">s-1</span> sadeleşti</p>
+</div>
+<b>Adım 3 — Partial fractions <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac4{(s+1)(s^2+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+1}</span></p><p class="ger">← <span class="mx">s^2+1</span> ayrılmaz: payı birinci derece</p>
+<p><span class="mx">\displaystyle 4=A(s^2+1)+(Bs+C)(s+1)</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 4=2A\ \Rightarrow\ A=2</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-2</span></p><p class="ger">← solda <span class="mx">s^2</span> yok</p>
+<p><span class="mx">\displaystyle s^0:\quad 4=A+C\ \Rightarrow\ C=2</span></p>
+<p><span class="mx">\displaystyle s^1:\quad B+C=-2+2=0</span></p><p class="ger">← denetim ✓</p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac2{s+1}-2\cdot\frac s{s^2+1}+2\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle y=2e^{-t}-2\cos t+2\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=2-2=0,\qquad y'(0)=-2+0+2=0</span></p><p class="ger">← <span class="mx">y''-y=(2e^{-t}+2\cos t-2\sin t)-(2e^{-t}-2\cos t+2\sin t)=4\cos t-4\sin t</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=2e^{-t}-2\cos t+2\sin t</span></span></p></div>
+</div>

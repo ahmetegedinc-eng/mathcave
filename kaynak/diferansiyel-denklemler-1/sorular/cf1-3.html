@@ -1,0 +1,32 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · sadeleşen bağıntı</span></div>
+<p>Find a power series expansion about <span class="mx">x_0=0</span>, including the first five nonzero terms, of the general solution of <span class="mx">(3-x^2)y''-3xy'-y=0</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf1-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">(3-x^2)y''</span> iki toplam verir: <span class="mx">3y''</span> kaydırılır, <span class="mx">-x^2y''</span> kaydırılmaz. Katsayılar toplanınca tam kare çıkar ve bağıntı sadeleşir.</p></div>
+<div class="steps alt"><b>Adım 1 — Ordinary point <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle a_0(x)=3-x^2=0\iff x=\pm\sqrt3</span></p><p class="ger">← <span class="mx">0</span> adi nokta; seri en az <span class="mx">|x|\lt\sqrt3</span> için geçerli</p>
+</div>
+<b>Adım 2 — Substitute <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\sum_{n=0}^{\infty}c_nx^n,\quad y'=\sum_{n=1}^{\infty}nc_nx^{n-1},\quad y''=\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}</span></p>
+<p><span class="mx">\displaystyle 3\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=2}^{\infty}n(n-1)c_nx^{n}-3\sum_{n=1}^{\infty}nc_nx^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p><p class="ger">← parantez dağıtıldı, <span class="mx">x</span>'ler toplamın içine alındı</p>
+</div>
+<b>Adım 3 — Shift <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle 3\sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}3(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+</div>
+<b>Adım 4 — Recurrence relation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle 3(n+2)(n+1)c_{n+2}-\big[n(n-1)+3n+1\big]c_n=0,\qquad n\ge0</span></p><p class="ger">← <span class="mx">n=0</span> ve <span class="mx">n=1</span>'de <span class="mx">n(n-1)</span> kendiliğinden <span class="mx">0</span>: ayrı yazmaya gerek yok</p>
+<p><span class="mx">\displaystyle n(n-1)+3n+1=n^2+2n+1=(n+1)^2</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)^2}{3(n+2)(n+1)}c_n=\frac{n+1}{3(n+2)}\,c_n</span></p><p class="ger">← bir <span class="mx">(n+1)</span> sadeleşti</p>
+</div>
+<b>Adım 5 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=\frac1{3\cdot2}c_0=\frac16c_0</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=\frac2{3\cdot3}c_1=\frac29c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=\frac3{3\cdot4}c_2=\frac14\cdot\frac16c_0=\frac1{24}c_0</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=\frac4{3\cdot5}c_3=\frac4{15}\cdot\frac29c_1=\frac8{135}c_1</span></p>
+</div>
+<b>Adım 6 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+\frac16c_0x^2+\frac29c_1x^3+\frac1{24}c_0x^4+\frac8{135}c_1x^5+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}6+\frac{x^4}{24}+\cdots\Big)+c_1\Big(x+\frac{2x^3}9+\frac{8x^5}{135}+\cdots\Big)</span></span></p></div>
+</div>

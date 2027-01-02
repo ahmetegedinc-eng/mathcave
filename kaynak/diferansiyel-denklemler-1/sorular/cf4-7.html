@@ -1,0 +1,29 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Parametrelerin değişimi · kısmi integrasyon</span></div>
+<p>Solve <span class="mx">y''+2y'+y=\dfrac1{e^x}\ln x</span> by variation of parameters.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-7-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">F=e^{-x}\ln x</span>, <span class="mx">x\gt0</span>. Çift kök <span class="mx">m=-1</span>. Üstel sadeleşir, geriye <span class="mx">\int\ln x\,dx</span> ve <span class="mx">\int x\ln x\,dx</span> kalır.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2+2m+1=(m+1)^2=0,\qquad y_c=c_1e^{-x}+c_2xe^{-x}</span></p>
+</div>
+<b>Adım 2 — System <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle v_1'e^{-x}+v_2'xe^{-x}=0</span></p>
+<p><span class="mx">\displaystyle -v_1'e^{-x}+v_2'(1-x)e^{-x}=e^{-x}\ln x</span></p><p class="ger">← <span class="mx">(xe^{-x})'=(1-x)e^{-x}</span></p>
+<p><span class="mx">\displaystyle v_1'+xv_2'=0,\qquad -v_1'+(1-x)v_2'=\ln x</span></p><p class="ger">← <span class="mx">e^{-x}</span> sadeleşti</p>
+</div>
+<b>Adım 3 — Solve <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2'=\ln x</span></p><p class="ger">← iki denklemi topla: <span class="mx">x+(1-x)=1</span></p>
+<p><span class="mx">\displaystyle v_1'=-x\ln x</span></p>
+</div>
+<b>Adım 4 — Integrate <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle v_2=\int\ln x\,dx=x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x</span></p><p class="ger">← <span class="mx">u=\ln x</span>, <span class="mx">dv=dx</span></p>
+<p><span class="mx">\displaystyle \int x\ln x\,dx=\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx=\frac{x^2}2\ln x-\frac{x^2}4</span></p>
+<p><span class="mx">\displaystyle v_1=-\frac{x^2}2\ln x+\frac{x^2}4</span></p>
+</div>
+<b>Adım 5 — Particular solution <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=e^{-x}\Big[-\frac{x^2}2\ln x+\frac{x^2}4+x(x\ln x-x)\Big]</span></p>
+<p><span class="mx">\displaystyle =e^{-x}\Big[\frac{x^2}2\ln x-\frac34x^2\Big]</span></p><p class="ger">← <span class="mx">-\frac12+1=\frac12</span> ve <span class="mx">\frac14-1=-\frac34</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-x}\Big(c_1+c_2x+\frac{x^2}2\ln x-\frac34x^2\Big)</span></span></p></div>
+</div>

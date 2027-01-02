@@ -1,0 +1,29 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">UC yöntemi · çakışma (rezonans)</span></div>
+<p>Find the general solution of <span class="mx">y''-9y'+20y=e^{5x}(4x+1)</span> by the method of undetermined coefficients.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-4-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">m=5</span> kök ve sağ tarafta <span class="mx">e^{5x}</span> var: UC kümesinin tamamını <span class="mx">x</span> ile çarp.</p></div>
+<div class="steps alt"><b>Adım 1 — Complementary solution <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-9m+20=(m-4)(m-5)=0\ \Rightarrow\ m=4,\ 5</span></p>
+<p><span class="mx">\displaystyle y_c=c_1e^{4x}+c_2e^{5x}</span></p>
+</div>
+<b>Adım 2 — UC set and modification <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle S=\{xe^{5x},\,e^{5x}\}</span></p><p class="ger">← <span class="mx">xe^{5x}</span> ve türevlerinden çıkan fonksiyonlar</p>
+<p><span class="mx">\displaystyle e^{5x}\ \text{is in }y_c\ \Rightarrow\ S'=\{x^2e^{5x},\,xe^{5x}\}</span></p><p class="ger">← kümenin tamamı <span class="mx">x</span> ile çarpılır</p>
+<p><span class="mx">\displaystyle y_p=(Ax^2+Bx)e^{5x}</span></p>
+</div>
+<b>Adım 3 — Derivatives <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p'=(2Ax+B)e^{5x}+5(Ax^2+Bx)e^{5x}</span></p>
+<p><span class="mx">\displaystyle y_p''=2Ae^{5x}+10(2Ax+B)e^{5x}+25(Ax^2+Bx)e^{5x}</span></p><p class="ger">← <span class="mx">(ue^{5x})''=(u''+10u'+25u)e^{5x}</span></p>
+</div>
+<b>Adım 4 — Substitute <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[2A+10(2Ax+B)+25u-9(2Ax+B)-45u+20u\Big]e^{5x}=(4x+1)e^{5x}</span></p><p class="ger">← <span class="mx">u=Ax^2+Bx</span>; <span class="mx">25-45+20=0</span></p>
+<p><span class="mx">\displaystyle 2A+(2Ax+B)=4x+1</span></p>
+<p><span class="mx">\displaystyle 2A=4\Rightarrow A=2,\qquad 2A+B=1\Rightarrow B=-3</span></p>
+</div>
+<b>Adım 5 — General solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y_p=(2x^2-3x)e^{5x}</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_1e^{4x}+c_2e^{5x}+(2x^2-3x)e^{5x}</span></span></p></div>
+</div>

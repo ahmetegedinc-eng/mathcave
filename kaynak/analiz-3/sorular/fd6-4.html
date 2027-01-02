@@ -1,0 +1,34 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">4.</span><span class="pts">25 puan</span></div>
+<p>Let <span class="mx">\vec F=x^2y\,\vec i+yz^2\,\vec j+xz\,\vec k</span> and <span class="mx">G(x,y,z)=xy+z^2</span>. Evaluate <span class="mx">\nabla\cdot\big(\nabla G\wedge(\nabla\wedge\vec F)\big)</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd6-q4-s"><span class="sn">4.</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Dört ara sonucu ayrı ayrı yaz; özdeşlikle sağla.</p></div>
+<div class="steps alt"><b>Adım 1 — Curl <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla\wedge\vec F=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]\frac{\partial}{\partial x}&amp;\frac{\partial}{\partial y}&amp;\frac{\partial}{\partial z}\\[4pt]x^2y&amp;yz^2&amp;xz\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle \vec i:\ \frac{\partial}{\partial y}(xz)-\frac{\partial}{\partial z}(yz^2)=0-2yz=-2yz</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[\frac{\partial}{\partial x}(xz)-\frac{\partial}{\partial z}(x^2y)\right]=-(z-0)=-z</span></p>
+<p><span class="mx">\displaystyle \vec k:\ \frac{\partial}{\partial x}(yz^2)-\frac{\partial}{\partial y}(x^2y)=0-x^2=-x^2</span></p>
+</div>
+<b>Adım 2 — Gradient <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla G=y\,\vec i+x\,\vec j+2z\,\vec k</span></p>
+</div>
+<b>Adım 3 — Cross product <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \nabla G\wedge(\nabla\wedge\vec F)=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\[2pt]y&amp;x&amp;2z\\-2yz&amp;-z&amp;-x^2\end{vmatrix}</span></p>
+<p><span class="mx">\displaystyle \vec i:\ x(-x^2)-2z(-z)=-x^3+2z^2</span></p>
+<p><span class="mx">\displaystyle \vec j:\ -\left[y(-x^2)-2z(-2yz)\right]=x^2y-4yz^2</span></p>
+<p><span class="mx">\displaystyle \vec k:\ y(-z)-x(-2yz)=-yz+2xyz</span></p>
+</div>
+<b>Adım 4 — Divergence <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial x}(-x^3+2z^2)=-3x^2</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial y}(x^2y-4yz^2)=x^2-4z^2</span></p>
+<p><span class="mx">\displaystyle \frac{\partial}{\partial z}(-yz+2xyz)=-y+2xy</span></p>
+<p><span class="mx">\displaystyle \text{sum}=-2x^2-4z^2+2xy-y</span></p>
+</div>
+<b>Adım 5 — Check</b><div>
+<p><span class="mx">\displaystyle \operatorname{rot}(-2yz,-z,-x^2)=(0+1,\ -2y+2x,\ 0+2z)=(1,\ 2x-2y,\ 2z)</span></p>
+<p><span class="mx">\displaystyle -\nabla G\cdot(1,2x-2y,2z)=-(y+2x^2-2xy+4z^2)</span> ✓</p>
+</div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">-2x^2-4z^2+2xy-y</span>.</span></p></div>
+</div>

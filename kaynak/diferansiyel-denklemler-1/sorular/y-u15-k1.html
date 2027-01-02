@@ -1,0 +1,20 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">15 puan</span> <span class="lvl e">Kolay</span> <span class="tag">Laplace · tanımdan hesap</span></div>
+<p>Using only the definition, find <span class="mx">\mathcal L\{e^{-3t}+2\}</span> and state for which <span class="mx">s</span> it exists.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u15-k1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Genelleşmiş integrali limitle yaz; iki parçanın yakınsama koşulları farklı, ikisini de sağlayan <span class="mx">s</span>'yi al.</p></div>
+<div class="steps alt"><b>Adım 1 — Definition <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^\infty e^{-st}(e^{-3t}+2)\,dt=\lim_{b\to\infty}\int_0^b\big(e^{-(s+3)t}+2e^{-st}\big)dt</span></p>
+</div>
+<b>Adım 2 — First part <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{e^{-(s+3)t}}{s+3}\Big]_0^b\to\frac1{s+3},\qquad s\gt-3</span></p><p class="ger">← <span class="mx">e^{-(s+3)b}\to0</span></p>
+</div>
+<b>Adım 3 — Second part <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \Big[-\frac{2e^{-st}}s\Big]_0^b\to\frac2s,\qquad s\gt0</span></p>
+</div>
+<b>Adım 4 — Result <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle s\gt-3\ \text{and}\ s\gt0\ \Rightarrow\ s\gt0</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \frac1{s+3}+\frac2s,\qquad s\gt0</span></span></p></div>
+</div>

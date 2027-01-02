@@ -1,0 +1,28 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · sadeleşme + basit kesirler</span></div>
+<p>Solve the initial value problem <span class="mx">\dfrac{d^2y}{dt^2}+2\dfrac{dy}{dt}+y=\sin t+\cos t</span>, <span class="mx">y(0)=0</span>, <span class="mx">\dfrac{dy}{dt}(0)=0</span> by using the Laplace and the inverse Laplace transforms.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf2-6-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sağ tarafın payı <span class="mx">s+1</span>, sol tarafın çarpanı <span class="mx">(s+1)^2</span>: bir çarpan sadeleşir, çift kökten kurtulursun.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y+2sY+Y=\frac1{s^2+1}+\frac s{s^2+1}</span></p><p class="ger">← başlangıç değerleri <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle (s+1)^2Y=\frac{s+1}{s^2+1}</span></p>
+</div>
+<b>Adım 2 — Solve for <span class="mx">Y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac{s+1}{(s+1)^2(s^2+1)}=\frac1{(s+1)(s^2+1)}</span></p>
+</div>
+<b>Adım 3 — Partial fractions <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle 1=A(s^2+1)+(Bs+C)(s+1)</span></p><p class="ger">← <span class="mx">Y=\frac A{s+1}+\frac{Bs+C}{s^2+1}</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 1=2A\ \Rightarrow\ A=\frac12</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-\frac12</span></p>
+<p><span class="mx">\displaystyle s^0:\quad 1=A+C\ \Rightarrow\ C=\frac12</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac12\cdot\frac1{s+1}-\frac12\cdot\frac s{s^2+1}+\frac12\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle y=\frac12e^{-t}-\frac12\cos t+\frac12\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=\frac12-\frac12=0,\qquad y'(0)=-\frac12+\frac12=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=\frac12\big(e^{-t}-\cos t+\sin t\big)</span></span></p></div>
+</div>

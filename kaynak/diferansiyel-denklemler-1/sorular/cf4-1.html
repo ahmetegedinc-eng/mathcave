@@ -1,0 +1,27 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">x eksik · y′ = p(y)</span></div>
+<p>Find the general solution of <span class="mx">y''=(y')^3+y'</span>.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf4-1-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Ne <span class="mx">x</span> ne <span class="mx">y</span> görünüyor. <span class="mx">y'=p(y)</span> al: bir <span class="mx">p</span> sadeleşir ve integral <span class="mx">\arctan</span> olur.</p></div>
+<div class="steps alt"><b>Adım 1 — Reduce the order <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y'=p,\qquad y''=\frac{dp}{dx}=\frac{dp}{dy}\cdot\frac{dy}{dx}=p\frac{dp}{dy}</span></p><p class="ger">← zincir kuralı</p>
+<p><span class="mx">\displaystyle p\frac{dp}{dy}=p^3+p</span></p>
+</div>
+<b>Adım 2 — The case <span class="mx">p=0</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle p=0\ \Rightarrow\ y'=0\ \Rightarrow\ y=c</span></p><p class="ger">← <span class="mx">p</span>'ye bölmeden önce ayır; <span class="mx">0=0</span> sağlanır, bu da çözüm</p>
+</div>
+<b>Adım 3 — Separate <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dp}{dy}=p^2+1\ \Rightarrow\ \frac{dp}{p^2+1}=dy</span></p><p class="ger">← <span class="mx">p\neq0</span> için <span class="mx">p</span>'ye bölündü</p>
+<p><span class="mx">\displaystyle \arctan p=y+c_1\ \Rightarrow\ p=\tan(y+c_1)</span></p>
+</div>
+<b>Adım 4 — Second integration <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{dy}{dx}=\tan(y+c_1)\ \Rightarrow\ \frac{\cos(y+c_1)}{\sin(y+c_1)}\,dy=dx</span></p><p class="ger">← <span class="mx">\frac1{\tan}=\frac{\cos}{\sin}</span></p>
+<p><span class="mx">\displaystyle \ln|\sin(y+c_1)|=x+k</span></p><p class="ger">← pay, paydanın türevi</p>
+<p><span class="mx">\displaystyle \sin(y+c_1)=c_2e^x</span></p><p class="ger">← <span class="mx">c_2=\pm e^{k}</span></p>
+</div>
+<b>Adım 5 — Constant solutions <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle c_2=0:\ \sin(y+c_1)=0\ \Rightarrow\ y=\text{constant}</span></p><p class="ger">← <span class="mx">y=c</span> çözümleri <span class="mx">c_2=0</span> ile ailenin içinde</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \sin(y+c_1)=c_2e^{x}\qquad(\text{i.e. }\ln|\sin(y+c_1)|=x+k)</span></span></p></div>
+</div>

@@ -1,0 +1,30 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Sistem · karmaşık kökler + başlangıç koşulları</span></div>
+<p>Solve the system <span class="mx">x'=x-2y</span>, <span class="mx">\ y'=2x+y+2e^t</span> with <span class="mx">x(0)=1</span>, <span class="mx">y(0)=-3</span> by the elimination method.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="fd4-3-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Karakteristik kökler <span class="mx">1\pm2i</span>. <span class="mx">e^t</span> bunlarla çakışmaz (<span class="mx">m=1</span> kök değil). <span class="mx">y=\frac12(x-x')</span>.</p></div>
+<div class="steps alt"><b>Adım 1 — Differentiate the first equation <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-2y'</span></p>
+</div>
+<b>Adım 2 — Eliminate <span class="mx">y'</span> and <span class="mx">y</span> <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle x''=x'-4x-2y-4e^t</span></p><p class="ger">← <span class="mx">-2y'=-2(2x+y+2e^t)</span></p>
+<p><span class="mx">\displaystyle -2y=x'-x</span></p><p class="ger">← birinci denklem</p>
+<p><span class="mx">\displaystyle x''=x'-4x+x'-x-4e^t\ \Rightarrow\ x''-2x'+5x=-4e^t</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">x</span> <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle m^2-2m+5=0\ \Rightarrow\ m=\frac{2\pm\sqrt{4-20}}2=1\pm2i</span></p>
+<p><span class="mx">\displaystyle x_c=e^t(c_1\cos2t+c_2\sin2t)</span></p>
+<p><span class="mx">\displaystyle x_p=Ae^t:\quad A-2A+5A=4A=-4\ \Rightarrow\ A=-1</span></p>
+<p><span class="mx">\displaystyle x=e^t(c_1\cos2t+c_2\sin2t-1)</span></p>
+</div>
+<b>Adım 4 — Find <span class="mx">y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle x'=x+e^t(-2c_1\sin2t+2c_2\cos2t)</span></p><p class="ger">← çarpım kuralı: <span class="mx">e^t</span>'nin türevi <span class="mx">x</span>'i geri verir</p>
+<p><span class="mx">\displaystyle y=\frac12(x-x')=e^t(c_1\sin2t-c_2\cos2t)</span></p>
+</div>
+<b>Adım 5 — Initial conditions <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle x(0)=c_1-1=1\ \Rightarrow\ c_1=2</span></p>
+<p><span class="mx">\displaystyle y(0)=-c_2=-3\ \Rightarrow\ c_2=3</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle x=e^t(2\cos2t+3\sin2t-1),\qquad y=e^t(2\sin2t-3\cos2t)</span></span></p></div>
+</div>

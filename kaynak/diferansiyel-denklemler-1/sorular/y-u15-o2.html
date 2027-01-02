@@ -1,0 +1,21 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">20 puan</span> <span class="lvl m">Orta</span> <span class="tag">Üstel mertebe · varlık teoremi</span></div>
+<p><strong>(a)</strong> Define "<span class="mx">f</span> is of exponential order".</p><p><strong>(b)</strong> Show that <span class="mx">f(t)=te^{2t}</span> is of exponential order.</p><p><strong>(c)</strong> Show that <span class="mx">g(t)=e^{t^2}</span> is not.</p><p><strong>(d)</strong> State the existence theorem for the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u15-o2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">e^{-\alpha t}|f(t)|</span> bir <span class="mx">\alpha</span> için sınırlı kalıyorsa üstel mertebedendir. (b)'de <span class="mx">\alpha=2</span> yetmez, <span class="mx">\alpha=3</span> al.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Definition <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \exists\,\alpha,\ t_0\ge0,\ M\gt0:\quad |f(t)|\le Me^{\alpha t}\ \text{ for all }t\gt t_0</span></p>
+</div>
+<b>Adım 2 — (b) Choose <span class="mx">\alpha=3</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle e^{-3t}|te^{2t}|=te^{-t}=\frac t{e^t}\to0</span></p><p class="ger">← L'Hôpital: <span class="mx">\frac1{e^t}\to0</span>; limiti olan fonksiyon büyük <span class="mx">t</span>'de sınırlıdır</p>
+</div>
+<b>Adım 3 — (c) No <span class="mx">\alpha</span> works <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle e^{-\alpha t}e^{t^2}=e^{t(t-\alpha)}\to\infty\ \text{for every }\alpha</span></p><p class="ger">← <span class="mx">t\gt\alpha</span> olunca üs sınırsız büyür</p>
+</div>
+<b>Adım 4 — (d) Theorem <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle f\ \text{piecewise continuous on every }[0,b]\ \text{and}\ |f(t)|\le Me^{\alpha t}\ (t\gt t_0)</span></p>
+<p><span class="mx">\displaystyle \Rightarrow\ \mathcal L\{f\}=\int_0^\infty e^{-st}f(t)\,dt\ \text{ exists for }s\gt\alpha</span></p><p class="ger">← koşullar yeterli, gerekli değil</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle te^{2t}:\ \text{yes }(\alpha=3),\qquad e^{t^2}:\ \text{no}</span></span></p></div>
+</div>

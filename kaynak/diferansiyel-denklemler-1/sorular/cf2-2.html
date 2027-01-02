@@ -1,0 +1,28 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · çakışan (rezonans) sağ taraf</span></div>
+<p>Solve the initial value problem <span class="mx">y''+2y'+y=te^{-t}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span> by the Laplace transform.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf2-2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sol taraf <span class="mx">(s+1)^2</span>, sağ taraf <span class="mx">\frac1{(s+1)^2}</span> verir. Her şeyi <span class="mx">s+1</span>'in kuvveti olarak yaz; basit kesirlere ayırma gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform the right-hand side <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\}=\frac1{s^2}\ \Rightarrow\ \mathcal L\{te^{-t}\}=\frac1{(s+1)^2}</span></p><p class="ger">← <span class="mx">e^{-t}</span> ile çarpmak <span class="mx">s\to s+1</span> yapar</p>
+</div>
+<b>Adım 2 — Transform the equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]+2\big[sY-y(0)\big]+Y=\frac1{(s+1)^2}</span></p>
+<p><span class="mx">\displaystyle s^2Y-s-2+2sY-2+Y=\frac1{(s+1)^2}</span></p><p class="ger">← <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">Y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (s^2+2s+1)Y=\frac1{(s+1)^2}+s+4</span></p>
+<p><span class="mx">\displaystyle (s+1)^2Y=\frac1{(s+1)^2}+(s+1)+3</span></p><p class="ger">← <span class="mx">s+4=(s+1)+3</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{(s+1)^4}+\frac1{s+1}+\frac3{(s+1)^2}</span></p><p class="ger">← her terim <span class="mx">(s+1)^2</span>'ye bölündü</p>
+</div>
+<b>Adım 4 — Invert <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{n!}{(s+1)^{n+1}}\Big\}=t^ne^{-t}</span></p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{(s+1)^4}\Big\}=\frac{t^3}{3!}e^{-t}=\frac{t^3}6e^{-t}</span></p><p class="ger">← <span class="mx">n+1=4</span>, <span class="mx">n=3</span>; payda <span class="mx">3!</span> eksik, <span class="mx">\frac1{3!}</span> ile düzelt</p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{s+1}\Big\}=e^{-t},\qquad \mathcal L^{-1}\Big\{\frac3{(s+1)^2}\Big\}=3te^{-t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1,\qquad y'(0)=-1+3=2</span></p><p class="ger">← <span class="mx">y=ue^{-t}</span> için sol taraf <span class="mx">u''e^{-t}</span>'dir; <span class="mx">u=1+3t+\frac{t^3}6</span>, <span class="mx">u''=t</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=e^{-t}\Big(1+3t+\frac{t^3}{6}\Big)</span></span></p></div>
+</div>

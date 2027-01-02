@@ -1,0 +1,176 @@
+<section class="sheet test" id="cf2"><div class="tab th">Çıkmış Final</div>
+<h2 class="title tt">Çıkmış Final Soruları 2 · Laplace Transform</h2>
+<div class="exam-head">6 soru · her biri 25 puan · Çözümler adım adım, puanlarıyla</div>
+<div class="q vq" id="cf2-q1"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · tanımı tanıma + başlangıç değer problemi</span><a class="goto" href="#cf2-s1">çözüme git ↓</a></div><p><strong>(a)</strong> Evaluate <span class="mx">\displaystyle\int_0^\infty e^{-st}(1+t\sin t)\,dt</span> by using the definition and the properties of the Laplace transform.</p><p><strong>(b)</strong> Using the Laplace transform, solve <span class="mx">y''+2y'+5y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>.</p></div>
+<div class="q vq" id="cf2-q2"><div class="qhead"><span class="qn">2</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · çakışan (rezonans) sağ taraf</span><a class="goto" href="#cf2-s2">çözüme git ↓</a></div><p>Solve the initial value problem <span class="mx">y''+2y'+y=te^{-t}</span>, <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span> by the Laplace transform.</p></div>
+<div class="q vq" id="cf2-q3"><div class="qhead"><span class="qn">3</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · parçalı fonksiyon (tanımla) + başlangıç değer problemi</span><a class="goto" href="#cf2-s3">çözüme git ↓</a></div><p><strong>(a)</strong> Using the definition, find the Laplace transform of <span class="mx">f(t)=\begin{cases}t,&amp;0\le t\le1\\1,&amp;t\gt1\end{cases}</span>.</p><p><strong>(b)</strong> Solve <span class="mx">y'+2y=e^t</span>, <span class="mx">y(0)=1</span> by the Laplace transform.</p></div>
+<div class="q vq" id="cf2-q4"><div class="qhead"><span class="qn">4</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · sadeleşen kesir</span><a class="goto" href="#cf2-s4">çözüme git ↓</a></div><p>Solve the initial value problem <span class="mx">y''-y=4\cos t-4\sin t</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<div class="q vq" id="cf2-q5"><div class="qhead"><span class="qn">5</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Laplace · tam kareye tamamlama, köklü katsayılar</span><a class="goto" href="#cf2-s5">çözüme git ↓</a></div><p>Solve the initial value problem <span class="mx">y''+y'+y=e^{-t}</span>, <span class="mx">y(0)=0</span>, <span class="mx">y'(0)=0</span> by the Laplace transform.</p></div>
+<div class="q vq" id="cf2-q6"><div class="qhead"><span class="qn">6</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Laplace · sadeleşme + basit kesirler</span><a class="goto" href="#cf2-s6">çözüme git ↓</a></div><p>Solve the initial value problem <span class="mx">\dfrac{d^2y}{dt^2}+2\dfrac{dy}{dt}+y=\sin t+\cos t</span>, <span class="mx">y(0)=0</span>, <span class="mx">\dfrac{dy}{dt}(0)=0</span> by using the Laplace and the inverse Laplace transforms.</p></div>
+<details class="key"><summary>Çözümler — Çıkmış Final Soruları 2 · Laplace Transform</summary><div class="inner">
+<div class="sol" id="cf2-s1"><a class="goto" href="#cf2-q1">↑ soruya dön</a><span class="sn">Çözüm 1</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İntegral tanımın kendisi: <span class="mx">\mathcal L\{1+t\sin t\}</span>. İntegral almadan tabloyla bitir. (b) Payda çarpanlarına ayrılmıyor: tam kareye tamamla (complete the square).</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Recognise the definition <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_0^\infty e^{-st}f(t)\,dt=\mathcal L\{f(t)\},\qquad f(t)=1+t\sin t</span></p>
+<p><span class="mx">\displaystyle =\mathcal L\{1\}+\mathcal L\{t\sin t\}</span></p><p class="ger">← doğrusallık</p>
+</div>
+<b>Adım 2 — (a) Multiplication by <span class="mx">t</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\,g(t)\}=-\frac{d}{ds}\mathcal L\{g(t)\}</span></p><p class="ger">← <span class="mx">t</span> ile çarpma özelliği, <span class="mx">n=1</span></p>
+<p><span class="mx">\displaystyle \mathcal L\{\sin t\}=\frac1{s^2+1}=(s^2+1)^{-1}</span></p>
+<p><span class="mx">\displaystyle -\frac{d}{ds}(s^2+1)^{-1}=(s^2+1)^{-2}\cdot2s=\frac{2s}{(s^2+1)^2}</span></p><p class="ger">← zincir kuralı; iki eksi artı yapar</p>
+</div>
+<b>Adım 3 — (a) Result <strong>(1p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_0^\infty e^{-st}(1+t\sin t)\,dt=\frac1s+\frac{2s}{(s^2+1)^2},\qquad s\gt0</span></p>
+</div>
+<b>Adım 4 — (b) Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]+2\big[sY-y(0)\big]+5Y=0</span></p>
+<p><span class="mx">\displaystyle s^2Y-2s+1+2sY-4+5Y=0</span></p><p class="ger">← <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=-1</span>: <span class="mx">-y'(0)=+1</span></p>
+</div>
+<b>Adım 5 — (b) Solve for <span class="mx">Y</span> <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle (s^2+2s+5)Y=2s+3</span></p><p class="ger">← <span class="mx">-2s+1-4=-2s-3</span> sağa geçti</p>
+<p><span class="mx">\displaystyle Y=\frac{2s+3}{s^2+2s+5}</span></p>
+</div>
+<b>Adım 6 — (b) Complete the square <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2+2s+5=(s^2+2s+1)+4=(s+1)^2+2^2</span></p><p class="ger">← diskriminant <span class="mx">4-20\lt0</span>: çarpanlara ayrılmaz</p>
+<p><span class="mx">\displaystyle 2s+3=2(s+1)+1</span></p><p class="ger">← pay da <span class="mx">s+1</span> cinsinden yazılmalı</p>
+<p><span class="mx">\displaystyle Y=2\cdot\frac{s+1}{(s+1)^2+2^2}+\frac12\cdot\frac{2}{(s+1)^2+2^2}</span></p><p class="ger">← sinüs için payda <span class="mx">b=2</span> gerek: <span class="mx">1=\frac12\cdot2</span></p>
+</div>
+<b>Adım 7 — (b) Invert <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{s+1}{(s+1)^2+4}\Big\}=e^{-t}\cos2t</span></p><p class="ger">← kaydırma özelliği, <span class="mx">a=-1</span></p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{2}{(s+1)^2+4}\Big\}=e^{-t}\sin2t</span></p>
+</div>
+<b>Adım 8 — (b) Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=2,\qquad y'(0)=-2+\tfrac12\cdot2=-1</span></p><p class="ger">← <span class="mx">y'=-e^{-t}(2\cos2t+\frac12\sin2t)+e^{-t}(-4\sin2t+\cos2t)</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac1s+\frac{2s}{(s^2+1)^2}\qquad\text{(b)}\ y=e^{-t}\Big(2\cos2t+\frac12\sin2t\Big)</span></span></p></div>
+
+<div class="sol" id="cf2-s2"><a class="goto" href="#cf2-q2">↑ soruya dön</a><span class="sn">Çözüm 2</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sol taraf <span class="mx">(s+1)^2</span>, sağ taraf <span class="mx">\frac1{(s+1)^2}</span> verir. Her şeyi <span class="mx">s+1</span>'in kuvveti olarak yaz; basit kesirlere ayırma gerekmez.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform the right-hand side <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{t\}=\frac1{s^2}\ \Rightarrow\ \mathcal L\{te^{-t}\}=\frac1{(s+1)^2}</span></p><p class="ger">← <span class="mx">e^{-t}</span> ile çarpmak <span class="mx">s\to s+1</span> yapar</p>
+</div>
+<b>Adım 2 — Transform the equation <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]+2\big[sY-y(0)\big]+Y=\frac1{(s+1)^2}</span></p>
+<p><span class="mx">\displaystyle s^2Y-s-2+2sY-2+Y=\frac1{(s+1)^2}</span></p><p class="ger">← <span class="mx">y(0)=1</span>, <span class="mx">y'(0)=2</span></p>
+</div>
+<b>Adım 3 — Solve for <span class="mx">Y</span> <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle (s^2+2s+1)Y=\frac1{(s+1)^2}+s+4</span></p>
+<p><span class="mx">\displaystyle (s+1)^2Y=\frac1{(s+1)^2}+(s+1)+3</span></p><p class="ger">← <span class="mx">s+4=(s+1)+3</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{(s+1)^4}+\frac1{s+1}+\frac3{(s+1)^2}</span></p><p class="ger">← her terim <span class="mx">(s+1)^2</span>'ye bölündü</p>
+</div>
+<b>Adım 4 — Invert <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac{n!}{(s+1)^{n+1}}\Big\}=t^ne^{-t}</span></p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{(s+1)^4}\Big\}=\frac{t^3}{3!}e^{-t}=\frac{t^3}6e^{-t}</span></p><p class="ger">← <span class="mx">n+1=4</span>, <span class="mx">n=3</span>; payda <span class="mx">3!</span> eksik, <span class="mx">\frac1{3!}</span> ile düzelt</p>
+<p><span class="mx">\displaystyle \mathcal L^{-1}\Big\{\frac1{s+1}\Big\}=e^{-t},\qquad \mathcal L^{-1}\Big\{\frac3{(s+1)^2}\Big\}=3te^{-t}</span></p>
+</div>
+<b>Adım 5 — Check <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1,\qquad y'(0)=-1+3=2</span></p><p class="ger">← <span class="mx">y=ue^{-t}</span> için sol taraf <span class="mx">u''e^{-t}</span>'dir; <span class="mx">u=1+3t+\frac{t^3}6</span>, <span class="mx">u''=t</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=e^{-t}\Big(1+3t+\frac{t^3}{6}\Big)</span></span></p></div>
+
+<div class="sol" id="cf2-s3"><a class="goto" href="#cf2-q3">↑ soruya dön</a><span class="sn">Çözüm 3</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>(a) İntegrali fonksiyonun kural değiştirdiği <span class="mx">t=1</span>'de ikiye böl. İlk parçada kısmi integrasyon, ikincide limit var. (b) Birinci mertebe: dönüştür, <span class="mx">Y</span>'yi çek, basit kesirlere ayır.</p></div>
+<div class="steps alt"><b>Adım 1 — (a) Split the integral <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\int_0^\infty e^{-st}f(t)\,dt=\int_0^1te^{-st}\,dt+\int_1^\infty e^{-st}\,dt</span></p><p class="ger">← <span class="mx">0\le t\le1</span>'de <span class="mx">f=t</span>, <span class="mx">t\gt1</span>'de <span class="mx">f=1</span></p>
+</div>
+<b>Adım 2 — (a) First integral, by parts <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle u=t,\ dv=e^{-st}dt\ \Rightarrow\ du=dt,\ v=-\frac1se^{-st}</span></p>
+<p><span class="mx">\displaystyle \int_0^1te^{-st}dt=\Big[-\frac tse^{-st}\Big]_0^1+\frac1s\int_0^1e^{-st}dt</span></p>
+<p><span class="mx">\displaystyle =-\frac{e^{-s}}s+\frac1s\Big[-\frac1se^{-st}\Big]_0^1=-\frac{e^{-s}}s-\frac{e^{-s}}{s^2}+\frac1{s^2}</span></p><p class="ger">← alt sınırda <span class="mx">-\left(-\frac1{s^2}\right)=+\frac1{s^2}</span></p>
+</div>
+<b>Adım 3 — (a) Second integral <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \int_1^\infty e^{-st}dt=\lim_{b\to\infty}\Big[-\frac1se^{-st}\Big]_1^b=0+\frac{e^{-s}}s</span></p><p class="ger">← <span class="mx">s\gt0</span> için <span class="mx">e^{-sb}\to0</span></p>
+</div>
+<b>Adım 4 — (a) Add <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle \mathcal L\{f\}=\frac1{s^2}-\frac{e^{-s}}{s^2}=\frac{1-e^{-s}}{s^2},\qquad s\gt0</span></p><p class="ger">← <span class="mx">\pm\frac{e^{-s}}s</span> birbirini götürür</p>
+</div>
+<b>Adım 5 — (b) Transform <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[sY-y(0)\big]+2Y=\frac1{s-1}</span></p><p class="ger">← <span class="mx">\mathcal L\{e^t\}=\frac1{s-1}</span></p>
+<p><span class="mx">\displaystyle (s+2)Y=\frac1{s-1}+1=\frac{s}{s-1}</span></p><p class="ger">← <span class="mx">y(0)=1</span>; <span class="mx">\frac{1+(s-1)}{s-1}=\frac s{s-1}</span></p>
+<p><span class="mx">\displaystyle Y=\frac{s}{(s-1)(s+2)}</span></p>
+</div>
+<b>Adım 6 — (b) Partial fractions <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac{s}{(s-1)(s+2)}=\frac A{s-1}+\frac B{s+2}\ \Rightarrow\ s=A(s+2)+B(s-1)</span></p>
+<p><span class="mx">\displaystyle s=1:\quad 1=3A\ \Rightarrow\ A=\frac13</span></p><p class="ger">← <span class="mx">B</span>'nin çarpanı <span class="mx">0</span> olur</p>
+<p><span class="mx">\displaystyle s=-2:\quad -2=-3B\ \Rightarrow\ B=\frac23</span></p>
+</div>
+<b>Adım 7 — (b) Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=\frac13\mathcal L^{-1}\Big\{\frac1{s-1}\Big\}+\frac23\mathcal L^{-1}\Big\{\frac1{s+2}\Big\}=\frac13e^t+\frac23e^{-2t}</span></p>
+<p><span class="mx">\displaystyle y(0)=\frac13+\frac23=1</span></p><p class="ger">← başlangıç koşulu ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle \text{(a)}\ \frac{1-e^{-s}}{s^2}\ (s\gt0)\qquad\text{(b)}\ y=\frac13e^t+\frac23e^{-2t}</span></span></p></div>
+
+<div class="sol" id="cf2-s4"><a class="goto" href="#cf2-q4">↑ soruya dön</a><span class="sn">Çözüm 4</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Basit kesirlere geçmeden önce sadeleştir: <span class="mx">s^2-1=(s-1)(s+1)</span> ve sağ tarafın payında <span class="mx">s-1</span> var.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \big[s^2Y-s\,y(0)-y'(0)\big]-Y=4\cdot\frac{s}{s^2+1}-4\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle (s^2-1)Y=\frac{4(s-1)}{s^2+1}</span></p><p class="ger">← başlangıç değerleri <span class="mx">0</span>; paydalar ortak</p>
+</div>
+<b>Adım 2 — Solve for <span class="mx">Y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle (s-1)(s+1)Y=\frac{4(s-1)}{s^2+1}</span></p>
+<p><span class="mx">\displaystyle Y=\frac4{(s+1)(s^2+1)}</span></p><p class="ger">← <span class="mx">s-1</span> sadeleşti</p>
+</div>
+<b>Adım 3 — Partial fractions <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac4{(s+1)(s^2+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+1}</span></p><p class="ger">← <span class="mx">s^2+1</span> ayrılmaz: payı birinci derece</p>
+<p><span class="mx">\displaystyle 4=A(s^2+1)+(Bs+C)(s+1)</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 4=2A\ \Rightarrow\ A=2</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-2</span></p><p class="ger">← solda <span class="mx">s^2</span> yok</p>
+<p><span class="mx">\displaystyle s^0:\quad 4=A+C\ \Rightarrow\ C=2</span></p>
+<p><span class="mx">\displaystyle s^1:\quad B+C=-2+2=0</span></p><p class="ger">← denetim ✓</p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac2{s+1}-2\cdot\frac s{s^2+1}+2\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle y=2e^{-t}-2\cos t+2\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=2-2=0,\qquad y'(0)=-2+0+2=0</span></p><p class="ger">← <span class="mx">y''-y=(2e^{-t}+2\cos t-2\sin t)-(2e^{-t}-2\cos t+2\sin t)=4\cos t-4\sin t</span> ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=2e^{-t}-2\cos t+2\sin t</span></span></p></div>
+
+<div class="sol" id="cf2-s5"><a class="goto" href="#cf2-q5">↑ soruya dön</a><span class="sn">Çözüm 5</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">s^2+s+1</span> çarpanlarına ayrılmaz. Önce basit kesirler, sonra <span class="mx">s^2+s+1=\left(s+\frac12\right)^2+\frac34</span> ve payı da <span class="mx">s+\frac12</span> cinsinden yaz.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y+sY+Y=\frac1{s+1}</span></p><p class="ger">← <span class="mx">y(0)=y'(0)=0</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{(s+1)(s^2+s+1)}</span></p>
+</div>
+<b>Adım 2 — Partial fractions <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle \frac1{(s+1)(s^2+s+1)}=\frac A{s+1}+\frac{Bs+C}{s^2+s+1}</span></p>
+<p><span class="mx">\displaystyle 1=A(s^2+s+1)+(Bs+C)(s+1)</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 1=A\cdot(1-1+1)\ \Rightarrow\ A=1</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-1</span></p>
+<p><span class="mx">\displaystyle s^0:\quad 1=A+C\ \Rightarrow\ C=0</span></p>
+<p><span class="mx">\displaystyle Y=\frac1{s+1}-\frac s{s^2+s+1}</span></p>
+</div>
+<b>Adım 3 — Complete the square <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2+s+1=\Big(s+\frac12\Big)^2+\frac34=\Big(s+\frac12\Big)^2+\Big(\frac{\sqrt3}2\Big)^2</span></p><p class="ger">← <span class="mx">s</span>'nin katsayısının yarısı <span class="mx">\frac12</span>, karesi <span class="mx">\frac14</span>; <span class="mx">1-\frac14=\frac34</span></p>
+<p><span class="mx">\displaystyle s=\Big(s+\frac12\Big)-\frac12</span></p>
+<p><span class="mx">\displaystyle \frac12=\frac1{\sqrt3}\cdot\frac{\sqrt3}2</span></p><p class="ger">← sinüs formülü payda <span class="mx">b=\frac{\sqrt3}2</span> ister</p>
+<p><span class="mx">\displaystyle Y=\frac1{s+1}-\frac{s+\frac12}{(s+\frac12)^2+\frac34}+\frac1{\sqrt3}\cdot\frac{\frac{\sqrt3}2}{(s+\frac12)^2+\frac34}</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=e^{-t}-e^{-t/2}\cos\frac{\sqrt3}2t+\frac1{\sqrt3}e^{-t/2}\sin\frac{\sqrt3}2t</span></p><p class="ger">← kaydırma <span class="mx">a=-\frac12</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=1-1+0=0,\qquad y'(0)=-1+\frac12+\frac1{\sqrt3}\cdot\frac{\sqrt3}2=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=e^{-t}-e^{-t/2}\cos\frac{\sqrt3}{2}t+\frac1{\sqrt3}\,e^{-t/2}\sin\frac{\sqrt3}{2}t</span></span></p></div>
+
+<div class="sol" id="cf2-s6"><a class="goto" href="#cf2-q6">↑ soruya dön</a><span class="sn">Çözüm 6</span> <span class="pts">25 puan</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p>Sağ tarafın payı <span class="mx">s+1</span>, sol tarafın çarpanı <span class="mx">(s+1)^2</span>: bir çarpan sadeleşir, çift kökten kurtulursun.</p></div>
+<div class="steps alt"><b>Adım 1 — Transform <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle s^2Y+2sY+Y=\frac1{s^2+1}+\frac s{s^2+1}</span></p><p class="ger">← başlangıç değerleri <span class="mx">0</span></p>
+<p><span class="mx">\displaystyle (s+1)^2Y=\frac{s+1}{s^2+1}</span></p>
+</div>
+<b>Adım 2 — Solve for <span class="mx">Y</span> <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac{s+1}{(s+1)^2(s^2+1)}=\frac1{(s+1)(s^2+1)}</span></p>
+</div>
+<b>Adım 3 — Partial fractions <strong>(8p)</strong></b><div>
+<p><span class="mx">\displaystyle 1=A(s^2+1)+(Bs+C)(s+1)</span></p><p class="ger">← <span class="mx">Y=\frac A{s+1}+\frac{Bs+C}{s^2+1}</span></p>
+<p><span class="mx">\displaystyle s=-1:\quad 1=2A\ \Rightarrow\ A=\frac12</span></p>
+<p><span class="mx">\displaystyle s^2:\quad 0=A+B\ \Rightarrow\ B=-\frac12</span></p>
+<p><span class="mx">\displaystyle s^0:\quad 1=A+C\ \Rightarrow\ C=\frac12</span></p>
+</div>
+<b>Adım 4 — Invert <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle Y=\frac12\cdot\frac1{s+1}-\frac12\cdot\frac s{s^2+1}+\frac12\cdot\frac1{s^2+1}</span></p>
+<p><span class="mx">\displaystyle y=\frac12e^{-t}-\frac12\cos t+\frac12\sin t</span></p>
+</div>
+<b>Adım 5 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle y(0)=\frac12-\frac12=0,\qquad y'(0)=-\frac12+\frac12=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y(t)=\frac12\big(e^{-t}-\cos t+\sin t\big)</span></span></p></div>
+
+</div></details></section>

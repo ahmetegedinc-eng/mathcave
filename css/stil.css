@@ -672,6 +672,16 @@ input.ifade { flex: 1; min-width: 0; font-family: var(--mono); font-size: var(--
 .bh-ders-ust h2 a:hover { color: var(--vurgu); }
 .yeni-rozet { font-size: var(--b1); font-weight: 700; color: var(--vurgu-ustu); background: var(--vurgu); padding: 2px 7px; border-radius: 999px; }
 .bh-akis { max-width: 760px; }
+.bh-duzen { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
+.bh-son { grid-column: 2; grid-row: 1; padding: 18px 20px; }
+.bh-duzen > div { grid-column: 1; grid-row: 1; min-width: 0; }
+.bh-son h2 { font-size: var(--b4); margin: 0; }
+.bh-son-zaman { color: var(--soluk); font-size: var(--b2); margin: 2px 0 14px; }
+.bh-son ul { list-style: none; margin: 0; padding: 0; font-size: var(--b2); }
+.bh-son li + li { border-top: 1px solid var(--cizgi); margin-top: 12px; padding-top: 12px; }
+.bh-son li p { color: var(--soluk); margin: 2px 0 4px; }
+.bh-son li a { color: var(--vurgu); }
+@media (max-width: 900px) { .bh-duzen { grid-template-columns: minmax(0, 1fr); gap: 28px; } .bh-son, .bh-duzen > div { grid-column: 1; grid-row: auto; } }
 .bh-gun + .bh-gun { margin-top: 26px; }
 .bh-hafta + .bh-hafta { margin-top: 18px; }
 .bh-hafta-ad { font-size: var(--b5); margin: 0; display: flex; align-items: baseline; gap: 10px; }

@@ -1,0 +1,28 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl m">Orta</span> <span class="tag">Kuvvet serisi · üç terimli bağıntı</span></div>
+<p>Use a power series about <span class="mx">x=0</span> to find the recurrence relation for the coefficients of the solution of <span class="mx">\dfrac{d^2y}{dx^2}-\dfrac{dy}{dx}-y=0</span>, and write the solution up to the <span class="mx">x^5</span> term.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="cf1-5-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">y''</span>, <span class="mx">y'</span> ve <span class="mx">y</span>'nin kuvvetleri farklı: <span class="mx">n-2</span>, <span class="mx">n-1</span>, <span class="mx">n</span>. İki toplam kaydırılır. Bağıntı üç terimli çıkar; tek–çift ayrılmaz, katsayıları sırayla hesapla.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=1}^{\infty}nc_nx^{n-1}-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift two sums <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}=\sum_{n=0}^{\infty}(n+2)(n+1)c_{n+2}x^n</span></p><p class="ger">← <span class="mx">n\to n+2</span></p>
+<p><span class="mx">\displaystyle \sum_{n=1}^{\infty}nc_nx^{n-1}=\sum_{n=0}^{\infty}(n+1)c_{n+1}x^n</span></p><p class="ger">← <span class="mx">n\to n+1</span></p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[(n+2)(n+1)c_{n+2}-(n+1)c_{n+1}-c_n\Big]x^n=0</span></p>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{(n+1)c_{n+1}+c_n}{(n+2)(n+1)},\qquad n\ge0</span></p><p class="ger">← en büyük indisli <span class="mx">c_{n+2}</span> yalnız bırakıldı</p>
+</div>
+<b>Adım 4 — Coefficients <strong>(7p)</strong></b><div>
+<p><span class="mx">\displaystyle n=0:\quad c_2=\frac{c_1+c_0}{2}</span></p>
+<p><span class="mx">\displaystyle n=1:\quad c_3=\frac{2c_2+c_1}{6}=\frac{(c_0+c_1)+c_1}{6}=\frac{c_0+2c_1}{6}</span></p><p class="ger">← <span class="mx">2c_2=c_0+c_1</span></p>
+<p><span class="mx">\displaystyle n=2:\quad c_4=\frac{3c_3+c_2}{12}=\frac{\frac{c_0+2c_1}2+\frac{c_0+c_1}2}{12}=\frac{2c_0+3c_1}{24}</span></p>
+<p><span class="mx">\displaystyle n=3:\quad c_5=\frac{4c_4+c_3}{20}=\frac{\frac{2c_0+3c_1}6+\frac{c_0+2c_1}6}{20}=\frac{3c_0+5c_1}{120}</span></p>
+</div>
+<b>Adım 5 — Solution <strong>(3p)</strong></b><div>
+<p><span class="mx">\displaystyle y=c_0+c_1x+\frac{c_0+c_1}2x^2+\frac{c_0+2c_1}6x^3+\frac{2c_0+3c_1}{24}x^4+\frac{3c_0+5c_1}{120}x^5+\cdots</span></p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=c_0\Big(1+\frac{x^2}2+\frac{x^3}6+\frac{x^4}{12}+\frac{x^5}{40}+\cdots\Big)+c_1\Big(x+\frac{x^2}2+\frac{x^3}3+\frac{x^4}8+\frac{x^5}{24}+\cdots\Big)</span></span></p></div>
+</div>

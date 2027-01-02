@@ -1,0 +1,29 @@
+<div class="mbdn-soru-metin">
+<div class="q vq"><div class="qhead"><span class="qn">1</span> <span class="pts">25 puan</span> <span class="lvl h">Zor</span> <span class="tag">Kuvvet serisi · üç terimli bağıntı, kapalı biçim</span></div>
+<p>Solve <span class="mx">(1-x)y''+xy'-y=0</span>, <span class="mx">y(0)=2</span>, <span class="mx">y'(0)=5</span> by a power series about <span class="mx">x_0=0</span>: find the recurrence relation, the terms up to <span class="mx">x^4</span>, and guess the closed form.</p></div>
+</div>
+<div class="mbdn-cozum">
+<div class="sol" id="y-u14-z2-s"><span class="sn">Çözüm</span>
+<div class="box tr"><span class="lab">Türkçe açıklama — Strateji</span><p><span class="mx">-xy''</span> bir kaydırma, <span class="mx">y''</span> iki kaydırma ister. İlk katsayılar <span class="mx">\frac2{n!}</span> kalıbını gösterir; kapalı biçimi denklemde denetle.</p></div>
+<div class="steps alt"><b>Adım 1 — Substitute <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=2}^{\infty}n(n-1)c_nx^{n-2}-\sum_{n=2}^{\infty}n(n-1)c_nx^{n-1}+\sum_{n=1}^{\infty}nc_nx^n-\sum_{n=0}^{\infty}c_nx^n=0</span></p>
+</div>
+<b>Adım 2 — Shift <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle \sum_{n=0}^{\infty}\Big[(n+2)(n+1)c_{n+2}-(n+1)n\,c_{n+1}+(n-1)c_n\Big]x^n=0</span></p><p class="ger">← birinci <span class="mx">n\to n+2</span>, ikinci <span class="mx">n\to n+1</span> (<span class="mx">n=0</span> terimi <span class="mx">0</span>)</p>
+</div>
+<b>Adım 3 — Recurrence relation <strong>(4p)</strong></b><div>
+<p><span class="mx">\displaystyle c_{n+2}=\frac{n(n+1)c_{n+1}-(n-1)c_n}{(n+2)(n+1)}</span></p>
+</div>
+<b>Adım 4 — Coefficients <strong>(6p)</strong></b><div>
+<p><span class="mx">\displaystyle c_0=2,\ c_1=5</span></p>
+<p><span class="mx">\displaystyle n=0:\ c_2=\frac{0+c_0}2=1,\qquad n=1:\ c_3=\frac{2c_2-0}6=\frac13</span></p>
+<p><span class="mx">\displaystyle n=2:\ c_4=\frac{6c_3-c_2}{12}=\frac{2-1}{12}=\frac1{12}</span></p>
+</div>
+<b>Adım 5 — Closed form <strong>(5p)</strong></b><div>
+<p><span class="mx">\displaystyle y=2+5x+\frac2{2!}x^2+\frac2{3!}x^3+\frac2{4!}x^4+\cdots</span></p><p class="ger">← <span class="mx">1=\frac2{2!}</span>, <span class="mx">\frac13=\frac2{3!}</span>, <span class="mx">\frac1{12}=\frac2{4!}</span></p>
+<p><span class="mx">\displaystyle =2\Big(1+x+\frac{x^2}{2!}+\cdots\Big)+3x=2e^x+3x</span></p>
+</div>
+<b>Adım 6 — Check <strong>(2p)</strong></b><div>
+<p><span class="mx">\displaystyle (1-x)2e^x+x(2e^x+3)-2e^x-3x=0</span></p><p class="ger">← ✓</p></div></div>
+<p><strong>Answer.</strong> <span class="ansbox"><span class="mx">\displaystyle y=2+5x+x^2+\frac13x^3+\frac1{12}x^4+\cdots=2e^x+3x</span></span></p></div>
+</div>
